@@ -14,10 +14,20 @@ namespace Nato.Cms.App.Web
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
             routes.MapRoute(
+               name: "Nation",
+               url: "administrator/nation/{param}",
+               defaults: new { controller = "Nation",action="Index", param = UrlParameter.Optional }
+           );
+
+            routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
                 defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
             );
+
+           
+
+
         }
     }
 }
