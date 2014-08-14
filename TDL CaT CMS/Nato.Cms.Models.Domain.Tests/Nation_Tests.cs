@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void NationConstructorTest()
         {
-            var nationName = "United Kingom";
+            var nationName = "United Kingdom";
 
             var nation = new Nation(nationName);
 
@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
 
         /// <summary>
-        /// Ensures name of  nation can be set
+        /// Ensures valid values for nation name pass validation
         /// </summary>
         [TestMethod]
         public void SetNationName_Test()
@@ -42,12 +42,12 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensures invalid characters cannot be set for the name
+        /// Ensures validation stops invalid characters for a nations name
         /// </summary>
         [TestMethod]
-        public void SetInvalidName_Test()
+        public void SetInvalidCharactersInName_Test()
         {
-            var invalidNames = new string[] { "!UnitedStates", "", " ", "1United Kingdom" };
+            var invalidNames = new string[] { "!UnitedStates", "", " ", "1United Kingdom","United>Kingdom"," United Kingdom","United Kingdom)" };
             var nation = new Nation("Portugal");
 
             AssignInvalidValuesToProperty_TestHelper<Nation,ArgumentException>(nation, invalidNames, x=>x.Name);
@@ -78,7 +78,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensure invalid abbreviations cannot be added to 
+        /// Ensure invalid abbreviations cannot be added set
         /// </summary>
         [TestMethod]
         public void IllegalCharactersAbbreviation_Test()
@@ -121,7 +121,6 @@ namespace Nato.Cms.Models.Domain.Tests
             AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidShortAbbreviations, x => x.ShortAbbreviation);
         }
 
-
         /// <summary>
         /// Helper that enables a caller to quickly test that a series of values can be assigned to a property.
         /// </summary>
@@ -133,7 +132,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Invocation example:
         /// 
         /// var person = new Person();
-        /// var validValues = string[]("Robert","Gareth","Simon");
+        /// var validValues = string[]{"Robert","Gareth","Simon"};
         /// AssignValidValuesToProperty_TestHelper(person,validValues,x=>x.FirstName);
         /// 
         /// </example>
@@ -160,7 +159,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Invocation example:
         /// 
         /// var person = new Person();
-        /// var invalidValues = string[]("!Robert","1Gareth","_Simon");
+        /// var invalidValues = string[]{"!Robert","1Gareth","_Simon"};
         /// AssignInvalidValuesToProperty_TestHelper<Person,ArgumentException>person,invalidValues,x=>x.FirstName);
         /// 
         /// </example>
