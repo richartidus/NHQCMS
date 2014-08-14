@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
     {
 
         /// <summary>
-        /// Invalid characters for nations name and   
+        /// Regualar expression that validates Nations abbreviations   
         /// </summary>
         private const string m_ValidAbbreviationCharactersRegularExpression = "^[A-Z]+$";
         
@@ -34,7 +34,7 @@ namespace Nato.Cms.Models.Domain
         private string m_ShortAbbreviation = string.Empty;
 
         /// <summary>
-        /// Length standard abbreviation
+        /// Length of standard abbreviation
         /// </summary>
         private const ushort ABBREVIATION_LENGTH = 3;
 
