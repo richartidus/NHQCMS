@@ -12,7 +12,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Nation
     {
-
         /// <summary>
         /// Regualar expression that validates Nations abbreviations   
         /// </summary>
@@ -135,8 +134,8 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Checks that abbreviation doesn't contain invalid characters
         /// </summary>
-        /// <param name="abbreviation"></param>
-        /// <returns></returns>
+        /// <param name="abbreviation">Abbreviation to check</param>
+        /// <returns>Result of character check</returns>
         private bool AbbreviationCharactersValid(string abbreviation)
         {
             var regEx = new Regex(VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION);
