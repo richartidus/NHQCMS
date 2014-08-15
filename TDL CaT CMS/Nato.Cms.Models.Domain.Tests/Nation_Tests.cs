@@ -36,7 +36,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SetNationName_Test()
         {
-            var nationNames = new string[] { "United States", "United Kingdom", "Germany", "France" };
+            var nationNames = new string[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" };
             var nation = new Nation("Portugal");
             AssignValidValuesToProperty_TestHelper(nation, nationNames, x => x.Name);
         }
@@ -47,10 +47,32 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SetInvalidCharactersInName_Test()
         {
-            var invalidNames = new string[] { "!UnitedStates", "", " ", "1United Kingdom","United>Kingdom"," United Kingdom","United Kingdom)" };
+            var invalidNames = new string[] { "!UnitedStates", "", " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" };
             var nation = new Nation("Portugal");
 
-            AssignInvalidValuesToProperty_TestHelper<Nation,ArgumentException>(nation, invalidNames, x=>x.Name);
+            AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidNames, x => x.Name);
+        }
+
+        /// <summary>
+        /// Ensures that leading and trailing whitespace is removed
+        /// </summary>
+        [TestMethod]
+        public void TrimWhitesSpaceOnNameSet_Test()
+        {
+            var expectedValue = "United States";            
+            var untrimmedValues = new string[]
+                {
+                    " United States",
+                    "United States ",
+                    " United States ",
+                    "   United States  "
+                };
+
+            foreach (var untrimmedValue in untrimmedValues)
+            {
+                var nation = new Nation(untrimmedValue);
+                Assert.AreEqual(nation.Name,expectedValue);
+            }
         }
 
         /// <summary>
@@ -74,7 +96,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidAbbreviations = new string[] { "US", "USAA", "U", "GBRWER" };
             var nation = new Nation("Test");
-            AssignInvalidValuesToProperty_TestHelper<Nation,ArgumentException>( nation, invalidAbbreviations,x => x.Abbreviation);
+            AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidAbbreviations, x => x.Abbreviation);
         }
 
         /// <summary>
@@ -83,9 +105,32 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void IllegalCharactersAbbreviation_Test()
         {
-            var invalidAbbreviations = new string[] { "!US", "US@", "U1K","U K"," U ","gBr","gbr" };
+            var invalidAbbreviations = new string[] { "!US", "US@", "U1K", "U K", " U ", "gBr", "gbr" };
             var nation = new Nation("Test");
-            AssignInvalidValuesToProperty_TestHelper<Nation,ArgumentException>(nation,invalidAbbreviations,x=>x.Abbreviation);
+            AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidAbbreviations, x => x.Abbreviation);
+        }
+
+        /// <summary>
+        /// Ensures trailing and leading white space are trimmed from the abbreviation 
+        /// </summary>
+        [TestMethod]
+        public void TrimWhiteSpaceOnAbbreviationSet_Test()
+        {
+            var expectedValue = "USA";
+            var untrimmedValues = new string[]
+                {
+                    " USA",
+                    "USA ",
+                    " USA ",
+                    "   USA  "
+                };
+
+            foreach (var untrimmedValue in untrimmedValues)
+            {
+                var nation = new Nation("United States");
+                nation.Abbreviation = untrimmedValue;
+                Assert.AreEqual(expectedValue,nation.Abbreviation);
+            }
         }
 
         /// <summary>
@@ -119,6 +164,29 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidShortAbbreviations = new string[] { "U!", " K", "uk", "uK", "1K" };
             var nation = new Nation("Test");
             AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidShortAbbreviations, x => x.ShortAbbreviation);
+        }
+
+        /// <summary>
+        /// Ensures leading and trailing white space is trimmed from a short abbreviation
+        /// </summary>
+        [TestMethod]
+        public void TrimWhiteSpaceOnShortAbbreviationSet_Test()
+        {
+            var expectedValue = "US";
+            var untrimmedValues = new string[]
+                {
+                    " US",
+                    "US ",
+                    " US ",
+                    "   US  "
+                };
+
+            foreach (var untrimmedValue in untrimmedValues)
+            {
+                var nation = new Nation("United States");
+                nation.ShortAbbreviation = untrimmedValue;
+                Assert.AreEqual(expectedValue,nation.ShortAbbreviation);
+            }
         }
 
         /// <summary>
@@ -163,7 +231,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// AssignInvalidValuesToProperty_TestHelper<Person,ArgumentException>person,invalidValues,x=>x.FirstName);
         /// 
         /// </example>
-        private void AssignInvalidValuesToProperty_TestHelper<TPropertyHolder, TException>(TPropertyHolder propertyHolder, IEnumerable<string> values, Expression<Func<TPropertyHolder, string>> property)where TException:Exception
+        private void AssignInvalidValuesToProperty_TestHelper<TPropertyHolder, TException>(TPropertyHolder propertyHolder, IEnumerable<string> values, Expression<Func<TPropertyHolder, string>> property) where TException : Exception
         {
             foreach (var value in values)
             {
@@ -172,12 +240,12 @@ namespace Nato.Cms.Models.Domain.Tests
                     var memberExpression = (MemberExpression)property.Body;
                     var member = (PropertyInfo)memberExpression.Member;
                     member.SetValue(propertyHolder, value, null);
-                    Assert.Fail();
+                    Assert.Fail("Property value changed to {0}", member.GetValue(propertyHolder));
                 }
-                catch(TargetInvocationException exception) //The exception to check for is inner exception of exception thrown by reflection
+                catch (TargetInvocationException exception) //The exception to check for is inner exception of exception thrown by reflection
                 {
                     if (exception.InnerException.GetType() != typeof(TException)) //Not correct exception throw 
-                        throw;                   
+                        throw;
                     //Pass
                 }
             }

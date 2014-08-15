@@ -16,8 +16,23 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regualar expression that validates Nations abbreviations   
         /// </summary>
-        private const string m_ValidAbbreviationCharactersRegularExpression = "^[A-Z]+$";
-        
+        private const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z]+$";
+
+        /// <summary>
+        /// Regular expression to validate Nation name
+        /// </summary>
+        private const string VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
+
+        /// <summary>
+        /// Length of standard abbreviation
+        /// </summary>
+        private const ushort ABBREVIATION_LENGTH = 3;
+
+        /// <summary>
+        /// Length of short abbreviation
+        /// </summary>
+        private const ushort SHORT_ABBREVIATION_LENGTH = 2;
+
         /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
@@ -32,17 +47,7 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="ShortAbbreviation"/> property
         /// </summary>
         private string m_ShortAbbreviation = string.Empty;
-
-        /// <summary>
-        /// Length of standard abbreviation
-        /// </summary>
-        private const ushort ABBREVIATION_LENGTH = 3;
-
-        /// <summary>
-        /// Length of short abbreviation
-        /// </summary>
-        private const ushort SHORT_ABBREVIATION_LENGTH = 2;
-        
+ 
         /// <summary>
         /// Full name of the nation
         /// </summary>
@@ -54,6 +59,7 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
+                value = value.Trim();                
                 if(NameContainsIlegalCharacters(value))
                     throw new ArgumentException("Name");               
                 m_Name = value;
@@ -67,8 +73,10 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Result of test</returns>
         private bool NameContainsIlegalCharacters(string name)
         {
-            //TODO: Unhardwire
-            return false;
+            var regEx = new Regex(VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION);
+            var result = !regEx.IsMatch(name);
+            
+            return result;
         }
 
         /// <summary>
@@ -83,6 +91,8 @@ namespace Nato.Cms.Models.Domain
         
             set
             {
+                value = value.Trim();
+                
                 if (!AbbreviationValid(value,ABBREVIATION_LENGTH))
                     throw new ArgumentException("Abbreviation");
                 m_Abbreviation = value;
@@ -101,6 +111,8 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
+
+                value = value.Trim();
                 if (!AbbreviationValid(value, SHORT_ABBREVIATION_LENGTH))
                     throw new ArgumentException("ShortAbbreviation");
 
@@ -127,7 +139,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         private bool AbbreviationCharactersValid(string abbreviation)
         {
-            var regEx = new Regex(m_ValidAbbreviationCharactersRegularExpression);
+            var regEx = new Regex(VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION);
             return regEx.IsMatch(abbreviation);
         }
 
