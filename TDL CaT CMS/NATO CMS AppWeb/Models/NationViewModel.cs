@@ -1,0 +1,44 @@
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
+
+namespace Nato.Cms.App.Web.Models
+{
+    /// <summary>
+    /// Represents a simplified model of the Nation domain object for use between controller and view
+    /// </summary>
+    public class NationViewModel
+    {
+        /// <summary>
+        /// Database Id of the Nation
+        /// </summary>
+        public Guid Id { get; set; }
+
+        /// <summary>
+        /// Name of the Nation
+        /// </summary>
+        [Required]
+        [RegularExpression(Nation.VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Nation name can only contain characters from the Latin alphabet and spaces")]
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Abbreviation of the nation
+        /// </summary>
+        [Required]
+        [StringLength(Nation.ABBREVIATION_LENGTH,ErrorMessage="Invalid Abbreviation length",MinimumLength=Nation.ABBREVIATION_LENGTH)]
+        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Abbreviation can only contain upper characters from the Latin alphabet")]
+        public string Abbreviation { get; set; }
+
+        /// <summary>
+        /// Short Abbreviation of the nation
+        /// </summary>
+        [Required]
+        [StringLength(Nation.SHORT_ABBREVIATION_LENGTH,ErrorMessage="Invalid short abbreviation length",MinimumLength=Nation.SHORT_ABBREVIATION_LENGTH)]
+        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Short abbreviation can only contain upper characters from the Latin alphabet")]
+        public string ShortAbbreviation { get; set; }
+
+    }
+}

@@ -15,22 +15,22 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regualar expression that validates Nations abbreviations   
         /// </summary>
-        private const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z]+$";
+        public const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z]+$";
 
         /// <summary>
         /// Regular expression to validate Nation name
         /// </summary>
-        private const string VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
+        public const string VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
 
         /// <summary>
         /// Length of standard abbreviation
         /// </summary>
-        private const ushort ABBREVIATION_LENGTH = 3;
+        public const ushort ABBREVIATION_LENGTH = 3;
 
         /// <summary>
         /// Length of short abbreviation
         /// </summary>
-        private const ushort SHORT_ABBREVIATION_LENGTH = 2;
+        public const ushort SHORT_ABBREVIATION_LENGTH = 2;
 
         /// <summary>
         /// Member variable for <see cref="Name"/> property
