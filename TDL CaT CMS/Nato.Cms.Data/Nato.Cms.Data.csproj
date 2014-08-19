@@ -46,6 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CmsDbContext.cs" />
     <Compile Include="EntityFrameworkRepositoryBase.cs" />
     <Compile Include="IBasicRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
