@@ -73,8 +73,7 @@ namespace Nato.Cms.Models.Domain
         private bool NameContainsIlegalCharacters(string name)
         {
             var regEx = new Regex(VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION);
-            var result = !regEx.IsMatch(name);
-            
+            var result = !regEx.IsMatch(name);            
             return result;
         }
 
