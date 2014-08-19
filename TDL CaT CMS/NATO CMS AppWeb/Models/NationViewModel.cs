@@ -1,6 +1,7 @@
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
@@ -38,6 +39,7 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [StringLength(Nation.SHORT_ABBREVIATION_LENGTH,ErrorMessage="Invalid short abbreviation length",MinimumLength=Nation.SHORT_ABBREVIATION_LENGTH)]
         [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Short abbreviation can only contain upper characters from the Latin alphabet")]
+        [DisplayName("Short Abbreviation")]
         public string ShortAbbreviation { get; set; }
 
     }
