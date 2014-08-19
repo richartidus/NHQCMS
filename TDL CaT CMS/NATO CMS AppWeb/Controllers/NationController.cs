@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,6 +19,21 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             return View();
+        }
+
+        public ActionResult New()
+        {
+            return View("New", new NationViewModel());
+        }
+
+        public ActionResult Create([Bind(Exclude="Id")]NationViewModel model)
+        {
+            if(ModelState.IsValid)
+            {
+
+            }
+
+            return View("New",model);
         }
 	}
 }
