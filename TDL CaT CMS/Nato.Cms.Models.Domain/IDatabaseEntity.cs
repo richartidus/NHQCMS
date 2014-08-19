@@ -1,0 +1,26 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Interface that domain objects that are persisted in a datastore will implement
+    /// </summary>
+    /// <typeparam name="TIdentifier"></typeparam>
+    public interface IDatabaseEntity<TIdentifier>
+    {
+        /// <summary>
+        /// Unique identifer used to distingish between objects in the datastore
+        /// </summary>
+        TIdentifier Id { get; }
+
+        /// <summary>
+        /// Whether the object was retrieved from the datastore
+        /// </summary>
+        bool IsFromDataStore();
+
+    }
+}
