@@ -38,8 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void SetUpContext()
         {
-            var connection = new SqlConnection("Server=localhost;Database=cms;Trusted_Connection=True;");
-            m_repository =  NationRepository.Create(connection);
+            m_repository = NationRepository.Create("CmsContext");
         }
 
 

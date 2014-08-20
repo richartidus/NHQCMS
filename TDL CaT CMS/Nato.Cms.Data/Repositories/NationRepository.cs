@@ -10,16 +10,16 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Data.Repositories
 {
     /// <summary>
-    /// Repository for nations
+    /// Repository for Nation Entity
     /// </summary>
     public class NationRepository:EntityFrameworkRepository<Nation,int>
     {
 
         /// <summary>
-        /// Database context
+        /// Repository for Nations
         /// </summary>
-        /// <param name="context">Context to the database</param>
-        private NationRepository(DbContext context):base(context)
+        /// <param name="context">Context to the database repository will use</param>
+        internal NationRepository(CmsDbContext context):base(context)
         {}
 
         
@@ -28,9 +28,9 @@ namespace Nato.Cms.Data.Repositories
         /// </summary>
         /// <param name="connectionString"></param>
         /// <returns></returns>
-        public static NationRepository Create(SqlConnection connection)
+        public static NationRepository Create(string connectionName)
         {           
-            var context = new CmsDbContext(connection,true);
+            var context = new CmsDbContext(connectionName);
             var repository = new NationRepository(context);
             return repository;
         }      

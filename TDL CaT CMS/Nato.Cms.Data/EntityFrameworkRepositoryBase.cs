@@ -47,7 +47,7 @@ namespace Nato.Cms.Data
         /// Constructor
         /// </summary>
         /// <param name="context">Context repository is to use</param>
-        public EntityFrameworkRepository(DbContext context)
+        public EntityFrameworkRepository(CmsDbContext context)
         {
             m_context = context;
         }
