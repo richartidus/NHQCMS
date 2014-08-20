@@ -16,9 +16,24 @@ namespace Nato.Cms.App.Web.Controllers
     public class NationController : Controller
     {
         /// <summary>
-        /// Repository to be used by controller
+        /// private member variable for <see cref="Repository"/> property
         /// </summary>
         private NationRepository m_repository = null;
+
+        /// <summary>
+        /// Nation repository controller will use
+        /// </summary>
+        private NationRepository Repository
+        {
+            get
+            {
+                if(m_repository==null)
+                    m_repository = NationRepository.Create("CmsContext");
+                return m_repository;
+            }
+        }
+
+
         
         /// <summary>
         /// Default action.
@@ -35,26 +50,25 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", new NationViewModel());
         }
 
-
-        private void SetUpContext()
-        {
-            m_repository = NationRepository.Create("CmsContext");
-        }
-
-
+        /// <summary>
+        /// Creates a new Nation
+        /// </summary>
+        /// <param name="model">Nation model</param>
+        /// <returns></returns>
         public ActionResult Create([Bind(Exclude="Id")]NationViewModel model)
         {
+            ViewResult returnView = View("new",model);
+            
             if(ModelState.IsValid)
             {
-                SetUpContext();
                 var nation = new Nation(model.Name);
                 nation.Name = model.Name;
                 nation.Abbreviation = model.Abbreviation;
                 nation.ShortAbbreviation = model.ShortAbbreviation;
-                m_repository.Save(nation);
-            }
-
-            return View("New",model);
+                Repository.Save(nation);
+                returnView = View("index");
+            }           
+            return returnView;
         }
 	}
 }
