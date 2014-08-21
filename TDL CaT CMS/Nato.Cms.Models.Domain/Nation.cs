@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Responsible for representing a Nation within the Domain model 
     /// </summary>
-    public class Nation:DatabaseEntityBase<int>
+    public class Nation:DataStoreEntityBase<int>
     {
         /// <summary>
         /// Regualar expression that validates Nations abbreviations   

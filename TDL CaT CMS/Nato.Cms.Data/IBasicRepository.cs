@@ -10,7 +10,7 @@ namespace Nato.Cms.Data
     /// <summary>
     /// Interface for basic repository tests
     /// </summary>
-    public interface IBasicRepository<TEntity,TIdentifier>:IDisposable where TEntity:IDatabaseEntity<TIdentifier>
+    public interface IBasicRepository<TEntity,TIdentifier>:IDisposable where TEntity:IDataStoreEntity<TIdentifier>
     {
         /// <summary>
         /// Inserts the entity into the repository

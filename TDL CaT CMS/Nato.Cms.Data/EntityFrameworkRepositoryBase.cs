@@ -13,7 +13,7 @@ namespace Nato.Cms.Data
     /// </summary>
     /// <typeparam name="TEntity">Type for Entity repository is for</typeparam>
     /// <typeparam name="TIdentity">Type for the identifier for the entity</typeparam>
-    public abstract class EntityFrameworkRepository<TEntity,TIdentity>:IBasicRepository<TEntity,TIdentity> where TEntity:class ,IDatabaseEntity<TIdentity>
+    public abstract class EntityFrameworkRepository<TEntity,TIdentity>:IBasicRepository<TEntity,TIdentity> where TEntity:class ,IDataStoreEntity<TIdentity>
     {
         /// <summary>
         /// Whether object has been disposed
