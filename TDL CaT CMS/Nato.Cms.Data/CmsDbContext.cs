@@ -1,0 +1,36 @@
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Data.Entity;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Data
+{
+    /// <summary>
+    /// Db context specific to the CMS application
+    /// </summary>
+    public class CmsDbContext : DbContext
+    {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="connectionName">Name of the connection in the web.config</param>
+        public CmsDbContext(string connectionName) : base(connectionName) { }
+
+        /// <summary>
+        /// Override of the parent OnModelCreating method
+        /// </summary>
+        /// <param name="modelBuilder">Model Builder</param>
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Nation>()
+                .ToTable("Nation")
+                .HasKey(nation => nation.Id); 
+
+           
+        }
+    }
+}
