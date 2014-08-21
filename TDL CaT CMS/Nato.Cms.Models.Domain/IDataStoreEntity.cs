@@ -7,10 +7,10 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Interface that domain objects that are persisted in a datastore will implement
+    /// Generic Interface that domain objects that are persisted in a datastore will implement
     /// </summary>
-    /// <typeparam name="TIdentifier"></typeparam>
-    public interface IDatabaseEntity<TIdentifier>
+    /// <typeparam name="TIdentifier">Type of the unique identifier</typeparam>
+    public interface IDataStoreEntity<TIdentifier>
     {
         /// <summary>
         /// Unique identifer used to distingish between objects in the datastore
@@ -21,6 +21,6 @@ namespace Nato.Cms.Models.Domain
         /// Whether the object was retrieved from the datastore
         /// </summary>
         bool IsFromDataStore();
-
     }
+
 }

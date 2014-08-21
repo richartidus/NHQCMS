@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Base class that standard database object can interact with
     /// </summary>    
-    public abstract class DatabaseEntityBase<TIdentifier>:IDatabaseEntity<TIdentifier>
+    public abstract class DataStoreEntityBase<TIdentifier>:IDataStoreEntity<TIdentifier>
     {
 
         /// <summary>
@@ -23,7 +23,6 @@ namespace Nato.Cms.Models.Domain
             get;
             internal set;          
         }
-
 
         /// <summary>
         /// Was the entity retrieved from the datastore
