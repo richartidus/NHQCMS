@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain.Tests.Mocks
     /// <summary>
     /// Mock entity to test abstract class <see cref="DatabaseEntityBase"/>
     /// </summary>
-    public class DatabaseEntityBaseMock : DatabaseEntityBase<Guid>
+    public class DatabaseEntityBaseMock : DataStoreEntityBase<Guid>
     {}
 
 
