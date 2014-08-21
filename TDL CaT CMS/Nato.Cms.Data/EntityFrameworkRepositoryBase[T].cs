@@ -20,11 +20,6 @@ namespace Nato.Cms.Data
         private IDbSet<TEntity> m_entities;
 
         /// <summary>
-        /// Context to the database
-        /// </summary>
-        private DbContext m_context;
-
-        /// <summary>
         /// Entities in data store
         /// </summary>
         protected virtual IDbSet<TEntity>Entities
@@ -32,19 +27,11 @@ namespace Nato.Cms.Data
             get
             {
                 if (m_entities == null)
-                    m_entities = m_context.Set<TEntity>();
+                    m_entities = m_DbContext.Set<TEntity>();
                 return m_entities;
             }
         }
-        
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="context">Context repository is to use</param>
-        public EntityFrameworkRepositoryBase(CmsDbContext context)
-        {
-            m_context = context;
-        }
+
         
         /// <summary>
         /// Inserts the supplied entity into the database.
@@ -69,7 +56,7 @@ namespace Nato.Cms.Data
         private void Insert(TEntity entity)
         {       
             this.Entities.Add(entity);
-            this.m_context.SaveChanges();
+            this.m_DbContext.SaveChanges();
         }
         
         

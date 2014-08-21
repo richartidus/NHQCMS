@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
@@ -27,8 +28,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             get
             {
-                if(m_repository==null)
-                    m_repository = NationRepository.Create("CmsContext");
+                if (m_repository == null)
+                {
+                    var factory = new EntityFrameworkRepositoryFactory<NationRepository>();
+                    m_repository = factory.CreateRepository("CmsContext");
+                }
                 return m_repository;
             }
         }

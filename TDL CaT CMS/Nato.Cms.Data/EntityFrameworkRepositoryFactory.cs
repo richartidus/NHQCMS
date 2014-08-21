@@ -23,6 +23,7 @@ namespace Nato.Cms.Data
             //build context
             var context = new CmsDbContext(connectionName);
             var repository = new TRepository();
+            repository.SetDbContext(context);
             return repository;
         }
 

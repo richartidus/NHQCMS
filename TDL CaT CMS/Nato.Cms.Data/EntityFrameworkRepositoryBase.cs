@@ -9,9 +9,27 @@ namespace Nato.Cms.Data
     /// <summary>
     /// Contains non generic elements common to all EntityFrameworkRepositories
     /// </summary>
-    public class EntityFrameworkRepositoryBase:IBasicRepository
+    public abstract class EntityFrameworkRepositoryBase:IBasicRepository
     {
 
+        /// <summary>
+        /// Context to the database
+        /// </summary>
+        protected CmsDbContext m_DbContext
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="context"></param>
+        internal void SetDbContext(CmsDbContext context)
+        {           
+            m_DbContext = context;
+        }
+        
         /// <summary>
         /// Whether object has been disposed
         /// </summary>

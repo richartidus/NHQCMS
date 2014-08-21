@@ -52,7 +52,7 @@
     <Compile Include="IBasicRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
-    <Compile Include="RepositoryFactory.cs" />
+    <Compile Include="EntityFrameworkRepositoryFactory.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
