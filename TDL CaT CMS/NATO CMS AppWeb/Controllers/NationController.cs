@@ -36,9 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return m_repository;
             }
         }
-
-
-        
+       
         /// <summary>
         /// Default action.
         /// </summary>

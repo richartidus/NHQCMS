@@ -113,7 +113,6 @@ namespace Nato.Cms.Models.Domain
                 value = value.Trim();
                 if (!AbbreviationValid(value, SHORT_ABBREVIATION_LENGTH))
                     throw new ArgumentException("ShortAbbreviation");
-
                 m_ShortAbbreviation = value;
             }
         }

@@ -31,7 +31,6 @@ namespace Nato.Cms.Data
                 return m_entities;
             }
         }
-
         
         /// <summary>
         /// Inserts the supplied entity into the database.
