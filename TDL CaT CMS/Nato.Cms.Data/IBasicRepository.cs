@@ -8,9 +8,9 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Data
 {
     /// <summary>
-    /// Interface for basic repository tests
+    /// Generic Interface for basic repository
     /// </summary>
-    public interface IBasicRepository<TEntity,TIdentifier>:IDisposable where TEntity:IDataStoreEntity<TIdentifier>
+    public interface IBasicRepository<TEntity>:IBasicRepository where TEntity:IDataStoreEntity
     {
         /// <summary>
         /// Inserts the entity into the repository
@@ -18,4 +18,10 @@ namespace Nato.Cms.Data
         /// <param name="entity">Entity to insert</param>
         void Save(TEntity entity);
     }
+
+    /// <summary>
+    /// Base interface for repository
+    /// </summary>
+    public interface IBasicRepository : IDisposable
+    { }
 }

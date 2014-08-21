@@ -48,9 +48,11 @@
   <ItemGroup>
     <Compile Include="CmsDbContext.cs" />
     <Compile Include="EntityFrameworkRepositoryBase.cs" />
+    <Compile Include="EntityFrameworkRepositoryBase[T].cs" />
     <Compile Include="IBasicRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
+    <Compile Include="RepositoryFactory.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

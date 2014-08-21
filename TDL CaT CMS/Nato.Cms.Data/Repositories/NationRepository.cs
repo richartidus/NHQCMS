@@ -12,7 +12,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for Nation Entity
     /// </summary>
-    public class NationRepository:EntityFrameworkRepository<Nation,int>
+    public class NationRepository:EntityFrameworkRepositoryBase<Nation>
     {
 
         /// <summary>
