@@ -67,8 +67,17 @@ namespace Nato.Cms.App.Web.Controllers
                 nation.Name = model.Name;
                 nation.Abbreviation = model.Abbreviation;
                 nation.ShortAbbreviation = model.ShortAbbreviation;
-                Repository.Save(nation);
-                returnView = View("index");
+
+                try
+                {
+                    Repository.Save(nation);
+                    returnView = View("index");
+                }
+                catch(Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+                
             }           
             return returnView;
         }
