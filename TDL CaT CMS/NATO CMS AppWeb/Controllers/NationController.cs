@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (m_repository == null)
                 {
                     var factory = new EntityFrameworkRepositoryFactory<NationRepository>();
-                    m_repository = factory.CreateRepository("CmsContext");
+                    m_repository = factory.CreateRepository();
                 }
                 return m_repository;
             }

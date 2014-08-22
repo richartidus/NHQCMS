@@ -18,10 +18,11 @@ namespace Nato.Cms.Data
         /// </summary>
         /// <param name="connectionName">Name of the Db connection settings in the web config file</param>
         /// <returns></returns>
-        public TRepository CreateRepository(string connectionName)
+        public TRepository CreateRepository()
         {          
             //build context
-            var context = new CmsDbContext(connectionName);
+            var contextFactory = new CmsDbContextFactory();
+            var context = contextFactory.Create();
             var repository = new TRepository();
             repository.SetDbContext(context);
             return repository;
