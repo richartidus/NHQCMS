@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Nation model</param>
         /// <returns></returns>
-        public ActionResult Create([Bind(Exclude="Id")]NationViewModel model)
+        public ActionResult New([Bind(Exclude="Id")]NationViewModel model)
         {
             ViewResult returnView = View("new",model);
             

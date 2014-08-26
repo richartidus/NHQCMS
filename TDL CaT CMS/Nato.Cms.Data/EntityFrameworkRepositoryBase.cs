@@ -55,6 +55,7 @@ namespace Nato.Cms.Data
                 if (disposing)
                 {
                     //managed resources
+                    m_DbContext.Dispose();
                 }
                 //unmanaged resources
             }

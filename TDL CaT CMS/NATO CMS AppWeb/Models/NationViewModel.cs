@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Database Id of the Nation
         /// </summary>
-        public Guid Id { get; set; }
+        public int Id { get; set; }
 
         /// <summary>
         /// Name of the Nation

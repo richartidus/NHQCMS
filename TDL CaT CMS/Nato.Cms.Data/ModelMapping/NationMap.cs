@@ -35,8 +35,5 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasColumnAnnotation("Index",new IndexAnnotation(new IndexAttribute("unique_ShortAbbreviation"){IsUnique=true}))
                 .HasMaxLength(2);               
         }
-
-
-
     }
 }
