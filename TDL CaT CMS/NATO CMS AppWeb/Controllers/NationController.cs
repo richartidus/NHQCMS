@@ -17,24 +17,17 @@ namespace Nato.Cms.App.Web.Controllers
     public class NationController : Controller
     {
         /// <summary>
-        /// private member variable for <see cref="Repository"/> property
+        /// Repository this controller will use
         /// </summary>
-        private NationRepository m_repository = null;
-
+        private readonly INationRepository m_repository = default(INationRepository);
+  
         /// <summary>
-        /// Nation repository controller will use
+        /// Constructor
         /// </summary>
-        private NationRepository Repository
+        /// <param name="repository">Repository to use </param>
+        public NationController(INationRepository repository)
         {
-            get
-            {
-                if (m_repository == null)
-                {
-                    var factory = new EntityFrameworkRepositoryFactory<NationRepository>();
-                    m_repository = factory.CreateRepository();
-                }
-                return m_repository;
-            }
+            m_repository = repository;
         }
        
         /// <summary>
@@ -46,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View();
         }
 
-
+        [HttpGet]
         public ActionResult New()
         {
             return View("New", new NationViewModel());
@@ -57,6 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Nation model</param>
         /// <returns></returns>
+        [HttpPost]
         public ActionResult New([Bind(Exclude="Id")]NationViewModel model)
         {
             ViewResult returnView = View("new",model);
@@ -70,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    Repository.Save(nation);
+                    m_repository.Save(nation);
                     returnView = View("index");
                 }
                 catch(Exception ex)

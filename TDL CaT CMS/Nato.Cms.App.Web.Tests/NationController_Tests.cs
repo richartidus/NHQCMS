@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionReturnsNewView_Test()
         {
-            var controller = new NationController();
+            var controller = new NationController(null);
             var view = controller.New() as ViewResult;
             Assert.AreEqual("New",view.ViewName);
         }
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
-            var controller = new NationController();
+            var controller = new NationController(null);
             var view = controller.New() as ViewResult;
             var model = view.Model as NationViewModel;
             var isEmpty = model.Id == default(int) && model.Name == default(string) && model.Abbreviation == default(string) && model.ShortAbbreviation == default(string);

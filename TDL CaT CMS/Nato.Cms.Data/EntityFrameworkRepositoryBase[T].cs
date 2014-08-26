@@ -31,6 +31,12 @@ namespace Nato.Cms.Data
                 return m_entities;
             }
         }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="connectionStringName">Name of the connection string in the config file</param>
+        protected EntityFrameworkRepositoryBase(string connectionStringName) : base(connectionStringName) { }
         
         /// <summary>
         /// Inserts the supplied entity into the database.

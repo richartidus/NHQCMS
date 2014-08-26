@@ -86,6 +86,14 @@
       <Project>{3ae3988b-a593-473c-a248-174a3d4864c6}</Project>
       <Name>Nato.Cms.App.Web</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
+      <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
+      <Name>Nato.Cms.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
+      <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
+      <Name>Nato.Cms.Models.Domain</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
