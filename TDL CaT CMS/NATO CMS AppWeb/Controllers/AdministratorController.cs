@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
         // GET: /Administrator/
         public ActionResult Index()
         {
-            throw new NotImplementedException("This Controller has not been implemented");
+            return View("Index");
         }
 	}
 }
