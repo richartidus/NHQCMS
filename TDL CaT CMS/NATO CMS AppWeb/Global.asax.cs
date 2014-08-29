@@ -24,9 +24,10 @@ namespace Nato.Cms.App.Web
         }
 
         /// <summary>
-        /// 
+        /// Implementation of the <see cref="NinjectHttpApplication"/> abstract method.
+        /// Responsbile for loading all the dependancy resolver objects required to use the application
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Ninject Kernal</returns>
         protected override IKernel CreateKernel()
         {
             var kernal = new StandardKernel();
