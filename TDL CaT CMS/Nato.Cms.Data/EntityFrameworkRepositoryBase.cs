@@ -11,7 +11,6 @@ namespace Nato.Cms.Data
     /// </summary>
     public abstract class EntityFrameworkRepositoryBase:IBasicRepository
     {
-
         
         /// <summary>
         /// Context to the database

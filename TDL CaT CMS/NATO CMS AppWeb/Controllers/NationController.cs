@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Repository this controller will use
         /// </summary>
         private readonly INationRepository m_repository = default(INationRepository);
-  
+
         /// <summary>
         /// Constructor
         /// </summary>
@@ -29,14 +29,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             m_repository = repository;
         }
-       
+
         /// <summary>
         /// Default action.
         /// </summary>
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            return View();
+            var nations = m_repository.Get().Select(nation => new NationViewModel() { Id = nation.Id, Name = nation.Name, Abbreviation = nation.Abbreviation, ShortAbbreviation = nation.ShortAbbreviation }).OrderBy(nation => nation.Name);
+            return View("Index", nations);
         }
 
         [HttpGet]
@@ -51,11 +52,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Nation model</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult New([Bind(Exclude="Id")]NationViewModel model)
+        [ValidateAntiForgeryToken]
+        public ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
         {
-            ViewResult returnView = View("new",model);
+            ActionResult returnResult = View("new", model);
             
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
                 var nation = new Nation(model.Name);
                 nation.Name = model.Name;
@@ -65,15 +67,16 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     m_repository.Save(nation);
-                    returnView = View("index");
+                    returnResult = Index();
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
                 }
-                
-            }           
-            return returnView;
+            }
+            return returnResult;
         }
-	}
+
+      
+    }
 }

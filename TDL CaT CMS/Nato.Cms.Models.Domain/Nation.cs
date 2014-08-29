@@ -141,6 +141,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Hidden private constructor used for loading from EF
+        /// </summary>
+        private Nation()
+        {
+
+        }
+        
+        /// <summary>
         /// Constructor for Nation
         /// </summary>
         /// <param name="name">Name of Nation</param>

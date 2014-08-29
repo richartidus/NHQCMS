@@ -1,4 +1,6 @@
 
+@model System.Collections.Generic.IEnumerable<Nato.Cms.App.Web.Models.NationViewModel>
+
 @{
     ViewBag.Title = "Index";
 }
@@ -6,4 +8,28 @@
 <h2>Nation Management</h2>
 
 @Html.ActionLink("New...","new")
+
+<table>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model=>model.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model=>model.Abbreviation)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ShortAbbreviation)
+        </th>
+    </tr>
+
+    @foreach (var nation in Model)
+{
+    <tr>
+        <td>@Html.DisplayFor(modelItem=>nation.Name)</td>
+        <td>@Html.DisplayFor(modelItem=>nation.Abbreviation)</td>
+        <td>@Html.DisplayFor(modelItem=>nation.ShortAbbreviation)</td>
+    </tr>
+}
+
+</table>
 
