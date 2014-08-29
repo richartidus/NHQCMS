@@ -63,7 +63,16 @@ namespace Nato.Cms.Data
             this.Entities.Add(entity);
             this.m_DbContext.SaveChanges();
         }
-        
-        
+
+
+
+        /// <summary>
+        /// Returns all entities of type from the database
+        /// </summary>
+        /// <returns></returns>
+        public virtual IEnumerable<TEntity> Get()
+        {
+            return m_entities.ToList();
+        }
     }
 }

@@ -51,6 +51,7 @@
     <Compile Include="EntityFrameworkRepositoryBase.cs" />
     <Compile Include="EntityFrameworkRepositoryBase[T].cs" />
     <Compile Include="IBasicRepository.cs" />
+    <Compile Include="IBasicRepository[T].cs" />
     <Compile Include="Migrations\201408191627084_InitialCreate.cs" />
     <Compile Include="Migrations\201408191627084_InitialCreate.Designer.cs">
       <DependentUpon>201408191627084_InitialCreate.cs</DependentUpon>
