@@ -10,7 +10,7 @@ namespace Nato.Cms.Data
     /// <summary>
     /// Generic Interface for basic repository
     /// </summary>
-    public interface IBasicRepository<TEntity> : IBasicRepository where TEntity : IDataStoreEntity
+    public interface IBasicRepository<TEntity,TId> : IBasicRepository where TEntity : IDataStoreEntity<TId>
     {
         /// <summary>
         /// Inserts the entity into the repository
@@ -23,5 +23,13 @@ namespace Nato.Cms.Data
         /// </summary>
         /// <returns>List of entities</returns>
         IEnumerable<TEntity> Get();
+
+        /// <summary>
+        /// Returns the entity that matches the supplied Id
+        /// </summary>
+        /// <param name="id">Id of the entity</param>
+        /// <exception cref="EntityNotFoundException">Throw when an entity matching the Id is not found</exception>
+        /// <returns>Retrieved entity</returns>
+        TEntity Get(TId id);
     }
 }

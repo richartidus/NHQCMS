@@ -12,8 +12,8 @@ namespace Nato.Cms.Data
     /// Generic base class for Entity framework repositories
     /// </summary>
     /// <typeparam name="TEntity">Type for Entity repository is for</typeparam>
-    public abstract class EntityFrameworkRepositoryBase<TEntity>:EntityFrameworkRepositoryBase,IBasicRepository<TEntity> where TEntity:class ,IDataStoreEntity
-    {      
+    public abstract class EntityFrameworkRepositoryBase<TEntity, TId> : EntityFrameworkRepositoryBase, IBasicRepository<TEntity, TId> where TEntity : class ,IDataStoreEntity<TId>
+    {
         /// <summary>
         /// member variable for <see cref="Entities"/>
         /// </summary>
@@ -22,12 +22,10 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Entities in data store
         /// </summary>
-        protected virtual IDbSet<TEntity>Entities
+        protected virtual IDbSet<TEntity> Entities
         {
             get
             {
-                if (m_entities == null)
-                    m_entities = m_DbContext.Set<TEntity>();
                 return m_entities;
             }
         }
@@ -36,8 +34,12 @@ namespace Nato.Cms.Data
         /// Constructor
         /// </summary>
         /// <param name="connectionStringName">Name of the connection string in the config file</param>
-        protected EntityFrameworkRepositoryBase(string connectionStringName) : base(connectionStringName) { }
-        
+        protected EntityFrameworkRepositoryBase(string connectionStringName)
+            : base(connectionStringName)
+        {
+            m_entities = m_DbContext.Set<TEntity>();
+        }
+
         /// <summary>
         /// Inserts the supplied entity into the database.
         /// </summary>
@@ -59,7 +61,7 @@ namespace Nato.Cms.Data
         /// </summary>
         /// <param name="entity">Object to insert</param>
         private void Insert(TEntity entity)
-        {       
+        {
             this.Entities.Add(entity);
             this.m_DbContext.SaveChanges();
         }
@@ -72,7 +74,29 @@ namespace Nato.Cms.Data
         /// <returns></returns>
         public virtual IEnumerable<TEntity> Get()
         {
-            return m_entities.ToList();
+            return Entities.ToList();
         }
+
+        /// <summary>
+        /// Returns the entity that matches the supplied Id
+        /// </summary>
+        /// <param name="id">Id of the entity</param>
+        /// <exception cref="EntityNotFoundException">Throw when an entity matching the Id is not found</exception>
+        /// <returns>Retrieved entity</returns>
+        public TEntity Get(TId id)
+        {
+            var entity = Entities.Find(id);
+
+            if (entity == default(TEntity))
+            {
+                var errorMessage = string.Format("Entity of type {0} with id of {1} not found", typeof(TEntity), id);
+                throw new EntityNotFoundException(errorMessage);
+            }
+            else
+            {
+                return entity;
+            }
+        }
+
     }
 }
