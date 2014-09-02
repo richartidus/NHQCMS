@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 
@@ -36,6 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
+            
             var nations = m_repository.Get().Select(nation => new NationViewModel() { Id = nation.Id, Name = nation.Name, Abbreviation = nation.Abbreviation, ShortAbbreviation = nation.ShortAbbreviation }).OrderBy(nation => nation.Name);
             return View("Index", nations);
         }
@@ -55,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
         {
-            ActionResult returnResult = View("new", model);
+            ActionResult returnResult = View(model);
             
             if (ModelState.IsValid)
             {
@@ -64,7 +66,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     m_repository.Save(nation);
-                    returnResult = Index();
+                    returnResult = RedirectToAction("index");
                 }
                 catch (Exception ex)
                 {

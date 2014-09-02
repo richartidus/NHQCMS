@@ -25,14 +25,14 @@
             <li>
                 @Html.LabelFor(nation => nation.ShortAbbreviation)
                 @Html.TextBoxFor(nation => nation.ShortAbbreviation)
-                @Html.ValidationMessageFor(nation => nation.Abbreviation)
+                @Html.ValidationMessageFor(nation => nation.ShortAbbreviation)
             </li>
             <li>
-                <input type="submit" value="Create" formaction="new"/>
-               <input type="submit" value="Cancel" formaction="index" class="cancel"/>
+                <input type="submit" value="Create" formaction="new" />
+                <input type="submit" value="Cancel" formaction="index" class="cancel" />
             </li>
         </ul>
-        
-         @Html.ValidationSummary(true)
+
+        @Html.ValidationSummary(true)
     }
 </div>
