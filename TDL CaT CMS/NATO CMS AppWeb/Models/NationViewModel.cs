@@ -37,9 +37,9 @@ namespace Nato.Cms.App.Web.Models
         /// Short Abbreviation of the nation
         /// </summary>
         [Required]
-        [StringLength(Nation.SHORT_ABBREVIATION_LENGTH,ErrorMessage="Invalid short abbreviation length",MinimumLength=Nation.SHORT_ABBREVIATION_LENGTH)]
-        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Short abbreviation can only contain upper characters from the Latin alphabet")]
         [DisplayName("Short Abbreviation")]
+        [StringLength(Nation.SHORT_ABBREVIATION_LENGTH,ErrorMessage="Invalid short abbreviation length",MinimumLength=Nation.SHORT_ABBREVIATION_LENGTH)]
+        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Short abbreviation can only contain upper characters from the Latin alphabet")]       
         public string ShortAbbreviation { get; set; }
 
     }
