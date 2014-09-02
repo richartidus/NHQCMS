@@ -48,7 +48,7 @@ namespace Nato.Cms.Data
         {
             if (entity.IsFromDataStore())
             {
-                throw new NotSupportedException("Currently cannot update an existing nation");
+                Update(entity);
             }
             else
             {
@@ -57,12 +57,25 @@ namespace Nato.Cms.Data
         }
 
         /// <summary>
+        /// Updates the entity in the database
+        /// </summary>
+        /// <param name="entityToUpdate">Entity to be updated</param>
+        private void Update(TEntity entityToUpdate)
+        {
+            m_entities.Attach(entityToUpdate);
+            var entry = m_DbContext.Entry(entityToUpdate);
+            entry.State = EntityState.Modified;       
+            this.m_DbContext.SaveChanges();
+
+        }
+
+        /// <summary>
         /// Inserts the object into the database
         /// </summary>
-        /// <param name="entity">Object to insert</param>
-        private void Insert(TEntity entity)
+        /// <param name="newEntity">Object to insert</param>
+        private void Insert(TEntity newEntity)
         {
-            this.Entities.Add(entity);
+            this.Entities.Add(newEntity);
             this.m_DbContext.SaveChanges();
         }
 
