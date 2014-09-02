@@ -59,10 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             if (ModelState.IsValid)
             {
-                var nation = new Nation(model.Name);
-                nation.Name = model.Name;
-                nation.Abbreviation = model.Abbreviation;
-                nation.ShortAbbreviation = model.ShortAbbreviation;
+                var nation = ConvertToEntity(model);
 
                 try
                 {
@@ -77,6 +74,66 @@ namespace Nato.Cms.App.Web.Controllers
             return returnResult;
         }
 
-      
+        private static Nation ConvertToEntity(NationViewModel model)
+        {
+            var nation = new Nation(model.Name, model.Id);
+            nation.Abbreviation = model.Abbreviation;
+            nation.ShortAbbreviation = model.ShortAbbreviation;
+            return nation;
+        }
+
+        /// <summary>
+        /// Returns edit view for Nation matching supplied Id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var view = default(ActionResult);           
+            try
+            {
+                var nation = m_repository.Get(id);
+
+                var model = new NationViewModel()
+                {
+                    Id=nation.Id,
+                    Name = nation.Name,
+                    Abbreviation = nation.Abbreviation,
+                    ShortAbbreviation=nation.ShortAbbreviation                  
+                };
+                view = View(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+               return view;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(NationViewModel model)
+        {
+            ActionResult returnView = View(model);
+
+            if(ModelState.IsValid)
+            {
+                var nation = ConvertToEntity(model);
+
+                try
+                {
+
+                    m_repository.Save(nation);
+                    returnView = RedirectToAction("index");
+                }
+                catch(Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
+            return returnView;
+        }
+  
     }
 }

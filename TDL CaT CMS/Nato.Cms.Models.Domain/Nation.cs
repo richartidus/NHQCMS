@@ -152,7 +152,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor for Nation
         /// </summary>
         /// <param name="name">Name of Nation</param>
-        public Nation(string name)
+        public Nation(string name,int id =default(int)):base(id)
         {
             Name = name;
         }

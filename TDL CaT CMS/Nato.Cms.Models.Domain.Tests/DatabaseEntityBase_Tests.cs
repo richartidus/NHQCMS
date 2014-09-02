@@ -17,8 +17,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void IsFromDataStore_Test()
         {
-            var entity = new DatabaseEntityBaseMock();
-            entity.Id = Guid.NewGuid();
+            var entity = new DatabaseEntityBaseMock(Guid.NewGuid());
             Assert.IsTrue(entity.IsFromDataStore());
         }
 
@@ -28,8 +27,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void IsNotFromDataStore_Test()
         {
-            var entity = new DatabaseEntityBaseMock();
-            entity.Id = default(Guid);
+            var entity = new DatabaseEntityBaseMock(default(Guid));
             Assert.IsFalse(entity.IsFromDataStore());
         }
     }

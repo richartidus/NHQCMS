@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain
         public TIdentifier Id
         {
             get;
-            internal set;          
+            private set;          
         }
 
         /// <summary>
@@ -33,5 +33,10 @@ namespace Nato.Cms.Models.Domain
         {
             return !Id.Equals(default(TIdentifier));
         }
+
+        protected DataStoreEntityBase(TIdentifier id = default(TIdentifier))
+        {
+            Id = id;
+        }       
     }
 }
