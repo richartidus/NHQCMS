@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 
@@ -17,36 +18,31 @@ namespace Nato.Cms.App.Web.Controllers
     public class NationController : Controller
     {
         /// <summary>
-        /// private member variable for <see cref="Repository"/> property
+        /// Repository this controller will use
         /// </summary>
-        private NationRepository m_repository = null;
+        private readonly INationRepository m_repository = default(INationRepository);
 
         /// <summary>
-        /// Nation repository controller will use
+        /// Constructor
         /// </summary>
-        private NationRepository Repository
+        /// <param name="repository">Repository to use </param>
+        public NationController(INationRepository repository)
         {
-            get
-            {
-                if (m_repository == null)
-                {
-                    var factory = new EntityFrameworkRepositoryFactory<NationRepository>();
-                    m_repository = factory.CreateRepository("CmsContext");
-                }
-                return m_repository;
-            }
+            m_repository = repository;
         }
-       
+
         /// <summary>
         /// Default action.
         /// </summary>
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            return View();
+            
+            var nations = m_repository.Get().Select(nation => new NationViewModel() { Id = nation.Id, Name = nation.Name, Abbreviation = nation.Abbreviation, ShortAbbreviation = nation.ShortAbbreviation }).OrderBy(nation => nation.Name);
+            return View("Index", nations);
         }
 
-
+        [HttpGet]
         public ActionResult New()
         {
             return View("New", new NationViewModel());
@@ -57,20 +53,89 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Nation model</param>
         /// <returns></returns>
-        public ActionResult Create([Bind(Exclude="Id")]NationViewModel model)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
         {
-            ViewResult returnView = View("new",model);
+            ActionResult returnResult = View(model);
             
+            if (ModelState.IsValid)
+            {
+                var nation = ConvertToEntity(model);
+
+                try
+                {
+                    m_repository.Save(nation);
+                    returnResult = RedirectToAction("index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
+            return returnResult;
+        }
+
+        private static Nation ConvertToEntity(NationViewModel model)
+        {
+            var nation = new Nation(model.Name, model.Id);
+            nation.Abbreviation = model.Abbreviation;
+            nation.ShortAbbreviation = model.ShortAbbreviation;
+            return nation;
+        }
+
+        /// <summary>
+        /// Returns edit view for Nation matching supplied Id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var view = default(ActionResult);           
+            try
+            {
+                var nation = m_repository.Get(id);
+
+                var model = new NationViewModel()
+                {
+                    Id=nation.Id,
+                    Name = nation.Name,
+                    Abbreviation = nation.Abbreviation,
+                    ShortAbbreviation=nation.ShortAbbreviation                  
+                };
+                view = View(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+               return view;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(NationViewModel model)
+        {
+            ActionResult returnView = View(model);
+
             if(ModelState.IsValid)
             {
-                var nation = new Nation(model.Name);
-                nation.Name = model.Name;
-                nation.Abbreviation = model.Abbreviation;
-                nation.ShortAbbreviation = model.ShortAbbreviation;
-                Repository.Save(nation);
-                returnView = View("index");
-            }           
+                var nation = ConvertToEntity(model);
+
+                try
+                {
+
+                    m_repository.Save(nation);
+                    returnView = RedirectToAction("index");
+                }
+                catch(Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
             return returnView;
         }
-	}
+  
+    }
 }

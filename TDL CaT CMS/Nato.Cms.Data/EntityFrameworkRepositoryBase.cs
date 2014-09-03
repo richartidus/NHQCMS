@@ -11,7 +11,7 @@ namespace Nato.Cms.Data
     /// </summary>
     public abstract class EntityFrameworkRepositoryBase:IBasicRepository
     {
-
+        
         /// <summary>
         /// Context to the database
         /// </summary>
@@ -22,14 +22,15 @@ namespace Nato.Cms.Data
         }
 
         /// <summary>
-        /// 
+        /// Context to be used by the repository
         /// </summary>
-        /// <param name="context"></param>
-        internal void SetDbContext(CmsDbContext context)
-        {           
-            m_DbContext = context;
+        /// <param name="connectionStringName">Name of the connection the config file</param>
+        protected EntityFrameworkRepositoryBase(string connectionStringName)
+        {
+            var factory = new CmsDbContextFactory();
+            m_DbContext = factory.Create(connectionStringName);
         }
-        
+
         /// <summary>
         /// Whether object has been disposed
         /// </summary>
@@ -55,6 +56,7 @@ namespace Nato.Cms.Data
                 if (disposing)
                 {
                     //managed resources
+                    m_DbContext.Dispose();
                 }
                 //unmanaged resources
             }

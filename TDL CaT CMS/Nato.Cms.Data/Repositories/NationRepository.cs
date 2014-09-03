@@ -12,7 +12,18 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for Nation Entity
     /// </summary>
-    public class NationRepository:EntityFrameworkRepositoryBase<Nation>
+    public class NationRepository:EntityFrameworkRepositoryBase<Nation,int>,INationRepository
     {
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="connectionStringName">Name of the connection string in the config file</param>
+        public NationRepository(string connectionStringName):base(connectionStringName)
+        {
+
+        }
+
+
     }
 }

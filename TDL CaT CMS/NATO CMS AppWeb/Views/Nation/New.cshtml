@@ -1,7 +1,3 @@
-@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-}
-
 @model Nato.Cms.App.Web.Models.NationViewModel
 
 @{
@@ -15,7 +11,7 @@
     {
         @Html.AntiForgeryToken()
 
-        <ol>
+        <ul>
             <li>
                 @Html.LabelFor(nation => nation.Name)
                 @Html.TextBoxFor(nation => nation.Name)
@@ -29,15 +25,14 @@
             <li>
                 @Html.LabelFor(nation => nation.ShortAbbreviation)
                 @Html.TextBoxFor(nation => nation.ShortAbbreviation)
-                @Html.ValidationMessageFor(nation => nation.Abbreviation)
+                @Html.ValidationMessageFor(nation => nation.ShortAbbreviation)
             </li>
             <li>
-                <input type="submit" value="Create" formaction="create"/>
-               <input type="submit" value="Cancel" formaction="index" class="cancel"/>
+                <input type="submit" value="Create" formaction="new" />
+                <input type="submit" value="Cancel" formaction="index" class="cancel" />
             </li>
-            <li>
-                @Html.ValidationSummary(true)
-            </li>
-        </ol>
+        </ul>
+
+        @Html.ValidationSummary(true)
     }
 </div>

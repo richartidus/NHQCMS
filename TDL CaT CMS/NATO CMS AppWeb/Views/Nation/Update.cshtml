@@ -1,0 +1,40 @@
+@model Nato.Cms.App.Web.Models.NationViewModel
+
+@{
+    ViewBag.Title = "Update Nation";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+          
+        <ul>
+            <li>
+                @Html.LabelFor(nation => nation.Name)
+                @Html.TextBoxFor(nation => nation.Name)
+                @Html.ValidationMessageFor(nation => nation.Name)
+            </li>
+            <li>
+                @Html.LabelFor(nation => nation.Abbreviation)
+                @Html.TextBoxFor(nation => nation.Abbreviation)
+                @Html.ValidationMessageFor(nation => nation.Abbreviation)
+            </li>
+            <li>
+                @Html.LabelFor(nation => nation.ShortAbbreviation)
+                @Html.TextBoxFor(nation => nation.ShortAbbreviation)
+                @Html.ValidationMessageFor(nation => nation.ShortAbbreviation)
+            </li>
+            <li>
+                <input type="submit" value="Update" formaction="update" />
+                @Html.ActionLink("Cancel", "index")
+            </li>
+        </ul>
+
+        @Html.ValidationSummary(true)
+    }
+</div>
+
+

@@ -1,3 +1,4 @@
+using Nato.Cms.Data.ModelMapping;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
@@ -26,11 +27,7 @@ namespace Nato.Cms.Data
         /// <param name="modelBuilder">Model Builder</param>
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Nation>()
-                .ToTable("Nation")
-                .HasKey(nation => nation.Id); 
-
-           
+            modelBuilder.Configurations.Add(new NationMap());                        
         }
     }
 }
