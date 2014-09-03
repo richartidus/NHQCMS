@@ -50,7 +50,24 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="NLogWrapper_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="NLog.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="NLog.xsd">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
