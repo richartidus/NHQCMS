@@ -12,16 +12,6 @@ namespace Nato.Cms.Common.Tests
     [TestClass]
     public class NLogProxy_Tests
     {
-        
-        /// <summary>
-        /// Ensure that the logger does not throw an exception
-        /// </summary>
-        [TestMethod]
-        public void NullLogEntryLoggerFailsSilently_Test()
-        {
-            //var logger = new NLogProxy("Test");
-            //logger.Log(null);
-        }
 
         /// <summary>
         /// Ensure a null logger on constructor fails silently

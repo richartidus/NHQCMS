@@ -40,33 +40,21 @@ namespace Nato.Cms.Common.Logging
                 switch (logEntry.Type)
                 {
                     case (LogEntryType.Debug):
-                        m_logger.Debug(GenerateMessageFromEntry(logEntry), logEntry.Exception);
+                        m_logger.Debug(logEntry.Message, logEntry.Exception);
                         break;
                     case (LogEntryType.Error):
-                        m_logger.Error(GenerateMessageFromEntry(logEntry), logEntry.Exception);
+                        m_logger.Error(logEntry.Message, logEntry.Exception);
                         break;
                     case (LogEntryType.Information):
-                        m_logger.Info(GenerateMessageFromEntry(logEntry), logEntry.Exception);
+                        m_logger.Info(logEntry.Message, logEntry.Exception);
                         break;
                     case (LogEntryType.Warning):
-                        m_logger.Warn(GenerateMessageFromEntry(logEntry), logEntry.Exception);
+                        m_logger.Warn(logEntry.Message, logEntry.Exception);
                         break;
                 }
             }
             catch (Exception)
             {}
         }
-
-        /// <summary>
-        /// Generates the string for Nlog from the log entry
-        /// </summary>
-        /// <param name="logEntry">Log entry to add</param>
-        /// <returns></returns>
-        private string GenerateMessageFromEntry(LogEntry logEntry)
-        {
-            return string.Format("Module: {0} Message: {1}",logEntry.Module,logEntry.Message);           
-        }
-
-     
     }
 }

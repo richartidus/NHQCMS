@@ -11,10 +11,6 @@ namespace Nato.Cms.Common.Logging
     /// </summary>
     public class LogEntry
     {
-        /// <summary>
-        /// Name of the module that created the log message
-        /// </summary>
-        public string Module { get; set; }
 
         /// <summary>
         /// Log entry message
