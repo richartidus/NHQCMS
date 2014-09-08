@@ -1,0 +1,214 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain.Tests
+{
+    /// <summary>
+    /// Unit tests for the group class
+    /// </summary>
+    [TestClass]
+    public class Group_Tests
+    {
+
+        /// <summary>
+        /// Ensure the parent of a group can be changed
+        /// </summary>
+        [TestMethod]
+        public void ChangeParentOfGroup_Test()
+        {
+            var parent = new Group() { Name = "Cap 1" };
+            var child = new Group() { Name = "TDL CaT" };
+            
+            child.ChangeParent(parent);
+
+            Assert.AreEqual(parent, child.Parent);            
+        }
+
+        /// <summary>
+        /// Ensure that the parent of group can be set to itself
+        /// </summary>
+        [TestMethod]
+        public void EnsureParentCannotBeSelf_Test()
+        {
+            var group = new Group() { Name = "TDL CaT" };
+
+            try
+            {
+                group.ChangeParent(group);
+                Assert.Fail();
+            }
+            catch(ArgumentException)
+            {
+                //ensure no action has occured
+                Assert.AreNotEqual(group, group.Parent);
+            }            
+        }
+
+        /// <summary>
+        /// Ensure that the old parent of a child is updated when parent set to null
+        /// </summary>
+        [TestMethod]
+        public void EnsureOldParentUpdatedOnChildParentSetToNull_Test()
+        {
+            var parent = new Group() { Name = "Cap 1" };
+            var child = new Group() { Name = "TDL CaT" };
+            parent.AddChild(child);
+
+            child.ChangeParent(null);
+            Assert.IsFalse(parent.Children.Contains(child));
+
+        }
+
+
+        /// <summary>
+        /// Simple test to ensure child can be added to a group
+        /// </summary>
+        [TestMethod]
+        public void AddChildToParent_Test()
+        {
+            var parent = new Group() { Name = "Cap 1" };
+            var child = new Group() { Name = "TDL CaT" };
+
+            parent.AddChild(child);
+
+            Assert.IsTrue(parent.Children.Contains(child));
+            Assert.AreEqual(parent, child.Parent);
+        }
+
+        /// <summary>
+        /// Ensure a value of null cannot be added as a child to a group
+        /// </summary>
+        [TestMethod]
+        public void EnsureNullChildFails_Test()
+        {
+            var parent = new Group() { Name = "CaP 1" };
+
+            try
+            {
+                parent.AddChild(null);
+                Assert.Fail();
+            }
+            catch(ArgumentNullException)
+            {
+
+            }
+        }
+
+        /// <summary>
+        /// Ensure that attempts to create a recursive heirarchy fails when setting a parent of an ancestor to be that of a decendant
+        /// </summary>
+        [TestMethod]
+        public void EnsureRecursiveHeirarchyFailsOnParentSet_Test()
+        {
+            var levelOne = new Group() { Name = "CaP 1" };
+            var levelTwo = new Group() { Name = "TDL CaT" };
+            var levelThree = new Group() { Name = "Xml Workshop" };
+
+            levelOne.AddChild(levelTwo);
+            levelTwo.AddChild(levelThree);
+
+            try
+            {
+                levelOne.ChangeParent(levelThree);
+                Assert.Fail();
+            }
+            catch(CyclicHeirarchyException)
+            {
+                //Ensure heirarchy hasn't been modified
+                Assert.AreNotEqual(levelThree, levelOne.Parent);
+                Assert.IsFalse(levelThree.Children.Contains(levelOne));
+            }
+        }
+
+        /// <summary>
+        /// Ensure that attempts to create a recursive heirarchy fails when 
+        /// </summary>
+        [TestMethod]
+        public void EnsureRecursiveHeirarchFailsOnAddingChild_Test()
+        {
+            var levelOne = new Group() { Name = "CaP 1" };
+            var levelTwo = new Group() { Name = "TDL CaT" };
+            var levelThree = new Group() { Name = "Xml Workshop" };
+
+            levelOne.AddChild(levelTwo);
+            levelTwo.AddChild(levelThree);
+
+            try
+            {
+                levelThree.AddChild(levelOne);
+                Assert.Fail();
+            }
+            catch (CyclicHeirarchyException)
+            {
+                Assert.AreNotEqual(levelThree, levelOne.Parent);
+                Assert.IsFalse(levelThree.Children.Contains(levelOne));
+            }
+
+        }
+
+        /// <summary>
+        /// Ensure an exception is thrown if an attempt to remove a child that doesn't exist in the parent is made
+        /// </summary>
+        [TestMethod]
+        public void RemoveChildNotInParentFails_Test()
+        {
+            var capOne = new Group() { Name = "CaP 1" };
+            var tdlCat = new Group() { Name = "TDL CaT" };
+
+            try
+            {
+                capOne.RemoveChild(tdlCat);
+                Assert.Fail();
+            }
+            catch(ArgumentException)
+            {
+
+            }
+        }
+
+        /// <summary>
+        /// Ensure a child can be removed from a group
+        /// </summary>
+        [TestMethod]
+        public void RemoveChild_Test()
+        {
+            var capOne = new Group() { Name = "CaP 1" };
+            var tdlCat = new Group() { Name = "TDL CaT" };
+            capOne.AddChild(tdlCat);
+
+            capOne.RemoveChild(tdlCat);
+
+            Assert.AreEqual(null, tdlCat.Parent);
+            Assert.IsFalse(capOne.Children.Contains(tdlCat));
+        }
+
+        /// <summary>
+        /// Ensure that when moving one container to another that the heirarchy is correct
+        /// </summary>
+        [TestMethod]
+        public void EnsureHeirarchyValidAfterGroupMove_Test()
+        {
+            var capOne = new Group() { Name = "CaP 1" };
+            var tdlCat = new Group() { Name = "TDL CaT" };
+            var fftCat = new Group() { Name = "FFT CaT" };
+            var xmlWorkshop = new Group() { Name = "Xml Workshop" };
+
+            capOne.AddChild(tdlCat);
+            capOne.AddChild(fftCat);
+            fftCat.AddChild(xmlWorkshop);
+            tdlCat.AddChild(xmlWorkshop);
+
+            Assert.IsFalse(fftCat.Children.Contains(xmlWorkshop));
+            Assert.IsTrue(tdlCat.Children.Contains(xmlWorkshop));
+            Assert.AreEqual(tdlCat, xmlWorkshop.Parent);
+
+        }
+
+       
+
+    }
+}

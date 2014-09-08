@@ -1,0 +1,139 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a group within the C3 board structure
+    /// </summary>
+    public class Group : DataStoreEntityBase<int>
+    {
+        /// <summary>
+        /// Member varible for this group
+        /// </summary>
+        private Group m_Parent = default(Group);
+
+        private ICollection<Group> m_children = new Collection<Group>();
+
+        /// <summary>
+        /// Name of the group
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Group that this group is a part of
+        /// </summary>
+        public Group Parent
+        {
+            get
+            {
+                return m_Parent;
+            }
+        }
+
+        /// <summary>
+        /// List of groups that this group is a parent to
+        /// </summary>
+        public virtual IEnumerable<Group> Children
+        {
+            get
+            {
+                return m_children;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parent"></param>
+        public void ChangeParent(Group parent)
+        {
+            if (parent == this)
+                throw new ArgumentException("Cannot parent to self", "parent");
+            else if (parent != null)
+            {
+                var seenContainers = new List<Group>();
+                seenContainers.Add(this);
+                parent.RecursiveParentageCheck(seenContainers);
+            }
+
+
+            var oldParent = this.Parent;
+            m_Parent = parent;
+
+            if(oldParent!=null)
+            {
+                oldParent.RemoveChild(this);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the heirarchy of containers is not recursive 
+        /// </summary>
+        public void RecursiveParentageCheck(ICollection<Group> seenGroups)
+        {
+            //Should not have already seen this group
+            if (seenGroups.Contains(this))
+                throw new CyclicHeirarchyException();
+
+            //Reached the root on null
+            if (this.Parent == null)
+                return;
+
+            //add this group to seen groups and continue heirarchy traversal
+            seenGroups.Add(this);
+            this.Parent.RecursiveParentageCheck(seenGroups);
+        }
+
+
+        /// <summary>
+        /// Adds a child group to this group
+        /// </summary>
+        /// <param name="child">Child to add</param>
+        public void AddChild(Group child)
+        {
+            if (child == null)
+                throw new ArgumentNullException("child");
+
+            if (this.Parent != null)
+            {
+                var seenContainers = new List<Group>();
+                seenContainers.Add(child);
+                Parent.RecursiveParentageCheck(seenContainers);
+            }
+
+            if (child.Parent != null)
+            {
+                child.Parent.RemoveChild(child);
+            }
+          
+            m_children.Add(child);
+            child.ChangeParent(this);
+           
+        }
+
+        /// <summary>
+        /// Removes a child from the group
+        /// </summary>
+        /// <param name="child"></param>
+        public void RemoveChild(Group child)
+        {
+            if (child == null)
+            {
+                throw new ArgumentException("Child cannot be null", "child");
+            }
+            else if (!Children.Contains(child))
+            {
+                throw new ArgumentException("Group does not contain this child", "child");
+            }
+           
+            child.ChangeParent(null);
+            m_children.Remove(child);
+        }
+
+    }
+}
