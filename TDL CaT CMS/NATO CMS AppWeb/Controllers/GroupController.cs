@@ -9,6 +9,12 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class GroupController : Controller
     {
+        
+        
+        
+        
+        
+        
         /// <summary>
         /// Returns the index view for the groups
         /// </summary>

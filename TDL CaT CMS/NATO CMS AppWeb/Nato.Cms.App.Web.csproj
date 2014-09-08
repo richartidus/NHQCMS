@@ -208,7 +208,6 @@
     <Content Include="Views\Administrator\Index.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
     <Content Include="Views\Group\Index.cshtml" />
-    <Content Include="Views\Administrator\Create.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
