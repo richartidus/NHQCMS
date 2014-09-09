@@ -41,6 +41,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor for Membership
         /// </summary>
         /// <param name="name">Name of Membership</param>
+        /// <param name="id">Database ID of Membership</param>
         public Membership(string name, int id = default(int)) : base(id)
         {
             Name = name;

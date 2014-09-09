@@ -19,6 +19,12 @@ namespace Nato.Cms.Data
         void Save(TEntity entity);
 
         /// <summary>
+        /// Deletes the entity from the repository
+        /// </summary>
+        /// <param name="id">ID of entity to delete</param>
+        void Delete(TId id);
+
+        /// <summary>
         /// Returns all entities in the data store
         /// </summary>
         /// <returns>List of entities</returns>

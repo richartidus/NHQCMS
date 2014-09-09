@@ -10,7 +10,7 @@
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
-          
+        @Html.HiddenFor(nation => nation.Id)
         <ul>
             <li>
                 @Html.LabelFor(nation => nation.Name)
