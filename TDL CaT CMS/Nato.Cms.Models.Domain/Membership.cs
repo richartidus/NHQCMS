@@ -31,5 +31,19 @@ namespace Nato.Cms.Models.Domain
                 m_Name = value;
             }
         }
+
+        /// <summary>
+        /// Hidden private constructor used for loading from EF
+        /// </summary>
+        private Membership() { }
+
+        /// <summary>
+        /// Constructor for Membership
+        /// </summary>
+        /// <param name="name">Name of Membership</param>
+        public Membership(string name, int id = default(int)) : base(id)
+        {
+            Name = name;
+        }
     }
 }
