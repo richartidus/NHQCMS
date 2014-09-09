@@ -155,6 +155,7 @@
     </Compile>
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
+    <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SharePointContext.cs" />
