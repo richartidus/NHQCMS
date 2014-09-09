@@ -27,7 +27,8 @@ namespace Nato.Cms.Data
         /// <param name="modelBuilder">Model Builder</param>
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
-            modelBuilder.Configurations.Add(new NationMap());                        
+            modelBuilder.Configurations.Add(new NationMap());
+            modelBuilder.Configurations.Add(new MembershipMap());
         }
     }
 }

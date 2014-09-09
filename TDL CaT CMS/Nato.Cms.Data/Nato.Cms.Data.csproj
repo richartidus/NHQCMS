@@ -61,7 +61,12 @@
     <Compile Include="Migrations\201408221548028_AddNationContraints.Designer.cs">
       <DependentUpon>201408221548028_AddNationContraints.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201409091046067_AddMembership.cs" />
+    <Compile Include="Migrations\201409091046067_AddMembership.Designer.cs">
+      <DependentUpon>201409091046067_AddMembership.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\MembershipMap.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
@@ -83,6 +88,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201408221548028_AddNationContraints.resx">
       <DependentUpon>201408221548028_AddNationContraints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409091046067_AddMembership.resx">
+      <DependentUpon>201409091046067_AddMembership.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
