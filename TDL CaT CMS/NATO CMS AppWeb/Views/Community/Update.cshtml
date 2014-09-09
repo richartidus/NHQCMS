@@ -1,18 +1,20 @@
-@model Nato.Cms.Models.Domain.Membership
+@model Nato.Cms.Models.Domain.Community
 
 @{
-    ViewBag.Title = "New";
+    ViewBag.Title = "Update";
 }
 
-<h2>New</h2>
+<h2>Update</h2>
 
 
-@using (Html.BeginForm()) 
+@using (Html.BeginForm())
 {
     @Html.AntiForgeryToken()
     
+    @Html.HiddenFor(model => model.Id)
+    
     <div class="form-horizontal">
-        <h4>Membership</h4>
+        <h4>Community</h4>
         <hr />
         @Html.ValidationSummary(true)
 
@@ -26,7 +28,7 @@
 
         <div class="form-group">
             <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Create" class="btn btn-default" />
+                <input type="submit" value="Save" class="btn btn-default" />
             </div>
         </div>
     </div>

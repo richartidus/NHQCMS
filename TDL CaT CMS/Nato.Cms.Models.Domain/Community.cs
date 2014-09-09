@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Represents a membership within the Domain model
+    /// Represents a community within the Domain model
     /// </summary>
-    public class Membership : DataStoreEntityBase<int>
+    public class Community : DataStoreEntityBase<int>
     {
         /// <summary>
         /// Member variable for <see cref="Name"/> property
@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain
         private string m_Name = string.Empty;
 
         /// <summary>
-        /// The name of the membership
+        /// The name of the community
         /// </summary>
         public string Name
         {
@@ -35,14 +35,14 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Hidden private constructor used for loading from EF
         /// </summary>
-        private Membership() { }
+        private Community() { }
 
         /// <summary>
-        /// Constructor for Membership
+        /// Constructor for Community
         /// </summary>
-        /// <param name="name">Name of Membership</param>
-        /// <param name="id">Database ID of Membership</param>
-        public Membership(string name, int id = default(int)) : base(id)
+        /// <param name="name">Name of Community</param>
+        /// <param name="id">Database ID of Community</param>
+        public Community(string name, int id = default(int)) : base(id)
         {
             Name = name;
         }

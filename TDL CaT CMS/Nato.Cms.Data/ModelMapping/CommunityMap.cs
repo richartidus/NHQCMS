@@ -11,16 +11,16 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Data.ModelMapping
 {
     /// <summary>
-    /// Contains mapping information between the database and the Membership model
+    /// Contains mapping information between the database and the Community model
     /// </summary>
-    class MembershipMap : EntityTypeConfiguration<Membership>
+    class CommunityMap : EntityTypeConfiguration<Community>
     {
-        public MembershipMap()
+        public CommunityMap()
         {
-            this.ToTable("Membership");
-            this.HasKey(membership => membership.Id);
+            this.ToTable("Community");
+            this.HasKey(community => community.Id);
 
-            this.Property(membership => membership.Name)
+            this.Property(community => community.Name)
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(60);

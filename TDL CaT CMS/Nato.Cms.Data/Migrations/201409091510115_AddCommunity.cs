@@ -3,12 +3,12 @@ namespace Nato.Cms.Data.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class AddMembership : DbMigration
+    public partial class AddCommunity : DbMigration
     {
         public override void Up()
         {
             CreateTable(
-                "dbo.Membership",
+                "dbo.Community",
                 c => new
                     {
                         Id = c.Int(nullable: false, identity: true),
@@ -21,8 +21,8 @@ namespace Nato.Cms.Data.Migrations
         
         public override void Down()
         {
-            DropIndex("dbo.Membership", "unique_Name");
-            DropTable("dbo.Membership");
+            DropIndex("dbo.Community", "unique_Name");
+            DropTable("dbo.Community");
         }
     }
 }

@@ -7,11 +7,11 @@ using System.Web;
 
 namespace Nato.Cms.App.Web.Ninject
 {
-    public class MembershipRepositoryDependancyResolver : NinjectModule
+    public class CommunityRepositoryDependancyResolver : NinjectModule
     {
         public override void Load()
         {
-            Bind<IMembershipRepository>().To<MembershipRepository>().WithConstructorArgument("CmsContext");
+            Bind<ICommunityRepository>().To<CommunityRepository>().WithConstructorArgument("CmsContext");
         }
     }
 }

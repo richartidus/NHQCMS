@@ -12,20 +12,20 @@ using System.Web.Mvc;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller for Membership actions
+    /// Controller for Community actions
     /// </summary>
-    public class MembershipController : Controller
+    public class CommunityController : Controller
     {
         /// <summary>
         /// Repository for the controller
         /// </summary>
-        private readonly IMembershipRepository m_repository = default(IMembershipRepository);
+        private readonly ICommunityRepository m_repository = default(ICommunityRepository);
 
         /// <summary>
         /// Create the controller with the passed repository
         /// </summary>
         /// <param name="repository">The repository to use</param>
-        public MembershipController(IMembershipRepository repository)
+        public CommunityController(ICommunityRepository repository)
         {
             m_repository = repository;
         }
@@ -33,29 +33,29 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Default action
         /// </summary>
-        /// <returns>View with all memberships listed</returns>
+        /// <returns>View with all communities listed</returns>
         public ActionResult Index()
         {
             return View(m_repository.Get());
         }
 
         /// <summary>
-        /// Get the new membership view
+        /// Get the new community view
         /// </summary>
-        /// <returns>View with form to create a new membership</returns>
+        /// <returns>View with form to create a new community</returns>
         public ActionResult New()
         {
             return View();
         }
 
         /// <summary>
-        /// Create a new membership using POST data
+        /// Create a new community using POST data
         /// </summary>
         /// <param name="model">Model the form will bind to</param>
         /// <returns>The same form if model is invalid or redirect to index</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]MembershipViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")]CommunityViewModel model)
         {
             ActionResult returnResult = View(model);
 
@@ -63,8 +63,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var membership = ConvertToEntity(model);
-                    m_repository.Save(membership);
+                    var community = ConvertToEntity(model);
+                    m_repository.Save(community);
 
                     returnResult = RedirectToAction("index");
                 }
@@ -78,15 +78,15 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         //
-        // GET: /Membership/Update/5
+        // GET: /Community/Update/5
         public ActionResult Update(int id)
         {
             var view = default(ActionResult);
 
             try
             {
-                var membership = m_repository.Get(id);
-                view = View(membership);
+                var community = m_repository.Get(id);
+                view = View(community);
             }
             catch (EntityNotFoundException)
             {
@@ -97,10 +97,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         //
-        // POST: /Membership/Update/5
+        // POST: /Community/Update/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(MembershipViewModel model)
+        public ActionResult Update(CommunityViewModel model)
         {
             ActionResult returnView = View(model);
 
@@ -108,9 +108,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var membership = ConvertToEntity(model);
+                    var community = ConvertToEntity(model);
 
-                    m_repository.Save(membership);
+                    m_repository.Save(community);
                     returnView = RedirectToAction("index");
                 }
                 catch (Exception ex)
@@ -123,7 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         //
-        // GET: /Membership/Delete/5
+        // GET: /Community/Delete/5
         [HttpGet]
         public ActionResult Delete(int id)
         {
@@ -131,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         //
-        // POST: /Membership/Delete/5
+        // POST: /Community/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Delete(int id, FormCollection collection)
@@ -147,11 +147,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-        private static Membership ConvertToEntity(MembershipViewModel model)
+        private static Community ConvertToEntity(CommunityViewModel model)
         {
-            var membership = new Membership(model.Name, model.Id);
+            var community = new Community(model.Name, model.Id);
 
-            return membership;
+            return community;
         }
     }
 }

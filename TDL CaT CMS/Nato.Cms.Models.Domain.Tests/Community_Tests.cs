@@ -4,32 +4,32 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Nato.Cms.Models.Domain.Tests
 {
     /// <summary>
-    /// Unit tests for the Membership model
+    /// Unit tests for the Community model
     /// </summary>
     [TestClass]
-    public class Membership_Tests
+    public class Community_Tests
     {
         /// <summary>
-        /// Ensure that Membership is constructed with name
+        /// Ensure that Community is constructed with name
         /// </summary>
         [TestMethod]
-        public void MembershipConstructorTest()
+        public void CommunityConstructorTest()
         {
-            var membershipName = "PfP";
+            var communityName = "PfP";
 
-            var membership = new Membership(membershipName);
-            Assert.AreEqual(membershipName, membership.Name);
+            var community = new Community(communityName);
+            Assert.AreEqual(communityName, community.Name);
         }
 
         /// <summary>
-        /// Make sure valid names are set on memberships
+        /// Make sure valid names are set on communities
         /// </summary>
         [TestMethod]
-        public void SetMembershipName_Test()
+        public void SetCommunityName_Test()
         {
-            var membershipNames = new string[] { "EAPC", "PfP" };
-            var membership = new Membership("Test");
-            TestHelpers.AssignValidValuesToProperty_TestHelper(membership, membershipNames, x => x.Name);
+            var communityNames = new string[] { "EAPC", "PfP" };
+            var community = new Community("Test");
+            TestHelpers.AssignValidValuesToProperty_TestHelper(community, communityNames, x => x.Name);
         }
 
         /// <summary>
@@ -49,8 +49,8 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var testValue in testValues)
             {
-                var membership = new Membership(testValue);
-                Assert.AreEqual(expectedValue, membership.Name);
+                var community = new Community(testValue);
+                Assert.AreEqual(expectedValue, community.Name);
             }
         }
     }
