@@ -17,6 +17,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         private Group m_Parent = default(Group);
 
+        /// <summary>
+        /// Collection of Children for this group
+        /// </summary>
         private ICollection<Group> m_children = new Collection<Group>();
 
         /// <summary>
@@ -27,7 +30,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Group that this group is a part of
         /// </summary>
-        public Group Parent
+        public virtual Group Parent
         {
             get
             {
@@ -38,13 +41,22 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// List of groups that this group is a parent to
         /// </summary>
-        public virtual IEnumerable<Group> Children
+        public virtual ICollection<Group> Children
         {
             get
             {
                 return m_children;
             }
         }
+
+        /// <summary>
+        /// Default constructor
+        /// </summary>
+        public Group()
+        {
+            m_children = new Collection<Group>();
+        }
+
 
         /// <summary>
         /// 
