@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Repository for the controller
         /// </summary>
         IGroupRepository m_Repository = default(IGroupRepository);
-        
+
         /// <summary>
         /// Group controller constructor
         /// </summary>
@@ -36,8 +36,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var groups = m_Repository.Get()
-                .Select(group=>ConvertToViewModel(group));
-            return View("Index",groups);
+                .Select(group => ConvertToViewModel(group));
+            return View("Index", groups);
         }
 
         /// <summary>
@@ -47,16 +47,18 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New",new GroupViewModel());
+            var availableParents = m_Repository.Get().Select(group => ConvertToViewModel(group));
+            ViewBag.ParentSelection = availableParents;
+            return View("New", new GroupViewModel());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude ="Id")]GroupViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
         {
             ActionResult returnResult = View(model);
-            
-            if(ModelState.IsValid)
+
+            if (ModelState.IsValid)
             {
                 var group = ConvertToDomainModel(model);
 
@@ -65,11 +67,15 @@ namespace Nato.Cms.App.Web.Controllers
                     m_Repository.Save(group);
                     returnResult = RedirectToAction("Index");
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
                 }
-
+            }
+            else
+            {
+                var availableParents = m_Repository.Get().Select(group => ConvertToViewModel(group));
+                ViewBag.ParentSelection = availableParents;
             }
             return returnResult;
         }
@@ -81,20 +87,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private GroupViewModel ConvertToViewModel(Group group)
         {
-            GroupViewModel viewGroup = null;
-            
-            if (group != null)
-            {
-                    viewGroup = new GroupViewModel()
-                    {
-                        Id = group.Id,
-                        Name = group.Name,
-                        Parent = ConvertToViewModel(group.Parent),
-                        Children = group.Children.Select(child => ConvertToViewModel(child))
-                    };
-            }
-            return viewGroup;
 
+            var viewGroup = new GroupViewModel()
+            {
+                Id = group.Id,
+                Name = group.Name,
+                ParentId = group.Parent!=null?(int?)group.Parent.Id:null
+            };
+            return viewGroup;
         }
 
         /// <summary>
@@ -106,10 +106,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = new Group()
             {
-              Name = viewModel.Name  
+                Name = viewModel.Name,
             };
+
+            if (viewModel.ParentId != null)
+            {
+                group.ChangeParent(m_Repository.Get(viewModel.ParentId.Value));
+            }
             return group;
         }
 
-	}
+    }
 }

@@ -36,6 +36,11 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_Parent;
             }
+
+            private set
+            {
+                m_Parent = value;
+            }
         }
 
         /// <summary>

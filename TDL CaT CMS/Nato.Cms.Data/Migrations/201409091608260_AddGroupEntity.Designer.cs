@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class AddGroup : IMigrationMetadata
+    public sealed partial class AddGroupEntity : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddGroup));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddGroupEntity));
         
         string IMigrationMetadata.Id
         {
-            get { return "201409081640100_AddGroup"; }
+            get { return "201409091608260_AddGroupEntity"; }
         }
         
         string IMigrationMetadata.Source

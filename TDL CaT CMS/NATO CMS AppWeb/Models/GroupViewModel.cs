@@ -23,11 +23,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Parent of the group
         /// </summary>
-        public GroupViewModel Parent { get; set; }
-
-        /// <summary>
-        /// Children of the group
-        /// </summary>
-        public IEnumerable<GroupViewModel> Children { get; set; }
+        public int? ParentId { get; set; }
     }
 }

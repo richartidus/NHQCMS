@@ -25,8 +25,10 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
                 .HasMaxLength(200);
 
-            this.HasMany(group => group.Children)
-                .WithOptional(group=>group.Parent);
+            this.HasOptional(group => group.Parent)
+                .WithMany();
+
+            this.Ignore(group => group.Children);
         }
     }
 }

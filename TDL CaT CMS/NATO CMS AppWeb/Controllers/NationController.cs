@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
 
-                    m_repository.Save(nation);
+                    //m_repository.Save(nation);
                     returnView = RedirectToAction("index");
                 }
                 catch(Exception ex)
