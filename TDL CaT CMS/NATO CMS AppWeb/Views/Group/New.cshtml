@@ -23,7 +23,7 @@
             </div>
             <div class="col-md-10">
                 @Html.LabelFor(model=>model.ParentId)
-                @Html.DropDownListFor(model=>model.ParentId,new SelectList(ViewBag.ParentSelection,"Id","Name"))
+                @Html.DropDownListFor(model=>model.ParentId,new SelectList(ViewBag.ParentSelection,"Id","Name"),string.Empty)
                 @Html.ValidationMessageFor(model => model.ParentId)
             </div>
         </div>
