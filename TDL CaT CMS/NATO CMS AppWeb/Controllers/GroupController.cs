@@ -5,6 +5,7 @@ using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 
@@ -47,11 +48,24 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var availableParents = m_Repository.Get().Select(group => ConvertToViewModel(group));
-            ViewBag.ParentSelection = availableParents;
+            AddAvailableParentsToViewBag();
             return View("New", new GroupViewModel());
         }
 
+        /// <summary>
+        /// Adds parents available for selection to the view bag 
+        /// </summary>
+        private void AddAvailableParentsToViewBag()
+        {
+            var availableParents = m_Repository.Get().Select(group => ConvertToViewModel(group));
+            ViewBag.ParentSelection = availableParents;
+        }
+
+        /// <summary>
+        /// Creates a new group based on model
+        /// </summary>
+        /// <param name="model">Model to create</param>
+        /// <returns>View</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
@@ -74,10 +88,58 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var availableParents = m_Repository.Get().Select(group => ConvertToViewModel(group));
-                ViewBag.ParentSelection = availableParents;
+                AddAvailableParentsToViewBag();
             }
             return returnResult;
+        }
+
+        /// <summary>
+        /// Returns a view for updating the model
+        /// </summary>
+        /// <param name="id">Id of entity to update</param>
+        /// <returns>View to update the model with</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var view = default(ActionResult);
+            
+            try
+            {
+                var group = m_Repository.Get(id);
+                var viewModel = ConvertToViewModel(group);
+                AddAvailableParentsToViewBag();
+                view = View("Update", viewModel);
+            }
+            catch(Exception)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            return view;
+        }
+
+        /// <summary>
+        /// Updates the model in the database
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns>View depends on success</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(GroupViewModel model)
+        {
+            ActionResult view = View(model);
+
+            try
+            {
+                var group = ConvertToDomainModel(model);
+                m_Repository.Save(group);
+                view = RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty,ex.Message);
+                AddAvailableParentsToViewBag();
+            }
+            return view;
         }
 
         /// <summary>
@@ -104,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Convert domain object</returns>
         private Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-            var group = new Group()
+            var group = new Group(viewModel.Id)
             {
                 Name = viewModel.Name,
             };

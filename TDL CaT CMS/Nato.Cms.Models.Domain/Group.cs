@@ -57,10 +57,15 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Default constructor
         /// </summary>
-        public Group()
+        public Group():this(default(int))
         {
-            m_children = new Collection<Group>();
         }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="Id">Id of the object</param>
+        public Group(int id) : base(id) { }
 
 
         /// <summary>
@@ -69,8 +74,8 @@ namespace Nato.Cms.Models.Domain
         /// <param name="parent"></param>
         public void ChangeParent(Group parent)
         {
-            if (parent == this)
-                throw new ArgumentException("Cannot parent to self", "parent");
+            if (parent.Equals(this))
+                throw new ArgumentException("Cannot set parent as self", "parent");
             else if (parent != null)
             {
                 var seenContainers = new List<Group>();

@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 [assembly: InternalsVisibleTo("Nato.Cms.Models.Domain.Tests")]
 namespace Nato.Cms.Models.Domain
 {
-    
+
     /// <summary>
     /// Base class that standard database object can interact with
     /// </summary>    
-    public abstract class DataStoreEntityBase<TIdentifier>:IDataStoreEntity<TIdentifier>
+    public abstract class DataStoreEntityBase<TIdentifier> : IDataStoreEntity<TIdentifier>
     {
 
         /// <summary>
@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain
         public TIdentifier Id
         {
             get;
-            private set;          
+            private set;
         }
 
         /// <summary>
@@ -37,6 +37,32 @@ namespace Nato.Cms.Models.Domain
         protected DataStoreEntityBase(TIdentifier id = default(TIdentifier))
         {
             Id = id;
-        }       
+        }
+
+        /// <summary>
+        /// Equality check for the object
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <returns></returns>
+        public override bool Equals(object obj)
+        {
+            //objects the same
+            if(obj==null|| obj as DataStoreEntityBase<TIdentifier> == null)
+            {
+                return false;
+            }
+            else if(ReferenceEquals(this,obj))
+            {
+                return true;
+            }
+            else
+            {
+                var otherEntity = (DataStoreEntityBase<TIdentifier>)obj;
+                return this.Id.Equals(otherEntity.Id);
+            }
+
+                     
+        }
+
     }
 }

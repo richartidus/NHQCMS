@@ -76,6 +76,11 @@ namespace Nato.Cms.App.Web.Controllers
             return returnResult;
         }
 
+        /// <summary>
+        /// Converts view model to entity
+        /// </summary>
+        /// <param name="model">View Model to convert</param>
+        /// <returns>Nation entity</returns>
         private static Nation ConvertToEntity(NationViewModel model)
         {
             var nation = new Nation(model.Name, model.Id);
@@ -113,6 +118,11 @@ namespace Nato.Cms.App.Web.Controllers
                return view;
         }
 
+        /// <summary>
+        /// Updates a Nation based on the returned Nation view model
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Update(NationViewModel model)
@@ -126,7 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
 
-                    //m_repository.Save(nation);
+                    m_repository.Save(nation);
                     returnView = RedirectToAction("index");
                 }
                 catch(Exception ex)
