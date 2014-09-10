@@ -37,6 +37,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Nations that belong to the community
+        /// </summary>
+        public virtual ICollection<Nation> Nations { get; set; }
+
+        /// <summary>
         /// Hidden private constructor used for loading from EF
         /// </summary>
         private Community() { }

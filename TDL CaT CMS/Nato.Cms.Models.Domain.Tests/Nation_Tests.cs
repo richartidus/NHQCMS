@@ -189,5 +189,19 @@ namespace Nato.Cms.Models.Domain.Tests
             }
         }
 
+        /// <summary>
+        /// Make sure that a community can be correctly assigned to the nation
+        /// </summary>
+        [TestMethod]
+        public void SetCommunity_Test()
+        {
+            var nation = new Nation("Test");
+            var community = new Community("EAPC");
+
+            nation.Community = community;
+
+            Assert.AreEqual(community.Name, nation.Community.Name);
+        }
+
     }
 }

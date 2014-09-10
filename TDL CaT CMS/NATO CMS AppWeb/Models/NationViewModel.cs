@@ -5,6 +5,8 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
+using System.Web.Mvc;
+using System.Web.UI.WebControls;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -42,5 +44,13 @@ namespace Nato.Cms.App.Web.Models
         [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Short abbreviation can only contain upper characters from the Latin alphabet")]       
         public string ShortAbbreviation { get; set; }
 
+        /// <summary>
+        /// The ID of the community the nation belongs to
+        /// </summary>
+        [Required]
+        [DisplayName("Community")]
+        public int CommunityId { get; set; }
+
+        public SelectList Communities { get; set; }
     }
 }

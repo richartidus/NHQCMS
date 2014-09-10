@@ -46,7 +46,12 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="ShortAbbreviation"/> property
         /// </summary>
         private string m_ShortAbbreviation = string.Empty;
- 
+
+        /// <summary>
+        /// Member variable for <see cref="CommunityId"/> property
+        /// </summary>
+        private int m_CommunityId;
+
         /// <summary>
         /// Full name of the nation
         /// </summary>
@@ -116,6 +121,25 @@ namespace Nato.Cms.Models.Domain
                 m_ShortAbbreviation = value;
             }
         }
+
+        /// <summary>
+        /// ID of the community this nation belongs to
+        /// </summary>
+        public int CommunityId {
+            get
+            {
+                return m_CommunityId;
+            }
+            set
+            {
+                m_CommunityId = value;
+            }
+        }
+
+        /// <summary>
+        /// Navigation property to community this nation belongs to
+        /// </summary>
+        public virtual Community Community { get; set; }
 
         /// <summary>
         /// Validate abbreviation

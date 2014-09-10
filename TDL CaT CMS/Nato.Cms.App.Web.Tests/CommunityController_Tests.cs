@@ -60,21 +60,6 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure the correct view is loaded for Delete
-        /// </summary>
-        [TestMethod]
-        public void DeleteActionReturnsDeleteView_Test()
-        {
-            var mockContext = new Mock<ICommunityRepository>();
-            var exampleId = 1;
-
-            var controller = new CommunityController(mockContext.Object);
-            var view = controller.Delete(exampleId) as ViewResult;
-
-            Assert.AreEqual("Delete", view.ViewName);
-        }
-
-        /// <summary>
         /// Makes sure that the model that gets saved is the same as the one passed to the action
         /// </summary>
         [TestMethod]
@@ -131,30 +116,5 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.AreEqual(model.Name, passedObject.Name);
             }
         }
-
-        /// <summary>
-        /// Makes sure that the model that gets deleted is the same as the one passed to the action
-        /// </summary>
-        [TestMethod]
-        public void DeleteActionModelDeleting_Test()
-        {
-            var testModelIds = new[]{ 1, 2 };
-
-            var mockContext = new Mock<ICommunityRepository>();
-            var passedInt = default(int); //Will hold the id passed to repository.Delete()
-
-            //When m_repository.Save is called using a Community object, run the callback.
-            //Callback captures paramater passed to m_repository.Delete and stores it in local variable.
-            mockContext.Setup(repository => repository.Delete(It.IsAny<int>()))
-                .Callback<int>(passedToMethod => passedInt = passedToMethod);
-
-            var controller = new CommunityController(mockContext.Object);
-            foreach (var id in testModelIds)
-            {
-                controller.Delete(id, new FormCollection());
-                Assert.AreEqual(id, passedInt);
-            }
-        }
-
     }
 }

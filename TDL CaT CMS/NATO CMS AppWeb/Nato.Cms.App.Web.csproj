@@ -211,7 +211,6 @@
     <Content Include="Views\Community\Index.cshtml" />
     <Content Include="Views\Community\New.cshtml" />
     <Content Include="Views\Community\Update.cshtml" />
-    <Content Include="Views\Community\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
