@@ -125,30 +125,6 @@ namespace Nato.Cms.App.Web.Controllers
             return returnView;
         }
 
-        //
-        // GET: /Community/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View("Delete", m_repository.Get(id));
-        }
-
-        //
-        // POST: /Community/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, FormCollection collection)
-        {
-            try
-            {
-                m_repository.Delete(id);
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
         /// <summary>
         /// Converts a CommunityViewModel to a Community entity
         /// </summary>
