@@ -36,7 +36,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with all communities listed</returns>
         public ActionResult Index()
         {
-            return View(m_repository.Get());
+            var communities = m_repository.Get();
+            var view = View("Index", communities);
+            
+            return view;
         }
 
         /// <summary>
@@ -45,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with form to create a new community</returns>
         public ActionResult New()
         {
-            return View();
+            return View("New");
         }
 
         /// <summary>
@@ -86,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var community = m_repository.Get(id);
-                view = View(community);
+                view = View("Update", community);
             }
             catch (EntityNotFoundException)
             {
@@ -111,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var community = ConvertToEntity(model);
 
                     m_repository.Save(community);
-                    returnView = RedirectToAction("index");
+                    returnView = RedirectToAction("Index");
                 }
                 catch (Exception ex)
                 {
@@ -124,10 +127,9 @@ namespace Nato.Cms.App.Web.Controllers
 
         //
         // GET: /Community/Delete/5
-        [HttpGet]
         public ActionResult Delete(int id)
         {
-            return View(m_repository.Get(id));
+            return View("Delete", m_repository.Get(id));
         }
 
         //
@@ -147,6 +149,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+        /// <summary>
+        /// Converts a CommunityViewModel to a Community entity
+        /// </summary>
+        /// <param name="model">CommunityViewModel to convert</param>
+        /// <returns>Community entity</returns>
         private static Community ConvertToEntity(CommunityViewModel model)
         {
             var community = new Community(model.Name, model.Id);
