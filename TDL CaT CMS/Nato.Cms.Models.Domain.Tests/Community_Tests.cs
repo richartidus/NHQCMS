@@ -53,5 +53,28 @@ namespace Nato.Cms.Models.Domain.Tests
                 Assert.AreEqual(expectedValue, community.Name);
             }
         }
+
+        /// <summary>
+        /// Make sure an exception is thrown if a blank name is passed
+        /// </summary>
+        [TestMethod]
+        public void BlankNameException_Test()
+        {
+            var testStrings = new string[]{
+                string.Empty,
+                "",
+                "      "
+            };
+
+            foreach (var test in testStrings)
+            {
+                try
+                {
+                    var community = new Community(test);
+                    Assert.Fail("Exception not thrown!");
+                }
+                catch (ArgumentException) { }
+            }
+        }
     }
 }

@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             var mockContext = new Mock<ICommunityRepository>();
-            var passedObject = new Community(string.Empty); //Will hold the object passed to repository.Save()
+            var passedObject = new Community("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Community object, run the callback.
             //Callback captures paramater passed to m_repository.Save and stores it in local variable.
@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             var mockContext = new Mock<ICommunityRepository>();
-            var passedObject = new Community(string.Empty); //Will hold the object passed to repository.Save()
+            var passedObject = new Community("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Community object, run the callback.
             //Callback captures paramater passed to m_repository.Save and stores it in local variable.

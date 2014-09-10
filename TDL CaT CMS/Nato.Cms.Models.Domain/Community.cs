@@ -28,6 +28,10 @@ namespace Nato.Cms.Models.Domain
             set
             {
                 value = value.Trim();
+
+                if (value == string.Empty)
+                    throw new ArgumentException("Name");
+
                 m_Name = value;
             }
         }
