@@ -225,8 +225,11 @@ namespace Nato.Cms.Models.Domain.Tests
 
         }
 
+        /// <summary>
+        /// Ensure that when setting changing the parent of a container from one to another the heirarchies update
+        /// </summary>
         [TestMethod]
-        public void MyTestMethod()
+        public void EnsureParentChildRelationshipUpdatesOnChangeParent_Test()
         {
             var capOne = new Group() { Name = "CaP 1" };
             var tdlCat = new Group() { Name = "TDL CaT" };
@@ -239,12 +242,25 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.AreEqual(capTwo, tdlCat.Parent);
             Assert.IsTrue(capTwo.Children.Contains(tdlCat));
             Assert.IsFalse(capOne.Children.Contains(tdlCat));
-
-
-
-
         }
-       
 
+        /// <summary>
+        /// Ensure that when setting changing the parent of a container from one to another the heirarchies update
+        /// </summary>
+        [TestMethod]
+        public void EnsureParentChildRelationshipUpdatesOnAddChild_Test()
+        {
+            var capOne = new Group() { Name = "CaP 1" };
+            var tdlCat = new Group() { Name = "TDL CaT" };
+            var capTwo = new Group() { Name = "CaP 2" };
+
+            capOne.AddChild(tdlCat);
+
+            capTwo.AddChild(tdlCat);
+
+            Assert.AreEqual(capTwo, tdlCat.Parent);
+            Assert.IsTrue(capTwo.Children.Contains(tdlCat));
+            Assert.IsFalse(capOne.Children.Contains(tdlCat));
+        }
     }
 }
