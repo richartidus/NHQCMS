@@ -61,9 +61,16 @@
     <Compile Include="Migrations\201408221548028_AddNationContraints.Designer.cs">
       <DependentUpon>201408221548028_AddNationContraints.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201409111409395_AddClassification.cs" />
+    <Compile Include="Migrations\201409111409395_AddClassification.Designer.cs">
+      <DependentUpon>201409111409395_AddClassification.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\ClassificationMap.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\ClassificationRepository.cs" />
+    <Compile Include="Repositories\IClassificationRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
   </ItemGroup>
@@ -83,6 +90,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201408221548028_AddNationContraints.resx">
       <DependentUpon>201408221548028_AddNationContraints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409111409395_AddClassification.resx">
+      <DependentUpon>201409111409395_AddClassification.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
