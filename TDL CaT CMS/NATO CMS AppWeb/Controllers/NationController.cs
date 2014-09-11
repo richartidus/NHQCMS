@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor
         /// </summary>
         /// <param name="nationRepository">Repository to use</param>
-        /// <param name="nationRepository">Repository to use for community data</param>
+        /// <param name="communityRepository">Repository to use for community data</param>
         public NationController(INationRepository nationRepository, ICommunityRepository communityRepository)
         {
             m_nationRepository = nationRepository;
