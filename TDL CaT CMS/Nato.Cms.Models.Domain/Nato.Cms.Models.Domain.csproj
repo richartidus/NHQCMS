@@ -39,6 +39,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Classification.cs" />
     <Compile Include="IDataStoreEntity.cs" />
     <Compile Include="IDataStoreEntity[T].cs" />
     <Compile Include="Nation.cs" />
