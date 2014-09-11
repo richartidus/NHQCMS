@@ -165,9 +165,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Hidden private constructor used for loading from EF
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
-        private Nation()
+        protected Nation()
         {
 
         }

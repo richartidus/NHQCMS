@@ -51,6 +51,9 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Community")]
         public int CommunityId { get; set; }
 
+        /// <summary>
+        /// List of communities for drop-downs. This is not stored in the actual model.
+        /// </summary>
         public SelectList Communities { get; set; }
     }
 }

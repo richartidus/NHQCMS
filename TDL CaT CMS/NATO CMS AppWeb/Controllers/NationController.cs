@@ -45,7 +45,12 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New", new NationViewModel());
+            var model = new NationViewModel();
+
+            var communityRepo = new CommunityRepository("CmsContext");
+            model.Communities = new SelectList(communityRepo.Get(), "Id", "Name", model.CommunityId);
+
+            return View("New", model);
         }
 
         /// <summary>
@@ -81,6 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
             var nation = new Nation(model.Name, model.Id);
             nation.Abbreviation = model.Abbreviation;
             nation.ShortAbbreviation = model.ShortAbbreviation;
+            nation.CommunityId = model.CommunityId;
             return nation;
         }
 
@@ -102,8 +108,13 @@ namespace Nato.Cms.App.Web.Controllers
                     Id=nation.Id,
                     Name = nation.Name,
                     Abbreviation = nation.Abbreviation,
-                    ShortAbbreviation=nation.ShortAbbreviation                  
+                    ShortAbbreviation=nation.ShortAbbreviation,
+                    CommunityId = nation.CommunityId
                 };
+
+                var communityRepo = new CommunityRepository("CmsContext");
+                model.Communities = new SelectList(communityRepo.Get(), "Id", "Name", model.CommunityId);
+
                 view = View(model);
             }
             catch (EntityNotFoundException)

@@ -42,9 +42,9 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<Nation> Nations { get; set; }
 
         /// <summary>
-        /// Hidden private constructor used for loading from EF
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
-        private Community() { }
+        protected Community() { }
 
         /// <summary>
         /// Constructor for Community
