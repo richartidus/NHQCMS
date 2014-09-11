@@ -26,9 +26,7 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(200);
 
             this.HasOptional(group => group.Parent)
-                .WithMany();
-
-            this.Ignore(group => group.Children);
+                .WithMany(group=>group.Children);
         }
     }
 }
