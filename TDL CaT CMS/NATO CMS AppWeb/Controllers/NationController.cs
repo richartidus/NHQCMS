@@ -44,7 +44,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = m_nationRepository.Get().Select(nation => new NationViewModel() { Id = nation.Id, Name = nation.Name, Abbreviation = nation.Abbreviation, ShortAbbreviation = nation.ShortAbbreviation }).OrderBy(nation => nation.Name);
+            var nations = m_nationRepository.Get().Select(nation => new NationViewModel() {
+                Id = nation.Id,
+                Name = nation.Name,
+                Abbreviation = nation.Abbreviation,
+                ShortAbbreviation = nation.ShortAbbreviation,
+                CommunityName = nation.Community.Name
+            }).OrderBy(nation => nation.Name);
             return View("Index", nations);
         }
 

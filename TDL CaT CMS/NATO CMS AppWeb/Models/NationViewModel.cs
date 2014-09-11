@@ -52,6 +52,12 @@ namespace Nato.Cms.App.Web.Models
         public int CommunityId { get; set; }
 
         /// <summary>
+        /// Name of the community the nation belongs to. Used in list view on index page.
+        /// </summary>
+        [DisplayName("Community")]
+        public string CommunityName { get; set; }
+
+        /// <summary>
         /// List of communities for drop-downs. This is not stored in the actual model.
         /// </summary>
         public SelectList Communities { get; set; }
