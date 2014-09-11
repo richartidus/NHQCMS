@@ -20,15 +20,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository this controller will use
         /// </summary>
-        private readonly INationRepository m_repository = default(INationRepository);
+        private readonly INationRepository m_nationRepository = default(INationRepository);
+
+        /// <summary>
+        /// Repository this controller will use to get community information
+        /// </summary>
+        private readonly ICommunityRepository m_communityRepository = default(ICommunityRepository);
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="repository">Repository to use </param>
-        public NationController(INationRepository repository)
+        /// <param name="nationRepository">Repository to use</param>
+        /// <param name="communityRepository">Repository to use for community data</param>
+        public NationController(INationRepository nationRepository, ICommunityRepository communityRepository)
         {
-            m_repository = repository;
+            m_nationRepository = nationRepository;
+            m_communityRepository = communityRepository;
         }
 
         /// <summary>
@@ -37,22 +44,35 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            
-            var nations = m_repository.Get().Select(nation => new NationViewModel() { Id = nation.Id, Name = nation.Name, Abbreviation = nation.Abbreviation, ShortAbbreviation = nation.ShortAbbreviation }).OrderBy(nation => nation.Name);
+            var nations = m_nationRepository.Get().Select(nation => new NationViewModel() {
+                Id = nation.Id,
+                Name = nation.Name,
+                Abbreviation = nation.Abbreviation,
+                ShortAbbreviation = nation.ShortAbbreviation,
+                CommunityName = nation.Community.Name
+            }).OrderBy(nation => nation.Name);
             return View("Index", nations);
         }
 
+        /// <summary>
+        /// Returns view with a form to create a new nation.
+        /// </summary>
+        /// <returns>View with a new nation form.</returns>
         [HttpGet]
         public ActionResult New()
         {
-            return View("New", new NationViewModel());
+            var model = new NationViewModel();
+
+            model.Communities = GetCommunitiesList(model.CommunityId);
+
+            return View("New", model);
         }
 
         /// <summary>
-        /// Creates a new Nation
+        /// Creates a new Nation.
         /// </summary>
-        /// <param name="model">Nation model</param>
-        /// <returns></returns>
+        /// <param name="model">Nation model.</param>
+        /// <returns>View with errors, or redirection to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
@@ -65,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_repository.Save(nation);
+                    m_nationRepository.Save(nation);
                     returnResult = RedirectToAction("index");
                 }
                 catch (Exception ex)
@@ -74,14 +94,6 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             return returnResult;
-        }
-
-        private static Nation ConvertToEntity(NationViewModel model)
-        {
-            var nation = new Nation(model.Name, model.Id);
-            nation.Abbreviation = model.Abbreviation;
-            nation.ShortAbbreviation = model.ShortAbbreviation;
-            return nation;
         }
 
         /// <summary>
@@ -95,15 +107,19 @@ namespace Nato.Cms.App.Web.Controllers
             var view = default(ActionResult);           
             try
             {
-                var nation = m_repository.Get(id);
+                var nation = m_nationRepository.Get(id);
 
                 var model = new NationViewModel()
                 {
                     Id=nation.Id,
                     Name = nation.Name,
                     Abbreviation = nation.Abbreviation,
-                    ShortAbbreviation=nation.ShortAbbreviation                  
+                    ShortAbbreviation=nation.ShortAbbreviation,
+                    CommunityId = nation.CommunityId
                 };
+
+                model.Communities = new SelectList(m_communityRepository.Get(), "Id", "Name", model.CommunityId);
+
                 view = View(model);
             }
             catch (EntityNotFoundException)
@@ -113,10 +129,17 @@ namespace Nato.Cms.App.Web.Controllers
                return view;
         }
 
+        /// <summary>
+        /// Updates a Nation.
+        /// </summary>
+        /// <param name="model">Submitted view model.</param>
+        /// <returns>View with errors or redirection to index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Update(NationViewModel model)
         {
+            model.Communities = GetCommunitiesList(model.CommunityId);
+
             ActionResult returnView = View(model);
 
             if(ModelState.IsValid)
@@ -125,9 +148,8 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-
-                    m_repository.Save(nation);
-                    returnView = RedirectToAction("index");
+                    m_nationRepository.Save(nation);
+                    returnView = RedirectToAction("Index");
                 }
                 catch(Exception ex)
                 {
@@ -135,6 +157,32 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             return returnView;
+        }
+
+        /// <summary>
+        /// Converts a NationViewModel to a Nation model.
+        /// </summary>
+        /// <param name="model">The ViewModel to convert from.</param>
+        /// <returns>The resulting Nation model.</returns>
+        private static Nation ConvertToEntity(NationViewModel model)
+        {
+            var nation = new Nation(model.Name, model.Id);
+            nation.Abbreviation = model.Abbreviation;
+            nation.ShortAbbreviation = model.ShortAbbreviation;
+            nation.CommunityId = model.CommunityId;
+
+            return nation;
+        }
+
+        /// <summary>
+        /// Get a SelectList of communities
+        /// </summary>
+        /// <param name="initialSelection">The option to be selected by default</param>
+        /// <returns>A SelectList of communities</returns>
+        private SelectList GetCommunitiesList(int initialSelection = 0)
+        {
+            var communityList = new SelectList(m_communityRepository.Get(), "Id", "Name", initialSelection);
+            return communityList;
         }
   
     }

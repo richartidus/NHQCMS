@@ -41,6 +41,7 @@
   <ItemGroup>
     <Compile Include="IDataStoreEntity.cs" />
     <Compile Include="IDataStoreEntity[T].cs" />
+    <Compile Include="Community.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DataStoreEntityBase[T].cs" />

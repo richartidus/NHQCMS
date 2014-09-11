@@ -8,7 +8,7 @@
 
 @Html.ActionLink("New...", "new")
 
-<table>
+<table class="table">
     <tr>
         <th>
             @Html.DisplayNameFor(model => model.Name)
@@ -19,14 +19,18 @@
         <th>
             @Html.DisplayNameFor(model => model.ShortAbbreviation)
         </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CommunityName)
+        </th>
     </tr>
 
     @foreach (var nation in Model)
     {
         <tr>
-            <td>@Html.ActionLink(nation.Name, "update", "nation", new { nation.Id }, null)</td>
+            <td>@Html.ActionLink(nation.Name, "Update", "Nation", new { nation.Id }, null)</td>
             <td>@Html.DisplayFor(modelItem => nation.Abbreviation)</td>
             <td>@Html.DisplayFor(modelItem => nation.ShortAbbreviation)</td>
+            <td>@Html.DisplayFor(modelItem => nation.CommunityName)</td>
         </tr>
     }
 

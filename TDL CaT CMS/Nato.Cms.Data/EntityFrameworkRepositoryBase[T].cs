@@ -111,5 +111,25 @@ namespace Nato.Cms.Data
             }
         }
 
+        /// <summary>
+        /// Deletes the entity that matches the supplied ID
+        /// </summary>
+        /// <param name="id">ID of the entity to delete</param>
+        /// <exception cref="EntityNotFoundException">Throw when an entity matching the ID is not found</exception>
+        public void Delete(TId id)
+        {
+            var entity = Entities.Find(id);
+
+            if (entity == default(TEntity))
+            {
+                var errorMessage = string.Format("Entity of type {0} with id of {1} not found", typeof(TEntity), id);
+                throw new EntityNotFoundException(errorMessage);
+            }
+            else
+            {
+                Entities.Remove(entity);
+                m_DbContext.SaveChanges();
+            }
+        }
     }
 }

@@ -28,6 +28,11 @@
                 @Html.ValidationMessageFor(nation => nation.ShortAbbreviation)
             </li>
             <li>
+                @Html.LabelFor(nation => nation.CommunityId)
+                @Html.DropDownListFor(nation => nation.CommunityId, Model.Communities)
+                @Html.ValidationMessageFor(nation => nation.CommunityId)
+            </li>
+            <li>
                 <input type="submit" value="Create" formaction="new" />
                 <input type="submit" value="Cancel" formaction="index" class="cancel" />
             </li>

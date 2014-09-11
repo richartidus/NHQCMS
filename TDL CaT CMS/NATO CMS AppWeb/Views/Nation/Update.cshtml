@@ -10,7 +10,7 @@
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
-          
+        @Html.HiddenFor(nation => nation.Id)
         <ul>
             <li>
                 @Html.LabelFor(nation => nation.Name)
@@ -26,6 +26,11 @@
                 @Html.LabelFor(nation => nation.ShortAbbreviation)
                 @Html.TextBoxFor(nation => nation.ShortAbbreviation)
                 @Html.ValidationMessageFor(nation => nation.ShortAbbreviation)
+            </li>
+            <li>
+                @Html.LabelFor(nation => nation.CommunityId)
+                @Html.DropDownListFor(nation => nation.CommunityId, Model.Communities)
+                @Html.ValidationMessageFor(nation => nation.CommunityId)
             </li>
             <li>
                 <input type="submit" value="Update" formaction="update" />
