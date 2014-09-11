@@ -80,8 +80,11 @@ namespace Nato.Cms.App.Web.Controllers
             return returnResult;
         }
 
-        //
-        // GET: /Community/Update/5
+        /// <summary>
+        /// Returns a view for updating a community matching the supplied Id
+        /// </summary>
+        /// <param name="id">Id of entity</param>
+        /// <returns></returns>
         public ActionResult Update(int id)
         {
             var view = default(ActionResult);
@@ -99,8 +102,11 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        //
-        // POST: /Community/Update/5
+        /// <summary>
+        /// Updates the Community within the database
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Update(CommunityViewModel model)
