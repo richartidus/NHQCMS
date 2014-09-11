@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain
          /// <summary>
         /// Default constructor
         /// </summary>
-        public CyclicHeirarchyException()
+        public CyclicHeirarchyException():base()
         {
             
         }

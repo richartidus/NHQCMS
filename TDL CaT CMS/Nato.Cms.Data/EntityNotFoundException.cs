@@ -15,7 +15,7 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Default constructor
         /// </summary>
-        public EntityNotFoundException()
+        public EntityNotFoundException():base()
         {
             
         }
