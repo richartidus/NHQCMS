@@ -130,7 +130,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = ConvertToDomainModel(model);
+                var group = m_Repository.Get(model.Id);
+
+                group.Name = model.Name;
+                group.ChangeParent(model.ParentId != null ? m_Repository.Get(model.ParentId.Value) : null);
+
                 m_Repository.Save(group);
                 view = RedirectToAction("Index");
             }
