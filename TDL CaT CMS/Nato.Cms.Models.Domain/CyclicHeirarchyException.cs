@@ -24,7 +24,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="message">Exception message</param>
-        public CyclicHeirarchyException(string message)
+        public CyclicHeirarchyException(string message):base(message)
         {
            
         }
@@ -34,7 +34,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="message">Exception Message</param>
         /// <param name="inner">Inner exception that caused this exception</param>
-        public CyclicHeirarchyException(string message, Exception inner)
+        public CyclicHeirarchyException(string message, Exception inner):base(message,inner)
         {
            
         }
@@ -44,7 +44,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="info">Serilalization information</param>
         /// <param name="context">Context to write to</param>
-        protected CyclicHeirarchyException(SerializationInfo info, StreamingContext context)
+        protected CyclicHeirarchyException(SerializationInfo info, StreamingContext context):base(info,context)
         {
             
         }
