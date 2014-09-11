@@ -38,31 +38,5 @@ namespace Nato.Cms.Models.Domain
         {
             Id = id;
         }
-
-        /// <summary>
-        /// Equality check for the object
-        /// </summary>
-        /// <param name="obj"></param>
-        /// <returns></returns>
-        public override bool Equals(object obj)
-        {
-            //objects the same
-            if(obj==null|| obj as DataStoreEntityBase<TIdentifier> == null)
-            {
-                return false;
-            }
-            else if(ReferenceEquals(this,obj))
-            {
-                return true;
-            }
-            else
-            {
-                var otherEntity = (DataStoreEntityBase<TIdentifier>)obj;
-                return this.Id.Equals(otherEntity.Id);
-            }
-
-                     
-        }
-
     }
 }
