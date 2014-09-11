@@ -86,7 +86,15 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var classification = m_repository.Get(id);
-                view = View("Update", classification);
+
+                var viewModel = new ClassificationViewModel()
+                {
+                    Id = classification.Id,
+                    Name = classification.Name,
+                    InternetTransmissible = classification.InternetTransmissible
+                };
+
+                view = View("Update", viewModel);
             }
             catch (EntityNotFoundException)
             {
