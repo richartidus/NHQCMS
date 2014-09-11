@@ -97,6 +97,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Converts view model to entity
+        /// </summary>
+        /// <param name="model">View Model to convert</param>
+        /// <returns>Nation entity</returns>
+        /// <summary>
         /// Returns edit view for Nation matching supplied Id
         /// </summary>
         /// <param name="id"></param>

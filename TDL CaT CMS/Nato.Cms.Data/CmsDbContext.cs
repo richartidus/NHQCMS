@@ -29,6 +29,7 @@ namespace Nato.Cms.Data
         {
             modelBuilder.Configurations.Add(new NationMap());
             modelBuilder.Configurations.Add(new CommunityMap());
+            modelBuilder.Configurations.Add(new GroupMapping());             
         }
     }
 }
