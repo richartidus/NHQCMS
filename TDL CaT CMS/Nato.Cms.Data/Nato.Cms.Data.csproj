@@ -64,6 +64,7 @@
     <Compile Include="Migrations\201409091510115_AddCommunity.cs" />
     <Compile Include="Migrations\201409091510115_AddCommunity.Designer.cs">
       <DependentUpon>201409091510115_AddCommunity.cs</DependentUpon>
+    </Compile>
       <Compile Include="Migrations\201409091608260_AddGroupEntity.cs" />
     <Compile Include="Migrations\201409091608260_AddGroupEntity.Designer.cs">
       <DependentUpon>201409091608260_AddGroupEntity.cs</DependentUpon> 
@@ -71,6 +72,7 @@
  <Compile Include="Migrations\201409101309385_AddRelationshipCommunityNation.cs" />
     <Compile Include="Migrations\201409101309385_AddRelationshipCommunityNation.Designer.cs">
       <DependentUpon>201409101309385_AddRelationshipCommunityNation.cs</DependentUpon>
+    </Compile>
        <Compile Include="Migrations\201409111251112_AddGroupParentIdProperty.cs" />
     <Compile Include="Migrations\201409111251112_AddGroupParentIdProperty.Designer.cs">
       <DependentUpon>201409111251112_AddGroupParentIdProperty.cs</DependentUpon>
@@ -104,13 +106,15 @@
     <EmbeddedResource Include="Migrations\201408221548028_AddNationContraints.resx">
       <DependentUpon>201408221548028_AddNationContraints.cs</DependentUpon>
     </EmbeddedResource>
- <EmbeddedResource Include="Migrations\201409091510115_AddCommunity.resx">
+    <EmbeddedResource Include="Migrations\201409091510115_AddCommunity.resx">
       <DependentUpon>201409091510115_AddCommunity.cs</DependentUpon>
+    </EmbeddedResource>
   <EmbeddedResource Include="Migrations\201409091608260_AddGroupEntity.resx">
       <DependentUpon>201409091608260_AddGroupEntity.cs</DependentUpon>
     </EmbeddedResource>
- <EmbeddedResource Include="Migrations\201409101309385_AddRelationshipCommunityNation.resx">
+    <EmbeddedResource Include="Migrations\201409101309385_AddRelationshipCommunityNation.resx">
       <DependentUpon>201409101309385_AddRelationshipCommunityNation.cs</DependentUpon>
+    </EmbeddedResource>
        <EmbeddedResource Include="Migrations\201409111251112_AddGroupParentIdProperty.resx">
       <DependentUpon>201409111251112_AddGroupParentIdProperty.cs</DependentUpon>
     </EmbeddedResource>
