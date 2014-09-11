@@ -1,10 +1,10 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.GroupViewModel>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "CMS Groups";
 }
 
-<h2>Index</h2>
+<h2>@ViewBag.Title</h2>
 
 <p>
     @Html.ActionLink("Create New", "New")
@@ -14,16 +14,19 @@
         <th>
             @Html.DisplayNameFor(model => model.Name)
         </th>
-        <th></th>
+        <th>
+            @Html.DisplayNameFor(model => model.ParentName)
+        </th>
     </tr>
 
 @foreach (var item in Model) {
     <tr>
         <td>
-            @Html.DisplayFor(modelItem => item.Name)
+            @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+                
         </td>
         <td>
-            @Html.ActionLink("Update", "Update", new { id=item.Id })
+            @Html.DisplayName(item.ParentName)
         </td>
     </tr>
 }

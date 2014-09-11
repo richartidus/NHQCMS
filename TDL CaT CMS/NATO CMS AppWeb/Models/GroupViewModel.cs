@@ -28,5 +28,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Parent")]
         public int? ParentId { get; set; }
+
+        /// <summary>
+        /// Contains the data for the parent
+        /// </summary>
+        [DisplayName("Parent")]
+        public string ParentName { get; set; }
     }
 }

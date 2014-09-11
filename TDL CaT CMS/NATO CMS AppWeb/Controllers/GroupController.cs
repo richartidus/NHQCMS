@@ -155,7 +155,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = group.Id,
                 Name = group.Name,
-                ParentId = group.Parent!=null?(int?)group.Parent.Id:null
+                ParentId = group.Parent!=null?(int?)group.Parent.Id:null,
+                ParentName = group.Parent!=null?group.Parent.Name:string.Empty
             };
             return viewGroup;
         }
