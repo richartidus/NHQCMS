@@ -12,26 +12,28 @@ using System.Web.Mvc;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller for Classification actions
+    /// Controller for Classification actions.
     /// </summary>
     public class ClassificationController : Controller
     {
         /// <summary>
-        /// Repository this controller will use
+        /// Repository this controller will use.
         /// </summary>
         private readonly IClassificationRepository m_repository = default(IClassificationRepository);
 
         /// <summary>
-        /// Constructor
+        /// Constructor.
         /// </summary>
-        /// <param name="repository">Repository to use</param>
+        /// <param name="repository">Repository to use.</param>
         public ClassificationController(IClassificationRepository repository)
         {
             m_repository = repository;
         }
 
-        //
-        // GET: /Classification/
+        /// <summary>
+        /// Loads the Index view containing a list of Classifications.
+        /// </summary>
+        /// <returns>View containing Index page.</returns>
         public ActionResult Index()
         {
             var classifications = m_repository.Get()
@@ -45,15 +47,20 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", classifications);
         }
 
-        //
-        // GET: /Classification/New
+        /// <summary>
+        /// Creates a view with a blank form to create a new Classification.
+        /// </summary>
+        /// <returns>View with a blank new form.</returns>
         public ActionResult New()
         {
             return View("New", new ClassificationViewModel());
         }
 
-        //
-        // POST: /Classification/New
+        /// <summary>
+        /// Process a passed ViewModel and create it in the database if valid.
+        /// </summary>
+        /// <param name="model">The ViewModel to process.</param>
+        /// <returns>View if model is invalid containing passed data. Redirect to Index otherwise.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")]ClassificationViewModel model)
@@ -77,8 +84,11 @@ namespace Nato.Cms.App.Web.Controllers
             return returnResult;
         }
 
-        //
-        // GET: /Classification/Update/5
+        /// <summary>
+        /// Gets a view to update the passed Classification.
+        /// </summary>
+        /// <param name="id">ID of the Classification to update.</param>
+        /// <returns>View with a form to update the passed Classification.</returns>
         public ActionResult Update(int id)
         {
             var view = default(ActionResult);
@@ -104,8 +114,11 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        //
-        // POST: /Classification/Update/5
+        /// <summary>
+        /// Processes the passed ViewModel and update the Classification in the database.
+        /// </summary>
+        /// <param name="model">The ViewModel to process.</param>
+        /// <returns>View containing errors if model was invalid, redirection to Index otherwise.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Update(ClassificationViewModel model)

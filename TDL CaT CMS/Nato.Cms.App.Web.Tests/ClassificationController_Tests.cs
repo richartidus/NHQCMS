@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionReturnsUpdateView_Test()
         {
-            var mockContext = new Mock<IClassificationRepository>();
+            var mockContext = new Mock<IClassificationRepository>() { DefaultValue = DefaultValue.Mock };
             var exampleId = 1;
 
             var controller = new ClassificationController(mockContext.Object);
