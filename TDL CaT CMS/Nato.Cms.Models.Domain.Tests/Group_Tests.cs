@@ -208,6 +208,42 @@ namespace Nato.Cms.Models.Domain.Tests
 
         }
 
+        /// <summary>
+        /// Ensure that setting the parent of a child to its existing parent doesn't cause the parent to be set to null
+        /// </summary>
+        [TestMethod]
+        public void ParentOfChildNotNullAfterChangingToSameParent_Test()
+        {
+            var capOne = new Group() { Name = "CaP 1" };
+            var tdlCat = new Group() { Name = "TDL CaT" };
+
+            capOne.AddChild(tdlCat);
+            tdlCat.ChangeParent(capOne);
+
+            Assert.IsTrue(capOne.Children.Contains(tdlCat));
+            Assert.AreEqual(capOne, tdlCat.Parent);
+
+        }
+
+        [TestMethod]
+        public void MyTestMethod()
+        {
+            var capOne = new Group() { Name = "CaP 1" };
+            var tdlCat = new Group() { Name = "TDL CaT" };
+            var capTwo = new Group() { Name = "CaP 2" };
+
+            capOne.AddChild(tdlCat);
+
+            tdlCat.ChangeParent(capTwo);
+
+            Assert.AreEqual(capTwo, tdlCat.Parent);
+            Assert.IsTrue(capTwo.Children.Contains(tdlCat));
+            Assert.IsFalse(capOne.Children.Contains(tdlCat));
+
+
+
+
+        }
        
 
     }

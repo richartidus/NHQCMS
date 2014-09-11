@@ -57,7 +57,8 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Default constructor
         /// </summary>
-        public Group():this(default(int))
+        public Group()
+            : this(default(int))
         {
         }
 
@@ -74,22 +75,28 @@ namespace Nato.Cms.Models.Domain
         /// <param name="parent"></param>
         public void ChangeParent(Group parent)
         {
-            if (parent.Equals(this))
-                throw new ArgumentException("Cannot set parent as self", "parent");
-            else if (parent != null)
+            if (this.Parent != parent)
             {
-                var seenContainers = new List<Group>();
-                seenContainers.Add(this);
-                parent.RecursiveParentageCheck(seenContainers);
-            }
+                if (this.Equals(parent))
+                    throw new ArgumentException("Cannot set parent as self", "parent");
+                else if (parent != null)
+                {
+                    var seenContainers = new List<Group>();
+                    seenContainers.Add(this);
+                    parent.RecursiveParentageCheck(seenContainers);
+                }
+                var oldParent = this.Parent;
+                m_Parent = parent;
 
+                if (this.Parent != null)
+                {
+                    this.Parent.AddChild(this);
+                }
 
-            var oldParent = this.Parent;
-            m_Parent = parent;
-
-            if(oldParent!=null)
-            {
-                oldParent.RemoveChild(this);
+                if (oldParent != null)
+                {
+                    oldParent.RemoveChild(this);
+                }
             }
         }
 
@@ -100,7 +107,7 @@ namespace Nato.Cms.Models.Domain
         {
             //Should not have already seen this group
             if (seenGroups.Contains(this))
-                throw new CyclicHeirarchyException();
+                throw new CyclicHeirarchyException("Change in group heirarchy would result in a recursive heirarchy");
 
             //Reached the root on null
             if (this.Parent == null)
@@ -128,14 +135,13 @@ namespace Nato.Cms.Models.Domain
                 Parent.RecursiveParentageCheck(seenContainers);
             }
 
-            if (child.Parent != null)
+            if (!m_children.Contains(child))
+                m_children.Add(child);
+
+            if (child.Parent != this)
             {
-                child.Parent.RemoveChild(child);
+                child.ChangeParent(this);
             }
-          
-            m_children.Add(child);
-            child.ChangeParent(this);
-           
         }
 
         /// <summary>
@@ -152,8 +158,10 @@ namespace Nato.Cms.Models.Domain
             {
                 throw new ArgumentException("Group does not contain this child", "child");
             }
-           
-            child.ChangeParent(null);
+
+            if (child.Parent == this)
+                child.ChangeParent(null);
+
             m_children.Remove(child);
         }
 
