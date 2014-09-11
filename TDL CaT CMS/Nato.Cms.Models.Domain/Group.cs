@@ -12,6 +12,8 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Group : DataStoreEntityBase<int>
     {
+        //TODO Modify class to require a name on construction. Also must enforce that this name cannot be blank or null
+               
         /// <summary>
         /// Member varible for this group
         /// </summary>
@@ -44,6 +46,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Id of the parent. Used by EF for navigation 
+        /// </summary>
+        public int? ParentId { get; set; }
+
+        /// <summary>
         /// List of groups that this group is a parent to
         /// </summary>
         public virtual ICollection<Group> Children
@@ -68,11 +75,10 @@ namespace Nato.Cms.Models.Domain
         /// <param name="Id">Id of the object</param>
         public Group(int id) : base(id) { }
 
-
         /// <summary>
-        /// 
+        /// Changes the parent of the group
         /// </summary>
-        /// <param name="parent"></param>
+        /// <param name="parent">New parent</param>
         public void ChangeParent(Group parent)
         {
             if (this.Parent != parent)
@@ -85,6 +91,7 @@ namespace Nato.Cms.Models.Domain
                     seenContainers.Add(this);
                     parent.RecursiveParentageCheck(seenContainers);
                 }
+
                 var oldParent = this.Parent;
                 m_Parent = parent;
 
@@ -103,6 +110,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Ensures that the heirarchy of containers is not recursive 
         /// </summary>
+        /// <exception cref="CyclicHeirarchException">Thrown when the group encounters itself in the seen groups list</exception>
         public void RecursiveParentageCheck(ICollection<Group> seenGroups)
         {
             //Should not have already seen this group
@@ -147,7 +155,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Removes a child from the group
         /// </summary>
-        /// <param name="child"></param>
+        /// <param name="child">Child to remove</param>
         public void RemoveChild(Group child)
         {
             if (child == null)
