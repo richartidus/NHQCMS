@@ -12,8 +12,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Group : DataStoreEntityBase<int>
     {
-        //TODO Modify class to require a name on construction. Also must enforce that this name cannot be blank or null
-               
+        
         /// <summary>
         /// Member varible for this group
         /// </summary>
@@ -24,10 +23,30 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         private ICollection<Group> m_children = new Collection<Group>();
 
+        private string m_Name = string.Empty;
+
         /// <summary>
         /// Name of the group
         /// </summary>
-        public string Name { get; set; }
+        public string Name
+        {
+            get
+            {
+                return m_Name;
+            }
+            set
+            {
+                if (value == null)
+                    throw new ArgumentNullException("Name");
+                if (value == string.Empty)
+                    throw new ArgumentException("Name cannot be empty", "Name");
+
+                value.Trim();
+
+                m_Name = value;
+
+            }
+        }
 
         /// <summary>
         /// Group that this group is a part of
@@ -62,18 +81,29 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Default constructor
+        /// Constructor for EF
         /// </summary>
-        public Group()
-            : this(default(int))
+        protected Group()
+            : base(default(int))
         {
         }
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="Id">Id of the object</param>
-        public Group(int id) : base(id) { }
+        /// <param name="name">Name of the group</param>
+        public Group(string name) : this(default(int), name) { }
+
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="id">Id of the object</param>
+        /// <param name="name">Name of the group</param>
+        public Group(int id,string name) : base(id) 
+        {
+            this.Name = name;
+        }
 
         /// <summary>
         /// Changes the parent of the group

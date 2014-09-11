@@ -168,10 +168,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Convert domain object</returns>
         private Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-            var group = new Group(viewModel.Id)
-            {
-                Name = viewModel.Name,
-            };
+            var group = new Group(viewModel.Id, viewModel.Name);
 
             if (viewModel.ParentId != null)
             {
