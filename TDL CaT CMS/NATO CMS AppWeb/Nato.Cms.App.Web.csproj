@@ -160,6 +160,7 @@
     <Compile Include="Models\ClassificationViewModel.cs" />
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
+    <Compile Include="Models\ReleasabilityViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
@@ -185,9 +186,9 @@
     <Content Include="Content\bootstrap.css.map" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
-    <None Include="Scripts\jquery-2.1.1.intellisense.js" />
-    <Content Include="Scripts\jquery-2.1.1.js" />
-    <Content Include="Scripts\jquery-2.1.1.min.js" />
+    <None Include="Scripts\jquery-1.11.1.intellisense.js" />
+    <Content Include="Scripts\jquery-1.11.1.js" />
+    <Content Include="Scripts\jquery-1.11.1.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.js" />
@@ -213,7 +214,6 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Nation\Index.cshtml" />
     <Content Include="Views\Nation\New.cshtml" />
-    <Content Include="Scripts\jquery-2.1.1.min.map" />
     <Content Include="Views\Administrator\Index.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
     <Content Include="Views\Community\Index.cshtml" />
@@ -226,6 +226,8 @@
     <Content Include="Views\Group\New.cshtml" />
     <Content Include="Views\Group\Update.cshtml" />
     <Content Include="Views\Releasability\Index.cshtml" />
+    <Content Include="Scripts\jquery-1.11.1.min.map" />
+    <Content Include="Views\Releasability\New.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">

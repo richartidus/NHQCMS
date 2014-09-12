@@ -1,7 +1,25 @@
+@model System.Collections.Generic.IEnumerable<Nato.Cms.Models.Domain.Releasability>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Releasability";
 }
 
-<h2>Index</h2>
+<h2>@ViewBag.Title</h2>
 
+@Html.ActionLink("New...", "new")
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+    </tr>
+
+    @foreach (var releasability in Model)
+    {
+        <tr>
+            <td>@Html.ActionLink(releasability.Name, "Update", "Releasability", new { releasability.Id }, null)</td>
+        </tr>
+    }
+
+</table>
