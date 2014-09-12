@@ -41,6 +41,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual ICollection<Nation> Nations { get; set; }
 
+        public virtual ICollection<Releasability> Releasabilities { get; set; }
+
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
