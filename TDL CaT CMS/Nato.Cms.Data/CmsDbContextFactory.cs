@@ -19,7 +19,7 @@ namespace Nato.Cms.Data
         public CmsDbContext Create()
         {
             //TODO: Resolve the hardwiring forced by the migrations
-            return Create("CmsContext");
+            return Create("name=CmsContext");
         }
 
         /// <summary>

@@ -82,6 +82,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Database id of the custodian
+        /// </summary>
+        public int CustodianId { get; set; }
+
+        /// <summary>
         /// Customdian of the Configuration item
         /// </summary>
         public Nation Custodian
