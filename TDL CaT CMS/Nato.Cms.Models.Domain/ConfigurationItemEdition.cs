@@ -39,6 +39,20 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Database id for the configuration item
+        /// </summary>
+        public int ConfigurationItemId { get; set; }
+
+        /// <summary>
+        /// Configuration item this is an edition for
+        /// </summary>
+        public ConfigurationItem ConfigurationItem
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected ConfigurationItemEdition() { }

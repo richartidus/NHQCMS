@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Group : DataStoreEntityBase<int>
     {
-        
+
         /// <summary>
         /// Member varible for this group
         /// </summary>
@@ -23,6 +23,14 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         private ICollection<Group> m_children = new Collection<Group>();
 
+        /// <summary>
+        /// Collection of configuration items this group manages
+        /// </summary>
+        private ICollection<ConfigurationItem> m_ConfigurationItems = new Collection<ConfigurationItem>();
+
+        /// <summary>
+        /// Memember variable for the <see cref="Name"/> property
+        /// </summary>
         private string m_Name = string.Empty;
 
         /// <summary>
@@ -81,6 +89,17 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The configuration items the group is repsonsible for managing
+        /// </summary>
+        public virtual ICollection<ConfigurationItem> ConfigurationItems
+        {
+            get
+            {
+                return m_ConfigurationItems;
+            }         
+        }
+
+        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected Group()
@@ -94,13 +113,13 @@ namespace Nato.Cms.Models.Domain
         /// <param name="name">Name of the group</param>
         public Group(string name) : this(default(int), name) { }
 
-
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="id">Id of the object</param>
         /// <param name="name">Name of the group</param>
-        public Group(int id,string name) : base(id) 
+        public Group(int id, string name)
+            : base(id)
         {
             this.Name = name;
         }
@@ -156,7 +175,6 @@ namespace Nato.Cms.Models.Domain
             this.Parent.RecursiveParentageCheck(seenGroups);
         }
 
-
         /// <summary>
         /// Adds a child group to this group
         /// </summary>
@@ -201,6 +219,24 @@ namespace Nato.Cms.Models.Domain
                 child.ChangeParent(null);
 
             m_children.Remove(child);
+        }
+
+        /// <summary>
+        /// Adds a configuration item to the group
+        /// </summary>
+        /// <param name="item"></param>
+        public void AddConfigurationItem(ConfigurationItem item)
+        {
+
+            if (item == null)
+                throw new ArgumentNullException("item");
+            else if (m_ConfigurationItems.Contains(item))
+                throw new ArgumentException("Group already manages this configuration item", "item");
+
+            item.Group = this;
+            m_ConfigurationItems.Add(item);
+
+
         }
 
     }

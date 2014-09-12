@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,9 +23,16 @@ namespace Nato.Cms.Models.Domain
         private string m_Abbreviation = string.Empty;
 
         /// <summary>
-        /// Memeber variable for property <see cref="Custodian"/>
+        /// Member variable for property <see cref="Custodian"/>
         /// </summary>
         private Nation m_Custodian = default(Nation);
+
+        /// <summary>
+        /// Member variable for property <see cref="Group"/>
+        /// </summary>
+        private Group m_Group = default(Group);
+
+        private ICollection<ConfigurationItemEdition> m_Editions = new Collection<ConfigurationItemEdition>();
 
         /// <summary>
         /// Name of configuration item
@@ -32,15 +40,15 @@ namespace Nato.Cms.Models.Domain
         public string Name
         {
             get
-            { 
-                return m_Name; 
+            {
+                return m_Name;
             }
             set
             {
                 if (value == null)
                     throw new ArgumentNullException("Name");
 
-                value =value.Trim();
+                value = value.Trim();
 
                 if (value == string.Empty)
                     throw new ArgumentException("Name");
@@ -49,7 +57,7 @@ namespace Nato.Cms.Models.Domain
                 m_Name = value;
             }
         }
-       
+
         /// <summary>
         /// Abbreviation for the configuration item
         /// </summary>
@@ -61,7 +69,7 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                if(value==null)
+                if (value == null)
                     throw new ArgumentNullException("Abbreviation");
 
                 value = value.Trim();
@@ -72,7 +80,7 @@ namespace Nato.Cms.Models.Domain
                 m_Abbreviation = value;
             }
         }
-  
+
         /// <summary>
         /// Customdian of the Configuration item
         /// </summary>
@@ -93,6 +101,52 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Database id of the group that manages this configuration item
+        /// </summary>
+        public int GroupId { get; set; }
+        
+        /// <summary>
+        ///Group that manages this configuration item 
+        /// </summary>
+        public virtual Group Group 
+        {
+            get
+            { 
+                return m_Group; 
+            }
+            set
+            {
+                if (value == null)
+                    throw new ArgumentNullException("Group");
+                m_Group = value;
+            }
+        }
+
+        /// <summary>
+        /// Editions of this configuration item
+        /// </summary>
+        public virtual ICollection<ConfigurationItemEdition> Editions
+        {
+            get
+            {
+                return m_Editions;
+            }
+        }
+        
+        /// <summary>
+        /// Adds an edition to the configuration item
+        /// </summary>
+        /// <param name="edition">Edition to add</param>
+        public void AddEdition(ConfigurationItemEdition edition)
+        {
+            if(edition==null)
+                throw new ArgumentNullException("edition");
+
+            edition.ConfigurationItem = this;
+            m_Editions.Add(edition);
+        }
+
+        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected ConfigurationItem()
@@ -106,10 +160,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
         /// <param name="custodian">Custodian for the CI</param>
-        public ConfigurationItem(string name, string abbreviation, Nation custodian):this(default(int),name,abbreviation,custodian)
+        public ConfigurationItem(string name, string abbreviation, Nation custodian)
+            : this(default(int), name, abbreviation, custodian)
         {
         }
-        
+
         /// <summary>
         /// Constructor
         /// </summary>
@@ -117,13 +172,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
         /// <param name="custodian">Custodian for the CI</param>
-        public ConfigurationItem(int id,string name, string abbreviation,Nation custodian):base(id)
+        public ConfigurationItem(int id, string name, string abbreviation, Nation custodian)
+            : base(id)
         {
             this.Name = name;
             this.Abbreviation = abbreviation;
             this.Custodian = custodian;
         }
-
-
     }
 }
