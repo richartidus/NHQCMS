@@ -40,6 +40,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConfigurationItem.cs" />
+    <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="Group.cs" />
