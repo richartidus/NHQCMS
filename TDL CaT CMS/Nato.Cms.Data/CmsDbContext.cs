@@ -28,7 +28,8 @@ namespace Nato.Cms.Data
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Configurations.Add(new NationMap());
-            modelBuilder.Configurations.Add(new CommunityMap());
+modelBuilder.Configurations.Add(new CommunityMap());
+modelBuilder.Configurations.Add(new ClassificationMap());
             modelBuilder.Configurations.Add(new GroupMapping());             
         }
     }

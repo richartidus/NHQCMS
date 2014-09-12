@@ -55,7 +55,8 @@
     <Compile Include="Nation_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DatabaseEntityBase_Tests.cs" />
-    <Compile Include="Community_Tests.cs" />
+  <Compile Include="Community_Tests.cs" />
+<Compile Include="Classification_Tests.cs" />
     <Compile Include="TestHelpers.cs" />
   </ItemGroup>
   <ItemGroup>

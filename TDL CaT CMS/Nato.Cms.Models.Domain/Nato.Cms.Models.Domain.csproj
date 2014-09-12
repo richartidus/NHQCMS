@@ -39,7 +39,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CyclicHeirarchyException.cs" />
+<Compile Include="CyclicHeirarchyException.cs" />
+ <Compile Include="Classification.cs" />
     <Compile Include="Group.cs" />
     <Compile Include="IDataStoreEntity.cs" />
     <Compile Include="IDataStoreEntity[T].cs" />
