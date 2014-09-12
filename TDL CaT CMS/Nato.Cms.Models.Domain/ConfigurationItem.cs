@@ -53,7 +53,6 @@ namespace Nato.Cms.Models.Domain
                 if (value == string.Empty)
                     throw new ArgumentException("Name");
 
-
                 m_Name = value;
             }
         }

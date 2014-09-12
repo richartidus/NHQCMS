@@ -81,6 +81,10 @@
     <Compile Include="Migrations\201409111251112_AddGroupParentIdProperty.Designer.cs">
       <DependentUpon>201409111251112_AddGroupParentIdProperty.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.cs" />
+    <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.Designer.cs">
+      <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\CommunityMap.cs" />
     <Compile Include="ModelMapping\ClassificationMap.cs" />
@@ -129,6 +133,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201409111251112_AddGroupParentIdProperty.resx">
       <DependentUpon>201409111251112_AddGroupParentIdProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.resx">
+      <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

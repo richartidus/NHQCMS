@@ -15,8 +15,11 @@ namespace Nato.Cms.Data.ModelMapping
     {
         public ConfigurationItemEditionMap()
         {
+            this.ToTable("ConfigurationItemEdition");
             this.HasKey(ciEd => ciEd.Id);
-            this.HasRequired(ciEd => ciEd.Name);
+            this.Property(ciEd => ciEd.Name)
+                .IsRequired()
+                .HasMaxLength(100);
             this.HasRequired(ciEd => ciEd.ConfigurationItem);
         }
 

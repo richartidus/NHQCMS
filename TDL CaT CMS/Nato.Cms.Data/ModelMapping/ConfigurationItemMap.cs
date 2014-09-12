@@ -16,11 +16,22 @@ namespace Nato.Cms.Data.ModelMapping
 
         public ConfigurationItemMap()
         {
+            this.ToTable("ConfigurationItem");
+            
             this.HasKey(ci => ci.Id);
-            this.HasRequired(ci => ci.Name);
-            this.HasRequired(ci => ci.Abbreviation);
+            
+            this.Property(ci => ci.Name)
+                .IsRequired()
+                .HasMaxLength(100);
+            this.Property(ci => ci.Abbreviation)
+                .IsRequired()
+                .HasMaxLength(10);
+
+
             this.HasRequired(ci => ci.Custodian);
+            
             this.HasRequired(ci => ci.Group);
+            
             this.HasMany(ci => ci.Editions);
         }
     }
