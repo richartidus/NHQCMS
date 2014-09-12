@@ -84,8 +84,8 @@ namespace Nato.Cms.Models.Domain
         /// Constructor for EF
         /// </summary>
         protected Group()
-            : base(default(int))
         {
+
         }
 
         /// <summary>
