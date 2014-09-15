@@ -84,6 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
+                    AddAvailableParentsToViewBag();
                 }
             }
             else
@@ -128,16 +129,23 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult view = View(model);
 
-            try
+            if (ModelState.IsValid)
             {
-                var group = ConvertToDomainModel(model);
+                try
+                {
+                    var group = ConvertToDomainModel(model);
 
-                m_Repository.Save(group);
-                view = RedirectToAction("Index");
+                    m_Repository.Save(group);
+                    view = RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    AddAvailableParentsToViewBag();
+                }
             }
-            catch (Exception ex)
+            else
             {
-                ModelState.AddModelError(string.Empty,ex.Message);
                 AddAvailableParentsToViewBag();
             }
             return view;

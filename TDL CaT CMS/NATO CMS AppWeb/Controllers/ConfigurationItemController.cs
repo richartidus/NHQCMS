@@ -22,6 +22,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private IGroupRepository m_GroupRepository = default(IGroupRepository);
 
+        /// <summary>
+        /// Nation repository
+        /// </summary>
         private INationRepository m_NationRepository = default(INationRepository);
 
         /// <summary>
@@ -79,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude="Id")]ConfigurationItemViewModel model)
         {
-            ActionResult view = default(ActionResult);
+            ActionResult view = View("New",model);
 
             if (ModelState.IsValid)
             {
@@ -96,6 +99,10 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelError(string.Empty, ex.Message);
                     AddAvailableCustodiantsToViewBag();
                 }
+            }
+            else
+            {
+                AddAvailableCustodiantsToViewBag();
             }
 
             return view;
