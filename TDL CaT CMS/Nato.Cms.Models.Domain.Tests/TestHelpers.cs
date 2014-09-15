@@ -74,7 +74,31 @@ namespace Nato.Cms.Models.Domain.Tests
                     //Pass
                 }
             }
-
         }
+
+        /// <summary>
+        /// Helper class that attempts to set the 
+        /// </summary>
+        /// <typeparam name="TPropertyHolder"></typeparam>
+        /// <param name="propertyHolder"></param>
+        /// <param name="property"></param>
+        public static void AssignNullValueFails_TestHelper<TPropertyHolder,TProperty>(TPropertyHolder propertyHolder,Expression<Func<TPropertyHolder,TProperty>>property)
+        {
+            try
+            {
+                var memberExpression = (MemberExpression)property.Body;
+                var member = (PropertyInfo)memberExpression.Member;
+                member.SetValue(propertyHolder, null, null);
+                Assert.Fail("Property value changed to {0}", member.GetValue(propertyHolder));
+            }
+            catch (TargetInvocationException exception) //The exception to check for is inner exception of exception thrown by reflection
+            {
+                if (exception.InnerException.GetType() != typeof(ArgumentNullException)) //Not correct exception throw 
+                    throw;
+                //Pass
+            }
+        }
+
+
     }
 }

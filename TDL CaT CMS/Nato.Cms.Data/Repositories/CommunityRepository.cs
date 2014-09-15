@@ -10,7 +10,7 @@ namespace Nato.Cms.Data.Repositories
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="connectionStringName">Name of the connection string in the config file</param>
-        public CommunityRepository(string connectionStringName) : base(connectionStringName) { }
+        /// <param name="dbContext">DbContext repository will use</param>
+        public CommunityRepository(CmsDbContext dbContext) : base(dbContext) { }
     }
 }

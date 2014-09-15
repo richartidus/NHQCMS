@@ -44,8 +44,13 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
-    <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\Nato.Cms.Data\bin\Debug\EntityFramework.SqlServer.dll</HintPath>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -75,7 +80,6 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
-    <Reference Include="System.Data.Entity" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel" />
     <Reference Include="System.ServiceModel" />
@@ -146,6 +150,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
+    <Compile Include="Controllers\ConfigurationItemController.cs" />
     <Compile Include="Controllers\GroupController.cs" />
     <Compile Include="Controllers\ClassificationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -159,6 +164,7 @@
     <Compile Include="Models\CheckableListTableViewModel.cs" />
     <Compile Include="Models\CommunityViewModel.cs" />
     <Compile Include="Models\ClassificationViewModel.cs" />
+    <Compile Include="Models\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
@@ -230,6 +236,9 @@
     <Content Include="Views\Releasability\Index.cshtml" />
     <Content Include="Scripts\jquery-1.11.1.min.map" />
     <Content Include="Views\Releasability\New.cshtml" />
+    <Content Include="Views\Group\Manage.cshtml" />
+    <Content Include="Views\ConfigurationItem\Index.cshtml" />
+    <Content Include="Views\ConfigurationItem\New.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\CheckableListTableViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\LinkedCheckableListTableViewModel.cshtml" />
   </ItemGroup>

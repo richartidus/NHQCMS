@@ -85,10 +85,16 @@
     <Compile Include="Migrations\201409120919141_AddReleasability.Designer.cs">
       <DependentUpon>201409120919141_AddReleasability.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.cs" />
+    <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.Designer.cs">
+      <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CommunityMap.cs" />
     <Compile Include="ModelMapping\ClassificationMap.cs" />
+    <Compile Include="ModelMapping\ConfigurationItemEditionMap.cs" />
+    <Compile Include="ModelMapping\ConfigurationItemMap.cs" />
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -137,6 +143,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201409120919141_AddReleasability.resx">
       <DependentUpon>201409120919141_AddReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.resx">
+      <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

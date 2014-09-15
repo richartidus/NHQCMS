@@ -177,5 +177,16 @@ namespace Nato.Cms.App.Web.Controllers
             return group;
         }
 
+        /// <summary>
+        /// Returns a view to manage a specifice group
+        /// </summary>
+        /// <param name="id">Id of the group</param>
+        /// <returns>View for managing a group</returns>
+        public ActionResult Manage(int id)
+        {
+            var group = m_Repository.Get(id);
+            var groupView = ConvertToViewModel(group);
+            return View("Manage", groupView);
+        }
     }
 }
