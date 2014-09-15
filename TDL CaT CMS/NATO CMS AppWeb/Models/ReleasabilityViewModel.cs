@@ -23,11 +23,11 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// List of communities. This is not stored in the actual model.
         /// </summary>
-        public List<Community> CommunitiesList { get; set; }
+        public List<CheckableListTableViewModel> CommunitiesList { get; set; }
 
         /// <summary>
         /// List of nations. This is not stored in the actual model.
         /// </summary>
-        public List<Nation> NationsList { get; set; }
+        public List<LinkedCheckableListTableViewModel> NationsList { get; set; }
     }
 }

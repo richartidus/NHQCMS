@@ -1,5 +1,6 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -55,30 +56,98 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ReleasabilityViewModel();
 
-            viewModel.CommunitiesList = m_communityRepository.Get().OrderBy(community => community.Name).ToList();
-            viewModel.NationsList = m_nationRepository.Get().OrderBy(nation => nation.Name).ToList();
+            viewModel.CommunitiesList = CommunitiesToCheckableList(m_communityRepository.Get().OrderBy(community => community.Name).ToList());
+            viewModel.NationsList = NationsToCheckableList(m_nationRepository.Get().OrderBy(nation => nation.Name).ToList());
 
             return View("New", viewModel);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="collection"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult New(FormCollection collection)
+        private List<CheckableListTableViewModel> CommunitiesToCheckableList(List<Community> communities)
         {
-            try
-            {
-                // TODO: Add insert logic here
+            var checkableList = new List<CheckableListTableViewModel>();
 
-                return RedirectToAction("Index");
-            }
-            catch
+            foreach (var community in communities)
             {
-                return View();
+                checkableList.Add(new CheckableListTableViewModel()
+                {
+                    Id = community.Id,
+                    Label = community.Name,
+                    Checked = false
+                });
             }
+
+            return checkableList;
+        }
+
+        private List<LinkedCheckableListTableViewModel> NationsToCheckableList(List<Nation> nations)
+        {
+            var checkableList = new List<LinkedCheckableListTableViewModel>();
+
+            foreach (var nation in nations)
+            {
+                checkableList.Add(new LinkedCheckableListTableViewModel()
+                {
+                    Id = nation.Id,
+                    LinkedId = nation.CommunityId,
+                    Label = nation.Name,
+                    Checked = false
+                });
+            }
+
+            return checkableList;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New([Bind(Exclude = "Id")]ReleasabilityViewModel model)
+        {
+            ActionResult returnResult = View(model);
+
+            if (ModelState.IsValid)
+            {
+                var releasability = ConvertToEntity(model);
+
+                try
+                {
+                    m_releasabilityRepository.Save(releasability);
+                    returnResult = RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
+            return returnResult;
+        }
+
+        private Releasability ConvertToEntity(ReleasabilityViewModel model)
+        {
+            var releasability = new Releasability(model.Name, model.Id) {
+                Communities = new List<Community>(),
+                Nations = new List<Nation>()
+            };
+
+            releasability.Communities.Add(m_communityRepository.Get(1));
+
+            //foreach (var community in model.CommunitiesList)
+            //{
+            //    if (community.Checked)
+            //    {
+            //        var communityObject = m_communityRepository.Get(community.Id);
+            //        releasability.Communities.Add(communityObject);
+            //    }
+            //}
+
+            //foreach (var nation in model.NationsList)
+            //{
+            //    if (nation.Checked)
+            //    {
+            //        var nationObject = m_nationRepository.Get(nation.Id);
+            //        releasability.Nations.Add(nationObject);
+            //    }
+            //}
+
+            return releasability;
         }
 
         //
