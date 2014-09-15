@@ -18,17 +18,20 @@ namespace Nato.Cms.App.Web.Controllers
     {
 
         /// <summary>
-        /// Repository of the group
+        /// Group Repository
         /// </summary>
-        private IGroupRepository m_repository = default(IGroupRepository);
+        private IGroupRepository m_GroupRepository = default(IGroupRepository);
+
+        private INationRepository m_NationRepository = default(INationRepository);
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="repository">Group repository this group will use</param>
-        public ConfigurationItemController(IGroupRepository repository)
+        /// <param name="groupRepository">Group repository this group will use</param>
+        public ConfigurationItemController(IGroupRepository groupRepository,INationRepository nationRepository)
         {
-            this.m_repository = repository;
+            this.m_GroupRepository = groupRepository;
+            this.m_NationRepository = nationRepository;
         }
 
         /// <summary>
@@ -42,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = m_repository.Get(groupId);
+                var group = m_GroupRepository.Get(groupId);
                 ViewBag.GroupName = group.Name;
                 ViewBag.GroupId = group.Id;
                 var configurationItems = group.ConfigurationItems.Select(cItem => ConvertToViewModel(cItem));
@@ -56,14 +59,67 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a view for creating a new action time
+        /// Returns a view for creating a new configuration item
         /// </summary>
         /// <returns></returns>
         [HttpGet]
         public ActionResult New(int groupId)
         {
             var viewModel = new ConfigurationItemViewModel() { GroupId = groupId };
+            AddAvailableCustodiantsToViewBag();
             return View("New", viewModel);
+        }
+
+        /// <summary>
+        /// Adds the supplied model to the database
+        /// </summary>
+        /// <param name="model">view model to create configuration item from</param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New([Bind(Exclude="Id")]ConfigurationItemViewModel model)
+        {
+            ActionResult view = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var group = m_GroupRepository.Get(model.GroupId);
+                    var configurationItem = ConvertToDomainModel(model);
+                    group.AddConfigurationItem(configurationItem);
+                    m_GroupRepository.Save(group);
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    AddAvailableCustodiantsToViewBag();
+                }
+            }
+
+            return view;
+        }
+
+        /// <summary>
+        /// Adds custodians to the view bag
+        /// </summary>
+        private void AddAvailableCustodiantsToViewBag()
+        {
+            var custodians = m_NationRepository.Get().OrderBy(nation=>nation.Abbreviation);
+            ViewBag.Custodians = custodians;
+        }
+
+
+        /// <summary>
+        /// Converts a view model into a domain model
+        /// </summary>
+        /// <param name="model">Model to convert</param>
+        /// <returns>Converted Model</returns>
+        private ConfigurationItem ConvertToDomainModel(ConfigurationItemViewModel model)
+        {
+            var custodian = m_NationRepository.Get(model.CustodianId);      
+            var domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian);
+            return domainModel;
         }
 
         /// <summary>
