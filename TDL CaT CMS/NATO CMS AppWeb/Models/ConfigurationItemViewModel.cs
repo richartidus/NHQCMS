@@ -30,6 +30,12 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DisplayName("Custodian")]
         public int CustodianId { get; set; }
+
+        /// <summary>
+        /// Name of the custodian
+        /// </summary>
+        [DisplayName("Custodian")]
+        public string CustodianName { get; set; }
         
         /// <summary>
         /// Name of the configuration item

@@ -88,7 +88,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Customdian of the Configuration item
         /// </summary>
-        public Nation Custodian
+        public virtual Nation Custodian
         {
             get
             {
@@ -96,9 +96,9 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                if (value == null)
-                    throw new ArgumentNullException("Custodian");
-                else
+                //if (value == null)
+                //    throw new ArgumentNullException("Custodian");
+                //else
                     m_Custodian = value;
             }
 

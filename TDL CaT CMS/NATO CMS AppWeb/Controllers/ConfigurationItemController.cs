@@ -110,7 +110,6 @@ namespace Nato.Cms.App.Web.Controllers
             ViewBag.Custodians = custodians;
         }
 
-
         /// <summary>
         /// Converts a view model into a domain model
         /// </summary>
@@ -136,6 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = item.Name,
                 Abbreviation = item.Abbreviation,
                 GroupId = item.Group.Id,
+                CustodianName = item.Custodian.Name
             };
             return viewModel;
         }
