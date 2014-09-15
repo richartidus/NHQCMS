@@ -33,9 +33,9 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="connectionStringName">Name of the connection string in the config file</param>
-        protected EntityFrameworkRepositoryBase(string connectionStringName)
-            : base(connectionStringName)
+        /// <param name="dbContext">Context this repository will use to access the database</param>
+        protected EntityFrameworkRepositoryBase(CmsDbContext dbContext)
+            : base(dbContext)
         {
             m_entities = m_DbContext.Set<TEntity>();
         }

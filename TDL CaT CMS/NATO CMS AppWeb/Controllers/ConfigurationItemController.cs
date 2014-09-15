@@ -89,6 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var configurationItem = ConvertToDomainModel(model);
                     group.AddConfigurationItem(configurationItem);
                     m_GroupRepository.Save(group);
+                    view = RedirectToAction("Index", new { groupId = group.Id });
                 }
                 catch (Exception ex)
                 {
