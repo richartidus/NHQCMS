@@ -15,7 +15,7 @@
         @Html.ValidationSummary(true)
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Name)
+            @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
 
                 @Html.EditorFor(model => model.Name)
@@ -24,7 +24,7 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ParentId)
+            @Html.LabelFor(model => model.ParentId, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
 
                 @Html.DropDownListFor(model => model.ParentId, new SelectList(ViewBag.ParentSelection, "Id", "Name"), string.Empty)
