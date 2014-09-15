@@ -146,6 +146,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
+    <Compile Include="Controllers\ConfigurationItemController.cs" />
     <Compile Include="Controllers\GroupController.cs" />
     <Compile Include="Controllers\ClassificationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -157,6 +158,7 @@
     </Compile>
     <Compile Include="Models\CommunityViewModel.cs" />
     <Compile Include="Models\ClassificationViewModel.cs" />
+    <Compile Include="Models\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
@@ -224,6 +226,8 @@
     <Content Include="Views\Group\New.cshtml" />
     <Content Include="Views\Group\Update.cshtml" />
     <Content Include="Views\Group\Manage.cshtml" />
+    <Content Include="Views\ConfigurationItem\Index.cshtml" />
+    <Content Include="Views\ConfigurationItem\New.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
