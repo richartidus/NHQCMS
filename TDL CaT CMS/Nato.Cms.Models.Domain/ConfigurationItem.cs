@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents an item that is under configuration management
     /// </summary>
-    public class ConfigurationItem : DataStoreEntityBase<int>
+    public class ConfigurationItem : DataStoreEntityBase<ConfigurationItem,int>
     {
         /// <summary>
         /// Member variable for property <see cref="Name"/>
@@ -96,9 +96,9 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                //if (value == null)
-                //    throw new ArgumentNullException("Custodian");
-                //else
+                if (value == null)
+                    throw new ArgumentNullException("Custodian");
+                else
                     m_Custodian = value;
             }
 

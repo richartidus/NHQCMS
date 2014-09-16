@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Base class that standard database object can interact with
     /// </summary>    
-    public abstract class DataStoreEntityBase<TIdentifier> : IDataStoreEntity<TIdentifier>
+    public abstract class DataStoreEntityBase<TEntity, TIdentifier> : IDataStoreEntity<TIdentifier> where TEntity : DataStoreEntityBase<TEntity, TIdentifier>
     {
 
         /// <summary>
@@ -34,9 +34,44 @@ namespace Nato.Cms.Models.Domain
             return !Id.Equals(default(TIdentifier));
         }
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="id">Id of the item in the database</param>
         protected DataStoreEntityBase(TIdentifier id = default(TIdentifier))
         {
             Id = id;
         }
+
+        /// <summary>
+        /// Equality check for database entity object
+        /// </summary>
+        /// <param name="obj">Object to carry equality check on</param>
+        /// <returns>Result of equality check</returns>
+        public override bool Equals(object obj)
+        {
+            if (obj == null || obj as TEntity == null)
+            {
+                return false;
+            }
+            else if (ReferenceEquals(this, obj))
+            {
+                return true;
+            }
+            else
+            {
+                var dbEntity = obj as TEntity;
+                if (this.Id.Equals(default(TIdentifier)) || dbEntity.Id.Equals(default(TIdentifier))) //if both have default ids then neither on in the database
+                {
+                    return false;
+                }
+                else
+                {
+                    return this.Id.Equals(dbEntity.Id);
+                }
+            }
+
+        }
+
     }
 }
