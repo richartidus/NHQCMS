@@ -94,10 +94,10 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_Custodian;
             }
-            set
+            private set
             {
                 if (value == null)
-                    throw new ArgumentNullException("Custodian");
+                    throw new ArgumentNullException("Configuration must have a custodian","Custodian");
                 else
                     m_Custodian = value;
             }
@@ -118,10 +118,8 @@ namespace Nato.Cms.Models.Domain
             { 
                 return m_Group; 
             }
-            set
-            {
-                if (value == null)
-                    throw new ArgumentNullException("Group");
+            private set
+            {               
                 m_Group = value;
             }
         }
@@ -148,6 +146,20 @@ namespace Nato.Cms.Models.Domain
 
             edition.ConfigurationItem = this;
             m_Editions.Add(edition);
+        }
+
+        /// <summary>
+        /// Sets the group this item is configuration managed by
+        /// </summary>
+        /// <param name="group">Group</param>
+        public void SetGroup(Group group)
+        {
+            if (group == null)
+                throw new ArgumentNullException("Configuration item must be managed by a group","group");
+
+            this.Group = group;
+            group.AddConfigurationItem(this);
+          
         }
 
         /// <summary>

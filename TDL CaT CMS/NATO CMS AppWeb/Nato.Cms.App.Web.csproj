@@ -167,6 +167,7 @@
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -232,6 +233,7 @@
     <Content Include="Views\Group\Manage.cshtml" />
     <Content Include="Views\ConfigurationItem\Index.cshtml" />
     <Content Include="Views\ConfigurationItem\New.cshtml" />
+    <Content Include="Views\ConfigurationItem\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">

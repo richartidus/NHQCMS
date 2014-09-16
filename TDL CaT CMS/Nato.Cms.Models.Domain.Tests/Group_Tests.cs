@@ -328,26 +328,6 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.AreEqual(group, configurationItem.Group);
         }
 
-        [TestMethod]
-        public void AddConfigurationItemTwiceFails_Test()
-        {
-            var group = new Group("TDL CaT");
-            var nation = new Mock<Nation>();
-            var configurationItem = new ConfigurationItem("STANAG 5516","5516",nation.Object);
-
-            group.AddConfigurationItem(configurationItem);
-
-            try
-            {
-                group.AddConfigurationItem(configurationItem);
-                Assert.Fail();
-            }
-            catch(ArgumentException)
-            {
-
-            }
-        }
-
         /// <summary>
         /// Ensure a null group cannot be added to the configuration item
         /// </summary>

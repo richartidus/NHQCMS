@@ -28,11 +28,17 @@ namespace Nato.Cms.App.Web.Controllers
         private INationRepository m_NationRepository = default(INationRepository);
 
         /// <summary>
+        /// Configuration item respository
+        /// </summary>
+        private IConfigurationItemRepository m_ConfigurationItemRepository = default(IConfigurationItemRepository);
+
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="groupRepository">Group repository this group will use</param>
-        public ConfigurationItemController(IGroupRepository groupRepository,INationRepository nationRepository)
+        public ConfigurationItemController(IConfigurationItemRepository configurationItemRepository, IGroupRepository groupRepository, INationRepository nationRepository)
         {
+            this.m_ConfigurationItemRepository = configurationItemRepository;
             this.m_GroupRepository = groupRepository;
             this.m_NationRepository = nationRepository;
         }
@@ -54,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var configurationItems = group.ConfigurationItems.Select(cItem => ConvertToViewModel(cItem));
                 view = View("Index", configurationItems);
             }
-            catch(EntityNotFoundException)
+            catch (EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
@@ -69,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(int groupId)
         {
             var viewModel = new ConfigurationItemViewModel() { GroupId = groupId };
-            AddAvailableCustodiantsToViewBag();
+            AddAvailableCustodiansToViewBag();
             return View("New", viewModel);
         }
 
@@ -80,40 +86,99 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude="Id")]ConfigurationItemViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")]ConfigurationItemViewModel model)
         {
-            ActionResult view = View("New",model);
+            ActionResult view = View("New", model);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var group = m_GroupRepository.Get(model.GroupId);
                     var configurationItem = ConvertToDomainModel(model);
-                    group.AddConfigurationItem(configurationItem);
-                    m_GroupRepository.Save(group);
-                    view = RedirectToAction("Index", new { groupId = group.Id });
+                    m_ConfigurationItemRepository.Save(configurationItem);
+                    view = RedirectToAction("Index", new { groupId = configurationItem.Group.Id });
                 }
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
-                    AddAvailableCustodiantsToViewBag();
+                    AddAvailableCustodiansToViewBag();
                 }
             }
             else
             {
-                AddAvailableCustodiantsToViewBag();
+                AddAvailableCustodiansToViewBag();
+            }
+
+            return view;
+        }
+
+
+        /// <summary>
+        /// Returns a view to update a configuration item with
+        /// </summary>
+        /// <param name="groupId">Id of the group this belongs this</param>
+        /// <param name="id">Configuration item id</param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            ActionResult view = default(ActionResult);
+            AddAvailableCustodiansToViewBag();
+            try
+            {
+                var configurationItem = m_ConfigurationItemRepository.Get(id);
+                var viewModel = ConvertToViewModel(configurationItem);
+                view = View("Update", viewModel);
+
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
 
             return view;
         }
 
         /// <summary>
+        /// Updates the supplied configuration item in the database
+        /// </summary>
+        /// <param name="model">Model to update</param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(ConfigurationItemViewModel model)
+        {
+            ActionResult view = View("Update", model);
+
+            if (ModelState.IsValid)
+            {
+                var configurationItem = ConvertToDomainModel(model);
+                try
+                {
+                    m_ConfigurationItemRepository.Save(configurationItem);
+                    view = RedirectToAction("Index", new { groupId = model.GroupId });
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    AddAvailableCustodiansToViewBag();
+                }
+            }
+            else
+            {
+                AddAvailableCustodiansToViewBag();
+            }
+
+            return view;
+        }
+
+
+        /// <summary>
         /// Adds custodians to the view bag
         /// </summary>
-        private void AddAvailableCustodiantsToViewBag()
+        private void AddAvailableCustodiansToViewBag()
         {
-            var custodians = m_NationRepository.Get().OrderBy(nation=>nation.Abbreviation);
+            var custodians = m_NationRepository.Get().OrderBy(nation => nation.Abbreviation);
             ViewBag.Custodians = custodians;
         }
 
@@ -124,8 +189,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Converted Model</returns>
         private ConfigurationItem ConvertToDomainModel(ConfigurationItemViewModel model)
         {
-            var custodian = m_NationRepository.Get(model.CustodianId);      
+            var custodian = m_NationRepository.Get(model.CustodianId);
             var domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian);
+            domainModel.SetGroup(m_GroupRepository.Get(model.GroupId));
             return domainModel;
         }
 
@@ -141,6 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = item.Id,
                 Name = item.Name,
                 Abbreviation = item.Abbreviation,
+                CustodianId = item.Custodian.Id,
                 GroupId = item.Group.Id,
                 CustodianName = item.Custodian.Name
             };

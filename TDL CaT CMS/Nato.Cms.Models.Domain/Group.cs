@@ -230,12 +230,12 @@ namespace Nato.Cms.Models.Domain
 
             if (item == null)
                 throw new ArgumentNullException("item");
-            else if (m_ConfigurationItems.Contains(item))
-                throw new ArgumentException("Group already manages this configuration item", "item");
 
-            item.Group = this;
-            m_ConfigurationItems.Add(item);
+            if(!this.Equals(item.Group))
+                item.SetGroup(this);
 
+            if(!m_ConfigurationItems.Contains(item))
+                m_ConfigurationItems.Add(item);
 
         }
 
