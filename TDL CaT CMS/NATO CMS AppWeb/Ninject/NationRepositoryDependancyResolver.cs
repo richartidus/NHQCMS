@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Ninject
         /// </summary>
         public override void Load()
         {
-            Bind<INationRepository>().To<NationRepository>();//.WithConstructorArgument("CmsContext");             
+            Bind<INationRepository>().To<NationRepository>();           
         }
     }
 }
