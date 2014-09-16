@@ -47,14 +47,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns view with list of configuration items for the group supplied
         /// </summary>
         /// <returns></returns>
-        /// <param name="groupId">Id of the group to show configuration items for</param>
-        public ActionResult Index(int groupId)
+        /// <param name="id">Id of the group to show configuration items for</param>
+        public ActionResult Index(int id)
         {
             ActionResult view = default(ActionResult);
 
             try
             {
-                var group = m_GroupRepository.Get(groupId);
+                var group = m_GroupRepository.Get(id);
                 ViewBag.GroupName = group.Name;
                 ViewBag.GroupId = group.Id;
                 var configurationItems = group.ConfigurationItems.Select(cItem => ConvertToViewModel(cItem));
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var configurationItem = ConvertToDomainModel(model);
                     m_ConfigurationItemRepository.Save(configurationItem);
-                    view = RedirectToAction("Index", new { groupId = configurationItem.Group.Id });
+                    view = RedirectToAction("Index", new { id = configurationItem.Group.Id });
                 }
                 catch (Exception ex)
                 {
@@ -156,7 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     m_ConfigurationItemRepository.Save(configurationItem);
-                    view = RedirectToAction("Index", new { groupId = model.GroupId });
+                    view = RedirectToAction("Index", new { id = model.GroupId });
                 }
                 catch (Exception ex)
                 {
