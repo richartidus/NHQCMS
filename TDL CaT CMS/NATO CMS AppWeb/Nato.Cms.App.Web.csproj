@@ -241,6 +241,7 @@
     <Content Include="Views\ConfigurationItem\New.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\CheckableListTableViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\LinkedCheckableListTableViewModel.cshtml" />
+    <Content Include="Views\Releasability\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">

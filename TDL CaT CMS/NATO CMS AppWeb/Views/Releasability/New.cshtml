@@ -73,9 +73,7 @@
     <script>
         $(document).ready(function () {
             $(".community-table :checkbox").click(function (e) {
-                console.log("clicked!");
                 $(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function () {
-                    console.log(this);
                     $(this).toggle();
                     $(this).find(":checkbox").prop("checked", false);
                 });
