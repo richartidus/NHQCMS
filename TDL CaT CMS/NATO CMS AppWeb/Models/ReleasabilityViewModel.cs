@@ -29,5 +29,11 @@ namespace Nato.Cms.App.Web.Models
         /// List of nations. This is not stored in the actual model.
         /// </summary>
         public List<LinkedCheckableListTableViewModel> NationsList { get; set; }
+
+        public ReleasabilityViewModel()
+        {
+            CommunitiesList = new List<CheckableListTableViewModel>();
+            NationsList = new List<LinkedCheckableListTableViewModel>();
+        }
     }
 }

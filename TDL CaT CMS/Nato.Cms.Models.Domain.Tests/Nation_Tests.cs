@@ -203,5 +203,18 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.AreEqual(community.Name, nation.Community.Name);
         }
 
+        /// <summary>
+        /// Make sure the CommunityId property can be correctly set/retrieved
+        /// </summary>
+        [TestMethod]
+        public void SetCommunityId_Test()
+        {
+            var communityId = 1;
+
+            var nation = new Nation("Test");
+            nation.CommunityId = communityId;
+
+            Assert.AreEqual(communityId, nation.CommunityId);
+        }
     }
 }

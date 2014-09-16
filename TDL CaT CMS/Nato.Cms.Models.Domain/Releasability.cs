@@ -60,6 +60,9 @@ namespace Nato.Cms.Models.Domain
             : base(id)
         {
             Name = name;
+
+            Communities = new List<Community>();
+            Nations = new List<Nation>();
         }
     }
 }
