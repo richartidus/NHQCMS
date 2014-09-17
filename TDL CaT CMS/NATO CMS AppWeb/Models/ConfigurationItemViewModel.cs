@@ -51,5 +51,18 @@ namespace Nato.Cms.App.Web.Models
         [MaxLength(10)]
         public string Abbreviation { get; set; }
 
+        /// <summary>
+        /// Editions of the configuration item
+        /// </summary>
+        public List<ConfigurationItemEditionViewModel> Editions { get; set; }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public ConfigurationItemViewModel()
+        {
+            Editions = new List<ConfigurationItemEditionViewModel>();
+        }
+
     }
 }

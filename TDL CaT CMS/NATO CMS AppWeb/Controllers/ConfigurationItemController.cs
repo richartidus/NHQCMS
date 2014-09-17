@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
@@ -112,7 +113,6 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-
         /// <summary>
         /// Returns a view to update a configuration item with
         /// </summary>
@@ -172,7 +172,6 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-
         /// <summary>
         /// Adds custodians to the view bag
         /// </summary>
@@ -198,20 +197,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Converts the configuration item domain model into the view model
         /// </summary>
-        /// <param name="item"></param>
+        /// <param name="item">Configuration item to convert</param>
         /// <returns></returns>
         private ConfigurationItemViewModel ConvertToViewModel(ConfigurationItem item)
         {
-            var viewModel = new ConfigurationItemViewModel()
-            {
-                Id = item.Id,
-                Name = item.Name,
-                Abbreviation = item.Abbreviation,
-                CustodianId = item.Custodian.Id,
-                GroupId = item.Group.Id,
-                CustodianName = item.Custodian.Name
-            };
-            return viewModel;
+            var converter = new ConfigurationItemModelConverter();
+            return converter.ToViewModel(item);
         }
 
     }

@@ -1,5 +1,6 @@
 
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
@@ -38,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
             m_ConfigurationItemEditionRepository = configurationItemEditionRepository;
             m_ConfigurationItemRepository = configurationItemRepository;
         }
-        
+
         /// <summary>
         /// Returns view containing all editions for a given configuratin item
         /// </summary>
@@ -47,20 +48,46 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(int id)
         {
             ActionResult view = default(ActionResult);
-            
+
             try
             {
                 var configurationItem = m_ConfigurationItemRepository.Get(id);
-                var editionViewModels = configurationItem.Editions.Select(edition => ConvertToViewModel(edition));
-                ViewBag.ConfigurationItemTitle = configurationItem.Name;
-                ViewBag.GroupId = configurationItem.Group.Id;
-                view = View("Index", editionViewModels);
+
+                var converter = new ConfigurationItemModelConverter();
+                var viewModel = converter.ToViewModel(configurationItem);
+                view = View("Index", viewModel);
             }
-            catch(EntityNotFoundException)
+            catch (EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            
+
+            return view;
+        }
+
+        /// <summary>
+        /// Returns a view for creating a new edition
+        /// </summary>
+        /// <returns>view for creating new edition</returns>
+        /// <param name="id">Id of the configuration item</param>
+        public ActionResult New(int id)
+        {
+            ActionResult view = default(ActionResult);
+            try
+            {
+                var configurationItem = m_ConfigurationItemRepository.Get(id);
+                var newEdition = new ConfigurationItemEditionViewModel()
+                {
+                    ConfigurationItemId = configurationItem.Id
+                };
+
+                view = View("New", newEdition);
+
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             return view;
         }
 
@@ -80,5 +107,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return viewModel;
         }
-	}
+    }
 }

@@ -1,11 +1,14 @@
-@model IEnumerable<Nato.Cms.App.Web.Models.ConfigurationItemEditionViewModel>
+@model Nato.Cms.App.Web.Models.ConfigurationItemViewModel
 
 @{
-    ViewBag.Title = string.Format("{0} Editions", ViewBag.ConfigurationItemTitle);
+    ViewBag.Title = string.Format("{0} Editions",Model.Name);
 }
 
 <h2>@ViewBag.Title</h2>
 
+<p>
+    @Html.ActionLink("New...", "New", new { id = Model.Id })
+</p>
 
 <table class="table">
     <tr>
@@ -15,7 +18,7 @@
         </th>
     </tr>
 
-    @foreach (var item in Model)
+    @foreach (var item in Model.Editions)
     {
         <tr>
             <td>
@@ -29,5 +32,5 @@
 </table>
 
 <div>
-    @Html.ActionLink("Back to Configuration Items", "Index", "ConfigurationItem", new { id = ViewBag.GroupId }, null)
+    @Html.ActionLink("Back to Configuration Items", "Index", "ConfigurationItem", new { id = Model.GroupId }, null)
 </div>
