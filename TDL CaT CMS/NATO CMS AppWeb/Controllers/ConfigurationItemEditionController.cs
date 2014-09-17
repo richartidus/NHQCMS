@@ -70,6 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>view for creating new edition</returns>
         /// <param name="id">Id of the configuration item</param>
+        [HttpGet]
         public ActionResult New(int id)
         {
             ActionResult view = default(ActionResult);
@@ -92,20 +93,55 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Creates a new edition
+        /// </summary>
+        /// <param name="model">Model to create new edition from</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult New([Bind(Exclude = "Id")]ConfigurationItemEditionViewModel model)
+        {
+            ActionResult view = View("New", model);
+
+            if(ModelState.IsValid)
+            {
+                var edition = ConvertToDomainModel(model);
+
+                try
+                {
+                    m_ConfigurationItemEditionRepository.Save(edition);
+                    view = RedirectToAction("Index", new { id = model.ConfigurationItemId });
+                }
+                catch(Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
+
+            return view;
+        }
+
+        /// <summary>
         /// Converts the domain model to the view model
         /// </summary>
         /// <param name="edition">Edition to convert</param>
         /// <returns>Configuration item edtion view model</returns>
         private ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
         {
-            var viewModel = new ConfigurationItemEditionViewModel()
-            {
-                Id = edition.Id,
-                Name = edition.Name,
-                ConfigurationItemId = edition.ConfigurationItem.Id
-            };
-
+            var converter = new ConfigurationItemEditionModelConverter();
+            var viewModel = converter.ConvertToViewModel(edition);
             return viewModel;
+        }
+
+        /// <summary>
+        /// Converts a view model to domain model
+        /// </summary>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        private ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
+        {
+            var edition = new ConfigurationItemEdition(item.Id, item.Name);
+            edition.ConfigurationItem = m_ConfigurationItemRepository.Get(item.ConfigurationItemId);
+            return edition;
         }
     }
 }
