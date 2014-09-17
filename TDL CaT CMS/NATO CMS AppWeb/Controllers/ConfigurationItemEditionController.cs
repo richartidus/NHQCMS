@@ -1,0 +1,84 @@
+
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web;
+using System.Web.Mvc;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for the configuration item edition views
+    /// </summary>
+    public class ConfigurationItemEditionController : Controller
+    {
+
+        /// <summary>
+        /// Repository responsible for storing configuration item editions
+        /// </summary>
+        private IConfigurationItemEditionRepository m_ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
+
+        /// <summary>
+        /// Repository used by the controller for configuration items
+        /// </summary>
+        private IConfigurationItemRepository m_ConfigurationItemRepository = default(IConfigurationItemRepository);
+
+        /// <summary>
+        /// Constructor 
+        /// </summary>
+        /// <param name="configurationItemEditionRepository">Repository for configuration item edition</param>
+        /// <param name="configurationItemRepository">Repository for configuration items</param>
+        public ConfigurationItemEditionController(IConfigurationItemEditionRepository configurationItemEditionRepository, IConfigurationItemRepository configurationItemRepository)
+        {
+            m_ConfigurationItemEditionRepository = configurationItemEditionRepository;
+            m_ConfigurationItemRepository = configurationItemRepository;
+        }
+        
+        /// <summary>
+        /// Returns view containing all editions for a given configuratin item
+        /// </summary>
+        /// <param name="id">Id of the configuration item to manage editions for</param>
+        /// <returns>View</returns>
+        public ActionResult Index(int id)
+        {
+            ActionResult view = default(ActionResult);
+            
+            try
+            {
+                var configurationItem = m_ConfigurationItemRepository.Get(id);
+                var editionViewModels = configurationItem.Editions.Select(edition => ConvertToViewModel(edition));
+                ViewBag.ConfigurationItemTitle = configurationItem.Name;
+                ViewBag.GroupId = configurationItem.Group.Id;
+                view = View("Index", editionViewModels);
+            }
+            catch(EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            
+            return view;
+        }
+
+        /// <summary>
+        /// Converts the domain model to the view model
+        /// </summary>
+        /// <param name="edition">Edition to convert</param>
+        /// <returns>Configuration item edtion view model</returns>
+        private ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
+        {
+            var viewModel = new ConfigurationItemEditionViewModel()
+            {
+                Id = edition.Id,
+                Name = edition.Name,
+                ConfigurationItemId = edition.ConfigurationItem.Id
+            };
+
+            return viewModel;
+        }
+	}
+}

@@ -1,0 +1,33 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.ConfigurationItemEditionViewModel>
+
+@{
+    ViewBag.Title = string.Format("{0} Editions", ViewBag.ConfigurationItemTitle);
+}
+
+<h2>@ViewBag.Title</h2>
+
+
+<table class="table">
+    <tr>
+
+        <th>
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ConfigurationItemId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>         
+        </tr>
+    }
+</table>
+
+<div>
+    @Html.ActionLink("Back to Configuration Items", "Index", "ConfigurationItem", new { id = ViewBag.GroupId }, null)
+</div>

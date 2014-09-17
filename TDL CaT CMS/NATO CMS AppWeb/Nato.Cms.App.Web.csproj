@@ -151,6 +151,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
     <Compile Include="Controllers\ConfigurationItemController.cs" />
+    <Compile Include="Controllers\ConfigurationItemEditionController.cs" />
     <Compile Include="Controllers\GroupController.cs" />
     <Compile Include="Controllers\ClassificationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -162,11 +163,13 @@
     </Compile>
     <Compile Include="Models\CommunityViewModel.cs" />
     <Compile Include="Models\ClassificationViewModel.cs" />
+    <Compile Include="Models\ConfigurationItemEditionViewModel.cs" />
     <Compile Include="Models\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
@@ -234,6 +237,7 @@
     <Content Include="Views\ConfigurationItem\Index.cshtml" />
     <Content Include="Views\ConfigurationItem\New.cshtml" />
     <Content Include="Views\ConfigurationItem\Update.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
