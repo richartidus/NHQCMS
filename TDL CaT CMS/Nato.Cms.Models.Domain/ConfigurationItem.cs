@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents an item that is under configuration management
     /// </summary>
-    public class ConfigurationItem : DataStoreEntityBase<ConfigurationItem,int>
+    public class ConfigurationItem : DataStoreEntityBase<ConfigurationItem, int>
     {
         /// <summary>
         /// Member variable for property <see cref="Name"/>
@@ -97,7 +97,7 @@ namespace Nato.Cms.Models.Domain
             private set
             {
                 if (value == null)
-                    throw new ArgumentNullException("Configuration must have a custodian","Custodian");
+                    throw new ArgumentNullException("Configuration must have a custodian", "Custodian");
                 else
                     m_Custodian = value;
             }
@@ -108,18 +108,18 @@ namespace Nato.Cms.Models.Domain
         /// Database id of the group that manages this configuration item
         /// </summary>
         public int GroupId { get; set; }
-        
+
         /// <summary>
         ///Group that manages this configuration item 
         /// </summary>
-        public virtual Group Group 
+        public virtual Group Group
         {
             get
-            { 
-                return m_Group; 
+            {
+                return m_Group;
             }
             private set
-            {               
+            {
                 m_Group = value;
             }
         }
@@ -134,18 +134,22 @@ namespace Nato.Cms.Models.Domain
                 return m_Editions;
             }
         }
-        
+
         /// <summary>
         /// Adds an edition to the configuration item
         /// </summary>
         /// <param name="edition">Edition to add</param>
         public void AddEdition(ConfigurationItemEdition edition)
         {
-            if(edition==null)
+            if (edition == null)
                 throw new ArgumentNullException("edition");
 
-            edition.ConfigurationItem = this;
-            m_Editions.Add(edition);
+            if (!m_Editions.Contains(edition))
+                m_Editions.Add(edition);
+
+            if (!this.Equals(edition.ConfigurationItem))
+                edition.SetConfigurationItem(this);
+
         }
 
         /// <summary>
@@ -155,11 +159,11 @@ namespace Nato.Cms.Models.Domain
         public void SetGroup(Group group)
         {
             if (group == null)
-                throw new ArgumentNullException("Configuration item must be managed by a group","group");
+                throw new ArgumentNullException("Configuration item must be managed by a group", "group");
 
             this.Group = group;
             group.AddConfigurationItem(this);
-          
+
         }
 
         /// <summary>

@@ -49,7 +49,22 @@ namespace Nato.Cms.Models.Domain
         public virtual ConfigurationItem ConfigurationItem
         {
             get;
-            set;
+            private set;
+        }
+
+        /// <summary>
+        /// Sets the configuration item of the parent
+        /// </summary>
+        /// <param name="item">Item to change</param>
+        public void SetConfigurationItem(ConfigurationItem item)
+        {
+            if (item == null)
+                throw new ArgumentNullException("item");
+
+            this.ConfigurationItem = item;
+
+            item.AddEdition(this);
+
         }
 
         /// <summary>

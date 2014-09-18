@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var edition = ConvertToDomainModel(viewModel);
-                    edition.ConfigurationItemId = edition.ConfigurationItem.Id;
+                    //edition.ConfigurationItemId = edition.ConfigurationItem.Id;
                     m_ConfigurationItemEditionRepository.Save(edition);                   
                     view = RedirectToAction("Index", new { id = edition.ConfigurationItem.Id });
                 }
@@ -194,7 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
         private ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
         {
             var edition = new ConfigurationItemEdition(item.Id, item.Name);
-            edition.ConfigurationItem = m_ConfigurationItemRepository.Get(item.ConfigurationItemId);
+            edition.SetConfigurationItem(m_ConfigurationItemRepository.Get(item.ConfigurationItemId));
             return edition;
         }
     }
