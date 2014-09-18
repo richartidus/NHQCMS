@@ -46,7 +46,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Configuration item this is an edition for
         /// </summary>
-        public ConfigurationItem ConfigurationItem
+        public virtual ConfigurationItem ConfigurationItem
         {
             get;
             set;

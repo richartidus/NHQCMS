@@ -98,6 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to create new edition from</param>
         /// <returns></returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")]ConfigurationItemEditionViewModel model)
         {
             ActionResult view = View("New", model);
@@ -120,6 +121,59 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// Returns a view for updating an edition
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            ActionResult view = default(ActionResult);
+
+            try
+            {
+                var edition = m_ConfigurationItemEditionRepository.Get(id);
+                var viewModel = ConvertToViewModel(edition);
+         
+                view = View("Update", viewModel);
+
+            }
+            catch(EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            return view;
+        }
+
+        /// <summary>
+        /// Updates the edition in the data store
+        /// </summary>
+        /// <param name="viewModel">view model to update</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult Update(ConfigurationItemEditionViewModel viewModel)
+        {
+            ActionResult view = View("Update", viewModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var edition = ConvertToDomainModel(viewModel);
+                    edition.ConfigurationItemId = edition.ConfigurationItem.Id;
+                    m_ConfigurationItemEditionRepository.Save(edition);                   
+                    view = RedirectToAction("Index", new { id = edition.ConfigurationItem.Id });
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
+
+            return view;
+        }
+        
         /// <summary>
         /// Converts the domain model to the view model
         /// </summary>

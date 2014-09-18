@@ -241,6 +241,7 @@
     <Content Include="Views\ConfigurationItem\Update.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Index.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\New.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
