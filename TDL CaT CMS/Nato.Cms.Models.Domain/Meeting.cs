@@ -11,7 +11,8 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class Meeting:DataStoreEntityBase<Meeting,int>
     {
-
+        
+        
         /// <summary>
         /// Planned start time for the meeting
         /// </summary>
@@ -48,7 +49,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
         public Meeting(int number,int id = default(int)):base(id)
-        {}
+        {
+            Number = number;
+        }
 
     }
 }
