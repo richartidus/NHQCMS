@@ -1,4 +1,5 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -311,5 +312,40 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.IsTrue(capTwo.Children.Contains(tdlCat));
             Assert.IsFalse(capOne.Children.Contains(tdlCat));
         }
+
+        /// <summary>
+        /// Ensures both configuration item and group change to reflect new relationship when adding Configuration item to group
+        /// </summary>
+        [TestMethod]
+        public void AddConfigurationItemToGroup_Test()
+        {
+            var group = new Group("TDL CaT");
+            var nation = new Mock<Nation>();
+            var configurationItem = new ConfigurationItem("STANAG 5516","5516",nation.Object);
+
+            group.AddConfigurationItem(configurationItem);
+            Assert.IsTrue(group.ConfigurationItems.Contains(configurationItem));
+            Assert.AreEqual(group, configurationItem.Group);
+        }
+
+        /// <summary>
+        /// Ensure a null group cannot be added to the configuration item
+        /// </summary>
+        [TestMethod]
+        public void AddNullConfigurationItemFails_Test()
+        {
+            var group = new Group("TDL CaT");
+
+            try
+            {
+                group.AddConfigurationItem(null);
+                Assert.Fail();
+            }
+            catch (ArgumentNullException)
+            {
+                //pass!
+            }
+        }
+
     }
 }

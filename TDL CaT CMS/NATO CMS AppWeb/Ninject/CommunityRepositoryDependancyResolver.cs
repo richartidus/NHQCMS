@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Ninject
     {
         public override void Load()
         {
-            Bind<ICommunityRepository>().To<CommunityRepository>().WithConstructorArgument("CmsContext");
+            Bind<ICommunityRepository>().To<CommunityRepository>();
         }
     }
 }

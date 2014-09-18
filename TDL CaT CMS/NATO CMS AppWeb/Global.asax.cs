@@ -1,3 +1,4 @@
+using Nato.Cms.Data;
 using Ninject;
 using Ninject.Modules;
 using Ninject.Web.Common;
@@ -32,6 +33,8 @@ namespace Nato.Cms.App.Web
         {
             var kernal = new StandardKernel();
             kernal.Load(Assembly.GetExecutingAssembly());
+            kernal.Bind<CmsDbContext>().To<CmsDbContext>().InRequestScope().WithConstructorArgument("CmsContext");
+
             return kernal;
         }
     }

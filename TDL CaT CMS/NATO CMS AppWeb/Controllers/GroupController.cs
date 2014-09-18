@@ -84,6 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
+                    AddAvailableParentsToViewBag();
                 }
             }
             else
@@ -128,16 +129,23 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult view = View(model);
 
-            try
+            if (ModelState.IsValid)
             {
-                var group = ConvertToDomainModel(model);
+                try
+                {
+                    var group = ConvertToDomainModel(model);
 
-                m_Repository.Save(group);
-                view = RedirectToAction("Index");
+                    m_Repository.Save(group);
+                    view = RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    AddAvailableParentsToViewBag();
+                }
             }
-            catch (Exception ex)
+            else
             {
-                ModelState.AddModelError(string.Empty,ex.Message);
                 AddAvailableParentsToViewBag();
             }
             return view;
@@ -177,5 +185,16 @@ namespace Nato.Cms.App.Web.Controllers
             return group;
         }
 
+        /// <summary>
+        /// Returns a view to manage a specifice group
+        /// </summary>
+        /// <param name="id">Id of the group</param>
+        /// <returns>View for managing a group</returns>
+        public ActionResult Manage(int id)
+        {
+            var group = m_Repository.Get(id);
+            var groupView = ConvertToViewModel(group);
+            return View("Manage", groupView);
+        }
     }
 }

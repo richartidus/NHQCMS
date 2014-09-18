@@ -15,8 +15,8 @@ namespace Nato.Cms.Data.Repositories
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="connectionStringName">Name of the connection string in the config file</param>
-        public ClassificationRepository(string connectionStringName)
-            : base(connectionStringName) { }
+        /// <param name="dbContext">Db context of repository will use</param>
+        public ClassificationRepository(CmsDbContext dbContext)
+            : base(dbContext) { }
     }
 }

@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a community within the Domain model
     /// </summary>
-    public class Community : DataStoreEntityBase<int>
+    public class Community : DataStoreEntityBase<Community,int>
     {
         /// <summary>
         /// Member variable for <see cref="Name"/> property

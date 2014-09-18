@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Ninject
     {
         public override void Load()
         {
-            Bind<IClassificationRepository>().To<ClassificationRepository>().WithConstructorArgument("CmsContext");
+            Bind<IClassificationRepository>().To<ClassificationRepository>();
         }
     }
 }
