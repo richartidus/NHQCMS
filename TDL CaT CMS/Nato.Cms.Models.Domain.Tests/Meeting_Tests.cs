@@ -21,5 +21,23 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.AreEqual(meetingNumber, meeting.Number);
             Assert.AreEqual(id, meeting.Id);
         }
+
+        /// <summary>
+        /// Ensure only valid start dates can be set
+        /// </summary>
+        [TestMethod]
+        public void InvalidStartDates_Test()
+        {
+            var meeting = new Meeting(2);
+
+            var badValues = new DateTime[]
+            {
+                DateTime.MinValue,
+                DateTime.MaxValue,
+            };
+
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Meeting, ArgumentException,DateTime>(meeting, badValues, m=>m.Start);
+
+        }
     }
 }

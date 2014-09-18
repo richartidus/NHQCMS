@@ -50,7 +50,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidNames = new string[] { "!UnitedStates", "", " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" };
             var nation = new Nation("Portugal");
 
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidNames, x => x.Name);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidNames, x => x.Name);
         }
 
         /// <summary>
@@ -96,7 +96,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidAbbreviations = new string[] { "US", "USAA", "U", "GBRWER" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidAbbreviations, x => x.Abbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidAbbreviations, x => x.Abbreviation);
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidAbbreviations = new string[] { "!US", "US@", "U1K", "U K", " U ", "gBr", "gbr" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidAbbreviations, x => x.Abbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidAbbreviations, x => x.Abbreviation);
         }
 
         /// <summary>
@@ -152,7 +152,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidShortAbbreviations = new string[] { "U", "K", "GBR", "USA" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidShortAbbreviations, x => nation.ShortAbbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidShortAbbreviations, x => nation.ShortAbbreviation);
         }
 
         /// <summary>
@@ -163,7 +163,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidShortAbbreviations = new string[] { "U!", " K", "uk", "uK", "1K" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException>(nation, invalidShortAbbreviations, x => x.ShortAbbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidShortAbbreviations, x => x.ShortAbbreviation);
         }
 
         /// <summary>
