@@ -9,19 +9,58 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents the physical sit down meeting of a meeting period
     /// </summary>
-    public class Meeting:DataStoreEntityBase<Meeting,int>
+    public class Meeting : DataStoreEntityBase<Meeting, int>
     {
-        
-        
+        /// <summary>
+        /// Member variable for property <see cref="Start"/>
+        /// </summary>
+        private DateTime m_StartDate = default(DateTime);
+
+        /// <summary>
+        /// Member variable for property <see cref="End"/>
+        /// </summary>
+        private DateTime m_EndDate = default(DateTime);
+
+
         /// <summary>
         /// Planned start time for the meeting
         /// </summary>
-        public DateTime Start { get; set; }
+        public DateTime Start
+        {
+            get
+            { return m_StartDate; }
+
+            set
+            {
+                if (value == DateTime.MinValue || value == DateTime.MaxValue)
+                    throw new ArgumentException("Start");
+                else if (End != default(DateTime) && value > End)
+                    throw new ArgumentException("Start date cannot be after end date", "Start");
+
+                m_StartDate = value;
+            }
+        }
 
         /// <summary>
         /// Planned end time for the meeting
         /// </summary>
-        public DateTime End { get; set; }
+        public DateTime End
+        {
+            get
+            {
+                return m_EndDate;
+            }
+            set
+            {
+                if (value == DateTime.MinValue || value == DateTime.MaxValue)
+                    throw new ArgumentException("End");
+                else if (Start != default(DateTime) && value < Start)
+                    throw new ArgumentException("End date cannot be before start", "End");
+                
+                m_EndDate = value;
+            }
+
+        }
 
         /// <summary>
         /// Meeting number for the application
@@ -42,13 +81,14 @@ namespace Nato.Cms.Models.Domain
         /// EF Constructor
         /// </summary>
         protected Meeting() { }
-       
+
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
-        public Meeting(int number,int id = default(int)):base(id)
+        public Meeting(int number, int id = default(int))
+            : base(id)
         {
             Number = number;
         }

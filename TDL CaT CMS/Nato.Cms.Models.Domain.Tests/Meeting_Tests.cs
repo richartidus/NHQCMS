@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SimpleConstructor_Test()
         {
-            int meetingNumber = 2,id=1;
+            int meetingNumber = 2, id = 1;
             var meeting = new Meeting(meetingNumber, id);
 
             Assert.AreEqual(meetingNumber, meeting.Number);
@@ -26,18 +26,38 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Ensure only valid start dates can be set
         /// </summary>
         [TestMethod]
-        public void InvalidStartDates_Test()
+        public void InvalidStartDatesFail_Test()
         {
             var meeting = new Meeting(2);
+            meeting.End = new DateTime(2014, 06, 20);
 
             var badValues = new DateTime[]
             {
                 DateTime.MinValue,
                 DateTime.MaxValue,
+                new DateTime(2014,06,21) //invalid as it is after end date
             };
 
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Meeting, ArgumentException,DateTime>(meeting, badValues, m=>m.Start);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Meeting, ArgumentException, DateTime>(meeting, badValues, m => m.Start);
+        }
 
+        /// <summary>
+        /// Ensures invalid end dates for meeting cannot be set
+        /// </summary>
+        [TestMethod]
+        public void InvalidEndDatesFail_Test()
+        {
+            var meeting = new Meeting(2);
+            meeting.Start = new DateTime(2014, 06, 15);
+
+            var badValues = new DateTime[]
+            {
+                DateTime.MinValue,
+                DateTime.MaxValue,
+                new DateTime(2014,06,14) //invalid as it is before start date
+            };
+
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Meeting, ArgumentException, DateTime>(meeting, badValues, m => m.End);
         }
     }
 }
