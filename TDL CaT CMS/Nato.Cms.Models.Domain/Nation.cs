@@ -164,6 +164,8 @@ namespace Nato.Cms.Models.Domain
             return regEx.IsMatch(abbreviation);
         }
 
+        public virtual ICollection<Releasability> Releasabilities { get; set; }
+
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>

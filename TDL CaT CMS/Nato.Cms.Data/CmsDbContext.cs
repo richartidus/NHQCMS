@@ -31,6 +31,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new CommunityMap());
             modelBuilder.Configurations.Add(new ClassificationMap());
             modelBuilder.Configurations.Add(new GroupMapping());
+            modelBuilder.Configurations.Add(new ReleasabilityMap());
             modelBuilder.Configurations.Add(new ConfigurationItemMap());
             modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
         }

@@ -81,11 +81,16 @@
     <Compile Include="Migrations\201409111251112_AddGroupParentIdProperty.Designer.cs">
       <DependentUpon>201409111251112_AddGroupParentIdProperty.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201409120919141_AddReleasability.cs" />
+    <Compile Include="Migrations\201409120919141_AddReleasability.Designer.cs">
+      <DependentUpon>201409120919141_AddReleasability.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.cs" />
     <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.Designer.cs">
       <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\ReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CommunityMap.cs" />
     <Compile Include="ModelMapping\ClassificationMap.cs" />
     <Compile Include="ModelMapping\ConfigurationItemEditionMap.cs" />
@@ -104,7 +109,9 @@
     <Compile Include="Repositories\IGroupRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
+    <Compile Include="Repositories\IReleasabilityRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
+    <Compile Include="Repositories\ReleasabilityRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -137,6 +144,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201409111251112_AddGroupParentIdProperty.resx">
       <DependentUpon>201409111251112_AddGroupParentIdProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409120919141_AddReleasability.resx">
+      <DependentUpon>201409120919141_AddReleasability.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.resx">
       <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>

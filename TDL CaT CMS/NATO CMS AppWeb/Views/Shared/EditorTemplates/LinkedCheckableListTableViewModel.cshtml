@@ -1,0 +1,15 @@
+@using Nato.Cms.App.Web.Models
+@model LinkedCheckableListTableViewModel
+
+<tr data-linked_id="@Html.DisplayFor(model => model.LinkedId)">
+    <td>
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.LinkedId)
+        @Html.HiddenFor(model => model.Label)
+        @Html.DisplayFor(model => model.Label)
+    </td>
+
+    <td>
+        @Html.CheckBoxFor(model => model.Checked, new { data_id = Model.Id })
+    </td>
+</tr>

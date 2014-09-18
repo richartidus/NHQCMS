@@ -62,6 +62,7 @@
     <Compile Include="Community_Tests.cs" />
     <Compile Include="Classification_Tests.cs" />
     <Compile Include="TestHelpers.cs" />
+    <Compile Include="Releasability_Tests.cs" />
     <Compile Include="ConfigurationItem_Tests.cs" />
   </ItemGroup>
   <ItemGroup>
