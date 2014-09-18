@@ -20,7 +20,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Ensures contverter can convert from domain model to view model
         /// </summary>
         [TestMethod]
-        public void ConvertToviewModel_Test()
+        public void ConvertToConfigurationItemViewModel_Test()
         {
 
             var domainModel = CreateConfigurationItem();

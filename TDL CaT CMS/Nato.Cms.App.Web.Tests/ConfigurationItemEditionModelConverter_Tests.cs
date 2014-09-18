@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Tests
     public class ConfigurationItemEditionModelConverter_Tests
     {
         [TestMethod]
-        public void ConvertToViewModel_Test()
+        public void ConvertToConfigurationItemEditionViewModel_Test()
         {
             var custodian = new Nation("UK");
             var configurationItem = new ConfigurationItem("STANAG 5516","5516",custodian);
