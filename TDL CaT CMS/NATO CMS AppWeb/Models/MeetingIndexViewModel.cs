@@ -23,7 +23,15 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Meetings for the group
         /// </summary>
-        public IEnumerable<MeetingViewModel> Meeting { get; set; }
+        public IEnumerable<MeetingViewModel> Meetings { get; set; }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public MeetingIndexViewModel()
+        {
+            Meetings = new List<MeetingViewModel>();
+        }
 
     }
 }

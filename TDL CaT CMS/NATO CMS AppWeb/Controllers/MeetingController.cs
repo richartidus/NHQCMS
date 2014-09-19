@@ -55,5 +55,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return view;
         }
+
+        public ActionResult New()
+        {
+            return View("New");
+        }
+
 	}
 }

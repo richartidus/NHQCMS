@@ -1,14 +1,14 @@
 @model Nato.Cms.App.Web.Models.MeetingIndexViewModel
 
 @{
-    ViewBag.Title = string.Format("Meetings for {0}",Model.GroupName);
+    ViewBag.Title = string.Format("Meetings for {0}", Model.GroupName);
 }
 
 <h2>@ViewBag.Title</h2>
 
 <div>
-
+    @{Html.RenderPartial("_MeetingList",Model.Meetings);}
 </div>
 <p>
-    @Html.ActionLink("Back to Group", "Manage","Group", new { id = Model.GroupId },null)
+    @Html.ActionLink("Back to Group", "Manage", "Group", new { id = Model.GroupId }, null)
 </p>

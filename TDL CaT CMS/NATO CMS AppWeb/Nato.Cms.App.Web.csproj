@@ -256,6 +256,8 @@
     <Content Include="Views\Releasability\Update.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Update.cshtml" />
     <Content Include="Views\Meeting\Index.cshtml" />
+    <Content Include="Views\Meeting\_MeetingList.cshtml" />
+    <Content Include="Views\Meeting\New.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
