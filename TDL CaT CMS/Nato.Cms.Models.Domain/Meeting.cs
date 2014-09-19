@@ -72,12 +72,22 @@ namespace Nato.Cms.Models.Domain
         public string Location { get; set; }
 
         /// <summary>
-        /// Hosts of the meeting
+        /// Database id of the host
         /// </summary>
-        public virtual Nation Hosts { get; set; }
+        public int HostId { get; set; }
 
         /// <summary>
-        /// Group holding the meeting
+        /// Hosts of the meeting
+        /// </summary>
+        public virtual Nation Host { get; set; }
+
+        /// <summary>
+        /// Database id of the group
+        /// </summary>
+        public int GroupId { get; set; }
+        
+        /// <summary>
+        /// Group holding the meeting       
         /// </summary>
         public virtual Group Group
         {

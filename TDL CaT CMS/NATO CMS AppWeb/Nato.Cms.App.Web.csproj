@@ -144,7 +144,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Views\Meeting\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -157,6 +156,7 @@
     <Compile Include="Controllers\ClassificationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CommunityController.cs" />
+    <Compile Include="Controllers\MeetingController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Filters\SharePointContextFilterAttribute.cs" />
@@ -172,6 +172,8 @@
     <Compile Include="Models\Converters\ConfigurationItemModelConverter.cs" />
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
+    <Compile Include="Models\MeetingIndexViewModel.cs" />
+    <Compile Include="Models\MeetingViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
@@ -253,6 +255,7 @@
     <Content Include="Views\Shared\EditorTemplates\LinkedCheckableListTableViewModel.cshtml" />
     <Content Include="Views\Releasability\Update.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Update.cshtml" />
+    <Content Include="Views\Meeting\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
