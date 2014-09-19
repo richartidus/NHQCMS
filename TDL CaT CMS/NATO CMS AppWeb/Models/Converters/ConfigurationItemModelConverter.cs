@@ -12,7 +12,9 @@ namespace Nato.Cms.App.Web.Models.Converters
     /// </summary>
     public class ConfigurationItemModelConverter
     {
-
+        /// <summary>
+        /// Model converter for configuration item edition 
+        /// </summary>
         private ConfigurationItemEditionModelConverter m_configurationItemEditionConverter = new ConfigurationItemEditionModelConverter();
 
         /// <summary>
