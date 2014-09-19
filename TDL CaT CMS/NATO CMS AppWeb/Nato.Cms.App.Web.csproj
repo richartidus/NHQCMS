@@ -258,6 +258,7 @@
     <Content Include="Views\Meeting\Index.cshtml" />
     <Content Include="Views\Meeting\_MeetingList.cshtml" />
     <Content Include="Views\Meeting\New.cshtml" />
+    <Content Include="Views\Shared\_NavBar.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
