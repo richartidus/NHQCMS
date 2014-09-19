@@ -8,7 +8,7 @@
     @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
-     @{Html.RenderPartial("_NavBar");}
+     @{Html.RenderAction("NavBar", "NavBar", null);}
     <div class="container body-content">
         @RenderBody()
         <hr />

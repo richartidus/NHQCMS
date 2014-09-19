@@ -158,6 +158,7 @@
     <Compile Include="Controllers\CommunityController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
     <Compile Include="Controllers\NationController.cs" />
+    <Compile Include="Controllers\NavBarController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Filters\SharePointContextFilterAttribute.cs" />
     <Compile Include="Global.asax.cs">
@@ -258,7 +259,7 @@
     <Content Include="Views\Meeting\Index.cshtml" />
     <Content Include="Views\Meeting\_MeetingList.cshtml" />
     <Content Include="Views\Meeting\New.cshtml" />
-    <Content Include="Views\Shared\_NavBar.cshtml" />
+    <Content Include="Views\NavBar\_NavBar.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
