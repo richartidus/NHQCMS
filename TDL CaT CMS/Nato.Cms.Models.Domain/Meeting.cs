@@ -21,7 +21,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         private DateTime m_EndDate = default(DateTime);
 
-
         /// <summary>
         /// Planned start time for the meeting
         /// </summary>
@@ -78,6 +77,15 @@ namespace Nato.Cms.Models.Domain
         public virtual Nation Hosts { get; set; }
 
         /// <summary>
+        /// Group holding the meeting
+        /// </summary>
+        public virtual Group Group
+        {
+            get;
+            protected set;
+        }
+
+        /// <summary>
         /// EF Constructor
         /// </summary>
         protected Meeting() { }
@@ -87,10 +95,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
-        public Meeting(int number, int id = default(int))
+        public Meeting(int number,Group group, int id = default(int))
             : base(id)
         {
             Number = number;
+            Group = group;
         }
 
     }

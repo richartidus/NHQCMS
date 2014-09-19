@@ -9,6 +9,17 @@ namespace Nato.Cms.Models.Domain.Tests
     [TestClass]
     public class Meeting_Tests
     {
+        
+        /// <summary>
+        /// Creates a group for testing
+        /// </summary>
+        /// <returns></returns>
+        private Group MakeGroup()
+        {
+            var group = new Group("TDL CaT");
+            return group;
+        }
+        
         /// <summary>
         /// Checks that constructor for meeting works
         /// </summary>
@@ -16,7 +27,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void SimpleConstructor_Test()
         {
             int meetingNumber = 2, id = 1;
-            var meeting = new Meeting(meetingNumber, id);
+            var meeting = new Meeting(meetingNumber, MakeGroup(), id);
 
             Assert.AreEqual(meetingNumber, meeting.Number);
             Assert.AreEqual(id, meeting.Id);
@@ -28,7 +39,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidStartDatesFail_Test()
         {
-            var meeting = new Meeting(2);
+            var meeting = new Meeting(2, MakeGroup());
             meeting.End = new DateTime(2014, 06, 20);
 
             var badValues = new DateTime[]
@@ -47,7 +58,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidEndDatesFail_Test()
         {
-            var meeting = new Meeting(2);
+            var meeting = new Meeting(2, MakeGroup());
             meeting.Start = new DateTime(2014, 06, 15);
 
             var badValues = new DateTime[]
