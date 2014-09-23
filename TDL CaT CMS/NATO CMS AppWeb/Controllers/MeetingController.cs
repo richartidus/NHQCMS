@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -22,9 +23,9 @@ namespace Nato.Cms.App.Web.Controllers
         private IGroupRepository m_GroupRepository = default(IGroupRepository);
         
         /// <summary>
-        /// 
+        /// Constructor
         /// </summary>
-        /// <param name="groupRepository"></param>
+        /// <param name="groupRepository">Group respository</param>
         public MeetingController(IGroupRepository groupRepository)
         {
             m_GroupRepository = groupRepository;
@@ -56,9 +57,35 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        public ActionResult New()
+        /// <summary>
+        /// Returns a view for creating new meetings
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult New(int id)
         {
-            return View("New");
+            var model = new MeetingViewModel() { GroupId = id, Start = DateTime.Now, End = DateTime.Now };
+            
+            return View("New",model);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="meeting"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New(MeetingViewModel meeting)
+        {            
+            ActionResult view = View("New", meeting);
+
+            if(ModelState.IsValid)
+            {
+                meeting.Start = meeting.Start.ChangeKindToUTC();
+                meeting.End = meeting.End.ChangeKindToUTC();
+            }
+            return view;
         }
 
 	}

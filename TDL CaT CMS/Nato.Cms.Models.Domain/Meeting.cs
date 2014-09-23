@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,6 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Planned start time for the meeting
         /// </summary>
+        [DataType(DataType.Date)]
         public DateTime Start
         {
             get
@@ -43,6 +45,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Planned end time for the meeting
         /// </summary>
+        [DataType(DataType.Date)]
         public DateTime End
         {
             get

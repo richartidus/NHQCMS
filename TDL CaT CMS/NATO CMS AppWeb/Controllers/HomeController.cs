@@ -12,8 +12,6 @@ namespace Nato.Cms.App.Web.Controllers
         //[SharePointContextFilter]
         public ActionResult Index()
         {
-            
-
             return View();
         }   
     }

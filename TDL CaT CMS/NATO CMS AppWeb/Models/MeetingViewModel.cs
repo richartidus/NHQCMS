@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 
@@ -26,12 +27,14 @@ namespace Nato.Cms.App.Web.Models
         /// Meeting Start Time
         /// </summary>
         [DisplayName("Start Date")]
+        [DisplayFormat(DataFormatString="{0:dd/MM/yyyy}",ApplyFormatInEditMode=true)]
         public DateTime Start { get; set; }
 
         /// <summary>
         /// Meeting End date
         /// </summary>
         [DisplayName("End Date")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         public DateTime End { get; set; }
         
         /// <summary>
