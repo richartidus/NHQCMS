@@ -70,10 +70,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// 
+        /// Creates a new meeting in the database
         /// </summary>
-        /// <param name="meeting"></param>
-        /// <returns></returns>
+        /// <param name="meeting">Meeting details to create</param>
+        /// <returns>View depending on result of create operation</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult New(MeetingViewModel meeting)
