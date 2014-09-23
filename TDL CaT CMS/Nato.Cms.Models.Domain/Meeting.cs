@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain
             get
             { return m_StartDate; }
 
-            set
+            protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
                     throw new ArgumentException("Start");
@@ -52,7 +52,7 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_EndDate;
             }
-            set
+            protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
                     throw new ArgumentException("End");
@@ -108,11 +108,13 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
-        public Meeting(int number,Group group, int id = default(int))
+        internal Meeting(int number,DateTime start,DateTime end, Group group, int id = default(int))
             : base(id)
         {
             Number = number;
             Group = group;
+            Start = start;
+            End = end;
         }
 
     }

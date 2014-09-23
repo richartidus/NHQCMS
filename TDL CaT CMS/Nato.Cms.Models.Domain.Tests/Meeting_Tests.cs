@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain.Tests
     [TestClass]
     public class Meeting_Tests
     {
-        
+
         /// <summary>
         /// Creates a group for testing
         /// </summary>
@@ -19,7 +19,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var group = new Group("TDL CaT");
             return group;
         }
-        
+
         /// <summary>
         /// Checks that constructor for meeting works
         /// </summary>
@@ -27,7 +27,9 @@ namespace Nato.Cms.Models.Domain.Tests
         public void SimpleConstructor_Test()
         {
             int meetingNumber = 2, id = 1;
-            var meeting = new Meeting(meetingNumber, MakeGroup(), id);
+            var start = DateTime.UtcNow.Date;
+            var end = DateTime.UtcNow.Date.AddDays(5);
+            var meeting = new Meeting(meetingNumber, start, end, MakeGroup(), id);
 
             Assert.AreEqual(meetingNumber, meeting.Number);
             Assert.AreEqual(id, meeting.Id);
@@ -39,8 +41,6 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidStartDatesFail_Test()
         {
-            var meeting = new Meeting(2, MakeGroup());
-            meeting.End = new DateTime(2014, 06, 20);
 
             var badValues = new DateTime[]
             {
@@ -49,7 +49,22 @@ namespace Nato.Cms.Models.Domain.Tests
                 new DateTime(2014,06,21) //invalid as it is after end date
             };
 
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Meeting, ArgumentException, DateTime>(meeting, badValues, m => m.Start);
+            foreach (var badValue in badValues)
+            {
+
+                try
+                {
+                    var end = new DateTime(2014, 06, 20);
+                    var meeting = new Meeting(2, badValue, end, MakeGroup());
+                    Assert.Fail();
+                }
+                catch (ArgumentException)
+                {
+                    //pass
+                }
+
+            }
+
         }
 
         /// <summary>
@@ -58,9 +73,6 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidEndDatesFail_Test()
         {
-            var meeting = new Meeting(2, MakeGroup());
-            meeting.Start = new DateTime(2014, 06, 15);
-
             var badValues = new DateTime[]
             {
                 DateTime.MinValue,
@@ -68,7 +80,21 @@ namespace Nato.Cms.Models.Domain.Tests
                 new DateTime(2014,06,14) //invalid as it is before start date
             };
 
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Meeting, ArgumentException, DateTime>(meeting, badValues, m => m.End);
+            foreach (var badValue in badValues)
+            {
+
+                try
+                {
+                    var start = new DateTime(2014, 06, 15);
+                    var meeting = new Meeting(2, start,badValue , MakeGroup());
+                    Assert.Fail();
+                }
+                catch (ArgumentException)
+                {
+                    //pass
+                }
+
+            }
         }
     }
 }
