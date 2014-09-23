@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="Group_Tests.cs" />
+    <Compile Include="MeetingFactory_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
     <Compile Include="Nation_Tests.cs" />

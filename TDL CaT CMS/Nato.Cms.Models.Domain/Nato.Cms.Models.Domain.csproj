@@ -49,6 +49,7 @@
     <Compile Include="IDataStoreEntity[T].cs" />
     <Compile Include="Community.cs" />
     <Compile Include="Meeting.cs" />
+    <Compile Include="MeetingFactory.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DataStoreEntityBase[T].cs" />
