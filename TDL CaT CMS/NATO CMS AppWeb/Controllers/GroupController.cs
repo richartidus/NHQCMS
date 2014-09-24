@@ -79,6 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     m_Repository.Save(group);
+
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception ex)

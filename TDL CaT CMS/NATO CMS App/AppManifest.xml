@@ -4,7 +4,7 @@
      Name="NATOCMSApp"
      ProductID="{bc2f18c6-9234-4faa-bb7a-0e8a57e02d21}"
      Version="1.0.0.0"
-     SharePointMinVersion="16.0.0.0"
+     SharePointMinVersion="15.0.0.0"
 >
   <Properties>
     <Title>Nato.Cms.App</Title>
