@@ -18,5 +18,14 @@ namespace Nato.Cms.Data.Repositories
         /// <param name="context">Context</param>
         public MeetingRepository(CmsDbContext context) : base(context) { }
 
+        /// <summary>
+        /// Returns the meetings for a given group
+        /// </summary>
+        /// <param name="groupId">Id of groupr</param>
+        /// <returns>Meetings for group</returns>
+        public new IEnumerable<Meeting> Get(int group)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

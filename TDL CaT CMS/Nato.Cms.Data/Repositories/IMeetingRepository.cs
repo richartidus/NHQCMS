@@ -12,6 +12,11 @@ namespace Nato.Cms.Data.Repositories
     /// </summary>
     public interface IMeetingRepository:IBasicRepository<Meeting,int>
     {
-
+        /// <summary>
+        /// Returns the meetings for a given group
+        /// </summary>
+        /// <param name="group">Group to retrieve meetings for</param>
+        /// <returns>Meetings for group</returns>
+        IEnumerable<Meeting> Get(Group group);
     }
 }

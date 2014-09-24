@@ -81,10 +81,16 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult view = View("New", model);
 
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
-                meeting.Start = meeting.Start.ChangeKindToUTC();
-                meeting.End = meeting.End.ChangeKindToUTC();
+                model.Start = model.Start.ChangeKindToUTC();
+                model.End = model.End.ChangeKindToUTC();
+
+                var existingMeetingForGroup = null;
+
+                var factory = new MeetingFactory();
+
+
             }
             return view;
         }
