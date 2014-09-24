@@ -8,6 +8,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Common;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -72,13 +73,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Creates a new meeting in the database
         /// </summary>
-        /// <param name="meeting">Meeting details to create</param>
+        /// <param name="model">Meeting details to create</param>
         /// <returns>View depending on result of create operation</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New(MeetingViewModel meeting)
-        {            
-            ActionResult view = View("New", meeting);
+        public ActionResult New(MeetingViewModel model)
+        {
+            ActionResult view = View("New", model);
 
             if(ModelState.IsValid)
             {
@@ -87,6 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return view;
         }
+
 
 	}
 }
