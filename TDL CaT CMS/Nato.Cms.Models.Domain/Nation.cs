@@ -164,6 +164,9 @@ namespace Nato.Cms.Models.Domain
             return regEx.IsMatch(abbreviation);
         }
 
+        /// <summary>
+        /// Required for EF to solve the many to many between Nation and Releasability
+        /// </summary>
         public virtual ICollection<Releasability> Releasabilities { get; set; }
 
         /// <summary>
