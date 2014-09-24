@@ -23,9 +23,11 @@ namespace Nato.Cms.Data.Repositories
         /// </summary>
         /// <param name="groupId">Id of groupr</param>
         /// <returns>Meetings for group</returns>
-        public new IEnumerable<Meeting> Get(int group)
+        public new IEnumerable<Meeting> Get(Group group)
         {
-            throw new NotImplementedException();
+            var allMeetings = this.Get();
+            var meetingsForGroup = allMeetings.Where(meeting => meeting.Group.Equals(group));
+            return meetingsForGroup;
         }
     }
 }

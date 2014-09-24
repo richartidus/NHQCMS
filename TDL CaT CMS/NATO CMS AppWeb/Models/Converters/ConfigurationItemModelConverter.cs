@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Models.Converters
              };
 
              foreach (var edition in domainModel.Editions)
-                 viewModel.Editions.Add(m_configurationItemEditionConverter.ConvertToViewModel(edition));
+                 viewModel.Editions.Add(m_configurationItemEditionConverter.ToViewModel(edition));
 
              return viewModel;     
         }

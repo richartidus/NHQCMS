@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         /// <param name="edition">Domain model to convert</param>
         /// <returns>Converted view model</returns>
-        public ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
+        public ConfigurationItemEditionViewModel ToViewModel(ConfigurationItemEdition edition)
         {
             var viewModel = new ConfigurationItemEditionViewModel()
             {

@@ -44,12 +44,6 @@ namespace Nato.Cms.App.Web.Models
         public int HostId { get; set; }
 
         /// <summary>
-        /// Name of the host
-        /// </summary>
-        [DisplayName("Host")]
-        public string HostName { get; set; }
-
-        /// <summary>
         /// Id of the group holding the meeting
         /// </summary>
         [DisplayName("Group")]

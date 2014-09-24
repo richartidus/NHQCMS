@@ -22,14 +22,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// Group Repository
         /// </summary>
         private IGroupRepository m_GroupRepository = default(IGroupRepository);
-        
+
+        /// <summary>
+        /// Repository for nations
+        /// </summary>
+        private INationRepository m_NationRepository = default(INationRepository);
+
+
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="groupRepository">Group respository</param>
-        public MeetingController(IGroupRepository groupRepository)
+        /// <param name="nationRepository">Repository of nations</param>
+        public MeetingController(INationRepository nationRepository, IGroupRepository groupRepository)
         {
             m_GroupRepository = groupRepository;
+            m_NationRepository = nationRepository;
         }
 
         /// <summary>
@@ -65,8 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New(int id)
         {
-            var model = new MeetingViewModel() { GroupId = id, Start = DateTime.Now, End = DateTime.Now };
-            
+            var model = new MeetingViewModel() { GroupId = id, Start = DateTime.Now, End = DateTime.Now };           
             return View("New",model);
         }
 
@@ -85,12 +92,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 model.Start = model.Start.ChangeKindToUTC();
                 model.End = model.End.ChangeKindToUTC();
-
-                var existingMeetingForGroup = null;
-
-                var factory = new MeetingFactory();
-
-
             }
             return view;
         }
