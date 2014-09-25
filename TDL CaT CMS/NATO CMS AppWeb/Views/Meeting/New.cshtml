@@ -14,6 +14,9 @@
         <hr />
         @Html.ValidationSummary(true)
 
+        @Html.HiddenFor(model => model.GroupId);
+
+
         <div class="form-group">
             @Html.LabelFor(model => model.Number, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
@@ -41,7 +44,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.HostId, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.EditorFor(model => model.HostId)
+                @Html.DropDownListFor(model => model.HostId,Model.AvailableHosts)
                 @Html.ValidationMessageFor(model => model.HostId)
             </div>
         </div>
