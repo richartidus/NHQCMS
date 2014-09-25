@@ -187,7 +187,8 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 var validator = new MeetingDateValidator(ExistingMeetings);
 
-                meetingToChange.End = meetingToChange.End.AddDays(1);
+                meetingToChange.ChangesDates(meetingToChange.Start, meetingToChange.End.AddDays(1));
+
                 validator.Validate(meetingToChange);
 
             }
@@ -210,9 +211,7 @@ namespace Nato.Cms.Models.Domain.Tests
                 var validator = new MeetingDateValidator(ExistingMeetings);
 
 
-                meetingToChange.End = new DateTime(2012, 02, 06);
-                meetingToChange.Start = new DateTime(2012, 02, 01);
-
+                meetingToChange.ChangesDates(new DateTime(2012, 02, 01), new DateTime(2012, 02, 06));
 
                 try
                 {
@@ -257,7 +256,8 @@ namespace Nato.Cms.Models.Domain.Tests
             existingMeetings.Add(futureMeeting);
 
             var validator = new MeetingDateValidator(existingMeetings);
-            nextMeeting.Start = nextMeeting.Start.AddDays(2);
+
+            nextMeeting.ChangesDates(nextMeeting.Start.AddDays(2), nextMeeting.End);
             validator.Validate(nextMeeting);
 
 
@@ -290,15 +290,15 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var validator = new MeetingDateValidator(existingMeetings);
 
-            nextMeeting.End = futureMeeting.End.AddDays(-2);
-            nextMeeting.Start = nextMeeting.End.AddDays(-5);
+
+            nextMeeting.ChangesDates(nextMeeting.End.AddDays(-5),futureMeeting.End.AddDays(-2));
 
             try
             {
                 validator.Validate(nextMeeting);
                 Assert.Fail();
             }
-            catch(ArgumentException)
+            catch (ArgumentException)
             {
                 //pass
             }
@@ -312,7 +312,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var innerMeeting = ExistingMeetings.Where(m => m.Number == 2).FirstOrDefault();
 
-            if(innerMeeting!=null)
+            if (innerMeeting != null)
             {
                 var newMeetingStart = innerMeeting.Start.AddDays(-2);
                 var newMeetingEnd = innerMeeting.End.AddDays(2);
@@ -325,7 +325,7 @@ namespace Nato.Cms.Models.Domain.Tests
                     validator.Validate(newMeeting);
                     Assert.Fail();
                 }
-                catch(ArgumentException)
+                catch (ArgumentException)
                 {
                     //pass
                 }

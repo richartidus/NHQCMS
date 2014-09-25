@@ -31,12 +31,11 @@ namespace Nato.Cms.Models.Domain
             get
             { return m_StartDate; }
 
-            set
+            protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
                     throw new ArgumentException("Start");
-                else if (End != default(DateTime) && value > End)
-                    throw new ArgumentException("Start date cannot be after end date", "Start");
+
 
                 m_StartDate = value;
             }
@@ -52,14 +51,32 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_EndDate;
             }
-            set
+            protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
                     throw new ArgumentException("End");
-                else if (Start != default(DateTime) && value < Start)
-                    throw new ArgumentException("End date cannot be before start", "End");
+
                 
                 m_EndDate = value;
+            }
+
+        }
+
+        /// <summary>
+        /// Change meeting dates
+        /// </summary>
+        /// <param name="start"></param>
+        /// <param name="end"></param>
+        public void ChangesDates(DateTime start,DateTime end)
+        {
+            if(start<end)
+            {
+                this.Start = start;
+                this.End = end;
+            }
+            else
+            {
+                throw new ArgumentException("Start date cannot be set to after end date");
             }
 
         }
@@ -113,8 +130,8 @@ namespace Nato.Cms.Models.Domain
         {
             Number = number;
             Group = group;
-            Start = start;
-            End = end;
+            ChangesDates(start,end);
+            
         }
 
     }
