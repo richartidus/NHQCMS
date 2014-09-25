@@ -57,7 +57,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var ci = CreateConfigurationItem();
             var badNames = new string[] { "", " " };
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItem, ArgumentException>(ci, badNames, x => x.Name);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItem, ArgumentException,string>(ci, badNames, x => x.Name);
         }
 
         /// <summary>
@@ -88,7 +88,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var ci = CreateConfigurationItem();
             var badValues = new string[] { "", " " };
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItem, ArgumentException>(ci, badValues, x => x.Abbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItem, ArgumentException,string>(ci, badValues, x => x.Abbreviation);
         }
 
         /// <summary>

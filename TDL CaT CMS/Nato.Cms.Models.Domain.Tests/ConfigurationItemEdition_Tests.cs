@@ -27,7 +27,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var badValues = new string[] { "", " " };
             var ciEd = new ConfigurationItemEdition("Ed 2 Original");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItemEdition, ArgumentException>(ciEd, badValues, x => x.Name);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ConfigurationItemEdition, ArgumentException,string>(ciEd, badValues, x => x.Name);
         }
 
         /// <summary>

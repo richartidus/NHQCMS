@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Tests
             var edition = new ConfigurationItemEdition(1, "Edition 3");
             edition.SetConfigurationItem(configurationItem);
             var converter = new ConfigurationItemEditionModelConverter();
-            var viewModel = converter.ConvertToViewModel(edition);
+            var viewModel = converter.ToViewModel(edition);
 
             Assert.AreEqual(edition.Id, viewModel.Id);
             Assert.AreEqual(edition.Name, viewModel.Name);

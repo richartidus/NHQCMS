@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="CmsDbContext.cs" />
     <Compile Include="CmsDbContextFactory.cs" />
+    <Compile Include="Conventions\DateConvention.cs" />
     <Compile Include="EntityFrameworkRepositoryBase.cs" />
     <Compile Include="EntityFrameworkRepositoryBase[T].cs" />
     <Compile Include="EntityNotFoundException.cs" />
@@ -89,7 +90,12 @@
     <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.Designer.cs">
       <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201409230840260_AddMeetingDetails.cs" />
+    <Compile Include="Migrations\201409230840260_AddMeetingDetails.Designer.cs">
+      <DependentUpon>201409230840260_AddMeetingDetails.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CommunityMap.cs" />
     <Compile Include="ModelMapping\ClassificationMap.cs" />
@@ -107,9 +113,11 @@
     <Compile Include="Repositories\IConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\IConfigurationItemRepository.cs" />
     <Compile Include="Repositories\IGroupRepository.cs" />
+    <Compile Include="Repositories\IMeetingRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
     <Compile Include="Repositories\IReleasabilityRepository.cs" />
+    <Compile Include="Repositories\MeetingRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
   </ItemGroup>
@@ -150,6 +158,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.resx">
       <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409230840260_AddMeetingDetails.resx">
+      <DependentUpon>201409230840260_AddMeetingDetails.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

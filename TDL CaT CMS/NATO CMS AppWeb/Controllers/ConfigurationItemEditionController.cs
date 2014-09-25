@@ -182,7 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
         private ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
         {
             var converter = new ConfigurationItemEditionModelConverter();
-            var viewModel = converter.ConvertToViewModel(edition);
+            var viewModel = converter.ToViewModel(edition);
             return viewModel;
         }
 
