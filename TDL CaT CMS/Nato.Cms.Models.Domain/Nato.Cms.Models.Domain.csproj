@@ -44,6 +44,8 @@
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
+    <Compile Include="FileStatus.cs" />
+    <Compile Include="File.cs" />
     <Compile Include="Group.cs" />
     <Compile Include="IDataStoreEntity.cs" />
     <Compile Include="IDataStoreEntity[T].cs" />
