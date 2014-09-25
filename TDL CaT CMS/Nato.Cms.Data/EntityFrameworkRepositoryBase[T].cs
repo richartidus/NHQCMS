@@ -44,7 +44,7 @@ namespace Nato.Cms.Data
         /// Inserts the supplied entity into the database.
         /// </summary>
         /// <param name="entity">Entity to insert</param>
-        public void Save(TEntity entity)
+        public virtual void Save(TEntity entity)
         {
             if (entity.IsFromDataStore())
             {

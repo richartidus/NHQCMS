@@ -122,16 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                model.Start = model.Start.ChangeKindToUTC();
-                model.End = model.End.ChangeKindToUTC();
-                var group = m_GroupRepository.Get(model.GroupId);
-                var meetingValidator = new MeetingDateValidator(m_MeetingRepository.Get(group));
-                var newMeeting = new Meeting(model.Number, model.Start, model.End, group);
-
-                meetingValidator.Validate(newMeeting);
-
-                newMeeting.Host = m_NationRepository.Get(model.HostId);
-                newMeeting.Location = model.Location;
+                var newMeeting = ConvertToEntity(model);
 
                 try
                 {
@@ -153,6 +144,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Converts the model into an entity
+        /// </summary>
+        /// <param name="model">Model to convert</param>
+        /// <returns>converted entity</returns>
+        private Meeting ConvertToEntity(MeetingViewModel model)
+        {
+            model.Start = model.Start.ChangeKindToUTC();
+            model.End = model.End.ChangeKindToUTC();
+            var group = m_GroupRepository.Get(model.GroupId);
+            var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id);
+            newMeeting.Host = m_NationRepository.Get(model.HostId);
+            newMeeting.Location = model.Location;
+            return newMeeting;
+        }
+
+        /// <summary>
         /// Returns a view for editing the meeting matching the supplied id
         /// </summary>
         /// <param name="id">Id of the meeting to update</param>
@@ -164,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var meeting = m_MeetingRepository.Get(id);
-                var meetingViewModel = ConvertToViewModel(meeting);              
+                var meetingViewModel = ConvertToViewModel(meeting);       
                 view = PrepareUpdateView(meetingViewModel);
             }
             catch(EntityNotFoundException)
@@ -200,7 +207,23 @@ namespace Nato.Cms.App.Web.Controllers
 
             if(ModelState.IsValid)
             {
-                view = RedirectToAction("Index", new { id = model.GroupId });
+                var meetingToUpdate = m_MeetingRepository.Get(model.Id);
+
+                meetingToUpdate.ChangesDates(model.Start,model.End);
+                meetingToUpdate.Host= m_NationRepository.Get(model.HostId);
+                meetingToUpdate.Location= model.Location;
+                meetingToUpdate.Number= model.Number;
+
+                try
+                {
+                    m_MeetingRepository.Save(meetingToUpdate);
+                    view = RedirectToAction("Index", new { id = model.GroupId });
+                }
+                catch(Exception ex)
+                {
+                    view = PrepareUpdateView(model);
+                    ModelState.AddModelError("", ex.Message);
+                }
             }
             else
             {
@@ -231,7 +254,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return new SelectList(m_NationRepository.Get(), "Id", "Name");
         }
-
 
 	}
 }

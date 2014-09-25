@@ -29,5 +29,19 @@ namespace Nato.Cms.Data.Repositories
             var meetingsForGroup = allMeetings.Where(meeting => meeting.Group.Equals(group));
             return meetingsForGroup;
         }
+
+        /// <summary>
+        /// Saves the meeting in the database
+        /// </summary>
+        /// <param name="meeting">Meeting to save</param>
+        /// <exception cref="ArgumentException">Thrown if meeting fails date range validation</exception>
+        public override void Save(Meeting meeting)
+        {
+            var existingMeetingsForGroup = this.Get(meeting.Group);
+            var meetingValidatior = new MeetingDateValidator(existingMeetingsForGroup);
+            meetingValidatior.Validate(meeting);
+                      
+            base.Save(meeting);
+        }
     }
 }
