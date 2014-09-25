@@ -104,9 +104,30 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New(int id)
         {
-            var model = new MeetingViewModel() { GroupId = id, Start = DateTime.Now, End = DateTime.Now };
+            
+            var suggestedNumber = GetSuggestedNextMeetingNumber(id);
+            var model = new MeetingViewModel() { Number=suggestedNumber, GroupId = id, Start = DateTime.Now, End = DateTime.Now };     
             var view = PrepareNewView(model);            
             return view;
+        }
+
+        /// <summary>
+        /// Suggests the next meeting number based on the number of the latest scheduled meeting
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        private int GetSuggestedNextMeetingNumber(int groupId)
+        {
+            int suggestedNumber = 1;
+            var group = m_GroupRepository.Get(groupId);
+            var meetingsForGroup = m_MeetingRepository.Get(group);
+            var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m=>m.End).FirstOrDefault();
+
+            if(latestScheduledMeeting!=default(Meeting))
+                suggestedNumber = latestScheduledMeeting.Number+1;
+
+            return suggestedNumber;
+
         }
 
         /// <summary>
