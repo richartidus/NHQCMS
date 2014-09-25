@@ -1,4 +1,4 @@
-
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
@@ -68,6 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        
         public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
         {
             ActionResult returnResult = View(model);
@@ -80,7 +81,23 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     m_Repository.Save(group);
 
-                    returnResult = RedirectToAction("Index");
+                    var spContext = new ClientContext("http://192.168.3.21/");
+                    spContext.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
+                    spContext.FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo("admin", "B0rw3ll!");
+
+                    var groupSiteInfo = new WebCreationInformation() { Title = model.Name, Url = model.Name.Replace(' ', '_') };
+                    var groupSite = spContext.Web.Webs.Add(groupSiteInfo);
+
+                    spContext.Load(spContext.Web.Navigation.QuickLaunch);
+                    spContext.ExecuteQuery();
+
+                    var temp = spContext.Web.Navigation.QuickLaunch.ToList();
+                    var navNodeInfo = new NavigationNodeCreationInformation(){ Title = model.Name, Url = model.Name.Replace(' ', '_'), AsLastNode = true };
+                    spContext.Web.Navigation.QuickLaunch.Where(ql => ql.Title == "Subsites").First().Children.Add(navNodeInfo);
+
+                    spContext.ExecuteQuery();
+
+                    returnResult = RedirectToAction("Index", new { SPHostUrl = SharePointContext.GetSPHostUrl(HttpContext.Request).AbsoluteUri });
                 }
                 catch (Exception ex)
                 {
@@ -157,7 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to change</param>
         /// <returns></returns>
-        private GroupViewModel ConvertToViewModel(Group group)
+        private GroupViewModel ConvertToViewModel(Nato.Cms.Models.Domain.Group group)
         {
 
             var viewGroup = new GroupViewModel()
@@ -175,9 +192,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model to convert</param>
         /// <returns>Convert domain object</returns>
-        private Group ConvertToDomainModel(GroupViewModel viewModel)
+        private Nato.Cms.Models.Domain.Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-            var group = new Group(viewModel.Id, viewModel.Name);
+            var group = new Nato.Cms.Models.Domain.Group(viewModel.Id, viewModel.Name);
 
             if (viewModel.ParentId != null)
             {
