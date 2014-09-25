@@ -28,16 +28,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private INationRepository m_NationRepository = default(INationRepository);
 
+        /// <summary>
+        /// Repository meeting
+        /// </summary>
+        private IMeetingRepository m_MeetingRepository = default(IMeetingRepository);
+
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="groupRepository">Group respository</param>
         /// <param name="nationRepository">Repository of nations</param>
-        public MeetingController(INationRepository nationRepository, IGroupRepository groupRepository)
+        public MeetingController(IMeetingRepository meetingRepository,INationRepository nationRepository, IGroupRepository groupRepository)
         {
             m_GroupRepository = groupRepository;
             m_NationRepository = nationRepository;
+            m_MeetingRepository = meetingRepository;
         }
 
         /// <summary>
@@ -73,8 +79,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New(int id)
         {
-            var model = new MeetingViewModel() { GroupId = id, Start = DateTime.Now, End = DateTime.Now };           
-            return View("New",model);
+            var model = new MeetingViewModel() { GroupId = id, Start = DateTime.Now, End = DateTime.Now };
+            var view = CreateNewView(model);            
+            return view;
         }
 
         /// <summary>
@@ -86,13 +93,47 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(MeetingViewModel model)
         {
-            ActionResult view = View("New", model);
+            ActionResult view = default(ActionResult);
 
             if (ModelState.IsValid)
             {
                 model.Start = model.Start.ChangeKindToUTC();
                 model.End = model.End.ChangeKindToUTC();
+                var group = m_GroupRepository.Get(model.GroupId);
+                var meetingFactory = new MeetingFactory(m_MeetingRepository.Get(group));
+                var newMeeting = meetingFactory.Create(model.Number, model.Start, model.End, group);
+
+                newMeeting.Host = m_NationRepository.Get(model.HostId);
+                newMeeting.Location = model.Location;
+
+                try
+                {
+                    m_MeetingRepository.Save(newMeeting);
+                    view = RedirectToAction("Index", new { id = model.GroupId });
+                }
+                catch (Exception ex)
+                {
+                    view = CreateNewView(model);
+                    ModelState.AddModelError("", ex.Message);
+                }
             }
+            else
+            {
+                view = CreateNewView(model);
+            }
+            
+            return view;
+        }
+
+        /// <summary>
+        /// Creates the new view
+        /// </summary>
+        /// <param name="model">Model to add to view</param>
+        /// <returns></returns>
+        private ActionResult CreateNewView(MeetingViewModel model)
+        {
+            var view = View("New", model);
+            model.AvailableHosts = new SelectList(m_NationRepository.Get(), "Id", "Name");
             return view;
         }
 

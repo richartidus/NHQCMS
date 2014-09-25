@@ -183,6 +183,7 @@
     <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
+    <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
