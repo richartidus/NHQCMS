@@ -125,8 +125,10 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Start = model.Start.ChangeKindToUTC();
                 model.End = model.End.ChangeKindToUTC();
                 var group = m_GroupRepository.Get(model.GroupId);
-                var meetingFactory = new MeetingFactory(m_MeetingRepository.Get(group));
-                var newMeeting = meetingFactory.Create(model.Number, model.Start, model.End, group);
+                var meetingValidator = new MeetingDateValidator(m_MeetingRepository.Get(group));
+                var newMeeting = new Meeting(model.Number, model.Start, model.End, group);
+
+                meetingValidator.Validate(newMeeting);
 
                 newMeeting.Host = m_NationRepository.Get(model.HostId);
                 newMeeting.Location = model.Location;

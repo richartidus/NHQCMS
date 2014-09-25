@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Responsible for building a meeting
+    /// Responsible for validating a meeting against a set of existing meetings
     /// </summary>
-    public class MeetingFactory
+    public class MeetingDateValidator
     {
 
         private IEnumerable<Meeting> m_existingMeetings { get; set; }
@@ -17,25 +17,21 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="existingMeetings">Set of existing meetings this factory will use</param>
-        public MeetingFactory(IEnumerable<Meeting> existingMeetings)
+        /// <param name="existingMeetings">Set of existing meetings this validator will use</param>
+        public MeetingDateValidator(IEnumerable<Meeting> existingMeetings)
         {
             m_existingMeetings = existingMeetings;
 
         }
 
-
         /// <summary>
-        /// Creates a meeting using the supplied parameters
+        /// Validates the dates of the meeting against an existing set of meetings for date clashes
         /// </summary>
-        /// <param name="existingMeetings">Collection of existing meetings</param>
-        /// <returns>New meeting</returns>
-        public Meeting Create(int number, DateTime start, DateTime end, Group group)
+        /// <exception cref="ArgumentException">Thrown when the meeting dates are invalid</exception>"
+        public void Validate(Meeting meeting)
         {
-            CheckForOpenMeetingPeriodProposedDatesClash(start, end);
-            CheckForStoredMeetingsProposedDatesClash(start, end);
-
-            return new Meeting(number, start, end, group);
+            CheckForOpenMeetingPeriodProposedDatesClash(meeting.Start, meeting.End);
+            CheckForStoredMeetingsProposedDatesClash(meeting.Start, meeting.End);
         }
 
         /// <summary>
@@ -45,7 +41,6 @@ namespace Nato.Cms.Models.Domain
         /// <param name="end">End date of proposed meeting</param>
         private void CheckForStoredMeetingsProposedDatesClash(DateTime start, DateTime end)
         {
-           
             if (IsDateDuringExistingMeeting(start))
                 throw new ArgumentException("The proposed start date falls within the dates of an existing meeting", "start");
 

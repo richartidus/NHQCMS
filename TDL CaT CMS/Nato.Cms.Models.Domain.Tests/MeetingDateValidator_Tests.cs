@@ -9,10 +9,10 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain.Tests
 {
     /// <summary>
-    /// Tests for the <see cref="MeetingFactory"/>class
+    /// Tests for the <see cref="MeetingDateValidator"/>class
     /// </summary>
     [TestClass]
-    public class MeetingFactory_Tests
+    public class MeetingDateValidator_Tests
     {
 
         /// <summary>
@@ -49,7 +49,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
         
         /// <summary>
-        /// Ensures the factory can handle the creation of the first meeting
+        /// Ensures the validator passes when no other meetings exist
         /// </summary>
         [TestMethod]
         public void CreateFirstMeeting_Test()
@@ -64,28 +64,28 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Test to to create a valid meeting when meetings already exist
+        /// Test that valid meeting passes validation
         /// </summary>
         [TestMethod]
-        public void CreateNewMeetingWithExistingMeetings_Test()
+        public void ValidateNewMeetingAgainstExistingMeetings_Test()
         {
             AssertMeetingCreatedSuccessfully_TestHelper(10, "14/10/2014", "17/10/2014");
         }
 
         /// <summary>
-        /// Ensure a user can create an old meeting for historical data purposes
+        /// Ensure that validator allows an old meeting being added to pass
         /// </summary>
         [TestMethod]
-        public void CreateAnOldMeeting_Test()
+        public void ValidateCreationOfOldMeeting_Test()
         {
             AssertMeetingCreatedSuccessfully_TestHelper(55, "09/05/2011", "11/05/2011");
         }
 
         /// <summary>
-        /// Ensure a user cannot set a new meeting to start during the the range of an open meeting period
+        /// Ensure a meeting where the start date is in the range of the open meeting period fails
         /// </summary>
         [TestMethod]
-        public void NewMeetingStartDateClashWithOpenMeetingFails_Test()
+        public void MeetingStartDateClashWithOpenMeetingFails_Test()
         {
             var existingMeetings = ExistingMeetings;
 
@@ -107,26 +107,11 @@ namespace Nato.Cms.Models.Domain.Tests
 
         }
 
-
         /// <summary>
-        /// Helper method that asserts the creation of the meeting fails
-        /// </summary>
-        /// <param name="group">Group meeting is for</param>
-        /// <param name="existingMeetings">Meetings that already exist</param>
-        /// <param name="newMeetingStart">New meeting start</param>
-        /// <param name="newMeetingFinish">New meeting end</param>
-        private static void AssertMeetingCreateFails_TestHelper(Group group, List<Meeting> existingMeetings, string newMeetingStart, string newMeetingFinish)
-        {
-            var start = DateTime.ParseExact(newMeetingStart, "dd/MM/yyyy", null);
-            var end = DateTime.ParseExact(newMeetingFinish, "dd/MM/yyyy", null);
-            AssertMeetingCreateFails_TestHelper(group, existingMeetings, start, end);
-        }
-
-        /// <summary>
-        /// Ensure user cannot set the ending of a new meeting to be during currently open meeting period
+        /// Ensure validator fails a meeting which ends during the currently open meeting period
         /// </summary>
         [TestMethod]
-        public void NewMeetingEndDateClashWithOpenMeetingFails_Test()
+        public void MeetingEndDateClashWithOpenMeetingFails_Test()
         {
             var existingMeetings = ExistingMeetings;
 
@@ -148,7 +133,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensure that a new meeting doesn't clash with meeting dates already in the database
+        /// Ensure validator fails a meeting which start date clashes with meeting dates already in the database
         /// </summary>
         [TestMethod]
         public void EnsureNewMeetingStartDateClashWithExistingMeetingFails_Test()
@@ -159,7 +144,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensures 
+        /// Ensures validator fails a meeting which has an end date that clashes with an existing meeting
         /// </summary>
         [TestMethod]
         public void EnsureNewMeetingEndDateClashWithExistingMeetingFails_Test()
@@ -167,7 +152,6 @@ namespace Nato.Cms.Models.Domain.Tests
 
             AssertMeetingCreateFails_TestHelper(this.TdlCaT, ExistingMeetings, "15/06/2014", "19/06/2014");
         }
-
 
         /// <summary>
         /// Helper method that asserts the creation of the meeting fails
@@ -180,8 +164,11 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             try
             {
-                var factory = new MeetingFactory(existingMeetings);
-                var meeting = factory.Create(11, newMeetingStart, newMeetingFinish, group);
+                var validator = new MeetingDateValidator(existingMeetings);
+
+                var meeting = new Meeting(11,newMeetingStart, newMeetingFinish, group);
+
+                validator.Validate(meeting);
                 Assert.Fail();
             }
             catch (ArgumentException)
@@ -226,13 +213,28 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <param name="existingMeetings"></param>
         private void AssertMeetingCreatedSuccessfully_TestHelper(int meetingNumber, DateTime startDate, DateTime endDate, IEnumerable<Meeting> existingMeetings)
         {
-            var factory = new MeetingFactory(existingMeetings);
-            var meeting = factory.Create(meetingNumber, startDate, endDate, this.TdlCaT);
+            var validator = new MeetingDateValidator(existingMeetings);
+            var meeting = new Meeting(meetingNumber, startDate, endDate, this.TdlCaT);
+            validator.Validate(meeting);
 
             Assert.AreEqual(meetingNumber, meeting.Number);
             Assert.AreEqual(startDate, meeting.Start);
             Assert.AreEqual(endDate, meeting.End);
             Assert.AreEqual(this.TdlCaT, meeting.Group);
+        }
+
+        /// <summary>
+        /// Helper method that asserts the creation of the meeting fails
+        /// </summary>
+        /// <param name="group">Group meeting is for</param>
+        /// <param name="existingMeetings">Meetings that already exist</param>
+        /// <param name="newMeetingStart">New meeting start</param>
+        /// <param name="newMeetingFinish">New meeting end</param>
+        private static void AssertMeetingCreateFails_TestHelper(Group group, List<Meeting> existingMeetings, string newMeetingStart, string newMeetingFinish)
+        {
+            var start = DateTime.ParseExact(newMeetingStart, "dd/MM/yyyy", null);
+            var end = DateTime.ParseExact(newMeetingFinish, "dd/MM/yyyy", null);
+            AssertMeetingCreateFails_TestHelper(group, existingMeetings, start, end);
         }
 
    
