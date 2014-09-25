@@ -64,12 +64,37 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.GroupName = group.Name;
                 view = View("Index", viewModel);
 
+                var meetingsForGroup = m_MeetingRepository.Get(group);
+                var viewMeetingViewModels = meetingsForGroup.Select(meeting => ConvertToViewModel(meeting));
+                viewModel.Meetings = viewMeetingViewModels;
             }
             catch(EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
             return view;
+        }
+
+        /// <summary>
+        /// Conversion from meeting entity to view model.
+        /// </summary>
+        /// <returns>Meeting view model</returns>
+        private MeetingViewModel ConvertToViewModel(Meeting meeting)
+        {
+            var viewModel = new MeetingViewModel()
+            {
+                Id= meeting.Id,
+                Number = meeting.Number,
+                HostId = meeting.HostId,
+                HostName = meeting.Host.Name,
+                Start = meeting.Start,
+                End= meeting.End,
+                GroupId = meeting.Group.Id,
+                Location = meeting.Location
+            };
+
+            return viewModel;
+
         }
 
         /// <summary>
@@ -80,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(int id)
         {
             var model = new MeetingViewModel() { GroupId = id, Start = DateTime.Now, End = DateTime.Now };
-            var view = CreateNewView(model);            
+            var view = PrepareNewView(model);            
             return view;
         }
 
@@ -91,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View depending on result of create operation</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New(MeetingViewModel model)
+        public ActionResult New([Bind(Exclude="Id")]MeetingViewModel model)
         {
             ActionResult view = default(ActionResult);
 
@@ -113,28 +138,96 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (Exception ex)
                 {
-                    view = CreateNewView(model);
+                    view = PrepareNewView(model);
                     ModelState.AddModelError("", ex.Message);
                 }
             }
             else
             {
-                view = CreateNewView(model);
+                view = PrepareNewView(model);
             }
             
             return view;
         }
 
         /// <summary>
+        /// Returns a view for editing the meeting matching the supplied id
+        /// </summary>
+        /// <param name="id">Id of the meeting to update</param>
+        /// <returns>Update view</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            ActionResult view = default(ActionResult);
+            try
+            {
+                var meeting = m_MeetingRepository.Get(id);
+                var meetingViewModel = ConvertToViewModel(meeting);              
+                view = PrepareUpdateView(meetingViewModel);
+            }
+            catch(EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            return view;
+        }
+
+        /// <summary>
+        /// Prepares the update view for the update actions
+        /// </summary>
+        /// <param name="model">Model to attached to view</param>
+        /// <returns>Prepared update view</returns>
+        private ActionResult PrepareUpdateView(MeetingViewModel model)
+        {
+            model.AvailableHosts = BuildAvailableHostsSelectList();
+            var view = View("Update", model);
+            return view;
+        }
+
+        /// <summary>
+        /// Updates the meeting in the database
+        /// </summary>
+        /// <param name="model">Model to update meeting with</param>
+        /// <returns>Appropriate view depending on result</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(MeetingViewModel model)
+        {
+            ActionResult view = default(ActionResult);
+
+            if(ModelState.IsValid)
+            {
+                view = RedirectToAction("Index", new { id = model.GroupId });
+            }
+            else
+            {
+                view = PrepareUpdateView(model);
+            }
+
+            return view;
+        }
+
+
+        /// <summary>
         /// Creates the new view
         /// </summary>
         /// <param name="model">Model to add to view</param>
         /// <returns></returns>
-        private ActionResult CreateNewView(MeetingViewModel model)
+        private ActionResult PrepareNewView(MeetingViewModel model)
         {
             var view = View("New", model);
-            model.AvailableHosts = new SelectList(m_NationRepository.Get(), "Id", "Name");
+            model.AvailableHosts = BuildAvailableHostsSelectList();
             return view;
+        }
+
+        /// <summary>
+        /// Creates a select list of available nations
+        /// </summary>
+        /// <returns>Select list</returns>
+        private SelectList BuildAvailableHostsSelectList()
+        {
+            return new SelectList(m_NationRepository.Get(), "Id", "Name");
         }
 
 
