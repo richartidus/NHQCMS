@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain
             get
             { return m_StartDate; }
 
-            protected set
+            set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
                     throw new ArgumentException("Start");
@@ -52,7 +52,7 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_EndDate;
             }
-            protected set
+            set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
                     throw new ArgumentException("End");

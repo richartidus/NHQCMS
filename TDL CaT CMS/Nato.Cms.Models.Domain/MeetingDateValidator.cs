@@ -12,7 +12,15 @@ namespace Nato.Cms.Models.Domain
     public class MeetingDateValidator
     {
 
-        private IEnumerable<Meeting> m_existingMeetings { get; set; }
+        /// <summary>
+        /// The set of meetings to run validation checks against
+        /// </summary>
+        private IEnumerable<Meeting> m_meetingSetToValidateAgainst { get; set; }
+
+        /// <summary>
+        /// The full set of meetings this validator was supplied
+        /// </summary>
+        private IEnumerable<Meeting> m_fullMeetingSet { get; set; }
 
         /// <summary>
         /// Constructor
@@ -20,7 +28,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="existingMeetings">Set of existing meetings this validator will use</param>
         public MeetingDateValidator(IEnumerable<Meeting> existingMeetings)
         {
-            m_existingMeetings = existingMeetings;
+            m_fullMeetingSet = existingMeetings;
 
         }
 
@@ -30,8 +38,36 @@ namespace Nato.Cms.Models.Domain
         /// <exception cref="ArgumentException">Thrown when the meeting dates are invalid</exception>"
         public void Validate(Meeting meeting)
         {
-            CheckForOpenMeetingPeriodProposedDatesClash(meeting.Start, meeting.End);
+            
+            if(m_fullMeetingSet.Contains(meeting))
+            {
+                m_meetingSetToValidateAgainst = m_fullMeetingSet.Where(m => !m.Equals(meeting));
+            }
+            else
+            {
+                m_meetingSetToValidateAgainst = m_fullMeetingSet;
+            }
+            
+            CheckForOpenMeetingPeriodProposedDatesClash(meeting);
             CheckForStoredMeetingsProposedDatesClash(meeting.Start, meeting.End);
+            CheckForInnerMeeting(meeting);
+        }
+
+        /// <summary>
+        /// Checks that the new meeting dates don't surround an existing meeting
+        /// </summary>
+        /// <param name="meeting"></param>
+        private void CheckForInnerMeeting(Meeting meeting)
+        {
+
+            var innerMeetings = m_meetingSetToValidateAgainst.Where
+                (m=>
+                    meeting.Start <=m.Start && meeting.End >= m.End
+                );
+
+            if (innerMeetings.Count() > 0)
+                throw new ArgumentException("Proposed meeting dates surround another meeting");
+            
         }
 
         /// <summary>
@@ -55,7 +91,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Result of check</returns>
         private bool IsDateDuringExistingMeeting(DateTime date)
         {
-            var dateClashes = m_existingMeetings.Where(meeting => meeting.Start <= date && meeting.End >= date);
+            var dateClashes = m_meetingSetToValidateAgainst.Where(meeting => meeting.Start <= date && meeting.End >= date);
             return dateClashes.Count() > 0;
         }
 
@@ -66,20 +102,42 @@ namespace Nato.Cms.Models.Domain
         /// <param name="start">Start of proposed meeting</param>
         /// <param name="end">End of proposed meeting</param>
         /// <exception cref="ArugmentException">Thrown if the proposed dates fall within the active meeting</exception>
-        private void CheckForOpenMeetingPeriodProposedDatesClash(DateTime start, DateTime end)
+        private void CheckForOpenMeetingPeriodProposedDatesClash(Meeting meeting)
         {
 
             var lastMeeting = GetLastMeeting();
             var nextMeeting = GetNextMeeting();
 
-            if (lastMeeting != default(Meeting) && nextMeeting != default(Meeting))
+            
+            if (!IsEditingOpenMeetingPeriod(meeting)) //if revalidating a meeting in an open meeting period don't carry out check
             {
-                if (lastMeeting.End <= start && start <= nextMeeting.End)
-                    throw new ArgumentException("The proposed start date is during the currently open meeting period", "start");
-                else if (lastMeeting.End <= end && end <= nextMeeting.End)
-                    throw new ArgumentException("The proposed end date is during the currently open meeting period", "end");
+                if (lastMeeting != default(Meeting) && nextMeeting != default(Meeting))
+                {
+                    if (lastMeeting.End <= meeting.Start && meeting.Start <= nextMeeting.End)
+                        throw new ArgumentException("The proposed start date is during the currently open meeting period", "start");
+                    else if (lastMeeting.End <= meeting.End && meeting.End <= nextMeeting.End)
+                        throw new ArgumentException("The proposed end date is during the currently open meeting period", "end");
+                }
             }
 
+        }
+
+        /// <summary>
+        /// Determines whether the meeting being checked is part of the open meeting period
+        /// </summary>
+        /// <param name="meeting">Meeting being edited</param>
+        /// <returns></returns>
+        private bool IsEditingOpenMeetingPeriod(Meeting meeting)
+        {
+            var nextMeeting = m_fullMeetingSet.Where(m => m.Start > DateTime.Now.Date)
+               .OrderBy(m => m.Start)
+               .FirstOrDefault();
+            
+            var lastMeeting = m_fullMeetingSet.Where(m => m.End < DateTime.Now.Date)
+               .OrderByDescending(m => m.Start)
+               .FirstOrDefault();
+
+            return meeting.Equals(nextMeeting) || meeting.Equals(lastMeeting);
         }
 
 
@@ -89,7 +147,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Next Meeting</returns>
         private Meeting GetNextMeeting()
         {
-            var nextMeeting = m_existingMeetings.Where(meeting => meeting.Start > DateTime.Now.Date)
+            var nextMeeting = m_meetingSetToValidateAgainst.Where(meeting => meeting.Start > DateTime.Now.Date)
                 .OrderBy(meeting => meeting.Start)
                 .FirstOrDefault();
             return nextMeeting;
@@ -101,7 +159,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Last Meeting</returns>
         private Meeting GetLastMeeting()
         {
-            var lastMeeting = m_existingMeetings.Where(meeting => meeting.End < DateTime.Now.Date)
+            var lastMeeting = m_meetingSetToValidateAgainst.Where(meeting => meeting.End < DateTime.Now.Date)
                 .OrderByDescending(meeting => meeting.Start)
                 .FirstOrDefault();
             return lastMeeting;
