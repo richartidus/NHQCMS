@@ -108,7 +108,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
-        internal Meeting(int number,DateTime start,DateTime end, Group group, int id = default(int))
+        public Meeting(int number,DateTime start,DateTime end, Group group, int id = default(int))
             : base(id)
         {
             Number = number;
