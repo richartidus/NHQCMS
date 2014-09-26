@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -34,5 +35,16 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Parent")]
         public string ParentName { get; set; }
+        
+        /// <summary>
+        /// The algorithm type to use when determining document number
+        /// </summary>
+        [DisplayName("Number Generation Algorithm")]
+        public DocumentNumberGenerationType NumberGenerationAlgorithm { get; set; }
+
+        /// <summary>
+        /// The identifier used for the group used within the document number
+        /// </summary>
+        public string DocumentPrefix { get; set; }
     }
 }
