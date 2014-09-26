@@ -2,6 +2,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -62,13 +63,12 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new group based on model
+        /// Creates a new group based on model. If database insert is successful also creates SharePoint site.
         /// </summary>
         /// <param name="model">Model to create</param>
         /// <returns>View</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        
         public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
         {
             ActionResult returnResult = View(model);
@@ -81,23 +81,9 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     m_Repository.Save(group);
 
-                    var spContext = new ClientContext("http://192.168.3.21/");
-                    spContext.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
-                    spContext.FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo("admin", "B0rw3ll!");
+                    SharePointHelper.AddSite(model.Name);
 
-                    var groupSiteInfo = new WebCreationInformation() { Title = model.Name, Url = model.Name.Replace(' ', '_') };
-                    var groupSite = spContext.Web.Webs.Add(groupSiteInfo);
-
-                    spContext.Load(spContext.Web.Navigation.QuickLaunch);
-                    spContext.ExecuteQuery();
-
-                    var temp = spContext.Web.Navigation.QuickLaunch.ToList();
-                    var navNodeInfo = new NavigationNodeCreationInformation(){ Title = model.Name, Url = model.Name.Replace(' ', '_'), AsLastNode = true };
-                    spContext.Web.Navigation.QuickLaunch.Where(ql => ql.Title == "Subsites").First().Children.Add(navNodeInfo);
-
-                    spContext.ExecuteQuery();
-
-                    returnResult = RedirectToAction("Index", new { SPHostUrl = SharePointContext.GetSPHostUrl(HttpContext.Request).AbsoluteUri });
+                    returnResult = RedirectToAction("Index");
                 }
                 catch (Exception ex)
                 {
