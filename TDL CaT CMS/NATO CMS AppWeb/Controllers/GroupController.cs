@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(GroupViewModel model)
         {
             ActionResult view = View(model);
-            
+
             ValidateAlgorithmAndPrefixChoice(model);
 
 
@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.GroupType != GroupType.None && (model.DocumentPrefix == string.Empty || model.DocumentPrefix == null))
             {
                 ModelState.AddModelError("", "Only groups with no group type can have no document prefix");
-            }           
+            }
         }
 
         /// <summary>
@@ -185,9 +185,10 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = group.Id,
                 Name = group.Name,
                 ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
-DocumentPrefix = group.DocumentPrefix !=null?group.DocumentPrefix:string.Empty,
+                ParentName = group.Parent!=null ? group.Parent.Name:string.Empty,
+                DocumentPrefix = group.DocumentPrefix != null ? group.DocumentPrefix : string.Empty,
                 GroupType = group.GroupType,
-SharePointUrl = SharePointHelper.GetSiteUrl(group.Name),
+                SharePointUrl = SharePointHelper.GetSiteUrl(group.Name),
                 ExistingName = group.Name
             };
             return viewGroup;
@@ -200,11 +201,11 @@ SharePointUrl = SharePointHelper.GetSiteUrl(group.Name),
         /// <returns>Convert domain object</returns>
         private Nato.Cms.Models.Domain.Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-var group = new Group(viewModel.Id, viewModel.Name)
-            {
-                GroupType = viewModel.GroupType,
-                DocumentPrefix = viewModel.DocumentPrefix!=null?viewModel.DocumentPrefix:string.Empty
-            };
+            var group = new Group(viewModel.Id, viewModel.Name)
+                        {
+                            GroupType = viewModel.GroupType,
+                            DocumentPrefix = viewModel.DocumentPrefix != null ? viewModel.DocumentPrefix : string.Empty
+                        };
 
             if (viewModel.ParentId != null)
             {

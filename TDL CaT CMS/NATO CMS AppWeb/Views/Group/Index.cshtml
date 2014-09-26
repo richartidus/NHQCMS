@@ -17,26 +17,27 @@
         <th>
             @Html.DisplayNameFor(model => model.ParentName)
         </th>
-<th>@Html.DisplayNameFor(model=>model.DocumentPrefix)</th>
+        <th>@Html.DisplayNameFor(model => model.DocumentPrefix)</th>
         <th>@Html.DisplayNameFor(model => model.GroupType)</th>
-<th style="width: 125px;"></th>
+        <th style="width: 125px;"></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-                
-        </td>
-        <td>
-            @Html.DisplayName(item.ParentName)
-        </td>
-        <td>
-            <a href="@Html.Raw(item.SharePointUrl)" class="btn btn-default btn-sm" role="button"><span class="glyphicon glyphicon-globe"></span> SharePoint</a>
-        </td>
-        <td>@Html.DisplayName(item.DocumentPrefix)</td>
-        <td>@Html.DisplayFor(m => item.GroupType)</td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+
+            </td>
+            <td>
+                @Html.DisplayName(item.ParentName)
+            </td>
+            <td>@Html.DisplayName(item.DocumentPrefix)</td>
+            <td>@Html.DisplayFor(m => item.GroupType)</td>
+            <td>
+                <a href="@Html.Raw(item.SharePointUrl)" class="btn btn-default btn-sm" role="button"><span class="glyphicon glyphicon-globe"></span> SharePoint</a>
+            </td>
+        </tr>
+    }
 
 </table>
