@@ -57,7 +57,7 @@ namespace Nato.Cms.SharePoint
 
             var existingWeb = webs.Where(w => w.Title == oldTitle).First();
             existingWeb.Title = newTitle;
-            existingWeb.ServerRelativeUrl = newTitle.Replace(' ', '_');
+            existingWeb.ServerRelativeUrl = newTitle.Replace(' ', '_').Replace('&', '_');
             existingWeb.Update();
 
             context.ExecuteQuery();
@@ -71,7 +71,7 @@ namespace Nato.Cms.SharePoint
         {
             var context = GetContext();
 
-            var groupSiteInfo = new WebCreationInformation() { Title = title, Url = title.Replace(' ', '_') };
+            var groupSiteInfo = new WebCreationInformation() { Title = title, Url = title.Replace(' ', '_').Replace('&', '_') };
             var groupSite = context.Web.Webs.Add(groupSiteInfo);
 
             context.ExecuteQuery();
@@ -84,7 +84,7 @@ namespace Nato.Cms.SharePoint
         /// <returns>Full URL to the SharePoint site, including the host name</returns>
         static public string GetSiteUrl(string title)
         {
-            var site = SHAREPOINT_URL + title.Replace(' ', '_');
+            var site = SHAREPOINT_URL + title.Replace(' ', '_').Replace('&', '_');
 
             return site;
         }
