@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(int id)
         {
             var view = default(ActionResult);
-            
+
             try
             {
                 var group = m_Repository.Get(id);
@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
                 AddAvailableParentsToViewBag();
                 view = View("Update", viewModel);
             }
-            catch(Exception)
+            catch (Exception)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
@@ -131,8 +131,8 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view = View(model);
 
             ValidateAlgorithmAndPrefixChoice(model);
-            
-            
+
+
             if (ModelState.IsValid)
             {
                 try
@@ -154,7 +154,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return view;
         }
-        
+
         /// <summary>
         /// Validates the users choice of algorithm for document number generation. Adds error to the model state
         /// </summary>
@@ -162,11 +162,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
-            if(model.NumberGenerationAlgorithm != DocumentNumberGenerationType.UserSupplied && model.NumberGenerationAlgorithm != DocumentNumberGenerationType.CATLevel)
+            if (model.NumberGenerationAlgorithm != DocumentNumberGenerationType.UserSupplied && model.NumberGenerationAlgorithm != DocumentNumberGenerationType.CATLevel)
             {
                 ModelState.AddModelError("", "Only Users Supplied and CaT Level documents are supported");
             }
-            else if(model.NumberGenerationAlgorithm == DocumentNumberGenerationType.CATLevel &&(model.DocumentPrefix ==string.Empty || model.DocumentPrefix ==null ))
+            else if (model.NumberGenerationAlgorithm == DocumentNumberGenerationType.CATLevel && (model.DocumentPrefix == string.Empty || model.DocumentPrefix == null))
             {
                 ModelState.AddModelError("", "Prefix must be supplied when not selecting User Supplied");
             }
@@ -184,8 +184,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = group.Id,
                 Name = group.Name,
-                ParentId = group.Parent!=null?(int?)group.Parent.Id:null,
-                ParentName = group.Parent!=null?group.Parent.Name:string.Empty
+                ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
+                ParentName = group.Parent != null ? group.Parent.Name : string.Empty,
+                DocumentPrefix = group.DocumentPrefix,
+                NumberGenerationAlgorithm = group.DocumentNumberAlgorithm
             };
             return viewGroup;
         }
@@ -197,7 +199,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Convert domain object</returns>
         private Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-            var group = new Group(viewModel.Id, viewModel.Name);
+            var group = new Group(viewModel.Id, viewModel.Name)
+            {
+                DocumentNumberAlgorithm = viewModel.NumberGenerationAlgorithm,
+                DocumentPrefix = viewModel.DocumentPrefix
+            };
 
             if (viewModel.ParentId != null)
             {

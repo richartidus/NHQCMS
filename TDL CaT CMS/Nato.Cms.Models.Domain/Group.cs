@@ -100,6 +100,16 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The algorithm that will be used to generate numbers for documents being submitted to the group
+        /// </summary>
+        public DocumentNumberGenerationType DocumentNumberAlgorithm { get; set; }
+
+        /// <summary>
+        /// Prefix that will be used in the generation of document numbers for the group
+        /// </summary>
+        public string DocumentPrefix { get; set; }
+
+        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected Group()
