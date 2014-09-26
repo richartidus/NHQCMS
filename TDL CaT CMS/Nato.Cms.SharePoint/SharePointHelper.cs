@@ -15,7 +15,12 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The URL of the SharePoint site this application is installed to
         /// </summary>
-        private const string SHAREPOINT_URL = "http://192.168.3.21/";
+        private const string SHAREPOINT_URL = "https://83.218.157.252:81/";
+
+        /// <summary>
+        /// Used by the context to set up sites
+        /// </summary>
+        private const string NON_SSL_SHAREPOINT_URL = "http://sharepoint/";
         
         /// <summary>
         /// Username to use for FormsAuthentication on the ClientContext
@@ -25,7 +30,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Password to use for FormsAuthentication on the ClientContext
         /// </summary>
-        private const string PASSWORD = "B0rw3ll!";
+        private const string PASSWORD = "77C41023C462!";
 
         /// <summary>
         /// Gets a ClientContext to execute queries on SharePoint
@@ -33,7 +38,7 @@ namespace Nato.Cms.SharePoint
         /// <returns>ClientContext for the SharePoint site</returns>
         static public ClientContext GetContext()
         {
-            var context = new ClientContext(SHAREPOINT_URL);
+            var context = new ClientContext(NON_SSL_SHAREPOINT_URL);
 
             //Log on using FormsAuthentication instead of using Windows Identity
             context.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
