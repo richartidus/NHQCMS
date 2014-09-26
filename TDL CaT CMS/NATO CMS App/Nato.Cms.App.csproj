@@ -10,7 +10,7 @@
     <RootNamespace>Nato.Cms.App</RootNamespace>
     <AssemblyName>Nato.Cms.App</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
-    <TargetOfficeVersion>16.0</TargetOfficeVersion>
+    <TargetOfficeVersion>15.0</TargetOfficeVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{C1CDDADD-2546-481F-9697-4EA41081F2FC};{14822709-B5A1-4724-98CA-57A101D1B079};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <MinimumVisualStudioVersion>12.0</MinimumVisualStudioVersion>
@@ -47,9 +47,6 @@
       <OpcRelationship>manifest-icon</OpcRelationship>
     </Content>
     <Content Include="Elements.xml" />
-    <Content Include="Features\Feature1\Feature1.Template.xml">
-      <DependentUpon>Feature1.feature</DependentUpon>
-    </Content>
     <Content Include="Package\Package.Template.xml">
       <DependentUpon>Package.package</DependentUpon>
     </Content>
@@ -72,9 +69,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <None Include="Features\Feature1\Feature1.feature">
-      <FeatureId>{9461b8cd-bc1e-40de-a7f0-1c1d85ece8bd}</FeatureId>
-    </None>
     <None Include="Package\Package.package">
       <PackageId>{eed0e43c-3be7-4da1-8897-ae3a81d90f40}</PackageId>
     </None>
@@ -87,6 +81,9 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Features\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

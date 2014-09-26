@@ -34,5 +34,16 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Parent")]
         public string ParentName { get; set; }
+
+        /// <summary>
+        /// Contains the URL to the SharePoint site for this group
+        /// </summary>
+        [DisplayName("SharePoint URL")]
+        public string SharePointUrl { get; set; }
+
+        /// <summary>
+        /// Holds the existing name of the Group (used for renaming SharePoint sites)
+        /// </summary>
+        public string ExistingName { get; set; }
     }
 }
