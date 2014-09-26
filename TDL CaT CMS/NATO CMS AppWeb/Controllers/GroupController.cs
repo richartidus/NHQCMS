@@ -1,12 +1,10 @@
-
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -62,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new group based on model
+        /// Creates a new group based on model. If database insert is successful also creates SharePoint site.
         /// </summary>
         /// <param name="model">Model to create</param>
         /// <returns>View</returns>
@@ -80,6 +78,9 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     m_Repository.Save(group);
+
+                    SharePointHelper.AddSite(model.Name);
+
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -129,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(GroupViewModel model)
         {
             ActionResult view = View(model);
-
+            
             ValidateAlgorithmAndPrefixChoice(model);
 
 
@@ -139,7 +140,10 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var group = ConvertToDomainModel(model);
 
+                    SharePointHelper.RenameSite(model.ExistingName, group.Name);
+
                     m_Repository.Save(group);
+
                     view = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -181,9 +185,10 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = group.Id,
                 Name = group.Name,
                 ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
-                ParentName = group.Parent != null ? group.Parent.Name : string.Empty,
-                DocumentPrefix = group.DocumentPrefix !=null?group.DocumentPrefix:string.Empty,
-                GroupType = group.GroupType
+DocumentPrefix = group.DocumentPrefix !=null?group.DocumentPrefix:string.Empty,
+                GroupType = group.GroupType,
+SharePointUrl = SharePointHelper.GetSiteUrl(group.Name),
+                ExistingName = group.Name
             };
             return viewGroup;
         }
@@ -193,9 +198,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model to convert</param>
         /// <returns>Convert domain object</returns>
-        private Group ConvertToDomainModel(GroupViewModel viewModel)
+        private Nato.Cms.Models.Domain.Group ConvertToDomainModel(GroupViewModel viewModel)
         {
-            var group = new Group(viewModel.Id, viewModel.Name)
+var group = new Group(viewModel.Id, viewModel.Name)
             {
                 GroupType = viewModel.GroupType,
                 DocumentPrefix = viewModel.DocumentPrefix!=null?viewModel.DocumentPrefix:string.Empty
