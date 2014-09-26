@@ -17,6 +17,7 @@
         <th>
             @Html.DisplayNameFor(model => model.ParentName)
         </th>
+        <th style="width: 125px;"></th>
     </tr>
 
 @foreach (var item in Model) {
@@ -27,6 +28,9 @@
         </td>
         <td>
             @Html.DisplayName(item.ParentName)
+        </td>
+        <td>
+            <a href="@Html.Raw(item.SharePointUrl)" class="btn btn-default btn-sm" role="button"><span class="glyphicon glyphicon-globe"></span> SharePoint</a>
         </td>
     </tr>
 }

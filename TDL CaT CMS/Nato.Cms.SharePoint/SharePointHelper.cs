@@ -55,5 +55,17 @@ namespace Nato.Cms.SharePoint
 
             context.ExecuteQuery();
         }
+
+        /// <summary>
+        /// Gets the URL of a SharePoint site based on the sites title
+        /// </summary>
+        /// <param name="title">The title of the SharePoint site</param>
+        /// <returns>Full URL to the SharePoint site, including the host name</returns>
+        static public string GetSiteUrl(string title)
+        {
+            var site = SHAREPOINT_URL + title.Replace(' ', '_');
+
+            return site;
+        }
     }
 }
