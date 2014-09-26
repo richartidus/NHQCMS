@@ -71,6 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
         {
             ActionResult returnResult = View(model);
+            ValidateAlgorithmAndPrefixChoice(model);
 
             if (ModelState.IsValid)
             {
@@ -129,6 +130,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult view = View(model);
 
+            ValidateAlgorithmAndPrefixChoice(model);
+            
+            
             if (ModelState.IsValid)
             {
                 try
@@ -149,6 +153,23 @@ namespace Nato.Cms.App.Web.Controllers
                 AddAvailableParentsToViewBag();
             }
             return view;
+        }
+        
+        /// <summary>
+        /// Validates the users choice of algorithm for document number generation. Adds error to the model state
+        /// </summary>
+        /// <param name="model"></param>
+        /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
+        private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
+        {
+            if(model.NumberGenerationAlgorithm != DocumentNumberGenerationType.UserSupplied && model.NumberGenerationAlgorithm != DocumentNumberGenerationType.CATLevel)
+            {
+                ModelState.AddModelError("", "Only Users Supplied and CaT Level documents are supported");
+            }
+            else if(model.NumberGenerationAlgorithm == DocumentNumberGenerationType.CATLevel &&(model.DocumentPrefix ==string.Empty || model.DocumentPrefix ==null ))
+            {
+                ModelState.AddModelError("", "Prefix must be supplied when not selecting User Supplied");
+            }
         }
 
         /// <summary>

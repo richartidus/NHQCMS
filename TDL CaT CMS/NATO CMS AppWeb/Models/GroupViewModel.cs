@@ -39,12 +39,14 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The algorithm type to use when determining document number
         /// </summary>
-        [DisplayName("Number Generation Algorithm")]
+        [DisplayName("Document Algorithm")]
+        [Required]
         public DocumentNumberGenerationType NumberGenerationAlgorithm { get; set; }
 
         /// <summary>
         /// The identifier used for the group used within the document number
         /// </summary>
+        [DisplayName("Document Prefix")]
         public string DocumentPrefix { get; set; }
     }
 }
