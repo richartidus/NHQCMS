@@ -7,14 +7,14 @@ namespace Nato.Cms.Data.Migrations
     {
         public override void Up()
         {
-            AddColumn("dbo.Group", "DocumentNumberAlgorithm", c => c.Byte(nullable: false));
+            AddColumn("dbo.Group", "GroupType", c => c.Byte(nullable: false));
             AddColumn("dbo.Group", "DocumentPrefix", c => c.String());
         }
         
         public override void Down()
         {
             DropColumn("dbo.Group", "DocumentPrefix");
-            DropColumn("dbo.Group", "DocumentNumberAlgorithm");
+            DropColumn("dbo.Group", "GroupType");
         }
     }
 }

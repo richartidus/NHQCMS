@@ -94,9 +94,9 @@
     <Compile Include="Migrations\201409230840260_AddMeetingDetails.Designer.cs">
       <DependentUpon>201409230840260_AddMeetingDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201409260828569_AddDocumentAlgorithmInformationToGroup.cs" />
-    <Compile Include="Migrations\201409260828569_AddDocumentAlgorithmInformationToGroup.Designer.cs">
-      <DependentUpon>201409260828569_AddDocumentAlgorithmInformationToGroup.cs</DependentUpon>
+    <Compile Include="Migrations\201409260919361_AddDocumentAlgorithmInformationToGroup.cs" />
+    <Compile Include="Migrations\201409260919361_AddDocumentAlgorithmInformationToGroup.Designer.cs">
+      <DependentUpon>201409260919361_AddDocumentAlgorithmInformationToGroup.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
@@ -166,8 +166,8 @@
     <EmbeddedResource Include="Migrations\201409230840260_AddMeetingDetails.resx">
       <DependentUpon>201409230840260_AddMeetingDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201409260828569_AddDocumentAlgorithmInformationToGroup.resx">
-      <DependentUpon>201409260828569_AddDocumentAlgorithmInformationToGroup.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201409260919361_AddDocumentAlgorithmInformationToGroup.resx">
+      <DependentUpon>201409260919361_AddDocumentAlgorithmInformationToGroup.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

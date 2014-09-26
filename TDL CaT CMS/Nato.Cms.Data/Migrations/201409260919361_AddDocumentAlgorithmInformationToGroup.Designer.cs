@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201409260828569_AddDocumentAlgorithmInformationToGroup"; }
+            get { return "201409260919361_AddDocumentAlgorithmInformationToGroup"; }
         }
         
         string IMigrationMetadata.Source

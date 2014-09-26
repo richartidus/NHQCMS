@@ -162,14 +162,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
-            if (model.NumberGenerationAlgorithm != DocumentNumberGenerationType.UserSupplied && model.NumberGenerationAlgorithm != DocumentNumberGenerationType.CATLevel)
+            if (model.GroupType != GroupType.None && (model.DocumentPrefix == string.Empty || model.DocumentPrefix == null))
             {
-                ModelState.AddModelError("", "Only Users Supplied and CaT Level documents are supported");
-            }
-            else if (model.NumberGenerationAlgorithm == DocumentNumberGenerationType.CATLevel && (model.DocumentPrefix == string.Empty || model.DocumentPrefix == null))
-            {
-                ModelState.AddModelError("", "Prefix must be supplied when not selecting User Supplied");
-            }
+                ModelState.AddModelError("", "Only groups with no group type can have no document prefix");
+            }           
         }
 
         /// <summary>
@@ -186,8 +182,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = group.Name,
                 ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
                 ParentName = group.Parent != null ? group.Parent.Name : string.Empty,
-                DocumentPrefix = group.DocumentPrefix,
-                NumberGenerationAlgorithm = group.DocumentNumberAlgorithm
+                DocumentPrefix = group.DocumentPrefix !=null?group.DocumentPrefix:string.Empty,
+                GroupType = group.GroupType
             };
             return viewGroup;
         }
@@ -201,8 +197,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = new Group(viewModel.Id, viewModel.Name)
             {
-                DocumentNumberAlgorithm = viewModel.NumberGenerationAlgorithm,
-                DocumentPrefix = viewModel.DocumentPrefix
+                GroupType = viewModel.GroupType,
+                DocumentPrefix = viewModel.DocumentPrefix!=null?viewModel.DocumentPrefix:string.Empty
             };
 
             if (viewModel.ParentId != null)

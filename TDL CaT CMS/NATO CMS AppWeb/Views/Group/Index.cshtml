@@ -17,6 +17,9 @@
         <th>
             @Html.DisplayNameFor(model => model.ParentName)
         </th>
+        <th>@Html.DisplayNameFor(model=>model.DocumentPrefix)</th>
+        <th>@Html.DisplayNameFor(model => model.GroupType)</th>
+
     </tr>
 
 @foreach (var item in Model) {
@@ -28,6 +31,8 @@
         <td>
             @Html.DisplayName(item.ParentName)
         </td>
+        <td>@Html.DisplayName(item.DocumentPrefix)</td>
+        <td>@Html.DisplayFor(m => item.GroupType)</td>
     </tr>
 }
 

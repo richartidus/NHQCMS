@@ -100,9 +100,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The algorithm that will be used to generate numbers for documents being submitted to the group
+        /// The type of this group
         /// </summary>
-        public DocumentNumberGenerationType DocumentNumberAlgorithm { get; set; }
+        public GroupType GroupType { get; set; }
 
         /// <summary>
         /// Prefix that will be used in the generation of document numbers for the group

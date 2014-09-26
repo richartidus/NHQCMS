@@ -34,11 +34,11 @@
 
      
         <div class="form-group">
-            @Html.LabelFor(model => model.NumberGenerationAlgorithm, new { @class = "control-label col-md-2" })
+            @Html.LabelFor(model => model.GroupType, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
 
-                @Html.EnumDropDownListFor(model => model.NumberGenerationAlgorithm)
-                @Html.ValidationMessageFor(model => model.NumberGenerationAlgorithm)
+                @Html.EnumDropDownListFor(model => model.GroupType)
+                @Html.ValidationMessageFor(model => model.GroupType)
             </div>
         </div>
 

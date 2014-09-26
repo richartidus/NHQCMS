@@ -37,11 +37,13 @@ namespace Nato.Cms.App.Web.Models
         public string ParentName { get; set; }
         
         /// <summary>
-        /// The algorithm type to use when determining document number
+        /// The group type supported
         /// </summary>
-        [DisplayName("Document Algorithm")]
+        [DisplayName("Group Type")]
         [Required]
-        public DocumentNumberGenerationType NumberGenerationAlgorithm { get; set; }
+        public GroupType GroupType { get; set; }
+
+        
 
         /// <summary>
         /// The identifier used for the group used within the document number
