@@ -1,13 +1,10 @@
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -132,14 +129,17 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(GroupViewModel model)
         {
             ActionResult view = View(model);
-
+            
             if (ModelState.IsValid)
             {
                 try
                 {
                     var group = ConvertToDomainModel(model);
 
+                    SharePointHelper.RenameSite(model.ExistingName, group.Name);
+
                     m_Repository.Save(group);
+
                     view = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -160,7 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to change</param>
         /// <returns></returns>
-        private GroupViewModel ConvertToViewModel(Nato.Cms.Models.Domain.Group group)
+        private GroupViewModel ConvertToViewModel(Group group)
         {
 
             var viewGroup = new GroupViewModel()
@@ -169,7 +169,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = group.Name,
                 ParentId = group.Parent!=null?(int?)group.Parent.Id:null,
                 ParentName = group.Parent!=null?group.Parent.Name:string.Empty,
-                SharePointUrl = SharePointHelper.GetSiteUrl(group.Name)
+                SharePointUrl = SharePointHelper.GetSiteUrl(group.Name),
+                ExistingName = group.Name
             };
             return viewGroup;
         }

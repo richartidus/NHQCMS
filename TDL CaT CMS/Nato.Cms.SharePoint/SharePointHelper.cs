@@ -43,6 +43,27 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
+        /// Renames a SharePoint site title and URL based on an existing title
+        /// </summary>
+        /// <param name="oldTitle">The title of the existing SharePoint site</param>
+        /// <param name="newTitle">The new title for the existing SharePoint site</param>
+        static public void RenameSite(string oldTitle, string newTitle)
+        {
+            var context = GetContext();
+
+            var webs = context.Web.Webs;
+            context.Load(webs);
+            context.ExecuteQuery();
+
+            var existingWeb = webs.Where(w => w.Title == oldTitle).First();
+            existingWeb.Title = newTitle;
+            existingWeb.ServerRelativeUrl = newTitle.Replace(' ', '_');
+            existingWeb.Update();
+
+            context.ExecuteQuery();
+        }
+
+        /// <summary>
         /// Create a new SharePoint subsite under the applications main SharePoint site
         /// </summary>
         /// <param name="title"></param>
