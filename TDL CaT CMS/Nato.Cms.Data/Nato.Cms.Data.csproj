@@ -98,8 +98,13 @@
     <Compile Include="Migrations\201409260919361_AddDocumentAlgorithmInformationToGroup.Designer.cs">
       <DependentUpon>201409260919361_AddDocumentAlgorithmInformationToGroup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410071618089_AddDocumentNumberComponentOrdering.cs" />
+    <Compile Include="Migrations\201410071618089_AddDocumentNumberComponentOrdering.Designer.cs">
+      <DependentUpon>201410071618089_AddDocumentNumberComponentOrdering.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
+    <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CommunityMap.cs" />
     <Compile Include="ModelMapping\ClassificationMap.cs" />
@@ -168,6 +173,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201409260919361_AddDocumentAlgorithmInformationToGroup.resx">
       <DependentUpon>201409260919361_AddDocumentAlgorithmInformationToGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410071618089_AddDocumentNumberComponentOrdering.resx">
+      <DependentUpon>201410071618089_AddDocumentNumberComponentOrdering.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

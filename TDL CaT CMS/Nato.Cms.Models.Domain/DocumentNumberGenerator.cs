@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 
 namespace Nato.Cms.Models.Domain
@@ -47,24 +48,7 @@ namespace Nato.Cms.Models.Domain
 
         private static List<string> GetFileOrder(DocumentType docType)
         {
-            switch (docType)
-            {
-                case DocumentType.ChangeProposal:
-                    return new List<string>
-                    {
-                        "Group",
-                        "Relevancy",
-                        "Number",
-                        "ConfigurationItem",
-                        "Nation",
-                        "Meeting",
-                        "Revision"
-                    };
-                case DocumentType.WorkingPaper:
-                    return new List<string> {"Group", "Nation", "Meeting", "Number", "Title"};
-                default:
-                    return null;
-            }
+            return new List<string>();
         }
 
         private static string BuildDocNumberString(List<string> componentOrder, IReadOnlyDictionary<string, string> components)

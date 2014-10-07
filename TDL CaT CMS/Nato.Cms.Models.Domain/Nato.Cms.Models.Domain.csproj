@@ -40,6 +40,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DocumentNumberComponentOrdering.cs" />
     <Compile Include="DocumentNumberGenerator.cs" />
     <Compile Include="DocumentRelevancy.cs" />
     <Compile Include="DocumentType.cs" />
