@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Tests for <see cref="DocumentNumberGenerator"/> class
     /// </summary>
     [TestClass]
-    class DocumentNumberGenerator_Tests
+    class DocumentNumberGeneratorTests
     {
         private static Group MakeGroup()
         {
@@ -33,16 +33,16 @@ namespace Nato.Cms.Models.Domain.Tests
         public void GenerateChangeProposal_Test()
         {
             Group group = MakeGroup();
-            DocumentType docType = DocumentType.ChangeProposal;
-            string docRelevancy = "SD";
-            int number = 1;
+            const DocumentType docType = DocumentType.ChangeProposal;
+            const DocumentRelevancy docRelevancy = DocumentRelevancy.SingleDocument;
+            const int number = 1;
             ConfigurationItem item = CreateConfigurationItem();
             Nation us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
             Meeting meeting = new Meeting(1,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddDays(5),group,1);
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
-            string docNumber = docGenerator.GenerateNewDocumentNumber(docType, group, docRelevancy, number,item, us, meeting);
-            string expectedString = group.Name + "-" + docRelevancy + "-" + number + "-" + item.Abbreviation + "-" +us.Abbreviation + "-M" + meeting.Number;
+            string docNumber = docGenerator.GenerateNewDocumentNumber(docType, group, docRelevancy,item, us, meeting);
+            string expectedString = group.Name + "-" + DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(docRelevancy) + "-" + number + "-" + item.Abbreviation + "-" +us.Abbreviation + "-M" + meeting.Number;
 
             Assert.AreEqual(docNumber,expectedString);
         }

@@ -41,6 +41,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DocumentNumberGenerator.cs" />
+    <Compile Include="DocumentRelevancy.cs" />
     <Compile Include="DocumentType.cs" />
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
