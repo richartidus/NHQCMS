@@ -152,6 +152,7 @@
     <Compile Include="Controllers\AdministratorController.cs" />
     <Compile Include="Controllers\ConfigurationItemController.cs" />
     <Compile Include="Controllers\ConfigurationItemEditionController.cs" />
+    <Compile Include="Controllers\DocumentGenerationController.cs" />
     <Compile Include="Controllers\GroupController.cs" />
     <Compile Include="Controllers\ClassificationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -171,6 +172,7 @@
     <Compile Include="Models\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\Converters\ConfigurationItemEditionModelConverter.cs" />
     <Compile Include="Models\Converters\ConfigurationItemModelConverter.cs" />
+    <Compile Include="Models\DocumentGenerationViewModel.cs" />
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
     <Compile Include="Models\MeetingIndexViewModel.cs" />
@@ -296,6 +298,7 @@
     <Content Include="Views\NavBar\_NavBar.cshtml" />
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
+    <Content Include="Views\DocumentGeneration\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
