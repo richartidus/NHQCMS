@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {   
@@ -23,5 +18,26 @@ namespace Nato.Cms.Models.Domain
         Paper = 9,
         Presentation =10,
 
+    }
+
+    public static class DocumentTypeAbbreviations
+    {
+        public static string GetDocumentTypeAbbreviations(DocumentType docType)
+        {
+            string abbreviation = "";
+            switch (docType)
+            {
+                case DocumentType.WorkingPaper:
+                    abbreviation = "WP";
+                    break;
+                case DocumentType.Information:
+                    abbreviation = "IP";
+                    break;
+                case DocumentType.Presentation:
+                    abbreviation = "PT";
+                    break;
+            }
+            return abbreviation;
+        }
     }
 }

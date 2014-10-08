@@ -12,7 +12,10 @@ namespace Nato.Cms.Models.Domain.Tests
     {
         private static Group MakeGroup()
         {
-            return new Group("TDL");
+            Group grp = new Group("TDLCaT");
+            grp.DocumentPrefix = "TDL";
+
+            return grp;
         }
 
         /// <summary>
@@ -43,7 +46,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateChangeProposalDocumentNumber(docOrder, group, docRelevancy,item, us, meeting,number,null);
-            string expectedString = group.Name + "-" + DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(docRelevancy) + "-" + number + "-" + item.Abbreviation + "-" +us.Abbreviation + "-M" + meeting.Number+"-"+1;
+            string expectedString = group.DocumentPrefix + "-" + DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(docRelevancy) + "-" + number + "-" + item.Abbreviation + "-" +us.Abbreviation + "-M" + meeting.Number+"-"+1;
 
             Assert.AreEqual(docNumber,expectedString,"expected: "+expectedString+" returned: "+docNumber);
         }
@@ -61,14 +64,15 @@ namespace Nato.Cms.Models.Domain.Tests
             const int number = 1;
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
             const string title = "Testing";
+            DocumentType docType = DocumentType.WorkingPaper;
 
-            string docNumber = docGenerator.GenerateWorkingPaperDocumentNumber(docOrder, group, us, meeting, title,number,null);
-            string expectedString = group.Name + "-" + us.Abbreviation + "-M" + meeting.Number + "-WP" + number + "-" + title;
+            string docNumber = docGenerator.GeneratePaperDocumentNumber(docOrder, group, us, meeting, title,docType,number,null);
+            string expectedString = group.DocumentPrefix + "-" + us.Abbreviation + "-M" + meeting.Number + "-"+ docType + number + "-" + title;
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
 
         /// <summary>
-        /// Test Generic Document Number Generation (IMSM/IMSWM/MCM)
+        /// Test Generic Document Number Generation (IMSM/IMSWM/MCM/IMSTAM)
         /// </summary>
         [TestMethod]
         public void GenerateGenericPaper_Test()
@@ -79,7 +83,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateGenericDocumentNumber(docOrder, group, number);
-            string expectedString = group.Name + number + "-" + DateTime.UtcNow.Year;
+            string expectedString = group.DocumentPrefix + number + "-" + DateTime.UtcNow.Year;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }

@@ -24,7 +24,7 @@ namespace Nato.Cms.Models.Domain
         {
             Dictionary<string, string> components = new Dictionary<string, string>
             {
-                {"Group",group.Name},
+                {"Group",group.DocumentPrefix},
                 {"Nation",nation.Abbreviation},
                 {"Meeting","M"+meeting.Number},
                 {"Revision", revision!=null ? revision.ToString() : "1"},
@@ -37,26 +37,27 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Generate Working Paper Document numbers
+        /// Generate Working/Information Paper or Presentation Document numbers
         /// </summary>
         /// <param name="docComponentOrder"></param>
         /// <param name="group"></param>
         /// <param name="nation"></param>
         /// <param name="meeting"></param>
         /// <param name="title"></param>
+        /// <param name="docType"></param>
         /// <param name="number"></param>
         /// <param name="revision"></param>
         /// <returns></returns>
-        public string GenerateWorkingPaperDocumentNumber(List<string> docComponentOrder, Group group, Nation nation,
-            Meeting meeting, string title, int number, int? revision)
+        public string GeneratePaperDocumentNumber(List<string> docComponentOrder, Group group, Nation nation,
+            Meeting meeting, string title,DocumentType docType, int number, int? revision)
         {
             Dictionary<string, string> components = new Dictionary<string, string>
             {
-                {"Group", group.Name},
+                {"Group", group.DocumentPrefix},
                 {"Nation", nation.Abbreviation},
                 {"Meeting", "M" + meeting.Number},
                 {"Revision", revision != null ? revision.ToString() : "1"},
-                {"Number", "WP" + number},
+                {"Number", DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)+number},
                 {"Title",title}
             };
 
@@ -74,7 +75,7 @@ namespace Nato.Cms.Models.Domain
         {
             Dictionary<string,string> components = new Dictionary<string, string>
             {
-                {"Title",group.Name+number},
+                {"Title",group.DocumentPrefix+number},
                 {"Year",DateTime.UtcNow.Year.ToString(CultureInfo.InvariantCulture)}
             };
 
