@@ -24,6 +24,13 @@ namespace Nato.Cms.Models.Domain.Tests
             return grp;
         }
 
+        private static Group MakeCapOneGroup()
+        {
+            Group grp = new Group("CaP1"){DocumentPrefix = "AC/322(CP1)"};
+
+            return grp;
+        }
+
         /// <summary>
         /// Helper function that returns a configuration item for use in a test
         /// </summary>
@@ -105,6 +112,21 @@ namespace Nato.Cms.Models.Domain.Tests
 
             string docNumber = docGenerator.GenerateCThreeBoardDocumentNumber(docOrder,group,"NATO",docType,number);
             string expectedString = group.DocumentPrefix + "-" + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year + ")" + number;
+
+            Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
+        }
+
+        [TestMethod]
+        public void GenerateCaPOneDocument_Test()
+        {
+            Group group = MakeCapOneGroup();
+            const int number = 2456;
+            List<string> docOrder = new List<string>{"Group","DocType","Year","Number"};
+            const DocumentType docType = DocumentType.Document;
+            DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
+
+            string docNumber = docGenerator.GenerateCaPOneDocumentNumber(docOrder, group, docType, number);
+            string expectedString = group.DocumentPrefix + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year + ")" + number;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }

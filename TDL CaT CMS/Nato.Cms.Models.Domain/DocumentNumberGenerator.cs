@@ -82,6 +82,15 @@ namespace Nato.Cms.Models.Domain
             return BuildDocNumberString(docComponentOrder, components,true);
         }
 
+        /// <summary>
+        /// Generate the doc number in the C3 Board format
+        /// </summary>
+        /// <param name="docComponentOrder"></param>
+        /// <param name="group"></param>
+        /// <param name="caveat"></param>
+        /// <param name="docType"></param>
+        /// <param name="number"></param>
+        /// <returns></returns>
         public string GenerateCThreeBoardDocumentNumber(List<string> docComponentOrder, Group group, string caveat,
             DocumentType docType, int number)
         {
@@ -89,6 +98,27 @@ namespace Nato.Cms.Models.Domain
             {
                 {"Group",group.DocumentPrefix},
                 {"DocType","-"+DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"Year","("+DateTime.UtcNow.Year+")"},
+                {"Number",number.ToString(CultureInfo.InvariantCulture)}
+            };
+
+            return BuildDocNumberString(docComponentOrder, components, false);
+        }
+
+        /// <summary>
+        /// Generate the doc number in the CaP1 format
+        /// </summary>
+        /// <param name="docComponentOrder"></param>
+        /// <param name="group"></param>
+        /// <param name="docType"></param>
+        /// <param name="number"></param>
+        /// <returns></returns>
+        public string GenerateCaPOneDocumentNumber(List<string> docComponentOrder, Group group, DocumentType docType,int number)
+        {
+            Dictionary<string,string> components = new Dictionary<string, string>
+            {
+                {"Group",group.DocumentPrefix},
+                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
                 {"Year","("+DateTime.UtcNow.Year+")"},
                 {"Number",number.ToString(CultureInfo.InvariantCulture)}
             };
