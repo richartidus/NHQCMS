@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -7,7 +8,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Tests for <see cref="DocumentNumberGenerator"/> class
     /// </summary>
     [TestClass]
-    class DocumentNumberGeneratorTests
+    public class DocumentNumberGeneratorTests
     {
         private static Group MakeGroup()
         {
@@ -33,7 +34,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void GenerateChangeProposal_Test()
         {
             Group group = MakeGroup();
-            const DocumentType docType = DocumentType.ChangeProposal;
+            List<string> docOrder = new List<string>{"Group","Relevancy","Number","ConfigurationItem","Nation","Meeting","Revision"};
             const DocumentRelevancy docRelevancy = DocumentRelevancy.SingleDocument;
             const int number = 1;
             ConfigurationItem item = CreateConfigurationItem();
@@ -41,10 +42,26 @@ namespace Nato.Cms.Models.Domain.Tests
             Meeting meeting = new Meeting(1,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddDays(5),group,1);
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
-            string docNumber = docGenerator.GenerateNewDocumentNumber(docType, group, docRelevancy,item, us, meeting);
-            string expectedString = group.Name + "-" + DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(docRelevancy) + "-" + number + "-" + item.Abbreviation + "-" +us.Abbreviation + "-M" + meeting.Number;
+            string docNumber = docGenerator.GenerateChangeProposalDocumentNumber(docOrder, group, docRelevancy,item, us, meeting,number,null);
+            string expectedString = group.Name + "-" + DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(docRelevancy) + "-" + number + "-" + item.Abbreviation + "-" +us.Abbreviation + "-M" + meeting.Number+"-"+1;
 
-            Assert.AreEqual(docNumber,expectedString);
+            Assert.AreEqual(docNumber,expectedString,"expected: "+expectedString+" returned: "+docNumber);
+        }
+
+        [TestMethod]
+        public void GenerateWorkingPaper_Test()
+        {
+            Group group = MakeGroup();
+            List<string> docOrder = new List<string>{"Group","Nation","Meeting","Number","Title"};
+            Nation us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
+            Meeting meeting = new Meeting(1,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddDays(5),group,1);
+            const int number = 1;
+            DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
+            const string title = "Testing";
+
+            string docNumber = docGenerator.GenerateWorkingPaperDocumentNumber(docOrder, group, us, meeting, title,number,null);
+            string expectedString = group.Name + "-" + us.Abbreviation + "-M" + meeting.Number + "-WP" + number + "-" + title;
+            Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
     }
 }
