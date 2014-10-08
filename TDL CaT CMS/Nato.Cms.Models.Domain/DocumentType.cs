@@ -36,6 +36,15 @@ namespace Nato.Cms.Models.Domain
                 case DocumentType.Presentation:
                     abbreviation = "PT";
                     break;
+                case DocumentType.Document:
+                    abbreviation = "D";
+                    break;
+                case DocumentType.Note:
+                    abbreviation = "N";
+                    break;
+                case DocumentType.Agenda:
+                    abbreviation = "A";
+                    break;
             }
             return abbreviation;
         }

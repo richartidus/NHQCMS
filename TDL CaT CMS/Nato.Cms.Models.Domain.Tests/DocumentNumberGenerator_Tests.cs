@@ -12,8 +12,14 @@ namespace Nato.Cms.Models.Domain.Tests
     {
         private static Group MakeGroup()
         {
-            Group grp = new Group("TDLCaT");
-            grp.DocumentPrefix = "TDL";
+            Group grp = new Group("TDLCaT") {DocumentPrefix = "TDL"};
+
+            return grp;
+        }
+
+        private static Group MakeCThreeGroup()
+        {
+            Group grp = new Group("C3B") {DocumentPrefix = "AC/322"};
 
             return grp;
         }
@@ -64,10 +70,10 @@ namespace Nato.Cms.Models.Domain.Tests
             const int number = 1;
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
             const string title = "Testing";
-            DocumentType docType = DocumentType.WorkingPaper;
+            const DocumentType docType = DocumentType.WorkingPaper;
 
             string docNumber = docGenerator.GeneratePaperDocumentNumber(docOrder, group, us, meeting, title,docType,number,null);
-            string expectedString = group.DocumentPrefix + "-" + us.Abbreviation + "-M" + meeting.Number + "-"+ docType + number + "-" + title;
+            string expectedString = group.DocumentPrefix + "-" + us.Abbreviation + "-M" + meeting.Number + "-"+ DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + number + "-" + title;
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
 
@@ -84,6 +90,21 @@ namespace Nato.Cms.Models.Domain.Tests
 
             string docNumber = docGenerator.GenerateGenericDocumentNumber(docOrder, group, number);
             string expectedString = group.DocumentPrefix + number + "-" + DateTime.UtcNow.Year;
+
+            Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
+        }
+
+        [TestMethod]
+        public void GenerateCThreeBoardDocument_Test()
+        {
+            Group group = MakeCThreeGroup();
+            const int number = 1010;
+            List<string> docOrder = new List<string> { "Group","DocType", "Year","Number" };
+            const DocumentType docType = DocumentType.Agenda;
+            DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
+
+            string docNumber = docGenerator.GenerateCThreeBoardDocumentNumber(docOrder,group,"NATO",docType,number);
+            string expectedString = group.DocumentPrefix + "-" + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year + ")" + number;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }

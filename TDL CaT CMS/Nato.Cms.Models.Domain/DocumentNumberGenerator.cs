@@ -33,7 +33,7 @@ namespace Nato.Cms.Models.Domain
                 {"Number",number.ToString(CultureInfo.InvariantCulture)}
             };
 
-            return BuildDocNumberString(docComponentOrder, components);
+            return BuildDocNumberString(docComponentOrder, components,true);
         }
 
         /// <summary>
@@ -61,7 +61,7 @@ namespace Nato.Cms.Models.Domain
                 {"Title",title}
             };
 
-            return BuildDocNumberString(docComponentOrder, components);
+            return BuildDocNumberString(docComponentOrder, components,true);
         }
 
         /// <summary>
@@ -79,7 +79,21 @@ namespace Nato.Cms.Models.Domain
                 {"Year",DateTime.UtcNow.Year.ToString(CultureInfo.InvariantCulture)}
             };
 
-            return BuildDocNumberString(docComponentOrder, components);
+            return BuildDocNumberString(docComponentOrder, components,true);
+        }
+
+        public string GenerateCThreeBoardDocumentNumber(List<string> docComponentOrder, Group group, string caveat,
+            DocumentType docType, int number)
+        {
+            Dictionary<string, string> components = new Dictionary<string, string>
+            {
+                {"Group",group.DocumentPrefix},
+                {"DocType","-"+DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"Year","("+DateTime.UtcNow.Year+")"},
+                {"Number",number.ToString(CultureInfo.InvariantCulture)}
+            };
+
+            return BuildDocNumberString(docComponentOrder, components, false);
         }
 
         /// <summary>
@@ -87,12 +101,13 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="componentOrder"></param>
         /// <param name="components"></param>
+        /// <param name="seperator">bool for adding "-" to the document number</param>
         /// <returns></returns>
-        private static string BuildDocNumberString(List<string> componentOrder, IReadOnlyDictionary<string, string> components)
+        private static string BuildDocNumberString(List<string> componentOrder, IReadOnlyDictionary<string, string> components, bool seperator)
         {
             StringBuilder docNumBuilder = new StringBuilder();
-            componentOrder.ForEach(c => docNumBuilder.Append(components[c]+"-"));
-            return docNumBuilder.ToString().Remove(docNumBuilder.ToString().Length-1);
+            componentOrder.ForEach(c => docNumBuilder.Append(components[c]+ (seperator ? "-":"")));
+            return seperator ? docNumBuilder.ToString().Remove(docNumBuilder.ToString().Length-1) : docNumBuilder.ToString();
         }
     }
 }
