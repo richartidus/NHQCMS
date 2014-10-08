@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -57,6 +58,24 @@ namespace Nato.Cms.Models.Domain
                 {"Revision", revision != null ? revision.ToString() : "1"},
                 {"Number", "WP" + number},
                 {"Title",title}
+            };
+
+            return BuildDocNumberString(docComponentOrder, components);
+        }
+
+        /// <summary>
+        /// Generate Generic Document Numbers with Year appended onto the end
+        /// </summary>
+        /// <param name="docComponentOrder"></param>
+        /// <param name="group"></param>
+        /// <param name="number"></param>
+        /// <returns></returns>
+        public string GenerateGenericDocumentNumber(List<string> docComponentOrder,Group group, int number)
+        {
+            Dictionary<string,string> components = new Dictionary<string, string>
+            {
+                {"Title",group.Name+number},
+                {"Year",DateTime.UtcNow.Year.ToString(CultureInfo.InvariantCulture)}
             };
 
             return BuildDocNumberString(docComponentOrder, components);
