@@ -78,11 +78,12 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             const int number = 1010;
             Group group = MakeGroup();
-            List<string> docOrder = new List<string> {"Title", "Year"};
+            List<string> docOrder = new List<string> {"Title","DocType", "Year","Number"};
+            const DocumentType docType = DocumentType.Document;
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
-            string docNumber = docGenerator.GenerateGenericDocumentNumber(docOrder, group, number);
-            string expectedString = group.DocumentPrefix + number + "-" + DateTime.UtcNow.Year;
+            string docNumber = docGenerator.GenerateGenericDocumentNumber(docOrder, group,docType, number);
+            string expectedString = group.DocumentPrefix + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year+")"+number;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
@@ -135,6 +136,24 @@ namespace Nato.Cms.Models.Domain.Tests
 
             string docNumber = docGenerator.GenerateHandoutDocumentNumber(docOrder, number, meeting);
             string expectedString = DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(DocumentType.HandOut) + "-" + meeting.Number + "-" + number;
+
+            Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
+        }
+
+        [TestMethod]
+        public void GenerateAgendaDocument_Test()
+        {
+            Group group = MakeGroup();
+            Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
+            const int number = 11;
+            List<string> docOrder= new List<string>{"Group","DocType","Year","Number","Meeting","Revision"};
+            const DocumentType doctType=DocumentType.Agenda;
+            DocumentRevision revision = new DocumentRevision(new File());
+            revision.RevisionNumber = 10;
+            DocumentNumberGenerator docGenerator= new DocumentNumberGenerator();
+
+            string docNumber = docGenerator.GenerateAgendaDocumentNumber(docOrder, group, doctType,number,meeting,revision);
+            string expectedString = group.DocumentPrefix + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(doctType) + "(" +DateTime.UtcNow.Year + ")" + number + "-" + meeting.Number + "-REV" + revision.RevisionNumber;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }

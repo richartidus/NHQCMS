@@ -65,21 +65,24 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Generate Generic Document Numbers with Year appended onto the end
+        /// Generate Generic Documents and Notices
         /// </summary>
         /// <param name="docComponentOrder"></param>
         /// <param name="group"></param>
+        /// <param name="docType"></param>
         /// <param name="number"></param>
         /// <returns></returns>
-        public string GenerateGenericDocumentNumber(List<string> docComponentOrder,Group group, int number)
+        public string GenerateGenericDocumentNumber(List<string> docComponentOrder,Group group,DocumentType docType, int number)
         {
             Dictionary<string,string> components = new Dictionary<string, string>
             {
-                {"Title",group.DocumentPrefix+number},
-                {"Year",DateTime.UtcNow.Year.ToString(CultureInfo.InvariantCulture)}
+                {"Title",group.DocumentPrefix},
+                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"Year","("+DateTime.UtcNow.Year+")"},
+                {"Number",number.ToString(CultureInfo.InvariantCulture)}
             };
 
-            return BuildDocNumberString(docComponentOrder, components,true);
+            return BuildDocNumberString(docComponentOrder, components,false);
         }
 
         public string GenerateHandoutDocumentNumber(List<string> docComponentOrder, int number, Meeting meeting)
@@ -115,6 +118,22 @@ namespace Nato.Cms.Models.Domain
             };
 
             return BuildDocNumberString(docComponentOrder, components, false);
+        }
+
+        public string GenerateAgendaDocumentNumber(List<string> docComponentOrder, Group group, DocumentType docType,
+            int number, Meeting meeting, DocumentRevision revision)
+        {
+            Dictionary<string,string> components = new Dictionary<string, string>
+            {
+                {"Group",group.DocumentPrefix},
+                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"Year","("+DateTime.UtcNow.Year+")"},
+                {"Number",number.ToString(CultureInfo.InvariantCulture)},
+                {"Meeting","-"+meeting.Number},
+                {"Revision","-REV"+revision.RevisionNumber}
+            };
+
+            return BuildDocNumberString(docComponentOrder, components,false);
         }
 
         /// <summary>
