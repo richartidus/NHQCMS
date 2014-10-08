@@ -82,45 +82,61 @@ namespace Nato.Cms.Models.Domain
             return BuildDocNumberString(docComponentOrder, components,true);
         }
 
+        public string GenerateHandoutDocumentNumber(List<string> docComponentOrder, int number, Meeting meeting)
+        {
+            Dictionary<string,string> components = new Dictionary<string, string>
+            {
+                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(DocumentType.HandOut)},
+                {"Number",number.ToString(CultureInfo.InvariantCulture)},
+                {"Meeting",meeting.Number.ToString(CultureInfo.InvariantCulture)}
+            };
+
+            return BuildDocNumberString(docComponentOrder, components,true);
+        }
+
         /// <summary>
-        /// Generate the doc number in the C3 Board format
+        /// Generate the doc number in the Minutes format
         /// </summary>
         /// <param name="docComponentOrder"></param>
         /// <param name="group"></param>
-        /// <param name="caveat"></param>
         /// <param name="docType"></param>
         /// <param name="number"></param>
+        /// <param name="meeting"></param>
         /// <returns></returns>
-        public string GenerateCThreeBoardDocumentNumber(List<string> docComponentOrder, Group group, string caveat,
-            DocumentType docType, int number)
+        public string GenerateMinutesDocumentNumber(List<string> docComponentOrder, Group group, DocumentType docType, int number,Meeting meeting)
         {
             Dictionary<string, string> components = new Dictionary<string, string>
             {
                 {"Group",group.DocumentPrefix},
-                {"DocType","-"+DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
                 {"Year","("+DateTime.UtcNow.Year+")"},
-                {"Number",number.ToString(CultureInfo.InvariantCulture)}
+                {"Number",number.ToString(CultureInfo.InvariantCulture)},
+                {"Meeting","-"+meeting.Number}
             };
 
             return BuildDocNumberString(docComponentOrder, components, false);
         }
 
         /// <summary>
-        /// Generate the doc number in the CaP1 format
+        /// Generate the doc number in the RoM format
         /// </summary>
         /// <param name="docComponentOrder"></param>
         /// <param name="group"></param>
+        /// <param name="meeting"></param>
         /// <param name="docType"></param>
         /// <param name="number"></param>
+        /// <param name="corrigendum"></param>
         /// <returns></returns>
-        public string GenerateCaPOneDocumentNumber(List<string> docComponentOrder, Group group, DocumentType docType,int number)
+        public string GenerateRoMDocumentNumber(List<string> docComponentOrder, Group group,Meeting meeting, DocumentType docType,int number,int? corrigendum)
         {
             Dictionary<string,string> components = new Dictionary<string, string>
             {
                 {"Group",group.DocumentPrefix},
                 {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
                 {"Year","("+DateTime.UtcNow.Year+")"},
-                {"Number",number.ToString(CultureInfo.InvariantCulture)}
+                {"Number",number.ToString(CultureInfo.InvariantCulture)},
+                {"Meeting","-"+meeting.Number},
+                {"Corrigendum",corrigendum!=null ? "-COR"+corrigendum:null}
             };
 
             return BuildDocNumberString(docComponentOrder, components, false);

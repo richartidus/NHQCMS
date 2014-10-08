@@ -14,10 +14,10 @@ namespace Nato.Cms.Models.Domain
         Record = 4,
         WorkingPaper = 5,
         ChangeProposal =6,
-        Information = 8,
-        Paper = 9,
-        Presentation =10,
-
+        InformationPaper = 7,
+        Presentation =8,
+        HandOut =9,
+        Minutes =10
     }
 
     public static class DocumentTypeAbbreviations
@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain
                 case DocumentType.WorkingPaper:
                     abbreviation = "WP";
                     break;
-                case DocumentType.Information:
+                case DocumentType.InformationPaper:
                     abbreviation = "IP";
                     break;
                 case DocumentType.Presentation:
@@ -44,6 +44,18 @@ namespace Nato.Cms.Models.Domain
                     break;
                 case DocumentType.Agenda:
                     abbreviation = "A";
+                    break;
+                case DocumentType.Record:
+                    abbreviation = "R";
+                    break;
+                case DocumentType.ChangeProposal:
+                    abbreviation = "CP";
+                    break;
+                case DocumentType.HandOut:
+                    abbreviation = "HO";
+                    break;
+                case DocumentType.Minutes:
+                    abbreviation = "M";
                     break;
             }
             return abbreviation;

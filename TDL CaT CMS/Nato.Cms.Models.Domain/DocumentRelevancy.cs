@@ -21,10 +21,10 @@ namespace Nato.Cms.Models.Domain
             switch (docRelevancy)
             {
                 case DocumentRelevancy.SingleDocument:
-                    abbreviation = "SD";
+                    abbreviation = "SL";
                     break;
                 case DocumentRelevancy.MultipleDocument:
-                    abbreviation = "MD";
+                    abbreviation = "ML";
                     break;
             }
             return abbreviation;
