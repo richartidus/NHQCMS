@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -33,7 +34,7 @@ namespace Nato.Cms.Models.Domain
                 {"Number",number.ToString(CultureInfo.InvariantCulture)}
             };
 
-            return BuildDocNumberString(docComponentOrder, components,true);
+            return BuildDocNumberString(docComponentOrder, components);
         }
 
         /// <summary>
@@ -57,11 +58,12 @@ namespace Nato.Cms.Models.Domain
                 {"Nation", nation.Abbreviation},
                 {"Meeting", "M" + meeting.Number},
                 {"Revision", revision != null ? revision.ToString() : "1"},
-                {"Number", DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)+number},
+                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"Number", number.ToString(CultureInfo.InvariantCulture)},
                 {"Title",title}
             };
 
-            return BuildDocNumberString(docComponentOrder, components,true);
+            return BuildDocNumberString(docComponentOrder, components);
         }
 
         /// <summary>
@@ -82,7 +84,7 @@ namespace Nato.Cms.Models.Domain
                 {"Number",number.ToString(CultureInfo.InvariantCulture)}
             };
 
-            return BuildDocNumberString(docComponentOrder, components,false);
+            return BuildDocNumberString(docComponentOrder, components);
         }
 
         public string GenerateHandoutDocumentNumber(List<string> docComponentOrder, int number, Meeting meeting)
@@ -94,7 +96,7 @@ namespace Nato.Cms.Models.Domain
                 {"Meeting",meeting.Number.ToString(CultureInfo.InvariantCulture)}
             };
 
-            return BuildDocNumberString(docComponentOrder, components,true);
+            return BuildDocNumberString(docComponentOrder, components);
         }
 
         /// <summary>
@@ -117,7 +119,7 @@ namespace Nato.Cms.Models.Domain
                 {"Meeting","-"+meeting.Number}
             };
 
-            return BuildDocNumberString(docComponentOrder, components, false);
+            return BuildDocNumberString(docComponentOrder, components);
         }
 
         public string GenerateAgendaDocumentNumber(List<string> docComponentOrder, Group group, DocumentType docType,
@@ -133,7 +135,7 @@ namespace Nato.Cms.Models.Domain
                 {"Revision","-REV"+revision.RevisionNumber}
             };
 
-            return BuildDocNumberString(docComponentOrder, components,false);
+            return BuildDocNumberString(docComponentOrder, components);
         }
 
         /// <summary>
@@ -158,7 +160,21 @@ namespace Nato.Cms.Models.Domain
                 {"Corrigendum",corrigendum!=null ? "-COR"+corrigendum:null}
             };
 
-            return BuildDocNumberString(docComponentOrder, components, false);
+            return BuildDocNumberString(docComponentOrder, components);
+        }
+
+        public string GenerateAcThreeTwoTwoDocumentNumber(List<string> docOrder, string docKind, Group group, DocumentType docType, int number)
+        {
+            Dictionary<string,string> components = new Dictionary<string, string>
+            {
+                {"Kind",docKind},
+                {"Group",group.DocumentPrefix},
+                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"Year",DateTime.UtcNow.Year.ToString(CultureInfo.InvariantCulture)},
+                {"Number",number.ToString(CultureInfo.InvariantCulture)},
+            };
+
+            return BuildDocNumberString(docOrder, components);
         }
 
         /// <summary>
@@ -166,13 +182,19 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="componentOrder"></param>
         /// <param name="components"></param>
-        /// <param name="seperator">bool for adding "-" to the document number</param>
         /// <returns></returns>
-        private static string BuildDocNumberString(List<string> componentOrder, IReadOnlyDictionary<string, string> components, bool seperator)
+        private static string BuildDocNumberString(List<string> componentOrder, IReadOnlyDictionary<string, string> components)
         {
             StringBuilder docNumBuilder = new StringBuilder();
-            componentOrder.ForEach(c => docNumBuilder.Append(components[c]+ (seperator ? "-":"")));
-            return seperator ? docNumBuilder.ToString().Remove(docNumBuilder.ToString().Length-1) : docNumBuilder.ToString();
+            componentOrder.ForEach(c => docNumBuilder.Append(DetermineString(c, components.ContainsKey(c)?components[c]:"")));
+
+            return docNumBuilder.ToString();
+        }
+
+        private static string DetermineString(string key, string value)
+        {
+            const string regex = "[^?a-zA-Z0-9 ]";
+            return Regex.IsMatch(key, regex) ? key : value;
         }
     }
 }

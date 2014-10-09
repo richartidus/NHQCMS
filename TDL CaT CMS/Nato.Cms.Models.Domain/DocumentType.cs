@@ -57,6 +57,9 @@ namespace Nato.Cms.Models.Domain
                 case DocumentType.Minutes:
                     abbreviation = "M";
                     break;
+                case DocumentType.DecisionSheet:
+                    abbreviation = "DS";
+                    break;
             }
             return abbreviation;
         }
