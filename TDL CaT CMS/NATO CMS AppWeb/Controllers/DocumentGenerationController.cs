@@ -10,15 +10,39 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class DocumentGenerationController : Controller
     {
-        //private IGroupRepository groupRepository = default (IGroupRepository);
+        /// <summary>
+        /// private vars for connecting to the repositories
+        /// </summary>
+        private IGroupRepository _groupRepository = default (IGroupRepository);
         private readonly IConfigurationItemRepository _configRepository = default(IConfigurationItemRepository);
         private readonly IMeetingRepository _meetingRepository = default(IMeetingRepository);
         private readonly IDocumentNumberComponentOrderingRepository _dncoRepository =default(IDocumentNumberComponentOrderingRepository);
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="grpRepo"></param>
+        /// <param name="meetRepo"></param>
+        /// <param name="dncoRepo"></param>
+        /// <param name="configRepo"></param>
+        public DocumentGenerationController(IGroupRepository grpRepo,IMeetingRepository meetRepo,IDocumentNumberComponentOrderingRepository dncoRepo,IConfigurationItemRepository configRepo)
+        {
+            _configRepository = configRepo;
+            _meetingRepository = meetRepo;
+            _dncoRepository = dncoRepo;
+            _groupRepository = grpRepo;
+        }
+
         public ActionResult Index()
         {
             return View("Index");
         }
 
+        /// <summary>
+        /// Action for starting the Document Generation process, collects basic info to aid wih Document Number Generation
+        /// </summary>
+        /// <param name="docType">get the type of the Document to be generated</param>
+        /// <returns></returns>
         public ActionResult NewDocument(DocumentType docType)
         {
             Group group = new Group("TDLCat") { DocumentPrefix = "TDL" };
