@@ -44,7 +44,7 @@
                             <span class="configurations">@Model.Item.Abbreviation</span>
                             break;
                         case "Revision":
-                            <span>@Model.Revision</span>
+                            <span>@string.Format("R{0}",Model.Revision.RevisionNumber)</span>
                             break;
                         case "Relevancy":
                             <span class="relevancies">@Model.DocRelevancy</span>
