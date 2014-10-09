@@ -1,0 +1,77 @@
+@using System.Text.RegularExpressions
+@using Nato.Cms.Models.Domain
+@model Nato.Cms.App.Web.Models.DocumentGenerationViewModel
+
+@{
+    ViewBag.Title = string.Format("New {0} Document for {1}", Model.DocType, Model.Group.Name);
+}
+<h2>@ViewBag.Title</h2>
+<div>
+    <select class="relevancies">
+        @foreach (var rel in Model.DocRelevancies)
+        {
+            <option>@rel.Key</option>
+            <option class="hidden">@rel.Value</option>
+        }
+    </select>
+    <select class="configurations">
+        @foreach (var item in Model.Items)
+        {
+            <option>@item.Name</option>
+            <option class="hidden">@item.Abbreviation</option>
+        }
+    </select>
+</div>
+
+<div>
+    <p>
+        @{
+            foreach (var orderItem in Model.Dnco)
+            {
+                const string regex = "[^?a-zA-Z0-9 ]";
+                if (Regex.IsMatch(orderItem, regex))
+                {
+                    <span>@orderItem</span>
+                }
+                else
+                {
+                    switch (orderItem)
+                    {
+                        case "Group":
+                            <span>@Model.Group.DocumentPrefix</span>
+                            break;
+                        case "ConfigurationItem":
+                            <span class="configurations">@Model.Item.Abbreviation</span>
+                            break;
+                        case "Revision":
+                            <span>@Model.Revision</span>
+                            break;
+                        case "Relevancy":
+                            <span class="relevancies">@Model.DocRelevancy</span>
+                            break;
+                        case "DocType":
+                            <span>@DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(Model.DocType)</span>
+                            break;
+                        case "Nation":
+                            <span>Nation</span>
+                            break;
+                    }
+                }
+            }
+        }
+    </p>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        var changed = function(selected, id) {
+            $('span.' + id).text(selected);
+        };
+
+        $('select').change(function() {
+            var id = $(this).attr('class');
+            var val = $(this).find('option:selected').next().text();
+            changed(val, id);
+        });
+    });
+</script>

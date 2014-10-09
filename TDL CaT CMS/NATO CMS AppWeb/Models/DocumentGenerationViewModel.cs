@@ -14,7 +14,9 @@ namespace Nato.Cms.App.Web.Models
 
         public Group Group { get; set; }
 
-        public List<string> DocRelevancies { get; set; }
+        public Dictionary<string,string> DocRelevancies { get; set; }
+
+        public string DocRelevancy { get; set; }
 
         public DocumentRevision Revision { get; set; }
 

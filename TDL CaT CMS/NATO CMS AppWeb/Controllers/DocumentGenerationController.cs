@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// private vars for connecting to the repositories
         /// </summary>
-        private IGroupRepository _groupRepository = default (IGroupRepository);
+        private readonly IGroupRepository _groupRepository = default (IGroupRepository);
         private readonly IConfigurationItemRepository _configRepository = default(IConfigurationItemRepository);
         private readonly IMeetingRepository _meetingRepository = default(IMeetingRepository);
         private readonly IDocumentNumberComponentOrderingRepository _dncoRepository =default(IDocumentNumberComponentOrderingRepository);
@@ -42,15 +42,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// Action for starting the Document Generation process, collects basic info to aid wih Document Number Generation
         /// </summary>
         /// <param name="docType">get the type of the Document to be generated</param>
+        /// <param name="groupId"></param>
         /// <returns></returns>
-        public ActionResult NewDocument(DocumentType docType)
+        public ActionResult NewDocument(DocumentType docType,int groupId)
         {
-            Group group = new Group("TDLCat") { DocumentPrefix = "TDL" };
+            Group group = _groupRepository.Get(groupId);
             List<ConfigurationItem> configItems = _configRepository.Get().Select(ci => ci).ToList();
-            Meeting meeting = _meetingRepository.Get(@group).First(m => (DateTime.Compare(DateTime.UtcNow, m.Start) <= 0) && (DateTime.Compare(m.End, DateTime.UtcNow)<=0));
+            Meeting meeting =_meetingRepository.Get(group).First(m =>
+                            (0 <= DateTime.Compare(DateTime.UtcNow, m.Start)) &&
+                            (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
             List<string> docOrdering = _dncoRepository.Get().Where(x => x.DocType.Equals(docType.ToString())).Select(x => x.OrderList).First();
-            List<string> documentRelevancies = Enum.GetNames(typeof(DocumentRelevancy)).ToList();
-
+            List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
+            Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
+            documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy),r))));
             DocumentGenerationViewModel docGenerator = new DocumentGenerationViewModel
             {
                 Group = group,
@@ -58,10 +62,12 @@ namespace Nato.Cms.App.Web.Controllers
                 Items = configItems,
                 Meeting = meeting,
                 Dnco = docOrdering,
-                DocRelevancies = documentRelevancies
+                Item = configItems.First(),
+                DocRelevancies = docRelevancies,
+                DocRelevancy = docRelevancies.First().Value
             };
 
-            return View("ChangeProposal", docGenerator);
+            return View("NewDocument", docGenerator);
         }
     }
 }

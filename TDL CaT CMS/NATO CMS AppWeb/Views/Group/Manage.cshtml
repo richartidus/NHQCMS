@@ -1,3 +1,4 @@
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.GroupViewModel
 
 @{
@@ -9,5 +10,7 @@
 <ul>
     <li>@Html.ActionLink("Configuration Items","Index","ConfigurationItem",new{id=Model.Id},null)</li>
     <li>@Html.ActionLink("Meetings","Index","Meeting",new{id=Model.Id},null)</li>
+    @*<li>@Html.ActionLink("Documents","Documents","DocumentGeneration")</li>*@
+    <li>@Html.ActionLink("New Change Document", "NewDocument", "DocumentGeneration", new { docType = DocumentType.ChangeProposal, groupId = Model.Id},null)</li>
 </ul>
 
