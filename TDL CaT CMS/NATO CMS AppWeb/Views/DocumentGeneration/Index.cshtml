@@ -1,7 +1,13 @@
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.DocumentGenerationViewModel
 
 @{
     ViewBag.Title = String.Format("Generate New Document");
 }
 
-    <h2>@ViewBag.Title</h2>
+<h2>@ViewBag.Title</h2>
+
+<h3>Available document Types</h3>
+<ul>
+    <li>@Html.ActionLink("New Change Proposal", "NewDocument", DocumentType.ChangeProposal)</li>
+</ul>

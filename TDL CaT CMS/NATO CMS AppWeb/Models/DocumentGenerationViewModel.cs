@@ -1,21 +1,25 @@
+using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
+using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Models
 {
     public class DocumentGenerationViewModel
     {
-        private DocumentNumberComponentOrdering dnco { get; set; }
+        public List<string> Dnco { get; set; }
 
-        private Meeting meeting { get; set; }
+        public Meeting Meeting { get; set; }
 
-        private ConfigurationItem item { get; set; }
+        public ConfigurationItem Item { get; set; }
 
-        private Group group { get; set; }
+        public Group Group { get; set; }
 
-        private DocumentRelevancy docRelevancy { get; set; }
+        public List<string> DocRelevancies { get; set; }
 
-        private DocumentRevision revision { get; set; }
+        public DocumentRevision Revision { get; set; }
 
-        private DocumentType docType { get; set; }
+        public DocumentType DocType { get; set; }
+
+        public List<ConfigurationItem> Items { get; set; }
     }
 }

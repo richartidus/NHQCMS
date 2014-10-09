@@ -1,12 +1,43 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class DocumentGenerationController : Controller
     {
+        //private IGroupRepository groupRepository = default (IGroupRepository);
+        private readonly IConfigurationItemRepository _configRepository = default(IConfigurationItemRepository);
+        private readonly IMeetingRepository _meetingRepository = default(IMeetingRepository);
+        private readonly IDocumentNumberComponentOrderingRepository _dncoRepository =default(IDocumentNumberComponentOrderingRepository);
         public ActionResult Index()
         {
             return View("Index");
+        }
+
+        public ActionResult NewDocument(DocumentType docType)
+        {
+            Group group = new Group("TDLCat") { DocumentPrefix = "TDL" };
+            List<ConfigurationItem> configItems = _configRepository.Get().Select(ci => ci).ToList();
+            Meeting meeting = _meetingRepository.Get(@group).First(m => (DateTime.Compare(DateTime.UtcNow, m.Start) <= 0) && (DateTime.Compare(m.End, DateTime.UtcNow)<=0));
+            List<string> docOrdering = _dncoRepository.Get().Where(x => x.DocType.Equals(docType.ToString())).Select(x => x.OrderList).First();
+            List<string> documentRelevancies = Enum.GetNames(typeof(DocumentRelevancy)).ToList();
+
+            DocumentGenerationViewModel docGenerator = new DocumentGenerationViewModel
+            {
+                Group = group,
+                DocType = docType,
+                Items = configItems,
+                Meeting = meeting,
+                Dnco = docOrdering,
+                DocRelevancies = documentRelevancies
+            };
+
+            return View("ChangeProposal", docGenerator);
         }
     }
 }
