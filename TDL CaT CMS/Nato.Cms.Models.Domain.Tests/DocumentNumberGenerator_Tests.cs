@@ -63,10 +63,10 @@ namespace Nato.Cms.Models.Domain.Tests
             Meeting meeting = new Meeting(1,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddDays(5),group,1);
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
             const string title = "Testing";
-            const DocumentType docType = DocumentType.WorkingPaper;
+            DocumentType docType = new DocumentType(){Abbreviation = "WP"};
 
             string docNumber = docGenerator.GeneratePaperDocumentNumber(docOrder, group, us, meeting, title,docType,Number,null);
-            string expectedString = group.DocumentPrefix + "-" + us.Abbreviation + "-M" + meeting.Number + "-"+ DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + Number + "-" + title;
+            string expectedString = group.DocumentPrefix + "-" + us.Abbreviation + "-M" + meeting.Number + "-"+ docType.Abbreviation + Number + "-" + title;
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
 
@@ -78,11 +78,11 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             Group group = MakeGroup();
             List<string> docOrder = new List<string> {"Title","DocType", "Year","Number"};
-            const DocumentType docType = DocumentType.Document;
+            DocumentType docType = new DocumentType(){Abbreviation = "D"};
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateGenericDocumentNumber(docOrder, group,docType, Number);
-            string expectedString = group.DocumentPrefix + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year+")"+Number;
+            string expectedString = group.DocumentPrefix + docType.Abbreviation + "(" + DateTime.UtcNow.Year+")"+Number;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
@@ -92,12 +92,12 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             Group group = MakeGroup();
             List<string> docOrder = new List<string> { "Group","DocType", "Year","Number","Meeting" };
-            const DocumentType docType = DocumentType.Agenda;
+            DocumentType docType = new DocumentType(){Abbreviation = "A"};
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateMinutesDocumentNumber(docOrder,group,docType,Number,meeting);
-            string expectedString = group.DocumentPrefix + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year + ")" + Number+"-"+meeting.Number;
+            string expectedString = group.DocumentPrefix + docType.Abbreviation + "(" + DateTime.UtcNow.Year + ")" + Number+"-"+meeting.Number;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
@@ -107,16 +107,16 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             Group group = MakeGroup();
             List<string> docOrder = new List<string>{"Group","DocType","Year","Number","Meeting","Corrigendum"};
-            const DocumentType docType = DocumentType.Record;
+            DocumentType docType = new DocumentType(){Abbreviation = "R"};
             const int corrigendum = 22;
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateRoMDocumentNumber(docOrder, group,meeting, docType, Number,null);
-            string expectedString = group.DocumentPrefix + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year + ")" + Number+"-"+meeting.Number;
+            string expectedString = group.DocumentPrefix + docType.Abbreviation + "(" + DateTime.UtcNow.Year + ")" + Number+"-"+meeting.Number;
 
             string docNumber2 = docGenerator.GenerateRoMDocumentNumber(docOrder, group,meeting, docType, Number, corrigendum);
-            string expectedString2 = group.DocumentPrefix + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number + "-COR" + corrigendum;
+            string expectedString2 = group.DocumentPrefix + docType.Abbreviation + "(" + DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number + "-COR" + corrigendum;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
             Assert.AreEqual(docNumber2, expectedString2, "expected: " + expectedString2 + " returned: " + docNumber2);
@@ -131,7 +131,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateHandoutDocumentNumber(docOrder, Number, meeting);
-            string expectedString = DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(DocumentType.HandOut) + "-" + meeting.Number + "-" + Number;
+            string expectedString = "H" + "-" + meeting.Number + "-" + Number;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
@@ -142,12 +142,12 @@ namespace Nato.Cms.Models.Domain.Tests
             Group group = MakeGroup();
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             List<string> docOrder= new List<string>{"Group","DocType","Year","Number","Meeting","Revision"};
-            const DocumentType doctType=DocumentType.Agenda;
+            DocumentType docType = new DocumentType() { Abbreviation = "A" };
             DocumentRevision revision = new DocumentRevision(new File()) {RevisionNumber = 10};
             DocumentNumberGenerator docGenerator= new DocumentNumberGenerator();
 
-            string docNumber = docGenerator.GenerateAgendaDocumentNumber(docOrder, group, doctType,Number,meeting,revision);
-            string expectedString = group.DocumentPrefix + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(doctType) + "(" +DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number + "-REV" + revision.RevisionNumber;
+            string docNumber = docGenerator.GenerateAgendaDocumentNumber(docOrder, group, docType,Number,meeting,revision);
+            string expectedString = group.DocumentPrefix + docType.Abbreviation + "(" +DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number + "-REV" + revision.RevisionNumber;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
@@ -156,12 +156,12 @@ namespace Nato.Cms.Models.Domain.Tests
         public void GenerateACThreeTwoTwoDcument_Test()
         {
             Group group = MakeGroup();
-            const DocumentType docType = DocumentType.Note;
+            DocumentType docType = new DocumentType() { Abbreviation = "N" };
             List<string> docOrder = new List<string>{"Kind","(","Group",")","DocType","(","Year",")","Number"};
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateAcThreeTwoTwoDocumentNumber(docOrder, "AC/322", group, docType, Number);
-            string expectedString = "AC/322(" + group.DocumentPrefix + ")" + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType) + "(" + DateTime.UtcNow.Year + ")" + Number;
+            string expectedString = "AC/322(" + group.DocumentPrefix + ")" + docType.Abbreviation + "(" + DateTime.UtcNow.Year + ")" + Number;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
@@ -182,7 +182,7 @@ namespace Nato.Cms.Models.Domain.Tests
             Nation gbp = new Nation("Great Britain"){Abbreviation = "GBR",ShortAbbreviation = "GB"};
             List<string> commDocOrder = new List<string>{"DocNumber","-","Nation","-","DocType","-","Meeting"};
             string commentNumber = docGenerator.GenerateCommentSheetNumber(commDocOrder,docNumber, gbp, meeting);
-            string expectedCommentNumber = docNumber + "-" + gbp.Abbreviation + "-" + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(DocumentType.Comment) + "-" + meeting.Number;
+            string expectedCommentNumber = docNumber + "-" + gbp.Abbreviation + "-" + "C" + "-" + meeting.Number;
 
             Assert.AreEqual(commentNumber, expectedCommentNumber, "expected: " + expectedCommentNumber + " returned: " + commentNumber);
         }

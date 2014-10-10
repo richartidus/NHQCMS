@@ -102,7 +102,12 @@
     <Compile Include="Migrations\201410071618089_AddDocumentNumberComponentOrdering.Designer.cs">
       <DependentUpon>201410071618089_AddDocumentNumberComponentOrdering.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410101047362_DocumentType.cs" />
+    <Compile Include="Migrations\201410101047362_DocumentType.Designer.cs">
+      <DependentUpon>201410101047362_DocumentType.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
@@ -116,6 +121,7 @@
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
+    <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\ICommunityRepository.cs" />
     <Compile Include="Repositories\GroupRepository.cs" />
     <Compile Include="Repositories\ClassificationRepository.cs" />
@@ -123,6 +129,7 @@
     <Compile Include="Repositories\IConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\IConfigurationItemRepository.cs" />
     <Compile Include="Repositories\IDocumentNumberComponentOrderingRepository.cs" />
+    <Compile Include="Repositories\IDocumentTypeRepository.cs" />
     <Compile Include="Repositories\IGroupRepository.cs" />
     <Compile Include="Repositories\IMeetingRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
@@ -178,6 +185,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410071618089_AddDocumentNumberComponentOrdering.resx">
       <DependentUpon>201410071618089_AddDocumentNumberComponentOrdering.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410101047362_DocumentType.resx">
+      <DependentUpon>201410101047362_DocumentType.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

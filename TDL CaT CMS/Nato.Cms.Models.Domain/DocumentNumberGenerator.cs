@@ -58,7 +58,7 @@ namespace Nato.Cms.Models.Domain
                 {"Nation", nation.Abbreviation},
                 {"Meeting", "M" + meeting.Number},
                 {"Revision", revision != null ? revision.ToString() : "1"},
-                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"DocType",docType.Abbreviation},
                 {"Number", number.ToString(CultureInfo.InvariantCulture)},
                 {"Title",title}
             };
@@ -79,7 +79,7 @@ namespace Nato.Cms.Models.Domain
             Dictionary<string,string> components = new Dictionary<string, string>
             {
                 {"Title",group.DocumentPrefix},
-                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"DocType",docType.Abbreviation},
                 {"Year","("+DateTime.UtcNow.Year+")"},
                 {"Number",number.ToString(CultureInfo.InvariantCulture)}
             };
@@ -91,7 +91,7 @@ namespace Nato.Cms.Models.Domain
         {
             Dictionary<string,string> components = new Dictionary<string, string>
             {
-                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(DocumentType.HandOut)},
+                {"DocType","H"},
                 {"Number",number.ToString(CultureInfo.InvariantCulture)},
                 {"Meeting",meeting.Number.ToString(CultureInfo.InvariantCulture)}
             };
@@ -113,7 +113,7 @@ namespace Nato.Cms.Models.Domain
             Dictionary<string, string> components = new Dictionary<string, string>
             {
                 {"Group",group.DocumentPrefix},
-                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"DocType",docType.Abbreviation},
                 {"Year","("+DateTime.UtcNow.Year+")"},
                 {"Number",number.ToString(CultureInfo.InvariantCulture)},
                 {"Meeting","-"+meeting.Number}
@@ -128,7 +128,7 @@ namespace Nato.Cms.Models.Domain
             Dictionary<string,string> components = new Dictionary<string, string>
             {
                 {"Group",group.DocumentPrefix},
-                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"DocType",docType.Abbreviation},
                 {"Year","("+DateTime.UtcNow.Year+")"},
                 {"Number",number.ToString(CultureInfo.InvariantCulture)},
                 {"Meeting","-"+meeting.Number},
@@ -153,7 +153,7 @@ namespace Nato.Cms.Models.Domain
             Dictionary<string,string> components = new Dictionary<string, string>
             {
                 {"Group",group.DocumentPrefix},
-                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"DocType",docType.Abbreviation},
                 {"Year","("+DateTime.UtcNow.Year+")"},
                 {"Number",number.ToString(CultureInfo.InvariantCulture)},
                 {"Meeting","-"+meeting.Number},
@@ -169,7 +169,7 @@ namespace Nato.Cms.Models.Domain
             {
                 {"Kind",docKind},
                 {"Group",group.DocumentPrefix},
-                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(docType)},
+                {"DocType",docType.Abbreviation},
                 {"Year",DateTime.UtcNow.Year.ToString(CultureInfo.InvariantCulture)},
                 {"Number",number.ToString(CultureInfo.InvariantCulture)},
             };
@@ -183,7 +183,7 @@ namespace Nato.Cms.Models.Domain
             {
                 {"DocNumber",docNumber},
                 {"Nation",nation.Abbreviation},
-                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(DocumentType.Comment)},
+                {"DocType","C"},
                 {"Meeting",meeting.Number.ToString(CultureInfo.InvariantCulture)}
             };
 

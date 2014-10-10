@@ -23,5 +23,13 @@ namespace Nato.Cms.App.Web.Models
         public DocumentType DocType { get; set; }
 
         public List<ConfigurationItem> Items { get; set; }
+
+        public Classification Classification { get; set; }
+
+        public List<Classification> Classifications { get; set; }
+
+        public Releasability Releasability { get; set; }
+
+        public List<Releasability> Releasabilities { get; set; }
     }
 }
