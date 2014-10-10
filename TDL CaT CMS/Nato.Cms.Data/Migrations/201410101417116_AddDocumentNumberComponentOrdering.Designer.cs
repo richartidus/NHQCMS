@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201410071618089_AddDocumentNumberComponentOrdering"; }
+            get { return "201410101417116_AddDocumentNumberComponentOrdering"; }
         }
         
         string IMigrationMetadata.Source

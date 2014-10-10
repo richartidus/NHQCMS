@@ -63,7 +63,7 @@ namespace Nato.Cms.Models.Domain.Tests
             Meeting meeting = new Meeting(1,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddDays(5),group,1);
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
             const string title = "Testing";
-            DocumentType docType = new DocumentType(){Abbreviation = "WP"};
+            DocumentType docType = new DocumentType(new List<string>(), "WorkingPaper","Working Paper","WP");
 
             string docNumber = docGenerator.GeneratePaperDocumentNumber(docOrder, group, us, meeting, title,docType,Number,null);
             string expectedString = group.DocumentPrefix + "-" + us.Abbreviation + "-M" + meeting.Number + "-"+ docType.Abbreviation + Number + "-" + title;
@@ -78,7 +78,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             Group group = MakeGroup();
             List<string> docOrder = new List<string> {"Title","DocType", "Year","Number"};
-            DocumentType docType = new DocumentType(){Abbreviation = "D"};
+            DocumentType docType = new DocumentType(new List<string>(), "WorkingPaper", "Working Paper", "WP");
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateGenericDocumentNumber(docOrder, group,docType, Number);
@@ -92,7 +92,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             Group group = MakeGroup();
             List<string> docOrder = new List<string> { "Group","DocType", "Year","Number","Meeting" };
-            DocumentType docType = new DocumentType(){Abbreviation = "A"};
+            DocumentType docType = new DocumentType(new List<string>(), "WorkingPaper", "Working Paper", "WP");
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 
@@ -107,7 +107,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             Group group = MakeGroup();
             List<string> docOrder = new List<string>{"Group","DocType","Year","Number","Meeting","Corrigendum"};
-            DocumentType docType = new DocumentType(){Abbreviation = "R"};
+            DocumentType docType = new DocumentType(new List<string>(), "WorkingPaper", "Working Paper", "WP");
             const int corrigendum = 22;
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
@@ -142,7 +142,7 @@ namespace Nato.Cms.Models.Domain.Tests
             Group group = MakeGroup();
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             List<string> docOrder= new List<string>{"Group","DocType","Year","Number","Meeting","Revision"};
-            DocumentType docType = new DocumentType() { Abbreviation = "A" };
+            DocumentType docType = new DocumentType(new List<string>(), "WorkingPaper", "Working Paper", "WP");
             DocumentRevision revision = new DocumentRevision(new File()) {RevisionNumber = 10};
             DocumentNumberGenerator docGenerator= new DocumentNumberGenerator();
 
@@ -156,7 +156,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void GenerateACThreeTwoTwoDcument_Test()
         {
             Group group = MakeGroup();
-            DocumentType docType = new DocumentType() { Abbreviation = "N" };
+            DocumentType docType = new DocumentType(new List<string>(), "WorkingPaper", "Working Paper", "WP");
             List<string> docOrder = new List<string>{"Kind","(","Group",")","DocType","(","Year",")","Number"};
             DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
 

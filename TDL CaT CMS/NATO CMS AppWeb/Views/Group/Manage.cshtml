@@ -14,7 +14,7 @@
     @{
         foreach (DocumentType docType in Model.DocumentTypes)
         {
-            <li>@Html.ActionLink(string.Format("New {0}",docType.Title), "NewDocument", "DocumentGeneration", new { docType = docType.Id, groupId = Model.Id},null)</li>
+            <li>@Html.ActionLink(string.Format("New {0}",docType.Title), "NewDocument", "DocumentGeneration", new { docTypeId = docType.Id, groupId = Model.Id},null)</li>
         }
     }
 </ul>

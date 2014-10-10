@@ -3,17 +3,20 @@
 @model Nato.Cms.App.Web.Models.DocumentGenerationViewModel
 
 @{
-    ViewBag.Title = string.Format("New {0} Document for {1}", Model.DocType, Model.Group.Name);
+    ViewBag.Title = string.Format("New {0} Document for {1}", Model.DocType.Title, Model.Group.Name);
 }
 <h2>@ViewBag.Title</h2>
 <div>
-    <select class="relevancies">
-        @foreach (var rel in Model.DocRelevancies)
-        {
-            <option>@rel.Key</option>
-            <option class="hidden">@rel.Value</option>
-        }
-    </select>
+    @if (Model.Dnco.Contains("Relevancy"))
+    {
+        <select class="relevancies">
+            @foreach (var rel in Model.DocRelevancies)
+            {
+                <option>@rel.Key</option>
+                <option class="hidden">@rel.Value</option>
+            }
+        </select>
+    }
     <select class="configurations">
         @foreach (var item in Model.Items)
         {
@@ -21,6 +24,19 @@
             <option class="hidden">@item.Abbreviation</option>
         }
     </select>
+    @{
+        if (Model.Dnco.Contains("Title"))
+        {
+            @Html.TextBoxFor(m=>m.Title)
+            <style type="text/css">
+                #Title {
+                    height: 25px;
+                    width: 500px;
+                    vertical-align: middle;
+                }
+            </style>
+        }
+    }
 </div>
 
 <div>
@@ -41,22 +57,25 @@
                             <span>@Model.Group.DocumentPrefix</span>
                             break;
                         case "ConfigurationItem":
-                            <span class="configurations">@Model.Item.Abbreviation</span>
+                        <span class="configurations">@Model.Item.Abbreviation</span>
                             break;
                         case "Revision":
-                            <span>@string.Format("R{0}",Model.Revision.RevisionNumber)</span>
+                        <span>@string.Format("R{0}", Model.Revision.RevisionNumber)</span>
                             break;
                         case "Relevancy":
-                            <span class="relevancies">@Model.DocRelevancy</span>
+                        <span class="relevancies">@Model.DocRelevancy</span>
                             break;
                         case "DocType":
-                            <span>@DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(Model.DocType)</span>
+                        <span>@Model.DocType.Abbreviation</span>
                             break;
                         case "Nation":
-                            <span>Nation</span>
+                        <span>Nation</span>
                             break;
-                            case "Meeting":
-                            <span>@Model.Meeting.Number</span>
+                        case "Meeting":
+                        <span>@Model.Meeting.Number</span>
+                            break;
+                        case "Title":
+                        <span class="title">@Model.Title</span>
                             break;
                     }
                 }
@@ -66,12 +85,12 @@
 </div>
 
 <script type="text/javascript">
-    $(document).ready(function() {
-        var changed = function(selected, id) {
+    $(document).ready(function () {
+        var changed = function (selected, id) {
             $('span.' + id).text(selected);
         };
 
-        $('select').change(function() {
+        $('select').change(function () {
             var id = $(this).attr('class');
             var val = $(this).find('option:selected').next().text();
             changed(val, id);

@@ -31,5 +31,7 @@ namespace Nato.Cms.App.Web.Models
         public Releasability Releasability { get; set; }
 
         public List<Releasability> Releasabilities { get; set; }
+
+        public string Title { get; set; }
     }
 }

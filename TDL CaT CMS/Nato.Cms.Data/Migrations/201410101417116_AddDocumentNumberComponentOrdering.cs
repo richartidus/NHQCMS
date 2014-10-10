@@ -13,15 +13,19 @@ namespace Nato.Cms.Data.Migrations
                     {
                         Id = c.Int(nullable: false, identity: true),
                         Order = c.String(nullable: false, maxLength: 250),
-                        DocType = c.String(),
+                        DocTypeId = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
-                .Index(t => t.Order, unique: true, name: "unique_Order");
+                .ForeignKey("dbo.DocumentType", t => t.DocTypeId, cascadeDelete: true)
+                .Index(t => t.Order, unique: true, name: "unique_Order")
+                .Index(t => t.DocTypeId);
             
         }
         
         public override void Down()
         {
+            DropForeignKey("dbo.DocumentNumberComponentOrdering", "DocTypeId", "dbo.DocumentType");
+            DropIndex("dbo.DocumentNumberComponentOrdering", new[] { "DocTypeId" });
             DropIndex("dbo.DocumentNumberComponentOrdering", "unique_Order");
             DropTable("dbo.DocumentNumberComponentOrdering");
         }
