@@ -15,6 +15,7 @@ namespace Nato.Cms.Data.Migrations
                         Name = c.String(nullable: false, maxLength: 250),
                         Abbreviation = c.String(nullable: false, maxLength: 3),
                         Title = c.String(),
+                        Tags = c.String(),
                     })
                 .PrimaryKey(t => t.Id)
                 .Index(t => t.Name, unique: true, name: "unique_Name")

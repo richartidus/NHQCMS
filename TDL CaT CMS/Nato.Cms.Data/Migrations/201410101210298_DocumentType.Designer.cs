@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201410101047362_DocumentType"; }
+            get { return "201410101210298_DocumentType"; }
         }
         
         string IMigrationMetadata.Source

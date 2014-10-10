@@ -11,6 +11,11 @@
     <li>@Html.ActionLink("Configuration Items","Index","ConfigurationItem",new{id=Model.Id},null)</li>
     <li>@Html.ActionLink("Meetings","Index","Meeting",new{id=Model.Id},null)</li>
     @*<li>@Html.ActionLink("Documents","Documents","DocumentGeneration")</li>*@
-    <li>@Html.ActionLink("New Change Document", "NewDocument", "DocumentGeneration", new { docType = DocumentType.ChangeProposal, groupId = Model.Id},null)</li>
+    @{
+        foreach (DocumentType docType in Model.DocumentTypes)
+        {
+            <li>@Html.ActionLink(string.Format("New {0}",docType.Title), "NewDocument", "DocumentGeneration", new { docType = docType.Id, groupId = Model.Id},null)</li>
+        }
+    }
 </ul>
 

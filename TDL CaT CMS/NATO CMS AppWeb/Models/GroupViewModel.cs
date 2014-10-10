@@ -58,5 +58,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Document Prefix")]
         public string DocumentPrefix { get; set; }
+
+        public List<DocumentType> DocumentTypes { get; set; }
     }
 }
