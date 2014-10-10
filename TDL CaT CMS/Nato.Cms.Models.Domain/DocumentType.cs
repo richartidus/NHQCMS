@@ -17,7 +17,8 @@ namespace Nato.Cms.Models.Domain
         InformationPaper = 7,
         Presentation =8,
         HandOut =9,
-        Minutes =10
+        Minutes =10,
+        Comment=11
     }
 
     public static class DocumentTypeAbbreviations
@@ -59,6 +60,9 @@ namespace Nato.Cms.Models.Domain
                     break;
                 case DocumentType.DecisionSheet:
                     abbreviation = "DS";
+                    break;
+                case DocumentType.Comment:
+                    abbreviation = "C";
                     break;
             }
             return abbreviation;

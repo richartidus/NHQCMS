@@ -165,5 +165,26 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }
+
+        [TestMethod]
+        public void GenerateChangeProposalCommentSheet_Test()
+        {
+            // generate the original documents number
+            Group group = MakeGroup();
+            List<string> docOrder = new List<string> { "Group", "-", "Relevancy", "-", "Number", "-", "ConfigurationItem", "-", "Nation", "-", "Meeting", "-", "Revision" };
+            const DocumentRelevancy docRelevancy = DocumentRelevancy.SingleDocument;
+            ConfigurationItem item = CreateConfigurationItem();
+            Nation us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
+            Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
+            DocumentNumberGenerator docGenerator = new DocumentNumberGenerator();
+            string docNumber = docGenerator.GenerateChangeProposalDocumentNumber(docOrder, group, docRelevancy, item, us, meeting, Number, null);
+
+            Nation gbp = new Nation("Great Britain"){Abbreviation = "GBR",ShortAbbreviation = "GB"};
+            List<string> commDocOrder = new List<string>{"DocNumber","-","Nation","-","DocType","-","Meeting"};
+            string commentNumber = docGenerator.GenerateCommentSheetNumber(commDocOrder,docNumber, gbp, meeting);
+            string expectedCommentNumber = docNumber + "-" + gbp.Abbreviation + "-" + DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(DocumentType.Comment) + "-" + meeting.Number;
+
+            Assert.AreEqual(commentNumber, expectedCommentNumber, "expected: " + expectedCommentNumber + " returned: " + commentNumber);
+        }
     }
 }

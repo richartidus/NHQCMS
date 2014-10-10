@@ -177,6 +177,19 @@ namespace Nato.Cms.Models.Domain
             return BuildDocNumberString(docOrder, components);
         }
 
+        public string GenerateCommentSheetNumber(List<string> docOrder,string docNumber, Nation nation, Meeting meeting)
+        {
+            Dictionary<string,string> components = new Dictionary<string, string>
+            {
+                {"DocNumber",docNumber},
+                {"Nation",nation.Abbreviation},
+                {"DocType",DocumentTypeAbbreviations.GetDocumentTypeAbbreviations(DocumentType.Comment)},
+                {"Meeting",meeting.Number.ToString(CultureInfo.InvariantCulture)}
+            };
+
+            return BuildDocNumberString(docOrder, components);
+        }
+
         /// <summary>
         /// Generate the string for the document number with provided keys and ordering list
         /// </summary>
