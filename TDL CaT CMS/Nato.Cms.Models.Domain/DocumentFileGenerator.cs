@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain
                 File.WriteAllBytes(string.Format("{0}/{1}",docFile.Location.AbsolutePath,docFile.Name),stream.ToArray());
             }
 
-            return true;
+            return File.Exists(string.Format("{0}/{1}", docFile.Location.AbsolutePath, docFile.Name));
         }
     }
 }

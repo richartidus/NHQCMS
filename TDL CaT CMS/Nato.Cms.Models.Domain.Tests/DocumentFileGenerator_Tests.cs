@@ -19,9 +19,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP");
             Dictionary<string, string> metaTags = tagList.ToDictionary(tag => tag, tag => "test");
 
-            DocumentFileGenerator.CreateNewDocument(file,docType,metaTags);
-
-            Assert.IsTrue(File.Exists(@"C:\Development\testDoc.docx"));
+            Assert.IsTrue(DocumentFileGenerator.CreateNewDocument(file,docType,metaTags),"File was not created");
         }
     }
 }
