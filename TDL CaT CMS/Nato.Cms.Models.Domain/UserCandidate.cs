@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
@@ -162,6 +163,29 @@ namespace Nato.Cms.Models.Domain
                 }
 
                 m_LastName = value;
+            }
+        }
+
+        /// <summary>
+        /// The NATO Rank or Title of the user requesting access
+        /// </summary>
+        public string NatoRankTitle
+        {
+            get
+            {
+                return m_NatoRankTitle;
+            }
+            set
+            {
+                value = value.Trim();
+
+                Regex regex = new Regex(@"^[a-zA-Z0-9\-]*$");
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("NATO Rank or Title contains invalid characters.");
+                }
+
+                m_NatoRankTitle = value;
             }
         }
     }
