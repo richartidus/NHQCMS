@@ -58,7 +58,5 @@ namespace Nato.Cms.Models.Domain
         /// <param name="id">Datastore id of the file</param>
         public DocumentFile( int id =default(int)):base(id) { }
 
-       
-
     }
 }
