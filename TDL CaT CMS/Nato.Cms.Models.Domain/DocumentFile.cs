@@ -1,16 +1,11 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Policy;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents a file
     /// </summary>
-    public class File:DataStoreEntityBase<File,Guid>
+    public class DocumentFile:DataStoreEntityBase<DocumentFile,int>
     {
         /// <summary>
         /// Name of the file
@@ -48,15 +43,20 @@ namespace Nato.Cms.Models.Domain
         public FileStatus Status { get; set; }
 
         /// <summary>
+        /// Revision number of the document
+        /// </summary>
+        public int RevisionNumber { get; set; }
+
+        /// <summary>
         /// EF constructor
         /// </summary>
-        protected File() { }
+        protected DocumentFile() { }
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="id">Datastore id of the file</param>
-        public File( Guid id =default(Guid)):base(id) { }
+        public DocumentFile( int id =default(int)):base(id) { }
 
        
 

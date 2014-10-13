@@ -123,7 +123,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         public string GenerateAgendaDocumentNumber(List<string> docComponentOrder, Group group, DocumentType docType,
-            int number, Meeting meeting, DocumentRevision revision)
+            int number, Meeting meeting, int revision)
         {
             Dictionary<string,string> components = new Dictionary<string, string>
             {
@@ -132,7 +132,7 @@ namespace Nato.Cms.Models.Domain
                 {"Year","("+DateTime.UtcNow.Year+")"},
                 {"Number",number.ToString(CultureInfo.InvariantCulture)},
                 {"Meeting","-"+meeting.Number},
-                {"Revision","-REV"+revision.RevisionNumber}
+                {"Revision","-REV"+revision}
             };
 
             return BuildDocNumberString(docComponentOrder, components);

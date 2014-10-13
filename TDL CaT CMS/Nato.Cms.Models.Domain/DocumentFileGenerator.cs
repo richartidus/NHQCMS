@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using DocumentFormat.OpenXml.Packaging;
 
 namespace Nato.Cms.Models.Domain
@@ -16,6 +17,8 @@ namespace Nato.Cms.Models.Domain
                 using (WordprocessingDocument wordDoc = WordprocessingDocument.Open(stream, true))
                 {
                     //TODO - put file manipulation HERE//
+                    var meta = wordDoc.MainDocumentPart.CustomXmlParts.ToList();
+                    
                 }
 
                 System.IO.File.WriteAllBytes(string.Format("{0}/{1}",folderName,fileName),stream.ToArray());

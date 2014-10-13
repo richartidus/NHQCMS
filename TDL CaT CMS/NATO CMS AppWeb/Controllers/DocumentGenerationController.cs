@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
             documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy),r))));
-            DocumentRevision rev = new DocumentRevision(new File()){RevisionNumber = 1}; // only because new docs will always be revision 1
+            DocumentFile document = new DocumentFile{RevisionNumber = 1};
 
 
             DocumentGenerationViewModel docGenerator = new DocumentGenerationViewModel
@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Item = configItems.First(),
                 DocRelevancies = docRelevancies,
                 DocRelevancy = docRelevancies.First().Value,
-                Revision = rev
+                Document = document
             };
 
             return View("NewDocument", docGenerator);

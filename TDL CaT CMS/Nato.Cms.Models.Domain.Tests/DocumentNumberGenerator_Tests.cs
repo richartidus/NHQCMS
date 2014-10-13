@@ -143,11 +143,11 @@ namespace Nato.Cms.Models.Domain.Tests
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             List<string> docOrder= new List<string>{"Group","DocType","Year","Number","Meeting","Revision"};
             DocumentType docType = new DocumentType(new List<string>(), "WorkingPaper", "Working Paper", "WP");
-            DocumentRevision revision = new DocumentRevision(new File()) {RevisionNumber = 10};
+            DocumentFile docFile = new DocumentFile(){RevisionNumber = 10};
             DocumentNumberGenerator docGenerator= new DocumentNumberGenerator();
 
-            string docNumber = docGenerator.GenerateAgendaDocumentNumber(docOrder, group, docType,Number,meeting,revision);
-            string expectedString = group.DocumentPrefix + docType.Abbreviation + "(" +DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number + "-REV" + revision.RevisionNumber;
+            string docNumber = docGenerator.GenerateAgendaDocumentNumber(docOrder, group, docType,Number,meeting,docFile.RevisionNumber);
+            string expectedString = group.DocumentPrefix + docType.Abbreviation + "(" +DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number + "-REV" + docFile.RevisionNumber;
 
             Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
         }

@@ -50,6 +50,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new MeetingModelMap());
             modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
             modelBuilder.Configurations.Add(new DocumentTypeMap());
+            modelBuilder.Configurations.Add(new DocumentFileMap());
         }
         
         /// <summary>

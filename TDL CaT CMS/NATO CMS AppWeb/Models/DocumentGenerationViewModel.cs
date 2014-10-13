@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string DocRelevancy { get; set; }
 
-        public DocumentRevision Revision { get; set; }
+        public DocumentFile Document { get; set; }
 
         public DocumentType DocType { get; set; }
 
@@ -33,5 +33,7 @@ namespace Nato.Cms.App.Web.Models
         public List<Releasability> Releasabilities { get; set; }
 
         public string Title { get; set; }
+
+        public int DocNumber { get; set; }
     }
 }
