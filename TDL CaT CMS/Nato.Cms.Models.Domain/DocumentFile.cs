@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -47,6 +48,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public int RevisionNumber { get; set; }
 
+        [ForeignKey("Meeting")]
+        public int MeetingId { get; private set; }
+
         /// <summary>
         /// EF constructor
         /// </summary>
@@ -55,8 +59,13 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>
+        /// <param name="meetingId">ID of the meeting the document is attached to</param>
         /// <param name="id">Datastore id of the file</param>
-        public DocumentFile( int id =default(int)):base(id) { }
+        public DocumentFile(int meetingId, int id = default(int)) : base(id)
+        {
+            MeetingId = meetingId;
+        }
 
+        public virtual Meeting Meeting { get; set; }
     }
 }

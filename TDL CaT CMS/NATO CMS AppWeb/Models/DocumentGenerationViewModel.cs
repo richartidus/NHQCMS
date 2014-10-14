@@ -34,6 +34,6 @@ namespace Nato.Cms.App.Web.Models
 
         public string Title { get; set; }
 
-        public int DocNumber { get; set; }
+        public string DocNumber { get; set; }
     }
 }

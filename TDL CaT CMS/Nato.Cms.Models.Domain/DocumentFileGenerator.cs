@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Security.AccessControl;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -38,6 +39,12 @@ namespace Nato.Cms.Models.Domain
             }
 
             return File.Exists(string.Format("{0}/{1}", docFile.Location.AbsolutePath, docFile.Name));
+        }
+
+        public void GenerateDocument(DocumentType docType, ConfigurationItem item, Group group, Meeting meeting,
+            string docRelevancy, string title, Classification classification,DocumentFile docFile)
+        {
+            
         }
     }
 }

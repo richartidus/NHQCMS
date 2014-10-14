@@ -110,6 +110,10 @@
     <Compile Include="Migrations\201410130907103_AddDocumentFile.Designer.cs">
       <DependentUpon>201410130907103_AddDocumentFile.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410140810195_AddDocumentFile1.cs" />
+    <Compile Include="Migrations\201410140810195_AddDocumentFile1.Designer.cs">
+      <DependentUpon>201410140810195_AddDocumentFile1.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
@@ -198,6 +202,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410130907103_AddDocumentFile.resx">
       <DependentUpon>201410130907103_AddDocumentFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410140810195_AddDocumentFile1.resx">
+      <DependentUpon>201410140810195_AddDocumentFile1.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

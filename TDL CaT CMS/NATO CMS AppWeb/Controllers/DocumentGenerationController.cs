@@ -59,8 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
             documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy),r))));
-            DocumentFile document = new DocumentFile{RevisionNumber = 1};
-
+            DocumentFile document = new DocumentFile(meeting.Id){RevisionNumber = 1};
 
             DocumentGenerationViewModel docGenerator = new DocumentGenerationViewModel
             {
