@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionReturnsNewView_Test()
         {
+            //TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
             var mockCommunityRepo = BuildMockCommunityRepository();
             var controller = new NationController(null, mockCommunityRepo.Object);
             
