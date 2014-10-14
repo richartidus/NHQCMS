@@ -35,5 +35,9 @@ namespace Nato.Cms.App.Web.Models
         public string Title { get; set; }
 
         public string DocNumber { get; set; }
+
+        public Dictionary<int, int> ConfigNumbers { get; set; }
+
+        public int ConfigNumber { get; set; }
     }
 }

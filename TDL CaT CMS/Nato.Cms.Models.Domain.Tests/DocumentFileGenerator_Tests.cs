@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -12,7 +10,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void NewDocumentGenerated_Test()
         {
-            Uri location = new Uri(@"C:\Development");
+            const string location = @"C:\Development";
             DocumentFile file = new DocumentFile(1){RevisionNumber = 1,Location = location,Name="testDoc.docx"};
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]","[GroupId]" };
 

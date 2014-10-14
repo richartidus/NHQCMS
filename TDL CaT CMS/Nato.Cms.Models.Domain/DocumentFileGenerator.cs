@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Security.AccessControl;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -13,7 +12,7 @@ namespace Nato.Cms.Models.Domain
 
         public static bool CreateNewDocument(DocumentFile docFile,DocumentType docType,Dictionary<string,string> metaTags)
         {
-            byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, docFile.Location.AbsolutePath, docType.Name));
+            byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, docFile.Location, docType.Name));
 
             using (MemoryStream stream=new MemoryStream())
             {
@@ -35,16 +34,10 @@ namespace Nato.Cms.Models.Domain
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
-                File.WriteAllBytes(string.Format("{0}/{1}",docFile.Location.AbsolutePath,docFile.Name),stream.ToArray());
+                File.WriteAllBytes(string.Format("{0}/{1}",docFile.Location,docFile.Name),stream.ToArray());
             }
 
-            return File.Exists(string.Format("{0}/{1}", docFile.Location.AbsolutePath, docFile.Name));
-        }
-
-        public void GenerateDocument(DocumentType docType, ConfigurationItem item, Group group, Meeting meeting,
-            string docRelevancy, string title, Classification classification,DocumentFile docFile)
-        {
-            
+            return File.Exists(string.Format("{0}/{1}", docFile.Location, docFile.Name));
         }
     }
 }

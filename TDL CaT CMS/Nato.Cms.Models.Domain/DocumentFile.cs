@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Location of the file
         /// </summary>
-        public Uri Location { get; set; }
+        public string Location { get; set; }
 
         /// <summary>
         /// Time the file was uploaded

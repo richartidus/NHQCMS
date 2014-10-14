@@ -8,16 +8,16 @@
 <h2>@ViewBag.Title</h2>
 <div>
     @if (Model.Dnco.Contains("Relevancy"))
-    {
-        <select class="relevancies">
-            @foreach (var rel in Model.DocRelevancies)
-            {
-                <option>@rel.Key</option>
-                <option class="hidden">@rel.Value</option>
-            }
-        </select>
-    }
-    <select class="configurations">
+{
+    <select class="DocRelevancy">
+        @foreach (var rel in Model.DocRelevancies)
+        {
+            <option>@rel.Key</option>
+            <option class="hidden">@rel.Value</option>
+        }
+    </select>
+}
+    <select class="ConfigItem">
         @foreach (var item in Model.Items)
         {
             <option>@item.Name</option>
@@ -57,25 +57,28 @@
                             <span>@Model.Group.DocumentPrefix</span>
                             break;
                         case "ConfigurationItem":
-                        <span class="configurations">@Model.Item.Abbreviation</span>
+                        <span class="ConfigItem">@Model.Item.Abbreviation</span>
                             break;
                         case "Revision":
-                        <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
+                            <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
                             break;
                         case "Relevancy":
-                        <span class="relevancies">@Model.DocRelevancy</span>
+                            <span class="DocRelevancy">@Model.DocRelevancy</span>
                             break;
                         case "DocType":
-                        <span>@Model.DocType.Abbreviation</span>
+                            <span>@Model.DocType.Abbreviation</span>
                             break;
                         case "Nation":
-                        <span>Nation</span>
+                            <span>Nation</span>
                             break;
                         case "Meeting":
-                        <span>@Model.Meeting.Number</span>
+                            <span>@Model.Meeting.Number</span>
                             break;
                         case "Title":
-                        <span class="title">@Model.Title</span>
+                            <span class="title">@Model.Title</span>
+                            break;
+                        case "Number":
+                            <span class="number">@Model.ConfigNumber</span>
                             break;
                     }
                 }
@@ -85,9 +88,11 @@
 </div>
 
 <script type="text/javascript">
+    
     $(document).ready(function () {
         var changed = function (selected, id) {
             $('span.' + id).text(selected);
+            update(selected, id);
         };
 
         $('select').change(function () {
@@ -95,5 +100,16 @@
             var val = $(this).find('option:selected').next().text();
             changed(val, id);
         });
+
+        var update = function(selectionText, obj) {
+            var postData = { newSelection: selectionText, objectType: obj };
+
+            $.ajax({
+                url: '@Url.Action("UpdateDocumentName","DocumentGeneration")',
+                type: "POST",
+                dataType: 'json',
+                data: postData
+            });
+        };
     });
 </script>
