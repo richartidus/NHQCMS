@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for Nation views
     /// </summary>
-    public class NationController : StandardMvcControllerBase<INationRepository,NationViewModel,Nation>
+    public class NationController : StandardMvcControllerBase<INationRepository,NationViewModel,Nation,int>
     {
         
         /// <summary>
@@ -63,33 +63,6 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", model);
         }
 
-        /// <summary>
-        /// Creates a new Nation.
-        /// </summary>
-        /// <param name="model">Nation model.</param>
-        /// <returns>View with errors, or redirection to Index on success.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
-        {
-            ActionResult returnResult = View(model);
-            
-            if (ModelState.IsValid)
-            {
-                var nation = ConvertToDomainModel(model);
-
-                try
-                {
-                    PrimaryRepository.Save(nation);
-                    returnResult = RedirectToAction("index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-            return returnResult;
-        }
 
         /// <summary>
         /// Returns edit view for Nation matching supplied Id
@@ -185,6 +158,26 @@ namespace Nato.Cms.App.Web.Controllers
             var communityList = new SelectList(m_communityRepository.Get(), "Id", "Name", initialSelection);
             return communityList;
         }
-  
+
+        /// <summary>
+        /// Prepares a redirect action following successful creation of new entity in datastore
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect</param>
+        /// <returns>Redirect to route action</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
+        {
+            return RedirectToAction("index");
+        }
+
+        /// <summary>
+        /// Prepares a view for creating a new entity using the supplied view model
+        /// </summary>
+        /// <param name="model">The model to  use in the view</param>
+        /// <returns>The prepared view</returns>
+        protected override ActionResult PrepareNewView(NationViewModel model)
+        {
+            model.Communities = GetCommunitiesList(model.CommunityId);
+            return View(model);
+        }
     }
 }

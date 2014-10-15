@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -11,8 +12,12 @@ namespace Nato.Cms.App.Web.Controllers
     /// Base class containing common functinality for stanard controllers in the CMS
     /// </summary>
     /// <typeparam name="TPrimaryRepository">The primary repository type the controller uses</typeparam>
-    public abstract class StandardMvcControllerBase<TPrimaryRepository,TViewModel,TEntity> : Controller
-        where TPrimaryRepository : IBasicRepository
+    /// <typeparam name="TViewModel">View model type the controller uses</typeparam>
+    /// <typeparam name="TEntity">Entity type the controller uses</typeparam>
+    /// <typeparam name="TId">Type of the unique identifier for both the entity and view model</typeparam>
+    public abstract class StandardMvcControllerBase<TPrimaryRepository,TViewModel,TEntity,TId> : Controller
+        where TPrimaryRepository : IBasicRepository<TEntity,TId>
+        where TEntity: DataStoreEntityBase<TEntity,TId>
     {
         /// <summary>
         /// Primary repository the controller uses 
@@ -25,13 +30,51 @@ namespace Nato.Cms.App.Web.Controllers
         private bool m_disposed = false;
 
         /// <summary>
-        /// Standard constructor
+        /// Action for creating a new object of type <see cref="TEntity"/> in the datastore
         /// </summary>
-        /// <param name="primaryRepository">Primary controller repository</param>
-        protected StandardMvcControllerBase(TPrimaryRepository primaryRepository)
+        /// <param name="model">Model containing details of new entity</param>
+        /// <returns>Action result</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public virtual ActionResult New([Bind(Exclude="Id")]TViewModel model)
         {
-            PrimaryRepository = primaryRepository;
+            ActionResult view;
+
+            if (ModelState.IsValid)
+            {
+                var entity = ConvertToDomainModel(model);                              
+                try
+                {
+                    PrimaryRepository.Save(entity);
+                    view = PrepareNewActionSuccessRedirect(model);
+                }
+                catch (Exception ex)
+                {
+                    view = PrepareNewView(model);
+                    ModelState.AddModelError("",ex.Message);
+                }
+            }
+            else
+            {
+                view = PrepareNewView(model);
+            }
+            return view;
         }
+
+        /// <summary>
+        /// Prepares a redirect action following successful creation of new entity in datastore
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect</param>
+        /// <returns>Redirect to route action</returns>
+        protected abstract RedirectToRouteResult PrepareNewActionSuccessRedirect(TViewModel model);
+
+
+        /// <summary>
+        /// Prepares a view for creating a new entity using the supplied view model
+        /// </summary>
+        /// <param name="model">The model to  use in the view</param>
+        /// <returns>The prepared view</returns>
+        protected abstract ActionResult PrepareNewView(TViewModel model);
 
         /// <summary>
         /// Disposes of the object
@@ -48,6 +91,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
             m_disposed = true;
             base.Dispose(disposing);
+        }
+        
+        /// <summary>
+        /// Standard constructor
+        /// </summary>
+        /// <param name="primaryRepository">Primary controller repository</param>
+        protected StandardMvcControllerBase(TPrimaryRepository primaryRepository)
+        {
+            PrimaryRepository = primaryRepository;
         }
 
         /// <summary>

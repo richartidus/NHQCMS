@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for meeting views
     /// </summary>
-    public class MeetingController : StandardMvcControllerBase<IMeetingRepository,MeetingViewModel,Meeting>
+    public class MeetingController : StandardMvcControllerBase<IMeetingRepository,MeetingViewModel,Meeting,int>
     {
 
         /// <summary>
@@ -125,40 +125,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new meeting in the database
-        /// </summary>
-        /// <param name="model">Meeting details to create</param>
-        /// <returns>View depending on result of create operation</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude="Id")]MeetingViewModel model)
-        {
-            ActionResult view = default(ActionResult);
-
-            if (ModelState.IsValid)
-            {
-                var newMeeting = ConvertToDomainModel(model);
-
-                try
-                {
-                    PrimaryRepository.Save(newMeeting);
-                    view = RedirectToAction("Index", new { id = model.GroupId });
-                }
-                catch (Exception ex)
-                {
-                    view = PrepareNewView(model);
-                    ModelState.AddModelError("", ex.Message);
-                }
-            }
-            else
-            {
-                view = PrepareNewView(model);
-            }
-            
-            return view;
-        }
-
-        /// <summary>
         /// Converts the model into an entity
         /// </summary>
         /// <param name="model">Model to convert</param>
@@ -250,11 +216,11 @@ namespace Nato.Cms.App.Web.Controllers
 
 
         /// <summary>
-        /// Creates the new view
+        /// Prepares a view for creating a new entity using the supplied view model
         /// </summary>
-        /// <param name="model">Model to add to view</param>
-        /// <returns></returns>
-        private ActionResult PrepareNewView(MeetingViewModel model)
+        /// <param name="model">The model to  use in the view</param>
+        /// <returns>The prepared view</returns>
+        protected override ActionResult PrepareNewView(MeetingViewModel model)
         {
             var view = View("New", model);
             model.AvailableHosts = BuildAvailableHostsSelectList();
@@ -270,5 +236,14 @@ namespace Nato.Cms.App.Web.Controllers
             return new SelectList(m_NationRepository.Get(), "Id", "Name");
         }
 
-	}
+        /// <summary>
+        /// Prepares a redirect action following successful creation of new entity in datastore
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect</param>
+        /// <returns>Redirect to route action</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(MeetingViewModel model)
+        {
+            return RedirectToAction("Index", new {id = model.GroupId});
+        }
+    }
 }
