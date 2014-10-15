@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests
       
 
         /// <summary>
-        /// Ensure that the new nation view model is saved to the repository 
+        /// Ensure that the new meeting view model is saved to the repository 
         /// </summary>
         [TestMethod]
         public void NewActionModelSupplied_Test()
