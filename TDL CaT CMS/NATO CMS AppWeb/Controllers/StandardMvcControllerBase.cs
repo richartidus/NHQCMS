@@ -34,5 +34,21 @@ namespace Nato.Cms.App.Web.Controllers
             PrimaryRepository = primaryRepository;
         }
 
+        /// <summary>
+        /// Disposes of the object
+        /// </summary>
+        /// <param name="disposing"></param>
+        protected override void Dispose(bool disposing)
+        {
+            if (m_disposed) 
+                return;
+
+            if (disposing)
+            {
+                 PrimaryRepository.Dispose();   
+            }
+            m_disposed = true;
+            base.Dispose(disposing);
+        }
     }
     }
