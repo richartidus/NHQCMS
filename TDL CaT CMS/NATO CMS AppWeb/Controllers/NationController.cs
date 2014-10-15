@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for Nation views
     /// </summary>
-    public class NationController : Controller
+    public class NationController : StandardMvcControllerBase
     {
         /// <summary>
         /// Repository this controller will use
