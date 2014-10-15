@@ -32,12 +32,14 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Classification of the file
         /// </summary>
-        public Classification Classification { get; set; }
+        [ForeignKey("Classification")]
+        public int ClassificationId { get; private set; }
 
         /// <summary>
         /// Releasability of the file
         /// </summary>
-        public Releasability Releasability { get; set; }
+        [ForeignKey("Releasability")]
+        public int ReleasabilityId { get; private set; }
 
         /// <summary>
         /// Status of the document
@@ -61,14 +63,22 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="meetingId">ID of the meeting the document is attached to</param>
+        /// <param name="classificationId"></param>
+        /// <param name="releasabiliyId"></param>
         /// <param name="id">Datastore id of the file</param>
-        public DocumentFile(int meetingId, int id = default(int)) : base(id)
+        public DocumentFile(int meetingId,int classificationId,int releasabiliyId, int id = default(int)) : base(id)
         {
             MeetingId = meetingId;
             UploadedTime = DateTime.UtcNow;
             AcceptedTime = minDateTime;
+            ReleasabilityId = releasabiliyId;
+            ClassificationId = classificationId;
         }
 
         public virtual Meeting Meeting { get; set; }
+
+        public virtual Classification Classification { get; set; }
+
+        public virtual Releasability Releasability { get; set; }
     }
 }

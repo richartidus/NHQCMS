@@ -1,21 +1,43 @@
 @using System.Text.RegularExpressions
+@using System.Web.Mvc.Html
 @model Nato.Cms.App.Web.Models.DocumentGenerationViewModel
 
 @{
     ViewBag.Title = string.Format("New {0} Document for {1}", Model.DocType.Title, Model.Group.Name);
 }
 <h2>@ViewBag.Title</h2>
-<div>
+<div class="row-fluid">
+    <div class="pull-left">
+        <span>Classification:</span>
+        <select class="Classification">
+            @foreach (var c in Model.Classifications)
+            {
+                <option>@c.Name</option>
+                <option class="hidden">@c.Name</option>
+            }
+        </select>
+    </div>
+    <div class="pull-right">
+        <select class="Releaseability">
+            @foreach (var r in Model.Releasabilities)
+            {
+                <option>@r.Name</option>
+                <option class="hidden">@r.Name</option>
+            }
+        </select>
+    </div>
+</div>
+<div class="row-fluid">
     @if (Model.Dnco.Contains("Relevancy"))
-{
-    <select class="DocRelevancy">
-        @foreach (var rel in Model.DocRelevancies)
-        {
-            <option>@rel.Key</option>
-            <option class="hidden">@rel.Value</option>
-        }
-    </select>
-}
+    {
+        <select class="DocRelevancy">
+            @foreach (var rel in Model.DocRelevancies)
+            {
+                <option>@rel.Key</option>
+                <option class="hidden">@rel.Value</option>
+            }
+        </select>
+    }
     <select class="ConfigItem">
         @foreach (var item in Model.Items)
         {
@@ -26,7 +48,7 @@
     @{
         if (Model.Dnco.Contains("Title"))
         {
-            @Html.TextBoxFor(m=>m.Title)
+            @Html.TextBoxFor(m => m.Title)
             <style type="text/css">
                 #Title {
                     height: 25px;
@@ -38,7 +60,7 @@
     }
 </div>
 
-<div id="docNumber">
+<div id="docNumber" class="row-fluid">
     <p>
         @{
             foreach (var orderItem in Model.Dnco)
@@ -56,28 +78,28 @@
                             <span>@Model.Group.DocumentPrefix</span>
                             break;
                         case "ConfigurationItem":
-                            <span class="ConfigItem">@Model.Item.Abbreviation</span>
+                        <span class="ConfigItem">@Model.Item.Abbreviation</span>
                             break;
                         case "Revision":
-                            <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
+                        <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
                             break;
                         case "Relevancy":
-                            <span class="DocRelevancy">@Model.DocRelevancy</span>
+                        <span class="DocRelevancy">@Model.DocRelevancy</span>
                             break;
                         case "DocType":
-                            <span>@Model.DocType.Abbreviation</span>
+                        <span>@Model.DocType.Abbreviation</span>
                             break;
                         case "Nation":
-                            <span>Nation</span>
+                        <span>Nation</span>
                             break;
                         case "Meeting":
-                            <span>@Model.Meeting.Number</span>
+                        <span>@Model.Meeting.Number</span>
                             break;
                         case "Title":
-                            <span class="title">@Model.Title</span>
+                        <span class="title">@Model.Title</span>
                             break;
                         case "Number":
-                            <span class="number">@Model.ConfigNumber</span>
+                        <span class="number">@Model.ConfigNumber</span>
                             break;
                     }
                 }
@@ -86,8 +108,8 @@
     </p>
 </div>
 
-<div>
-    <input class="btn btn-danger" id="submit" value="Create Document"/>
+<div class="row-fluid">
+    <input class="btn btn-danger" id="submit" value="Create Document" />
 </div>
 
 <script type="text/javascript">
@@ -112,9 +134,10 @@
                 datatype: 'json',
                 data: postData,
                 success: function (returnData) {
-                    alert(returnData);
                     if (returnData != null) {
                         window.location.href = returnData;
+                    } else {
+                        alert("the document was not created successfully");
                     }
                 }
             });

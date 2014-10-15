@@ -24,6 +24,8 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentNumberComponentOrderingRepository _dncoRepository = default(IDocumentNumberComponentOrderingRepository);
         private readonly IDocumentTypeRepository _docTypeRepository = default(IDocumentTypeRepository);
         private readonly IDocumentFileRepository _docFileRepository = default (IDocumentFileRepository);
+        private readonly IClassificationRepository _classificationRepository = default (IClassificationRepository);
+        private readonly IReleasabilityRepository _releasabilityRepository = default (IReleasabilityRepository);
 
         /// <summary>
         /// Constructor
@@ -31,11 +33,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="grpRepo"></param>
         /// <param name="meetRepo"></param>
         /// <param name="docFileRepository"></param>
+        /// <param name="classificationRepository"></param>
         /// <param name="dncoRepo"></param>
         /// <param name="configRepo"></param>
         /// <param name="docTypeRepository"></param>
-        public DocumentGenerationController(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
-            IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo, IDocumentTypeRepository docTypeRepository)
+        /// <param name="releasabilityRepository"></param>
+        public DocumentGenerationController(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository, IClassificationRepository classificationRepository,
+            IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo, IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository)
         {
             _configRepository = configRepo;
             _meetingRepository = meetRepo;
@@ -43,6 +47,8 @@ namespace Nato.Cms.App.Web.Controllers
             _groupRepository = grpRepo;
             _docTypeRepository = docTypeRepository;
             _docFileRepository = docFileRepository;
+            _classificationRepository = classificationRepository;
+            _releasabilityRepository = releasabilityRepository;
         }
         
         /// <summary>
@@ -63,9 +69,11 @@ namespace Nato.Cms.App.Web.Controllers
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
             documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy),r))));
-            DocumentFile document = new DocumentFile(meeting.Id){RevisionNumber = 0};
+            DocumentFile document = new DocumentFile(meeting.Id,0,0){RevisionNumber = 0};
             DocumentType docType = _docTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
+            List<Classification> classifications = _classificationRepository.Get().Select(c => c).ToList();
+            List<Releasability> releasabilities = _releasabilityRepository.Get().Select(r => r).ToList();
 
             if (docType.Tags.Contains("ConfigItem"))
             {
@@ -85,7 +93,11 @@ namespace Nato.Cms.App.Web.Controllers
                 Item = configItems.First(),
                 DocRelevancies = docRelevancies,
                 DocRelevancy = docRelevancies.First().Value,
-                Document = document
+                Document = document,
+                Classifications = classifications,
+                Classification =classifications.First(),
+                Releasability = releasabilities.First(),
+                Releasabilities = releasabilities
             };
 
             if (docType.Tags.Contains("ConfigItem"))
@@ -151,13 +163,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void GenerateDocument(DocumentGenerationViewModel model)
         {
-            DocumentFile file = new DocumentFile(model.Meeting.Id)
+            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id)
             {
-                Classification = model.Classification,
                 Meeting = _meetingRepository.Get(model.Meeting.Id),
                 Name = model.DocNumber+".docx",
                 RevisionNumber = model.Document.RevisionNumber,
-                Releasability = model.Releasability,
                 Status = FileStatus.Draft,
                 Location = @"C:\Development"
             };
@@ -178,7 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
                     case "[Classification]":
                         value = model.Classification.Name;
                         break;
-                    case "[Releaseability]":
+                    case "[Releasability]":
                         value = model.Releasability.Name;
                         break;
                     case "[GroupId]":
@@ -189,7 +199,6 @@ namespace Nato.Cms.App.Web.Controllers
                         _docFileRepository.Get()
                             .Where(df => df.Name.Contains(file.Name.Substring(0,file.Name.LastIndexOf("-", StringComparison.Ordinal))))
                             .Select(df => df.RevisionNumber).ForEach(df => builder.Append("R" + df));
-                        int bob = builder.Length;
                         value = builder.ToString();
                         break;
                     case "[ConfigItem]":
