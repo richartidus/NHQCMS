@@ -301,7 +301,6 @@
     <Content Include="Views\NavBar\_NavBar.cshtml" />
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
-    <Content Include="Views\DocumentGeneration\Index.cshtml" />
     <Content Include="Views\DocumentGeneration\Documents.cshtml" />
     <Content Include="Views\DocumentGeneration\NewDocument.cshtml" />
   </ItemGroup>

@@ -1,5 +1,4 @@
 @using System.Text.RegularExpressions
-@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.DocumentGenerationViewModel
 
 @{
@@ -39,7 +38,7 @@
     }
 </div>
 
-<div>
+<div id="docNumber">
     <p>
         @{
             foreach (var orderItem in Model.Dnco)
@@ -57,7 +56,7 @@
                             <span>@Model.Group.DocumentPrefix</span>
                             break;
                         case "ConfigurationItem":
-                        <span class="ConfigItem">@Model.Item.Abbreviation</span>
+                            <span class="ConfigItem">@Model.Item.Abbreviation</span>
                             break;
                         case "Revision":
                             <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
@@ -87,6 +86,10 @@
     </p>
 </div>
 
+<div>
+    <input class="btn btn-danger" id="submit" value="Create Document"/>
+</div>
+
 <script type="text/javascript">
     
     $(document).ready(function () {
@@ -100,6 +103,22 @@
             var val = $(this).find('option:selected').next().text();
             changed(val, id);
         });
+
+        $('#submit').click(function () {
+            var postData = {docNumber:$('#docNumber').text()}
+            $.ajax({
+                url: '@Url.Action("CreateDocumentFile","DocumentGeneration")',
+                type: "POST",
+                datatype: 'json',
+                data: postData,
+                success: function(returnData) {
+                    if (returnData != null) {
+                        window.location.href = returnData;
+                    }
+                }
+            });
+        });
+
 
         var update = function(selectionText, obj) {
             var postData = { newSelection: selectionText, objectType: obj };

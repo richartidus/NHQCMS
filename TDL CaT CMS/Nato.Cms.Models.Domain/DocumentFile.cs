@@ -8,6 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class DocumentFile:DataStoreEntityBase<DocumentFile,int>
     {
+        private static DateTime minDateTime = new DateTime(1910,01,01,00,00,00);
         /// <summary>
         /// Name of the file
         /// </summary>
@@ -64,6 +65,8 @@ namespace Nato.Cms.Models.Domain
         public DocumentFile(int meetingId, int id = default(int)) : base(id)
         {
             MeetingId = meetingId;
+            UploadedTime = DateTime.UtcNow;
+            AcceptedTime = minDateTime;
         }
 
         public virtual Meeting Meeting { get; set; }

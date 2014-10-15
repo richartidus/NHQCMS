@@ -1,10 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using WebGrease.Css.Extensions;
+using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -39,18 +44,14 @@ namespace Nato.Cms.App.Web.Controllers
             _docTypeRepository = docTypeRepository;
             _docFileRepository = docFileRepository;
         }
-
-        public ActionResult Index()
-        {
-            return View("Index");
-        }
-
+        
         /// <summary>
         /// Action for starting the Document Generation process, collects basic info to aid wih Document Number Generation
         /// </summary>
         /// <param name="docTypeId">get the type of the Document to be generated</param>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [HttpGet]
         public ActionResult NewDocument(int docTypeId,int groupId)
         {
             Group group = _groupRepository.Get(groupId);
@@ -96,6 +97,13 @@ namespace Nato.Cms.App.Web.Controllers
             return View("NewDocument", docGenerator);
         }
 
+        [HttpGet]
+        public ActionResult DisplayDocuments(int groupId)
+        {
+            return View("Documents");
+        }
+
+        [HttpPost]
         public ActionResult UpdateDocumentName(string newSelection,string objectType)
         {
             var returnModel = (DocumentGenerationViewModel)Session["model"];
@@ -121,13 +129,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// creates the new Document File and inserts the information into the database
         /// </summary>
-        /// <param name="model"></param>
+        /// <param name="docNumber">The Number of the Document generated from the user inputs</param>
         /// <returns></returns>
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult CreateDocumentFile([Bind(Exclude = "Id")]DocumentGenerationViewModel model)
+        public ActionResult CreateDocumentFile(string docNumber)
         {
-            ActionResult view=default(ActionResult);
+            DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
+            model.DocNumber = Regex.Replace(docNumber, @"\s+", "");
+            
+            ActionResult view=Json(Url.Action("DisplayDocuments","DocumentGeneration",new{groupId= model.Group.Id}));
 
             if (ModelState.IsValid)
             {
@@ -137,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (Exception ex)
                 {
-                    view = PrepareNewView(model);
+                    view = null;
                     ModelState.AddModelError("",ex.Message);
                 }
             }
@@ -147,12 +157,57 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void GenerateDocument(DocumentGenerationViewModel model)
         {
+            DocumentFile file = new DocumentFile(model.Meeting.Id)
+            {
+                Classification = model.Classification,
+                Meeting = _meetingRepository.Get(model.Meeting.Id),
+                Name = model.DocNumber+".docx",
+                RevisionNumber = model.Document.RevisionNumber,
+                Releasability = model.Releasability,
+                Status = FileStatus.Draft,
+                Location = @"C:\Development"
+            };
+            
+            Dictionary<string,string> metaTags=new Dictionary<string, string>();
 
-        }
+            foreach (string tag in model.DocType.ParagraphTags)
+            {
+                string value="";
+                switch (tag)
+                {
+                    case "[Title]":
+                        value = model.DocType.Title;
+                        break;
+                    case "[Group]":
+                        value = model.Group.DocumentPrefix;
+                        break;
+                    case "[Classification]":
+                        value = model.Classification.Name;
+                        break;
+                    case "[Releaseability]":
+                        value = model.Releasability.Name;
+                        break;
+                    case "[GroupId]":
+                        value = model.Group.Id.ToString(CultureInfo.InvariantCulture);
+                        break;
+                    case "[Revisions]":
+                        StringBuilder builder = new StringBuilder();
+                        _docFileRepository.Get()
+                            .Where(df => df.Name.Contains(model.Document.Name.Substring(0,model.Document.Name.LastIndexOf("-", StringComparison.Ordinal))))
+                            .Select(df => df.RevisionNumber).ForEach(df => builder.Append("R" + df));
+                        value = builder.ToString();
+                        break;
+                    case "[ConfigItem]":
+                        value = model.Item.Name;
+                        break;
+                }
+                metaTags.Add(tag,value);
+            }
 
-        private ActionResult PrepareNewView(DocumentGenerationViewModel model)
-        {
-            return  View("NewDocument", model);
+            if (DocumentFileGenerator.CreateNewDocument(file, model.DocType, metaTags))
+            {
+                _docFileRepository.Save(file);
+            }
         }
     }
 }
