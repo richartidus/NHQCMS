@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -29,22 +28,22 @@ namespace Nato.Cms.Models.Domain
 
                         foreach (HeaderPart headerPart in header)
                         {
-                            var headerText = headerPart.Header.Descendants<Text>();
-                            foreach (var t in headerText)
+                            var headerText = headerPart.Header.Descendants<BookmarkStart>();
+                            foreach (BookmarkStart bookmark in headerText)
                             {
-                                if (t.Text.Contains(tag))
+                                if (bookmark.Name.ToString().Equals(tag))
                                 {
-                                    t.Text = t.Text.Replace(tag, metaTags[tag]);
+                                    bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
                                 }
                             }
                         }
                         //main document body section
-                        var text = doc.MainDocumentPart.Document.Body.Descendants<Text>();
-                        foreach (var t in text)
+                        IEnumerable<BookmarkStart> bookmarks = doc.MainDocumentPart.Document.Body.Descendants<BookmarkStart>();
+                        foreach (BookmarkStart bookmark in bookmarks)
                         {
-                            if (t.Text.Contains(tag))
+                            if (bookmark.Name.ToString().Equals(tag))
                             {
-                               t.Text= t.Text.Replace(tag, metaTags[tag]);
+                                bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
                             }
                         }
                         doc.MainDocumentPart.Document.Save();
