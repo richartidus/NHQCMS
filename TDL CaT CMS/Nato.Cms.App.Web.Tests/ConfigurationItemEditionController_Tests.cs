@@ -17,7 +17,70 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class ConfigurationItemEditionController_Tests
     {
-      
+
+        /// <summary>
+        /// Sample custodian unit tests can utilise
+        /// </summary>
+        private Nation m_SampleCustodian { get; set; }
+
+        /// <summary>
+        /// Sample configuration item tests can utilise
+        /// </summary>
+        private ConfigurationItem m_SampleConfigurationItem { get; set; }
+
+        /// <summary>
+        /// Sample configuration item repository tests can utilise
+        /// </summary>
+        private IConfigurationItemRepository m_sampleConfigurationItemRepository { get; set; }
+
+        /// <summary>
+        /// Sample CI edition repository tests can utilise
+        /// </summary>
+        private IConfigurationItemEditionRepository m_sampleConfigurationItemEditionRepository { get; set; }
+
+        /// <summary>
+        /// Number of times the save method of the ci edition repository has been called
+        /// </summary>
+        private int m_CiEditionRepositorySaveCallCount { get; set; }
+    
+        /// <summary>
+        /// Initilises the sample data for 
+        /// </summary>
+        [TestInitialize]
+        public void Initalise()
+        {
+            m_SampleCustodian = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
+            m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleCustodian);
+
+            PopulateSampleConfigurationItemRepository();
+            PopulateSampleConfigurationItemEditionRepository();
+        }
+
+        /// <summary>
+        /// Populates the ci edition repository property
+        /// </summary>
+        private void PopulateSampleConfigurationItemEditionRepository()
+        {
+            m_CiEditionRepositorySaveCallCount = 0;
+            var mockCiEditionRepo = new Mock<IConfigurationItemEditionRepository>();
+
+            mockCiEditionRepo.Setup(repo => repo.Save(It.IsAny<ConfigurationItemEdition>())).Callback<ConfigurationItemEdition>
+                (n => m_CiEditionRepositorySaveCallCount++);
+
+            m_sampleConfigurationItemEditionRepository = mockCiEditionRepo.Object;
+        }
+
+        /// <summary>
+        /// Populates the sample configuration item repository property
+        /// </summary>
+        private void PopulateSampleConfigurationItemRepository()
+        {
+            var sampleConfigurationItemRepository = new Mock<IConfigurationItemRepository>();
+            sampleConfigurationItemRepository.Setup(r => r.Get(m_SampleConfigurationItem.Id))
+                .Returns(m_SampleConfigurationItem);
+
+            m_sampleConfigurationItemRepository = sampleConfigurationItemRepository.Object;
+        }
 
         /// <summary>
         /// Ensure the view is returned with a model appropriate for creating a new nation 
@@ -25,18 +88,15 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
-            var custodian = new Nation("United Kingdom", 1) {Abbreviation = "GBR", ShortAbbreviation = "GB"};
-            var ci = new ConfigurationItem(1, "STANAG 5516", "5516",custodian );
-
-            var mockCiRepo = new Mock<IConfigurationItemRepository>();
-            mockCiRepo.Setup(r => r.Get(ci.Id))
-                .Returns(ci);
+            //Arrange                        
+            var controller = new ConfigurationItemEditionController(null, m_sampleConfigurationItemRepository);
             
-            
-            var controller = new ConfigurationItemEditionController(null, mockCiRepo.Object);
+            //act
             var view = controller.New(1) as ViewResult;
+            
+            //assert
             var model = view.Model as ConfigurationItemEditionViewModel;
-            var isEmpty = model.Id == default(int) && model.Name == default(string) && model.ConfigurationItemId == ci.Id;
+            var isEmpty = model.Id == default(int) && model.Name == default(string) && model.ConfigurationItemId == m_SampleConfigurationItem.Id;
             Assert.IsTrue(isEmpty);
         }
 
@@ -47,27 +107,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
-
-            var callCount = 0;
-
-            var mockCiEditionRepo = new Mock<IConfigurationItemEditionRepository>();
-
-            mockCiEditionRepo.Setup(repo => repo.Save(It.IsAny<ConfigurationItemEdition>())).Callback<ConfigurationItemEdition>
-                (n => callCount++);
-
-            var custodian = new Nation("United Kingdom", 1) {Abbreviation = "GBR", ShortAbbreviation = "GB"};
-            var ci = new ConfigurationItem("STANAG 5516", "5516", custodian);
-
-            var mockCiRepo = new Mock<IConfigurationItemRepository>();
-            mockCiRepo.Setup(r => r.Get(ci.Id))
-                .Returns(ci);
-
-            var viewModel = new ConfigurationItemEditionViewModel() {Name = "STANAG 5516",ConfigurationItemId = ci.Id};
-            var controller = new ConfigurationItemEditionController(mockCiEditionRepo.Object,mockCiRepo.Object);
+            var viewModel = new ConfigurationItemEditionViewModel() {Name = "STANAG 5516",ConfigurationItemId = m_SampleConfigurationItem.Id};
+            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository,m_sampleConfigurationItemRepository);
 
             var returnedAction = controller.New(viewModel);
 
-            Assert.AreEqual(1, callCount);
+            Assert.AreEqual(1, m_CiEditionRepositorySaveCallCount);
             Assert.IsNotNull(returnedAction as RedirectToRouteResult);
         }
 
@@ -77,20 +122,13 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionFailValidation_Test()
         {
-
-            var saveCallCount = 0;
-            var mockCiEditionRepo = new Mock<IConfigurationItemEditionRepository>();
-
-            mockCiEditionRepo.Setup(r => r.Save(It.IsAny<ConfigurationItemEdition>()))
-                .Callback<ConfigurationItemEdition>(e => saveCallCount++);
-
             var viewModel = new ConfigurationItemEditionViewModel() { };
-            var controller = new ConfigurationItemEditionController(mockCiEditionRepo.Object, null);
+            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository, null);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
             Assert.AreEqual(actionResult.Model, viewModel);
-            Assert.AreEqual(0, saveCallCount);
+            Assert.AreEqual(0, m_CiEditionRepositorySaveCallCount);
 
 
         }
@@ -100,33 +138,18 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         [TestMethod]
         public void IndexAction_Test()
-        {
-            var mockCiEditionRepo = new Mock<IConfigurationItemEditionRepository>();
-
-            var custodian = new Nation("United Kingdom",1){Abbreviation="GBR",ShortAbbreviation="GB"};
-
-
+        {           
             var tdlCaT = new Group(1,"TDL CaT");
+            m_SampleConfigurationItem.SetGroup(tdlCaT);
+            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition One"));
+            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Two"));
+            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Three"));
+            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Four"));
+            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Five"));
+            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Six"));
+            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Seven"));
 
-            var ci = new ConfigurationItem(1, "STANAG 5516", "5516", custodian);
-            ci.SetGroup(tdlCaT);
-
-
-            ci.AddEdition(new ConfigurationItemEdition("Edition One"));
-            ci.AddEdition(new ConfigurationItemEdition("Edition Two"));
-            ci.AddEdition(new ConfigurationItemEdition("Edition Three"));
-            ci.AddEdition(new ConfigurationItemEdition("Edition Four"));
-            ci.AddEdition(new ConfigurationItemEdition("Edition Five"));
-            ci.AddEdition(new ConfigurationItemEdition("Edition Six"));
-            ci.AddEdition(new ConfigurationItemEdition("Edition Seven"));
-
-            var mockCiRepo = new Mock<IConfigurationItemRepository>();
-            mockCiRepo.Setup(r => r.Get(ci.Id))
-                .Returns(ci);
-
-          
-
-            var controller = new ConfigurationItemEditionController(null, mockCiRepo.Object);
+            var controller = new ConfigurationItemEditionController(null, m_sampleConfigurationItemRepository);
             var view = controller.Index(1) as ViewResult;
             var model = view.Model as ConfigurationItemViewModel;
 
@@ -154,26 +177,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateConfigurationItemEdition_Test()
         {
-            var mockCiEditionRepo = new Mock<IConfigurationItemEditionRepository>();
-            var saveCallCount = 0;
-
-            var custodian = new Nation("United Kingdom", 1){Abbreviation = "GBR",ShortAbbreviation = "GB"};
-
-            var ci = new ConfigurationItem(1, "STANAG 5516", "5516",custodian );
-
-            var mockCiRepo = new Mock<IConfigurationItemRepository>();
-            mockCiRepo.Setup(r => r.Get(ci.Id))
-                .Returns(ci);
-
-            mockCiEditionRepo.Setup(r => r.Save(It.IsAny<ConfigurationItemEdition>()))
-                .Callback<ConfigurationItemEdition>(n => saveCallCount++);
-
-            var viewModel = new ConfigurationItemEditionViewModel() {Name="Edition 1",ConfigurationItemId=ci.Id};
-            var controller = new ConfigurationItemEditionController(mockCiEditionRepo.Object,mockCiRepo.Object);
+            var viewModel = new ConfigurationItemEditionViewModel() {Name="Edition 1",ConfigurationItemId=m_SampleConfigurationItem.Id};
+            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository,m_sampleConfigurationItemRepository);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
-            Assert.AreEqual(1, saveCallCount);
+            Assert.AreEqual(1, m_CiEditionRepositorySaveCallCount);
             Assert.IsNotNull(result);
 
         }
@@ -184,19 +193,13 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateCIModelFailsValidation_Test()
         {
-            var mockCiEditionRepo = new Mock<IConfigurationItemEditionRepository>();
-            var saveCallCount = 0;
-            mockCiEditionRepo
-                .Setup(r => r.Save(It.IsAny<ConfigurationItemEdition>()))
-                .Callback<ConfigurationItemEdition>(n => saveCallCount++);
-
             var viewModel = new ConfigurationItemEditionViewModel();
-            var controller = new ConfigurationItemEditionController(mockCiEditionRepo.Object, null);
+            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository, null);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 
-            Assert.AreEqual(0, saveCallCount);
+            Assert.AreEqual(0, m_CiEditionRepositorySaveCallCount);
             Assert.AreEqual(actionResult.Model, viewModel);
 
         }
@@ -212,7 +215,6 @@ namespace Nato.Cms.App.Web.Tests
             mockCIEditionRepo
                 .Setup(r => r.Save(It.IsAny<ConfigurationItemEdition>()))
                 .Throws<Exception>();
-
 
             var viewModel = new ConfigurationItemEditionViewModel() {Id = 1,ConfigurationItemId = 1,Name = "Edition 3"};
             var controller = new ConfigurationItemEditionController(mockCIEditionRepo.Object,null);

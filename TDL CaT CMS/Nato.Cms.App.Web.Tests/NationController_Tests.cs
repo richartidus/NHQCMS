@@ -43,6 +43,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new NationController(null, mockCommunityRepo.Object);
             var view = controller.New() as ViewResult;
+            
             var model = view.Model as NationViewModel;
             var isEmpty = model.Id == default(int) && model.Name == default(string) && model.Abbreviation == default(string) && model.ShortAbbreviation == default(string);
             Assert.AreEqual(3,model.Communities.Count());
