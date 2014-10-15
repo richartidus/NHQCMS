@@ -97,12 +97,6 @@ namespace Nato.Cms.App.Web.Controllers
             return View("NewDocument", docGenerator);
         }
 
-        [HttpGet]
-        public ActionResult DisplayDocuments(int groupId)
-        {
-            return View("Documents");
-        }
-
         [HttpPost]
         public ActionResult UpdateDocumentName(string newSelection,string objectType)
         {
@@ -137,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
             model.DocNumber = Regex.Replace(docNumber, @"\s+", "");
             
-            ActionResult view=Json(Url.Action("DisplayDocuments","DocumentGeneration",new{groupId= model.Group.Id}));
+            ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
 
             if (ModelState.IsValid)
             {
@@ -193,12 +187,16 @@ namespace Nato.Cms.App.Web.Controllers
                     case "[Revisions]":
                         StringBuilder builder = new StringBuilder();
                         _docFileRepository.Get()
-                            .Where(df => df.Name.Contains(model.Document.Name.Substring(0,model.Document.Name.LastIndexOf("-", StringComparison.Ordinal))))
+                            .Where(df => df.Name.Contains(file.Name.Substring(0,file.Name.LastIndexOf("-", StringComparison.Ordinal))))
                             .Select(df => df.RevisionNumber).ForEach(df => builder.Append("R" + df));
+                        int bob = builder.Length;
                         value = builder.ToString();
                         break;
                     case "[ConfigItem]":
                         value = model.Item.Name;
+                        break;
+                    case "[DocNumber]":
+                        value = model.DocNumber;
                         break;
                 }
                 metaTags.Add(tag,value);

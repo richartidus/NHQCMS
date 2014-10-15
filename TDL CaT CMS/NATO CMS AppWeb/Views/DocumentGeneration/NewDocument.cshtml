@@ -111,7 +111,8 @@
                 type: "POST",
                 datatype: 'json',
                 data: postData,
-                success: function(returnData) {
+                success: function (returnData) {
+                    alert(returnData);
                     if (returnData != null) {
                         window.location.href = returnData;
                     }

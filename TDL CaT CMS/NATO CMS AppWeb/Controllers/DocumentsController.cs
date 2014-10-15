@@ -1,0 +1,39 @@
+using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    public class DocumentsController : Controller
+    {
+        private readonly IDocumentFileRepository _docFileRepository = default (IDocumentFileRepository);
+
+        public DocumentsController(IDocumentFileRepository docFileRepository)
+        {
+            _docFileRepository = docFileRepository;
+        }
+
+        public ActionResult Index(int groupId)
+        {
+            var documents = _docFileRepository.Get().Where(df => df.Meeting.GroupId == groupId).OrderBy(df=>df.Id).Select(ConvertToViewModel);
+            documents.First().Group =_docFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
+                    .Select(df => df.Meeting.Group.Name).First();
+
+            return View(documents);
+        }
+
+        private static DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
+        {
+            DocumentsViewModel docView = new DocumentsViewModel
+            {
+                Name = docFile.Name,
+                Location = docFile.Location,
+                Revision = "R"+docFile.RevisionNumber
+            };
+
+            return docView;
+        }
+	}
+}
