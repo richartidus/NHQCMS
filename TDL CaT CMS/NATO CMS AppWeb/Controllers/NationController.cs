@@ -15,13 +15,9 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for Nation views
     /// </summary>
-    public class NationController : StandardMvcControllerBase
+    public class NationController : StandardMvcControllerBase<INationRepository>
     {
-        /// <summary>
-        /// Repository this controller will use
-        /// </summary>
-        private readonly INationRepository m_nationRepository = default(INationRepository);
-
+        
         /// <summary>
         /// Repository this controller will use to get community information
         /// </summary>
@@ -32,9 +28,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="nationRepository">Repository to use</param>
         /// <param name="communityRepository">Repository to use for community data</param>
-        public NationController(INationRepository nationRepository, ICommunityRepository communityRepository)
+        public NationController(INationRepository nationRepository, ICommunityRepository communityRepository):base(nationRepository)
         {
-            m_nationRepository = nationRepository;
             m_communityRepository = communityRepository;
         }
 
@@ -44,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = m_nationRepository.Get().Select(nation => new NationViewModel() {
+            var nations = m_PrimaryRepository.Get().Select(nation => new NationViewModel() {
                 Id = nation.Id,
                 Name = nation.Name,
                 Abbreviation = nation.Abbreviation,
@@ -85,7 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_nationRepository.Save(nation);
+                    m_PrimaryRepository.Save(nation);
                     returnResult = RedirectToAction("index");
                 }
                 catch (Exception ex)
@@ -97,11 +92,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Converts view model to entity
-        /// </summary>
-        /// <param name="model">View Model to convert</param>
-        /// <returns>Nation entity</returns>
-        /// <summary>
         /// Returns edit view for Nation matching supplied Id
         /// </summary>
         /// <param name="id"></param>
@@ -112,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
             var view = default(ActionResult);           
             try
             {
-                var nation = m_nationRepository.Get(id);
+                var nation = m_PrimaryRepository.Get(id);
 
                 var model = new NationViewModel()
                 {
@@ -153,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_nationRepository.Save(nation);
+                    m_PrimaryRepository.Save(nation);
                     returnView = RedirectToAction("Index");
                 }
                 catch(Exception ex)

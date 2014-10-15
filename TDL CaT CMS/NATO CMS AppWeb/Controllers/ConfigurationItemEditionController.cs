@@ -16,14 +16,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for the configuration item edition views
     /// </summary>
-    public class ConfigurationItemEditionController : StandardMvcControllerBase
+    public class ConfigurationItemEditionController : StandardMvcControllerBase<IConfigurationItemEditionRepository>
     {
-
-        /// <summary>
-        /// Repository responsible for storing configuration item editions
-        /// </summary>
-        private IConfigurationItemEditionRepository m_ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
-
         /// <summary>
         /// Repository used by the controller for configuration items
         /// </summary>
@@ -34,9 +28,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="configurationItemEditionRepository">Repository for configuration item edition</param>
         /// <param name="configurationItemRepository">Repository for configuration items</param>
-        public ConfigurationItemEditionController(IConfigurationItemEditionRepository configurationItemEditionRepository, IConfigurationItemRepository configurationItemRepository)
+        public ConfigurationItemEditionController(IConfigurationItemEditionRepository configurationItemEditionRepository, IConfigurationItemRepository configurationItemRepository):base(configurationItemEditionRepository)
         {
-            m_ConfigurationItemEditionRepository = configurationItemEditionRepository;
             m_ConfigurationItemRepository = configurationItemRepository;
         }
 
@@ -109,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_ConfigurationItemEditionRepository.Save(edition);
+                    m_PrimaryRepository.Save(edition);
                     view = RedirectToAction("Index", new { id = model.ConfigurationItemId });
                 }
                 catch(Exception ex)
@@ -132,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var edition = m_ConfigurationItemEditionRepository.Get(id);
+                var edition = m_PrimaryRepository.Get(id);
                 var viewModel = ConvertToViewModel(edition);
          
                 view = View("Update", viewModel);
@@ -162,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var edition = ConvertToDomainModel(viewModel);
                     //edition.ConfigurationItemId = edition.ConfigurationItem.Id;
-                    m_ConfigurationItemEditionRepository.Save(edition);                   
+                    m_PrimaryRepository.Save(edition);                   
                     view = RedirectToAction("Index", new { id = edition.ConfigurationItem.Id });
                 }
                 catch (Exception ex)
