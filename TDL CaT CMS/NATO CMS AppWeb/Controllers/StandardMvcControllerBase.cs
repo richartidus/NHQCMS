@@ -11,9 +11,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// Base class containing common functinality for stanard controllers in the CMS
     /// </summary>
     /// <typeparam name="TPrimaryRepository">The primary repository type the controller uses</typeparam>
-    public abstract class StandardMvcControllerBase<TPrimaryRepository>:Controller
-        where TPrimaryRepository:IBasicRepository
-
+    public abstract class StandardMvcControllerBase<TPrimaryRepository,TViewModel,TEntity> : Controller
+        where TPrimaryRepository : IBasicRepository
     {
         /// <summary>
         /// Primary repository the controller uses 
@@ -40,15 +39,30 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="disposing"></param>
         protected override void Dispose(bool disposing)
         {
-            if (m_disposed) 
+            if (m_disposed)
                 return;
 
             if (disposing)
             {
-                 PrimaryRepository.Dispose();   
+                PrimaryRepository.Dispose();
             }
             m_disposed = true;
             base.Dispose(disposing);
         }
+
+        /// <summary>
+        /// Converts the view model into the entity
+        /// </summary>
+        /// <param name="viewModel">View model to convert</param>
+        /// <returns>Converted entity </returns>
+        protected abstract TEntity ConvertToDomainModel(TViewModel viewModel);
+
+        /// <summary>
+        /// Converts the entity into a view model
+        /// </summary>
+        /// <param name="entity">Entity to convert</param>
+        /// <returns>Converted view model</returns>
+        protected abstract TViewModel ConvertToViewModel(TEntity entity);
+
     }
-    }
+}

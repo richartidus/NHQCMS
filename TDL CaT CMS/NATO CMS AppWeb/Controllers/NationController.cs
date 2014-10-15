@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for Nation views
     /// </summary>
-    public class NationController : StandardMvcControllerBase<INationRepository>
+    public class NationController : StandardMvcControllerBase<INationRepository,NationViewModel,Nation>
     {
         
         /// <summary>
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             if (ModelState.IsValid)
             {
-                var nation = ConvertToEntity(model);
+                var nation = ConvertToDomainModel(model);
 
                 try
                 {
@@ -104,16 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var nation = PrimaryRepository.Get(id);
 
-                var model = new NationViewModel()
-                {
-                    Id=nation.Id,
-                    Name = nation.Name,
-                    Abbreviation = nation.Abbreviation,
-                    ShortAbbreviation=nation.ShortAbbreviation,
-                    CommunityId = nation.CommunityId
-                };
-
-                model.Communities = new SelectList(m_communityRepository.Get(), "Id", "Name", model.CommunityId);
+                var model = ConvertToViewModel(nation);
 
                 view = View(model);
             }
@@ -122,6 +113,21 @@ namespace Nato.Cms.App.Web.Controllers
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
                return view;
+        }
+
+        protected override NationViewModel ConvertToViewModel(Nation nation)
+        {
+            var model = new NationViewModel()
+            {
+                Id = nation.Id,
+                Name = nation.Name,
+                Abbreviation = nation.Abbreviation,
+                ShortAbbreviation = nation.ShortAbbreviation,
+                CommunityId = nation.CommunityId
+            };
+
+            model.Communities = new SelectList(m_communityRepository.Get(), "Id", "Name", model.CommunityId);
+            return model;
         }
 
         /// <summary>
@@ -139,7 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if(ModelState.IsValid)
             {
-                var nation = ConvertToEntity(model);
+                var nation = ConvertToDomainModel(model);
 
                 try
                 {
@@ -159,7 +165,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The ViewModel to convert from.</param>
         /// <returns>The resulting Nation model.</returns>
-        private static Nation ConvertToEntity(NationViewModel model)
+        protected override Nation ConvertToDomainModel(NationViewModel model)
         {
             var nation = new Nation(model.Name, model.Id);
             nation.Abbreviation = model.Abbreviation;

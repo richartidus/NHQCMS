@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for the configuration item edition views
     /// </summary>
-    public class ConfigurationItemEditionController : StandardMvcControllerBase<IConfigurationItemEditionRepository>
+    public class ConfigurationItemEditionController : StandardMvcControllerBase<IConfigurationItemEditionRepository,ConfigurationItemEditionViewModel,ConfigurationItemEdition>
     {
         /// <summary>
         /// Repository used by the controller for configuration items
@@ -172,7 +172,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="edition">Edition to convert</param>
         /// <returns>Configuration item edtion view model</returns>
-        private ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
+        protected override ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
         {
             var converter = new ConfigurationItemEditionModelConverter();
             var viewModel = converter.ToViewModel(edition);
@@ -184,7 +184,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
-        private ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
+        protected override ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
         {
             var edition = new ConfigurationItemEdition(item.Id, item.Name);
             edition.SetConfigurationItem(m_ConfigurationItemRepository.Get(item.ConfigurationItemId));

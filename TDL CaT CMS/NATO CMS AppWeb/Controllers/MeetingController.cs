@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for meeting views
     /// </summary>
-    public class MeetingController : StandardMvcControllerBase<IMeetingRepository>
+    public class MeetingController : StandardMvcControllerBase<IMeetingRepository,MeetingViewModel,Meeting>
     {
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Conversion from meeting entity to view model.
         /// </summary>
         /// <returns>Meeting view model</returns>
-        private MeetingViewModel ConvertToViewModel(Meeting meeting)
+        protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
         {
             var viewModel = new MeetingViewModel()
             {
@@ -137,7 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var newMeeting = ConvertToEntity(model);
+                var newMeeting = ConvertToDomainModel(model);
 
                 try
                 {
@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to convert</param>
         /// <returns>converted entity</returns>
-        private Meeting ConvertToEntity(MeetingViewModel model)
+        protected  override Meeting ConvertToDomainModel(MeetingViewModel model)
         {
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
