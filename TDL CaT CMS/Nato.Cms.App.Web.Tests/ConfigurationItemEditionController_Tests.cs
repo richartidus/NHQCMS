@@ -40,27 +40,9 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsTrue(isEmpty);
         }
 
+       
         /// <summary>
-        /// Builds a mock community repository for use in tests
-        /// </summary>
-        /// <returns></returns>
-        private static Mock<ICommunityRepository> BuildMockCommunityRepository()
-        {
-            var mockCommunityRepo = new Mock<ICommunityRepository>();
-            mockCommunityRepo.Setup(m => m.Get()).Returns
-                (
-                    new List<Community>()
-                    {
-                        new Community("NATO"),
-                        new Community("EAPC"),
-                        new Community("PfP")
-                    }
-                );
-            return mockCommunityRepo;
-        }
-
-        /// <summary>
-        /// Ensure that the new nation view model is saved to the repository 
+        /// Ensure that the new ci edition view model is saved to the repository 
         /// </summary>
         [TestMethod]
         public void NewActionModelSupplied_Test()
@@ -152,7 +134,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Test to ensure if a nation does not exist that update action returns bad request status code
+        /// Test to ensure if a ci Edition does not exist that update action returns bad request status code
         /// </summary>
         [TestMethod]
         public void UpdatingCiEditionNotExistRequest()
