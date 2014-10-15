@@ -102,37 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.Communities = new SelectList(m_communityRepository.Get(), "Id", "Name", model.CommunityId);
             return model;
         }
-
-        /// <summary>
-        /// Updates a Nation.
-        /// </summary>
-        /// <param name="model">Submitted view model.</param>
-        /// <returns>View with errors or redirection to index on success.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Update(NationViewModel model)
-        {
-            model.Communities = GetCommunitiesList(model.CommunityId);
-
-            ActionResult returnView = View(model);
-
-            if(ModelState.IsValid)
-            {
-                var nation = ConvertToDomainModel(model);
-
-                try
-                {
-                    PrimaryRepository.Save(nation);
-                    returnView = RedirectToAction("Index");
-                }
-                catch(Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-            return returnView;
-        }
-
+ 
         /// <summary>
         /// Converts a NationViewModel to a Nation model.
         /// </summary>
@@ -175,6 +145,27 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The model to  use in the view</param>
         /// <returns>The prepared view</returns>
         protected override ActionResult PrepareNewView(NationViewModel model)
+        {
+            model.Communities = GetCommunitiesList(model.CommunityId);
+            return View(model);
+        }
+
+        /// <summary>
+        /// Prepares the redirect following successful update of an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Prepares a view for updating an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override ActionResult PrepareUpdateView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);

@@ -1,3 +1,4 @@
+using System.Web.Services.Protocols;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
@@ -134,9 +135,11 @@ namespace Nato.Cms.App.Web.Controllers
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
             var group = m_GroupRepository.Get(model.GroupId);
-            var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id);
-            newMeeting.Host = m_NationRepository.Get(model.HostId);
-            newMeeting.Location = model.Location;
+            var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
+            {
+                Host = m_NationRepository.Get(model.HostId),
+                Location = model.Location
+            };
             return newMeeting;
         }
 
@@ -148,7 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            ActionResult view = default(ActionResult);
+            ActionResult view;
             try
             {
                 var meeting = PrimaryRepository.Get(id);
@@ -168,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to attached to view</param>
         /// <returns>Prepared update view</returns>
-        private ActionResult PrepareUpdateView(MeetingViewModel model)
+        protected override ActionResult PrepareUpdateView(MeetingViewModel model)
         {
             model.AvailableHosts = BuildAvailableHostsSelectList();
             var view = View("Update", model);
@@ -182,23 +185,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Appropriate view depending on result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(MeetingViewModel model)
+        public override  ActionResult Update(MeetingViewModel model)
         {
-            ActionResult view = default(ActionResult);
+            ActionResult view;
 
             if(ModelState.IsValid)
             {
-                var meetingToUpdate = PrimaryRepository.Get(model.Id);
-
-                meetingToUpdate.ChangesDates(model.Start,model.End);
-                meetingToUpdate.Host= m_NationRepository.Get(model.HostId);
-                meetingToUpdate.Location= model.Location;
-                meetingToUpdate.Number= model.Number;
-
                 try
                 {
+                    var meetingToUpdate = PrimaryRepository.Get(model.Id);
+                    meetingToUpdate.ChangesDates(model.Start, model.End);
+                    meetingToUpdate.Host = m_NationRepository.Get(model.HostId);
+                    meetingToUpdate.Location = model.Location;
+                    meetingToUpdate.Number = model.Number;
+
                     PrimaryRepository.Save(meetingToUpdate);
-                    view = RedirectToAction("Index", new { id = model.GroupId });
+                    view = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch(Exception ex)
                 {
@@ -244,6 +246,16 @@ namespace Nato.Cms.App.Web.Controllers
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(MeetingViewModel model)
         {
             return RedirectToAction("Index", new {id = model.GroupId});
+        }
+
+        /// <summary>
+        /// Prepares the redirect following successful update of an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(MeetingViewModel model)
+        {
+            return RedirectToAction("Index", new {id = model.GroupId});        
         }
     }
 }

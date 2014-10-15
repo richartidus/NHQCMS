@@ -205,7 +205,7 @@ namespace Nato.Cms.App.Web.Tests
         /// Ensure that when the controller handles an unexcepted exception gracefully
         /// </summary>
         [TestMethod]
-        public void UpdateCIExceptionThrown_Test()
+        public void UpdateCiEditionExceptionThrown_Test()
         {
             var mockCIEditionRepo = new Mock<IConfigurationItemEditionRepository>();
 
@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws<Exception>();
 
 
-            var viewModel = new ConfigurationItemEditionViewModel() { };
+            var viewModel = new ConfigurationItemEditionViewModel() {Id = 1,ConfigurationItemId = 1,Name = "Edition 3"};
             var controller = new ConfigurationItemEditionController(mockCIEditionRepo.Object,null);
 
             var actionResult = controller.Update(viewModel) as ViewResult;

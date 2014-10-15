@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">view model to update</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Update(ConfigurationItemEditionViewModel viewModel)
+        public ActionResult Update1(ConfigurationItemEditionViewModel viewModel)
         {
             ActionResult view = View("Update", viewModel);
 
@@ -180,6 +180,26 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ActionResult PrepareNewView(ConfigurationItemEditionViewModel model)
         {
             return View("New", model);
+        }
+
+        /// <summary>
+        /// Prepares the redirect following successful update of an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(ConfigurationItemEditionViewModel model)
+        {
+            return RedirectToAction("Index", new {id = model.ConfigurationItemId});
+        }
+
+        /// <summary>
+        /// Prepares a view for updating an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override ActionResult PrepareUpdateView(ConfigurationItemEditionViewModel model)
+        {
+            return View("Update", model);         
         }
     }
 }

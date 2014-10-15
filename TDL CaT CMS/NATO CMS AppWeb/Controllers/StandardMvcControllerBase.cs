@@ -42,9 +42,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var entity = ConvertToDomainModel(model);                              
+                                           
                 try
                 {
+                    var entity = ConvertToDomainModel(model);   
                     PrimaryRepository.Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
                 }
@@ -75,6 +76,52 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The model to  use in the view</param>
         /// <returns>The prepared view</returns>
         protected abstract ActionResult PrepareNewView(TViewModel model);
+
+        /// <summary>
+        /// Updates an entity matching the id of the supplied view model with the new values supplied in the model
+        /// </summary>
+        /// <param name="model">Model with updated values</param>
+        /// <returns>Action result appropriate to the result of the action</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public virtual ActionResult Update(TViewModel model)
+        {
+            ActionResult returnView;
+
+            if(ModelState.IsValid)
+            {             
+                try
+                {
+                    var entity = ConvertToDomainModel(model);
+                    PrimaryRepository.Save(entity);
+                    returnView = PrepareUpdateActionSuccessRedirect(model);
+                }
+                catch(Exception ex)
+                {
+                    returnView = PrepareUpdateView(model);
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
+            else
+            {
+                returnView =  PrepareUpdateView(model);
+            }
+            return returnView;
+        }
+
+        /// <summary>
+        /// Prepares the redirect following successful update of an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected abstract RedirectToRouteResult PrepareUpdateActionSuccessRedirect(TViewModel model);
+
+        /// <summary>
+        /// Prepares a view for updating an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected abstract ActionResult PrepareUpdateView(TViewModel model);
 
         /// <summary>
         /// Disposes of the object
