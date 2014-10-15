@@ -11,12 +11,19 @@ namespace Nato.Cms.App.Web.Controllers
     /// Base class containing common functinality for stanard controllers in the CMS
     /// </summary>
     /// <typeparam name="TPrimaryRepository">The primary repository type the controller uses</typeparam>
-    public abstract class StandardMvcControllerBase<TPrimaryRepository>:Controller where TPrimaryRepository:IBasicRepository
+    public abstract class StandardMvcControllerBase<TPrimaryRepository>:Controller
+        where TPrimaryRepository:IBasicRepository
+
     {
         /// <summary>
         /// Primary repository the controller uses 
         /// </summary>
-        protected TPrimaryRepository m_PrimaryRepository { get; set; }
+        protected TPrimaryRepository PrimaryRepository { get; set; }
+
+        /// <summary>
+        /// Has this been disposed
+        /// </summary>
+        private bool m_disposed = false;
 
         /// <summary>
         /// Standard constructor
@@ -24,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="primaryRepository">Primary controller repository</param>
         protected StandardMvcControllerBase(TPrimaryRepository primaryRepository)
         {
-            m_PrimaryRepository = primaryRepository;
+            PrimaryRepository = primaryRepository;
         }
 
     }

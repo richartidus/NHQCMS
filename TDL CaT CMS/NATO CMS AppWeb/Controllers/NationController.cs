@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = m_PrimaryRepository.Get().Select(nation => new NationViewModel() {
+            var nations = PrimaryRepository.Get().Select(nation => new NationViewModel() {
                 Id = nation.Id,
                 Name = nation.Name,
                 Abbreviation = nation.Abbreviation,
@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_PrimaryRepository.Save(nation);
+                    PrimaryRepository.Save(nation);
                     returnResult = RedirectToAction("index");
                 }
                 catch (Exception ex)
@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
             var view = default(ActionResult);           
             try
             {
-                var nation = m_PrimaryRepository.Get(id);
+                var nation = PrimaryRepository.Get(id);
 
                 var model = new NationViewModel()
                 {
@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_PrimaryRepository.Save(nation);
+                    PrimaryRepository.Save(nation);
                     returnView = RedirectToAction("Index");
                 }
                 catch(Exception ex)

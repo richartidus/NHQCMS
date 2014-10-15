@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_PrimaryRepository.Save(edition);
+                    PrimaryRepository.Save(edition);
                     view = RedirectToAction("Index", new { id = model.ConfigurationItemId });
                 }
                 catch(Exception ex)
@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var edition = m_PrimaryRepository.Get(id);
+                var edition = PrimaryRepository.Get(id);
                 var viewModel = ConvertToViewModel(edition);
          
                 view = View("Update", viewModel);
@@ -155,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var edition = ConvertToDomainModel(viewModel);
                     //edition.ConfigurationItemId = edition.ConfigurationItem.Id;
-                    m_PrimaryRepository.Save(edition);                   
+                    PrimaryRepository.Save(edition);                   
                     view = RedirectToAction("Index", new { id = edition.ConfigurationItem.Id });
                 }
                 catch (Exception ex)
