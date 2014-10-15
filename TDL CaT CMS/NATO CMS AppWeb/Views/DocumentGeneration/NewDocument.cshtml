@@ -96,7 +96,7 @@
                         <span>@Model.Meeting.Number</span>
                             break;
                         case "Title":
-                        <span class="title">@Model.Title</span>
+                        <span class="Title">@Model.Title</span>
                             break;
                         case "Number":
                         <span class="number">@Model.ConfigNumber</span>
@@ -126,6 +126,12 @@
             changed(val, id);
         });
 
+        $('input[type=text]').keyup(function() {
+            var id = this.id;
+            var val = $(this).val();
+            changed(val, id);
+        });
+
         $('#submit').click(function () {
             var postData = {docNumber:$('#docNumber').text()}
             $.ajax({
@@ -135,6 +141,7 @@
                 data: postData,
                 success: function (returnData) {
                     if (returnData != null) {
+                        alert(returnData);
                         window.location.href = returnData;
                     } else {
                         alert("the document was not created successfully");

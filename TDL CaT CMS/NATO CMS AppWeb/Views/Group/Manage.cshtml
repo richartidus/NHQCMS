@@ -10,7 +10,7 @@
 <ul>
     <li>@Html.ActionLink("Configuration Items","Index","ConfigurationItem",new{id=Model.Id},null)</li>
     <li>@Html.ActionLink("Meetings","Index","Meeting",new{id=Model.Id},null)</li>
-    @*<li>@Html.ActionLink("Documents","Documents","DocumentGeneration")</li>*@
+    <li>@Html.ActionLink("Existing Documents","Index","Documents",new{groupId=Model.Id},null)</li>
     @{
         foreach (DocumentType docType in Model.DocumentTypes)
         {

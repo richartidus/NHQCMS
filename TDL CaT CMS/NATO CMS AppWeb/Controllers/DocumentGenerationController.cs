@@ -69,8 +69,8 @@ namespace Nato.Cms.App.Web.Controllers
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
             documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy),r))));
-            DocumentFile document = new DocumentFile(meeting.Id,0,0){RevisionNumber = 0};
             DocumentType docType = _docTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
+            DocumentFile document = new DocumentFile(meeting.Id,0,0,docTypeId){RevisionNumber = 0};
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _classificationRepository.Get().Select(c => c).ToList();
             List<Releasability> releasabilities = _releasabilityRepository.Get().Select(r => r).ToList();
@@ -127,6 +127,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case "Releaseability":
                     returnModel.Releasability = returnModel.Releasabilities.First(r => r.Name.Equals(newSelection));
                     break;
+                case "Title":
+                    returnModel.Title = newSelection;
+                    break;
             }
             Session["model"] = returnModel;
             return View("NewDocument",returnModel);
@@ -163,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void GenerateDocument(DocumentGenerationViewModel model)
         {
-            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id)
+            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id)
             {
                 Meeting = _meetingRepository.Get(model.Meeting.Id),
                 Name = model.DocNumber+".docx",
@@ -180,7 +183,7 @@ namespace Nato.Cms.App.Web.Controllers
                 switch (tag)
                 {
                     case "[Title]":
-                        value = model.DocType.Title;
+                        value = model.Title ?? model.DocType.Title;
                         break;
                     case "[Group]":
                         value = model.Group.DocumentPrefix;

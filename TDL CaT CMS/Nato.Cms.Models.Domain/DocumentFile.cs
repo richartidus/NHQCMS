@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class DocumentFile:DataStoreEntityBase<DocumentFile,int>
     {
-        private static DateTime minDateTime = new DateTime(1910,01,01,00,00,00);
+        private static readonly DateTime MinDateTime = new DateTime(1910,01,01,00,00,00);
         /// <summary>
         /// Name of the file
         /// </summary>
@@ -47,6 +47,12 @@ namespace Nato.Cms.Models.Domain
         public FileStatus Status { get; set; }
 
         /// <summary>
+        /// Type of the document
+        /// </summary>
+        [ForeignKey("DocType")]
+        public int DocTypeId { get; private set; }
+
+        /// <summary>
         /// Revision number of the document
         /// </summary>
         public int RevisionNumber { get; set; }
@@ -65,14 +71,16 @@ namespace Nato.Cms.Models.Domain
         /// <param name="meetingId">ID of the meeting the document is attached to</param>
         /// <param name="classificationId"></param>
         /// <param name="releasabiliyId"></param>
+        /// <param name="docTypeId"></param>
         /// <param name="id">Datastore id of the file</param>
-        public DocumentFile(int meetingId,int classificationId,int releasabiliyId, int id = default(int)) : base(id)
+        public DocumentFile(int meetingId,int classificationId,int releasabiliyId,int docTypeId, int id = default(int)) : base(id)
         {
             MeetingId = meetingId;
             UploadedTime = DateTime.UtcNow;
-            AcceptedTime = minDateTime;
+            AcceptedTime = MinDateTime;
             ReleasabilityId = releasabiliyId;
             ClassificationId = classificationId;
+            DocTypeId = docTypeId;
         }
 
         public virtual Meeting Meeting { get; set; }
@@ -80,5 +88,7 @@ namespace Nato.Cms.Models.Domain
         public virtual Classification Classification { get; set; }
 
         public virtual Releasability Releasability { get; set; }
+
+        public virtual DocumentType DocType { get; set; }
     }
 }

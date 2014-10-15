@@ -1,4 +1,4 @@
-
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -8,5 +8,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
         public string Revision { get; set; }
         public string Group { get; set; }
+        public FileStatus Status { get; set; }
+        public int DocTypeId { get; set; }
     }
 }

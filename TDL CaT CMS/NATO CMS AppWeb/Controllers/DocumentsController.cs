@@ -30,7 +30,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Name = docFile.Name,
                 Location = docFile.Location,
-                Revision = "R"+docFile.RevisionNumber
+                Revision = "R"+docFile.RevisionNumber,
+                Status = docFile.Status,
+                DocTypeId = docFile.DocTypeId,
             };
 
             return docView;

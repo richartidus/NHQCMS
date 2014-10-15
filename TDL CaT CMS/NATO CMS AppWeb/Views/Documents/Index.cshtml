@@ -1,4 +1,5 @@
 @using Nato.Cms.App.Web.Models
+@using Nato.Cms.Models.Domain
 @model IEnumerable<DocumentsViewModel>
 @{
     ViewBag.Title = string.Format("Documents for Group {0}", Model.First().Group);
@@ -10,6 +11,8 @@
         <th>@Html.DisplayNameFor(model=>model.Name)</th>
         <th>@Html.DisplayNameFor(model=>model.Location)</th>
         <th>@Html.DisplayNameFor(model=>model.Revision)</th>
+        <th>@Html.DisplayNameFor(model=>model.Status)</th>
+        <th></th>
     </tr>
     @foreach (DocumentsViewModel doc in Model)
     {
@@ -17,6 +20,12 @@
             <td>@Html.DisplayFor(m=>doc.Name)</td>
             <td>@Html.DisplayFor(m=>doc.Location)</td>
             <td>@Html.DisplayFor(m=>doc.Revision)</td>
+            <td>@Html.DisplayFor(m=>doc.Status)</td>
+            <td>@Html.ActionLink("Open Document","Index",new{url=string.Format("{0}/{1}",doc.Location,doc.Name)})</td>
+            @if (doc.Status == FileStatus.Accepted)
+            {
+                <td>@Html.ActionLink("Create New Revision","NewDocument","DocumentGeneration",new{docTypeId=doc.DocTypeId,groupId=Model.First().Group},null)</td>
+            }
         </tr>
     }
 </table>

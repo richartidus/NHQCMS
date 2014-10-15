@@ -122,6 +122,10 @@
     <Compile Include="Migrations\201410151115303_updateDocumentFileWithCorrectForeignKeys.Designer.cs">
       <DependentUpon>201410151115303_updateDocumentFileWithCorrectForeignKeys.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410151622402_AddDocTypeToDocumentFile.cs" />
+    <Compile Include="Migrations\201410151622402_AddDocTypeToDocumentFile.Designer.cs">
+      <DependentUpon>201410151622402_AddDocTypeToDocumentFile.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
@@ -219,6 +223,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410151115303_updateDocumentFileWithCorrectForeignKeys.resx">
       <DependentUpon>201410151115303_updateDocumentFileWithCorrectForeignKeys.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410151622402_AddDocTypeToDocumentFile.resx">
+      <DependentUpon>201410151622402_AddDocTypeToDocumentFile.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
