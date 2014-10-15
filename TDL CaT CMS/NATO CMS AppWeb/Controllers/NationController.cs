@@ -63,31 +63,6 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", model);
         }
 
-
-        /// <summary>
-        /// Returns edit view for Nation matching supplied Id
-        /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        [HttpGet]
-        public ActionResult Update(int id)
-        {
-            var view = default(ActionResult);           
-            try
-            {
-                var nation = PrimaryRepository.Get(id);
-
-                var model = ConvertToViewModel(nation);
-
-                view = View(model);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-               return view;
-        }
-
         protected override NationViewModel ConvertToViewModel(Nation nation)
         {
             var model = new NationViewModel()

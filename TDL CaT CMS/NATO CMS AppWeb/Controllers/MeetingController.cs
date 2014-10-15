@@ -143,28 +143,6 @@ namespace Nato.Cms.App.Web.Controllers
             return newMeeting;
         }
 
-        /// <summary>
-        /// Returns a view for editing the meeting matching the supplied id
-        /// </summary>
-        /// <param name="id">Id of the meeting to update</param>
-        /// <returns>Update view</returns>
-        [HttpGet]
-        public ActionResult Update(int id)
-        {
-            ActionResult view;
-            try
-            {
-                var meeting = PrimaryRepository.Get(id);
-                var meetingViewModel = ConvertToViewModel(meeting);       
-                view = PrepareUpdateView(meetingViewModel);
-            }
-            catch(EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
-        }
 
         /// <summary>
         /// Prepares the update view for the update actions

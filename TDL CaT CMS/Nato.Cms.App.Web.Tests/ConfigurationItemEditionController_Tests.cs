@@ -145,7 +145,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new ConfigurationItemEditionController(mockCiEditionRepo.Object, null);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
-            Assert.AreEqual(HttpStatusCode.BadRequest, (HttpStatusCode)httpStatusErrorResult.StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
 
         /// <summary>

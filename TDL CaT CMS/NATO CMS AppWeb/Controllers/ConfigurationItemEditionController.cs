@@ -85,32 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        /// <summary>
-        /// Returns a view for updating an edition
-        /// </summary>
-        /// <returns></returns>
-        [HttpGet]
-        public ActionResult Update(int id)
-        {
-            ActionResult view = default(ActionResult);
 
-            try
-            {
-                var edition = PrimaryRepository.Get(id);
-                var viewModel = ConvertToViewModel(edition);
-         
-                view = View("Update", viewModel);
-
-            }
-            catch(EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
-        }
-
-        
         /// <summary>
         /// Converts the domain model to the view model
         /// </summary>

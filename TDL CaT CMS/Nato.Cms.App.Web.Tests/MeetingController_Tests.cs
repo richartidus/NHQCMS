@@ -186,7 +186,7 @@ namespace Nato.Cms.App.Web.Tests
             mockMeetingRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();         
             var controller = new MeetingController(mockMeetingRepo.Object,null,null);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
-            Assert.AreEqual(HttpStatusCode.BadRequest, (HttpStatusCode)httpStatusErrorResult.StatusCode);
+            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
 
         /// <summary>

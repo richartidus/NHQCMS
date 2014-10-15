@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Data;
@@ -58,6 +59,28 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 view = PrepareNewView(model);
+            }
+            return view;
+        }
+
+        /// <summary>
+        /// Returns a view for updating an entity
+        /// </summary>
+        /// <param name="id">Id of the entity to update</param>
+        /// <returns></returns>
+        [HttpGet]
+        public virtual ActionResult Update(TId id)
+        {
+            ActionResult view;
+            try
+            {
+                var entity = PrimaryRepository.Get(id);
+                var model = ConvertToViewModel(entity);
+                view = PrepareUpdateView(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
             return view;
         }
