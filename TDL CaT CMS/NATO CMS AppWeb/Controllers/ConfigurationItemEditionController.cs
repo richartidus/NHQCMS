@@ -110,33 +110,6 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        /// <summary>
-        /// Updates the edition in the data store
-        /// </summary>
-        /// <param name="viewModel">view model to update</param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult Update1(ConfigurationItemEditionViewModel viewModel)
-        {
-            ActionResult view = View("Update", viewModel);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var edition = ConvertToDomainModel(viewModel);
-                    //edition.ConfigurationItemId = edition.ConfigurationItem.Id;
-                    PrimaryRepository.Save(edition);                   
-                    view = RedirectToAction("Index", new { id = edition.ConfigurationItem.Id });
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-
-            return view;
-        }
         
         /// <summary>
         /// Converts the domain model to the view model
