@@ -19,42 +19,49 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class NationController_Tests
     {
+
         /// <summary>
-        /// Ensure calling New action of controller returns the New view
+        /// Sample community repository tests can use
         /// </summary>
-        [TestMethod]
-        public void NewActionReturnsNewView_Test()
+        private ICommunityRepository m_sampleCommunityRepository { get; set; }
+
+
+        /// <summary>
+        /// Number of times the save method of the sample nation repository has been called
+        /// </summary>
+        private int m_SampleNationRepositoryCallCount { get; set; }
+    
+        /// <summary>
+        /// Sample Nation repository tests can use
+        /// </summary>
+        private INationRepository m_SampleNationRepository { get; set; }
+  
+        /// <summary>
+        /// Initialises sample data for each test
+        /// </summary>
+        [TestInitialize]
+        public void InitialiseTests()
         {
-            //TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
-            var mockCommunityRepo = BuildMockCommunityRepository();
-            var controller = new NationController(null, mockCommunityRepo.Object);
-            
-            var view = controller.New() as ViewResult;
-            Assert.AreEqual("New",view.ViewName);
+            PrepareSampleCommunityRepository();
+            PrepareSampleNationRepository();
         }
 
         /// <summary>
-        /// Ensure the view is returned with a model appropriate for creating a new nation 
+        /// Prepares the sample nation repository for use in a test
         /// </summary>
-        [TestMethod]
-        public void NewActionViewEmptyModel_Test()
+        private void PrepareSampleNationRepository()
         {
-            var mockCommunityRepo = BuildMockCommunityRepository();
-
-            var controller = new NationController(null, mockCommunityRepo.Object);
-            var view = controller.New() as ViewResult;
-            
-            var model = view.Model as NationViewModel;
-            var isEmpty = model.Id == default(int) && model.Name == default(string) && model.Abbreviation == default(string) && model.ShortAbbreviation == default(string);
-            Assert.AreEqual(3,model.Communities.Count());
-            Assert.IsTrue(isEmpty);        
+            m_SampleNationRepositoryCallCount = 0;
+            var mockNationRepo = new Mock<INationRepository>();
+            mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>
+                (n => m_SampleNationRepositoryCallCount++);
+            m_SampleNationRepository = mockNationRepo.Object;
         }
 
         /// <summary>
-        /// Builds a mock community repository for use in tests
+        /// Prepares the sample community repository for use in a tests
         /// </summary>
-        /// <returns></returns>
-        private static Mock<ICommunityRepository> BuildMockCommunityRepository()
+        private void PrepareSampleCommunityRepository()
         {
             var mockCommunityRepo = new Mock<ICommunityRepository>();
             mockCommunityRepo.Setup(m => m.Get()).Returns
@@ -66,9 +73,36 @@ namespace Nato.Cms.App.Web.Tests
                         new Community("PfP")
                     }
                 );
-            return mockCommunityRepo;
+            m_sampleCommunityRepository = mockCommunityRepo.Object;
         }
 
+        /// <summary>
+        /// Ensure calling New action of controller returns the New view
+        /// </summary>
+        [TestMethod]
+        public void NewActionReturnsNewView_Test()
+        {
+            //TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
+            var controller = new NationController(null, m_sampleCommunityRepository);           
+            var view = controller.New() as ViewResult;
+            Assert.AreEqual("New",view.ViewName);
+        }
+
+        /// <summary>
+        /// Ensure the view is returned with a model appropriate for creating a new nation 
+        /// </summary>
+        [TestMethod]
+        public void NewActionViewEmptyModel_Test()
+        {
+            var controller = new NationController(null, m_sampleCommunityRepository);
+            var view = controller.New() as ViewResult;
+            
+            var model = view.Model as NationViewModel;
+            var isEmpty = model.Id == default(int) && model.Name == default(string) && model.Abbreviation == default(string) && model.ShortAbbreviation == default(string);
+            Assert.AreEqual(3,model.Communities.Count());
+            Assert.IsTrue(isEmpty);        
+        }
+        
         /// <summary>
         /// Ensure that the new nation view model is saved to the repository 
         /// </summary>
@@ -76,19 +110,12 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionModelSupplied_Test()
         {
 
-            int callCount = 0;
-            
-            var mockNationRepo = new Mock<INationRepository>();
-
-            mockNationRepo.Setup(repo =>repo.Save(It.IsAny<Nation>())).Callback<Nation>
-                (n=> callCount++);
-            
             var viewModel = new NationViewModel() { Abbreviation = "GBR", ShortAbbreviation = "UK", CommunityId = 2, Name = "United Kingdom" };
-            var controller = new NationController(mockNationRepo.Object, BuildMockCommunityRepository().Object);
+            var controller = new NationController(m_SampleNationRepository, m_sampleCommunityRepository);
 
             var returnedAction = controller.New(viewModel);
 
-            Assert.AreEqual(1, callCount);
+            Assert.AreEqual(1, m_SampleNationRepositoryCallCount);
             Assert.IsNotNull(returnedAction as RedirectToRouteResult);
         }
 
@@ -98,20 +125,13 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionFailValidation_Test()
         {
-
-            var saveCallCount = 0;
-            var mockNationRepository = new Mock<INationRepository>();
-            
-            mockNationRepository.Setup(r => r.Save(It.IsAny<Nation>()))
-                .Callback<Nation>(n => saveCallCount++);
-
             var viewModel = new NationViewModel() { };
-            var controller = new NationController(null, BuildMockCommunityRepository().Object);
+            var controller = new NationController(m_SampleNationRepository, m_sampleCommunityRepository);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
             Assert.AreEqual(actionResult.Model,viewModel);
-            Assert.AreEqual(0, saveCallCount);
+            Assert.AreEqual(0, m_SampleNationRepositoryCallCount);
 
 
         }
@@ -169,17 +189,13 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateNation_Test()
         {
-            var mockNationRepo = new Mock<INationRepository>();
-            var saveCallCount = 0;
-            mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
-                .Callback<Nation>(n => saveCallCount++);
-
+           
             var viewModel = new NationViewModel() { Id = 1, Name = "United Kingdom", Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            var controller = new NationController(mockNationRepo.Object,BuildMockCommunityRepository().Object);
+            var controller = new NationController(m_SampleNationRepository,m_sampleCommunityRepository);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
-            Assert.AreEqual(saveCallCount, 1);
+            Assert.AreEqual(1,m_SampleNationRepositoryCallCount);
             Assert.IsNotNull(result);
 
         }
@@ -189,19 +205,14 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         [TestMethod]
         public void UpdateNationModelFailsValidation_Test()
-        {
-             var mockNationRepo = new Mock<INationRepository>();
-            var saveCallCount = 0;
-            mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
-                .Callback<Nation>(n => saveCallCount++);
-            
+        {       
             var viewModel = new NationViewModel();
-            var controller = new NationController(mockNationRepo.Object, BuildMockCommunityRepository().Object);
+            var controller = new NationController(m_SampleNationRepository, m_sampleCommunityRepository);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 
-            Assert.AreEqual(0, saveCallCount);
+            Assert.AreEqual(0, m_SampleNationRepositoryCallCount);
             Assert.AreEqual(actionResult.Model, viewModel);
 
         }
@@ -217,9 +228,8 @@ namespace Nato.Cms.App.Web.Tests
             mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
                 .Throws<Exception>();
 
-
             var viewModel = new NationViewModel() {Name = "Test",Abbreviation="TES",ShortAbbreviation="TE" };
-            var controller = new NationController(mockNationRepo.Object, BuildMockCommunityRepository().Object);
+            var controller = new NationController(mockNationRepo.Object, m_sampleCommunityRepository);
 
             var actionResult = controller.Update(viewModel)as ViewResult;
 
