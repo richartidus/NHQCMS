@@ -16,14 +16,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for the configuration item edition views
     /// </summary>
-    public class ConfigurationItemEditionController : Controller
+    public class ConfigurationItemEditionController : StandardMvcControllerBase<IConfigurationItemEditionRepository,ConfigurationItemEditionViewModel,ConfigurationItemEdition,int>
     {
-
-        /// <summary>
-        /// Repository responsible for storing configuration item editions
-        /// </summary>
-        private IConfigurationItemEditionRepository m_ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
-
         /// <summary>
         /// Repository used by the controller for configuration items
         /// </summary>
@@ -34,9 +28,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="configurationItemEditionRepository">Repository for configuration item edition</param>
         /// <param name="configurationItemRepository">Repository for configuration items</param>
-        public ConfigurationItemEditionController(IConfigurationItemEditionRepository configurationItemEditionRepository, IConfigurationItemRepository configurationItemRepository)
+        public ConfigurationItemEditionController(IConfigurationItemEditionRepository configurationItemEditionRepository, IConfigurationItemRepository configurationItemRepository):base(configurationItemEditionRepository)
         {
-            m_ConfigurationItemEditionRepository = configurationItemEditionRepository;
             m_ConfigurationItemRepository = configurationItemRepository;
         }
 
@@ -92,94 +85,13 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        /// <summary>
-        /// Creates a new edition
-        /// </summary>
-        /// <param name="model">Model to create new edition from</param>
-        /// <returns></returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]ConfigurationItemEditionViewModel model)
-        {
-            ActionResult view = View("New", model);
 
-            if(ModelState.IsValid)
-            {
-                var edition = ConvertToDomainModel(model);
-
-                try
-                {
-                    m_ConfigurationItemEditionRepository.Save(edition);
-                    view = RedirectToAction("Index", new { id = model.ConfigurationItemId });
-                }
-                catch(Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// Returns a view for updating an edition
-        /// </summary>
-        /// <returns></returns>
-        [HttpGet]
-        public ActionResult Update(int id)
-        {
-            ActionResult view = default(ActionResult);
-
-            try
-            {
-                var edition = m_ConfigurationItemEditionRepository.Get(id);
-                var viewModel = ConvertToViewModel(edition);
-         
-                view = View("Update", viewModel);
-
-            }
-            catch(EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// Updates the edition in the data store
-        /// </summary>
-        /// <param name="viewModel">view model to update</param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult Update(ConfigurationItemEditionViewModel viewModel)
-        {
-            ActionResult view = View("Update", viewModel);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var edition = ConvertToDomainModel(viewModel);
-                    //edition.ConfigurationItemId = edition.ConfigurationItem.Id;
-                    m_ConfigurationItemEditionRepository.Save(edition);                   
-                    view = RedirectToAction("Index", new { id = edition.ConfigurationItem.Id });
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-
-            return view;
-        }
-        
         /// <summary>
         /// Converts the domain model to the view model
         /// </summary>
         /// <param name="edition">Edition to convert</param>
         /// <returns>Configuration item edtion view model</returns>
-        private ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
+        protected override ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
         {
             var converter = new ConfigurationItemEditionModelConverter();
             var viewModel = converter.ToViewModel(edition);
@@ -191,11 +103,51 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="item"></param>
         /// <returns></returns>
-        private ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
+        protected override ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
         {
             var edition = new ConfigurationItemEdition(item.Id, item.Name);
             edition.SetConfigurationItem(m_ConfigurationItemRepository.Get(item.ConfigurationItemId));
             return edition;
+        }
+
+        /// <summary>
+        /// Prepares a redirect action following successful creation of new entity in datastore
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect</param>
+        /// <returns>Redirect to route action</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(ConfigurationItemEditionViewModel model)
+        {
+            return RedirectToAction("Index", new { id = model.ConfigurationItemId });
+        }
+
+        /// <summary>
+        /// Prepares a view for creating a new entity using the supplied view model
+        /// </summary>
+        /// <param name="model">The model to  use in the view</param>
+        /// <returns>The prepared view</returns>
+        protected override ActionResult PrepareNewView(ConfigurationItemEditionViewModel model)
+        {
+            return View("New", model);
+        }
+
+        /// <summary>
+        /// Prepares the redirect following successful update of an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(ConfigurationItemEditionViewModel model)
+        {
+            return RedirectToAction("Index", new {id = model.ConfigurationItemId});
+        }
+
+        /// <summary>
+        /// Prepares a view for updating an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override ActionResult PrepareUpdateView(ConfigurationItemEditionViewModel model)
+        {
+            return View("Update", model);         
         }
     }
 }
