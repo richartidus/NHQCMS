@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -23,14 +24,9 @@ namespace Nato.Cms.Models.Domain
         private string m_LastName = string.Empty;
 
         /// <summary>
-        /// Member variable for <see cref="NatoRank"/> property
+        /// Member variable for <see cref="NatoRankTitle"/> property
         /// </summary>
         private string m_NatoRankTitle = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="Nationality"/> property
-        /// </summary>
-        private string m_Nationality = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="Service"/> property
@@ -113,29 +109,30 @@ namespace Nato.Cms.Models.Domain
         public virtual Group Group { get; set; }
 
         /// <summary>
-        /// First name of the user requesting access
+        /// Navigation to the Nation this potential user belongs to
         /// </summary>
-        public string FirstName
+        public virtual Nation Nationality { get; set; }
+
+        /// <summary>
+        /// The NATO Rank or Title of the user requesting access
+        /// </summary>
+        public string NatoRankTitle
         {
             get
             {
-                return m_FirstName;
+                return m_NatoRankTitle;
             }
             set
             {
                 value = value.Trim();
-                
-                if (value == string.Empty)
+
+                var regex = new Regex(@"^[a-zA-Z0-9\-]*$");
+                if (!regex.IsMatch(value))
                 {
-                    throw new ArgumentException("First Name cannot be empty.");
+                    throw new ArgumentException("NATO Rank or Title contains invalid characters.");
                 }
 
-                if (!value.All(Char.IsLetter))
-                {
-                    throw new ArgumentException("First Name contains invalid characters.");
-                }
-
-                m_FirstName = value;
+                m_NatoRankTitle = value;
             }
         }
 
@@ -167,25 +164,57 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The NATO Rank or Title of the user requesting access
+        /// First name of the user requesting access
         /// </summary>
-        public string NatoRankTitle
+        public string FirstName
         {
             get
             {
-                return m_NatoRankTitle;
+                return m_FirstName;
             }
             set
             {
                 value = value.Trim();
 
-                Regex regex = new Regex(@"^[a-zA-Z0-9\-]*$");
-                if (!regex.IsMatch(value))
+                if (value == string.Empty)
                 {
-                    throw new ArgumentException("NATO Rank or Title contains invalid characters.");
+                    throw new ArgumentException("First Name cannot be empty.");
                 }
 
-                m_NatoRankTitle = value;
+                if (!value.All(Char.IsLetter))
+                {
+                    throw new ArgumentException("First Name contains invalid characters.");
+                }
+
+                m_FirstName = value;
+            }
+        }
+
+        /// <summary>
+        /// Service the user requesting access belongs to
+        /// </summary>
+        public string Service
+        {
+            get
+            {
+                return m_Service;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Service cannot be empty.");
+                }
+
+                var regex = new Regex(@"^[a-zA-Z\s]*$");
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Service contains invalid characters.");
+                }
+
+                m_Service = value;
             }
         }
     }

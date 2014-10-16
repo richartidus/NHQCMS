@@ -221,9 +221,82 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var userCandidate = new UserCandidate() { NatoRankTitle = untrimmedValue};
+                var userCandidate = new UserCandidate() { NatoRankTitle = untrimmedValue };
                 Assert.AreEqual(expectedValue, userCandidate.NatoRankTitle);
             }
         }
+
+        /// <summary>
+        /// Make sure invalid Ranks or Titles cannot be set
+        /// </summary>
+        [TestMethod]
+        public void InvalidService_Test()
+        {
+            var invalidValues = new string[]
+            {
+                "Army_",
+                "Navy!",
+                "Air F0rce",
+                "Mari4t4es",
+                "Civ?"
+            };
+
+            foreach (var value in invalidValues)
+            {
+                try
+                {
+                    var userCandidate = new UserCandidate() { Service = value };
+                    Assert.Fail("Exception not thrown on service: " + value);
+                }
+                catch (ArgumentException) { }
+            }
+        }
+
+        /// <summary>
+        /// Makes sure valid ranks can be correctly set
+        /// </summary>
+        [TestMethod]
+        public void ValidService_Test()
+        {
+            var validValues = new string[]
+            {
+                "Army",
+                "Navy",
+                "Air Force",
+                "Marines",
+                "Coast Guard",
+                "Civ"
+            };
+
+            foreach (var value in validValues)
+            {
+                var userCandidate = new UserCandidate() { Service = value };
+                Assert.AreEqual(value, userCandidate.Service);
+            }
+        }
+
+        /// <summary>
+        /// Make sure whitespace is correctly trimmed from the NatoRankTitle property
+        /// </summary>
+        [TestMethod]
+        public void TrimWhiteSpaceOnService_Test()
+        {
+            var expectedValue = "Air Force";
+            var untrimmedValues = new string[]
+                {
+                    " Air Force",
+                    "Air Force ",
+                    " Air Force ",
+                    "   Air Force  "
+                };
+
+            foreach (var untrimmedValue in untrimmedValues)
+            {
+                var userCandidate = new UserCandidate() { Service = untrimmedValue };
+                Assert.AreEqual(expectedValue, userCandidate.Service);
+            }
+        }
+
+
     }
 }
