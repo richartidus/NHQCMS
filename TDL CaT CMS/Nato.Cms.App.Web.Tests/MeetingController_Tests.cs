@@ -19,35 +19,44 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class MeetingController_Tests
     {
-   
+
         /// <summary>
-        /// Ensure calling New action of controller returns the New view
+        /// Sample group tests can use
         /// </summary>
-        [TestMethod]
-        public void NewActionReturnsNewViewWithAppropriateModel_Test()
+        private Group m_SampleGroup { get; set; }
+
+        /// <summary>
+        /// Sample host nation for use in tests and by the sample repositories
+        /// </summary>
+        private Nation m_sampleHostNation { get; set; }
+
+
+        /// <summary>
+        /// Sample group repository test can utilise
+        /// </summary>
+        private IGroupRepository m_SampleGroupRepository { get; set; }
+
+        /// <summary>
+        /// SAmple nation repository for use in unit tests
+        /// </summary>
+        private INationRepository m_SampleNationRepository { get; set; }
+    
+
+        [TestInitialize]
+        public void InitaliseTests()
         {
+            m_SampleGroup = new Group(1, "TDL CaT");
+            m_sampleHostNation = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
+            
+            PrepareGroupRepository();
+            PrepareNationRepository();
+        }
 
-            var tdlCatGroup = new Group(1,"TDL CaT");
-            var groupRepository = new Mock<IGroupRepository>();
-
-            groupRepository.Setup(r => r.Get(tdlCatGroup.Id))
-                .Returns
-                (
-                   tdlCatGroup
-                );
-
-            var meetingRepository = new Mock<IMeetingRepository>();
-
-            meetingRepository.Setup(r => r.Get(tdlCatGroup))
-                .Returns
-                (
-                    new List<Meeting>()
-                    {
-                        new Meeting(1,DateTime.Parse("14/07/2014"),DateTime.Parse("18/07/2014"),tdlCatGroup),
-                        new Meeting(2,DateTime.Parse("13/10/2014"),DateTime.Parse("17/10/2014"),tdlCatGroup)
-                    }
-                );
-
+        /// <summary>
+        /// Prepares the sample group repository for use in tests
+        /// </summary>
+        private void PrepareNationRepository()
+        {
             var nationRepository = new Mock<INationRepository>();
             nationRepository.Setup(r => r.Get())
                 .Returns
@@ -55,18 +64,55 @@ namespace Nato.Cms.App.Web.Tests
                     new List<Nation>()
                 );
 
+            nationRepository.Setup(repo => repo.Get(1))
+                .Returns(m_sampleHostNation);
 
-
-            var controller = new MeetingController(meetingRepository.Object, nationRepository.Object, groupRepository.Object);           
-            var view = controller.New(tdlCatGroup.Id) as ViewResult;
-            Assert.AreEqual("New",view.ViewName);
-
-            var viewModel = view.Model as MeetingViewModel;
-            Assert.AreEqual(viewModel.GroupId, tdlCatGroup.Id);
-            Assert.AreEqual(viewModel.Number, 3);
+            m_SampleNationRepository = nationRepository.Object;
         }
 
-      
+        /// <summary>
+        /// Prepares group repository for use in test
+        /// </summary>
+        private void PrepareGroupRepository()
+        {
+            var groupRepository = new Mock<IGroupRepository>();
+         
+            groupRepository.Setup(r => r.Get(m_SampleGroup.Id))
+                .Returns
+                (
+                    m_SampleGroup
+                );
+
+            m_SampleGroupRepository = groupRepository.Object;
+        }
+
+        /// <summary>
+        /// Ensure calling New action of controller returns the New view
+        /// </summary>
+        [TestMethod]
+        public void NewActionReturnsNewViewWithAppropriateModel_Test()
+        {
+
+            var meetingRepository = new Mock<IMeetingRepository>();
+
+            meetingRepository.Setup(r => r.Get(m_SampleGroup))
+                .Returns
+                (
+                    new List<Meeting>()
+                    {
+                        new Meeting(1,DateTime.Parse("14/07/2014"),DateTime.Parse("18/07/2014"),m_SampleGroup),
+                        new Meeting(2,DateTime.Parse("13/10/2014"),DateTime.Parse("17/10/2014"),m_SampleGroup)
+                    }
+                );
+
+            var controller = new MeetingController(meetingRepository.Object, m_SampleNationRepository, m_SampleGroupRepository);
+            var view = controller.New(m_SampleGroup.Id) as ViewResult;
+            Assert.AreEqual("New", view.ViewName);
+
+            var viewModel = view.Model as MeetingViewModel;
+            Assert.AreEqual(viewModel.GroupId, m_SampleGroup.Id);
+            Assert.AreEqual(viewModel.Number, 3);
+        }
 
         /// <summary>
         /// Ensure that the new meeting view model is saved to the repository 
@@ -75,26 +121,14 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionModelSupplied_Test()
         {
 
-            int callCount = 0;            
+            int callCount = 0;
             var mockMeetingRepo = new Mock<IMeetingRepository>();
 
-            var tdlCatGroup = new Group(1,"TDL CaT"){};
-            var hostNation = new Nation("United Kingdom",1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
+            mockMeetingRepo.Setup(repo => repo.Save(It.IsAny<Meeting>())).Callback<Meeting>
+                (n => callCount++);
 
-            mockMeetingRepo.Setup(repo =>repo.Save(It.IsAny<Meeting>())).Callback<Meeting>
-                (n=> callCount++);
-
-              var mockGroupRepo = new Mock<IGroupRepository>();
-              mockGroupRepo.Setup(r => r.Get(1))
-                  .Returns(tdlCatGroup);
-
-              var nationRepo = new Mock<INationRepository>();
-
-              nationRepo.Setup(repo => repo.Get(1))
-                  .Returns(hostNation);
-
-            var viewModel = new MeetingViewModel() { GroupId = tdlCatGroup.Id,Start = DateTime.Parse("13/10/2014"), End =DateTime.Parse("17/10/2014") };
-            var controller = new MeetingController(mockMeetingRepo.Object, nationRepo.Object, mockGroupRepo.Object);
+            var viewModel = new MeetingViewModel() { GroupId = m_SampleGroup.Id, Start = DateTime.Parse("13/10/2014"), End = DateTime.Parse("17/10/2014") };
+            var controller = new MeetingController(mockMeetingRepo.Object, m_SampleNationRepository, m_SampleGroupRepository);
 
             var returnedAction = controller.New(viewModel);
 
@@ -111,24 +145,18 @@ namespace Nato.Cms.App.Web.Tests
 
             var saveCallCount = 0;
             var mockMeetingRepository = new Mock<IMeetingRepository>();
-            
+
             mockMeetingRepository.Setup(r => r.Save(It.IsAny<Meeting>()))
                 .Callback<Meeting>(n => saveCallCount++);
 
-            var mockNationRepository = new Mock<INationRepository>();
-            mockNationRepository.Setup(repo => repo.Get())
-                .Returns(new List<Nation>());
-
-
-          
             var viewModel = new MeetingViewModel() { };
-            var controller = new MeetingController(mockMeetingRepository.Object, mockNationRepository.Object, null);
+            var controller = new MeetingController(mockMeetingRepository.Object, m_SampleNationRepository, null);
+            
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
-            Assert.AreEqual(actionResult.Model,viewModel);
+            Assert.AreEqual(actionResult.Model, viewModel);
             Assert.AreEqual(0, saveCallCount);
-
 
         }
 
@@ -139,40 +167,26 @@ namespace Nato.Cms.App.Web.Tests
         public void IndexAction_Test()
         {
             var mockMeetingRepo = new Mock<IMeetingRepository>();
-            var tdlCatGroup = new Group(1, "TDL CaT");
-            var hostNation = new Nation("Belgium", 1) { Abbreviation = "BEL", ShortAbbreviation = "BE" };
-
-            mockMeetingRepo.Setup(m => m.Get(tdlCatGroup)).Returns
+    
+            mockMeetingRepo.Setup(m => m.Get(m_SampleGroup)).Returns
                 (
                     new List<Meeting>()
                     {
-                        new Meeting(1,DateTime.Parse("17/10/2011"),DateTime.Parse("20/10/2011"),tdlCatGroup,1){Host=hostNation},
-                        new Meeting(2,DateTime.Parse("06/02/2012"),DateTime.Parse("09/02/2012"),tdlCatGroup,2){Host=hostNation},
-                        new Meeting(3,DateTime.Parse("11/06/2012"),DateTime.Parse("15/06/2012"),tdlCatGroup,3){Host=hostNation},
-                        new Meeting(4,DateTime.Parse("05/11/2012"),DateTime.Parse("09/11/2012"),tdlCatGroup,4){Host=hostNation},
-                        new Meeting(5,DateTime.Parse("18/02/2013"),DateTime.Parse("21/02/2013"),tdlCatGroup,5){Host=hostNation},
-                        new Meeting(6,DateTime.Parse("03/06/2013"),DateTime.Parse("07/06/2013"),tdlCatGroup,6){Host=hostNation},
-                        new Meeting(7,DateTime.Parse("28/10/2013"),DateTime.Parse("31/10/2013"),tdlCatGroup,7){Host=hostNation},
+                        new Meeting(1,DateTime.Parse("17/10/2011"),DateTime.Parse("20/10/2011"),m_SampleGroup,1){Host=m_sampleHostNation},
+                        new Meeting(2,DateTime.Parse("06/02/2012"),DateTime.Parse("09/02/2012"),m_SampleGroup,2){Host=m_sampleHostNation},
+                        new Meeting(3,DateTime.Parse("11/06/2012"),DateTime.Parse("15/06/2012"),m_SampleGroup,3){Host=m_sampleHostNation},
+                        new Meeting(4,DateTime.Parse("05/11/2012"),DateTime.Parse("09/11/2012"),m_SampleGroup,4){Host=m_sampleHostNation},
+                        new Meeting(5,DateTime.Parse("18/02/2013"),DateTime.Parse("21/02/2013"),m_SampleGroup,5){Host=m_sampleHostNation},
+                        new Meeting(6,DateTime.Parse("03/06/2013"),DateTime.Parse("07/06/2013"),m_SampleGroup,6){Host=m_sampleHostNation},
+                        new Meeting(7,DateTime.Parse("28/10/2013"),DateTime.Parse("31/10/2013"),m_SampleGroup,7){Host=m_sampleHostNation},
                     }
                 );
 
-            var mockNationRepo = new Mock<INationRepository>();
-            mockNationRepo.Setup(r => r.Get())
-                .Returns(new List<Nation>());
-
-            var mockGroupRepository = new Mock<IGroupRepository>();
-
-            
-
-            mockGroupRepository.Setup(r => r.Get(1))
-                .Returns(tdlCatGroup);
-
-
-            var controller = new MeetingController(mockMeetingRepo.Object,mockNationRepo.Object,mockGroupRepository.Object);
+            var controller = new MeetingController(mockMeetingRepo.Object, m_SampleNationRepository, m_SampleGroupRepository);
             var view = controller.Index(1) as ViewResult;
             var model = view.Model as MeetingIndexViewModel;
-            
-            Assert.AreEqual(7,model.Meetings.Count());
+
+            Assert.AreEqual(7, model.Meetings.Count());
         }
 
         /// <summary>
@@ -181,10 +195,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdatingMeetingNotExistRequest()
         {
-
             var mockMeetingRepo = new Mock<IMeetingRepository>();
-            mockMeetingRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();         
-            var controller = new MeetingController(mockMeetingRepo.Object,null,null);
+            mockMeetingRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
+            var controller = new MeetingController(mockMeetingRepo.Object, null, null);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
@@ -195,33 +208,19 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateNation_Test()
         {
-            var group = new Group(1, "TDL CaT");
-
-
             var mockMeetingRepo = new Mock<IMeetingRepository>();
             var saveCallCount = 0;
             mockMeetingRepo.Setup(r => r.Save(It.IsAny<Meeting>()))
                 .Callback<Meeting>(n => saveCallCount++);
 
-            var meetingToUpdate = new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), group);
-
-            var host = new Nation("Belgium",1);
-
-            var mockNationRepo = new Mock<INationRepository>();
-            mockNationRepo.Setup(r => r.Get(host.Id)).Returns(host);
-
-            
+            var meetingToUpdate = new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), m_SampleGroup);
 
             mockMeetingRepo.Setup(r => r.Get(meetingToUpdate.Id))
                 .Returns(meetingToUpdate);
 
-            var mockGroupRepository = new Mock<IGroupRepository>();
-            mockGroupRepository.Setup(r => r.Get(group.Id))
-                .Returns(group);
+            var viewModel = new MeetingViewModel() { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain" };
 
-            var viewModel = new MeetingViewModel() { HostId = host.Id, GroupId = group.Id,Start= DateTime.Parse("17/10/2011"), End=DateTime.Parse("20/10/2011"), Location="Spain"};
-
-            var controller = new MeetingController(mockMeetingRepo.Object,mockNationRepo.Object,mockGroupRepository.Object);
+            var controller = new MeetingController(mockMeetingRepo.Object, m_SampleNationRepository,m_SampleGroupRepository);
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
             Assert.AreEqual(saveCallCount, 1);
@@ -235,19 +234,15 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateMeetingModelFailsValidation_Test()
         {
-             var mockMeetingRepo = new Mock<IMeetingRepository>();
+            var mockMeetingRepo = new Mock<IMeetingRepository>();
             var saveCallCount = 0;
-            
-            
+
+
             mockMeetingRepo.Setup(r => r.Save(It.IsAny<Meeting>()))
                 .Callback<Meeting>(n => saveCallCount++);
 
-            var mockNationRepo = new Mock<INationRepository>();
-            mockNationRepo.Setup(r => r.Get())
-                .Returns(new List<Nation>());
-            
             var viewModel = new MeetingViewModel();
-            var controller = new MeetingController(mockMeetingRepo.Object,mockNationRepo.Object,null);
+            var controller = new MeetingController(mockMeetingRepo.Object, m_SampleNationRepository, null);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -265,40 +260,25 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockMeetingRepo = new Mock<IMeetingRepository>();
 
-            var group = new Group(1, "TDL CaT");
-
-            var meetingToUpdate = new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), group);
-
-            var host = new Nation("Belgium", 1);
-
-            var mockNationRepo = new Mock<INationRepository>();
-            mockNationRepo.Setup(r => r.Get(host.Id)).Returns(host);
-
+            var meetingToUpdate = new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), m_SampleGroup);
 
 
             mockMeetingRepo.Setup(r => r.Get(meetingToUpdate.Id))
                 .Returns(meetingToUpdate);
 
-            var mockGroupRepository = new Mock<IGroupRepository>();
-            mockGroupRepository.Setup(r => r.Get(group.Id))
-                .Returns(group);
-
             mockMeetingRepo.Setup(r => r.Save(It.IsAny<Meeting>()))
                 .Throws<Exception>();
 
-            mockNationRepo.Setup(r => r.Get())
-            .Returns(new List<Nation>());
 
+            var viewModel = new MeetingViewModel { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain" };
+            var controller = new MeetingController(mockMeetingRepo.Object, m_SampleNationRepository, null);
 
-            var viewModel = new MeetingViewModel{ HostId = host.Id, GroupId = group.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain" };
-            var controller = new MeetingController(mockMeetingRepo.Object,mockNationRepo.Object,null);
-
-            var actionResult = controller.Update(viewModel)as ViewResult;
+            var actionResult = controller.Update(viewModel) as ViewResult;
 
             Assert.AreEqual(actionResult.Model, viewModel);
 
 
         }
-    
+
     }
 }
