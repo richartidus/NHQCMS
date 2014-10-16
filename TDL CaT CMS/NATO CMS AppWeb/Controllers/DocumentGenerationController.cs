@@ -50,15 +50,16 @@ namespace Nato.Cms.App.Web.Controllers
             _classificationRepository = classificationRepository;
             _releasabilityRepository = releasabilityRepository;
         }
-        
+
         /// <summary>
         /// Action for starting the Document Generation process, collects basic info to aid wih Document Number Generation
         /// </summary>
         /// <param name="docTypeId">get the type of the Document to be generated</param>
         /// <param name="groupId"></param>
+        /// <param name="revision"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult NewDocument(int docTypeId,int groupId)
+        public ActionResult NewDocument(int docTypeId,int groupId, int revision)
         {
             Group group = _groupRepository.Get(groupId);
             List<ConfigurationItem> configItems = _configRepository.Get().Select(ci => ci).ToList();
@@ -70,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
             documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy),r))));
             DocumentType docType = _docTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
-            DocumentFile document = new DocumentFile(meeting.Id,0,0,docTypeId){RevisionNumber = 0};
+            DocumentFile document = new DocumentFile(meeting.Id,0,0,docTypeId,0){RevisionNumber = revision};
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _classificationRepository.Get().Select(c => c).ToList();
             List<Releasability> releasabilities = _releasabilityRepository.Get().Select(r => r).ToList();
@@ -164,9 +165,58 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        [HttpPost]
+        public ActionResult CreateNewRevision(string docName, int docId)
+        {
+            DocumentFile oldRevision = _docFileRepository.Get(docId);
+            Group group = _meetingRepository.Get(oldRevision.MeetingId).Group;
+            Meeting meeting = _meetingRepository.Get(group).First(m =>
+                            (0 <= DateTime.Compare(DateTime.UtcNow, m.Start)) &&
+                            (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+            int newRevision = oldRevision.RevisionNumber + 1;
+            
+            DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId)
+            {
+                RevisionNumber = newRevision,
+                Status = FileStatus.Draft,
+                Location = oldRevision.Location,
+                Name = oldRevision.Name.Substring(0,oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal))+"R"+newRevision+".docx"
+            };
+
+            DocumentGenerationViewModel model = new DocumentGenerationViewModel
+            {
+                Classification = _classificationRepository.Get(oldRevision.ClassificationId),
+                Releasability = _releasabilityRepository.Get(oldRevision.ReleasabilityId),
+                Group = group,
+                Document = newFile,
+                DocType = _docTypeRepository.Get(oldRevision.DocTypeId),
+                Title = oldRevision.Title,
+                Item = _configRepository.Get(oldRevision.ConfigItemId)
+            };
+
+            ActionResult view = Json(Url.Action("Index", "Documents", new { groupId = model.Group.Id }));
+
+            try
+            {
+            Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
+
+            if (DocumentFileGenerator.CreateNewDocument(newFile, model.DocType, metaTags))
+            {
+                _docFileRepository.Save(newFile);
+            }
+            }
+            catch (Exception ex)
+            {
+                view = null;
+                ModelState.AddModelError("", ex.Message);
+            }
+
+            return view;
+        }
+
         private void GenerateDocument(DocumentGenerationViewModel model)
         {
-            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id)
+            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.ConfigNumber)
             {
                 Meeting = _meetingRepository.Get(model.Meeting.Id),
                 Name = model.DocNumber+".docx",
@@ -175,49 +225,57 @@ namespace Nato.Cms.App.Web.Controllers
                 Location = @"C:\Development"
             };
             
-            Dictionary<string,string> metaTags=new Dictionary<string, string>();
-
-            foreach (string tag in model.DocType.ParagraphTags)
-            {
-                string value="";
-                switch (tag)
-                {
-                    case "[Title]":
-                        value = model.Title ?? model.DocType.Title;
-                        break;
-                    case "[Group]":
-                        value = model.Group.DocumentPrefix;
-                        break;
-                    case "[Classification]":
-                        value = model.Classification.Name;
-                        break;
-                    case "[Releasability]":
-                        value = model.Releasability.Name;
-                        break;
-                    case "[GroupId]":
-                        value = model.Group.Id.ToString(CultureInfo.InvariantCulture);
-                        break;
-                    case "[Revisions]":
-                        StringBuilder builder = new StringBuilder();
-                        _docFileRepository.Get()
-                            .Where(df => df.Name.Contains(file.Name.Substring(0,file.Name.LastIndexOf("-", StringComparison.Ordinal))))
-                            .Select(df => df.RevisionNumber).ForEach(df => builder.Append("R" + df));
-                        value = builder.ToString();
-                        break;
-                    case "[ConfigItem]":
-                        value = model.Item.Name;
-                        break;
-                    case "[DocNumber]":
-                        value = model.DocNumber;
-                        break;
-                }
-                metaTags.Add(tag,value);
-            }
+            Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
 
             if (DocumentFileGenerator.CreateNewDocument(file, model.DocType, metaTags))
             {
                 _docFileRepository.Save(file);
             }
+        }
+
+        private Dictionary<string, string> GenerateMetaTags(DocumentGenerationViewModel model, DocumentFile file)
+        {
+            Dictionary<string, string> metaTags = new Dictionary<string, string>();
+
+            foreach (string tag in model.DocType.ParagraphTags)
+            {
+                string value = "";
+                switch (tag)
+                {
+                    case "Title":
+                        value = model.Title ?? model.DocType.Title;
+                        break;
+                    case "Group":
+                        value = model.Group.DocumentPrefix;
+                        break;
+                    case "Classification":
+                        value = model.Classification.Name;
+                        break;
+                    case "Releasability":
+                        value = model.Releasability.Name;
+                        break;
+                    case "GroupId":
+                        value = model.Group.Id.ToString(CultureInfo.InvariantCulture);
+                        break;
+                    case "Revisions":
+                        StringBuilder builder = new StringBuilder();
+                        _docFileRepository.Get()
+                            .Where(
+                                df =>
+                                    df.Name.Contains(file.Name.Substring(0, file.Name.LastIndexOf("-", StringComparison.Ordinal))))
+                            .Select(df => df.RevisionNumber).ForEach(r => builder.Append("R" + r));
+                        value = builder.ToString();
+                        break;
+                    case "ConfigItem":
+                        value = model.Item.Name;
+                        break;
+                    case "DocNumber":
+                        value = model.DocNumber;
+                        break;
+                }
+                metaTags.Add(tag, value);
+            }
+            return metaTags;
         }
     }
 }

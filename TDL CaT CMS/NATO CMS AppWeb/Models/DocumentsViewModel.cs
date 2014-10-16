@@ -6,9 +6,10 @@ namespace Nato.Cms.App.Web.Models
     {
         public string Location { get; set; }
         public string Name { get; set; }
-        public string Revision { get; set; }
+        public int Revision { get; set; }
         public string Group { get; set; }
         public FileStatus Status { get; set; }
         public int DocTypeId { get; set; }
+        public int DocId { get; set; }
     }
 }

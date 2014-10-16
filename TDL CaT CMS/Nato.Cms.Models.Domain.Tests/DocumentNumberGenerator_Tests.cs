@@ -148,7 +148,7 @@ namespace Nato.Cms.Models.Domain.Tests
             List<string> docOrder= new List<string>{"Group","DocType","Year","Number","Meeting","Revision"};
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
             DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP");
-            DocumentFile docFile = new DocumentFile(meeting.Id,1,1) {RevisionNumber = 10};
+            DocumentFile docFile = new DocumentFile(meeting.Id,1,1,1,1) {RevisionNumber = 10};
             DocumentNumberGenerator docGenerator= new DocumentNumberGenerator();
 
             string docNumber = docGenerator.GenerateAgendaDocumentNumber(docOrder, group, docType,Number,meeting,docFile.RevisionNumber);

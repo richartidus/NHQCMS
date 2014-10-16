@@ -19,6 +19,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Location { get; set; }
 
+        public string Title { get; set; }
+
         /// <summary>
         /// Time the file was uploaded
         /// </summary>
@@ -46,6 +48,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public FileStatus Status { get; set; }
 
+        [ForeignKey("ConfigItem")]
+        public int ConfigItemId { get; private set; }
+
         /// <summary>
         /// Type of the document
         /// </summary>
@@ -72,8 +77,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="classificationId"></param>
         /// <param name="releasabiliyId"></param>
         /// <param name="docTypeId"></param>
+        /// <param name="configItemId"></param>
         /// <param name="id">Datastore id of the file</param>
-        public DocumentFile(int meetingId,int classificationId,int releasabiliyId,int docTypeId, int id = default(int)) : base(id)
+        public DocumentFile(int meetingId,int classificationId,int releasabiliyId,int docTypeId,int configItemId, int id = default(int)) : base(id)
         {
             MeetingId = meetingId;
             UploadedTime = DateTime.UtcNow;
@@ -81,6 +87,7 @@ namespace Nato.Cms.Models.Domain
             ReleasabilityId = releasabiliyId;
             ClassificationId = classificationId;
             DocTypeId = docTypeId;
+            ConfigItemId = configItemId;
         }
 
         public virtual Meeting Meeting { get; set; }
@@ -90,5 +97,7 @@ namespace Nato.Cms.Models.Domain
         public virtual Releasability Releasability { get; set; }
 
         public virtual DocumentType DocType { get; set; }
+
+        public virtual ConfigurationItem ConfigItem { get; set; }
     }
 }

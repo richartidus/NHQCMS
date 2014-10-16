@@ -24,8 +24,33 @@
             <td>@Html.ActionLink("Open Document","Index",new{url=string.Format("{0}/{1}",doc.Location,doc.Name)})</td>
             @if (doc.Status == FileStatus.Accepted)
             {
-                <td>@Html.ActionLink("Create New Revision","NewDocument","DocumentGeneration",new{docTypeId=doc.DocTypeId,groupId=Model.First().Group},null)</td>
+                <td><input class="btn btn-danger submit" value="Create New Revision"/><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
             }
         </tr>
     }
 </table>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('.submit').click(function() {
+            var doc = $(this).siblings('span.hidden');
+            var postData = {
+                docName: doc.text(),
+                docId: $(doc).attr('id')
+            }
+            $.ajax({
+                url: '@Url.Action("CreateNewRevision", "DocumentGeneration")',
+                type: "POST",
+                datatype: 'json',
+                data: postData,
+                success: function(returnData) {
+                    if (returnData != null || !$.isEmptyObject(returnData)) {
+                        window.location.href = returnData;
+                    } else {
+                        alert("the document was not created successfully");
+                    }
+                }
+            });
+        });
+    });
+</script>

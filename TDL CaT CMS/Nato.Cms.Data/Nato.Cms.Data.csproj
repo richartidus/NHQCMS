@@ -126,6 +126,14 @@
     <Compile Include="Migrations\201410151622402_AddDocTypeToDocumentFile.Designer.cs">
       <DependentUpon>201410151622402_AddDocTypeToDocumentFile.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410160924318_AddDocumentTitleToDocumentFileTable.cs" />
+    <Compile Include="Migrations\201410160924318_AddDocumentTitleToDocumentFileTable.Designer.cs">
+      <DependentUpon>201410160924318_AddDocumentTitleToDocumentFileTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.cs" />
+    <Compile Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.Designer.cs">
+      <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
@@ -226,6 +234,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410151622402_AddDocTypeToDocumentFile.resx">
       <DependentUpon>201410151622402_AddDocTypeToDocumentFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410160924318_AddDocumentTitleToDocumentFileTable.resx">
+      <DependentUpon>201410160924318_AddDocumentTitleToDocumentFileTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.resx">
+      <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
