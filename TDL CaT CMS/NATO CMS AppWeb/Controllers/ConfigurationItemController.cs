@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
             return view;
         }
@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
 
             return view;
