@@ -40,3 +40,12 @@ input[type="checkbox"].input-validation-error {
 .validation-summary-valid {
     display: none;
 }
+
+.row-fluid {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.container > * {
+    float: left;
+}

@@ -5,12 +5,14 @@
 }
 
 <h2>@ViewBag.Title</h2>
-<p>
-    @Html.ActionLink("New...", "New",new {id=Model.GroupId})
-</p>
-<div>
-    @{Html.RenderPartial("_MeetingList", Model.Meetings);}
+<div class="row-fluid">
+    <p>
+        @Html.ActionLink("New...", "New", new { id = Model.GroupId })
+    </p>
+    <div>
+        @{Html.RenderPartial("_MeetingList", Model.Meetings);}
+    </div>
+    <p>
+        @Html.ActionLink("Back to Group", "Manage", "Group", new { id = Model.GroupId }, null)
+    </p>
 </div>
-<p>
-    @Html.ActionLink("Back to Group", "Manage", "Group", new { id = Model.GroupId }, null)
-</p>

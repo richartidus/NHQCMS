@@ -10,9 +10,11 @@
 </head>
 <body>
      @{Html.RenderAction("NavBar", "NavBar", null);}
-    <div class="container body-content">
+    <div class="container body-content container-fluid">
         @RenderBody()
-        <hr />
+        <div class="row-fluid">
+            <hr />
+        </div>
         <footer>
             <p>NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version</p>
         </footer>

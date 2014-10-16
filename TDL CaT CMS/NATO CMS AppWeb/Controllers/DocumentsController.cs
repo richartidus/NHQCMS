@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
@@ -17,7 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         public ActionResult Index(int groupId)
         {
-            var documents = _docFileRepository.Get().Where(df => df.Meeting.GroupId == groupId).OrderBy(df=>df.Id).Select(ConvertToViewModel);
+            List<DocumentsViewModel> documents = _docFileRepository.Get().Where(df => df.Meeting.GroupId == groupId).OrderBy(df=>df.Id).Select(ConvertToViewModel).ToList();
             documents.First().Group =_docFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
                     .Select(df => df.Meeting.Group.Name).First();
 

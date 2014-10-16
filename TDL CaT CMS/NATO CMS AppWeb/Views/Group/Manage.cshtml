@@ -6,16 +6,16 @@
 }
 
 <h2>@ViewBag.Title</h2>
-
-<ul>
-    <li>@Html.ActionLink("Configuration Items","Index","ConfigurationItem",new{id=Model.Id},null)</li>
-    <li>@Html.ActionLink("Meetings","Index","Meeting",new{id=Model.Id},null)</li>
-    <li>@Html.ActionLink("Existing Documents","Index","Documents",new{groupId=Model.Id},null)</li>
-    @{
-        foreach (DocumentType docType in Model.DocumentTypes)
-        {
-            <li>@Html.ActionLink(string.Format("New {0}",docType.Title), "NewDocument", "DocumentGeneration", new { docTypeId = docType.Id, groupId = Model.Id,revision=0},null)</li>
+<div class="row-fluid">
+    <ul>
+        <li>@Html.ActionLink("Configuration Items", "Index", "ConfigurationItem", new { id = Model.Id }, null)</li>
+        <li>@Html.ActionLink("Meetings", "Index", "Meeting", new { id = Model.Id }, null)</li>
+        <li>@Html.ActionLink("Existing Documents", "Index", "Documents", new { groupId = Model.Id }, null)</li>
+        @{
+            foreach (DocumentType docType in Model.DocumentTypes)
+            {
+                <li>@Html.ActionLink(string.Format("New {0}", docType.Title), "NewDocument", "DocumentGeneration", new { docTypeId = docType.Id, groupId = Model.Id, revision = 0 }, null)</li>
+            }
         }
-    }
-</ul>
-
+    </ul>
+</div>

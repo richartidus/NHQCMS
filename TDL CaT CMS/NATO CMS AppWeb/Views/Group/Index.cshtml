@@ -5,39 +5,40 @@
 }
 
 <h2>@ViewBag.Title</h2>
-
-<p>
-    @Html.ActionLink("Create New", "New")
-</p>
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Name)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.ParentName)
-        </th>
-        <th>@Html.DisplayNameFor(model => model.DocumentPrefix)</th>
-        <th>@Html.DisplayNameFor(model => model.GroupType)</th>
-        <th style="width: 125px;"></th>
-    </tr>
-
-    @foreach (var item in Model)
-    {
+<div class="row-fluid">
+    <p>
+        @Html.ActionLink("Create New", "New")
+    </p>
+    <table class="table">
         <tr>
-            <td>
-                @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-
-            </td>
-            <td>
-                @Html.DisplayName(item.ParentName)
-            </td>
-            <td>@Html.DisplayName(item.DocumentPrefix)</td>
-            <td>@Html.DisplayFor(m => item.GroupType)</td>
-            <td>
-                <a href="@Html.Raw(item.SharePointUrl)" class="btn btn-default btn-sm" role="button"><span class="glyphicon glyphicon-globe"></span> SharePoint</a>
-            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ParentName)
+            </th>
+            <th>@Html.DisplayNameFor(model => model.DocumentPrefix)</th>
+            <th>@Html.DisplayNameFor(model => model.GroupType)</th>
+            <th style="width: 125px;"></th>
         </tr>
-    }
 
-</table>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+
+                </td>
+                <td>
+                    @Html.DisplayName(item.ParentName)
+                </td>
+                <td>@Html.DisplayName(item.DocumentPrefix)</td>
+                <td>@Html.DisplayFor(m => item.GroupType)</td>
+                <td>
+                    <a href="@Html.Raw(item.SharePointUrl)" class="btn btn-default btn-sm" role="button"><span class="glyphicon glyphicon-globe"></span> SharePoint</a>
+                </td>
+            </tr>
+        }
+
+    </table>
+</div>

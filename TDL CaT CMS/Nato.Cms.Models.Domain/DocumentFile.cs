@@ -48,7 +48,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public FileStatus Status { get; set; }
 
-        [ForeignKey("ConfigItem")]
         public int ConfigItemId { get; private set; }
 
         /// <summary>
@@ -97,7 +96,5 @@ namespace Nato.Cms.Models.Domain
         public virtual Releasability Releasability { get; set; }
 
         public virtual DocumentType DocType { get; set; }
-
-        public virtual ConfigurationItem ConfigItem { get; set; }
     }
 }
