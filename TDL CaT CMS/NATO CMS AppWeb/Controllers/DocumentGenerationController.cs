@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
@@ -69,7 +68,8 @@ namespace Nato.Cms.App.Web.Controllers
             List<string> docOrdering = _dncoRepository.Get().Where(x => x.DocTypeId==docTypeId).Select(x => x.OrderList).First();
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
-            documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy),r))));
+            documentRelevancies.ForEach(r =>docRelevancies.Add(r,DocumentRelevancyAbbreviations
+                .GetDocumentRelevancyAbbreviations((DocumentRelevancy) Enum.Parse(typeof (DocumentRelevancy), r))));
             DocumentType docType = _docTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
             DocumentFile document = new DocumentFile(meeting.Id,0,0,docTypeId,0){RevisionNumber = revision};
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
@@ -80,7 +80,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (ConfigurationItem configItem in configItems)
                 {
-                    configNumbers.Add(configItem.Id,_docFileRepository.Get().Select(df => df).Count(df => df.Meeting.Group.ConfigurationItems.Contains(configItem))+1);
+                    configNumbers.Add(configItem.Id,_docFileRepository.Get()
+                            .Where(df => df.RevisionNumber == 0).Select(df => df)
+                            .Count(df => df.Meeting.Group.ConfigurationItems.Contains(configItem)) + 1);
                 }
             }
 
@@ -145,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CreateDocumentFile(string docNumber)
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            model.DocNumber = Regex.Replace(docNumber, @"\s+", "");
+            model.DocNumber = GenerateDocumentNumber(model);
             
             ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
 
@@ -180,7 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
                 RevisionNumber = newRevision,
                 Status = FileStatus.Draft,
                 Location = oldRevision.Location,
-                Name = oldRevision.Name.Substring(0,oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal))+"R"+newRevision+".docx"
+                Name = oldRevision.Name.Substring(0,oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal))+"-R"+newRevision+".docx"
             };
 
             DocumentGenerationViewModel model = new DocumentGenerationViewModel
@@ -191,9 +193,14 @@ namespace Nato.Cms.App.Web.Controllers
                 Document = newFile,
                 DocType = _docTypeRepository.Get(oldRevision.DocTypeId),
                 Title = oldRevision.Title,
-                Item = _configRepository.Get(oldRevision.ConfigItemId)
+                Item = _configRepository.Get(oldRevision.ConfigItemId),
+                Dnco =_dncoRepository.Get().Where(dnco => dnco.DocTypeId == oldRevision.DocTypeId)
+                        .Select(dnco => dnco.OrderList).First(),
+                Meeting = oldRevision.Meeting,
+                ConfigNumber =_docFileRepository.Get().Where(df => df.Id < oldRevision.Id && df.RevisionNumber==0)
+                        .Select(df => df).Count(df =>df.Meeting.Group.ConfigurationItems.Contains(_configRepository.Get(oldRevision.ConfigItemId))),
             };
-
+            model.DocNumber = GenerateDocumentNumber(model);
             ActionResult view = Json(Url.Action("Index", "Documents", new { groupId = model.Group.Id }));
 
             try
@@ -277,5 +284,43 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return metaTags;
         }
+
+        private string GenerateDocumentNumber(DocumentGenerationViewModel model)
+        {
+            Dictionary<string,string> components = new Dictionary<string, string>();
+
+            foreach (string component in model.Dnco)
+            {
+                switch (component)
+                {
+                    case"Group":
+                        components.Add(component,model.Group.DocumentPrefix);
+                        break;
+                    case"Nation":
+                        components.Add(component,"Nation");
+                        break;
+                    case"Meeting":
+                        components.Add(component,model.Meeting.Number.ToString(CultureInfo.InvariantCulture));
+                        break;
+                    case "Revision":
+                        components.Add(component,model.Document.RevisionNumber.ToString(CultureInfo.InvariantCulture));
+                        break;
+                    case "ConfigurationItem":
+                        components.Add(component,model.Item.Abbreviation);
+                        break;
+                    case "Number":
+                        components.Add(component,model.ConfigNumber.ToString(CultureInfo.InvariantCulture));
+                        break;
+                    case "Title":
+                        components.Add(component,model.Title);
+                        break;
+                    case "Relevancy":
+                        components.Add(component,model.DocRelevancy);
+                        break;
+                }
+            }
+            return DocumentNumberGenerator.BuildDocNumberString(model.Dnco,components);
+        }
+
     }
 }
