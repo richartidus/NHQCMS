@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Tests for the UserCandidate model
     /// </summary>
     [TestClass]
-    public class UserCandidate_Tests
+    public class UserRegistration_Tests
     {
         /// <summary>
         /// Makes sure invalid first names throw exceptions
@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 try
                 {
-                    var userCandidate = new UserCandidate() { FirstName = name };
+                    var userCandidate = new UserRegistration() { FirstName = name };
                     Assert.Fail("Exception not thrown on name: " + name);
                 }
                 catch (ArgumentException) { }
@@ -60,7 +60,7 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 try
                 {
-                    var userCandidate = new UserCandidate() { LastName = name };
+                    var userCandidate = new UserRegistration() { LastName = name };
                     Assert.Fail("Exception not thrown on name: " + name);
                 }
                 catch (ArgumentException) { }
@@ -83,7 +83,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var name in validNames)
             {
-                var userCandidate = new UserCandidate() { FirstName = name };
+                var userCandidate = new UserRegistration() { FirstName = name };
                 Assert.AreEqual(name, userCandidate.FirstName);
             }
         }
@@ -104,7 +104,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var name in validNames)
             {
-                var userCandidate = new UserCandidate() { LastName = name };
+                var userCandidate = new UserRegistration() { LastName = name };
                 Assert.AreEqual(name, userCandidate.LastName);
             }
         }
@@ -126,7 +126,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var userCandidate = new UserCandidate(){ FirstName = untrimmedValue };
+                var userCandidate = new UserRegistration(){ FirstName = untrimmedValue };
                 Assert.AreEqual(expectedValue, userCandidate.FirstName);
             }
         }
@@ -148,7 +148,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var userCandidate = new UserCandidate() { LastName = untrimmedValue };
+                var userCandidate = new UserRegistration() { LastName = untrimmedValue };
                 Assert.AreEqual(expectedValue, userCandidate.LastName);
             }
         }
@@ -172,7 +172,7 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 try
                 {
-                    var userCandidate = new UserCandidate() { NatoRankTitle = value };
+                    var userCandidate = new UserRegistration() { NatoRankTitle = value };
                     Assert.Fail("Exception not thrown on rank: " + value);
                 }
                 catch (ArgumentException) { }
@@ -199,7 +199,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var value in validValues)
             {
-                var userCandidate = new UserCandidate() { NatoRankTitle = value };
+                var userCandidate = new UserRegistration() { NatoRankTitle = value };
                 Assert.AreEqual(value, userCandidate.NatoRankTitle);
             }
         }
@@ -221,7 +221,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var userCandidate = new UserCandidate() { NatoRankTitle = untrimmedValue };
+                var userCandidate = new UserRegistration() { NatoRankTitle = untrimmedValue };
                 Assert.AreEqual(expectedValue, userCandidate.NatoRankTitle);
             }
         }
@@ -245,7 +245,7 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 try
                 {
-                    var userCandidate = new UserCandidate() { Service = value };
+                    var userCandidate = new UserRegistration() { Service = value };
                     Assert.Fail("Exception not thrown on service: " + value);
                 }
                 catch (ArgumentException) { }
@@ -270,7 +270,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var value in validValues)
             {
-                var userCandidate = new UserCandidate() { Service = value };
+                var userCandidate = new UserRegistration() { Service = value };
                 Assert.AreEqual(value, userCandidate.Service);
             }
         }
@@ -292,7 +292,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var userCandidate = new UserCandidate() { Service = untrimmedValue };
+                var userCandidate = new UserRegistration() { Service = untrimmedValue };
                 Assert.AreEqual(expectedValue, userCandidate.Service);
             }
         }

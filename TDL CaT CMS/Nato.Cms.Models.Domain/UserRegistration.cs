@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a new user who is requesting access to the system
     /// </summary>
-    class UserCandidate : DataStoreEntityBase<UserCandidate, int>
+    public class UserRegistration : DataStoreEntityBase<UserRegistration, int>
     {
         /// <summary>
         /// Member variable for <see cref="FirstName"/> property

@@ -5,13 +5,16 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.App.Web.Models.Account;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class AccountController : Controller
     {
-        //
-        // GET: /Account/LogOn
+        /// <summary>
+        /// Get log on page
+        /// </summary>
+        /// <returns>A log on view.</returns>
         [AllowAnonymous]
         public ActionResult LogOn()
         {
@@ -20,8 +23,12 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
-        //
-        // POST: /Account/LogOn
+        /// <summary>
+        /// Process a log on request
+        /// </summary>
+        /// <param name="model">The user details to authenticate with</param>
+        /// <param name="returnUrl">The address to redirect to on success</param>
+        /// <returns>Log on form on error, redirect otherwise</returns>
         [AllowAnonymous]
         [HttpPost]
         public ActionResult LogOn(LogOnViewModel model, string returnUrl)
@@ -44,14 +51,27 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
-        //
-        // POST: /Account/LogOff
+        /// <summary>
+        /// Log a user off
+        /// </summary>
+        /// <returns>Redirect to log on page.</returns>
         [HttpPost]
         public ActionResult LogOff()
         {
             FormsAuthentication.SignOut();
 
             return RedirectToAction("Index", "Home");
+        }
+
+        /// <summary>
+        /// Get the registration form for a new user.
+        /// </summary>
+        /// <returns>View containing registration form.</returns>
+        [AllowAnonymous]
+        public ActionResult Register()
+        {
+            var model = new UserRegistration();
+            return View(model);
         }
     }
 }
