@@ -5,22 +5,36 @@
 
     ViewBag.ReturnUrl = Request["ReturnUrl"];
 }
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Test</title>
-    </head>
-    <body>
-        <h2>@ViewBag.Title</h2>
-        @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post))
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/bootstrap.css")
+    @Styles.Render("~/Content/signin.css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+
+<body>
+    <div class="container">        
+        @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-signin" }))
         {
+            <h2 class="form-signin-heading">@ViewBag.Title</h2>
+            
             @Html.AntiForgeryToken()
-            @Html.ValidationSummary(true)<br />
-            @Html.TextBoxFor(m => m.UserName, new { placeholder = Html.DisplayNameFor(m => m.UserName) })<br />
-            @Html.PasswordFor(m => m.Password, new { placeholder = Html.DisplayNameFor(m => m.Password) })<br />
-            @Html.CheckBoxFor(m => m.RememberMe)
-            @Html.DisplayNameFor(m => m.RememberMe)<br />
-            <button type="submit">Log On</button>
+            @Html.ValidationSummary(true)
+            
+            @Html.TextBoxFor(m => m.UserName, new { placeholder = Html.DisplayNameFor(m => m.UserName), @class = "form-control", autofocus = "autofocus" })
+            @Html.PasswordFor(m => m.Password, new { placeholder = Html.DisplayNameFor(m => m.Password), @class = "form-control" })
+            
+            <label class="checkbox">
+                @Html.CheckBoxFor(m => m.RememberMe) @Html.DisplayNameFor(m => m.RememberMe)
+            </label>
+            
+            <button class="btn btn-lg btn-primary btn-block" type="submit">Log On</button>
         }
-    </body>
+    </div>
+</body>
 </html>

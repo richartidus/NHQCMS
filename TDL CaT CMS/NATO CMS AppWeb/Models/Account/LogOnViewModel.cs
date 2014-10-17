@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.Account
     public class LogOnViewModel
     {
         [Required]
-        [Display(Name = "User name")]
+        [Display(Name = "Email Address")]
         public string UserName { get; set; }
 
         [Required]

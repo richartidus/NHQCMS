@@ -9,15 +9,6 @@
 </head>
 <body>
     @{Html.RenderAction("NavBar", "NavBar", null);}
-    
-    @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logOffForm" }))
-    {
-        @Html.AntiForgeryToken()
-    }
-    
-    @User.Identity.Name
-    
-    <a href="javascript:$('#logOffForm').submit()">Log Off</a>
 
     <div class="container body-content">
         @RenderBody()
