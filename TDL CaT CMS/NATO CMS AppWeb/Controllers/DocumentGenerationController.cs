@@ -62,9 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             Group group = _groupRepository.Get(groupId);
             List<ConfigurationItem> configItems = _configRepository.Get().Select(ci => ci).ToList();
-            Meeting meeting =_meetingRepository.Get(group).First(m =>
-                            (0 <= DateTime.Compare(DateTime.UtcNow, m.Start)) &&
-                            (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+            Meeting meeting =_meetingRepository.Get(group).First(m =>(0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
             List<string> docOrdering = _dncoRepository.Get().Where(x => x.DocTypeId==docTypeId).Select(x => x.OrderList).First();
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
@@ -303,7 +301,7 @@ namespace Nato.Cms.App.Web.Controllers
                         components.Add(component,model.Meeting.Number.ToString(CultureInfo.InvariantCulture));
                         break;
                     case "Revision":
-                        components.Add(component,model.Document.RevisionNumber.ToString(CultureInfo.InvariantCulture));
+                        components.Add(component,"R"+model.Document.RevisionNumber);
                         break;
                     case "ConfigurationItem":
                         components.Add(component,model.Item.Abbreviation);
