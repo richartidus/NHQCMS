@@ -283,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
             return metaTags;
         }
 
-        private string GenerateDocumentNumber(DocumentGenerationViewModel model)
+        private static string GenerateDocumentNumber(DocumentGenerationViewModel model)
         {
             Dictionary<string,string> components = new Dictionary<string, string>();
 
@@ -298,7 +298,7 @@ namespace Nato.Cms.App.Web.Controllers
                         components.Add(component,"Nation");
                         break;
                     case"Meeting":
-                        components.Add(component,model.Meeting.Number.ToString(CultureInfo.InvariantCulture));
+                        components.Add(component,"M"+model.Meeting.Number);
                         break;
                     case "Revision":
                         components.Add(component,"R"+model.Document.RevisionNumber);

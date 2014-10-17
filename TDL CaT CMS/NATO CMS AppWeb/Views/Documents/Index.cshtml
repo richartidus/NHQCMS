@@ -45,13 +45,16 @@
                 datatype: 'json',
                 data: postData,
                 success: function(returnData) {
-                    if (returnData != null || !$.isEmptyObject(returnData)) {
+                    if (returnData != null && !$.isEmptyObject(returnData)) {
                         window.location.href = returnData;
                     } else {
                         alert("the document was not created successfully");
                     }
+                },
+                failure: function() {
+                    alert("the document was not created successfully");
                 }
-            });
+        });
         });
     });
 </script>
