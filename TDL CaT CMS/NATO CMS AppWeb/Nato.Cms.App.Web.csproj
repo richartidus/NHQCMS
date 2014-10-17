@@ -182,6 +182,7 @@
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\UserRegistrationViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
