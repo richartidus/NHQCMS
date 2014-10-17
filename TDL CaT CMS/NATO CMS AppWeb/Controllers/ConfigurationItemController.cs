@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for configuration items
     /// </summary>
-    public class ConfigurationItemController : Controller
+    public class ConfigurationItemController : StandardMvcControllerBase<IConfigurationItemRepository,ConfigurationItemViewModel,ConfigurationItem,int>
     {
 
         /// <summary>
@@ -29,17 +29,13 @@ namespace Nato.Cms.App.Web.Controllers
         private INationRepository m_NationRepository = default(INationRepository);
 
         /// <summary>
-        /// Configuration item respository
-        /// </summary>
-        private IConfigurationItemRepository m_ConfigurationItemRepository = default(IConfigurationItemRepository);
-
-        /// <summary>
         /// Constructor
         /// </summary>
+        /// <param name="configurationItemRepository">Configuration item repository</param>
         /// <param name="groupRepository">Group repository this group will use</param>
-        public ConfigurationItemController(IConfigurationItemRepository configurationItemRepository, IGroupRepository groupRepository, INationRepository nationRepository)
-        {
-            this.m_ConfigurationItemRepository = configurationItemRepository;
+        /// <param name="nationRepository">Nation repository</param>
+        public ConfigurationItemController(IConfigurationItemRepository configurationItemRepository, IGroupRepository groupRepository, INationRepository nationRepository):base(configurationItemRepository)
+        {       
             this.m_GroupRepository = groupRepository;
             this.m_NationRepository = nationRepository;
         }
@@ -63,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
             return view;
         }
@@ -81,98 +77,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Adds the supplied model to the database
-        /// </summary>
-        /// <param name="model">view model to create configuration item from</param>
-        /// <returns></returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]ConfigurationItemViewModel model)
-        {
-            ActionResult view = View("New", model);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var configurationItem = ConvertToDomainModel(model);
-                    m_ConfigurationItemRepository.Save(configurationItem);
-                    view = RedirectToAction("Index", new { id = configurationItem.Group.Id });
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    AddAvailableCustodiansToViewBag();
-                }
-            }
-            else
-            {
-                AddAvailableCustodiansToViewBag();
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// Returns a view to update a configuration item with
-        /// </summary>
-        /// <param name="groupId">Id of the group this belongs this</param>
-        /// <param name="id">Configuration item id</param>
-        /// <returns></returns>
-        [HttpGet]
-        public ActionResult Update(int id)
-        {
-            ActionResult view = default(ActionResult);
-            AddAvailableCustodiansToViewBag();
-            try
-            {
-                var configurationItem = m_ConfigurationItemRepository.Get(id);
-                var viewModel = ConvertToViewModel(configurationItem);
-                view = View("Update", viewModel);
-
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// Updates the supplied configuration item in the database
-        /// </summary>
-        /// <param name="model">Model to update</param>
-        /// <returns></returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Update(ConfigurationItemViewModel model)
-        {
-            ActionResult view = View("Update", model);
-
-            if (ModelState.IsValid)
-            {
-                var configurationItem = ConvertToDomainModel(model);
-                try
-                {
-                    m_ConfigurationItemRepository.Save(configurationItem);
-                    view = RedirectToAction("Index", new { id = model.GroupId });
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    AddAvailableCustodiansToViewBag();
-                }
-            }
-            else
-            {
-                AddAvailableCustodiansToViewBag();
-            }
-
-            return view;
-        }
-
-        /// <summary>
         /// Adds custodians to the view bag
         /// </summary>
         private void AddAvailableCustodiansToViewBag()
@@ -186,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to convert</param>
         /// <returns>Converted Model</returns>
-        private ConfigurationItem ConvertToDomainModel(ConfigurationItemViewModel model)
+        protected override ConfigurationItem ConvertToDomainModel(ConfigurationItemViewModel model)
         {
             var custodian = m_NationRepository.Get(model.CustodianId);
             var domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian);
@@ -199,11 +103,33 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="item">Configuration item to convert</param>
         /// <returns></returns>
-        private ConfigurationItemViewModel ConvertToViewModel(ConfigurationItem item)
+        protected override ConfigurationItemViewModel ConvertToViewModel(ConfigurationItem item)
         {
             var converter = new ConfigurationItemModelConverter();
             return converter.ToViewModel(item);
         }
 
+
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(ConfigurationItemViewModel model)
+        {
+            return RedirectToAction("Index", new { id = model.GroupId });
+        }
+
+        protected override ActionResult PrepareNewView(ConfigurationItemViewModel model)
+        {
+            AddAvailableCustodiansToViewBag();
+            return View(model);
+        }
+
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(ConfigurationItemViewModel model)
+        {
+            return RedirectToAction("Index", new { id = model.GroupId });
+        }
+
+        protected override ActionResult PrepareUpdateView(ConfigurationItemViewModel model)
+        {
+            AddAvailableCustodiansToViewBag();
+            return View(model);
+        }
     }
 }

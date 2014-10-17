@@ -10,6 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Thrown when the proposed heirarchy change would result in a cyclic heirarchy
     /// </summary>
+    [Serializable]
     public class CyclicHeirarchyException:ApplicationException
     {
          /// <summary>
