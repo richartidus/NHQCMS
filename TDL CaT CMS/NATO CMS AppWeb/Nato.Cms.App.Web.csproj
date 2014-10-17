@@ -151,6 +151,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
     <Compile Include="Controllers\ConfigurationItemController.cs" />
     <Compile Include="Controllers\ConfigurationItemEditionController.cs" />
@@ -166,6 +167,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\Account\LogOnViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
     <Compile Include="Models\CommunityViewModel.cs" />
     <Compile Include="Models\ClassificationViewModel.cs" />
@@ -297,6 +299,7 @@
     <Content Include="Views\Meeting\New.cshtml" />
     <Content Include="Views\NavBar\_NavBar.cshtml" />
     <Content Include="Views\Meeting\Update.cshtml" />
+    <Content Include="Views\Account\LogOn.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
