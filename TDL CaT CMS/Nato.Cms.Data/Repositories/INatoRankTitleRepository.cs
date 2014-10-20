@@ -8,7 +8,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Data.Repositories
 {
     /// <summary>
-    /// Additional functionality that group repository must implement over a <see cref="IBasicRepository"/>
+    /// Additional functionality that repository must implement over a <see cref="IBasicRepository"/>
     /// </summary>
     public interface INatoRankTitleRepository : IBasicRepository<NatoRankTitle, int> { }
 }

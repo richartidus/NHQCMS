@@ -40,6 +40,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
             modelBuilder.Configurations.Add(new MeetingModelMap());
             modelBuilder.Configurations.Add(new NatoRankTitleMap());
+            modelBuilder.Configurations.Add(new ServiceMap());
         }
 
         /// <summary>
