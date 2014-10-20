@@ -46,6 +46,7 @@
       <HintPath>..\packages\Moq.4.2.1408.0717\lib\net40\Moq.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.0\lib\net45\System.Web.Helpers.dll</HintPath>
@@ -94,6 +95,7 @@
     <Compile Include="ConfigurationItemEditionModelConverter_Tests.cs" />
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
+    <Compile Include="DocumentGenerationController_Tests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
