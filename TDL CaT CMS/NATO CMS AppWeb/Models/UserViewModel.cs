@@ -7,7 +7,7 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// View model representing a users registration.
     /// </summary>
-    public class UserRegistrationViewModel
+    public class UserViewModel
     {
         /// <summary>
         /// The first name of the user.

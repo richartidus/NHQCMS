@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
         [AllowAnonymous]
         public ActionResult LogOn()
         {
-            LogOnViewModel model = new LogOnViewModel();
+            var model = new LogOnViewModel();
 
             return View(model);
         }
@@ -82,20 +82,20 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        ///// <summary>
-        ///// Get the registration form for a new user.
-        ///// </summary>
-        ///// <returns>View containing registration form.</returns>
-        //[AllowAnonymous]
-        //public ActionResult Register()
-        //{
-        //    var model = new UserRegistrationViewModel();
+        /// <summary>
+        /// Get the registration form for a new user.
+        /// </summary>
+        /// <returns>View containing registration form.</returns>
+        [AllowAnonymous]
+        public ActionResult Register()
+        {
+            var model = new UserViewModel();
 
-        //    model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
-        //    model.Nations = new SelectList(m_nationRepository.Get(), "Id", "Name");
+            model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
+            model.Nations = new SelectList(m_nationRepository.Get(), "Id", "Name");
 
-        //    return View(model);
-        //}
+            return View(model);
+        }
 
         ///// <summary>
         ///// Process a registration submission
