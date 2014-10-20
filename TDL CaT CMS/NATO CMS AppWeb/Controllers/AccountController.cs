@@ -82,38 +82,38 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        /// <summary>
-        /// Get the registration form for a new user.
-        /// </summary>
-        /// <returns>View containing registration form.</returns>
-        [AllowAnonymous]
-        public ActionResult Register()
-        {
-            var model = new UserRegistrationViewModel();
+        ///// <summary>
+        ///// Get the registration form for a new user.
+        ///// </summary>
+        ///// <returns>View containing registration form.</returns>
+        //[AllowAnonymous]
+        //public ActionResult Register()
+        //{
+        //    var model = new UserRegistrationViewModel();
 
-            model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
-            model.Nations = new SelectList(m_nationRepository.Get(), "Id", "Name");
+        //    model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
+        //    model.Nations = new SelectList(m_nationRepository.Get(), "Id", "Name");
 
-            return View(model);
-        }
+        //    return View(model);
+        //}
 
-        /// <summary>
-        /// Process a registration submission
-        /// </summary>
-        /// <param name="model">The registration details to use</param>
-        /// <returns>Registration form on error, redirect to login otherwise</returns>
-        [AllowAnonymous]
-        [HttpPost]
-        public ActionResult Register(UserRegistration model)
-        {
-            if (this.ModelState.IsValid)
-            {
-                return RedirectToAction("Index", "Home");
-            }
+        ///// <summary>
+        ///// Process a registration submission
+        ///// </summary>
+        ///// <param name="model">The registration details to use</param>
+        ///// <returns>Registration form on error, redirect to login otherwise</returns>
+        //[AllowAnonymous]
+        //[HttpPost]
+        //public ActionResult Register(UserRegistration model)
+        //{
+        //    if (this.ModelState.IsValid)
+        //    {
+        //        return RedirectToAction("Index", "Home");
+        //    }
 
-            // If we got this far, something failed, redisplay form
-            this.ModelState.AddModelError("", "Incorrect.");
-            return View(model);
-        }
+        //    // If we got this far, something failed, redisplay form
+        //    this.ModelState.AddModelError("", "Incorrect.");
+        //    return View(model);
+        //}
     }
 }
