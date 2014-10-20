@@ -1,16 +1,21 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Account;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class AccountController : Controller
     {
+        private readonly IGroupRepository m_groupRepository = default(IGroupRepository);
+
+        public AccountController(IGroupRepository groupRepository)
+        {
+            m_groupRepository = groupRepository;
+        }
+
         /// <summary>
         /// Get log on page
         /// </summary>
@@ -70,7 +75,10 @@ namespace Nato.Cms.App.Web.Controllers
         [AllowAnonymous]
         public ActionResult Register()
         {
-            var model = new UserRegistration();
+            var model = new UserRegistrationViewModel();
+
+            model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
+
             return View(model);
         }
 
