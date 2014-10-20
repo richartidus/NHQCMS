@@ -1,0 +1,28 @@
+@model Nato.Cms.App.Web.Models.NatoRankTitleViewModel
+
+@{
+    ViewBag.Title = "New NATO Rank / Title";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <ul>
+            <li>
+                @Html.LabelFor(rank => rank.Name)
+                @Html.TextBoxFor(rank => rank.Name, new { autofocus = "autofocus" })
+                @Html.ValidationMessageFor(rank => rank.Name)
+            </li>
+            <li>
+                <input type="submit" value="Create" formaction="new" />
+                @Html.ActionLink("Cancel", "index")
+            </li>
+        </ul>
+
+        @Html.ValidationSummary(true)
+    }
+</div>
