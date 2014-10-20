@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
@@ -7,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a user in the system
     /// </summary>
-    class User
+    public class User : DataStoreEntityBase<Service, int>
     {
         /// <summary>
         /// Regular expression to validate for Alpha-Num-Spec
@@ -545,9 +546,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The group the user chose when they registered
+        /// The groups the user belongs to
         /// </summary>
-        public virtual Group RegistrationGroup { get; set; }
+        public virtual ICollection<Group> Groups { get; set; }
 
         /// <summary>
         /// The NATO rank (or title) the user has
