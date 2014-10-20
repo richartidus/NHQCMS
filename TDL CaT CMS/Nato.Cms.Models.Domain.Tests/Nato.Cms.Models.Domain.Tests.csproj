@@ -68,6 +68,7 @@
     <Compile Include="TestHelpers.cs" />
     <Compile Include="Releasability_Tests.cs" />
     <Compile Include="ConfigurationItem_Tests.cs" />
+    <Compile Include="NatoRankTitle_Tests.cs" />
     <Compile Include="UserRegistration_Tests.cs" />
   </ItemGroup>
   <ItemGroup>

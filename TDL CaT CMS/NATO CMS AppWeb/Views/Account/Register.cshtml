@@ -33,15 +33,7 @@
                         @Html.ValidationMessageFor(userRegistration => userRegistration.GroupId)
                     </div>
                 </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.FirstName, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control"})
-                        @Html.ValidationMessageFor(model => model.FirstName)
-                    </div>
-                </div>
-
+                
                 <div class="form-group">
                     @Html.LabelFor(model => model.LastName, new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
@@ -50,6 +42,25 @@
                     </div>
                 </div>
 
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FirstName, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control"})
+                        @Html.ValidationMessageFor(model => model.FirstName)
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    @Html.LabelFor(userRegistration => userRegistration.NationId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(userRegistration => userRegistration.NationId, Model.Nations, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(userRegistration => userRegistration.NationId)
+                    </div>
+                </div>
+                
+                
+                
+                
                 <div class="form-group">
                     <div class="col-md-offset-2 col-md-10">
                         @Html.ActionLink("Back", "LogOn", new { controller = "Account" }, new { @class = "btn btn-default" })

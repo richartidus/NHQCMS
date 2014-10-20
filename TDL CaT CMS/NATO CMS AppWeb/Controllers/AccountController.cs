@@ -9,11 +9,25 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class AccountController : Controller
     {
+        /// <summary>
+        /// Repository to work with Group data.
+        /// </summary>
         private readonly IGroupRepository m_groupRepository = default(IGroupRepository);
 
-        public AccountController(IGroupRepository groupRepository)
+        /// <summary>
+        /// Repository to work with Nation data.
+        /// </summary>
+        private readonly INationRepository m_nationRepository = default(INationRepository);
+
+        /// <summary>
+        /// Create a new AccountController and set repository members.
+        /// </summary>
+        /// <param name="groupRepository">Repository to use when working with Group data.</param>
+        /// <param name="nationRepository">Repository to use when working with Nation data.</param>
+        public AccountController(IGroupRepository groupRepository, INationRepository nationRepository)
         {
             m_groupRepository = groupRepository;
+            m_nationRepository = nationRepository;
         }
 
         /// <summary>
@@ -78,6 +92,7 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new UserRegistrationViewModel();
 
             model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
+            model.Nations = new SelectList(m_nationRepository.Get(), "Id", "Name");
 
             return View(model);
         }
