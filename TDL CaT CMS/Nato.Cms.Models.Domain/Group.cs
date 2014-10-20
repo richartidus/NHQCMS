@@ -239,5 +239,9 @@ namespace Nato.Cms.Models.Domain
 
         }
 
+        /// <summary>
+        /// The users that belong to this group
+        /// </summary>
+        public virtual ICollection<User> Users { get; set; }
     }
 }

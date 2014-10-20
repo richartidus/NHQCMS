@@ -1,0 +1,568 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a user in the system
+    /// </summary>
+    public class User : DataStoreEntityBase<Service, int>
+    {
+        /// <summary>
+        /// Regular expression to validate for Alpha-Num-Spec
+        /// </summary>
+        public const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
+
+        /// <summary>
+        /// Regular expression to validate for Alpha-Space
+        /// </summary>
+        public const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
+
+        /// <summary>
+        /// Regular expression to validate for Alpha-Spec
+        /// </summary>
+        public const string VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s\-]+$";
+
+        /// <summary>
+        /// Regular expression to validate for Num-Spec
+        /// </summary>
+        public const string VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[0-9\s\-]+$";
+
+        /// <summary>
+        /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
+        /// </summary>
+        public const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
+
+        /// <summary>
+        /// Regular expression for international phone numbers, using format from:
+        /// https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9781449327453/ch04s03.html
+        /// </summary>
+        public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^\+(?:[0-9] ?){6,14}[0-9]$";
+
+        /// <summary>
+        /// Member variable for <see cref="LastName"/> property
+        /// </summary>
+        private string m_LastName = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="FirstName"/> property
+        /// </summary>
+        private string m_FirstName = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Organisation"/> property
+        /// </summary>
+        private string m_Organisation = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Position"/> property
+        /// </summary>
+        private string m_Position = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Email"/> property
+        /// </summary>
+        private string m_Email = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="AdditionalEmail"/> property
+        /// </summary>
+        private string m_AdditionalEmail = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Phone"/> property
+        /// </summary>
+        private string m_Phone = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="NsnDsn"/> property
+        /// </summary>
+        private string m_NsnDsn = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Fax"/> property
+        /// </summary>
+        private string m_Fax = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="AdditionalAddressInfo"/> property
+        /// </summary>
+        private string m_AdditionalAddressInfo = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Street"/> property
+        /// </summary>
+        private string m_Street = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="HouseNo"/> property
+        /// </summary>
+        private string m_HouseNo = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="City"/> property
+        /// </summary>
+        private string m_City = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="ZipCode"/> property
+        /// </summary>
+        private string m_ZipCode = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="State"/> property
+        /// </summary>
+        private string m_State = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Country"/> property
+        /// </summary>
+        private string m_Country = string.Empty;
+
+        /// <summary>
+        /// The last name of the user
+        /// </summary>
+        public string LastName
+        {
+            get
+            {
+                return m_LastName;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Last Name cannot be empty.");
+                }
+
+                if (!value.All(Char.IsLetter))
+                {
+                    throw new ArgumentException("Last Name contains invalid characters.");
+                }
+
+                m_LastName = value;
+            }
+        }
+
+        /// <summary>
+        /// The first name of the user
+        /// </summary>
+        public string FirstName
+        {
+            get
+            {
+                return m_FirstName;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("First Name cannot be empty.");
+                }
+
+                if (!value.All(Char.IsLetter))
+                {
+                    throw new ArgumentException("First Name contains invalid characters.");
+                }
+
+                m_FirstName = value;
+            }
+        }
+
+        /// <summary>
+        /// The organisation the user belongs to
+        /// </summary>
+        public string Organisation
+        {
+            get
+            {
+                return m_Organisation;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_Organisation = value;
+            }
+        }
+
+        /// <summary>
+        /// The users position or job within their organisation
+        /// </summary>
+        public string Position
+        {
+            get
+            {
+                return m_Position;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_Position = value;
+            }
+        }
+
+        /// <summary>
+        /// The users email address
+        /// </summary>
+        public string Email
+        {
+            get
+            {
+                return m_Email;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_Email = value;
+            }
+        }
+
+        /// <summary>
+        /// The users additional email address
+        /// </summary>
+        public string AdditionalEmail
+        {
+            get
+            {
+                return m_AdditionalEmail;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_AdditionalEmail = value;
+            }
+        }
+
+        /// <summary>
+        /// The users phone number in international format
+        /// </summary>
+        public string Phone
+        {
+            get
+            {
+                return m_Phone;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_Phone = value;
+            }
+        }
+
+        /// <summary>
+        /// The users NSN/DSN number
+        /// </summary>
+        public string NsnDsn
+        {
+            get
+            {
+                return m_NsnDsn;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_NsnDsn = value;
+            }
+        }
+
+        /// <summary>
+        /// The users fax number, in international format
+        /// </summary>
+        public string Fax
+        {
+            get
+            {
+                return m_Fax;
+            }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_Fax = value;
+            }
+        }
+
+        /// <summary>
+        /// Additional information about the users address
+        /// </summary>
+        public string AdditionalAddressInfo
+        {
+            get { return m_AdditionalAddressInfo; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_AdditionalAddressInfo = value;
+            }
+        }
+
+        /// <summary>
+        /// The users street address
+        /// </summary>
+        public string Street
+        {
+            get { return m_Street; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_Street = value;
+            }
+        }
+
+        /// <summary>
+        /// The users house number
+        /// </summary>
+        public string HouseNo
+        {
+            get { return m_HouseNo; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                if (!value.All(Char.IsNumber))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_HouseNo = value;
+            }
+        }
+
+        /// <summary>
+        /// The city the user lives in
+        /// </summary>
+        public string City
+        {
+            get { return m_City; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_City = value;
+            }
+        }
+
+        /// <summary>
+        /// The zip code of the users address
+        /// </summary>
+        public string ZipCode
+        {
+            get { return m_ZipCode; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_ZipCode = value;
+            }
+        }
+
+        /// <summary>
+        /// The state of the users address
+        /// </summary>
+        public string State
+        {
+            get { return m_State; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_State = value;
+            }
+        }
+
+        /// <summary>
+        /// The country the users address is in
+        /// </summary>
+        public string Country
+        {
+            get { return m_Country; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Value cannot be empty.");
+                }
+
+                var regex = new Regex(VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException("Value contains invalid characters.");
+                }
+
+                m_Country = value;
+            }
+        }
+
+        /// <summary>
+        /// The groups the user belongs to
+        /// </summary>
+        public virtual ICollection<Group> Groups { get; set; }
+
+        /// <summary>
+        /// The NATO rank (or title) the user has
+        /// </summary>
+        public virtual NatoRankTitle NatoRankTitle { get; set; }
+
+        /// <summary>
+        /// The users nationality
+        /// </summary>
+        public virtual Nation Nationality { get; set; }
+
+        /// <summary>
+        /// The service the user belongs to
+        /// </summary>
+        public virtual Service Service { get; set; }
+    }
+}

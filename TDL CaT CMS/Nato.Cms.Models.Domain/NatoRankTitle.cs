@@ -34,5 +34,23 @@ namespace Nato.Cms.Models.Domain
                 m_Name = value;
             }
         }
+
+        /// <summary>
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        /// </summary>
+        public NatoRankTitle()
+        {
+
+        }
+        
+        /// <summary>
+        /// Constructor for NatoRankTitle
+        /// </summary>
+        /// <param name="name">Name of rank or title</param>
+        public NatoRankTitle(string name, int id = default(int))
+            : base(id)
+        {
+            Name = name;
+        }
     }
 }

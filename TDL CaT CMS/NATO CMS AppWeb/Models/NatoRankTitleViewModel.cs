@@ -1,0 +1,26 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Web;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Models
+{
+    /// <summary>
+    /// View model for the NatoRankTitle model
+    /// </summary>
+    public class NatoRankTitleViewModel
+    {
+        /// <summary>
+        /// Database ID for the NATO rank / title
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Name of the NATO rank or title
+        /// </summary>
+        [Required]
+        public string Name { get; set; }
+    }
+}

@@ -10,6 +10,7 @@ namespace Nato.Cms.Data
     /// <summary>
     /// Exception thrown when an entity is not found in the db matching selection criteria
     /// </summary>
+    [Serializable]
     public class EntityNotFoundException : ApplicationException
     {
         /// <summary>
