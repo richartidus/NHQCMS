@@ -1,0 +1,25 @@
+@model System.Collections.Generic.IEnumerable<Nato.Cms.Models.Domain.Service>
+
+@{
+    ViewBag.Title = "Service Management";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@Html.ActionLink("New...", "new")
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+    </tr>
+
+    @foreach (var service in Model)
+    {
+        <tr>
+            <td>@Html.ActionLink(service.Name, "Update", "Service", new { service.Id }, null)</td>
+        </tr>
+    }
+
+</table>
