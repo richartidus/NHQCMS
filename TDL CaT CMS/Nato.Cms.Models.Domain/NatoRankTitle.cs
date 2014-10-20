@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
 {
-    class NatoRankTitle : DataStoreEntityBase<NatoRankTitle, int>
+    public class NatoRankTitle : DataStoreEntityBase<NatoRankTitle, int>
     {
         /// <summary>
         /// Member variable for <see cref="Name"/> property
