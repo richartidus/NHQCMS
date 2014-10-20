@@ -12,7 +12,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regular expression to validate for Alpha-Num-Spec
         /// </summary>
-        public const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9\s\-]+$";
+        public const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
+
+        /// <summary>
+        /// Regular expression to validate for Alpha-Space
+        /// </summary>
+        public const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
 
         /// <summary>
         /// Regular expression to validate for Alpha-Spec
@@ -25,11 +30,9 @@ namespace Nato.Cms.Models.Domain
         public const string VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[0-9\s\-]+$";
 
         /// <summary>
-        /// Regular expression for emails, using format from: http://msdn.microsoft.com/en-us/library/01escwtf(v=vs.110).aspx
+        /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
         /// </summary>
-        public const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION =
-            @"^(?("")("".+?(?<!\\)""@)|(([0-9a-z]((\.(?!\.))|[-!#\$%&'\*\+/=\?\^`\{\}\|~\w])*)(?<=[0-9a-z])@))" +
-            @"(?(\[)(\[(\d{1,3}\.){3}\d{1,3}\])|(([0-9a-z][-\w]*[0-9a-z]*\.)+[a-z0-9][\-a-z0-9]{0,22}[a-z0-9]))$";
+        public const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
 
         /// <summary>
         /// Regular expression for international phone numbers, using format from:
@@ -217,7 +220,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Value cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                var regex = new Regex(VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Value contains invalid characters.");
@@ -301,7 +304,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Value cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
+                var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Value contains invalid characters.");
@@ -357,7 +360,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Value cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
+                var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Value contains invalid characters.");
@@ -531,7 +534,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Value cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                var regex = new Regex(VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Value contains invalid characters.");
