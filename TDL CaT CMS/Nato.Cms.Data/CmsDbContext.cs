@@ -1,14 +1,7 @@
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Data.Common;
 using System.Data.Entity;
-using System.Data.Entity.ModelConfiguration.Conventions;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -31,11 +24,10 @@ namespace Nato.Cms.Data
         {
             SetUpDatabaseEntityMaps(modelBuilder);
             SetUpDatabaseConventions(modelBuilder);
-
         }
 
         /// <summary>
-        /// Sets up the 
+        /// Sets up the database entity mappings.
         /// </summary>
         /// <param name="modelBuilder"></param>
         private void SetUpDatabaseEntityMaps(DbModelBuilder modelBuilder)
@@ -51,14 +43,17 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
             modelBuilder.Configurations.Add(new DocumentTypeMap());
             modelBuilder.Configurations.Add(new DocumentFileMap());
+            modelBuilder.Configurations.Add(new NatoRankTitleMap());
+            modelBuilder.Configurations.Add(new ServiceMap());
+            modelBuilder.Configurations.Add(new UserMap());
         }
-        
+
         /// <summary>
         /// Setup the conventions this database will use
         /// </summary>
         /// <param name="modelBuilder">Model builder to modify the conventions for</param>
         private void SetUpDatabaseConventions(DbModelBuilder modelBuilder)
-        {           
+        {
             modelBuilder.Conventions.Add(new DateConvention());
         }
 

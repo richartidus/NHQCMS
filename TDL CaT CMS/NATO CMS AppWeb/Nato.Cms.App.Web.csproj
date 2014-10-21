@@ -165,6 +165,8 @@
     <Compile Include="Controllers\CommunityController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
     <Compile Include="Controllers\NationController.cs" />
+    <Compile Include="Controllers\ServiceController.cs" />
+    <Compile Include="Controllers\NatoRankTitleController.cs" />
     <Compile Include="Controllers\NavBarController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Controllers\StandardMvcControllerBase.cs" />
@@ -186,6 +188,8 @@
     <Compile Include="Models\MeetingIndexViewModel.cs" />
     <Compile Include="Models\MeetingViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
+    <Compile Include="Models\ServiceViewModel.cs" />
+    <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
@@ -198,6 +202,8 @@
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -311,6 +317,12 @@
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
     <Content Include="Views\DocumentGeneration\NewDocument.cshtml" />
     <Content Include="Views\Documents\Index.cshtml" />
+    <Content Include="Views\NatoRankTitle\Index.cshtml" />
+    <Content Include="Views\NatoRankTitle\New.cshtml" />
+    <Content Include="Views\NatoRankTitle\Update.cshtml" />
+    <Content Include="Views\Service\Index.cshtml" />
+    <Content Include="Views\Service\New.cshtml" />
+    <Content Include="Views\Service\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
