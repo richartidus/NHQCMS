@@ -20,14 +20,28 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly INationRepository m_nationRepository = default(INationRepository);
 
         /// <summary>
+        /// Repository to work with NATO Rank/Title data.
+        /// </summary>
+        private readonly INatoRankTitleRepository m_natoRankTitleRepository = default(INatoRankTitleRepository);
+
+        /// <summary>
+        /// Repository to work with service data.
+        /// </summary>
+        private readonly IServiceRepository m_serviceRepository = default(IServiceRepository);
+
+        /// <summary>
         /// Create a new AccountController and set repository members.
         /// </summary>
         /// <param name="groupRepository">Repository to use when working with Group data.</param>
         /// <param name="nationRepository">Repository to use when working with Nation data.</param>
-        public AccountController(IGroupRepository groupRepository, INationRepository nationRepository)
+        /// <param name="natoRankTitleRepository">Repository to use when working with NATO Rank or Title data.</param>
+        /// <param name="serviceRepository">Repository to use when working with Service data.</param>
+        public AccountController(IGroupRepository groupRepository, INationRepository nationRepository, INatoRankTitleRepository natoRankTitleRepository, IServiceRepository serviceRepository)
         {
             m_groupRepository = groupRepository;
             m_nationRepository = nationRepository;
+            m_natoRankTitleRepository = natoRankTitleRepository;
+            m_serviceRepository = serviceRepository;
         }
 
         /// <summary>
@@ -93,6 +107,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
             model.Nations = new SelectList(m_nationRepository.Get(), "Id", "Name");
+            model.Services = new SelectList(m_serviceRepository.Get(), "Id", "Name");
+            model.NatoRankTitles = new SelectList(m_natoRankTitleRepository.Get(), "Id", "Name");
 
             return View(model);
         }

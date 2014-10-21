@@ -10,11 +10,18 @@ namespace Nato.Cms.App.Web.Models
     public class UserViewModel
     {
         /// <summary>
-        /// The first name of the user.
+        /// The ID of the users group.
         /// </summary>
         [Required]
-        [DisplayName("First Name")]
-        public string FirstName { get; set; }
+        [DisplayName("Group")]
+        public int GroupId { get; set; }
+
+        /// <summary>
+        /// The users NATO Rank or Title.
+        /// </summary>
+        [Required]
+        [DisplayName("NATO Rank / Title")]
+        public int NatoRankTitleId { get; set; }
 
         /// <summary>
         /// The last name of the user.
@@ -24,11 +31,11 @@ namespace Nato.Cms.App.Web.Models
         public string LastName { get; set; }
 
         /// <summary>
-        /// The ID of the users group.
+        /// The first name of the user.
         /// </summary>
         [Required]
-        [DisplayName("Group")]
-        public int GroupId { get; set; }
+        [DisplayName("First Name")]
+        public string FirstName { get; set; }
 
         /// <summary>
         /// The ID of the users nationality.
@@ -36,6 +43,13 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DisplayName("Nationality")]
         public int NationId { get; set; }
+
+        /// <summary>
+        /// The ID of the service the user belongs to
+        /// </summary>
+        [Required]
+        [DisplayName("Service")]
+        public int ServiceId { get; set; }
 
         /// <summary>
         /// List of groups for group dropdown.
@@ -46,5 +60,15 @@ namespace Nato.Cms.App.Web.Models
         /// List of nations for nationality dropdown.
         /// </summary>
         public SelectList Nations { get; set; }
+
+        /// <summary>
+        /// List of services for service dropdown.
+        /// </summary>
+        public SelectList Services { get; set; }
+
+        /// <summary>
+        /// List of NATO ranks and titles for Rank/Title dropdown.
+        /// </summary>
+        public SelectList NatoRankTitles { get; set; }
     }
 }

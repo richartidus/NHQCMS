@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.UserRegistrationViewModel
+@model Nato.Cms.App.Web.Models.UserViewModel
 @{
     Layout = null;
     ViewBag.Title = "Register";
@@ -27,13 +27,21 @@
                 @Html.ValidationSummary(true)
                 
                 <div class="form-group">
-                    @Html.LabelFor(userRegistration => userRegistration.GroupId, new { @class = "control-label col-md-2" })
+                    @Html.LabelFor(user => user.GroupId, new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.DropDownListFor(userRegistration => userRegistration.GroupId, Model.Groups, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(userRegistration => userRegistration.GroupId)
+                        @Html.DropDownListFor(user => user.GroupId, Model.Groups, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(user => user.GroupId)
                     </div>
                 </div>
                 
+                <div class="form-group">
+                    @Html.LabelFor(user => user.NatoRankTitle, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(user => user.GroupId, Model.Groups, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(user => user.GroupId)
+                    </div>
+                </div>
+
                 <div class="form-group">
                     @Html.LabelFor(model => model.LastName, new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
@@ -51,10 +59,18 @@
                 </div>
                 
                 <div class="form-group">
-                    @Html.LabelFor(userRegistration => userRegistration.NationId, new { @class = "control-label col-md-2" })
+                    @Html.LabelFor(user => user.NationId, new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.DropDownListFor(userRegistration => userRegistration.NationId, Model.Nations, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(userRegistration => userRegistration.NationId)
+                        @Html.DropDownListFor(user => user.NationId, Model.Nations, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(user => user.NationId)
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    @Html.LabelFor(user => user.ServiceId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(user => user.ServiceId, Model.Services, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(user => user.ServiceId)
                     </div>
                 </div>
                 
