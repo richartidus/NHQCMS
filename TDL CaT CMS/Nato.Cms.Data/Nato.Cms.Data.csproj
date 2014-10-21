@@ -148,6 +148,10 @@
     <Compile Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.Designer.cs">
       <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.cs" />
+    <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.Designer.cs">
+      <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
@@ -272,6 +276,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.resx">
       <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410211403346_ChangeUserHouseNoLength.resx">
+      <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -55,6 +55,7 @@ namespace Nato.Cms.App.Web.Models
         public string Organisation { get; set; }
 
         [Required]
+        [DisplayName("Position / Job Title")]
         public string Position { get; set; }
 
         [Required]
@@ -77,13 +78,14 @@ namespace Nato.Cms.App.Web.Models
         public string Fax { get; set; }
 
         [DisplayName("Additional Address Information")]
+        [DataType(DataType.MultilineText)]
         public string AdditionalAddressInfo { get; set; }
 
         [Required]
         public string Street { get; set; }
 
         [Required]
-        [DisplayName("House Number")]
+        [DisplayName("House Number / Name")]
         public string HouseNo { get; set; }
 
         [Required]
@@ -91,7 +93,7 @@ namespace Nato.Cms.App.Web.Models
 
         [Required]
         [DataType(DataType.PostalCode)]
-        [DisplayName("Zip Code")]
+        [DisplayName("ZIP Code")]
         public string ZipCode { get; set; }
 
         [Required]
