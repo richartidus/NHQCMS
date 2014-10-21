@@ -5,42 +5,43 @@
 }
 
 <h2>@ViewBag.Title</h2>
-
-<p>
-    @Html.ActionLink("New...", "New", new { groupId = ViewBag.GroupId })
-</p>
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Name)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Abbreviation)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.CustodianName)
-        </th>
-    </tr>
-
-    @foreach (var item in Model)
-    {
+<div class="row-fluid">
+    <p>
+        @Html.ActionLink("New...", "New", new { groupId = ViewBag.GroupId })
+    </p>
+    <table class="table">
         <tr>
-            <td>
-                @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Abbreviation)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CustodianName)
-            </td>
-            <td>
-                @Html.ActionLink("Editions", "Index", "ConfigurationItemEdition", new { id = item.Id }, null)
-            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Abbreviation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CustodianName)
+            </th>
         </tr>
-    }
-</table>
 
-<div>
-    @Html.ActionLink("Back to Group Management", "Manage", "Group", new { id = ViewBag.GroupId }, null)
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Abbreviation)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CustodianName)
+                </td>
+                <td>
+                    @Html.ActionLink("Editions", "Index", "ConfigurationItemEdition", new { id = item.Id }, null)
+                </td>
+            </tr>
+        }
+    </table>
+
+    <div>
+        @Html.ActionLink("Back to Group Management", "Manage", "Group", new { id = ViewBag.GroupId }, null)
+    </div>
 </div>

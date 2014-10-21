@@ -5,33 +5,34 @@
 }
 
 <h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @Html.ActionLink("New...", "new")
 
-@Html.ActionLink("New...", "new")
-
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Name)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Abbreviation)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.ShortAbbreviation)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.CommunityName)
-        </th>
-    </tr>
-
-    @foreach (var nation in Model)
-    {
+    <table class="table">
         <tr>
-            <td>@Html.ActionLink(nation.Name, "Update", "Nation", new { nation.Id }, null)</td>
-            <td>@Html.DisplayFor(modelItem => nation.Abbreviation)</td>
-            <td>@Html.DisplayFor(modelItem => nation.ShortAbbreviation)</td>
-            <td>@Html.DisplayFor(modelItem => nation.CommunityName)</td>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Abbreviation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ShortAbbreviation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CommunityName)
+            </th>
         </tr>
-    }
 
-</table>
+        @foreach (var nation in Model)
+        {
+            <tr>
+                <td>@Html.ActionLink(nation.Name, "Update", "Nation", new { nation.Id }, null)</td>
+                <td>@Html.DisplayFor(modelItem => nation.Abbreviation)</td>
+                <td>@Html.DisplayFor(modelItem => nation.ShortAbbreviation)</td>
+                <td>@Html.DisplayFor(modelItem => nation.CommunityName)</td>
+            </tr>
+        }
+
+    </table>
+</div>

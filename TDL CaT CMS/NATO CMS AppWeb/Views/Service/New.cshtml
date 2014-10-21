@@ -5,24 +5,25 @@
 }
 
 <h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <div>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
 
-<div>
-    @using (Html.BeginForm())
-    {
-        @Html.AntiForgeryToken()
+            <ul>
+                <li>
+                    @Html.LabelFor(service => service.Name)
+                    @Html.TextBoxFor(service => service.Name, new { autofocus = "autofocus" })
+                    @Html.ValidationMessageFor(service => service.Name)
+                </li>
+                <li>
+                    <input type="submit" value="Create" formaction="new" />
+                    @Html.ActionLink("Cancel", "index")
+                </li>
+            </ul>
 
-        <ul>
-            <li>
-                @Html.LabelFor(service => service.Name)
-                @Html.TextBoxFor(service => service.Name, new { autofocus = "autofocus" })
-                @Html.ValidationMessageFor(service => service.Name)
-            </li>
-            <li>
-                <input type="submit" value="Create" formaction="new" />
-                @Html.ActionLink("Cancel", "index")
-            </li>
-        </ul>
-
-        @Html.ValidationSummary(true)
-    }
+            @Html.ValidationSummary(true)
+        }
+    </div>
 </div>

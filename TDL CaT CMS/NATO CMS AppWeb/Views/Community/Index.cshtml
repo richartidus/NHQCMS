@@ -5,22 +5,24 @@
 }
 
 <h2>Communities</h2>
+<div class="row-fluid">
+    <p>
+        @Html.ActionLink("New...", "new")
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+        </tr>
 
-<p>
-    @Html.ActionLink("New...", "new")
-</p>
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Name)
-        </th>
-    </tr>
-
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-        </td>
-    </tr>
-}
-</table>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+                </td>
+            </tr>
+        }
+    </table>
+</div>

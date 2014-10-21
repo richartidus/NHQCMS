@@ -1,18 +1,22 @@
+using System.Linq;
 using System.Web.Mvc;
 using System.Web.Security;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Account;
 using Nato.Cms.Data.Repositories;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class AccountController : Controller
     {
+        private readonly IUserRepository _userRepository = default(IUserRepository);
+
         /// <summary>
         /// Create a new AccountController.
         /// </summary>
-        public AccountController(){ }
+        public AccountController(IUserRepository userRepository)
+        {
+            _userRepository = userRepository;
+        }
 
         /// <summary>
         /// Get log on page
@@ -36,21 +40,21 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult LogOn(LogOnViewModel model, string returnUrl)
         {
-            if (this.ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
+            if (ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
             {
                 FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
-                if (this.Url.IsLocalUrl(returnUrl))
+                if (Url.IsLocalUrl(returnUrl))
                 {
+                    int userId =_userRepository.Get().Where(u => u.Email.Equals(model.UserName)).Select(u => u.Id).First();
+                    Session.Add("user",userId);
                     return Redirect(returnUrl);
                 }
-                else
-                {
-                    return RedirectToAction("Index", "Home");
-                }
+
+                return RedirectToAction("Index", "Home");
             }
 
             // If we got this far, something failed, redisplay form
-            this.ModelState.AddModelError("", "Incorrect user name or password.");
+            ModelState.AddModelError("", "Incorrect user name or password.");
             return View(model);
         }
 

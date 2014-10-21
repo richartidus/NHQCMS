@@ -100,6 +100,16 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The type of this group
+        /// </summary>
+        public GroupType GroupType { get; set; }
+
+        /// <summary>
+        /// Prefix that will be used in the generation of document numbers for the group
+        /// </summary>
+        public string DocumentPrefix { get; set; }
+
+        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected Group()

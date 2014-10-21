@@ -1,0 +1,60 @@
+@using Nato.Cms.App.Web.Models
+@using Nato.Cms.Models.Domain
+@model IEnumerable<DocumentsViewModel>
+@{
+    ViewBag.Title = string.Format("Documents for Group {0}", Model.First().Group);
+}
+
+<h3>@ViewBag.Title</h3>
+<div class="row-fluid">
+    <table class="table">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Location)</th>
+            <th>@Html.DisplayNameFor(model => model.Revision)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th></th>
+        </tr>
+        @foreach (DocumentsViewModel doc in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(m => doc.Name)</td>
+                <td>@Html.DisplayFor(m => doc.Location)</td>
+                <td>@Html.DisplayFor(m => doc.Revision)</td>
+                <td>@Html.DisplayFor(m => doc.Status)</td>
+                <td>@Html.ActionLink("Open Document", "Index", new { url = string.Format("{0}/{1}", doc.Location, doc.Name) })</td>
+                @if (doc.Status == FileStatus.Accepted)
+                {
+                    <td><input class="btn btn-danger submit" value="Create New Revision" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                }
+            </tr>
+        }
+    </table>
+</div>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('.submit').click(function() {
+            var doc = $(this).siblings('span.hidden');
+            var postData = {
+                docName: doc.text(),
+                docId: $(doc).attr('id')
+            }
+            $.ajax({
+                url: '@Url.Action("CreateNewRevision", "DocumentGeneration")',
+                type: "POST",
+                datatype: 'json',
+                data: postData,
+                success: function(returnData) {
+                    if (returnData != null && !$.isEmptyObject(returnData)) {
+                        window.location.href = returnData;
+                    } else {
+                        alert("the document was not created successfully");
+                    }
+                },
+                failure: function() {
+                    alert("the document was not created successfully");
+                }
+        });
+        });
+    });
+</script>

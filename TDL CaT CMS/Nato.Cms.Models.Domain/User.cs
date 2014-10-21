@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using DocumentFormat.OpenXml.Office2010.Excel;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -270,19 +271,15 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("Value cannot be empty.");
+                    value = value.Trim();
+                    var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("Value contains invalid characters.");
+                    }
                 }
-
-                var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Value contains invalid characters.");
-                }
-
                 m_AdditionalEmail = value;
             }
         }
@@ -354,19 +351,15 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("Value cannot be empty.");
+                    value = value.Trim();
+                    var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("Value contains invalid characters.");
+                    }
                 }
-
-                var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Value contains invalid characters.");
-                }
-
                 m_Fax = value;
             }
         }
@@ -379,19 +372,15 @@ namespace Nato.Cms.Models.Domain
             get { return m_AdditionalAddressInfo; }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("Value cannot be empty.");
+                    value = value.Trim();
+                    var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("Value contains invalid characters.");
+                    }
                 }
-
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Value contains invalid characters.");
-                }
-
                 m_AdditionalAddressInfo = value;
             }
         }
@@ -543,6 +532,18 @@ namespace Nato.Cms.Models.Domain
 
                 m_Country = value;
             }
+        }
+
+        //constructor for EF
+        public User() { }
+
+        /// <summary>
+        /// constructor
+        /// </summary>
+        /// <param name="id"></param>
+        public User(int id):base(id)
+        {
+            
         }
 
         /// <summary>
