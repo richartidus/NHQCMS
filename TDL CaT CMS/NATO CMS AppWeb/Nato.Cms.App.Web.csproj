@@ -67,6 +67,9 @@
     <Reference Include="Microsoft.SharePoint.Client.Runtime, Version=15.0.0.0">
       <Private>True</Private>
     </Reference>
+    <Reference Include="Moq">
+      <HintPath>..\packages\Moq.4.2.1408.0717\lib\net40\Moq.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -155,6 +158,8 @@
     <Compile Include="Controllers\AdministratorController.cs" />
     <Compile Include="Controllers\ConfigurationItemController.cs" />
     <Compile Include="Controllers\ConfigurationItemEditionController.cs" />
+    <Compile Include="Controllers\DocumentGenerationController.cs" />
+    <Compile Include="Controllers\DocumentsController.cs" />
     <Compile Include="Controllers\GroupController.cs" />
     <Compile Include="Controllers\ClassificationController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -178,6 +183,8 @@
     <Compile Include="Models\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\Converters\ConfigurationItemEditionModelConverter.cs" />
     <Compile Include="Models\Converters\ConfigurationItemModelConverter.cs" />
+    <Compile Include="Models\DocumentGenerationViewModel.cs" />
+    <Compile Include="Models\DocumentsViewModel.cs" />
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
     <Compile Include="Models\MeetingIndexViewModel.cs" />
@@ -187,17 +194,20 @@
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
-    <Compile Include="Models\UserViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />
+    <Compile Include="Ninject\DocumentFileRepositoryResolver.cs" />
+    <Compile Include="Ninject\DocumentNumberComponentOrderingRepositoryDependencyResolver.cs" />
+    <Compile Include="Ninject\DocumentTypeRepositoryResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\UserRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -308,8 +318,10 @@
     <Content Include="Views\Meeting\New.cshtml" />
     <Content Include="Views\NavBar\_NavBar.cshtml" />
     <Content Include="Views\Meeting\Update.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
     <Content Include="Views\Account\LogOn.cshtml" />
-    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\DocumentGeneration\NewDocument.cshtml" />
+    <Content Include="Views\Documents\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\New.cshtml" />
     <Content Include="Views\NatoRankTitle\Update.cshtml" />

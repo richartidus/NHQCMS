@@ -5,21 +5,22 @@
 }
 
 <h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @Html.ActionLink("New...", "new")
 
-@Html.ActionLink("New...", "new")
-
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Name)
-        </th>
-    </tr>
-
-    @foreach (var service in Model)
-    {
+    <table class="table">
         <tr>
-            <td>@Html.ActionLink(service.Name, "Update", "Service", new { service.Id }, null)</td>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
         </tr>
-    }
 
-</table>
+        @foreach (var service in Model)
+        {
+            <tr>
+                <td>@Html.ActionLink(service.Name, "Update", "Service", new { service.Id }, null)</td>
+            </tr>
+        }
+
+    </table>
+</div>
