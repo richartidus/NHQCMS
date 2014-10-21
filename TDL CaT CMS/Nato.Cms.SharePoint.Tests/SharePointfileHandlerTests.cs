@@ -28,9 +28,9 @@ namespace Nato.Cms.SharePoint.Tests
             const string name = "test.docx";
             const string localPath = @"C:\Development\templates";
 
-            MemoryStream stream = SharePointFileHandler.GetExistingFile(name,location,localPath);
+            byte[] arrayBytes = SharePointFileHandler.GetExistingFile(name,location,localPath);
 
-            Assert.IsNotNull(stream);
+            Assert.IsNotNull(arrayBytes);
         }
     }
 }

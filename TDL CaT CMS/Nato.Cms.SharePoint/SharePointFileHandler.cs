@@ -44,10 +44,11 @@ namespace Nato.Cms.SharePoint
         /// <param name="location"></param>
         /// <param name="localPath"></param>
         /// <returns></returns>
-        public static MemoryStream GetExistingFile(string name,string location,string localPath)
+        public static byte[] GetExistingFile(string name,string location,string localPath)
         {
             ClientContext context;
             Web web;
+            byte[] array;
 
             var list = GetGroupList(location, out context, out web);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
@@ -64,14 +65,19 @@ namespace Nato.Cms.SharePoint
                 {
                     tempStream.Write(buffer, 0, byteReadInLastRead);
                 }
-                return tempStream;
+                array = tempStream.ToArray();
             }
-
-            return null;
+            return array;
         }
 
 
-
+        /// <summary>
+        /// collects all the data required to create or edit a sharepoint file
+        /// </summary>
+        /// <param name="location"></param>
+        /// <param name="context"></param>
+        /// <param name="web"></param>
+        /// <returns></returns>
         private static List GetGroupList(string location, out ClientContext context, out Web web)
         {
             context = SharePointHelper.GetContext();
