@@ -52,9 +52,9 @@
     <Compile Include="MeetingDateValidator.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="Service.cs" />
-    <Compile Include="NatoRankTitle.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DataStoreEntityBase[T].cs" />
+    <Compile Include="NatoRankTitle.cs" />
     <Compile Include="Releasability.cs" />
     <Compile Include="User.cs" />
   </ItemGroup>

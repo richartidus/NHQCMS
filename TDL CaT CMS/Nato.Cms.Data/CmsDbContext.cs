@@ -2,6 +2,7 @@ using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
 using Nato.Cms.Models.Domain;
+using System.Data.Entity.ModelConfiguration.Conventions;
 
 namespace Nato.Cms.Data
 {

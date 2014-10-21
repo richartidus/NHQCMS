@@ -15,12 +15,12 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The URL of the SharePoint site this application is installed to
         /// </summary>
-        private const string SHAREPOINT_URL = "http://192.168.3.21/";
+        private const string SHAREPOINT_URL = "https://SPSRV-BN:83/";
         
         /// <summary>
         /// Username to use for FormsAuthentication on the ClientContext
         /// </summary>
-        private const string USERNAME = "admin";
+        private const string USERNAME = "cms-support@borwell.com";
 
         /// <summary>
         /// Password to use for FormsAuthentication on the ClientContext

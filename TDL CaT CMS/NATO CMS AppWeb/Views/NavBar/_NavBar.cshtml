@@ -12,8 +12,8 @@
         <div class="navbar-collapse collapse">
             <ul class="nav navbar-nav">
                 <li>
-                    <a href="@Url.Action("Index", "Home")">
-                        <i class="glyphicon glyphicon-home"></i></a>
+                <a href="@Url.Action("Index", "Home")">
+                    <i class="glyphicon glyphicon-home"></i></a>
 
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Group Management<span class="caret"></span></a>
@@ -23,7 +23,7 @@
 
                         @foreach(var group in Model.Groups)
                         {
-                        <li>@Html.ActionLink(group.Name, "Manage", "Group", new { id = group.Id }, null)</li>
+                            <li>@Html.ActionLink(group.Name, "Manage", "Group", new { id = group.Id }, null)</li>
                         }
                     </ul>
                 </li>
@@ -39,6 +39,18 @@
                         <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
                         <li>@Html.ActionLink("NATO Ranks & Titles", "Index", "NatoRankTitle")</li>
                         <li>@Html.ActionLink("Services", "Index", "Service")</li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">@User.Identity.Name <span class="caret"></span></a>
+                    <ul class="dropdown-menu" role="menu">
+                        @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logOffForm" }))
+                        {
+                            @Html.AntiForgeryToken()
+                        }
+                        <li><a href="javascript:$('#logOffForm').submit()">Log Off</a></li>
                     </ul>
                 </li>
             </ul>
