@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using DocumentFormat.OpenXml.Office2010.Excel;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -272,6 +273,7 @@ namespace Nato.Cms.Models.Domain
             {
                 if (!string.IsNullOrEmpty(value))
                 {
+                    value = value.Trim();
                     var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
@@ -351,6 +353,7 @@ namespace Nato.Cms.Models.Domain
             {
                 if (!string.IsNullOrEmpty(value))
                 {
+                    value = value.Trim();
                     var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
@@ -371,7 +374,7 @@ namespace Nato.Cms.Models.Domain
             {
                 if (!string.IsNullOrEmpty(value))
                 {
-
+                    value = value.Trim();
                     var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
@@ -529,6 +532,18 @@ namespace Nato.Cms.Models.Domain
 
                 m_Country = value;
             }
+        }
+
+        //constructor for EF
+        public User() { }
+
+        /// <summary>
+        /// constructor
+        /// </summary>
+        /// <param name="id"></param>
+        public User(int id):base(id)
+        {
+            
         }
 
         /// <summary>

@@ -33,6 +33,7 @@ namespace Nato.Cms.App.Web.Tests
         private IClassificationRepository SampleClassificationRepository { get; set; }
         private IReleasabilityRepository SampleReleasabilityRepository { get; set; }
         private IDocumentNumberComponentOrderingRepository SampleDncoRepository { get; set; }
+        private IUserRepository sampleUserRepository { get; set; }
         #endregion
 
         #region Initialisers
@@ -236,7 +237,8 @@ namespace Nato.Cms.App.Web.Tests
                 Classifications = classifications,
                 Classification = classifications.First(),
                 Releasability = releasabilities.First(),
-                Releasabilities = releasabilities
+                Releasabilities = releasabilities,
+                Nation = "GBR"
             };
 
             var mockHttpContext = new Mock<HttpContextBase>();
@@ -255,6 +257,14 @@ namespace Nato.Cms.App.Web.Tests
 
             return controllerContext;
         }
+
+        private void PrepareUserRepository()
+        {
+            List<User> users= new List<User>
+            {
+                new User(1){FirstName = "Jack",LastName = "Madderson",Email ="jack.madderson@borwell.com",Nationality = SampleNation,Groups = {SampleGroup}}
+            };
+        }
         
         [TestInitialize]
         public void InitialiseTests()
@@ -270,6 +280,7 @@ namespace Nato.Cms.App.Web.Tests
             PrepareSampleReleasabilityRepository();
             PrepareSampleItemRepository();
             PrepareSampleFileRepository();
+            PrepareUserRepository();
         }
         #endregion
 
@@ -277,7 +288,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewDocumentActionReturnsWithCorrectView()
         {
             DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,SampleMeetingRepository, SampleFileRepository, 
-                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository)
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,sampleUserRepository)
             {
                 ControllerContext = MockSessionContext()
             };
@@ -291,7 +302,7 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateDocumentActionUpdatesModelCorrectly()
         {
             DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,SampleMeetingRepository, SampleFileRepository, 
-                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository)
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,sampleUserRepository)
             {
                 ControllerContext = MockSessionContext()
             };
