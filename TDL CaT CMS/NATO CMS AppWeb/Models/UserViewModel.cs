@@ -100,6 +100,7 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         public string Country { get; set; }
 
+
         /// <summary>
         /// List of groups for group dropdown.
         /// </summary>

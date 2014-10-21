@@ -104,33 +104,43 @@ namespace Nato.Cms.App.Web.Controllers
         [AllowAnonymous]
         public ActionResult Register()
         {
-            var model = new UserViewModel();
+            var model = GetModelWithPopulatedSelectLists(new UserViewModel());
 
+            return View(model);
+        }
+
+        /// <summary>
+        /// Process a registration submission
+        /// </summary>
+        /// <param name="model">The registration details to use</param>
+        /// <returns>Registration form on error, redirect to login otherwise</returns>
+        [AllowAnonymous]
+        [HttpPost]
+        public ActionResult Register(UserViewModel model)
+        {
+            if (this.ModelState.IsValid)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            // If we got this far, something failed, redisplay form
+            model = GetModelWithPopulatedSelectLists(model);
+
+            return View(model);
+        }
+
+        /// <summary>
+        /// Gets the User view model with the SelectLists filled with database data
+        /// </summary>
+        /// <returns>User view model with populated select lists</returns>
+        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
+        {
             model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
             model.Nations = new SelectList(m_nationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
             model.Services = new SelectList(m_serviceRepository.Get(), "Id", "Name");
             model.NatoRankTitles = new SelectList(m_natoRankTitleRepository.Get(), "Id", "Name");
 
-            return View(model);
+            return model;
         }
-
-        ///// <summary>
-        ///// Process a registration submission
-        ///// </summary>
-        ///// <param name="model">The registration details to use</param>
-        ///// <returns>Registration form on error, redirect to login otherwise</returns>
-        //[AllowAnonymous]
-        //[HttpPost]
-        //public ActionResult Register(UserRegistration model)
-        //{
-        //    if (this.ModelState.IsValid)
-        //    {
-        //        return RedirectToAction("Index", "Home");
-        //    }
-
-        //    // If we got this far, something failed, redisplay form
-        //    this.ModelState.AddModelError("", "Incorrect.");
-        //    return View(model);
-        //}
     }
 }
