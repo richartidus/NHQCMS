@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.App.Web.Models;
@@ -106,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new UserViewModel();
 
             model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
-            model.Nations = new SelectList(m_nationRepository.Get(), "Id", "Name");
+            model.Nations = new SelectList(m_nationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
             model.Services = new SelectList(m_serviceRepository.Get(), "Id", "Name");
             model.NatoRankTitles = new SelectList(m_natoRankTitleRepository.Get(), "Id", "Name");
 

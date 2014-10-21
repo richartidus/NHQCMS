@@ -51,6 +51,55 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Service")]
         public int ServiceId { get; set; }
 
+        [Required]
+        public string Organisation { get; set; }
+
+        [Required]
+        public string Position { get; set; }
+
+        [Required]
+        [DataType(DataType.EmailAddress)]
+        public string Email { get; set; }
+
+        [DataType(DataType.EmailAddress)]
+        [DisplayName("Additional Email")]
+        public string AdditionalEmail { get; set; }
+
+        [Required]
+        [DataType(DataType.PhoneNumber)]
+        public string Phone { get; set; }
+
+        [Required]
+        [DisplayName("NSN / DSN")]
+        public string NsnDsn { get; set; }
+
+        [DataType(DataType.PhoneNumber)]
+        public string Fax { get; set; }
+
+        [DisplayName("Additional Address Information")]
+        public string AdditionalAddressInfo { get; set; }
+
+        [Required]
+        public string Street { get; set; }
+
+        [Required]
+        [DisplayName("House Number")]
+        public string HouseNo { get; set; }
+
+        [Required]
+        public string City { get; set; }
+
+        [Required]
+        [DataType(DataType.PostalCode)]
+        [DisplayName("Zip Code")]
+        public string ZipCode { get; set; }
+
+        [Required]
+        public string State { get; set; }
+
+        [Required]
+        public string Country { get; set; }
+
         /// <summary>
         /// List of groups for group dropdown.
         /// </summary>
