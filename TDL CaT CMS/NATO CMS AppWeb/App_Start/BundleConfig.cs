@@ -37,7 +37,10 @@ namespace Nato.Cms.App.Web
                        "~/Content/themes/base/datepicker.css",
                        "~/Content/themes/base/all.css"));
             
-               
+            bundles.Add(new ScriptBundle("~/bundles/intltelinput").Include(
+                       "~/Scripts/intlTelInput.js"));
+            bundles.Add(new StyleBundle("~/Content/intltelinput").Include(
+                       "~/Content/intlTelInput/css/intlTelInput.css"));
         }
     }
 }
