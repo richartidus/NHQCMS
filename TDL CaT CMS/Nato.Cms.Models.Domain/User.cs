@@ -270,19 +270,14 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("Value cannot be empty.");
+                    var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("Value contains invalid characters.");
+                    }
                 }
-
-                var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Value contains invalid characters.");
-                }
-
                 m_AdditionalEmail = value;
             }
         }
@@ -354,19 +349,14 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("Value cannot be empty.");
+                    var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("Value contains invalid characters.");
+                    }
                 }
-
-                var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Value contains invalid characters.");
-                }
-
                 m_Fax = value;
             }
         }
@@ -379,19 +369,15 @@ namespace Nato.Cms.Models.Domain
             get { return m_AdditionalAddressInfo; }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("Value cannot be empty.");
-                }
 
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Value contains invalid characters.");
+                    var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("Value contains invalid characters.");
+                    }
                 }
-
                 m_AdditionalAddressInfo = value;
             }
         }

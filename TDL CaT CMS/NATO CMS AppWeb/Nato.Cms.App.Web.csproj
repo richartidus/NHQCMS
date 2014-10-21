@@ -207,6 +207,7 @@
     <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\UserRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

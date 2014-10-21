@@ -39,5 +39,7 @@ namespace Nato.Cms.App.Web.Models
         public Dictionary<int, int> ConfigNumbers { get; set; }
 
         public int ConfigNumber { get; set; }
+
+        public string Nation { get; set; }
     }
 }

@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentFileRepository _docFileRepository = default (IDocumentFileRepository);
         private readonly IClassificationRepository _classificationRepository = default (IClassificationRepository);
         private readonly IReleasabilityRepository _releasabilityRepository = default (IReleasabilityRepository);
+        private readonly IUserRepository _userRepository = default(IUserRepository);
 
         /// <summary>
         /// Constructor
@@ -37,8 +38,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="configRepo"></param>
         /// <param name="docTypeRepository"></param>
         /// <param name="releasabilityRepository"></param>
+        /// <param name="userRepository"></param>
         public DocumentGenerationController(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository, IClassificationRepository classificationRepository,
-            IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo, IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository)
+            IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo, IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository,
+            IUserRepository userRepository)
         {
             _configRepository = configRepo;
             _meetingRepository = meetRepo;
@@ -48,6 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
             _docFileRepository = docFileRepository;
             _classificationRepository = classificationRepository;
             _releasabilityRepository = releasabilityRepository;
+            _userRepository = userRepository;
         }
 
         /// <summary>
@@ -73,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _classificationRepository.Get().Select(c => c).ToList();
             List<Releasability> releasabilities = _releasabilityRepository.Get().Select(r => r).ToList();
+            string nation = _userRepository.Get(Int32.Parse(Session["user"].ToString())).Nationality.Abbreviation;
 
             if (docType.Tags.Contains("ConfigItem"))
             {
@@ -98,7 +103,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Classifications = classifications,
                 Classification =classifications.First(),
                 Releasability = releasabilities.First(),
-                Releasabilities = releasabilities
+                Releasabilities = releasabilities,
+                Nation = nation
             };
 
             if (docType.Tags.Contains("ConfigItem"))
@@ -295,7 +301,7 @@ namespace Nato.Cms.App.Web.Controllers
                         components.Add(component,model.Group.DocumentPrefix);
                         break;
                     case"Nation":
-                        components.Add(component,"Nation");
+                        components.Add(component,model.Nation);
                         break;
                     case"Meeting":
                         components.Add(component,"M"+model.Meeting.Number);
