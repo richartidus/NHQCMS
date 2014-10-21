@@ -13,12 +13,10 @@ namespace Nato.Cms.SharePoint.Tests
         public void TestSharePointFileCreation()
         {
             const string location = "TDLCaT";
-            const string name = "Monkeys";
-            MemoryStream stream = new MemoryStream();
-            byte[] array = File.ReadAllBytes("C:/Development/templates/ChangeProposal_template.dotx");
-            stream.Write(array,0,array.Length);
+            const string name = "test.docx";
+            const string localLocation = @"C:\Development\";
 
-            bool result = SharePointFileHandler.CreateNewFile(name, location,stream);
+            bool result = SharePointFileHandler.CreateNewFile(name, location,localLocation);
 
             Assert.IsTrue(result);
         }
@@ -26,7 +24,13 @@ namespace Nato.Cms.SharePoint.Tests
         [TestMethod]
         public void TestSharePointFileCheckOut()
         {
-            
+            const string location = "TDLCaT";
+            const string name = "test.docx";
+            const string localPath = @"C:\Development\templates";
+
+            MemoryStream stream = SharePointFileHandler.GetExistingFile(name,location,localPath);
+
+            Assert.IsNotNull(stream);
         }
     }
 }

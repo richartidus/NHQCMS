@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Tests
         private IClassificationRepository SampleClassificationRepository { get; set; }
         private IReleasabilityRepository SampleReleasabilityRepository { get; set; }
         private IDocumentNumberComponentOrderingRepository SampleDncoRepository { get; set; }
-        private IUserRepository sampleUserRepository { get; set; }
+        private IUserRepository SampleUserRepository { get; set; }
         #endregion
 
         #region Initialisers
@@ -252,6 +252,7 @@ namespace Nato.Cms.App.Web.Tests
                 );
             
             mockHttpContext.Setup(c => c.Session["model"]).Returns(docGenerator);
+            mockHttpContext.Setup(c => c.Session["user"]).Returns(1);
             
             ControllerContext controllerContext = new ControllerContext(mockHttpContext.Object, new RouteData(), new Mock<ControllerBase>().Object);
 
@@ -260,10 +261,24 @@ namespace Nato.Cms.App.Web.Tests
 
         private void PrepareUserRepository()
         {
-            List<User> users= new List<User>
+            SampleRepoSaveCallCount = 0;
+            List<User> users = new List<User>
             {
-                new User(1){FirstName = "Jack",LastName = "Madderson",Email ="jack.madderson@borwell.com",Nationality = SampleNation,Groups = {SampleGroup}}
+                new User(1)
+                {
+                    FirstName = "Jack",
+                    LastName = "Madderson",
+                    Email = "jack.madderson@borwell.com",
+                    Nationality = SampleNation,
+                }
             };
+
+            var mockUserRepo = new Mock<IUserRepository>();
+            mockUserRepo.Setup(r => r.Save(It.IsAny<User>())).Callback<User>(m => SampleRepoSaveCallCount++);
+            mockUserRepo.Setup(r => r.Get()).Returns(users);
+            mockUserRepo.Setup(r => r.Get(1)).Returns(users[0]);
+
+            SampleUserRepository = mockUserRepo.Object;
         }
         
         [TestInitialize]
@@ -288,7 +303,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewDocumentActionReturnsWithCorrectView()
         {
             DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,SampleMeetingRepository, SampleFileRepository, 
-                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,sampleUserRepository)
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,SampleUserRepository)
             {
                 ControllerContext = MockSessionContext()
             };
@@ -302,7 +317,7 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateDocumentActionUpdatesModelCorrectly()
         {
             DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,SampleMeetingRepository, SampleFileRepository, 
-                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,sampleUserRepository)
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,SampleUserRepository)
             {
                 ControllerContext = MockSessionContext()
             };

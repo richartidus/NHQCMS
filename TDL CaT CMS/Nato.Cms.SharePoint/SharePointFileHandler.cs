@@ -12,25 +12,21 @@ namespace Nato.Cms.SharePoint
         /// </summary>
         /// <param name="name"></param>
         /// <param name="location"></param>
-        /// <param name="stream"></param>
+        /// <param name="localLocation"></param>
         /// <returns></returns>
-        public static bool CreateNewFile(string name, string location,MemoryStream stream)
+        public static bool CreateNewFile(string name, string location,string localLocation)
         {
             try
             {
-                ClientContext context = SharePointHelper.GetContext();
-                string sharePointUrl = context.Url;
-                Web website = context.Web;
-                context.Load(website,w=>w.Webs,w=>w.Title);
+                ClientContext context;
+                Web web;
+                List list = GetGroupList(location, out context, out web);
+                context.Load(list.RootFolder);
                 context.ExecuteQuery();
-                using (var fs = new FileStream(name, FileMode.OpenOrCreate))
-                {
-                    Web web = website.Webs.ToList().First(w => w.Url.Replace(sharePointUrl, "").Equals(location));
-                    List list = web.Lists.GetByTitle("Documents");
-                    context.Load(list.RootFolder);
-                    context.ExecuteQuery();
-                    string fileurl = string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name);
 
+                using (var fs = new FileStream(string.Format("{0}/{1}",localLocation,name), FileMode.OpenOrCreate))
+                {
+                    string fileurl = string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name);
                     File.SaveBinaryDirect(context, fileurl, fs, true);
                 }
             }
@@ -39,6 +35,55 @@ namespace Nato.Cms.SharePoint
                 return false;
             }
             return true;
+        }
+
+        /// <summary>
+        /// gets existing file from sharepoint and checks it out
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="location"></param>
+        /// <param name="localPath"></param>
+        /// <returns></returns>
+        public static MemoryStream GetExistingFile(string name,string location,string localPath)
+        {
+            ClientContext context;
+            Web web;
+
+            var list = GetGroupList(location, out context, out web);
+            File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
+            context.Load(file);
+            file.CheckOut();
+            context.ExecuteQuery();
+            FileInformation fileInfo = File.OpenBinaryDirect(context, file.ServerRelativeUrl);
+
+            using (MemoryStream tempStream = new MemoryStream())
+            {
+                byte[] buffer = new byte[8 * 1024];
+                int byteReadInLastRead;
+                while ((byteReadInLastRead = fileInfo.Stream.Read(buffer, 0, buffer.Length)) > 0)
+                {
+                    tempStream.Write(buffer, 0, byteReadInLastRead);
+                }
+                return tempStream;
+            }
+
+            return null;
+        }
+
+
+
+        private static List GetGroupList(string location, out ClientContext context, out Web web)
+        {
+            context = SharePointHelper.GetContext();
+            string sharePointUrl = context.Url;
+            Web website = context.Web;
+            context.Load(website, w => w.Webs, w => w.Lists);
+            context.ExecuteQuery();
+            web = website.Webs.ToList().First(w => w.Url.Replace(sharePointUrl, "").Equals(location));
+            List list = web.Lists.GetByTitle("Documents");
+            context.Load(list.RootFolder);
+            context.ExecuteQuery();
+            return list;
         }
     }
 }
