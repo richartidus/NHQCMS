@@ -10,39 +10,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class AccountController : Controller
     {
         /// <summary>
-        /// Repository to work with Group data.
+        /// Create a new AccountController.
         /// </summary>
-        private readonly IGroupRepository m_groupRepository = default(IGroupRepository);
-
-        /// <summary>
-        /// Repository to work with Nation data.
-        /// </summary>
-        private readonly INationRepository m_nationRepository = default(INationRepository);
-
-        /// <summary>
-        /// Repository to work with NATO Rank/Title data.
-        /// </summary>
-        private readonly INatoRankTitleRepository m_natoRankTitleRepository = default(INatoRankTitleRepository);
-
-        /// <summary>
-        /// Repository to work with service data.
-        /// </summary>
-        private readonly IServiceRepository m_serviceRepository = default(IServiceRepository);
-
-        /// <summary>
-        /// Create a new AccountController and set repository members.
-        /// </summary>
-        /// <param name="groupRepository">Repository to use when working with Group data.</param>
-        /// <param name="nationRepository">Repository to use when working with Nation data.</param>
-        /// <param name="natoRankTitleRepository">Repository to use when working with NATO Rank or Title data.</param>
-        /// <param name="serviceRepository">Repository to use when working with Service data.</param>
-        public AccountController(IGroupRepository groupRepository, INationRepository nationRepository, INatoRankTitleRepository natoRankTitleRepository, IServiceRepository serviceRepository)
-        {
-            m_groupRepository = groupRepository;
-            m_nationRepository = nationRepository;
-            m_natoRankTitleRepository = natoRankTitleRepository;
-            m_serviceRepository = serviceRepository;
-        }
+        public AccountController(){ }
 
         /// <summary>
         /// Get log on page
@@ -95,41 +65,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Index", "Home");
         }
-
-        /// <summary>
-        /// Get the registration form for a new user.
-        /// </summary>
-        /// <returns>View containing registration form.</returns>
-        [AllowAnonymous]
-        public ActionResult Register()
-        {
-            var model = new UserViewModel();
-
-            model.Groups = new SelectList(m_groupRepository.Get(), "Id", "Name");
-            model.Nations = new SelectList(m_nationRepository.Get(), "Id", "Name");
-            model.Services = new SelectList(m_serviceRepository.Get(), "Id", "Name");
-            model.NatoRankTitles = new SelectList(m_natoRankTitleRepository.Get(), "Id", "Name");
-
-            return View(model);
-        }
-
-        ///// <summary>
-        ///// Process a registration submission
-        ///// </summary>
-        ///// <param name="model">The registration details to use</param>
-        ///// <returns>Registration form on error, redirect to login otherwise</returns>
-        //[AllowAnonymous]
-        //[HttpPost]
-        //public ActionResult Register(UserRegistration model)
-        //{
-        //    if (this.ModelState.IsValid)
-        //    {
-        //        return RedirectToAction("Index", "Home");
-        //    }
-
-        //    // If we got this far, something failed, redisplay form
-        //    this.ModelState.AddModelError("", "Incorrect.");
-        //    return View(model);
-        //}
     }
 }
