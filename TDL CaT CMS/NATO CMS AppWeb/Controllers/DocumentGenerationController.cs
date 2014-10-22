@@ -152,14 +152,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
             model.DocNumber = GenerateDocumentNumber(model);
-            
+            string result = LocalAndSharePointFileManager.Success;
             ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    GenerateDocument(model);
+                    result=GenerateDocument(model);
                 }
                 catch (Exception ex)
                 {
@@ -167,6 +167,9 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelError("",ex.Message);
                 }
             }
+
+            if (!result.Equals(LocalAndSharePointFileManager.Success))
+                view = Json(result);
 
             return view;
         }
@@ -206,15 +209,15 @@ namespace Nato.Cms.App.Web.Controllers
             };
             model.DocNumber = GenerateDocumentNumber(model);
             ActionResult view = Json(Url.Action("Index", "Documents", new { groupId = model.Group.Id }));
-
+            string result = LocalAndSharePointFileManager.Success;
             try
             {
-            Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
-
-            if (DocumentFileGenerator.CreateNewDocument(newFile, metaTags))
-            {
-                _docFileRepository.Save(newFile);
-            }
+                Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
+                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType);
+                if (result.Equals(LocalAndSharePointFileManager.Success))
+                {
+                    _docFileRepository.Save(newFile);
+                }
             }
             catch (Exception ex)
             {
@@ -222,10 +225,13 @@ namespace Nato.Cms.App.Web.Controllers
                 ModelState.AddModelError("", ex.Message);
             }
 
+            if (!result.Equals(LocalAndSharePointFileManager.Success))
+                view = Json(result);
+
             return view;
         }
 
-        private void GenerateDocument(DocumentGenerationViewModel model)
+        private string GenerateDocument(DocumentGenerationViewModel model)
         {
             DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.ConfigNumber)
             {
@@ -233,15 +239,17 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = model.DocNumber+".docx",
                 RevisionNumber = model.Document.RevisionNumber,
                 Status = FileStatus.Draft,
-                Location = @"C:\Development"
+                Location = @"C:\Development",
             };
             
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
 
-            if (DocumentFileGenerator.CreateNewDocument(file, metaTags))
+            string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType);
+            if (result.Equals(LocalAndSharePointFileManager.Success))
             {
                 _docFileRepository.Save(file);
             }
+            return result;
         }
 
         private Dictionary<string, string> GenerateMetaTags(DocumentGenerationViewModel model, DocumentFile file)

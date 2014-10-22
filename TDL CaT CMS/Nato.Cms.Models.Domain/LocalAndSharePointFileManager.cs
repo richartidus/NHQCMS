@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     public class LocalAndSharePointFileManager
     {
         private const string LocalPath = @"C:\Development";
-        private const string Success = "SUCCESS";
+        public const string Success = "SUCCESS";
 
         /// <summary>
         /// create new document with the DocumentFileGenerator, then upload to sharepoint with the SharePointFileHandler
@@ -16,10 +16,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docFile"></param>
         /// <param name="metaTags"></param>
         /// <param name="groupName"></param>
+        /// <param name="docType"></param>
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
-        public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName)
+        public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType)
         {
-            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags))
+            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType))
                 return "Document File Creation Failed";
 
             if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, LocalPath))

@@ -10,9 +10,9 @@ namespace Nato.Cms.Models.Domain
     {
         private const string TemplatesPath = "{0}/templates/{1}_template.dotx";
 
-        public static bool CreateNewDocument(DocumentFile docFile,Dictionary<string,string> metaTags)
+        public static bool CreateNewDocument(DocumentFile docFile,Dictionary<string,string> metaTags,DocumentType docType)
         {
-            byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, docFile.Location, docFile.DocType.Name));
+            byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, docFile.Location, docType.Name));
 
             using (MemoryStream stream=new MemoryStream())
             {
@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain
                 using (WordprocessingDocument doc = WordprocessingDocument.Open(stream,true))
                 {
                     doc.ChangeDocumentType(WordprocessingDocumentType.Document);
-                    foreach (string tag in docFile.DocType.ParagraphTags)
+                    foreach (string tag in docType.ParagraphTags)
                     {
                         //document header section
                         var header = doc.MainDocumentPart.HeaderParts;
