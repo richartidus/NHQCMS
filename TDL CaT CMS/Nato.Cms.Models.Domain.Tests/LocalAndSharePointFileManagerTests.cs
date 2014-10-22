@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -64,6 +64,18 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             string result = LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(TestGroup.Name, TestFile.Name);
             Assert.IsTrue(result.Equals("SUCCESS"),result);
+        }
+
+        [TestMethod]
+        public void CheckInWithDescriptionAndRemoveLocalFile_Test()
+        {
+            const string localPath = @"C:\Development\templates";
+            string result = LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(TestGroup.Name,
+                "testCheckInWithDescription.dotx", "Test Checkin", "cms-support@borwell.com");
+
+            Assert.IsTrue(result.Equals("SUCCESS"), result);
+
+            SharePointFileHandler.GetExistingFile("testCheckInWithDescription.dotx", TestGroup.Name, localPath);
         }
     }
 }

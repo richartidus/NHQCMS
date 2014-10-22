@@ -70,7 +70,28 @@ namespace Nato.Cms.Models.Domain
 
             try
             {
-                
+                File.Delete(filePath);
+            }
+            catch (Exception)
+            {
+                return "Could Not Delete File";
+            }
+
+            return Success;
+        }
+
+        public static string CheckInDocumentChangesWithDescription(string groupName, string fileName, string description,string email)
+        {
+            string filePath = string.Format("{0}/{1}", LocalPath, fileName);
+
+            if (!SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description,LocalPath, email))
+                return "Could Not Check File In";
+
+            if (!File.Exists(filePath))
+                return Success;
+
+            try
+            {
                 File.Delete(filePath);
             }
             catch (Exception)

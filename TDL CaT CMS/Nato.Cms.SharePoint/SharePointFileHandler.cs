@@ -50,7 +50,7 @@ namespace Nato.Cms.SharePoint
             Web web;
             byte[] array;
 
-            var list = GetGroupList(groupName, out context, out web);
+            List list = GetGroupList(groupName, out context, out web);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
             context.Load(file);
             file.CheckOut();
@@ -70,18 +70,60 @@ namespace Nato.Cms.SharePoint
             return array;
         }
 
+        /// <summary>
+        /// discard any changes made while checked out
+        /// </summary>
+        /// <param name="fileName"></param>
+        /// <param name="groupName"></param>
+        /// <returns></returns>
         public static bool DiscardCheckout(string fileName, string groupName)
         {
             ClientContext context;
-            Web web; var list = GetGroupList(groupName, out context, out web);
+            Web web;
+            List list = GetGroupList(groupName, out context, out web);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, fileName));
-            context.Load(file);
-            if (file.CheckedOutByUser != null)
+            context.Load(file,f=>f.CheckOutType);
+            context.ExecuteQuery();
+            if (file.CheckOutType != CheckOutType.None)
                 file.UndoCheckOut();
 
             context.ExecuteQuery();
 
             return true;
+        }
+
+        /// <summary>
+        /// check the file in with a change description for sharepoint
+        /// </summary>
+        /// <param name="fileName"></param>
+        /// <param name="groupName"></param>
+        /// <param name="description"></param>
+        /// <param name="localPath"></param>
+        /// <param name="email"></param>
+        /// <returns></returns>
+        public static bool CheckInWithChangeDescription(string fileName, string groupName, string description,
+            string localPath, string email)
+        {
+            ClientContext context;
+            Web web;
+            List list = GetGroupList(groupName, out context, out web);
+            File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, fileName));
+            context.Load(file, f => f.CheckedOutByUser,f=>f.CheckOutType,f=>f.CheckedOutByUser.Email);
+            context.ExecuteQuery();
+            if (file.CheckOutType == CheckOutType.None)
+                return false;
+
+            if (!file.CheckedOutByUser.Email.Equals(email))
+                return false;
+
+            CreateNewFile(fileName, groupName, localPath);
+            file.CheckIn(description, CheckinType.MajorCheckIn);
+            context.ExecuteQuery();
+
+            context.Load(file, f=>f.CheckOutType);
+            context.ExecuteQuery();
+
+            return (file.CheckOutType==CheckOutType.None);
         }
 
 

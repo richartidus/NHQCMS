@@ -1,4 +1,3 @@
-using System.IO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.SharePoint.Tests
@@ -46,6 +45,22 @@ namespace Nato.Cms.SharePoint.Tests
             Assert.IsTrue(result);
 
             SharePointFileHandler.GetExistingFile(name, groupName, localPath);
+        }
+
+        [TestMethod]
+        public void CheckInWithDescription_Test()
+        {
+            const string fileName = "testCheckInWithDescription.dotx";
+            const string groupName = "TDLCaT";
+            const string localPath = @"C:\Development\templates";
+            const string description = "Checkin Test";
+            const string email = "cms-support@borwell.com";
+
+            bool result = SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description, localPath, email);
+
+            Assert.IsTrue(result);
+
+            SharePointFileHandler.GetExistingFile(fileName, groupName, localPath);
         }
     }
 }
