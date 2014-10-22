@@ -43,6 +43,21 @@ namespace Nato.Cms.Models.Domain
         public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
 
         /// <summary>
+        /// Possible account statuses
+        /// </summary>
+        public enum AccountStatus
+        {
+            None,
+            Activated,
+            Deactivated
+        };
+
+        /// <summary>
+        /// Member variable for <see cref="Status"/> property
+        /// </summary>
+        private AccountStatus m_Status = AccountStatus.None;
+
+        /// <summary>
         /// Member variable for <see cref="LastName"/> property
         /// </summary>
         private string m_LastName = string.Empty;
@@ -121,6 +136,11 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="Country"/> property
         /// </summary>
         private string m_Country = string.Empty;
+
+        /// <summary>
+        /// The status of the users account.
+        /// </summary>
+        public AccountStatus Status { get; set; }
 
         /// <summary>
         /// The last name of the user
@@ -301,6 +321,8 @@ namespace Nato.Cms.Models.Domain
                 {
                     throw new ArgumentException("Phone cannot be empty.");
                 }
+
+                value = value.Replace(" ", "").Replace("+", "");
 
                 var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))

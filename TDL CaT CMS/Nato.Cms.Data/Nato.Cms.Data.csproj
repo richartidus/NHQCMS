@@ -156,6 +156,14 @@
     <Compile Include="Migrations\201410220933548_ChangeNsnDsnLength.Designer.cs">
       <DependentUpon>201410220933548_ChangeNsnDsnLength.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410220951356_AddUserStatus.cs" />
+    <Compile Include="Migrations\201410220951356_AddUserStatus.Designer.cs">
+      <DependentUpon>201410220951356_AddUserStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.cs" />
+    <Compile Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.Designer.cs">
+      <DependentUpon>201410221013260_RemoveUniqueFromAdditionalEmail.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
@@ -286,6 +294,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410220933548_ChangeNsnDsnLength.resx">
       <DependentUpon>201410220933548_ChangeNsnDsnLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410220951356_AddUserStatus.resx">
+      <DependentUpon>201410220951356_AddUserStatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.resx">
+      <DependentUpon>201410221013260_RemoveUniqueFromAdditionalEmail.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

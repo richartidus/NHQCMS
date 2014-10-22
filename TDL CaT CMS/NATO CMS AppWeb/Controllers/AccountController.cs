@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net.Mail;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.App.Web.Models;
@@ -118,31 +119,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return base.New(model);
         }
-
-        ///// <summary>
-        ///// Process a registration submission
-        ///// </summary>
-        ///// <param name="model">The registration details to use</param>
-        ///// <returns>Registration form on error, redirect to login otherwise</returns>
-        //[AllowAnonymous]
-        //[HttpPost]
-        //public ActionResult Register(UserViewModel model)
-        //{
-        //    if (this.ModelState.IsValid)
-        //    {
-        //        try
-        //        {
-                    
-        //        }
-                
-        //        return RedirectToAction("Index", "Home");
-        //    }
-
-        //    // If we got this far, something failed, redisplay form
-        //    model = GetModelWithPopulatedSelectLists(model);
-
-        //    return View(model);
-        //}
 
         /// <summary>
         /// Gets the User view model with the SelectLists filled with database data
