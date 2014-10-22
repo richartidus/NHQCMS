@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Nato.Cms.SharePoint;
@@ -6,35 +7,78 @@ namespace Nato.Cms.Models.Domain
 {
     public class LocalAndSharePointFileManager
     {
-        private const string LocalPath = @"C:\";
+        private const string LocalPath = @"C:\Development";
+        private const string Success = "SUCCESS";
 
-        public static bool NewDocument(DocumentFile docFile, DocumentType docType, Dictionary<string, string> metaTags,
-            string groupName)
+        /// <summary>
+        /// create new document with the DocumentFileGenerator, then upload to sharepoint with the SharePointFileHandler
+        /// </summary>
+        /// <param name="docFile"></param>
+        /// <param name="metaTags"></param>
+        /// <param name="groupName"></param>
+        /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
+        public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName)
         {
-            if (!DocumentFileGenerator.CreateNewDocument(docFile, docType, metaTags))
-                return false;
+            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags))
+                return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(metaTags["DocNumber"], docFile.Location, LocalPath))
-                return false;
+            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, LocalPath))
+                return "Uploading File to SharePoint failed";
 
-            return true;
+            return Success;
         }
 
-        public static bool CheckoutAndOpenDocument(string location,string fileName)
+        /// <summary>
+        /// checks out and opens a file from sharepoint
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        public static string CheckoutAndOpenDocument(string groupName, string fileName)
         {
-            byte[] byteArray = SharePointFileHandler.GetExistingFile(fileName, location, LocalPath);
+            byte[] byteArray = SharePointFileHandler.GetExistingFile(fileName, groupName, LocalPath);
 
-            if(byteArray==null)
-                return false;
+            if (byteArray == null)
+                return "Could Not read from SharePoint";
             string filePath = string.Format("{0}/{1}", LocalPath, fileName);
-            File.WriteAllBytes(filePath,byteArray);
+            File.WriteAllBytes(filePath, byteArray);
 
             if (!File.Exists(filePath))
-                return false;
+                return "Could Not Write File to disk";
 
             System.Diagnostics.Process.Start(filePath);
 
-            return true;
+            return Success;
+        }
+
+        /// <summary>
+        /// discards the checkout and deletes the local copy
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        public static string DiscardCheckoutAndDeleteLocalFile(string groupName, string fileName)
+        {
+            
+            string filePath = string.Format("{0}/{1}", LocalPath, fileName);
+
+            if (!SharePointFileHandler.DiscardCheckout(fileName, groupName))
+                return "Could Not Check in file";
+
+            if (!File.Exists(filePath))
+                return Success;
+
+            try
+            {
+                
+                File.Delete(filePath);
+            }
+            catch (Exception)
+            {
+                return "Could Not Delete File";
+            }
+
+            return Success;
         }
     }
 }

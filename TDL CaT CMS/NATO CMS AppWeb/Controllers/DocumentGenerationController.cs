@@ -211,7 +211,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
             Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
 
-            if (DocumentFileGenerator.CreateNewDocument(newFile, model.DocType, metaTags))
+            if (DocumentFileGenerator.CreateNewDocument(newFile, metaTags))
             {
                 _docFileRepository.Save(newFile);
             }
@@ -238,7 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
 
-            if (DocumentFileGenerator.CreateNewDocument(file, model.DocType, metaTags))
+            if (DocumentFileGenerator.CreateNewDocument(file, metaTags))
             {
                 _docFileRepository.Save(file);
             }

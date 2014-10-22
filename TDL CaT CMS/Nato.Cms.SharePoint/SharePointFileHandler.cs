@@ -11,16 +11,16 @@ namespace Nato.Cms.SharePoint
         /// create a new file and upload to sharepoint as a stream
         /// </summary>
         /// <param name="name"></param>
-        /// <param name="location"></param>
+        /// <param name="groupName"></param>
         /// <param name="localLocation"></param>
         /// <returns></returns>
-        public static bool CreateNewFile(string name, string location,string localLocation)
+        public static bool CreateNewFile(string name, string groupName,string localLocation)
         {
             try
             {
                 ClientContext context;
                 Web web;
-                List list = GetGroupList(location, out context, out web);
+                List list = GetGroupList(groupName, out context, out web);
                 context.Load(list.RootFolder);
                 context.ExecuteQuery();
 
@@ -41,16 +41,16 @@ namespace Nato.Cms.SharePoint
         /// gets existing file from sharepoint and checks it out
         /// </summary>
         /// <param name="name"></param>
-        /// <param name="location"></param>
+        /// <param name="groupName"></param>
         /// <param name="localPath"></param>
         /// <returns></returns>
-        public static byte[] GetExistingFile(string name,string location,string localPath)
+        public static byte[] GetExistingFile(string name,string groupName,string localPath)
         {
             ClientContext context;
             Web web;
             byte[] array;
 
-            var list = GetGroupList(location, out context, out web);
+            var list = GetGroupList(groupName, out context, out web);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
             context.Load(file);
             file.CheckOut();
@@ -68,6 +68,20 @@ namespace Nato.Cms.SharePoint
                 array = tempStream.ToArray();
             }
             return array;
+        }
+
+        public static bool DiscardCheckout(string fileName, string groupName)
+        {
+            ClientContext context;
+            Web web; var list = GetGroupList(groupName, out context, out web);
+            File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, fileName));
+            context.Load(file);
+            if (file.CheckedOutByUser != null)
+                file.UndoCheckOut();
+
+            context.ExecuteQuery();
+
+            return true;
         }
 
 

@@ -58,6 +58,7 @@
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="DocumentNumberGenerator_Tests.cs" />
     <Compile Include="Group_Tests.cs" />
+    <Compile Include="LocalAndSharePointFileManagerTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />

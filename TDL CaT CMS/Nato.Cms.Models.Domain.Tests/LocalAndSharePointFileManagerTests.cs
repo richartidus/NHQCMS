@@ -1,0 +1,69 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace Nato.Cms.Models.Domain.Tests
+{
+    [TestClass]
+    public class LocalAndSharePointFileManagerTests
+    {
+        private const string Location = @"C:\Development";
+        private static readonly Group TestGroup = new Group(1, "TDLCaT") {DocumentPrefix = "TDL"};
+
+        private static readonly List<string> TagList = new List<string>
+        {
+            "Title",
+            "DocNumber",
+            "ConfigItem",
+            "Revisions",
+            "Group",
+            "Classification",
+            "Releasability",
+            "GroupId"
+        };
+
+        private static readonly DocumentType TestDocType = new DocumentType(TagList, "ChangeProposal", "Change Proposal",
+            "CP");
+
+        private static readonly DocumentFile TestFile = new DocumentFile(1, 1, 1, 1, 1)
+        {
+            RevisionNumber = 1,
+            Location = Location,
+            Name = "testDoc.docx",
+            DocType = TestDocType
+        };
+
+        private static readonly Dictionary<string, string> MetaTags = TagList.ToDictionary(tag => tag, tag => "test");
+
+        [TestMethod]
+        public void A_DocumentCreationAndUpload_Test()
+        {
+            string result = LocalAndSharePointFileManager.NewDocument(TestFile, MetaTags, TestGroup.Name);
+
+            Assert.IsTrue(result.Equals("SUCCESS"), result);
+        }
+
+        /// <summary>
+        /// this test will open the document locally, close document once test is completed.
+        /// </summary>
+        [TestMethod]
+        public void B_DocumentCheckoutAndOpen_Test()
+        {
+            string result = LocalAndSharePointFileManager.CheckoutAndOpenDocument(TestGroup.Name, TestFile.Name);
+
+            Assert.IsTrue(result.Equals("SUCCESS"), result);
+        }
+
+
+        /// <summary>
+        /// this test will fail initially due to previous test opening the file, close document and rerun test.
+        /// </summary>
+        [TestMethod]
+        public void C_DiscardCheckoutAndRemoveLocalFile_Test()
+        {
+            string result = LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(TestGroup.Name, TestFile.Name);
+            Assert.IsTrue(result.Equals("SUCCESS"),result);
+        }
+    }
+}
