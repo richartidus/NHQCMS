@@ -41,6 +41,9 @@ namespace Nato.Cms.App.Web
                        "~/Scripts/intlTelInput.js"));
             bundles.Add(new StyleBundle("~/Content/intltelinput").Include(
                        "~/Content/intlTelInput/css/intlTelInput.css"));
+
+            bundles.Add(new ScriptBundle("~/bundles/formatter.js").Include(
+                "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
         }
     }
 }

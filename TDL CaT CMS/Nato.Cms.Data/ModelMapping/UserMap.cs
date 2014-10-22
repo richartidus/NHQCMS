@@ -51,7 +51,7 @@ namespace Nato.Cms.Data.ModelMapping
 
             this.Property(user => user.NsnDsn)
                 .IsRequired()
-                .HasMaxLength(30);
+                .HasMaxLength(8);
 
             this.Property(user => user.Fax)
                 .HasMaxLength(25);

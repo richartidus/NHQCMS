@@ -43,18 +43,18 @@
                 </div>
                 
                 <div class="form-group">
-                    @Html.LabelFor(model => model.FirstName, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.FirstName)
-                    </div>
-                </div>
-
-                <div class="form-group">
                     @Html.LabelFor(model => model.LastName, new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
                         @Html.ValidationMessageFor(model => model.LastName)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FirstName, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.FirstName)
                     </div>
                 </div>
                 
@@ -117,7 +117,7 @@
                 <div class="form-group">
                     @Html.LabelFor(model => model.Phone, new { @class = "control-label col-md-2", @type = "tel" })
                     <div class="col-md-10">
-                        <input type="tel" id="Phone" name="Phone" class="form-control" />
+                        <input type="tel" id="Phone" name="Phone" class="form-control" placeholder=" " />
                         @Html.ValidationMessageFor(model => model.Phone)
                     </div>
                 </div>
@@ -125,7 +125,7 @@
                 <div class="form-group">
                     @Html.LabelFor(model => model.Fax, new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        <input type="tel" id="Fax" name="Fax" class="form-control" />
+                        <input type="tel" id="Fax" name="Fax" class="form-control" placeholder=" " />
                         @Html.ValidationMessageFor(model => model.Fax)
                     </div>
                 </div>
@@ -202,6 +202,7 @@
     @Scripts.Render("~/bundles/bootstrap")
     @Scripts.Render("~/bundles/spcontext")
     @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/formatter.js")
     @Scripts.Render("~/bundles/intltelinput")
     <script>
         $(document).ready(function () {
@@ -212,10 +213,13 @@
 
             $("#Phone").intlTelInput(intltelinputOptions);
             $("#Fax").intlTelInput(intltelinputOptions);
+
+            $("#NsnDsn").formatter({
+                'pattern': '{{999}} {{9999}}',
+                'persistent': true
+            });
         });
     </script>
 
-
-    
 </body>
 </html>
