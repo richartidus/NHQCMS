@@ -111,7 +111,6 @@ namespace Nato.Cms.App.Web.Models
         /// Any additional information about the users address.
         /// </summary>
         [DisplayName("Additional Address Information")]
-        [DataType(DataType.MultilineText)]
         public string AdditionalAddressInfo { get; set; }
 
         /// <summary>
@@ -124,7 +123,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The users house number/name.
         /// </summary>
-        [Required]
         [MaxLength(30)]
         [DisplayName("House Number / Name")]
         public string HouseNo { get; set; }
