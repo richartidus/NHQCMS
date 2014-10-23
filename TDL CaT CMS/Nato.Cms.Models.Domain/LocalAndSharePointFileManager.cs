@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
 {
     public class LocalAndSharePointFileManager
     {
-        private const string LocalPath = @"C:\Development";
+        private const string LocalPath = "/docs";
         public const string Success = "true";
 
         /// <summary>
@@ -48,21 +48,28 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="groupName"></param>
         /// <param name="fileName"></param>
+        /// <param name="checkout"></param>
+        /// <param name="file"></param>
         /// <returns></returns>
-        public static string CheckoutAndOpenDocument(string groupName, string fileName)
+        public static string CheckoutDocument(string groupName, string fileName, bool checkout, out string file)
         {
-            byte[] byteArray = SharePointFileHandler.GetExistingFile(fileName, groupName, LocalPath);
+            byte[] byteArray = SharePointFileHandler.GetExistingFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory+LocalPath,checkout);
 
             if (byteArray == null)
+            {
+                file = null;
                 return "Could Not read from SharePoint";
-            string filePath = string.Format("{0}/{1}", LocalPath, fileName);
+            }
+            string filePath = string.Format("{0}/{1}/{2}", AppDomain.CurrentDomain.BaseDirectory, LocalPath, fileName);
             File.WriteAllBytes(filePath, byteArray);
 
             if (!File.Exists(filePath))
+            {
+                file = null;
                 return "Could Not Write File to disk";
+            }
 
-            System.Diagnostics.Process.Start(filePath);
-
+            file = string.Format("{0}/{1}", LocalPath, fileName);
             return Success;
         }
 

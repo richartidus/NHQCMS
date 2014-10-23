@@ -38,13 +38,14 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
-        /// gets existing file from sharepoint and checks it out
+        /// gets existing file from sharepoint and checks it out if checkout==true
         /// </summary>
         /// <param name="name"></param>
         /// <param name="groupName"></param>
         /// <param name="localPath"></param>
+        /// <param name="checkout"></param>
         /// <returns></returns>
-        public static byte[] GetExistingFile(string name,string groupName,string localPath)
+        public static byte[] GetExistingFile(string name,string groupName,string localPath,bool checkout)
         {
             ClientContext context;
             Web web;
@@ -53,7 +54,10 @@ namespace Nato.Cms.SharePoint
             List list = GetGroupList(groupName, out context, out web);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
             context.Load(file);
-            file.CheckOut();
+
+            if(checkout)
+                file.CheckOut();
+
             context.ExecuteQuery();
             FileInformation fileInfo = File.OpenBinaryDirect(context, file.ServerRelativeUrl);
 

@@ -27,7 +27,7 @@ namespace Nato.Cms.SharePoint.Tests
             const string name = "test.docx";
             const string localPath = @"C:\Development\templates";
 
-            byte[] arrayBytes = SharePointFileHandler.GetExistingFile(name,groupName,localPath);
+            byte[] arrayBytes = SharePointFileHandler.GetExistingFile(name,groupName,localPath,true);
 
             Assert.IsNotNull(arrayBytes);
             SharePointFileHandler.DiscardCheckout(name, groupName);
@@ -44,7 +44,7 @@ namespace Nato.Cms.SharePoint.Tests
 
             Assert.IsTrue(result);
 
-            SharePointFileHandler.GetExistingFile(name, groupName, localPath);
+            SharePointFileHandler.GetExistingFile(name, groupName, localPath,true);
         }
 
         [TestMethod]
@@ -60,7 +60,7 @@ namespace Nato.Cms.SharePoint.Tests
 
             Assert.IsTrue(result);
 
-            SharePointFileHandler.GetExistingFile(fileName, groupName, localPath);
+            SharePointFileHandler.GetExistingFile(fileName, groupName, localPath,true);
         }
 
         [TestMethod]

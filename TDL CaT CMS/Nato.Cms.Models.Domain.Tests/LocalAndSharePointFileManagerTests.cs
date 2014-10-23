@@ -51,9 +51,11 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void B_DocumentCheckoutAndOpen_Test()
         {
-            string result = LocalAndSharePointFileManager.CheckoutAndOpenDocument(TestGroup.Name, TestFile.Name);
+            string file;
+            string result = LocalAndSharePointFileManager.CheckoutDocument(TestGroup.Name, TestFile.Name,true,out file);
 
             Assert.IsTrue(result.Equals(LocalAndSharePointFileManager.Success), result);
+            Assert.IsNotNull(file);
         }
 
 
@@ -76,7 +78,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.IsTrue(result.Equals(LocalAndSharePointFileManager.Success), result);
 
-            SharePointFileHandler.GetExistingFile("testCheckInWithDescription.dotx", TestGroup.Name, localPath);
+            SharePointFileHandler.GetExistingFile("testCheckInWithDescription.dotx", TestGroup.Name, localPath,true);
         }
     }
 }

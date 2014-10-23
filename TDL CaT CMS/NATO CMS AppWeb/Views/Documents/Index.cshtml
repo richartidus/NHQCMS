@@ -72,7 +72,7 @@
             });
         });
 
-        $('.edit').click(function() {
+        $('.edit').click(function(e) {
             var doc = $(this).siblings('span.hidden');
             var postData = {
                 docName: doc.text(),
@@ -85,8 +85,9 @@
                 datatype: 'json',
                 data: postData,
                 success: function(returnData) {
-                    if (returnData != null && returnData.match(regex)) {
-                        window.location.href = returnData;
+                    if (returnData != null && returnData.view.match(regex)) {
+                        download(e, returnData.filePath);
+                        window.location.href = returnData.view;
                     } else {
                         alert(returnData);
                     }
@@ -96,5 +97,10 @@
                 }
             });
         });
+
+        var download = function(e, filepath) {
+            e.preventDefault();
+            window.open(filepath);
+        };
     });
 </script>

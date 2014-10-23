@@ -64,6 +64,7 @@
     <Compile Include="DataStoreEntityBase[T].cs" />
     <Compile Include="NatoRankTitle.cs" />
     <Compile Include="Releasability.cs" />
+    <Compile Include="SharepointActionEnum.cs" />
     <Compile Include="User.cs" />
   </ItemGroup>
   <ItemGroup>

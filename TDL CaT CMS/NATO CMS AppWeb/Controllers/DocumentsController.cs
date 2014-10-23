@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
@@ -39,10 +40,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult EditDocument(string docName, int docId)
         {
             DocumentFile docFile = _docFileRepository.Get(docId);
-            ActionResult view = Json(Url.Action("CheckedOutDocument", "Documents", new {documentId = docId}));
-
-            string result = LocalAndSharePointFileManager.CheckoutAndOpenDocument(docFile.Meeting.Group.Name, docName);
-
+            string fileLocation;
+            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, docName,true,out fileLocation);
+            ActionResult view =Json(new{view = Url.Action("CheckedOutDocument", "Documents", new {documentId = docId}),filePath = fileLocation});
             if (!result.Equals(LocalAndSharePointFileManager.Success))
             {
                 view = Json(result);
@@ -63,18 +63,18 @@ namespace Nato.Cms.App.Web.Controllers
                 case (int)SharepointActionEnum.Commit:
                     result = LocalAndSharePointFileManager.CommitChanges(docFile.Meeting.Group.Name, docFile.Name);
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
-                            ? result : Url.Action("CheckedOutDocument", "Documents", new {documentId = docId}));
+                        ? Url.Action("CheckedOutDocument", "Documents", new {documentId = docId}):result);
                     break;
                 case (int)SharepointActionEnum.Discard:
                     result=LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(docFile.Meeting.Group.Name, docFile.Name);
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
-                            ? result : Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }));
+                        ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
                     break;
                 case (int)SharepointActionEnum.CheckIn:
                     result=LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name,
                         docFile.Name, message, _userRepository.Get(Int32.Parse(Session["user"].ToString())).Email);
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
-                            ? result : Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }));
+                            ? Url.Action("CheckedOutDocument", "Documents", new { documentId = docId }) : result);
                     break;
             }
 
@@ -86,6 +86,13 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentsViewModel model = ConvertToViewModel(_docFileRepository.Get(documentId));
 
             return View(model);
+        }
+
+        [HttpPost]
+        public ActionResult Upload()
+        {
+            var file = Request.Files;
+            return RedirectToAction("CheckedOutDocument");
         }
 
         private DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
