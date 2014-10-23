@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -39,9 +40,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void A_DocumentCreationAndUpload_Test()
         {
-            string result = LocalAndSharePointFileManager.NewDocument(TestFile, MetaTags, TestGroup.Name);
+            string result = LocalAndSharePointFileManager.NewDocument(TestFile, MetaTags, TestGroup.Name,TestDocType);
 
-            Assert.IsTrue(result.Equals("SUCCESS"), result);
+            Assert.IsTrue(result.Equals(LocalAndSharePointFileManager.Success), result);
         }
 
         /// <summary>
@@ -52,7 +53,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             string result = LocalAndSharePointFileManager.CheckoutAndOpenDocument(TestGroup.Name, TestFile.Name);
 
-            Assert.IsTrue(result.Equals("SUCCESS"), result);
+            Assert.IsTrue(result.Equals(LocalAndSharePointFileManager.Success), result);
         }
 
 
@@ -63,7 +64,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void C_DiscardCheckoutAndRemoveLocalFile_Test()
         {
             string result = LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(TestGroup.Name, TestFile.Name);
-            Assert.IsTrue(result.Equals("SUCCESS"),result);
+            Assert.IsTrue(result.Equals(LocalAndSharePointFileManager.Success), result);
         }
 
         [TestMethod]
@@ -73,7 +74,7 @@ namespace Nato.Cms.Models.Domain.Tests
             string result = LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(TestGroup.Name,
                 "testCheckInWithDescription.dotx", "Test Checkin", "cms-support@borwell.com");
 
-            Assert.IsTrue(result.Equals("SUCCESS"), result);
+            Assert.IsTrue(result.Equals(LocalAndSharePointFileManager.Success), result);
 
             SharePointFileHandler.GetExistingFile("testCheckInWithDescription.dotx", TestGroup.Name, localPath);
         }

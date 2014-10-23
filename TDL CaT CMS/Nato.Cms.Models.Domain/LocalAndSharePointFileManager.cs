@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     public class LocalAndSharePointFileManager
     {
         private const string LocalPath = @"C:\Development";
-        public const string Success = "SUCCESS";
+        public const string Success = "true";
 
         /// <summary>
         /// create new document with the DocumentFileGenerator, then upload to sharepoint with the SharePointFileHandler
@@ -24,6 +24,20 @@ namespace Nato.Cms.Models.Domain
                 return "Document File Creation Failed";
 
             if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, LocalPath))
+                return "Uploading File to SharePoint failed";
+
+            return Success;
+        }
+
+        /// <summary>
+        /// commit changes to sharepoint but maintain checkout for further editing
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <returns></returns>
+        public static string CommitChanges(string groupName, string fileName)
+        {
+            if (!SharePointFileHandler.CreateNewFile(fileName, groupName, LocalPath))
                 return "Uploading File to SharePoint failed";
 
             return Success;

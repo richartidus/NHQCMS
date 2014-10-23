@@ -1,19 +1,23 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class DocumentsController : Controller
     {
         private readonly IDocumentFileRepository _docFileRepository = default (IDocumentFileRepository);
+        private readonly IUserRepository _userRepository = default (IUserRepository);
 
-        public DocumentsController(IDocumentFileRepository docFileRepository)
+        public DocumentsController(IDocumentFileRepository docFileRepository,IUserRepository userRepository)
         {
             _docFileRepository = docFileRepository;
+            _userRepository = userRepository;
         }
 
         public ActionResult Index(int groupId)
@@ -31,7 +35,60 @@ namespace Nato.Cms.App.Web.Controllers
             return View(documents);
         }
 
-        private static DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
+        [HttpPost]
+        public ActionResult EditDocument(string docName, int docId)
+        {
+            DocumentFile docFile = _docFileRepository.Get(docId);
+            ActionResult view = Json(Url.Action("CheckedOutDocument", "Documents", new {documentId = docId}));
+
+            string result = LocalAndSharePointFileManager.CheckoutAndOpenDocument(docFile.Meeting.Group.Name, docName);
+
+            if (!result.Equals(LocalAndSharePointFileManager.Success))
+            {
+                view = Json(result);
+            }
+
+            return view;
+        }
+
+        [HttpPost]
+        public ActionResult ButtonAction(int docId,int action,string message)
+        {
+            DocumentFile docFile = _docFileRepository.Get(docId);
+            ActionResult view = null;
+            string result;
+
+            switch (action)
+            {
+                case (int)SharepointActionEnum.Commit:
+                    result = LocalAndSharePointFileManager.CommitChanges(docFile.Meeting.Group.Name, docFile.Name);
+                    view = Json(result.Equals(LocalAndSharePointFileManager.Success)
+                            ? result : Url.Action("CheckedOutDocument", "Documents", new {documentId = docId}));
+                    break;
+                case (int)SharepointActionEnum.Discard:
+                    result=LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(docFile.Meeting.Group.Name, docFile.Name);
+                    view = Json(result.Equals(LocalAndSharePointFileManager.Success)
+                            ? result : Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }));
+                    break;
+                case (int)SharepointActionEnum.CheckIn:
+                    result=LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name,
+                        docFile.Name, message, _userRepository.Get(Int32.Parse(Session["user"].ToString())).Email);
+                    view = Json(result.Equals(LocalAndSharePointFileManager.Success)
+                            ? result : Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }));
+                    break;
+            }
+
+            return view;
+        }
+
+        public ActionResult CheckedOutDocument(int documentId)
+        {
+            DocumentsViewModel model = ConvertToViewModel(_docFileRepository.Get(documentId));
+
+            return View(model);
+        }
+
+        private DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
         {
             DocumentsViewModel docView = new DocumentsViewModel
             {
@@ -41,6 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Status = docFile.Status,
                 DocTypeId = docFile.DocTypeId,
                 DocId = docFile.Id,
+                Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name, _userRepository.Get(Int32.Parse(Session["user"].ToString())).Email)
             };
 
             return docView;

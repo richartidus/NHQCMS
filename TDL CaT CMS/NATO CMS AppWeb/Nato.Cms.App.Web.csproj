@@ -328,6 +328,7 @@
     <Content Include="Views\Service\Index.cshtml" />
     <Content Include="Views\Service\New.cshtml" />
     <Content Include="Views\Service\Update.cshtml" />
+    <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

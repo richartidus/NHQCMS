@@ -14,6 +14,8 @@
             <th>@Html.DisplayNameFor(model => model.Revision)</th>
             <th>@Html.DisplayNameFor(model => model.Status)</th>
             <th></th>
+            <th></th>
+            <th></th>
         </tr>
         @foreach (DocumentsViewModel doc in Model)
         {
@@ -22,10 +24,23 @@
                 <td>@Html.DisplayFor(m => doc.Location)</td>
                 <td>@Html.DisplayFor(m => doc.Revision)</td>
                 <td>@Html.DisplayFor(m => doc.Status)</td>
-                <td>@Html.ActionLink("Open Document", "Index", new { url = string.Format("{0}/{1}", doc.Location, doc.Name) })</td>
-                @if (doc.Status == FileStatus.Accepted)
-                {
-                    <td><input class="btn btn-danger submit" value="Create New Revision" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                @{
+                    if (doc.Available && doc.Status!=FileStatus.Accepted)
+                    {
+                        <td><input class="btn btn-default edit" value="Edit Document"/><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                    }
+                    else
+                    {
+                        <td></td>
+                    }
+                    if (doc.Status == FileStatus.Accepted)
+                    {
+                        <td><input class="btn btn-danger newRevision" value="Create New Revision" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                    }
+                    else
+                    {
+                        <td></td>
+                    }
                 }
             </tr>
         }
@@ -33,7 +48,7 @@
 </div>
 <script type="text/javascript">
     $(document).ready(function() {
-        $('.submit').click(function() {
+        $('.newRevision').click(function () {
             var doc = $(this).siblings('span.hidden');
             var postData = {
                 docName: doc.text(),
@@ -54,7 +69,32 @@
                 failure: function() {
                     alert("the document was not created successfully");
                 }
+            });
         });
+
+        $('.edit').click(function() {
+            var doc = $(this).siblings('span.hidden');
+            var postData = {
+                docName: doc.text(),
+                docId:$(doc).attr('id')
+            }
+            var regex = /([/])+([a-z]*)+([/])+([a-z]*)+([?])+([a-z]*)+([=])+([0-9]*)/i;
+            $.ajax({
+                url: '@Url.Action("EditDocument","Documents")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function(returnData) {
+                    if (returnData != null && returnData.match(regex)) {
+                        window.location.href = returnData;
+                    } else {
+                        alert(returnData);
+                    }
+                },
+                failure:function() {
+                    alert("Could not check out document");
+                }
+            });
         });
     });
 </script>

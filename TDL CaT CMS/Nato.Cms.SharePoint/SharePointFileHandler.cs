@@ -126,6 +126,28 @@ namespace Nato.Cms.SharePoint
             return (file.CheckOutType==CheckOutType.None);
         }
 
+        /// <summary>
+        /// check the availability of a document for checking out or editing by a user.
+        /// </summary>
+        /// <param name="fileName"></param>
+        /// <param name="groupName"></param>
+        /// <param name="email"></param>
+        /// <returns></returns>
+        public static bool CheckDocumentAvailability(string fileName, string groupName, string email)
+        {
+            ClientContext context;
+            Web web;
+            List list = GetGroupList(groupName, out context, out web);
+            File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, fileName));
+            context.Load(file, f => f.CheckedOutByUser, f => f.CheckOutType, f => f.CheckedOutByUser.Email);
+            context.ExecuteQuery();
+
+            if (file.CheckOutType != CheckOutType.None && file.CheckedOutByUser.Email.Equals(email))
+                return true;
+
+            return (file.CheckOutType == CheckOutType.None);
+        }
+
 
         /// <summary>
         /// collects all the data required to create or edit a sharepoint file

@@ -62,5 +62,17 @@ namespace Nato.Cms.SharePoint.Tests
 
             SharePointFileHandler.GetExistingFile(fileName, groupName, localPath);
         }
+
+        [TestMethod]
+        public void CheckAvailability_Test()
+        {
+            const string groupName = "TDLCaT";
+            const string email = "jack.madderson@borwell.com";
+            const string fileName = "testCheckInWithDescription.dotx";
+            const string name = "test.docx";
+
+            Assert.IsTrue(SharePointFileHandler.CheckDocumentAvailability(name,groupName,email));
+            Assert.IsFalse(SharePointFileHandler.CheckDocumentAvailability(fileName,groupName,email));
+        }
     }
 }

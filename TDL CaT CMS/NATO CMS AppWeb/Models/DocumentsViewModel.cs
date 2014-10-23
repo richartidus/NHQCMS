@@ -11,5 +11,6 @@ namespace Nato.Cms.App.Web.Models
         public FileStatus Status { get; set; }
         public int DocTypeId { get; set; }
         public int DocId { get; set; }
+        public bool Available { get; set; }
     }
 }

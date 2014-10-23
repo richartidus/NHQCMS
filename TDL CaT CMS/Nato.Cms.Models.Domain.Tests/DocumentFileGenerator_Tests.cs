@@ -19,7 +19,7 @@ namespace Nato.Cms.Models.Domain.Tests
             
             Dictionary<string, string> metaTags = tagList.ToDictionary(tag => tag, tag => "test");
 
-            Assert.IsTrue(DocumentFileGenerator.CreateNewDocument(file,metaTags),"File was not created");
+            Assert.IsTrue(DocumentFileGenerator.CreateNewDocument(file,metaTags,docType),"File was not created");
         }
     }
 }
