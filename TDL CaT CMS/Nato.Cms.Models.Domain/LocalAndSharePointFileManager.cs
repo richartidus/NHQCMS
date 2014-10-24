@@ -69,7 +69,7 @@ namespace Nato.Cms.Models.Domain
                 return "Could Not Write File to disk";
             }
 
-            file = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
+            file = string.Format("{0}/{1}", LocalPath, fileName);
             return Success;
         }
 

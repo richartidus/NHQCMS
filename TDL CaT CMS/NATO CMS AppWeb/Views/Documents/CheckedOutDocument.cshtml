@@ -1,6 +1,6 @@
 @using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.DocumentsViewModel
-           
+
 @{
     ViewBag.Title = string.Format("{0} Checked Out for Editing", Model.Name);
     const string defaultText = "Enter your check in message here";
@@ -15,7 +15,7 @@
         <li>@using (Html.BeginForm("upload", "Documents", FormMethod.Post, new {enctype = "multipart/form-data"}))
             {
                 <input type="file" name="file" />
-                <span class="hidden">@Convert.ChangeType(SharepointActionEnum.Commit, SharepointActionEnum.Commit.GetTypeCode())</span>
+                @Html.HiddenFor(m=>m.DocId)
                 <input type="submit" class="btn-default" value="Upload Changes" />
             }
         </li>

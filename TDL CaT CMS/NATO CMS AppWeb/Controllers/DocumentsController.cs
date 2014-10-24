@@ -85,21 +85,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        public ActionResult Upload()
+        public ActionResult Upload(DocumentsViewModel model)
         {
-            if (Request.Files.Count <= 0) 
-                return RedirectToAction("Index","Home");
+            int docId = model.DocId;
+            if (Request.Files.Count <= 0)
+                return RedirectToAction("CheckedOutDocument", new {documentId = docId, upload = "upload Complete"});
 
             HttpPostedFileBase file = Request.Files[0];
 
             if (file == null || file.ContentLength <= 0)
-                return RedirectToAction("Index","Home");
+                return RedirectToAction("CheckedOutDocument", new {documentId = docId, upload = "upload Complete"});
 
             string fileName = Path.GetFileName(file.FileName);
             string path = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
             file.SaveAs(path);
-
-            int docId = _docFileRepository.Get().Where(df => df.Name.Equals(file.FileName)).Select(df => df.Id).First();
 
             LocalAndSharePointFileManager.CommitChanges(_docFileRepository.Get(docId).Meeting.Group.Name, file.FileName);
             
