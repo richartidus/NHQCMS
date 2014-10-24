@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.App.Web;
 
 namespace Nato.Cms.SharePoint
 {
@@ -30,7 +31,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Password to use for FormsAuthentication on the ClientContext
         /// </summary>
-        private const string PASSWORD = "77C41023C462!";
+        private const string PASSWORD = "B0rw3ll!";
 
         /// <summary>
         /// Gets a ClientContext to execute queries on SharePoint
@@ -38,12 +39,12 @@ namespace Nato.Cms.SharePoint
         /// <returns>ClientContext for the SharePoint site</returns>
         static public ClientContext GetContext()
         {
-            var context = new ClientContext(NON_SSL_SHAREPOINT_URL);
+            var context = new ClientContext(SHAREPOINT_URL);
 
             //Log on using FormsAuthentication instead of using Windows Identity
             context.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
             context.FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(USERNAME, PASSWORD);
-
+            
             return context;
         }
 
