@@ -120,8 +120,8 @@ namespace Nato.Cms.SharePoint
             if (!file.CheckedOutByUser.Email.Equals(email))
                 return false;
 
-            CreateNewFile(fileName, groupName, localPath);
-            file.CheckIn(description, CheckinType.MajorCheckIn);
+            UpdateExistingFile(fileName, groupName, localPath);
+            file.CheckIn(description, CheckinType.MinorCheckIn);
             context.ExecuteQuery();
 
             context.Load(file, f=>f.CheckOutType);
@@ -150,6 +150,40 @@ namespace Nato.Cms.SharePoint
                 return true;
 
             return (file.CheckOutType == CheckOutType.None);
+        }
+
+        public static bool UpdateExistingFile(string name, string groupName, string localPath)
+        {
+            try
+            {
+                ClientContext context;
+                Web web;
+
+                List list = GetGroupList(groupName, out context, out web);
+                File file =
+                    web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
+                context.Load(file);
+                context.ExecuteQuery();
+                FileCreationInformation fileInfo = new FileCreationInformation{Url = file.ServerRelativeUrl,Overwrite = true};
+                fileInfo.Content.Initialize();
+                
+                using (var fs = new FileStream(string.Format("{0}/{1}", localPath, name), FileMode.OpenOrCreate))
+                {
+                    byte[] buffer = new byte[8*1024];
+                    int byteReadInLastRead;
+                    while ((byteReadInLastRead = fs.Read(buffer, 0, buffer.Length)) > 0)
+                    {
+                        fileInfo.ContentStream.Write(buffer, 0, byteReadInLastRead);
+                    }
+                }
+                context.ExecuteQuery();
+            }
+            catch
+            {
+                return false;
+            }
+
+            return true;
         }
 
 

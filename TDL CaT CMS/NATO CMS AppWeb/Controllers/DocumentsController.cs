@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -60,11 +61,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             switch (action)
             {
-                case (int)SharepointActionEnum.Commit:
-                    result = LocalAndSharePointFileManager.CommitChanges(docFile.Meeting.Group.Name, docFile.Name);
-                    view = Json(result.Equals(LocalAndSharePointFileManager.Success)
-                        ? Url.Action("CheckedOutDocument", "Documents", new {documentId = docId}):result);
-                    break;
                 case (int)SharepointActionEnum.Discard:
                     result=LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(docFile.Meeting.Group.Name, docFile.Name);
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
@@ -74,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
                     result=LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name,
                         docFile.Name, message, _userRepository.Get(Int32.Parse(Session["user"].ToString())).Email);
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
-                            ? Url.Action("CheckedOutDocument", "Documents", new { documentId = docId }) : result);
+                            ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
                     break;
             }
 
@@ -91,8 +87,23 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult Upload()
         {
-            var file = Request.Files;
-            return RedirectToAction("CheckedOutDocument");
+            if (Request.Files.Count <= 0) 
+                return RedirectToAction("Index","Home");
+
+            HttpPostedFileBase file = Request.Files[0];
+
+            if (file == null || file.ContentLength <= 0)
+                return RedirectToAction("Index","Home");
+
+            string fileName = Path.GetFileName(file.FileName);
+            string path = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
+            file.SaveAs(path);
+
+            int docId = _docFileRepository.Get().Where(df => df.Name.Equals(file.FileName)).Select(df => df.Id).First();
+
+            LocalAndSharePointFileManager.CommitChanges(_docFileRepository.Get(docId).Meeting.Group.Name, file.FileName);
+            
+            return RedirectToAction("CheckedOutDocument",new {documentId=docId,upload="upload Complete"});
         }
 
         private DocumentsViewModel ConvertToViewModel(DocumentFile docFile)

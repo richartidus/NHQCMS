@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
 {
     public class LocalAndSharePointFileManager
     {
-        private const string LocalPath = "/docs";
+        public const string LocalPath = "/docs";
         public const string Success = "true";
 
         /// <summary>
@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType))
                 return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, LocalPath))
+            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, AppDomain.CurrentDomain.BaseDirectory + LocalPath))
                 return "Uploading File to SharePoint failed";
 
             return Success;
@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public static string CommitChanges(string groupName, string fileName)
         {
-            if (!SharePointFileHandler.CreateNewFile(fileName, groupName, LocalPath))
+            if (!SharePointFileHandler.CreateNewFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory + LocalPath))
                 return "Uploading File to SharePoint failed";
 
             return Success;
@@ -60,7 +60,7 @@ namespace Nato.Cms.Models.Domain
                 file = null;
                 return "Could Not read from SharePoint";
             }
-            string filePath = string.Format("{0}/{1}/{2}", AppDomain.CurrentDomain.BaseDirectory, LocalPath, fileName);
+            string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory+ LocalPath, fileName);
             File.WriteAllBytes(filePath, byteArray);
 
             if (!File.Exists(filePath))
@@ -69,7 +69,7 @@ namespace Nato.Cms.Models.Domain
                 return "Could Not Write File to disk";
             }
 
-            file = string.Format("{0}/{1}", LocalPath, fileName);
+            file = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
             return Success;
         }
 
@@ -81,8 +81,8 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public static string DiscardCheckoutAndDeleteLocalFile(string groupName, string fileName)
         {
-            
-            string filePath = string.Format("{0}/{1}", LocalPath, fileName);
+
+            string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
 
             if (!SharePointFileHandler.DiscardCheckout(fileName, groupName))
                 return "Could Not Check in file";
@@ -104,9 +104,9 @@ namespace Nato.Cms.Models.Domain
 
         public static string CheckInDocumentChangesWithDescription(string groupName, string fileName, string description,string email)
         {
-            string filePath = string.Format("{0}/{1}", LocalPath, fileName);
+            string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
 
-            if (!SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description,LocalPath, email))
+            if (!SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description, AppDomain.CurrentDomain.BaseDirectory + LocalPath, email))
                 return "Could Not Check File In";
 
             if (!File.Exists(filePath))
