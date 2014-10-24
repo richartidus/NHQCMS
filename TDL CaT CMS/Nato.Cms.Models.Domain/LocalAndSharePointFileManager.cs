@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public static string CommitChanges(string groupName, string fileName)
         {
-            if (!SharePointFileHandler.CreateNewFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory + LocalPath))
+            if (!SharePointFileHandler.UpdateExistingFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory + LocalPath))
                 return "Uploading File to SharePoint failed";
 
             return Success;

@@ -37,12 +37,12 @@
             var postData = {
                 docId: @Model.DocId,
                 action: $($(this).siblings('span.hidden')).text(),
-                message:$('#commitMessage').text()
+                message: $('#commitMessage').val()
             };
             $.ajax({
-                url:'@Url.Action("ButtonAction")',
-                type:'POST',
-                data:postData,
+                url: '@Url.Action("ButtonAction")',
+                type: 'POST',
+                data: postData,
                 success: function(returnData) {
                     if (returnData != null && returnData.match(regex)) {
                         window.location.href = returnData;
@@ -50,11 +50,20 @@
                         alert(returnData);
                     }
                 },
-                failure:function() {
+                failure: function() {
                     alert("There was an issue with the system");
                 }
             });
-
         });
+
+        var actionResponse = function() {
+            var actionReply = window.location.search;
+            var act = "upload=";
+            if (actionReply.contains(""+act+"")) {
+                alert(actionReply.substring((actionReply.indexOf(""+act+"") + act.length), actionReply.length));
+            }
+        };
+
+        actionResponse();
     });
 </script>

@@ -158,24 +158,27 @@ namespace Nato.Cms.SharePoint
             {
                 ClientContext context;
                 Web web;
-
+                byte[] array;
                 List list = GetGroupList(groupName, out context, out web);
                 File file =
                     web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
                 context.Load(file);
                 context.ExecuteQuery();
-                FileCreationInformation fileInfo = new FileCreationInformation{Url = file.ServerRelativeUrl,Overwrite = true};
-                fileInfo.Content.Initialize();
                 
                 using (var fs = new FileStream(string.Format("{0}/{1}", localPath, name), FileMode.OpenOrCreate))
                 {
-                    byte[] buffer = new byte[8*1024];
-                    int byteReadInLastRead;
-                    while ((byteReadInLastRead = fs.Read(buffer, 0, buffer.Length)) > 0)
+                    using (MemoryStream tempStream = new MemoryStream())
                     {
-                        fileInfo.ContentStream.Write(buffer, 0, byteReadInLastRead);
+                        byte[] buffer = new byte[8*1024];
+                        int byteReadInLastRead;
+                        while ((byteReadInLastRead = fs.Read(buffer, 0, buffer.Length)) > 0)
+                        {
+                            tempStream.Write(buffer, 0, byteReadInLastRead);
+                        }
+                        array = tempStream.ToArray();
                     }
                 }
+                file.SaveBinary(new FileSaveBinaryInformation{Content = array});
                 context.ExecuteQuery();
             }
             catch
