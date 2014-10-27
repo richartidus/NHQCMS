@@ -15,10 +15,8 @@ namespace Nato.Cms.Models.Domain
         public string Name { get; set; }
         
         /// <summary>
-        /// Location of the file
+        /// Title of the Document
         /// </summary>
-        public string Location { get; set; }
-
         public string Title { get; set; }
 
         /// <summary>

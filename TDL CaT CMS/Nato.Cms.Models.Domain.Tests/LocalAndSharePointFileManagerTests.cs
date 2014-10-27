@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -9,7 +8,6 @@ namespace Nato.Cms.Models.Domain.Tests
     [TestClass]
     public class LocalAndSharePointFileManagerTests
     {
-        private const string Location = @"C:\Development";
         private static readonly Group TestGroup = new Group(1, "TDLCaT") {DocumentPrefix = "TDL"};
 
         private static readonly List<string> TagList = new List<string>
@@ -30,7 +28,6 @@ namespace Nato.Cms.Models.Domain.Tests
         private static readonly DocumentFile TestFile = new DocumentFile(1, 1, 1, 1, 1)
         {
             RevisionNumber = 1,
-            Location = Location,
             Name = "testDoc.docx",
             DocType = TestDocType
         };

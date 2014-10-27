@@ -13,13 +13,13 @@ namespace Nato.Cms.Models.Domain.Tests
             const string location = @"C:\Development";
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" };
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP");
-            DocumentFile file = new DocumentFile(1,1,1,1,1){RevisionNumber = 1,Location = location,Name="testDoc.docx",DocType = docType};
+            DocumentFile file = new DocumentFile(1,1,1,1,1){RevisionNumber = 1,Name="testDoc.docx",DocType = docType};
             
 
             
             Dictionary<string, string> metaTags = tagList.ToDictionary(tag => tag, tag => "test");
 
-            Assert.IsTrue(DocumentFileGenerator.CreateNewDocument(file,metaTags,docType),"File was not created");
+            Assert.IsTrue(DocumentFileGenerator.CreateNewDocument(file,metaTags,docType,location),"File was not created");
         }
     }
 }

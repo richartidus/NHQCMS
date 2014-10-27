@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
         public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType)
         {
-            docFile.Location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+            string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
 
             string localTemplateName = String.Format(TemplatesPath, docType.Name);
             string file;
@@ -30,10 +30,10 @@ namespace Nato.Cms.Models.Domain
             if (!result.Equals(Success))
                 return result;
 
-            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType))
+            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
                 return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, docFile.Location))
+            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, location))
                 return "Uploading File to SharePoint failed";
 
             return Success;

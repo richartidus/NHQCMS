@@ -110,7 +110,6 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentsViewModel docView = new DocumentsViewModel
             {
                 Name = docFile.Name,
-                Location = docFile.Location,
                 Revision = docFile.RevisionNumber,
                 Status = docFile.Status,
                 DocTypeId = docFile.DocTypeId,

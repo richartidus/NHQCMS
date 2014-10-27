@@ -188,7 +188,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 RevisionNumber = newRevision,
                 Status = FileStatus.Draft,
-                Location = oldRevision.Location,
                 Name = oldRevision.Name.Substring(0,oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal))+"-R"+newRevision+".docx"
             };
 
