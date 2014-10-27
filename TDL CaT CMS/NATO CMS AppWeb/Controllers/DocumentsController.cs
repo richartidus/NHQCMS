@@ -53,6 +53,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
+        public ActionResult ViewDocument(string docName, int docId)
+        {
+            DocumentFile docFile = _docFileRepository.Get(docId);
+            string fileLocation;
+            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, docName, false, out fileLocation);
+            ActionResult view = Json(new { filePath = fileLocation });
+            if (!result.Equals(LocalAndSharePointFileManager.Success))
+            {
+                view = Json(result);
+            }
+
+            return view;
+        }
+
+        [HttpPost]
         public ActionResult ButtonAction(int docId,int action,string message)
         {
             DocumentFile docFile = _docFileRepository.Get(docId);
