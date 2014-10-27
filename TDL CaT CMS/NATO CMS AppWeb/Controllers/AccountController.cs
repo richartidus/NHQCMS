@@ -101,6 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult LogOff()
         {
             FormsAuthentication.SignOut();
+            Session.Clear();
 
             return RedirectToAction("Index", "Home");
         }
