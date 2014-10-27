@@ -60,7 +60,6 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(50);
 
             this.Property(user => user.HouseNo)
-                .IsRequired()
                 .HasMaxLength(30);
 
             this.Property(user => user.City)

@@ -88,7 +88,6 @@ namespace Nato.Cms.App.Web.Models
         /// The users phone number.
         /// </summary>
         [Required]
-        [Phone]
         [MaxLength(25)]
         public string Phone { get; set; }
 
@@ -103,7 +102,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The users Fax number.
         /// </summary>
-        [Phone]
         [MaxLength(25)]
         public string Fax { get; set; }
 

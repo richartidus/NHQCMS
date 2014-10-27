@@ -376,6 +376,9 @@ namespace Nato.Cms.Models.Domain
                 if (!string.IsNullOrEmpty(value))
                 {
                     value = value.Trim();
+
+                    value = value.Replace(" ", "").Replace("+", "");
+
                     var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
@@ -440,17 +443,15 @@ namespace Nato.Cms.Models.Domain
             get { return m_HouseNo; }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("House Number / Name cannot be empty.");
-                }
+                    value = value.Trim();
 
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("House Number / Name contains invalid characters.");
+                    var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("House Number / Name contains invalid characters.");
+                    }
                 }
 
                 m_HouseNo = value;
