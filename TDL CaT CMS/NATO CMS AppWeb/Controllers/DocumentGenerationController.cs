@@ -203,8 +203,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dnco =_dncoRepository.Get().Where(dnco => dnco.DocTypeId == oldRevision.DocTypeId)
                         .Select(dnco => dnco.OrderList).First(),
                 Meeting = oldRevision.Meeting,
-                ConfigNumber =_docFileRepository.Get().Where(df => df.Id < oldRevision.Id && df.RevisionNumber==0)
-                        .Select(df => df).Count(df =>df.Meeting.Group.ConfigurationItems.Contains(_configRepository.Get(oldRevision.ConfigItemId))),
+                ConfigNumber =oldRevision.ConfigItemId,
             };
             model.DocNumber = GenerateDocumentNumber(model);
             ActionResult view = Json(Url.Action("Index", "Documents", new { groupId = model.Group.Id }));
@@ -232,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private string GenerateDocument(DocumentGenerationViewModel model)
         {
-            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.ConfigNumber)
+            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.Item.Id)
             {
                 Meeting = _meetingRepository.Get(model.Meeting.Id),
                 Name = model.DocNumber+".docx",
