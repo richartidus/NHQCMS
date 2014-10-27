@@ -239,7 +239,6 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = model.DocNumber+".docx",
                 RevisionNumber = model.Document.RevisionNumber,
                 Status = FileStatus.Draft,
-                Location = @"C:\Development",
             };
             
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);

@@ -9,6 +9,7 @@ namespace Nato.Cms.Models.Domain
     {
         public const string LocalPath = "/docs";
         public const string Success = "true";
+        private const string TemplatesPath = "templates/{0}_template.dotx";
 
         /// <summary>
         /// create new document with the DocumentFileGenerator, then upload to sharepoint with the SharePointFileHandler
@@ -20,10 +21,19 @@ namespace Nato.Cms.Models.Domain
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
         public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType)
         {
+            docFile.Location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+
+            string localTemplateName = String.Format(TemplatesPath, docType.Name);
+            string file;
+            string result = CheckoutDocument(groupName, localTemplateName, false, out file);
+
+            if (!result.Equals(Success))
+                return result;
+
             if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType))
                 return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, AppDomain.CurrentDomain.BaseDirectory + LocalPath))
+            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, docFile.Location))
                 return "Uploading File to SharePoint failed";
 
             return Success;
@@ -61,6 +71,11 @@ namespace Nato.Cms.Models.Domain
                 return "Could Not read from SharePoint";
             }
             string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory+ LocalPath, fileName);
+            string directory = Path.GetDirectoryName(filePath);
+            
+            if (directory != null && !Directory.Exists(directory))
+                Directory.CreateDirectory(directory);
+
             File.WriteAllBytes(filePath, byteArray);
 
             if (!File.Exists(filePath))
