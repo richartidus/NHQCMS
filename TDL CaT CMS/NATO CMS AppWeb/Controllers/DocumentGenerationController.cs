@@ -218,12 +218,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-            Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
+                Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
 
-            if (DocumentFileGenerator.CreateNewDocument(newFile, model.DocType, metaTags))
-            {
-                _docFileRepository.Save(newFile);
-            }
+                if (DocumentFileGenerator.CreateNewDocument(newFile, model.DocType, metaTags))
+                    SaveDocumentToDatabase(newFile);
             }
             catch (Exception ex)
             {
@@ -248,16 +246,18 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
 
             if (DocumentFileGenerator.CreateNewDocument(file, model.DocType, metaTags))
-            {
-                _docFileRepository.Save(file);
-                if (file.DocTypeId == _docTypeRepository.Get().First(dt=>dt.Abbreviation.Equals("CP")).Id)
-                {
-                    ChangeProposal cp = new ChangeProposal(file.Id);
-                    _changeProposalRepository.Save(cp);
-                    MovementHistory mh = new MovementHistory(cp.Id, _movementRepository.Get().First(mr => mr.Name.Equals("B")).Id);
-                    _movementHistoryRepository.Save(mh);
-                }
+                SaveDocumentToDatabase(file);
+        }
 
+        private void SaveDocumentToDatabase(DocumentFile file)
+        {
+            _docFileRepository.Save(file);
+            if (file.DocTypeId == _docTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
+            {
+                ChangeProposal cp = new ChangeProposal(file.Id);
+                _changeProposalRepository.Save(cp);
+                MovementHistory mh = new MovementHistory(cp.Id, _movementRepository.Get().First(mr => mr.Name.Equals("B")).Id);
+                _movementHistoryRepository.Save(mh);
             }
         }
 
