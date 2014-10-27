@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Account;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -73,6 +74,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (this.ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
             {
+                var SPAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password);
+                Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, SPAuthCookie);
+
                 FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
                 if (this.Url.IsLocalUrl(returnUrl))
                 {

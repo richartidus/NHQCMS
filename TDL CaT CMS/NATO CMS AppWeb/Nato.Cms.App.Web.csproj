@@ -149,6 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Filters\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -171,7 +172,6 @@
     <Compile Include="Controllers\NavBarController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Controllers\StandardMvcControllerBase.cs" />
-    <Compile Include="Filters\SharePointContextFilterAttribute.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
