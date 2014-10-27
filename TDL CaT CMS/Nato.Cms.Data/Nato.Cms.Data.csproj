@@ -149,10 +149,13 @@
       <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
+    <Compile Include="ModelMapping\MovementHistoryMap.cs" />
+    <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
@@ -164,11 +167,13 @@
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\ChangeProposalRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentFileRepository.cs" />
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
+    <Compile Include="Repositories\IChangeProposalRepository.cs" />
     <Compile Include="Repositories\ICommunityRepository.cs" />
     <Compile Include="Repositories\GroupRepository.cs" />
     <Compile Include="Repositories\ClassificationRepository.cs" />
@@ -180,6 +185,8 @@
     <Compile Include="Repositories\IDocumentTypeRepository.cs" />
     <Compile Include="Repositories\IGroupRepository.cs" />
     <Compile Include="Repositories\IMeetingRepository.cs" />
+    <Compile Include="Repositories\IMovementHistoryRepository.cs" />
+    <Compile Include="Repositories\IMovementRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
     <Compile Include="Repositories\IUserRepository.cs" />
@@ -187,6 +194,8 @@
     <Compile Include="Repositories\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\IReleasabilityRepository.cs" />
     <Compile Include="Repositories\MeetingRepository.cs" />
+    <Compile Include="Repositories\MovementHistoryRepository.cs" />
+    <Compile Include="Repositories\MovementRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Repositories\ServiceRepository.cs" />

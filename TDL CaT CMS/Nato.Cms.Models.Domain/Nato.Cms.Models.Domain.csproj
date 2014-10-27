@@ -44,6 +44,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ChangeProposal.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
     <Compile Include="DocumentNumberComponentOrdering.cs" />
     <Compile Include="DocumentNumberGenerator.cs" />
@@ -62,6 +63,8 @@
     <Compile Include="Community.cs" />
     <Compile Include="Meeting.cs" />
     <Compile Include="MeetingDateValidator.cs" />
+    <Compile Include="Movement.cs" />
+    <Compile Include="MovementHistory.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="Service.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
