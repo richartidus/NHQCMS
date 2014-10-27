@@ -26,6 +26,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IClassificationRepository _classificationRepository = default (IClassificationRepository);
         private readonly IReleasabilityRepository _releasabilityRepository = default (IReleasabilityRepository);
         private readonly IUserRepository _userRepository = default(IUserRepository);
+        private readonly IChangeProposalRepository _changeProposalRepository = default (IChangeProposalRepository);
+        private readonly IMovementHistoryRepository _movementHistoryRepository = default (IMovementHistoryRepository);
+        private readonly IMovementRepository _movementRepository = default (IMovementRepository);
 
         /// <summary>
         /// Constructor
@@ -39,9 +42,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="docTypeRepository"></param>
         /// <param name="releasabilityRepository"></param>
         /// <param name="userRepository"></param>
+        /// <param name="changeProposalRepository"></param>
+        /// <param name="movementHistoryRepository"></param>
+        /// <param name="movementRepository"></param>
         public DocumentGenerationController(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository, IClassificationRepository classificationRepository,
             IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo, IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository,
-            IUserRepository userRepository)
+            IUserRepository userRepository,IChangeProposalRepository changeProposalRepository,IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository)
         {
             _configRepository = configRepo;
             _meetingRepository = meetRepo;
@@ -52,6 +58,9 @@ namespace Nato.Cms.App.Web.Controllers
             _classificationRepository = classificationRepository;
             _releasabilityRepository = releasabilityRepository;
             _userRepository = userRepository;
+            _changeProposalRepository = changeProposalRepository;
+            _movementHistoryRepository = movementHistoryRepository;
+            _movementRepository = movementRepository;
         }
 
         /// <summary>
@@ -241,6 +250,14 @@ namespace Nato.Cms.App.Web.Controllers
             if (DocumentFileGenerator.CreateNewDocument(file, model.DocType, metaTags))
             {
                 _docFileRepository.Save(file);
+                if (file.DocTypeId == _docTypeRepository.Get().First(dt=>dt.Abbreviation.Equals("CP")).Id)
+                {
+                    ChangeProposal cp = new ChangeProposal(file.Id);
+                    _changeProposalRepository.Save(cp);
+                    MovementHistory mh = new MovementHistory(cp.Id, _movementRepository.Get().First(mr => mr.Name.Equals("B")).Id);
+                    _movementHistoryRepository.Save(mh);
+                }
+
             }
         }
 
