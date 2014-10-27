@@ -386,7 +386,6 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidValues = new string[]
             {
                 "+g49ae4g98r8e4ga",
-                "01234567890",
                 "+44.2452456444",
                 "+1-555-444-5487"
             };
@@ -404,10 +403,10 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new string[]
             {
-                "+441684377980",
-                "+14564561231",
-                "+9541231234",
-                "+78946564864"
+                "441684377980",
+                "14564561231",
+                "9541231234",
+                "78946564864"
             };
 
             var user = new User();
@@ -421,13 +420,13 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void TrimWhiteSpaceOnPhone_Test()
         {
-            const string expectedValue = "+441684377980";
+            const string expectedValue = "441684377980";
             var untrimmedValues = new string[]
             {
-                " +441684377980",
-                "+441684377980 ",
-                " +441684377980 ",
-                "   +441684377980  "
+                " 441684377980",
+                "441684377980 ",
+                " 441684377980 ",
+                "   441684377980  "
             };
 
             foreach (var untrimmedValue in untrimmedValues)
@@ -446,7 +445,6 @@ namespace Nato.Cms.Models.Domain.Tests
             var invalidValues = new string[]
             {
                 "+g49ae4g98r8e4ga",
-                "01234567890",
                 "+44.2452456444",
                 "+1-555-444-5487"
             };
@@ -464,10 +462,10 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new string[]
             {
-                "+441684377980",
-                "+14564561231",
-                "+9541231234",
-                "+78946564864"
+                "441684377980",
+                "14564561231",
+                "9541231234",
+                "78946564864"
             };
 
             var user = new User();
@@ -481,13 +479,13 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void TrimWhiteSpaceOnFax_Test()
         {
-            const string expectedValue = "+441684377980";
+            const string expectedValue = "441684377980";
             var untrimmedValues = new string[]
             {
-                " +441684377980",
-                "+441684377980 ",
-                " +441684377980 ",
-                "   +441684377980  "
+                " 441684377980",
+                "441684377980 ",
+                " 441684377980 ",
+                "   441684377980  "
             };
 
             foreach (var untrimmedValue in untrimmedValues)
@@ -607,23 +605,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User() { Street = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Street);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid house numbers cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidHouseNo_Test()
-        {
-            var invalidValues = new string[]
-            {
-                "Three",
-                "A House"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.HouseNo);
         }
 
         /// <summary>
