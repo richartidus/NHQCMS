@@ -42,7 +42,6 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(255);
 
             this.Property(user => user.AdditionalEmail)
-                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_AdditionalEmail") { IsUnique = true }))
                 .HasMaxLength(255);
 
             this.Property(user => user.Phone)
@@ -51,7 +50,7 @@ namespace Nato.Cms.Data.ModelMapping
 
             this.Property(user => user.NsnDsn)
                 .IsRequired()
-                .HasMaxLength(30);
+                .HasMaxLength(8);
 
             this.Property(user => user.Fax)
                 .HasMaxLength(25);
@@ -61,8 +60,7 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(50);
 
             this.Property(user => user.HouseNo)
-                .IsRequired()
-                .HasMaxLength(5);
+                .HasMaxLength(30);
 
             this.Property(user => user.City)
                 .IsRequired()
@@ -78,7 +76,10 @@ namespace Nato.Cms.Data.ModelMapping
 
             this.Property(user => user.Country)
                 .IsRequired()
-                .HasMaxLength(50);          
+                .HasMaxLength(50);
+
+            this.Property(user => user.Status)
+                .IsRequired();
         }
     }
 }

@@ -84,7 +84,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     _mGroupRepository.Save(group);
 
-                    SharePointHelper.AddSite(model.Name);
+                    var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                    sharePointHelper.AddSite(model.Name);
 
                     returnResult = RedirectToAction("Index");
                 }
@@ -145,7 +146,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var group = ConvertToDomainModel(model);
 
-                    SharePointHelper.RenameSite(model.ExistingName, group.Name);
+                    var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                    sharePointHelper.RenameSite(model.ExistingName, group.Name);
 
                     _mGroupRepository.Save(group);
 

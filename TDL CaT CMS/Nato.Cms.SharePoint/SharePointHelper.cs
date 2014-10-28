@@ -1,16 +1,14 @@
+using System.Net;
 using Microsoft.SharePoint.Client;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.SharePoint
 {
     /// <summary>
     /// Helpers methods for interacting with a SharePoint site
     /// </summary>
-    static public class SharePointHelper
+    public class SharePointHelper
     {
         /// <summary>
         /// The URL of the SharePoint site this application is installed to
@@ -18,33 +16,84 @@ namespace Nato.Cms.SharePoint
         private const string SHAREPOINT_URL = "https://SPSRV-BN:83/";
 
         /// <summary>
-        /// Used by the context to set up sites
+        /// Name of the Cookie containing the SharePoint authentication token
         /// </summary>
-        private const string NON_SSL_SHAREPOINT_URL = "http://sharepoint/";
-        
-        /// <summary>
-        /// Username to use for FormsAuthentication on the ClientContext
-        /// </summary>
-        private const string USERNAME = "cms-support@borwell.com";
+        private const string AUTH_COOKIE_NAME = "FedAuth";
 
         /// <summary>
-        /// Password to use for FormsAuthentication on the ClientContext
+        /// The key name used in the Session variable to store the auth cookie.
         /// </summary>
-        private const string PASSWORD = "77C41023C462!";
+        public const string COOKIE_SESSION_VARIABLE = "SPAuthCookie";
+
+        /// <summary>
+        /// The auth cookie to use when communicating with SharePoint
+        /// </summary>
+        private readonly Cookie m_AuthCookie = null;
+
+        /// <summary>
+        /// Create a new instance of SharePointHelper using the provided authentication cookie
+        /// </summary>
+        /// <param name="authCookie">The FedAuth cookie to use for the SharePoint Client Context</param>
+        public SharePointHelper(Cookie authCookie)
+        {
+            m_AuthCookie = authCookie;
+        }
 
         /// <summary>
         /// Gets a ClientContext to execute queries on SharePoint
         /// </summary>
         /// <returns>ClientContext for the SharePoint site</returns>
-        static public ClientContext GetContext()
+        public ClientContext GetContext()
         {
-            var context = new ClientContext(NON_SSL_SHAREPOINT_URL);
+            var context = new ClientContext(SHAREPOINT_URL);
 
-            //Log on using FormsAuthentication instead of using Windows Identity
-            context.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
-            context.FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(USERNAME, PASSWORD);
+            //Add the cookie to web requests made by the ClientContext
+            context.AuthenticationMode = ClientAuthenticationMode.Anonymous;
+            context.ExecutingWebRequest += new EventHandler<WebRequestEventArgs>((s, e) =>
+            {
+                e.WebRequestExecutor.WebRequest.CookieContainer = new CookieContainer();
+                e.WebRequestExecutor.WebRequest.CookieContainer.Add(m_AuthCookie);
+            });
 
             return context;
+        }
+
+        /// <summary>
+        /// Gets the FedAuth cookie for the SharePoint context
+        /// </summary>
+        /// <param name="userName">Username to use in the Forms Authentication</param>
+        /// <param name="password">Password to use in the Forms Authentication</param>
+        /// <returns>Auth cookie</returns>
+        static public Cookie GetAuthCookie(string userName, string password)
+        {
+            var context = new ClientContext(SHAREPOINT_URL);
+
+            WebRequestEventArgs args = null;
+
+            context.ExecutingWebRequest += new EventHandler<WebRequestEventArgs>((s, e) =>
+            {
+                args = e;
+            });
+
+            context.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
+            context.FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(userName, password);
+
+            context.ExecuteQuery();
+
+            var cookieCollection = args.WebRequestExecutor.WebRequest.CookieContainer.GetCookies(new Uri(SHAREPOINT_URL));
+            var authCookie = FindAuthCookie(cookieCollection);
+
+            return authCookie;
+        }
+
+        /// <summary>
+        /// Finds the SharePoint auth cookie within a CookieCollection
+        /// </summary>
+        /// <param name="cookies">CookieCollection to search</param>
+        /// <returns>Auth cookie if found, null otherwise</returns>
+        static private Cookie FindAuthCookie(CookieCollection cookies)
+        {
+            return cookies.Cast<Cookie>().FirstOrDefault(cookie => cookie.Name == AUTH_COOKIE_NAME);
         }
 
         /// <summary>
@@ -52,7 +101,7 @@ namespace Nato.Cms.SharePoint
         /// </summary>
         /// <param name="oldTitle">The title of the existing SharePoint site</param>
         /// <param name="newTitle">The new title for the existing SharePoint site</param>
-        static public void RenameSite(string oldTitle, string newTitle)
+        public void RenameSite(string oldTitle, string newTitle)
         {
             var context = GetContext();
 
@@ -60,7 +109,7 @@ namespace Nato.Cms.SharePoint
             context.Load(webs);
             context.ExecuteQuery();
 
-            var existingWeb = webs.Where(w => w.Title == oldTitle).First();
+            var existingWeb = webs.First(w => w.Title == oldTitle);
             existingWeb.Title = newTitle;
             existingWeb.ServerRelativeUrl = newTitle.Replace(' ', '_').Replace('&', '_').Replace('/', '_');
             existingWeb.Update();
@@ -72,7 +121,7 @@ namespace Nato.Cms.SharePoint
         /// Create a new SharePoint subsite under the applications main SharePoint site
         /// </summary>
         /// <param name="title"></param>
-        static public void AddSite(string title)
+        public void AddSite(string title)
         {
             var context = GetContext();
 

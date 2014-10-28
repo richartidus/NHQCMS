@@ -148,6 +148,26 @@
     <Compile Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.Designer.cs">
       <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.cs" />
+    <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.Designer.cs">
+      <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410220933548_ChangeNsnDsnLength.cs" />
+    <Compile Include="Migrations\201410220933548_ChangeNsnDsnLength.Designer.cs">
+      <DependentUpon>201410220933548_ChangeNsnDsnLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410220951356_AddUserStatus.cs" />
+    <Compile Include="Migrations\201410220951356_AddUserStatus.Designer.cs">
+      <DependentUpon>201410220951356_AddUserStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.cs" />
+    <Compile Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.Designer.cs">
+      <DependentUpon>201410221013260_RemoveUniqueFromAdditionalEmail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.cs" />
+    <Compile Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.Designer.cs">
+      <DependentUpon>201410271509292_RemoveRequiredFromUserHouseNumber.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
@@ -281,6 +301,21 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.resx">
       <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410211403346_ChangeUserHouseNoLength.resx">
+      <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410220933548_ChangeNsnDsnLength.resx">
+      <DependentUpon>201410220933548_ChangeNsnDsnLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410220951356_AddUserStatus.resx">
+      <DependentUpon>201410220951356_AddUserStatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.resx">
+      <DependentUpon>201410221013260_RemoveUniqueFromAdditionalEmail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.resx">
+      <DependentUpon>201410271509292_RemoveRequiredFromUserHouseNumber.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
