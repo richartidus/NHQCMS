@@ -75,7 +75,7 @@ namespace Nato.Cms.SharePoint
             {
                 args = e;
             };
-
+            
             context.AuthenticationMode = ClientAuthenticationMode.FormsAuthentication;
             context.FormsAuthenticationLoginInfo = new FormsAuthenticationLoginInfo(userName, password);
 
