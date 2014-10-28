@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Models.Domain
@@ -18,14 +19,15 @@ namespace Nato.Cms.Models.Domain
         /// <param name="metaTags"></param>
         /// <param name="groupName"></param>
         /// <param name="docType"></param>
+        /// <param name="cookie"></param>
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
-        public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType)
+        public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie)
         {
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
 
             string localTemplateName = String.Format(TemplatesPath, docType.Name);
             string file;
-            string result = CheckoutDocument(groupName, localTemplateName, false, out file);
+            string result = CheckoutDocument(groupName, localTemplateName, false,cookie, out file);
 
             if (!result.Equals(Success))
                 return result;
@@ -33,7 +35,7 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
                 return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, location))
+            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, location,cookie))
                 return "Uploading File to SharePoint failed";
 
             return Success;
@@ -44,10 +46,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="groupName"></param>
         /// <param name="fileName"></param>
+        /// <param name="cookie"></param>
         /// <returns></returns>
-        public static string CommitChanges(string groupName, string fileName)
+        public static string CommitChanges(string groupName, string fileName,Cookie cookie)
         {
-            if (!SharePointFileHandler.UpdateExistingFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory + LocalPath))
+            if (!SharePointFileHandler.UpdateExistingFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory + LocalPath,cookie))
                 return "Uploading File to SharePoint failed";
 
             return Success;
@@ -59,11 +62,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="groupName"></param>
         /// <param name="fileName"></param>
         /// <param name="checkout"></param>
+        /// <param name="cookie"></param>
         /// <param name="file"></param>
         /// <returns></returns>
-        public static string CheckoutDocument(string groupName, string fileName, bool checkout, out string file)
+        public static string CheckoutDocument(string groupName, string fileName, bool checkout,Cookie cookie, out string file)
         {
-            byte[] byteArray = SharePointFileHandler.GetExistingFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory+LocalPath,checkout);
+            byte[] byteArray = SharePointFileHandler.GetExistingFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory+LocalPath,checkout,cookie);
 
             if (byteArray == null)
             {
@@ -93,13 +97,14 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="groupName"></param>
         /// <param name="fileName"></param>
+        /// <param name="cookie"></param>
         /// <returns></returns>
-        public static string DiscardCheckoutAndDeleteLocalFile(string groupName, string fileName)
+        public static string DiscardCheckoutAndDeleteLocalFile(string groupName, string fileName,Cookie cookie)
         {
 
             string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
 
-            if (!SharePointFileHandler.DiscardCheckout(fileName, groupName))
+            if (!SharePointFileHandler.DiscardCheckout(fileName, groupName,cookie))
                 return "Could Not Check in file";
 
             if (!File.Exists(filePath))
@@ -117,11 +122,11 @@ namespace Nato.Cms.Models.Domain
             return Success;
         }
 
-        public static string CheckInDocumentChangesWithDescription(string groupName, string fileName, string description,string email)
+        public static string CheckInDocumentChangesWithDescription(string groupName, string fileName, string description,string email,Cookie cookie)
         {
             string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
 
-            if (!SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description, AppDomain.CurrentDomain.BaseDirectory + LocalPath, email))
+            if (!SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description, AppDomain.CurrentDomain.BaseDirectory + LocalPath, email,cookie))
                 return "Could Not Check File In";
 
             if (!File.Exists(filePath))

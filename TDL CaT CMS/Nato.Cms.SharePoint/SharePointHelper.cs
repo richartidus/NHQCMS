@@ -1,4 +1,5 @@
 using System.Net;
+using System.Runtime.Remoting.Contexts;
 using Microsoft.SharePoint.Client;
 using System;
 using System.Linq;
@@ -58,6 +59,14 @@ namespace Nato.Cms.SharePoint
             return context;
         }
 
+
+        public string GetUser()
+        {
+            var context = GetContext();
+            context.Load(context.Web.CurrentUser);
+            context.ExecuteQuery();
+            return context.Web.CurrentUser.UserId.NameId;
+        }
         /// <summary>
         /// Gets the FedAuth cookie for the SharePoint context
         /// </summary>

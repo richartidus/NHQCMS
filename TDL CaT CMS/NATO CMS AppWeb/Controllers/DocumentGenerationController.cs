@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 using WebGrease.Css.Extensions;
 using Group = Nato.Cms.Models.Domain.Group;
 
@@ -64,6 +66,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult NewDocument(int docTypeId,int groupId, int revision)
         {
+            SharePointHelper BENJAMIN = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _groupRepository.Get(groupId);
             List<ConfigurationItem> configItems = _configRepository.Get().Select(ci => ci).ToList();
             Meeting meeting =_meetingRepository.Get(group).First(m =>(0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
@@ -77,7 +80,8 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _classificationRepository.Get().Select(c => c).ToList();
             List<Releasability> releasabilities = _releasabilityRepository.Get().Select(r => r).ToList();
-            string nation = _userRepository.Get(Int32.Parse(Session["user"].ToString())).Nationality.Abbreviation;
+            Cms.Models.Domain.User fred = _userRepository.Get().First(u => u.Email.Equals(BENJAMIN.GetUser()));
+            string nation = fred.Nationality.Abbreviation;
 
             if (docType.Tags.Contains("ConfigItem"))
             {
@@ -211,7 +215,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
-                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType);
+                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 if (result.Equals(LocalAndSharePointFileManager.Success))
                 {
                     _docFileRepository.Save(newFile);
@@ -241,7 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
 
-            string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType);
+            string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             if (result.Equals(LocalAndSharePointFileManager.Success))
             {
                 _docFileRepository.Save(file);

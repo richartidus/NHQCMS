@@ -151,6 +151,7 @@
     <Compile Include="Migrations\201410271258067_RemoveLocationFromFileTable.cs" />
     <Compile Include="Migrations\201410271258067_RemoveLocationFromFileTable.Designer.cs">
       <DependentUpon>201410271258067_RemoveLocationFromFileTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.cs" />
     <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.Designer.cs">
       <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
