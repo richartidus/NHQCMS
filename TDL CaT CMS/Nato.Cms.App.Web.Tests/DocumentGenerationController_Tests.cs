@@ -22,6 +22,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private int SampleRepoSaveCallCount { get; set; }
         private int ChangeProposalSavecount { get; set; }
+        private int MovementHistorySaveCount { get; set; }
 
         private Group SampleGroup { get; set; }
         private Nation SampleNation { get; set; }
@@ -255,7 +256,7 @@ namespace Nato.Cms.App.Web.Tests
 
         private void PrepareSampleMovementsHistoryRepository()
         {
-            SampleRepoSaveCallCount = 0;
+            MovementHistorySaveCount = 0;
 
             List<MovementHistory> movements = new List<MovementHistory>
             {
@@ -264,7 +265,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockMeetingRepo = new Mock<IMovementHistoryRepository>();
             mockMeetingRepo.Setup(r => r.Save(It.IsAny<MovementHistory>()))
-                .Callback<MovementHistory>(m => SampleRepoSaveCallCount++);
+                .Callback<MovementHistory>(m => MovementHistorySaveCount++);
             mockMeetingRepo.Setup(r => r.Get()).Returns(movements);
 
             SampleHistoryRepository = mockMeetingRepo.Object;
@@ -421,6 +422,25 @@ namespace Nato.Cms.App.Web.Tests
             controller.CreateDocumentFile("TDL-SD-1-P5501-GBR-M1-R0");
 
             Assert.AreEqual(1, ChangeProposalSavecount);
+        }
+
+        [TestMethod]
+        public void NewMovementHistorySaved()
+        {
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,
+                SampleMeetingRepository, SampleFileRepository, SampleClassificationRepository, SampleDncoRepository,
+                SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository, SampleUserRepository,
+                SampleChangeProposalRepository, SampleHistoryRepository, SampleMovementRepository)
+            {
+                ControllerContext = MockSessionContext(),
+            };
+            controller.Url = new UrlHelper(new RequestContext(controller.HttpContext, controller.RouteData), new RouteCollection());
+
+            controller.Session.Add("user", SampleUserRepository.Get().First().Id);
+
+            controller.CreateDocumentFile("TDL-SD-1-P5501-GBR-M1-R0");
+
+            Assert.AreEqual(1,MovementHistorySaveCount);
         }
     }
 }
