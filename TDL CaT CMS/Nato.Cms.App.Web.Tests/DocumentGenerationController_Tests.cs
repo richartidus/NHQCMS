@@ -21,6 +21,7 @@ namespace Nato.Cms.App.Web.Tests
         /// Number of times the sample document types save method was called during the test
         /// </summary>
         private int SampleRepoSaveCallCount { get; set; }
+        private int ChangeProposalSavecount { get; set; }
 
         private Group SampleGroup { get; set; }
         private Nation SampleNation { get; set; }
@@ -47,7 +48,7 @@ namespace Nato.Cms.App.Web.Tests
             List<DocumentType> docType = new List<DocumentType>
                 {
                     new DocumentType(
-                        new List<string>{"Group","-","Relevancy","-","Number","-","ConfigurationItem","-","Nation","-","Meeting","-","Revision"}, "ChangeProposal", "Change Proposal", "CP",1
+                        new List<string>{"Group","Relevancy","Number","ConfigurationItem","Nation","Meeting","Revision"}, "ChangeProposal", "Change Proposal", "CP",1
                         ),
                     new DocumentType(
                             new List<string>{"Group","-","Relevancy","-","Number","-","ConfigurationItem","-","Nation","-","Meeting","-","Revision"}, "WorkingPaper","Working Paper","WP",1
@@ -220,7 +221,7 @@ namespace Nato.Cms.App.Web.Tests
 
         private void PrepareSampleChangeProposalRepository()
         {
-            SampleRepoSaveCallCount = 0;
+            ChangeProposalSavecount = 0;
 
             List<ChangeProposal> changes = new List<ChangeProposal>
             {
@@ -229,7 +230,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockChangeProposalRepo = new Mock<IChangeProposalRepository>();
             mockChangeProposalRepo.Setup(r => r.Save(It.IsAny<ChangeProposal>()))
-                .Callback<ChangeProposal>(m => SampleRepoSaveCallCount++);
+                .Callback<ChangeProposal>(m => ChangeProposalSavecount++);
             mockChangeProposalRepo.Setup(r => r.Get()).Returns(changes);
 
             SampleChangeProposalRepository = mockChangeProposalRepo.Object;
@@ -306,9 +307,10 @@ namespace Nato.Cms.App.Web.Tests
                 );
 
             mockHttpContext.Setup(c => c.Session["model"]).Returns(docGenerator);
+            mockHttpContext.Setup(c => c.Session["user"]).Returns("1");
 
             ControllerContext controllerContext = new ControllerContext(mockHttpContext.Object, new RouteData(), new Mock<ControllerBase>().Object);
-
+            
             return controllerContext;
         }
 
@@ -329,7 +331,7 @@ namespace Nato.Cms.App.Web.Tests
                     Groups = new List<Group> {SampleGroup},
                     City = "bb",
                     Country = SampleNation.Name,
-                    Fax = "ss",
+                    Fax = "654651654",
                     HouseNo = "2",
                     Street = "ss",
                     Status = User.AccountStatus.Activated,
@@ -340,6 +342,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockUserRepo = new Mock<IUserRepository>();
             mockUserRepo.Setup(r => r.Save(It.IsAny<User>())).Callback<User>(m => SampleRepoSaveCallCount++);
             mockUserRepo.Setup(r => r.Get()).Returns(users);
+            mockUserRepo.Setup(r => r.Get(1)).Returns(users[0]);
 
             SampleUserRepository = mockUserRepo.Object;
         }
@@ -393,13 +396,31 @@ namespace Nato.Cms.App.Web.Tests
                 ControllerContext = MockSessionContext()
             };
 
-
             var returnedAction = controller.UpdateDocumentName("Classified", "Classification");
 
             var model = controller.Session["model"];
 
             Assert.IsNotNull(model);
             Assert.IsFalse(string.IsNullOrEmpty((returnedAction).ToString()));
+        }
+
+        [TestMethod]
+        public void NewChangeProposalSavedToDatabase()
+        {
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,
+                SampleMeetingRepository, SampleFileRepository, SampleClassificationRepository, SampleDncoRepository,
+                SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository, SampleUserRepository,
+                SampleChangeProposalRepository, SampleHistoryRepository, SampleMovementRepository)
+            {
+                ControllerContext = MockSessionContext(),
+            };
+            controller.Url=new UrlHelper(new RequestContext(controller.HttpContext,controller.RouteData),new RouteCollection());
+            
+            controller.Session.Add("user",SampleUserRepository.Get().First().Id);
+
+            controller.CreateDocumentFile("TDL-SD-1-P5501-GBR-M1-R0");
+
+            Assert.AreEqual(1, ChangeProposalSavecount);
         }
     }
 }
