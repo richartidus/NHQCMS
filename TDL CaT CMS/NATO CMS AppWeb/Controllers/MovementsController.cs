@@ -42,6 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Movement movement = ConvertToDomainModel(model);
                     _movementRepository.Save(movement);
+                    return RedirectToAction("Index");
                 }
                 catch (Exception ex)
                 {

@@ -197,6 +197,7 @@
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
+    <Compile Include="Ninject\ChangeProposalRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
@@ -206,6 +207,8 @@
     <Compile Include="Ninject\DocumentTypeRepositoryResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\MovementHistoryDependancyResolver.cs" />
+    <Compile Include="Ninject\MovementRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />

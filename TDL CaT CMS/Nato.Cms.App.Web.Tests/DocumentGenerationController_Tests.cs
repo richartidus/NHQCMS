@@ -33,7 +33,10 @@ namespace Nato.Cms.App.Web.Tests
         private IClassificationRepository SampleClassificationRepository { get; set; }
         private IReleasabilityRepository SampleReleasabilityRepository { get; set; }
         private IDocumentNumberComponentOrderingRepository SampleDncoRepository { get; set; }
-        private IUserRepository sampleUserRepository { get; set; }
+        private IUserRepository SampleUserRepository { get; set; }
+        private IChangeProposalRepository SampleChangeProposalRepository { get; set; }
+        private IMovementRepository SampleMovementRepository { get; set; }
+        private IMovementHistoryRepository SampleHistoryRepository { get; set; }
         #endregion
 
         #region Initialisers
@@ -66,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             SampleRepoSaveCallCount = 0;
 
-            List<DocumentNumberComponentOrdering> dncoList= new List<DocumentNumberComponentOrdering>
+            List<DocumentNumberComponentOrdering> dncoList = new List<DocumentNumberComponentOrdering>
             {
                 new DocumentNumberComponentOrdering(new List<string>{"Group","-","Relevancy","-","Number","-","ConfigurationItem","-","Nation","-","Meeting","-","Revision"},1),
                 new DocumentNumberComponentOrdering(new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" },2)
@@ -215,12 +218,63 @@ namespace Nato.Cms.App.Web.Tests
             SampleFileRepository = mockDocFilesRepo.Object;
         }
 
+        private void PrepareSampleChangeProposalRepository()
+        {
+            SampleRepoSaveCallCount = 0;
+
+            List<ChangeProposal> changes = new List<ChangeProposal>
+            {
+                new ChangeProposal(1,1)
+            };
+
+            var mockChangeProposalRepo = new Mock<IChangeProposalRepository>();
+            mockChangeProposalRepo.Setup(r => r.Save(It.IsAny<ChangeProposal>()))
+                .Callback<ChangeProposal>(m => SampleRepoSaveCallCount++);
+            mockChangeProposalRepo.Setup(r => r.Get()).Returns(changes);
+
+            SampleChangeProposalRepository = mockChangeProposalRepo.Object;
+        }
+
+        private void PrepareSampleMovementsRepository()
+        {
+            SampleRepoSaveCallCount = 0;
+
+            List<Movement> movements = new List<Movement>
+            {
+                new Movement("B",1)
+            };
+
+            var mockMeetingRepo = new Mock<IMovementRepository>();
+            mockMeetingRepo.Setup(r => r.Save(It.IsAny<Movement>()))
+                .Callback<Movement>(m => SampleRepoSaveCallCount++);
+            mockMeetingRepo.Setup(r => r.Get()).Returns(movements);
+
+            SampleMovementRepository = mockMeetingRepo.Object;
+        }
+
+        private void PrepareSampleMovementsHistoryRepository()
+        {
+            SampleRepoSaveCallCount = 0;
+
+            List<MovementHistory> movements = new List<MovementHistory>
+            {
+                new MovementHistory(1,1,1)
+            };
+
+            var mockMeetingRepo = new Mock<IMovementHistoryRepository>();
+            mockMeetingRepo.Setup(r => r.Save(It.IsAny<MovementHistory>()))
+                .Callback<MovementHistory>(m => SampleRepoSaveCallCount++);
+            mockMeetingRepo.Setup(r => r.Get()).Returns(movements);
+
+            SampleHistoryRepository = mockMeetingRepo.Object;
+        }
+
         private ControllerContext MockSessionContext()
         {
-                        Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
-            List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
-            documentRelevancies.ForEach(r =>docRelevancies.Add(r,DocumentRelevancyAbbreviations
-                .GetDocumentRelevancyAbbreviations((DocumentRelevancy) Enum.Parse(typeof (DocumentRelevancy), r))));
+            Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
+            List<string> documentRelevancies = Enum.GetNames(typeof(DocumentRelevancy)).ToList();
+            documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations
+                .GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy), r))));
             List<Classification> classifications = SampleClassificationRepository.Get().Select(c => c).ToList();
             List<Releasability> releasabilities = SampleReleasabilityRepository.Get().Select(r => r).ToList();
             DocumentGenerationViewModel docGenerator = new DocumentGenerationViewModel
@@ -233,7 +287,7 @@ namespace Nato.Cms.App.Web.Tests
                 Item = SampleItemRepository.Get().First(),
                 DocRelevancies = docRelevancies,
                 DocRelevancy = docRelevancies.First().Value,
-                Document = new DocumentFile(1, 0, 0, 1, 0) {RevisionNumber = 0},
+                Document = new DocumentFile(1, 0, 0, 1, 0) { RevisionNumber = 0 },
                 Classifications = classifications,
                 Classification = classifications.First(),
                 Releasability = releasabilities.First(),
@@ -242,17 +296,17 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             var mockHttpContext = new Mock<HttpContextBase>();
-            
-            mockHttpContext.SetupSet(x => x.Session[It.IsAny<string>()]= It.IsAny<DocumentGenerationViewModel>())
+
+            mockHttpContext.SetupSet(x => x.Session[It.IsAny<string>()] = It.IsAny<DocumentGenerationViewModel>())
                 .Callback((string name, object value) =>
                 {
                     docGenerator = (DocumentGenerationViewModel)value;
                     mockHttpContext.SetupGet(x => x.Session[name]).Returns(docGenerator);
                 }
                 );
-            
+
             mockHttpContext.Setup(c => c.Session["model"]).Returns(docGenerator);
-            
+
             ControllerContext controllerContext = new ControllerContext(mockHttpContext.Object, new RouteData(), new Mock<ControllerBase>().Object);
 
             return controllerContext;
@@ -260,18 +314,42 @@ namespace Nato.Cms.App.Web.Tests
 
         private void PrepareUserRepository()
         {
-            List<User> users= new List<User>
+            SampleRepoSaveCallCount = 0;
+
+            List<User> users = new List<User>
             {
-                new User(1){FirstName = "Jack",LastName = "Madderson",Email ="jack.madderson@borwell.com",Nationality = SampleNation,Groups = {SampleGroup}}
+                new User(1)
+                {
+                    FirstName = "Jack",
+                    LastName = "Madderson",
+                    Email = "jack.madderson@borwell.com",
+                    AdditionalAddressInfo = "s",
+                    AdditionalEmail = "",
+                    Nationality = SampleNation,
+                    Groups = new List<Group> {SampleGroup},
+                    City = "bb",
+                    Country = SampleNation.Name,
+                    Fax = "ss",
+                    HouseNo = "2",
+                    Street = "ss",
+                    Status = User.AccountStatus.Activated,
+                    State = "ss"
+                }
             };
+
+            var mockUserRepo = new Mock<IUserRepository>();
+            mockUserRepo.Setup(r => r.Save(It.IsAny<User>())).Callback<User>(m => SampleRepoSaveCallCount++);
+            mockUserRepo.Setup(r => r.Get()).Returns(users);
+
+            SampleUserRepository = mockUserRepo.Object;
         }
-        
+
         [TestInitialize]
         public void InitialiseTests()
         {
             SampleGroup = new Group(1, "TDL CaT") { DocumentPrefix = "TDL" };
             SampleNation = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            
+
             PrepareSampleDocumentTypeRepository();
             PrepareSampleDocumentComponentOrderingRepository();
             PrepareGroupRepository();
@@ -281,19 +359,24 @@ namespace Nato.Cms.App.Web.Tests
             PrepareSampleItemRepository();
             PrepareSampleFileRepository();
             PrepareUserRepository();
+            PrepareSampleChangeProposalRepository();
+            PrepareSampleMovementsRepository();
+            PrepareSampleMovementsHistoryRepository();
         }
         #endregion
 
         [TestMethod]
         public void NewDocumentActionReturnsWithCorrectView()
         {
-            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,SampleMeetingRepository, SampleFileRepository, 
-                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,sampleUserRepository)
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,
+                SampleMeetingRepository, SampleFileRepository, SampleClassificationRepository, SampleDncoRepository,
+                SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository, SampleUserRepository,
+                SampleChangeProposalRepository, SampleHistoryRepository, SampleMovementRepository)
             {
                 ControllerContext = MockSessionContext()
             };
 
-            var returnedAction=controller.NewDocument(1, 1, 0);
+            var returnedAction = controller.NewDocument(1, 1, 0);
 
             Assert.IsNotNull(returnedAction);
         }
@@ -301,13 +384,16 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateDocumentActionUpdatesModelCorrectly()
         {
-            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,SampleMeetingRepository, SampleFileRepository, 
-                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,sampleUserRepository)
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,
+                SampleMeetingRepository, SampleFileRepository,
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository,
+                SampleReleasabilityRepository, SampleUserRepository, SampleChangeProposalRepository,
+                SampleHistoryRepository, SampleMovementRepository)
             {
                 ControllerContext = MockSessionContext()
             };
 
-            
+
             var returnedAction = controller.UpdateDocumentName("Classified", "Classification");
 
             var model = controller.Session["model"];

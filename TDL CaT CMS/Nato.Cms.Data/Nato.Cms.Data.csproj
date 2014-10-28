@@ -168,6 +168,10 @@
     <Compile Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.Designer.cs">
       <DependentUpon>201410271509292_RemoveRequiredFromUserHouseNumber.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.cs" />
+    <Compile Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.Designer.cs">
+      <DependentUpon>201410281039076_AddMovementsAndChangeProposalTypes.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
@@ -316,6 +320,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.resx">
       <DependentUpon>201410271509292_RemoveRequiredFromUserHouseNumber.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.resx">
+      <DependentUpon>201410281039076_AddMovementsAndChangeProposalTypes.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
