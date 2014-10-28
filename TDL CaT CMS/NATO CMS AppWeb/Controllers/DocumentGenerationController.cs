@@ -69,7 +69,32 @@ namespace Nato.Cms.App.Web.Controllers
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _groupRepository.Get(groupId);
             List<ConfigurationItem> configItems = _configRepository.Get().Select(ci => ci).ToList();
-            Meeting meeting =_meetingRepository.Get(group).First(m =>(0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+
+            if (!configItems.Any())
+            {
+                string error = string.Format("No Configuration Items available");
+                if (Session["error"] != null)
+                    Session["error"] = error;
+                else
+                    Session.Add("error", error);
+
+                return RedirectToAction("Error", "Home");
+            }
+
+            List<Meeting> meetings = _meetingRepository.Get(group).ToList();
+
+            if (!meetings.Any())
+            {
+                string error = string.Format("No Meetings for group {0}", group.Name);
+                if (Session["error"] != null)
+                    Session["error"] = error;
+                else
+                    Session.Add("error", error);
+
+                return RedirectToAction("Error", "Home");
+            }
+            Meeting meeting =meetings.First(m =>(0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+
             List<string> docOrdering = _dncoRepository.Get().Where(x => x.DocTypeId==docTypeId).Select(x => x.OrderList).First();
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
@@ -80,8 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _classificationRepository.Get().Select(c => c).ToList();
             List<Releasability> releasabilities = _releasabilityRepository.Get().Select(r => r).ToList();
-            Cms.Models.Domain.User fred = _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser()));
-            string nation = fred.Nationality.Abbreviation;
+            string nation = _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Abbreviation;
 
             if (docType.Tags.Contains("ConfigItem"))
             {

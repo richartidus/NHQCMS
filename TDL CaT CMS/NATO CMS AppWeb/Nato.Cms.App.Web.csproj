@@ -384,6 +384,7 @@
     <Content Include="Views\Service\Update.cshtml" />
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
     <Content Include="Views\Account\New.cshtml" />
+    <Content Include="Views\Home\Error.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

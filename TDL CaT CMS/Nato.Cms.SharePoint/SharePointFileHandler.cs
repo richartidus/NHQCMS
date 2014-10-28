@@ -212,7 +212,7 @@ namespace Nato.Cms.SharePoint
             Web website = context.Web;
             context.Load(website, w => w.Webs, w => w.Lists);
             context.ExecuteQuery();
-            web = website.Webs.ToList().First(w => w.Url.Replace(sharePointUrl, "").Equals(location));
+            web = website.Webs.ToList().First(w => w.Url.Replace(sharePointUrl, "").Equals(SharePointHelper.GetSiteUrl(location)));
             List list = web.Lists.GetByTitle("Documents");
             context.Load(list.RootFolder);
             context.ExecuteQuery();
