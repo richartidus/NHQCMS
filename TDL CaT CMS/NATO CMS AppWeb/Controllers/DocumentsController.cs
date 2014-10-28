@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentFile docFile = _docFileRepository.Get(docId);
             ActionResult view = null;
             string result;
-            SharePointHelper BENJAMIN = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
 
             switch (action)
             {
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
                     break;
                 case (int)SharepointActionEnum.CheckIn:
                     result=LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name,
-                        docFile.Name, message, _userRepository.Get().First(u=>u.Email.Equals(BENJAMIN.GetUser())).Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                        docFile.Name, message, _userRepository.Get().First(u=>u.Email.Equals(sharePointHelper.GetUser())).Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                             ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
                     break;
@@ -123,7 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
         {
-            SharePointHelper BENJAMIN = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             DocumentsViewModel docView = new DocumentsViewModel
             {
                 Name = docFile.Name,
@@ -131,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Status = docFile.Status,
                 DocTypeId = docFile.DocTypeId,
                 DocId = docFile.Id,
-                Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name, _userRepository.Get().First(u => u.Email.Equals(BENJAMIN.GetUser())).Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
+                Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name, _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
             };
 
             return docView;
