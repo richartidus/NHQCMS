@@ -29,6 +29,12 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IChangeProposalRepository _changeProposalRepository = default (IChangeProposalRepository);
         private readonly IMovementHistoryRepository _movementHistoryRepository = default (IMovementHistoryRepository);
         private readonly IMovementRepository _movementRepository = default (IMovementRepository);
+        private readonly IRevisionHistoryRepository _revisionHistoryRepository = default (IRevisionHistoryRepository);
+
+        /// <summary>
+        /// private vars for Revision history storage
+        /// </summary>
+        private int _originalDocumentId=0;
 
         /// <summary>
         /// Constructor
@@ -45,9 +51,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="changeProposalRepository"></param>
         /// <param name="movementHistoryRepository"></param>
         /// <param name="movementRepository"></param>
+        /// <param name="revisionHistoryRepository"></param>
         public DocumentGenerationController(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository, IClassificationRepository classificationRepository,
             IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo, IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository,
-            IUserRepository userRepository,IChangeProposalRepository changeProposalRepository,IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository)
+            IUserRepository userRepository,IChangeProposalRepository changeProposalRepository,IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
+            IRevisionHistoryRepository revisionHistoryRepository)
         {
             _configRepository = configRepo;
             _meetingRepository = meetRepo;
@@ -61,6 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
             _changeProposalRepository = changeProposalRepository;
             _movementHistoryRepository = movementHistoryRepository;
             _movementRepository = movementRepository;
+            _revisionHistoryRepository = revisionHistoryRepository;
         }
 
         /// <summary>
@@ -189,7 +198,7 @@ namespace Nato.Cms.App.Web.Controllers
                             (0 <= DateTime.Compare(DateTime.UtcNow, m.Start)) &&
                             (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
             int newRevision = oldRevision.RevisionNumber + 1;
-            
+            _originalDocumentId = oldRevision.Id;
             DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId)
             {
                 RevisionNumber = newRevision,
@@ -252,6 +261,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void SaveDocumentToDatabase(DocumentFile file)
         {
             _docFileRepository.Save(file);
+            SaveRevisionHistory(file);
             if (file.DocTypeId == _docTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
             {
                 ChangeProposal cp = new ChangeProposal(file.Id);
@@ -259,6 +269,13 @@ namespace Nato.Cms.App.Web.Controllers
                 MovementHistory mh = new MovementHistory(cp.Id, _movementRepository.Get().First(mr => mr.Name.Equals("B")).Id);
                 _movementHistoryRepository.Save(mh);
             }
+        }
+
+        private void SaveRevisionHistory(DocumentFile file)
+        {
+            int origDocId = _originalDocumentId != 0 ? file.Id : _originalDocumentId;
+            RevisionHistory revision = new RevisionHistory(file.MeetingId,origDocId,file.RevisionNumber,file.Id);
+            _revisionHistoryRepository.Save(revision);
         }
 
         private Dictionary<string, string> GenerateMetaTags(DocumentGenerationViewModel model, DocumentFile file)

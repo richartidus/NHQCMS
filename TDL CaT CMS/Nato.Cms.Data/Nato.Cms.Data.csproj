@@ -180,6 +180,7 @@
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementHistoryMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
+    <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
@@ -213,6 +214,7 @@
     <Compile Include="Repositories\IMovementRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
+    <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
     <Compile Include="Repositories\IUserRepository.cs" />
     <Compile Include="Repositories\IServiceRepository.cs" />
     <Compile Include="Repositories\INatoRankTitleRepository.cs" />
@@ -221,6 +223,7 @@
     <Compile Include="Repositories\MovementHistoryRepository.cs" />
     <Compile Include="Repositories\MovementRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
+    <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />

@@ -210,6 +210,7 @@
     <Compile Include="Ninject\MovementHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\MovementRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\RevisionHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />

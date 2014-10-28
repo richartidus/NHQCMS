@@ -23,6 +23,7 @@ namespace Nato.Cms.App.Web.Tests
         private int SampleRepoSaveCallCount { get; set; }
         private int ChangeProposalSavecount { get; set; }
         private int MovementHistorySaveCount { get; set; }
+        private int RevisionHistorySaveCount { get; set; }
 
         private Group SampleGroup { get; set; }
         private Nation SampleNation { get; set; }
@@ -38,7 +39,8 @@ namespace Nato.Cms.App.Web.Tests
         private IUserRepository SampleUserRepository { get; set; }
         private IChangeProposalRepository SampleChangeProposalRepository { get; set; }
         private IMovementRepository SampleMovementRepository { get; set; }
-        private IMovementHistoryRepository SampleHistoryRepository { get; set; }
+        private IMovementHistoryRepository SampleMovementHistoryRepository { get; set; }
+        private IRevisionHistoryRepository SampleRevisionHistoryRepository { get; set; }
         #endregion
 
         #region Initialisers
@@ -268,7 +270,20 @@ namespace Nato.Cms.App.Web.Tests
                 .Callback<MovementHistory>(m => MovementHistorySaveCount++);
             mockMeetingRepo.Setup(r => r.Get()).Returns(movements);
 
-            SampleHistoryRepository = mockMeetingRepo.Object;
+            SampleMovementHistoryRepository = mockMeetingRepo.Object;
+        }
+
+        private void PrepareSampleRevisionHistoryRepository()
+        {
+            List<RevisionHistory> revisions = new List<RevisionHistory>
+            {
+                new RevisionHistory(1,1,0,1)
+            };
+
+            var mockRevisionRepo = new Mock<IRevisionHistoryRepository>();
+            mockRevisionRepo.Setup(r => r.Save(It.IsAny<RevisionHistory>()))
+                .Callback<RevisionHistory>(m => RevisionHistorySaveCount++);
+            mockRevisionRepo.Setup(r => r.Get()).Returns(revisions);
         }
 
         private ControllerContext MockSessionContext()
@@ -366,16 +381,16 @@ namespace Nato.Cms.App.Web.Tests
             PrepareSampleChangeProposalRepository();
             PrepareSampleMovementsRepository();
             PrepareSampleMovementsHistoryRepository();
+            PrepareSampleRevisionHistoryRepository();
         }
         #endregion
 
         [TestMethod]
         public void NewDocumentActionReturnsWithCorrectView()
         {
-            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,
-                SampleMeetingRepository, SampleFileRepository, SampleClassificationRepository, SampleDncoRepository,
-                SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository, SampleUserRepository,
-                SampleChangeProposalRepository, SampleHistoryRepository, SampleMovementRepository)
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository, SampleMeetingRepository, SampleFileRepository,
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,
+                SampleUserRepository, SampleChangeProposalRepository, SampleMovementHistoryRepository, SampleMovementRepository, SampleRevisionHistoryRepository)
             {
                 ControllerContext = MockSessionContext()
             };
@@ -388,11 +403,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateDocumentActionUpdatesModelCorrectly()
         {
-            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,
-                SampleMeetingRepository, SampleFileRepository,
-                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository,
-                SampleReleasabilityRepository, SampleUserRepository, SampleChangeProposalRepository,
-                SampleHistoryRepository, SampleMovementRepository)
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,SampleMeetingRepository, SampleFileRepository,
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository,SampleReleasabilityRepository,
+                SampleUserRepository, SampleChangeProposalRepository,SampleMovementHistoryRepository, SampleMovementRepository,SampleRevisionHistoryRepository)
             {
                 ControllerContext = MockSessionContext()
             };
@@ -408,10 +421,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewChangeProposalSavedToDatabase()
         {
-            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,
-                SampleMeetingRepository, SampleFileRepository, SampleClassificationRepository, SampleDncoRepository,
-                SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository, SampleUserRepository,
-                SampleChangeProposalRepository, SampleHistoryRepository, SampleMovementRepository)
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository, SampleMeetingRepository, SampleFileRepository,
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,
+                SampleUserRepository, SampleChangeProposalRepository, SampleMovementHistoryRepository, SampleMovementRepository, SampleRevisionHistoryRepository)
             {
                 ControllerContext = MockSessionContext(),
             };
@@ -427,10 +439,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewMovementHistorySaved()
         {
-            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository,
-                SampleMeetingRepository, SampleFileRepository, SampleClassificationRepository, SampleDncoRepository,
-                SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository, SampleUserRepository,
-                SampleChangeProposalRepository, SampleHistoryRepository, SampleMovementRepository)
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository, SampleMeetingRepository, SampleFileRepository,
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,
+                SampleUserRepository, SampleChangeProposalRepository, SampleMovementHistoryRepository, SampleMovementRepository, SampleRevisionHistoryRepository)
             {
                 ControllerContext = MockSessionContext(),
             };
@@ -441,6 +452,24 @@ namespace Nato.Cms.App.Web.Tests
             controller.CreateDocumentFile("TDL-SD-1-P5501-GBR-M1-R0");
 
             Assert.AreEqual(1,MovementHistorySaveCount);
+        }
+
+        [TestMethod]
+        public void NewRevisionHistorySaved()
+        {
+            DocumentGenerationController controller = new DocumentGenerationController(SampleGroupRepository, SampleMeetingRepository, SampleFileRepository,
+                SampleClassificationRepository, SampleDncoRepository, SampleItemRepository, SampleDocumentTypeRepository, SampleReleasabilityRepository,
+                SampleUserRepository, SampleChangeProposalRepository, SampleMovementHistoryRepository, SampleMovementRepository, SampleRevisionHistoryRepository)
+            {
+                ControllerContext = MockSessionContext(),
+            };
+            controller.Url = new UrlHelper(new RequestContext(controller.HttpContext, controller.RouteData), new RouteCollection());
+
+            controller.Session.Add("user", SampleUserRepository.Get().First().Id);
+
+            controller.CreateDocumentFile("TDL-SD-1-P5501-GBR-M1-R0");
+
+            Assert.AreEqual(1, RevisionHistorySaveCount);
         }
     }
 }
