@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using System.Net;
-using System.Runtime.InteropServices;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.SharePoint.Tests
