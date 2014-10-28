@@ -19,7 +19,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Name of the Cookie containing the SharePoint authentication token.
         /// </summary>
-        private const string AUTH_COOKIE_NAME = "FedAuth";
+        public const string AUTH_COOKIE_NAME = "FedAuth";
 
         /// <summary>
         /// The key name used in the Session variable to store the auth cookie.
