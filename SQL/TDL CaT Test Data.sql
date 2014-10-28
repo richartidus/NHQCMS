@@ -12,51 +12,51 @@ INSERT INTO "Community" ("Id", "Name") VALUES
 SET IDENTITY_INSERT Community OFF;
 
 SET IDENTITY_INSERT [dbo].[Group] ON;
-INSERT INTO "Group" ("Id", "Name", "ParentId") VALUES
-	(3, 'TDL CaT', NULL),
-	(4, 'C3 Board', NULL),
-	(5, 'MC3 CaT', NULL),
-	(6, 'NIMA', NULL),
-	(7, 'Architecture CaT', NULL),
-	(8, 'Interop Profiles CaT', NULL),
-	(9, 'Tiger Team TOR', NULL),
-	(10, 'NPMA-NPAG', NULL),
-	(11, 'CaP/1 CIS', NULL),
-	(12, 'TDL CaT ITS', 3),
-	(13, 'TDL CaT NMS', 3),
-	(14, 'TDL CaT XMLS', 3),
-	(15, 'ALTBMD Workshop', NULL),
-	(16, 'Link 22 Transition Workshop', NULL),
-	(17, 'NTDLS', NULL),
-	(18, 'LOS Comms CaT', NULL),
-	(19, 'NACPWS', NULL),
-	(20, 'BLOS Comms', NULL),
-	(21, 'MTF CaT', NULL),
-	(22, 'SATCOM CaT', NULL),
-	(23, 'Network and Security', NULL),
-	(24, 'IIS CaT', NULL),
-	(25, 'NSG', NULL),
-	(26, 'CaP/2 Nav/Ident', NULL),
-	(27, 'FFT CaT', NULL),
-	(28, 'BCID CaT', NULL),
-	(29, 'IFF CaT', NULL),
-	(30, 'NAVWAR CaT', NULL),
-	(32, 'CaP/3 Civ/Mil Spectrum', NULL),
-	(33, 'SpA CaT', NULL),
-	(34, 'WRC15 CaT', NULL),
-	(35, 'ISTCCT', NULL),
-	(36, 'UHF REORG CaT', NULL),
-	(37, 'CaP/4 IA & Cyber Defence', NULL),
-	(38, 'IA CD Workshops', NULL),
-	(39, 'Crypto CaT', NULL),
-	(40, 'Common Criteria CaT', NULL),
-	(41, 'Cyber Defence CaT', NULL),
-	(42, 'Interop Assessment', NULL),
-	(43, 'C3B CFI', NULL),
-	(44, 'NCPAC', NULL),
-	(45, 'SC (CISS)', NULL),
-	(47, 'Meta Data Harm', NULL),
-	(48, 'WECDIS CaT', NULL);
+INSERT INTO "Group" ("Id", "Name", "ParentId","DocumentPrefix","GroupType") VALUES
+	(3, 'TDL CaT', 11,'TDL',3),
+	(4, 'C3 Board', NULL,'AC/322',1),
+	(5, 'MC3 CaT', 4,'MC3',3),
+	(6, 'NIMA', 4,'NIMA',0),
+	(7, 'Architecture CaT', 4,'Architecture',3),
+	(8, 'Interop Profiles CaT', 4,'Interop Profiles',3),
+	(9, 'Tiger Team TOR', 4,'Tiger Team',0),
+	(10, 'NPMA-NPAG', 4,'NPMA-NPAG',0),
+	(11, 'CaP/1 CIS', 4,'AC/322(CP1)',2),
+	(12, 'TDL CaT ITS', 3,'TDL ITS',3),
+	(13, 'TDL CaT NMS', 3,'TDL NMS',3),
+	(14, 'TDL CaT XMLS', 3,'TDL XMLS',3),
+	(15, 'ALTBMD Workshop',3, 'TDL ALTBMDWS',3),
+	(16, 'Link 22 Transition Workshop', 3,'TDL L22TWS',3),
+	(17, 'NTDLS', 3,'NTDLS',3),
+	(18, 'LOS Comms CaT', 11,'LOS Comms',3),
+	(19, 'NACPWS', 18,'NACPWS',3),
+	(20, 'BLOS Comms', 18,'BLOS Comms',3),
+	(21, 'MTF CaT', 11,'MTF',3),
+	(22, 'SATCOM CaT', 11,'SATCOM',3),
+	(23, 'Network and Security', 11,'Network and Security',3),
+	(24, 'IIS CaT', 11,'IIS',3),
+	(25, 'NSG', 24,'NSG',3),
+	(26, 'CaP/2 Nav/Ident', 4,'AC/322(CP2)',2),
+	(27, 'FFT CaT', 26,'FFT',3),
+	(28, 'BCID CaT', 26,'BCID',3),
+	(29, 'IFF CaT', 26,'IFF',3),
+	(30, 'NAVWAR CaT',26, 'NAVWAR',3),
+	(32, 'CaP/3 Civ/Mil Spectrum', 4,'AC/322(CP3)',2),
+	(33, 'SpA CaT',32,'SpA',3),
+	(34, 'WRC15 CaT', 32,'WRC15',3),
+	(35, 'ISTCCT', 32,'ISTCCT',3),
+	(36, 'UHF REORG CaT', 32,'UHF REORG',3),
+	(37, 'CaP/4 IA & Cyber Defence', 4,'AC/322(CP4)',2),
+	(38, 'IA CD Workshops', NULL,NULL,3),
+	(39, 'Crypto CaT', 37,'Crypto',3),
+	(40, 'Common Criteria CaT',37,'Common Criteria',3),
+	(41, 'Cyber Defence CaT', 37,'Cyber Defence',3),
+	(42, 'Interop Assessment', NULL,NULL,3),
+	(43, 'C3B CFI', 37,'C3B CFI',3),
+	(44, 'NCPAC Workshop', 37,'NCPACWS',3),
+	(45, 'SC (CISS)', 37,'SC (CISS)',3),
+	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3),
+	(48, 'WECDIS CaT', 37,'WECDIS',3);
 SET IDENTITY_INSERT [dbo].[Group] OFF;
 
 SET IDENTITY_INSERT Nation ON;
@@ -184,7 +184,8 @@ INSERT INTO "Releasability" ("Id", "Name") VALUES
 	(4, 'Australia'),
 	(2, 'EAPC'),
 	(1, 'EAPC and Australia'),
-	(3, 'PfP');
+	(3, 'PfP'),
+	(5,'Default');
 SET IDENTITY_INSERT Releasability OFF;
 
 INSERT INTO "ReleasabilityCommunities" ("Releasability_Id", "Community_Id") VALUES
@@ -194,7 +195,8 @@ INSERT INTO "ReleasabilityCommunities" ("Releasability_Id", "Community_Id") VALU
 	(4, 1),
 	(1, 3),
 	(2, 3),
-	(3, 4);
+	(3, 4),
+	(5,1);
 
 INSERT INTO "ReleasabilityNations" ("Releasability_Id", "Nation_Id") VALUES
 	(1, 30),
@@ -209,3 +211,10 @@ INSERT INTO "Service" ("Id", "Name") VALUES
 	(4, 'Marines'),
 	(3, 'Navy');
 SET IDENTITY_INSERT [dbo].[Service] OFF;
+
+INSERT INTO DocumentType VALUES ('WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId')
+INSERT INTO DocumentType VALUES ('ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId')
+INSERT INTO DocumentNumberComponentOrdering VALUES('Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2)
+INSERT INTO DocumentNumberComponentOrdering VALUES('Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title',1)
+
+
