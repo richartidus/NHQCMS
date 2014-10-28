@@ -149,6 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Filters\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -171,11 +172,10 @@
     <Compile Include="Controllers\NavBarController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Controllers\StandardMvcControllerBase.cs" />
-    <Compile Include="Filters\SharePointContextFilterAttribute.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Models\Account\LogOnViewModel.cs" />
+    <Compile Include="Models\LogOnViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
     <Compile Include="Models\CommunityViewModel.cs" />
     <Compile Include="Models\ClassificationViewModel.cs" />
@@ -194,6 +194,7 @@
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\UserViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
@@ -215,6 +216,8 @@
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\intlTelInput\img\flags.png" />
+    <Content Include="Content\intlTelInput\css\intlTelInput.css" />
     <Content Include="Content\signin.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
@@ -261,11 +264,62 @@
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\.gitignore" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\.jshintrc" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\.travis.yml" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\bower.json" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\index.md" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\package.json" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\README.md" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\tmpls\jquery.hbs" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\tmpls\umd.hbs" />
     <None Include="Scripts\jquery-1.11.1.intellisense.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\inpt-sel.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\pattern-matcher.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\pattern.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\utils.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\inpt-sel.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\pattern-matcher.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\pattern.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\utils.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\formatter.min.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\jquery.formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\jquery.formatter.min.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\demos.html" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\formatter.min.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\jquery.formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\jquery.formatter.min.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\scale.fix.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\stylesheets\pygment_trac.css" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\stylesheets\styles.css" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\_layouts\master.html" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\Gruntfile.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\inpt-sel.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\pattern-matcher.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\pattern.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\utils.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern-matcher.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
+    <Content Include="Scripts\intlTelInput.js" />
+    <Content Include="Scripts\intlTelInput.min.js" />
     <Content Include="Scripts\jquery-1.11.1.js" />
     <Content Include="Scripts\jquery-1.11.1.min.js" />
     <Content Include="Scripts\jquery-ui-1.11.1.js" />
     <Content Include="Scripts\jquery-ui.min-1.11.1.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\libphonenumber\utils.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.js" />
@@ -329,6 +383,7 @@
     <Content Include="Views\Service\New.cshtml" />
     <Content Include="Views\Service\Update.cshtml" />
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
+    <Content Include="Views\Account\New.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
