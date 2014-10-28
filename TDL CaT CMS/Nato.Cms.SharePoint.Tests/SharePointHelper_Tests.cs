@@ -1,9 +1,5 @@
-using System.Diagnostics.Eventing.Reader;
 using System.Net;
-using Moq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Microsoft.SharePoint.Client;
-using System.Web.Mvc;
 
 namespace Nato.Cms.SharePoint.Tests
 {
@@ -61,5 +57,49 @@ namespace Nato.Cms.SharePoint.Tests
             }
         }
 
+        /// <summary>
+        /// Makes sure that FindAuthCookie returns the correct cookie, or null if it can't be found
+        /// </summary>
+        [TestMethod]
+        public void FindAuthCookie_Test()
+        {
+            var testCollections = new[]
+            {
+                new {
+                    Values = new CookieCollection
+                    {
+                        new Cookie("TestCookie", "IrrelevantValue"),
+                        new Cookie("FedAuth", "TokenWouldBeHere")
+                    }, ContainsAuthCookie = true
+                },
+                new {
+                    Values = new CookieCollection
+                    {
+                        new Cookie("FedAuth", "TokenWouldBeHere")
+                    }, ContainsAuthCookie = true
+                },
+                new
+                {
+                    Values = new CookieCollection
+                    {
+                        new Cookie("AnotherCookie", "This cookie is not the SP token!")
+                    }, ContainsAuthCookie = false
+                }
+            };
+
+            foreach (var collection in testCollections)
+            {
+                var cookie = SharePointHelper.FindAuthCookie(collection.Values);
+
+                if (collection.ContainsAuthCookie)
+                {
+                    Assert.IsNotNull(cookie);
+                }
+                else
+                {
+                    Assert.IsNull(cookie);
+                }
+            }
+        }
     }
 }

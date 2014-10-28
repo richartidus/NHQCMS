@@ -92,7 +92,7 @@ namespace Nato.Cms.SharePoint
         /// </summary>
         /// <param name="cookies">CookieCollection to search.</param>
         /// <returns>Auth cookie if found, null otherwise.</returns>
-        static private Cookie FindAuthCookie(CookieCollection cookies)
+        static public Cookie FindAuthCookie(CookieCollection cookies)
         {
             return cookies.Cast<Cookie>().FirstOrDefault(cookie => cookie.Name == AUTH_COOKIE_NAME);
         }
