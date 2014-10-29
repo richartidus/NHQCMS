@@ -58,7 +58,7 @@ namespace Nato.Cms.SharePoint
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
             context.Load(file);
 
-            if(checkout)
+            if(checkout && file.CheckedOutByUser==null)
                 file.CheckOut();
 
             context.ExecuteQuery();

@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentFile docFile = _docFileRepository.Get(docId);
             string fileLocation;
             string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, docName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
-            ActionResult view =Json(new{view = Url.Action("CheckedOutDocument", "Documents", new {documentId = docId}),filePath = fileLocation});
+            ActionResult view =Json(new{view = Url.Action("CheckedOutDocument", "Documents", new {documentId = docId})});
             if (!result.Equals(LocalAndSharePointFileManager.Success))
             {
                 view = Json(result);
@@ -96,6 +96,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CheckedOutDocument(int documentId)
         {
             DocumentsViewModel model = ConvertToViewModel(_docFileRepository.Get(documentId));
+            string fileLocation;
+            string result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
+
+            ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
 
             return View(model);
         }
@@ -131,6 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Status = docFile.Status,
                 DocTypeId = docFile.DocTypeId,
                 DocId = docFile.Id,
+                Group = docFile.Meeting.Group.Name,
                 Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name, _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
             };
 
