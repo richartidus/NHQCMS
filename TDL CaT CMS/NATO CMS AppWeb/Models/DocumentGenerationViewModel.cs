@@ -41,5 +41,7 @@ namespace Nato.Cms.App.Web.Models
         public int ConfigNumber { get; set; }
 
         public string Nation { get; set; }
+
+        public List<DocumentFile> DocumentLink { get; set; }
     }
 }

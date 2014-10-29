@@ -40,6 +40,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ChangeProposal.cs" />
+    <Compile Include="CommentSheet.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
     <Compile Include="DocumentNumberComponentOrdering.cs" />
     <Compile Include="DocumentNumberGenerator.cs" />

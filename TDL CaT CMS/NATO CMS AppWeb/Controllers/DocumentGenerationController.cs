@@ -32,11 +32,12 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IMovementHistoryRepository _movementHistoryRepository = default (IMovementHistoryRepository);
         private readonly IMovementRepository _movementRepository = default (IMovementRepository);
         private readonly IRevisionHistoryRepository _revisionHistoryRepository = default (IRevisionHistoryRepository);
+        private readonly ICommentSheetRepository _commentSheetRepository = default (ICommentSheetRepository);
 
         /// <summary>
         /// private vars for Revision history storage
         /// </summary>
-        private int _originalDocumentId=0;
+        private int _originalDocumentId;
 
         /// <summary>
         /// Constructor
@@ -54,10 +55,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="movementHistoryRepository"></param>
         /// <param name="movementRepository"></param>
         /// <param name="revisionHistoryRepository"></param>
+        /// <param name="commentSheetRepository"></param>
         public DocumentGenerationController(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository, IClassificationRepository classificationRepository,
             IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo, IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository,
             IUserRepository userRepository,IChangeProposalRepository changeProposalRepository,IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
-            IRevisionHistoryRepository revisionHistoryRepository)
+            IRevisionHistoryRepository revisionHistoryRepository,ICommentSheetRepository commentSheetRepository)
         {
             _configRepository = configRepo;
             _meetingRepository = meetRepo;
@@ -72,6 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
             _movementHistoryRepository = movementHistoryRepository;
             _movementRepository = movementRepository;
             _revisionHistoryRepository = revisionHistoryRepository;
+            _commentSheetRepository = commentSheetRepository;
         }
 
         /// <summary>
@@ -86,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _groupRepository.Get(groupId);
-            List<ConfigurationItem> configItems = _configRepository.Get().Select(ci => ci).ToList();
+            List<ConfigurationItem> configItems = _configRepository.Get().ToList();
 
             if (!configItems.Any())
             {
@@ -103,7 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (!meetings.Any())
             {
-                string error = string.Format("No Meetings for group {0}", group.Name);
+                string error = string.Format("No Meetings Available for group {0}", group.Name);
                 if (Session["error"] != null)
                     Session["error"] = error;
                 else
@@ -121,8 +124,8 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentType docType = _docTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
             DocumentFile document = new DocumentFile(meeting.Id,0,0,docTypeId,0){RevisionNumber = revision};
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
-            List<Classification> classifications = _classificationRepository.Get().Select(c => c).ToList();
-            List<Releasability> releasabilities = _releasabilityRepository.Get().Select(r => r).ToList();
+            List<Classification> classifications = _classificationRepository.Get().ToList();
+            List<Releasability> releasabilities = _releasabilityRepository.Get().ToList();
             string nation = _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Abbreviation;
 
             if (docType.Tags.Contains("ConfigItem"))
@@ -158,7 +161,11 @@ namespace Nato.Cms.App.Web.Controllers
                 docGenerator.ConfigNumbers = configNumbers;
                 docGenerator.ConfigNumber = configNumbers.First().Value;
             }
-            Session.Add("model",docGenerator);
+            if (Session["model"] != null)
+                Session["model"]= docGenerator;
+            else
+                Session.Add("model", docGenerator);
+
             return View("NewDocument", docGenerator);
         }
 
@@ -184,7 +191,11 @@ namespace Nato.Cms.App.Web.Controllers
                     returnModel.Title = newSelection;
                     break;
             }
-            Session["model"] = returnModel;
+            if (Session["model"] != null)
+                Session["model"] = returnModel;
+            else
+                Session.Add("model", returnModel);
+
             return View("NewDocument",returnModel);
         }
 
@@ -225,9 +236,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentFile oldRevision = _docFileRepository.Get(docId);
             Group group = _meetingRepository.Get(oldRevision.MeetingId).Group;
-            Meeting meeting = _meetingRepository.Get(group).First(m =>
-                            (0 <= DateTime.Compare(DateTime.UtcNow, m.Start)) &&
-                            (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+            Meeting meeting = GetCurrentMeeting(group);
             int newRevision = oldRevision.RevisionNumber + 1;
             _originalDocumentId = oldRevision.Id;
             DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId)
@@ -259,7 +268,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
                 result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 if (result.Equals(LocalAndSharePointFileManager.Success))
-                    SaveDocumentToDatabase(newFile);
+                    SaveDocumentToDatabase(newFile,model.DocumentLink);
             }
             catch (Exception ex)
             {
@@ -271,6 +280,38 @@ namespace Nato.Cms.App.Web.Controllers
                 view = Json(result);
 
             return view;
+        }
+
+        public ActionResult NewCommentSheet(int docId)
+        {
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            DocumentFile mainDoc = _docFileRepository.Get(docId);
+            DocumentType docType = _docTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
+            Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
+            string nation = _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Abbreviation;
+            List<ConfigurationItem> configItems = _configRepository.Get().ToList();
+
+            DocumentGenerationViewModel model = new DocumentGenerationViewModel
+            {
+                Classifications = _classificationRepository.Get().ToList(),
+                Items = configItems,
+                Item = configItems.First(),
+                Nation = nation,
+                Meeting = meeting,
+                DocumentLink = new List<DocumentFile>{mainDoc},
+                Dnco = _dncoRepository.Get().Where(dnco => dnco.DocTypeId == docType.Id).Select(dnco => dnco.OrderList).First(),
+                Releasabilities = _releasabilityRepository.Get().ToList(),
+                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0),
+                DocType = docType,
+                Group = mainDoc.Meeting.Group
+            };
+
+            if (Session["model"] != null)
+                Session["model"] = model;
+            else
+                Session.Add("model", model);
+
+            return View("NewDocument", model);
         }
 
         private string GenerateDocument(DocumentGenerationViewModel model)
@@ -287,12 +328,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             if (result.Equals(LocalAndSharePointFileManager.Success))
-                SaveDocumentToDatabase(file);
+                SaveDocumentToDatabase(file,model.DocumentLink);
 
             return result;
         }
 
-        private void SaveDocumentToDatabase(DocumentFile file)
+        private void SaveDocumentToDatabase(DocumentFile file,List<DocumentFile> documentLink)
         {
             _docFileRepository.Save(file);
             if (file.DocTypeId == _docTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
@@ -301,6 +342,13 @@ namespace Nato.Cms.App.Web.Controllers
                 _changeProposalRepository.Save(cp);
                 MovementHistory mh = new MovementHistory(cp.Id, _movementRepository.Get().First(mr => mr.Name.Equals("B")).Id,file.MeetingId);
                 _movementHistoryRepository.Save(mh);
+            }
+            if (file.DocTypeId == _docTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id)
+            {
+                SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+
+                CommentSheet cs = new CommentSheet(file.MeetingId, _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Id,file.Id,documentLink.First().Id,(int)CommentStatus.Active);
+                _commentSheetRepository.Save(cs);
             }
             SaveRevisionHistory(file);
         }
@@ -319,6 +367,7 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (string tag in model.DocType.ParagraphTags)
             {
                 string value = "";
+                StringBuilder builder;
                 switch (tag)
                 {
                     case "Title":
@@ -337,7 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
                         value = model.Group.Id.ToString(CultureInfo.InvariantCulture);
                         break;
                     case "Revisions":
-                        StringBuilder builder = new StringBuilder();
+                        builder = new StringBuilder();
                         _docFileRepository.Get()
                             .Where(
                                 df =>
@@ -350,6 +399,11 @@ namespace Nato.Cms.App.Web.Controllers
                         break;
                     case "DocNumber":
                         value = model.DocNumber;
+                        break;
+                    case "RelatedDocs":
+                        builder = new StringBuilder();
+                        model.DocumentLink.ForEach(dl=> builder.AppendLine(dl.Name.Replace(".docx","")));
+                        value = builder.ToString();
                         break;
                 }
                 metaTags.Add(tag, value);
@@ -389,9 +443,22 @@ namespace Nato.Cms.App.Web.Controllers
                     case "Relevancy":
                         components.Add(component,model.DocRelevancy);
                         break;
+                    case "CPNumber":
+                        components.Add(component,model.DocumentLink.First().Name.Replace(".docx",""));
+                        break;
+                    case "DocType":
+                        components.Add(component,model.DocType.Abbreviation);
+                        break;
                 }
             }
             return DocumentNumberGenerator.BuildDocNumberString(model.Dnco,components);
+        }
+
+        private Meeting GetCurrentMeeting(Group group)
+        {
+            return _meetingRepository.Get(group).First(m =>
+                            (0 <= DateTime.Compare(DateTime.UtcNow, m.Start)) &&
+                            (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
         }
 
     }

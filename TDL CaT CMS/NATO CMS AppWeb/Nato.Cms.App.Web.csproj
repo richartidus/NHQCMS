@@ -197,6 +197,7 @@
     <Compile Include="Models\UserViewModel.cs" />
     <Compile Include="Ninject\ChangeProposalRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\CommentSheetRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />

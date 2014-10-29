@@ -184,8 +184,13 @@
     <Compile Include="Migrations\201410291211188_addMeetingToMovementHistory.Designer.cs">
       <DependentUpon>201410291211188_addMeetingToMovementHistory.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410291421588_AddCommentSheetModel.cs" />
+    <Compile Include="Migrations\201410291421588_AddCommentSheetModel.Designer.cs">
+      <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
+    <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
@@ -205,12 +210,14 @@
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\ChangeProposalRepository.cs" />
+    <Compile Include="Repositories\CommentSheetRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentFileRepository.cs" />
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\IChangeProposalRepository.cs" />
+    <Compile Include="Repositories\ICommentSheetRepository.cs" />
     <Compile Include="Repositories\ICommunityRepository.cs" />
     <Compile Include="Repositories\GroupRepository.cs" />
     <Compile Include="Repositories\ClassificationRepository.cs" />
@@ -347,6 +354,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410291211188_addMeetingToMovementHistory.resx">
       <DependentUpon>201410291211188_addMeetingToMovementHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291421588_AddCommentSheetModel.resx">
+      <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
