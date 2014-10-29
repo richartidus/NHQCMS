@@ -288,6 +288,8 @@ namespace Nato.Cms.App.Web.Controllers
             string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             if (result.Equals(LocalAndSharePointFileManager.Success))
                 SaveDocumentToDatabase(file);
+
+            return result;
         }
 
         private void SaveDocumentToDatabase(DocumentFile file)

@@ -48,6 +48,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new MovementMap());
             modelBuilder.Configurations.Add(new ChangeProposalMap());
             modelBuilder.Configurations.Add(new MovementHistoryMap());
+            modelBuilder.Configurations.Add(new RevisionHistoryMap());
         }
 
         /// <summary>

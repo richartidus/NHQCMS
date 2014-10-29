@@ -176,6 +176,10 @@
     <Compile Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.Designer.cs">
       <DependentUpon>201410281039076_AddMovementsAndChangeProposalTypes.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410291011307_AddRevisionHistory.cs" />
+    <Compile Include="Migrations\201410291011307_AddRevisionHistory.Designer.cs">
+      <DependentUpon>201410291011307_AddRevisionHistory.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
@@ -315,7 +319,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410271258067_RemoveLocationFromFileTable.resx">
       <DependentUpon>201410271258067_RemoveLocationFromFileTable.cs</DependentUpon>
-      </EmbeddedResource>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410211403346_ChangeUserHouseNoLength.resx">
       <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
     </EmbeddedResource>
@@ -333,6 +337,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.resx">
       <DependentUpon>201410281039076_AddMovementsAndChangeProposalTypes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291011307_AddRevisionHistory.resx">
+      <DependentUpon>201410291011307_AddRevisionHistory.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
