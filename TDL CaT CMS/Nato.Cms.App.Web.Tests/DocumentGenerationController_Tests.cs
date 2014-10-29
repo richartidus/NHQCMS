@@ -284,6 +284,8 @@ namespace Nato.Cms.App.Web.Tests
             mockRevisionRepo.Setup(r => r.Save(It.IsAny<RevisionHistory>()))
                 .Callback<RevisionHistory>(m => RevisionHistorySaveCount++);
             mockRevisionRepo.Setup(r => r.Get()).Returns(revisions);
+
+            SampleRevisionHistoryRepository = mockRevisionRepo.Object;
         }
 
         private ControllerContext MockSessionContext()

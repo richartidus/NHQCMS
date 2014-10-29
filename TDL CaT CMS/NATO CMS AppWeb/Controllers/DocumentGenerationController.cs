@@ -261,7 +261,6 @@ namespace Nato.Cms.App.Web.Controllers
         private void SaveDocumentToDatabase(DocumentFile file)
         {
             _docFileRepository.Save(file);
-            SaveRevisionHistory(file);
             if (file.DocTypeId == _docTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
             {
                 ChangeProposal cp = new ChangeProposal(file.Id);
@@ -269,6 +268,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MovementHistory mh = new MovementHistory(cp.Id, _movementRepository.Get().First(mr => mr.Name.Equals("B")).Id);
                 _movementHistoryRepository.Save(mh);
             }
+            SaveRevisionHistory(file);
         }
 
         private void SaveRevisionHistory(DocumentFile file)
