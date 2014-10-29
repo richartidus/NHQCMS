@@ -53,6 +53,11 @@ namespace Nato.Cms.Models.Domain
         };
 
         /// <summary>
+        /// Member variable for <see cref="AspNetMembershipId"/> property
+        /// </summary>
+        private Guid m_AspNetMembershipId = new Guid();
+
+        /// <summary>
         /// Member variable for <see cref="Status"/> property
         /// </summary>
         private AccountStatus m_Status = AccountStatus.None;
@@ -138,9 +143,21 @@ namespace Nato.Cms.Models.Domain
         private string m_Country = string.Empty;
 
         /// <summary>
+        /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
+        /// </summary>
+        public Guid AspNetMembershipId
+        {
+            get { return m_AspNetMembershipId; }
+            set { m_AspNetMembershipId = value; }
+        }
+
+        /// <summary>
         /// The status of the users account.
         /// </summary>
-        public AccountStatus Status { get; set; }
+        public AccountStatus Status {
+            get { return m_Status; }
+            set { m_Status = value; } 
+        }
 
         /// <summary>
         /// The last name of the user
