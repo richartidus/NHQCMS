@@ -12,6 +12,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(mh => mh.MovementId).IsRequired();
             Property(mh => mh.ChangePropId).IsRequired();
             Property(mh => mh.MovedTime).IsRequired();
+            Property(mh => mh.MeetingId).IsRequired();
         }
     }
 }

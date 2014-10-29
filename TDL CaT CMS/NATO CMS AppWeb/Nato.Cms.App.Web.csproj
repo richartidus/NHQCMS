@@ -187,6 +187,7 @@
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
     <Compile Include="Models\MeetingIndexViewModel.cs" />
     <Compile Include="Models\MeetingViewModel.cs" />
+    <Compile Include="Models\MovementHistoryViewModel.cs" />
     <Compile Include="Models\MovementsViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Models\ServiceViewModel.cs" />

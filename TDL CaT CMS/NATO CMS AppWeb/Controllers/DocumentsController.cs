@@ -21,10 +21,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IClassificationRepository _classificationRepository = default(IClassificationRepository);
         private readonly IReleasabilityRepository _releasabilityRepository = default(IReleasabilityRepository);
         private readonly IRevisionHistoryRepository _revisionHistoryRepository = default (IRevisionHistoryRepository);
+        private readonly IMeetingRepository _meetingRepository = default(IMeetingRepository);
 
         public DocumentsController(IDocumentFileRepository docFileRepository,IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository,
             IConfigurationItemRepository configItemRepository,IClassificationRepository classificationRepository,IReleasabilityRepository releasabilityRepository,IUserRepository userRepository,
-            IRevisionHistoryRepository revisionHistoryRepository)
+            IRevisionHistoryRepository revisionHistoryRepository,IMeetingRepository meetingRepository)
         {
             _docFileRepository = docFileRepository;
             _changeProposalRepository = changeProposalRepository;
@@ -34,6 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
             _classificationRepository = classificationRepository;
             _releasabilityRepository = releasabilityRepository;
             _revisionHistoryRepository = revisionHistoryRepository;
+            _meetingRepository = meetingRepository;
         }
 
         public ActionResult Index(int groupId)
@@ -55,7 +57,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentFile docFile = _docFileRepository.Get(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
-
             docView.ConfigurationItem = _configRepository.Get(docFile.ConfigItemId).Name;
             docView.Classification = _classificationRepository.Get(docFile.ClassificationId).Name;
             docView.Releasability = _releasabilityRepository.Get(docFile.ReleasabilityId).Name;
@@ -63,8 +64,19 @@ namespace Nato.Cms.App.Web.Controllers
 
             var changeProposal = _changeProposalRepository.Get().First(cp => cp.DocFileId.Equals(docId));
             if (changeProposal != null)
-                docView.Movements = _movementHistoryRepository.Get().Where(mh => mh.ChangePropId.Equals(changeProposal.Id)).ToList();
-
+            {
+                var movements = _movementHistoryRepository.Get().Where(mh => mh.ChangePropId.Equals(changeProposal.Id)).ToList();
+                docView.Movements = new List<MovementHistoryViewModel>(movements.Count);
+                foreach (var movement in movements)
+                {
+                    docView.Movements.Add(new MovementHistoryViewModel
+                    {
+                        MovementName = movement.Movemnt.Name,
+                        MeetingNumber = _meetingRepository.Get(movement.MeetingId).Number,
+                        MovedTime = movement.MovedTime
+                    });
+                }
+            }
             int originalDocId = _revisionHistoryRepository.Get().First(rh => rh.ThisDocumentId.Equals(docFile.Id)).OriginalDocumentId;
             docView.Revisions = _revisionHistoryRepository.Get().Where(rh => rh.OriginalDocumentId.Equals(originalDocId)).ToList();
 

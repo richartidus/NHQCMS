@@ -180,6 +180,10 @@
     <Compile Include="Migrations\201410291011307_AddRevisionHistory.Designer.cs">
       <DependentUpon>201410291011307_AddRevisionHistory.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410291211188_addMeetingToMovementHistory.cs" />
+    <Compile Include="Migrations\201410291211188_addMeetingToMovementHistory.Designer.cs">
+      <DependentUpon>201410291211188_addMeetingToMovementHistory.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
@@ -340,6 +344,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410291011307_AddRevisionHistory.resx">
       <DependentUpon>201410291011307_AddRevisionHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291211188_addMeetingToMovementHistory.resx">
+      <DependentUpon>201410291211188_addMeetingToMovementHistory.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

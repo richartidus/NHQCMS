@@ -6,10 +6,14 @@
 <h2>@ViewBag.Title</h2>
 
 <style type="text/css">
-    .details {
-        width: 50%;
-        border: solid 1px #000000;
+    table.table,table.table th {
+        text-align: center;
     }
+    
+     .details {
+         width: 50%;
+         border: solid 1px #000000;
+     }
 
     .details tr td {
         padding: 5px;
@@ -97,8 +101,8 @@
         @foreach (var movement in Model.Movements)
         {
             <tr>
-                <td>@movement.Movemnt.Name</td>
-                <td>meeting</td>
+                <td>@movement.MovementName</td>
+                <td>@movement.MeetingNumber</td>
                 <td>@movement.MovedTime.ToShortDateString()</td>
             </tr>
         }

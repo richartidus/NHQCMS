@@ -299,7 +299,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 ChangeProposal cp = new ChangeProposal(file.Id);
                 _changeProposalRepository.Save(cp);
-                MovementHistory mh = new MovementHistory(cp.Id, _movementRepository.Get().First(mr => mr.Name.Equals("B")).Id);
+                MovementHistory mh = new MovementHistory(cp.Id, _movementRepository.Get().First(mr => mr.Name.Equals("B")).Id,file.MeetingId);
                 _movementHistoryRepository.Save(mh);
             }
             SaveRevisionHistory(file);

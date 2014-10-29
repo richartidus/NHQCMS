@@ -11,15 +11,18 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Movemnt")]
         public int MovementId { get; private set; }
 
+        public int MeetingId { get; private set; }
+
         public DateTime MovedTime { get; private set; }
 
         protected MovementHistory() { }
 
-        public MovementHistory(int cpId, int mId, int id = default(int)) : base(id)
+        public MovementHistory(int cpId, int mId,int meetId, int id = default(int)) : base(id)
         {
             ChangePropId = cpId;
             MovementId = mId;
             MovedTime = DateTime.UtcNow;
+            MeetingId = meetId;
         }
 
         public virtual Movement Movemnt { get; set; }

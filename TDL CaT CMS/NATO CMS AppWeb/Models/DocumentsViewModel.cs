@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Models
         public FileStatus Status { get; set; }
         public int DocTypeId { get; set; }
         public int DocId { get; set; }
-        public List<MovementHistory> Movements { get; set; }
+        public List<MovementHistoryViewModel> Movements { get; set; }
         public bool Available { get; set; }
         public string ConfigurationItem { get; set; }
         public string Classification { get; set; }
