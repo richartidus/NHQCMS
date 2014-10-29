@@ -79,7 +79,7 @@
                 <td>@revision.Revision</td>
                 <td>@revision.MeetingId</td>
                 <td>@revision.RevisionDate.ToShortDateString()</td>
-                <td>@revision.DocFile.Name</td>
+                <td>@Html.ActionLink(revision.DocFile.Name,"Document",new{docId=revision.ThisDocumentId})</td>
             </tr>
         }
     </table>
