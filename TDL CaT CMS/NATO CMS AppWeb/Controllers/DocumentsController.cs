@@ -16,21 +16,24 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentFileRepository _docFileRepository = default (IDocumentFileRepository);
         private readonly IUserRepository _userRepository = default (IUserRepository);
         private readonly IChangeProposalRepository _changeProposalRepository = default (IChangeProposalRepository);
-        private readonly IMovementHistoryRepository _historyRepository = default(IMovementHistoryRepository);
+        private readonly IMovementHistoryRepository _movementHistoryRepository = default(IMovementHistoryRepository);
         private readonly IConfigurationItemRepository _configRepository = default(IConfigurationItemRepository);
         private readonly IClassificationRepository _classificationRepository = default(IClassificationRepository);
         private readonly IReleasabilityRepository _releasabilityRepository = default(IReleasabilityRepository);
+        private readonly IRevisionHistoryRepository _revisionHistoryRepository = default (IRevisionHistoryRepository);
 
-        public DocumentsController(IDocumentFileRepository docFileRepository,IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository historyRepository,
-            IConfigurationItemRepository configItemRepository,IClassificationRepository classificationRepository,IReleasabilityRepository releasabilityRepository,IUserRepository userRepository)
+        public DocumentsController(IDocumentFileRepository docFileRepository,IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository,
+            IConfigurationItemRepository configItemRepository,IClassificationRepository classificationRepository,IReleasabilityRepository releasabilityRepository,IUserRepository userRepository,
+            IRevisionHistoryRepository revisionHistoryRepository)
         {
             _docFileRepository = docFileRepository;
             _changeProposalRepository = changeProposalRepository;
             _userRepository = userRepository;
-            _historyRepository = historyRepository;
+            _movementHistoryRepository = movementHistoryRepository;
             _configRepository = configItemRepository;
             _classificationRepository = classificationRepository;
             _releasabilityRepository = releasabilityRepository;
+            _revisionHistoryRepository = revisionHistoryRepository;
         }
 
         public ActionResult Index(int groupId)
@@ -52,14 +55,18 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentFile docFile = _docFileRepository.Get(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
+
             docView.ConfigurationItem = _configRepository.Get(docFile.ConfigItemId).Name;
             docView.Classification = _classificationRepository.Get(docFile.ClassificationId).Name;
             docView.Releasability = _releasabilityRepository.Get(docFile.ReleasabilityId).Name;
+            docView.Title = docFile.Title;
 
             var changeProposal = _changeProposalRepository.Get().First(cp => cp.DocFileId.Equals(docId));
             if (changeProposal != null)
-                docView.Movements = _historyRepository.Get().Where(mh => mh.ChangePropId.Equals(changeProposal.Id)).ToList();
-            
+                docView.Movements = _movementHistoryRepository.Get().Where(mh => mh.ChangePropId.Equals(changeProposal.Id)).ToList();
+
+            int originalDocId = _revisionHistoryRepository.Get().First(rh => rh.ThisDocumentId.Equals(docFile.Id)).OriginalDocumentId;
+            docView.Revisions = _revisionHistoryRepository.Get().Where(rh => rh.OriginalDocumentId.Equals(originalDocId)).ToList();
 
             return View(docView);
         }

@@ -16,5 +16,7 @@ namespace Nato.Cms.App.Web.Models
         public string ConfigurationItem { get; set; }
         public string Classification { get; set; }
         public string Releasability { get; set; }
+        public string Title { get; set; }
+        public List<RevisionHistory> Revisions { get; set; }
     }
 }

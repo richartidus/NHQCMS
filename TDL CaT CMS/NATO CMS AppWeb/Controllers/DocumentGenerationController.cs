@@ -307,7 +307,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void SaveRevisionHistory(DocumentFile file)
         {
-            int origDocId = _originalDocumentId != 0 ? file.Id : _originalDocumentId;
+            int origDocId = _originalDocumentId == 0 ? file.Id : _originalDocumentId;
             RevisionHistory revision = new RevisionHistory(file.MeetingId,origDocId,file.RevisionNumber,file.Id);
             _revisionHistoryRepository.Save(revision);
         }
