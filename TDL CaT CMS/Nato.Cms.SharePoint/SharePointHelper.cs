@@ -1,5 +1,6 @@
 using System.Net;
 using System.Web;
+using System.Runtime.Remoting.Contexts;
 using Microsoft.SharePoint.Client;
 using System;
 using System.Linq;
@@ -14,7 +15,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The URL of the SharePoint site this application is installed to. Must include trailing slash.
         /// </summary>
-        public const string SHAREPOINT_URL = "https://SPSRV-BN:83/";
+        private const string SHAREPOINT_URL = "https://spsrv-bn:83/";
 
         /// <summary>
         /// Name of the Cookie containing the SharePoint authentication token.
@@ -59,6 +60,14 @@ namespace Nato.Cms.SharePoint
             return context;
         }
 
+
+        public string GetUser()
+        {
+            var context = GetContext();
+            context.Load(context.Web.CurrentUser);
+            context.ExecuteQuery();
+            return context.Web.CurrentUser.UserId.NameId;
+        }
         /// <summary>
         /// Gets the FedAuth cookie for the SharePoint context.
         /// </summary>

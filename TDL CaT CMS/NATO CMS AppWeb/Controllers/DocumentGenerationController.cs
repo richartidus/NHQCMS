@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 using WebGrease.Css.Extensions;
 using Group = Nato.Cms.Models.Domain.Group;
 
@@ -82,9 +84,35 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult NewDocument(int docTypeId,int groupId, int revision)
         {
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _groupRepository.Get(groupId);
             List<ConfigurationItem> configItems = _configRepository.Get().Select(ci => ci).ToList();
-            Meeting meeting =_meetingRepository.Get(group).First(m =>(0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+
+            if (!configItems.Any())
+            {
+                string error = string.Format("No Configuration Items available");
+                if (Session["error"] != null)
+                    Session["error"] = error;
+                else
+                    Session.Add("error", error);
+
+                return RedirectToAction("Error", "Home");
+            }
+
+            List<Meeting> meetings = _meetingRepository.Get(group).ToList();
+
+            if (!meetings.Any())
+            {
+                string error = string.Format("No Meetings for group {0}", group.Name);
+                if (Session["error"] != null)
+                    Session["error"] = error;
+                else
+                    Session.Add("error", error);
+
+                return RedirectToAction("Error", "Home");
+            }
+            Meeting meeting =meetings.First(m =>(0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+
             List<string> docOrdering = _dncoRepository.Get().Where(x => x.DocTypeId==docTypeId).Select(x => x.OrderList).First();
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
@@ -95,7 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _classificationRepository.Get().Select(c => c).ToList();
             List<Releasability> releasabilities = _releasabilityRepository.Get().Select(r => r).ToList();
-            string nation = _userRepository.Get(Int32.Parse(Session["user"].ToString())).Nationality.Abbreviation;
+            string nation = _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Abbreviation;
 
             if (docType.Tags.Contains("ConfigItem"))
             {
@@ -170,14 +198,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
             model.DocNumber = GenerateDocumentNumber(model);
-            
+            string result = LocalAndSharePointFileManager.Success;
             ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    GenerateDocument(model);
+                    result=GenerateDocument(model);
                 }
                 catch (Exception ex)
                 {
@@ -185,6 +213,9 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelError("",ex.Message);
                 }
             }
+
+            if (!result.Equals(LocalAndSharePointFileManager.Success))
+                view = Json(result);
 
             return view;
         }
@@ -203,7 +234,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 RevisionNumber = newRevision,
                 Status = FileStatus.Draft,
-                Location = oldRevision.Location,
                 Name = oldRevision.Name.Substring(0,oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal))+"-R"+newRevision+".docx"
             };
 
@@ -219,17 +249,16 @@ namespace Nato.Cms.App.Web.Controllers
                 Dnco =_dncoRepository.Get().Where(dnco => dnco.DocTypeId == oldRevision.DocTypeId)
                         .Select(dnco => dnco.OrderList).First(),
                 Meeting = oldRevision.Meeting,
-                ConfigNumber =_docFileRepository.Get().Where(df => df.Id < oldRevision.Id && df.RevisionNumber==0)
-                        .Select(df => df).Count(df =>df.Meeting.Group.ConfigurationItems.Contains(_configRepository.Get(oldRevision.ConfigItemId))),
+                ConfigNumber =oldRevision.ConfigItemId,
             };
             model.DocNumber = GenerateDocumentNumber(model);
             ActionResult view = Json(Url.Action("Index", "Documents", new { groupId = model.Group.Id }));
-
+            string result = LocalAndSharePointFileManager.Success;
             try
             {
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
-
-                if (DocumentFileGenerator.CreateNewDocument(newFile, model.DocType, metaTags))
+                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                if (result.Equals(LocalAndSharePointFileManager.Success))
                     SaveDocumentToDatabase(newFile);
             }
             catch (Exception ex)
@@ -238,23 +267,26 @@ namespace Nato.Cms.App.Web.Controllers
                 ModelState.AddModelError("", ex.Message);
             }
 
+            if (!result.Equals(LocalAndSharePointFileManager.Success))
+                view = Json(result);
+
             return view;
         }
 
-        private void GenerateDocument(DocumentGenerationViewModel model)
+        private string GenerateDocument(DocumentGenerationViewModel model)
         {
-            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.ConfigNumber)
+            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.Item.Id)
             {
                 Meeting = _meetingRepository.Get(model.Meeting.Id),
                 Name = model.DocNumber+".docx",
                 RevisionNumber = model.Document.RevisionNumber,
                 Status = FileStatus.Draft,
-                Location = @"C:\Development"
             };
             
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
 
-            if (DocumentFileGenerator.CreateNewDocument(file, model.DocType, metaTags))
+            string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            if (result.Equals(LocalAndSharePointFileManager.Success))
                 SaveDocumentToDatabase(file);
         }
 

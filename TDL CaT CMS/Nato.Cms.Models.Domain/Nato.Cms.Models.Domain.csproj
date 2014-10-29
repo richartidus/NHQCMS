@@ -36,11 +36,6 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xaml" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
@@ -61,6 +56,7 @@
     <Compile Include="IDataStoreEntity.cs" />
     <Compile Include="IDataStoreEntity[T].cs" />
     <Compile Include="Community.cs" />
+    <Compile Include="LocalAndSharePointFileManager.cs" />
     <Compile Include="Meeting.cs" />
     <Compile Include="MeetingDateValidator.cs" />
     <Compile Include="Movement.cs" />
@@ -72,7 +68,14 @@
     <Compile Include="DataStoreEntityBase[T].cs" />
     <Compile Include="NatoRankTitle.cs" />
     <Compile Include="Releasability.cs" />
+    <Compile Include="SharepointActionEnum.cs" />
     <Compile Include="User.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
+      <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>
+      <Name>Nato.Cms.SharePoint</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -385,8 +385,10 @@
     <Content Include="Views\Service\Index.cshtml" />
     <Content Include="Views\Service\New.cshtml" />
     <Content Include="Views\Service\Update.cshtml" />
+    <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
     <Content Include="Views\Account\New.cshtml" />
     <Content Include="Views\Movements\Index.cshtml" />
+    <Content Include="Views\Home\Error.cshtml" />
     <Content Include="Views\Movements\New.cshtml" />
     <Content Include="Views\Documents\Document.cshtml" />
   </ItemGroup>
