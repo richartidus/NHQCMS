@@ -1,12 +1,9 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -19,15 +16,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository this controller will use.
         /// </summary>
-        private readonly IClassificationRepository m_repository = default(IClassificationRepository);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Constructor.
         /// </summary>
-        /// <param name="repository">Repository to use.</param>
-        public ClassificationController(IClassificationRepository repository)
+        /// <param name="repositoryFacade"></param>
+        public ClassificationController(RepositoryFacade repositoryFacade)
         {
-            m_repository = repository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -36,8 +33,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing Index page.</returns>
         public ActionResult Index()
         {
-            var classifications = m_repository.Get()
-                .Select(classification => new ClassificationViewModel()
+            var classifications = _repositoryFacade.ClassificationRepository.Get()
+                .Select(classification => new ClassificationViewModel
                 {
                     Id = classification.Id,
                     Name = classification.Name,
@@ -73,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_repository.Save(classification);
+                    _repositoryFacade.ClassificationRepository.Save(classification);
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -91,13 +88,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with a form to update the passed Classification.</returns>
         public ActionResult Update(int id)
         {
-            var view = default(ActionResult);
+            ActionResult view;
 
             try
             {
-                var classification = m_repository.Get(id);
+                var classification = _repositoryFacade.ClassificationRepository.Get(id);
 
-                var viewModel = new ClassificationViewModel()
+                var viewModel = new ClassificationViewModel
                 {
                     Id = classification.Id,
                     Name = classification.Name,
@@ -131,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_repository.Save(classificaiton);
+                    _repositoryFacade.ClassificationRepository.Save(classificaiton);
                     returnView = RedirectToAction("Index");
                 }
                 catch (Exception ex)

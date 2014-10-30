@@ -10,9 +10,9 @@ namespace Nato.Cms.Models.Domain
     {
         private const string TemplatesPath = "{0}/templates/{1}_template.dotx";
 
-        public static bool CreateNewDocument(DocumentFile docFile,DocumentType docType,Dictionary<string,string> metaTags)
+        public static bool CreateNewDocument(DocumentFile docFile,Dictionary<string,string> metaTags,DocumentType docType,string location)
         {
-            byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, docFile.Location, docType.Name));
+            byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
 
             using (MemoryStream stream=new MemoryStream())
             {
@@ -49,10 +49,10 @@ namespace Nato.Cms.Models.Domain
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
-                File.WriteAllBytes(string.Format("{0}/{1}",docFile.Location,docFile.Name),stream.ToArray());
+                File.WriteAllBytes(string.Format("{0}/{1}",location,docFile.Name),stream.ToArray());
             }
 
-            return File.Exists(string.Format("{0}/{1}", docFile.Location, docFile.Name));
+            return File.Exists(string.Format("{0}/{1}", location, docFile.Name));
         }
     }
 }

@@ -67,9 +67,6 @@
     <Reference Include="Microsoft.SharePoint.Client.Runtime, Version=15.0.0.0">
       <Private>True</Private>
     </Reference>
-    <Reference Include="Moq">
-      <HintPath>..\packages\Moq.4.2.1408.0717\lib\net40\Moq.dll</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -166,6 +163,7 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CommunityController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
+    <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\ServiceController.cs" />
     <Compile Include="Controllers\NatoRankTitleController.cs" />
@@ -177,6 +175,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Helpers\UserHelper.cs" />
+    <Compile Include="Models\CommentSheetViewModel.cs" />
     <Compile Include="Models\LogOnViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
     <Compile Include="Models\CommunityViewModel.cs" />
@@ -191,13 +190,18 @@
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
     <Compile Include="Models\MeetingIndexViewModel.cs" />
     <Compile Include="Models\MeetingViewModel.cs" />
+    <Compile Include="Models\MovementHistoryViewModel.cs" />
+    <Compile Include="Models\MovementsViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
+    <Compile Include="Models\RevisionHistoryViewModel.cs" />
     <Compile Include="Models\ServiceViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
+    <Compile Include="Ninject\ChangeProposalRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\CommentSheetRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />
@@ -207,7 +211,10 @@
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\MovementHistoryDependancyResolver.cs" />
+    <Compile Include="Ninject\MovementRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\RevisionHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
@@ -387,9 +394,14 @@
     <Content Include="Views\Service\Index.cshtml" />
     <Content Include="Views\Service\New.cshtml" />
     <Content Include="Views\Service\Update.cshtml" />
+    <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
     <Content Include="Views\Account\New.cshtml" />
     <Content Include="Views\User\Index.cshtml" />
     <Content Include="Views\User\New.cshtml" />
+    <Content Include="Views\Movements\Index.cshtml" />
+    <Content Include="Views\Home\Error.cshtml" />
+    <Content Include="Views\Movements\New.cshtml" />
+    <Content Include="Views\Documents\Document.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,0 +1,56 @@
+using Nato.Cms.Data.Repositories;
+
+namespace Nato.Cms.Data
+{
+    public class RepositoryFacade
+    {
+        public  IGroupRepository GroupRepository = default(IGroupRepository);
+        public  IConfigurationItemRepository ConfigRepository = default(IConfigurationItemRepository);
+        public  IMeetingRepository MeetingRepository = default(IMeetingRepository);
+        public  IDocumentNumberComponentOrderingRepository DncoRepository = default(IDocumentNumberComponentOrderingRepository);
+        public  IDocumentTypeRepository DocTypeRepository = default(IDocumentTypeRepository);
+        public  IDocumentFileRepository DocFileRepository = default(IDocumentFileRepository);
+        public  IClassificationRepository ClassificationRepository = default(IClassificationRepository);
+        public  IReleasabilityRepository ReleasabilityRepository = default(IReleasabilityRepository);
+        public  IUserRepository UserRepository = default(IUserRepository);
+        public  IChangeProposalRepository ChangeProposalRepository = default(IChangeProposalRepository);
+        public  IMovementHistoryRepository MovementHistoryRepository = default(IMovementHistoryRepository);
+        public  IMovementRepository MovementRepository = default(IMovementRepository);
+        public  IRevisionHistoryRepository RevisionHistoryRepository = default(IRevisionHistoryRepository);
+        public  ICommentSheetRepository CommentSheetRepository = default(ICommentSheetRepository);
+        public  INationRepository NationRepository = default(INationRepository);
+        public  INatoRankTitleRepository NatoRankTitleRepository = default(INatoRankTitleRepository);
+        public  IServiceRepository ServiceRepository = default(IServiceRepository);
+        public  ICommunityRepository CommunityRepository = default(ICommunityRepository);
+
+        public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo,
+            IDocumentFileRepository docFileRepository, IClassificationRepository classificationRepository,
+            IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
+            IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository,
+            IUserRepository userRepository, IChangeProposalRepository changeProposalRepository,
+            IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
+            IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository,
+            INationRepository nationRepository, IServiceRepository serviceRepository,
+            INatoRankTitleRepository natoRankTitleRepository,ICommunityRepository communityRepository)
+        {
+            ConfigRepository = configRepo;
+            MeetingRepository = meetRepo;
+            DncoRepository = dncoRepo;
+            GroupRepository = grpRepo;
+            DocTypeRepository = docTypeRepository;
+            DocFileRepository = docFileRepository;
+            ClassificationRepository = classificationRepository;
+            ReleasabilityRepository = releasabilityRepository;
+            UserRepository = userRepository;
+            ChangeProposalRepository = changeProposalRepository;
+            MovementHistoryRepository = movementHistoryRepository;
+            MovementRepository = movementRepository;
+            RevisionHistoryRepository = revisionHistoryRepository;
+            CommentSheetRepository = commentSheetRepository;
+            NationRepository = nationRepository;
+            NatoRankTitleRepository = natoRankTitleRepository;
+            ServiceRepository = serviceRepository;
+            CommunityRepository = communityRepository;
+        }
+    }
+}

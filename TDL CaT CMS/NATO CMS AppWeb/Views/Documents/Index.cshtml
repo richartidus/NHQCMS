@@ -10,30 +10,52 @@
     <table class="table">
         <tr>
             <th>@Html.DisplayNameFor(model => model.Name)</th>
-            <th>@Html.DisplayNameFor(model => model.Location)</th>
             <th>@Html.DisplayNameFor(model => model.Revision)</th>
             <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th></th>
+            <th></th>
             <th></th>
         </tr>
         @foreach (DocumentsViewModel doc in Model)
         {
-            <tr>
-                <td>@Html.DisplayFor(m => doc.Name)</td>
-                <td>@Html.DisplayFor(m => doc.Location)</td>
-                <td>@Html.DisplayFor(m => doc.Revision)</td>
-                <td>@Html.DisplayFor(m => doc.Status)</td>
-                <td>@Html.ActionLink("Open Document", "Index", new { url = string.Format("{0}/{1}", doc.Location, doc.Name) })</td>
-                @if (doc.Status == FileStatus.Accepted)
-                {
-                    <td><input class="btn btn-danger submit" value="Create New Revision" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
-                }
-            </tr>
+            if (doc.DocId == 0)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m=>doc.Name)</td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td>@Html.ActionLink(doc.Name, "Document", new {docId = doc.DocId})</td>
+                    <td>@Html.DisplayFor(m => doc.Revision)</td>
+                    <td>@Html.DisplayFor(m => doc.Status)</td>
+                    @{
+                        if (doc.Available && doc.Status != FileStatus.Accepted)
+                        {
+                            <td><input class="btn btn-default edit" value="Edit Document"/><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                        }
+                        else
+                        {
+                            <td><input class="btn btn-default view" value="View Document" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                        }
+                        if (doc.Status == FileStatus.Accepted)
+                        {
+                            <td><input class="btn btn-danger newRevision" value="Create New Revision" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                    }
+                </tr>
+            }
         }
     </table>
 </div>
 <script type="text/javascript">
     $(document).ready(function() {
-        $('.submit').click(function() {
+        $('.newRevision').click(function () {
             var doc = $(this).siblings('span.hidden');
             var postData = {
                 docName: doc.text(),
@@ -54,7 +76,60 @@
                 failure: function() {
                     alert("the document was not created successfully");
                 }
+            });
         });
+
+        $('.edit').click(function(e) {
+            var doc = $(this).siblings('span.hidden');
+            var postData = {
+                docName: doc.text(),
+                docId:$(doc).attr('id')
+            }
+            var regex = /([/])+([a-z]*)+([/])+([a-z]*)+([?])+([a-z]*)+([=])+([0-9]*)/i;
+            $.ajax({
+                url: '@Url.Action("EditDocument","Documents")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function(returnData) {
+                    if (returnData != null && returnData.view.match(regex)) {
+                        window.location.href = returnData.view;
+                    } else {
+                        alert(returnData);
+                    }
+                },
+                failure: function() {
+                    alert("Could not check out document");
+                }
+            });
         });
+
+        $('.view').click(function(e) {
+            var doc = $(this).siblings('span.hidden');
+            var postData = {
+                docName: doc.text(),
+                docId: $(doc).attr('id')
+            }
+            var regex = /([/])+([a-z]*)+([/])+([a-z]*)/i;
+            $.ajax({
+                url: '@Url.Action("ViewDocument", "Documents")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function(returnData) {
+                    if (returnData != null && returnData.filePath.match(regex)) {
+                        download(e, returnData.filePath);
+                    }
+                },
+                failure: function() {
+                    alert("Could not open document");
+                }
+            });
+        });
+
+        var download = function(e, filepath) {
+            e.preventDefault();
+            window.open(filepath);
+        };
     });
 </script>

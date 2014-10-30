@@ -1,12 +1,8 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -19,15 +15,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository for the controller
         /// </summary>
-        private readonly ICommunityRepository m_repository = default(ICommunityRepository);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Create the controller with the passed repository
         /// </summary>
-        /// <param name="repository">The repository to use</param>
-        public CommunityController(ICommunityRepository repository)
+        /// <param name="repositoryFacade"></param>
+        public CommunityController(RepositoryFacade repositoryFacade)
         {
-            m_repository = repository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -36,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with all communities listed</returns>
         public ActionResult Index()
         {
-            var communities = m_repository.Get();
+            var communities = _repositoryFacade.CommunityRepository.Get();
             var view = View("Index", communities);
             
             return view;
@@ -67,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var community = ConvertToEntity(model);
-                    m_repository.Save(community);
+                    _repositoryFacade.CommunityRepository.Save(community);
 
                     returnResult = RedirectToAction("index");
                 }
@@ -87,11 +83,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Update(int id)
         {
-            var view = default(ActionResult);
+            ActionResult view;
 
             try
             {
-                var community = m_repository.Get(id);
+                var community = _repositoryFacade.CommunityRepository.Get(id);
                 view = View("Update", community);
             }
             catch (EntityNotFoundException)
@@ -119,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var community = ConvertToEntity(model);
 
-                    m_repository.Save(community);
+                    _repositoryFacade.CommunityRepository.Save(community);
                     returnView = RedirectToAction("Index");
                 }
                 catch (Exception ex)

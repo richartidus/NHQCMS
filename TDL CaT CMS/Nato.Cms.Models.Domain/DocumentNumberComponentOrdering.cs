@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain
             {
                 StringBuilder builder = new StringBuilder();
                 value.ForEach(v=>builder.Append(v+"|"));
-                Order = value.ToString().Remove(value.ToString().Length - 1);
+                Order = builder.ToString().Remove(builder.ToString().Length - 1);
             }
         }
 
