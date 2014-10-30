@@ -1,4 +1,5 @@
 using System;
+using System.Text.RegularExpressions;
 using System.Web.Security;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -8,6 +9,11 @@ namespace Nato.Cms.App.Web.Helpers
 {
     public class UserHelper
     {
+        /// <summary>
+        /// Regex to check if username contains any invalid characters.
+        /// </summary>
+        private const string ALLOWED_USERNAME_REGEX = "[^a-zA-Z]";
+
         /// <summary>
         /// Service to work with ASP.NET membership.
         /// </summary>
@@ -36,17 +42,16 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>Username in the format [Last Name][FirstInitial][Unique 2 digit number] (e.g. Newman Ben -> NewmanB01).</returns>
         public string GetUniqueUsername(string lastName, string firstName)
         {
+            var regex = new Regex(ALLOWED_USERNAME_REGEX);
             //Escape last name
-            var escapedLastNameArray = lastName.ToCharArray();
-            escapedLastNameArray = Array.FindAll(escapedLastNameArray, (c => (char.IsLetter(c))));
-            var escapedLastName = new string(escapedLastNameArray);
+            var escapedLastName = regex.Replace(lastName, "");
             if (escapedLastName == string.Empty)
             {
                 throw new ArgumentException("Last name does not contain any alphabetical characters.");
             }
 
             //Check first initial is letter
-            if (!char.IsLetter(firstName, 0))
+            if (regex.IsMatch(firstName.Substring(0, 1)))
             {
                 throw new ArgumentException("First name can only start with an alphabetical character.");
             }
@@ -91,7 +96,12 @@ namespace Nato.Cms.App.Web.Helpers
         public MembershipUser CreateActiveAspNetUser(
             string username, string password, string email, string securityQuestion, string securityQuestionAnswer, out MembershipCreateStatus? result)
         {
-            throw new NotImplementedException();
+            MembershipCreateStatus createStatus;
+
+            var newUser = Membership.CreateUser(username, password, email, securityQuestion, securityQuestionAnswer, true, out createStatus);
+            result = createStatus;
+
+            return newUser;
         }
     }
 }

@@ -1,12 +1,10 @@
 using System;
-using System.ComponentModel;
 using System.Linq;
 using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Helpers;
 using Moq;
 using Nato.Cms.App.Web.Services;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
@@ -20,7 +18,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// Makes sure that GetUniqueUsername returns a unique, escaped username.
         /// </summary>
         [TestMethod]
-        public void GetUniqueUsername_Test()
+        public void GetUniqueUsername_Valid_Test()
         {
             //Usernames that we are pretending already exist
             var existingUsernames = new[]
@@ -59,5 +57,61 @@ namespace Nato.Cms.App.Web.Tests.Helpers
                 Assert.AreEqual(test.ExpectedUsername, username);
             }
         }
-    }  
+
+        /// <summary>
+        /// Make sure invalid characters can not be added to username through the last name.
+        /// </summary>
+        [TestMethod]
+        public void GetUniqueUsername_InvalidLastName_Test()
+        {
+            var invalidNames = new[]
+            {
+                " ",
+                "!!$$!£$*()*$^",
+                "形声字",
+                "áíúéó"
+            };
+
+            var mockMembershipService = new Mock<IMembershipService>();
+            var userHelper = new UserHelper(mockMembershipService.Object);
+
+            foreach (var invalidName in invalidNames)
+            {
+                try
+                {
+                    userHelper.GetUniqueUsername(invalidName, "FirstName");
+                    Assert.Fail("Exception was not thrown on: " + invalidName);
+                }
+                catch (ArgumentException) { }
+            }
+        }
+
+        /// <summary>
+        /// Make sure invalid characters can not be added to username through the first name.
+        /// </summary>
+        [TestMethod]
+        public void GetUniqueUsername_InvalidFirstName_Test()
+        {
+            var invalidNames = new[]
+            {
+                " ",
+                "!!$$!£$*()*$^",
+                "形声字",
+                "áíúéó"
+            };
+
+            var mockMembershipService = new Mock<IMembershipService>();
+            var userHelper = new UserHelper(mockMembershipService.Object);
+
+            foreach (var invalidName in invalidNames)
+            {
+                try
+                {
+                    userHelper.GetUniqueUsername("LastName", invalidName);
+                    Assert.Fail("Exception was not thrown on: " + invalidName);
+                }
+                catch (ArgumentException) { }
+            }
+        }
+    }
 }
