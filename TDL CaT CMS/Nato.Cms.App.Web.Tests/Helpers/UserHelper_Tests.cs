@@ -72,8 +72,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
                 "áíúéó"
             };
 
-            var mockMembershipService = new Mock<IMembershipService>();
-            var userHelper = new UserHelper(mockMembershipService.Object);
+            var userHelper = GetMockUserHelper();
 
             foreach (var invalidName in invalidNames)
             {
@@ -100,8 +99,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
                 "áíúéó"
             };
 
-            var mockMembershipService = new Mock<IMembershipService>();
-            var userHelper = new UserHelper(mockMembershipService.Object);
+            var userHelper = GetMockUserHelper();
 
             foreach (var invalidName in invalidNames)
             {
@@ -112,6 +110,39 @@ namespace Nato.Cms.App.Web.Tests.Helpers
                 }
                 catch (ArgumentException) { }
             }
+        }
+
+        /// <summary>
+        /// Tests CreateMembershipUser to make sure it doesn't throw any exceptions.
+        /// </summary>
+        [TestMethod]
+        public void CreateMembershipUser_Test()
+        {
+            var testValues = new[]
+            {
+                new{ UserName = "NewmanB01", Password = "TestPassword", Email = "Ben.Newman@borwell.com" },
+                new{ UserName = "MaddersonJ01", Password = "TestPassword", Email = "Jack.Madderson@borwell.com" },
+                new{ UserName = "GreenS01", Password = "TestPassword", Email = "simon@borwell.com" }
+            };
+
+            var helper = GetMockUserHelper();
+
+            foreach (var test in testValues)
+            {
+                helper.CreateMembershipUser(test.UserName, test.Password, test.Email);
+            }
+        }
+
+        /// <summary>
+        /// Gets a UserHelper using a basic Mock instance as the membership service.
+        /// </summary>
+        /// <returns>UserHelper initialised with Mock object.</returns>
+        private UserHelper GetMockUserHelper()
+        {
+            var mockMembershipService = new Mock<IMembershipService>();
+            var userHelper = new UserHelper(mockMembershipService.Object);
+
+            return userHelper;
         }
     }
 }

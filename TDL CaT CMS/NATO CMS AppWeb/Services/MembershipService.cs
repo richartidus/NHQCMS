@@ -1,16 +1,32 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Security;
 
 namespace Nato.Cms.App.Web.Services
 {
+    /// <summary>
+    /// Service for interacting with the ASP.NET Membership provider.
+    /// </summary>
     public class MembershipService : IMembershipService
     {
+        /// <summary>
+        /// Gets a user from the ASP.NET Membership database.
+        /// </summary>
+        /// <param name="userName">The username of the user to get.</param>
+        /// <returns>MembershipUser is user is found, null otherwise.</returns>
         public MembershipUser GetUser(string userName)
         {
             return Membership.GetUser(userName);
+        }
+
+        /// <summary>
+        /// Creates a new ASP.NET Membership user.
+        /// </summary>
+        /// <param name="userName">The username of the new user.</param>
+        /// <param name="password">The password for the new user.</param>
+        /// <param name="email">The email address of the new user.</param>
+        /// <returns>MembershipUser of the new user, on null if the user failed to create.</returns>
+        public MembershipUser CreateUser(string userName, string password, string email)
+        {
+            return Membership.CreateUser(userName, password, email);
         }
     }
 }

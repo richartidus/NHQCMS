@@ -1,12 +1,14 @@
 using System;
 using System.Text.RegularExpressions;
 using System.Web.Security;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Helpers
 {
+    /// <summary>
+    /// Methods for working with user accounts in the CMS and within SharePoint/Extranet Collaboration Manager/ASP.NET Membership.
+    /// </summary>
     public class UserHelper
     {
         /// <summary>
@@ -19,6 +21,10 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         private readonly IMembershipService m_membershipService = default(IMembershipService);
 
+        /// <summary>
+        /// Creates a new instance of the UserHelper.
+        /// </summary>
+        /// <param name="membershipService"></param>
         public UserHelper(IMembershipService membershipService)
         {
             m_membershipService = membershipService;
@@ -29,7 +35,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// The new user will have no permissions to any SharePoint site and can only log in.
         /// </summary>
         /// <returns>User object representing the new user.</returns>
-        public User CreateUser(UserViewModel model)
+        public User CreateUser(User model)
         {
             throw new NotImplementedException();
         }
@@ -84,24 +90,16 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Creates a new, active ASP .NET Membership user. This user will be used by SharePoint and Extranet Collaboration Manager.
+        /// Creates a new user in the ASP.NET Membership database, used by SharePoint/Extranet Collaboration Manager.
         /// </summary>
-        /// <param name="username">Username user will log in with.</param>
-        /// <param name="password">Password user will log in with.</param>
-        /// <param name="email">Email address user can be contacted at.</param>
-        /// <param name="securityQuestion">Security question user is asked during a password reset.</param>
-        /// <param name="securityQuestionAnswer">Security question answer that is used during a password reset.</param>
-        /// <param name="result">The result of the Membership.CreateUser call.</param>
-        /// <returns>MembershipUser for the new user account.</returns>
-        public MembershipUser CreateActiveAspNetUser(
-            string username, string password, string email, string securityQuestion, string securityQuestionAnswer, out MembershipCreateStatus? result)
+        /// <param name="userName">The username the user will use to log in.</param>
+        /// <param name="password">The password the user will use to log in.</param>
+        /// <param name="email">The email address of the user.</param>
+        /// <returns>MembershipUser of the new user, or null on creation failure.</returns>
+        public MembershipUser CreateMembershipUser(string userName, string password, string email)
         {
-            MembershipCreateStatus createStatus;
-
-            var newUser = Membership.CreateUser(username, password, email, securityQuestion, securityQuestionAnswer, true, out createStatus);
-            result = createStatus;
-
-            return newUser;
+            var membershipUser = m_membershipService.CreateUser(userName, password, email);
+            return membershipUser;
         }
     }
 }
