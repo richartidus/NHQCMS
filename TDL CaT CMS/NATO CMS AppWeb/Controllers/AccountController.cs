@@ -1,10 +1,10 @@
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Net.Mail;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Account;
+using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -13,41 +13,17 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class AccountController : StandardMvcControllerBase<IUserRepository, UserViewModel, User, int>
     {
-        /// <summary>
-        /// Repository to work with Group data.
-        /// </summary>
-        private readonly IGroupRepository m_groupRepository = default(IGroupRepository);
 
-        /// <summary>
-        /// Repository to work with Nation data.
-        /// </summary>
-        private readonly INationRepository m_nationRepository = default(INationRepository);
-
-        /// <summary>
-        /// Repository to work with NATO Rank/Title data.
-        /// </summary>
-        private readonly INatoRankTitleRepository m_natoRankTitleRepository = default(INatoRankTitleRepository);
-
-        /// <summary>
-        /// Repository to work with service data.
-        /// </summary>
-        private readonly IServiceRepository m_serviceRepository = default(IServiceRepository);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Create a new AccountController and set repository members.
         /// </summary>
         /// <param name="userRepository"></param>
-        /// <param name="groupRepository">Repository to use when working with Group data.</param>
-        /// <param name="nationRepository">Repository to use when working with Nation data.</param>
-        /// <param name="natoRankTitleRepository">Repository to use when working with NATO Rank or Title data.</param>
-        /// <param name="serviceRepository">Repository to use when working with Service data.</param>
-        public AccountController(IUserRepository userRepository, IGroupRepository groupRepository, INationRepository nationRepository, INatoRankTitleRepository natoRankTitleRepository, IServiceRepository serviceRepository)
-            : base(userRepository)
+        /// <param name="repositoryFacade"></param>
+        public AccountController(IUserRepository userRepository,RepositoryFacade repositoryFacade): base(userRepository)
         {
-            m_groupRepository = groupRepository;
-            m_nationRepository = nationRepository;
-            m_natoRankTitleRepository = natoRankTitleRepository;
-            m_serviceRepository = serviceRepository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -72,24 +48,22 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult LogOn(LogOnViewModel model, string returnUrl)
         {
-            if (this.ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
+            if (ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
             {
                 var SPAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password);
                 Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, SPAuthCookie);
 
                 FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
-                if (this.Url.IsLocalUrl(returnUrl))
+                if (Url.IsLocalUrl(returnUrl))
                 {
                     return Redirect(returnUrl);
                 }
-                else
-                {
-                    return RedirectToAction("Index", "Home");
-                }
+
+                return RedirectToAction("Index", "Home");
             }
 
             // If we got this far, something failed, redisplay form
-            this.ModelState.AddModelError("", "Incorrect user name or password.");
+            ModelState.AddModelError("", "Incorrect user name or password.");
             return View(model);
         }
 
@@ -131,10 +105,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>User view model with populated select lists</returns>
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
-            model.Groups = new SelectList(m_groupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
-            model.Nations = new SelectList(m_nationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            model.Services = new SelectList(m_serviceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
-            model.NatoRankTitles = new SelectList(m_natoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
+            model.Groups = new SelectList(_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
+            model.Nations = new SelectList(_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Services = new SelectList(_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
+            model.NatoRankTitles = new SelectList(_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
 
             return model;
         }
@@ -165,19 +139,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var user = new User();
 
-            var group = m_groupRepository.Get(viewModel.GroupId);
+            var group = _repositoryFacade.GroupRepository.Get(viewModel.GroupId);
             user.Groups = new Collection<Group> {@group};
 
-            var rankOrTitle = m_natoRankTitleRepository.Get(viewModel.NatoRankTitleId);
+            var rankOrTitle = _repositoryFacade.NatoRankTitleRepository.Get(viewModel.NatoRankTitleId);
             user.NatoRankTitle = rankOrTitle;
 
             user.FirstName = viewModel.FirstName;
             user.LastName = viewModel.LastName;
 
-            var nation = m_nationRepository.Get(viewModel.NationId);
+            var nation = _repositoryFacade.NationRepository.Get(viewModel.NationId);
             user.Nationality = nation;
 
-            var service = m_serviceRepository.Get(viewModel.ServiceId);
+            var service = _repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
             user.Service = service;
 
             user.NsnDsn = viewModel.NsnDsn;

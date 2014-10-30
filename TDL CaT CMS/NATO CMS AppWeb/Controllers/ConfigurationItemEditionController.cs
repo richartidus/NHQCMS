@@ -1,14 +1,9 @@
-
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -21,16 +16,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository used by the controller for configuration items
         /// </summary>
-        private IConfigurationItemRepository m_ConfigurationItemRepository = default(IConfigurationItemRepository);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Constructor 
         /// </summary>
         /// <param name="configurationItemEditionRepository">Repository for configuration item edition</param>
-        /// <param name="configurationItemRepository">Repository for configuration items</param>
-        public ConfigurationItemEditionController(IConfigurationItemEditionRepository configurationItemEditionRepository, IConfigurationItemRepository configurationItemRepository):base(configurationItemEditionRepository)
+        /// <param name="repositoryFacade"></param>
+        public ConfigurationItemEditionController(IConfigurationItemEditionRepository configurationItemEditionRepository, RepositoryFacade repositoryFacade)
+            :base(configurationItemEditionRepository)
         {
-            m_ConfigurationItemRepository = configurationItemRepository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -40,11 +36,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View</returns>
         public ActionResult Index(int id)
         {
-            ActionResult view = default(ActionResult);
+            ActionResult view;
 
             try
             {
-                var configurationItem = m_ConfigurationItemRepository.Get(id);
+                var configurationItem = _repositoryFacade.ConfigRepository.Get(id);
 
                 var converter = new ConfigurationItemModelConverter();
                 var viewModel = converter.ToViewModel(configurationItem);
@@ -66,11 +62,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New(int id)
         {
-            ActionResult view = default(ActionResult);
+            ActionResult view;
             try
             {
-                var configurationItem = m_ConfigurationItemRepository.Get(id);
-                var newEdition = new ConfigurationItemEditionViewModel()
+                var configurationItem = _repositoryFacade.ConfigRepository.Get(id);
+                var newEdition = new ConfigurationItemEditionViewModel
                 {
                     ConfigurationItemId = configurationItem.Id
                 };
@@ -106,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
         {
             var edition = new ConfigurationItemEdition(item.Id, item.Name);
-            edition.SetConfigurationItem(m_ConfigurationItemRepository.Get(item.ConfigurationItemId));
+            edition.SetConfigurationItem(_repositoryFacade.ConfigRepository.Get(item.ConfigurationItemId));
             return edition;
         }
 

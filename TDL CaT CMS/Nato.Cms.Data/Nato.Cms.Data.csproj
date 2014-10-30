@@ -247,6 +247,7 @@
     <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
+    <Compile Include="RepositoryFacade.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

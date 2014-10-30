@@ -96,6 +96,7 @@
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
     <Compile Include="DocumentGenerationController_Tests.cs" />
+    <Compile Include="RepositoryFacadeMocker.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">

@@ -28,10 +28,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private ConfigurationItem m_SampleConfigurationItem { get; set; }
 
-        /// <summary>
-        /// Sample configuration item repository tests can utilise
-        /// </summary>
-        private IConfigurationItemRepository m_sampleConfigurationItemRepository { get; set; }
+        private RepositoryFacade MockRepositoryFacade { get; set; }
 
         /// <summary>
         /// Sample CI edition repository tests can utilise
@@ -51,7 +48,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             m_SampleCustodian = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
             m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleCustodian);
-
+            MockRepositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
             PopulateSampleConfigurationItemRepository();
             PopulateSampleConfigurationItemEditionRepository();
         }
@@ -79,7 +76,7 @@ namespace Nato.Cms.App.Web.Tests
             sampleConfigurationItemRepository.Setup(r => r.Get(m_SampleConfigurationItem.Id))
                 .Returns(m_SampleConfigurationItem);
 
-            m_sampleConfigurationItemRepository = sampleConfigurationItemRepository.Object;
+            MockRepositoryFacade.ConfigRepository = sampleConfigurationItemRepository.Object;
         }
 
         /// <summary>
@@ -89,7 +86,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionViewEmptyModel_Test()
         {
             //Arrange                        
-            var controller = new ConfigurationItemEditionController(null, m_sampleConfigurationItemRepository);
+            var controller = new ConfigurationItemEditionController(null, MockRepositoryFacade);
             
             //act
             var view = controller.New(1) as ViewResult;
@@ -108,7 +105,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionModelSupplied_Test()
         {
             var viewModel = new ConfigurationItemEditionViewModel() {Name = "STANAG 5516",ConfigurationItemId = m_SampleConfigurationItem.Id};
-            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository,m_sampleConfigurationItemRepository);
+            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository,MockRepositoryFacade);
 
             var returnedAction = controller.New(viewModel);
 
@@ -149,7 +146,7 @@ namespace Nato.Cms.App.Web.Tests
             m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Six"));
             m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Seven"));
 
-            var controller = new ConfigurationItemEditionController(null, m_sampleConfigurationItemRepository);
+            var controller = new ConfigurationItemEditionController(null, MockRepositoryFacade);
             var view = controller.Index(1) as ViewResult;
             var model = view.Model as ConfigurationItemViewModel;
 
@@ -178,7 +175,7 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateConfigurationItemEdition_Test()
         {
             var viewModel = new ConfigurationItemEditionViewModel() {Name="Edition 1",ConfigurationItemId=m_SampleConfigurationItem.Id};
-            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository,m_sampleConfigurationItemRepository);
+            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository,MockRepositoryFacade);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 

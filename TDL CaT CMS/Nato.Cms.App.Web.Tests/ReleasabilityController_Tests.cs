@@ -23,9 +23,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexActionReturnsIndexView_Test()
         {
-            var mockContext = new Mock<IReleasabilityRepository>();
+            var mockContext = RepositoryFacadeMocker.MockFacade();
 
-            var controller = new ReleasabilityController(mockContext.Object, null, null);
+            var controller = new ReleasabilityController(mockContext.Object);
             var view = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", view.ViewName);
@@ -37,11 +37,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionReturnsNewView_Test()
         {
-            var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
-            var mockCommunityContext = new Mock<ICommunityRepository>();
-            var mockNationContext = new Mock<INationRepository>();
+            var mockContext = RepositoryFacadeMocker.MockFacade();
 
-            var controller = new ReleasabilityController(mockReleasabilityContext.Object, mockCommunityContext.Object, mockNationContext.Object);
+            var controller = new ReleasabilityController(mockContext.Object);
             var view = controller.New() as ViewResult;
 
             Assert.AreEqual("New", view.ViewName);
@@ -53,15 +51,14 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionReturnsUpdateView_Test()
         {
-            var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
-            var mockCommunityContext = new Mock<ICommunityRepository>();
-            var mockNationContext = new Mock<INationRepository>();
+            var mockContext = new Mock<IReleasabilityRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var exampleId = 1;
 
-            mockReleasabilityContext.Setup(repository => repository.Get(It.IsAny<int>()))
+            mockContext.Setup(repository => repository.Get(It.IsAny<int>()))
                 .Returns(new Releasability("Test"));
-
-            var controller = new ReleasabilityController(mockReleasabilityContext.Object, mockCommunityContext.Object, mockNationContext.Object);
+            mockFacade.ReleasabilityRepository = mockContext.Object;
+            var controller = new ReleasabilityController(mockFacade);
             var view = controller.Update(exampleId) as ViewResult;
 
             Assert.AreEqual("Update", view.ViewName);
@@ -78,15 +75,23 @@ namespace Nato.Cms.App.Web.Tests
                 new ReleasabilityViewModel(){ Name = "PfP" }
             };
 
-            var mockContext = new Mock<IReleasabilityRepository>();
+            var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
+            var mockNationContext = new Mock<INationRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Releasability object, run the callback.
             //Callback captures paramater passed to m_repository.Save and stores it in local variable.
-            mockContext.Setup(repository => repository.Save(It.IsAny<Releasability>()))
+            mockReleasabilityContext.Setup(repository => repository.Save(It.IsAny<Releasability>()))
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
-            var controller = new ReleasabilityController(mockContext.Object, null, null);
+            mockNationContext.Setup(repository => repository.Get(It.IsAny<int>()))
+                .Returns((int id) => { return new Nation("test", id); });
+
+            mockFacade.NationRepository = mockNationContext.Object;
+            mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;
+
+            var controller = new ReleasabilityController(mockFacade);
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -119,6 +124,8 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
             var mockCommunityContext = new Mock<ICommunityRepository>();
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Releasability object, run the callback.
@@ -127,9 +134,12 @@ namespace Nato.Cms.App.Web.Tests
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
             mockCommunityContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => { return new Community("test", id); });
+                .Returns((int id) => new Community("test", id));
 
-            var controller = new ReleasabilityController(mockReleasabilityContext.Object, mockCommunityContext.Object, null);
+            mockFacade.CommunityRepository = mockCommunityContext.Object;
+            mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;
+            var controller = new ReleasabilityController(mockFacade);
+
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -163,6 +173,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
             var mockNationContext = new Mock<INationRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Releasability object, run the callback.
@@ -171,9 +182,10 @@ namespace Nato.Cms.App.Web.Tests
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
             mockNationContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => { return new Nation("test", id); });
-
-            var controller = new ReleasabilityController(mockReleasabilityContext.Object, null, mockNationContext.Object);
+                .Returns((int id) => new Nation("test", id));
+            mockFacade.NationRepository = mockNationContext.Object;
+            mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;
+            var controller = new ReleasabilityController(mockFacade);
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -216,6 +228,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
             var mockCommunityContext = new Mock<ICommunityRepository>();
             var mockNationContext = new Mock<INationRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Releasability object, run the callback.
@@ -225,13 +238,15 @@ namespace Nato.Cms.App.Web.Tests
 
             //Mock a object on repository Get() calls
             mockReleasabilityContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => { return new Releasability("test", id); });
+                .Returns((int id) => new Releasability("test", id));
             mockCommunityContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => { return new Community("test", id); });
+                .Returns((int id) => new Community("test", id));
             mockNationContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => { return new Nation("test", id); });
-
-            var controller = new ReleasabilityController(mockReleasabilityContext.Object, mockCommunityContext.Object, mockNationContext.Object);
+                .Returns((int id) => new Nation("test", id));
+            mockFacade.NationRepository = mockNationContext.Object;
+            mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;
+            mockFacade.CommunityRepository = mockCommunityContext.Object;
+            var controller = new ReleasabilityController(mockFacade);
             foreach (var model in testViewModels)
             {
                 controller.Update(model);
