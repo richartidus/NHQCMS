@@ -1,8 +1,6 @@
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
-using Nato.Cms.Models.Domain;
-using System.Data.Entity.ModelConfiguration.Conventions;
 
 namespace Nato.Cms.Data
 {
@@ -47,6 +45,11 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new NatoRankTitleMap());
             modelBuilder.Configurations.Add(new ServiceMap());
             modelBuilder.Configurations.Add(new UserMap());
+            modelBuilder.Configurations.Add(new MovementMap());
+            modelBuilder.Configurations.Add(new ChangeProposalMap());
+            modelBuilder.Configurations.Add(new MovementHistoryMap());
+            modelBuilder.Configurations.Add(new RevisionHistoryMap());
+            modelBuilder.Configurations.Add(new CommentSheetMap());
         }
 
         /// <summary>

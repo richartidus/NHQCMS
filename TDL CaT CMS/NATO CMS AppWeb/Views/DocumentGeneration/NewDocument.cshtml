@@ -101,6 +101,9 @@
                         case "Number":
                         <span class="number">@Model.ConfigNumber</span>
                             break;
+                            case "CPNumber":
+                            <span>@Model.DocumentLink.First().Name.Replace(".docx","")</span>
+                            break;
                     }
                 }
             }

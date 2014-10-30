@@ -1,6 +1,5 @@
-using System.Collections.Generic;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using System;
@@ -18,18 +17,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository for the controller
         /// </summary>
-        IGroupRepository _mGroupRepository = default(IGroupRepository);
-        IDocumentTypeRepository _docTypeRepository = default (IDocumentTypeRepository);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Group controller constructor
         /// </summary>
-        /// <param name="groupRepository">Repository to be used by the controller</param>
-        /// <param name="docTypeRepository"></param>
-        public GroupController(IGroupRepository groupRepository,IDocumentTypeRepository docTypeRepository)
+        /// <param name="repositoryFacade"></param>
+        public GroupController(RepositoryFacade repositoryFacade)
         {
-            this._mGroupRepository = groupRepository;
-            _docTypeRepository = docTypeRepository;
+            _repositoryFacade = repositoryFacade;
 
         }
 
@@ -39,8 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            var groups = _mGroupRepository.Get()
-                .Select(group => ConvertToViewModel(group));
+            var groups = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
             return View("Index", groups);
         }
 
@@ -60,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableParentsToViewBag()
         {
-            var availableParents = _mGroupRepository.Get().Select(group => ConvertToViewModel(group));
+            var availableParents = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
             ViewBag.ParentSelection = availableParents;
         }
 
@@ -82,7 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    _mGroupRepository.Save(group);
+                    _repositoryFacade.GroupRepository.Save(group);
 
                     var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                     sharePointHelper.AddSite(model.Name);
@@ -110,11 +105,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var view = default(ActionResult);
+            ActionResult view;
 
             try
             {
-                var group = _mGroupRepository.Get(id);
+                var group = _repositoryFacade.GroupRepository.Get(id);
                 var viewModel = ConvertToViewModel(group);
                 AddAvailableParentsToViewBag();
                 view = View("Update", viewModel);
@@ -149,7 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                     sharePointHelper.RenameSite(model.ExistingName, group.Name);
 
-                    _mGroupRepository.Save(group);
+                    _repositoryFacade.GroupRepository.Save(group);
 
                     view = RedirectToAction("Index");
                 }
@@ -173,7 +168,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
-            if (model.GroupType != GroupType.None && (model.DocumentPrefix == string.Empty || model.DocumentPrefix == null))
+            if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
             {
                 ModelState.AddModelError("", "Only groups with no group type can have no document prefix");
             }
@@ -184,16 +179,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to change</param>
         /// <returns></returns>
-        private GroupViewModel ConvertToViewModel(Group group)
+        private static GroupViewModel ConvertToViewModel(Group group)
         {
 
-            var viewGroup = new GroupViewModel()
+            var viewGroup = new GroupViewModel
             {
                 Id = group.Id,
                 Name = group.Name,
                 ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
                 ParentName = group.Parent!=null ? group.Parent.Name:string.Empty,
-                DocumentPrefix = group.DocumentPrefix != null ? group.DocumentPrefix : string.Empty,
+                DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
                 GroupType = group.GroupType,
                 SharePointUrl = SharePointHelper.GetSiteUrl(group.Name),
                 ExistingName = group.Name
@@ -206,17 +201,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model to convert</param>
         /// <returns>Convert domain object</returns>
-        private Nato.Cms.Models.Domain.Group ConvertToDomainModel(GroupViewModel viewModel)
+        private Group ConvertToDomainModel(GroupViewModel viewModel)
         {
             var group = new Group(viewModel.Id, viewModel.Name)
                         {
                             GroupType = viewModel.GroupType,
-                            DocumentPrefix = viewModel.DocumentPrefix != null ? viewModel.DocumentPrefix : string.Empty
+                            DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                         };
 
             if (viewModel.ParentId != null)
             {
-                group.ChangeParent(_mGroupRepository.Get(viewModel.ParentId.Value));
+                group.ChangeParent(_repositoryFacade.GroupRepository.Get(viewModel.ParentId.Value));
             }
             return group;
         }
@@ -228,9 +223,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for managing a group</returns>
         public ActionResult Manage(int id)
         {
-            var group = _mGroupRepository.Get(id);
+            var group = _repositoryFacade.GroupRepository.Get(id);
             var groupView = ConvertToViewModel(group);
-            groupView.DocumentTypes= _docTypeRepository.Get().Select(dt => dt).ToList();
+            groupView.DocumentTypes= _repositoryFacade.DocTypeRepository.Get().Select(dt => dt).ToList();
 
             return View("Manage", groupView);
         }

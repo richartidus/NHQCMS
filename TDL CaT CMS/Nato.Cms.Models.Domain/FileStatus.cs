@@ -24,4 +24,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         Withdrawn = 3,
     }
+
+    public enum CommentStatus : byte
+    {
+        Active=1,
+
+        Inactive=2,
+    }
 }

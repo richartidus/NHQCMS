@@ -1,12 +1,9 @@
-using System.Web.Services.Protocols;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Common;
 using Nato.Cms.Models.Domain;
@@ -22,23 +19,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Group Repository
         /// </summary>
-        private IGroupRepository m_GroupRepository = default(IGroupRepository);
-
-        /// <summary>
-        /// Repository for nations
-        /// </summary>
-        private INationRepository m_NationRepository = default(INationRepository);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="groupRepository">Group respository</param>
         /// <param name="meetingRepository">Meeting repository to be used</param>
-        /// <param name="nationRepository">Repository of nations</param>
-        public MeetingController(IMeetingRepository meetingRepository,INationRepository nationRepository, IGroupRepository groupRepository):base(meetingRepository)
+        /// <param name="repositoryFacade"></param>
+        public MeetingController(IMeetingRepository meetingRepository,RepositoryFacade repositoryFacade):base(meetingRepository)
         {
-            m_GroupRepository = groupRepository;
-            m_NationRepository = nationRepository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -48,19 +38,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Index view </returns>
         public ActionResult Index(int id)
         {
-            ActionResult view = default(ActionResult);
+            ActionResult view;
 
             try
             {
-                var group = m_GroupRepository.Get(id);
+                var group = _repositoryFacade.GroupRepository.Get(id);
 
-                var viewModel = new MeetingIndexViewModel();
-                viewModel.GroupId = group.Id;
-                viewModel.GroupName = group.Name;
+                var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
                 view = View("Index", viewModel);
 
                 var meetingsForGroup = PrimaryRepository.Get(group);
-                var viewMeetingViewModels = meetingsForGroup.Select(meeting => ConvertToViewModel(meeting));
+                var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
                 viewModel.Meetings = viewMeetingViewModels;
             }
             catch(EntityNotFoundException)
@@ -76,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Meeting view model</returns>
         protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
         {
-            var viewModel = new MeetingViewModel()
+            var viewModel = new MeetingViewModel
             {
                 Id= meeting.Id,
                 Number = meeting.Number,
@@ -101,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
-            var model = new MeetingViewModel() { Number=suggestedNumber, GroupId = id, Start = DateTime.Now, End = DateTime.Now };     
+            var model = new MeetingViewModel { Number=suggestedNumber, GroupId = id, Start = DateTime.Now, End = DateTime.Now };     
             var view = PrepareNewView(model);            
             return view;
         }
@@ -114,11 +102,11 @@ namespace Nato.Cms.App.Web.Controllers
         private int GetSuggestedNextMeetingNumber(int groupId)
         {
             int suggestedNumber = 1;
-            var group = m_GroupRepository.Get(groupId);
+            var group = _repositoryFacade.GroupRepository.Get(groupId);
             var meetingsForGroup = PrimaryRepository.Get(group);
             var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m=>m.End).FirstOrDefault();
 
-            if(latestScheduledMeeting!=default(Meeting))
+            if(latestScheduledMeeting != null && !(latestScheduledMeeting.Equals(default(Meeting))))
                 suggestedNumber = latestScheduledMeeting.Number+1;
 
             return suggestedNumber;
@@ -134,10 +122,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
-            var group = m_GroupRepository.Get(model.GroupId);
+            var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
             {
-                Host = m_NationRepository.Get(model.HostId),
+                Host = _repositoryFacade.NationRepository.Get(model.HostId),
                 Location = model.Location
             };
             return newMeeting;
@@ -173,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var meetingToUpdate = PrimaryRepository.Get(model.Id);
                     meetingToUpdate.ChangesDates(model.Start, model.End);
-                    meetingToUpdate.Host = m_NationRepository.Get(model.HostId);
+                    meetingToUpdate.Host = _repositoryFacade.NationRepository.Get(model.HostId);
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
 
@@ -213,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Select list</returns>
         private SelectList BuildAvailableHostsSelectList()
         {
-            return new SelectList(m_NationRepository.Get(), "Id", "Name");
+            return new SelectList(_repositoryFacade.NationRepository.Get(), "Id", "Name");
         }
 
         /// <summary>

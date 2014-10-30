@@ -1,0 +1,75 @@
+@using Nato.Cms.Models.Domain
+@model Nato.Cms.App.Web.Models.DocumentsViewModel
+
+@{
+    ViewBag.Title = string.Format("{0} Checked Out for Editing", Model.Name);
+    const string defaultText = "Enter your check in message here";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <p>
+        once you have finished editing the document, close the document and select on of the below options:
+    </p>
+    <ul class="list-unstyled">
+        <li>
+            @using (Html.BeginForm("upload", "Documents", FormMethod.Post, new {enctype = "multipart/form-data"}))
+            {
+                <input type="file" name="file" />
+                @Html.HiddenFor(m=>m.DocId)
+                <input type="submit" class="btn-default" value="Upload Changes" />
+            }
+            <span class="pull-right"><a class="btn btn-primary" href="@ViewBag.DocLocation">Open Document</a></span>
+        </li>
+        <li><span style="min-height:20px;display:block;"></span></li>
+        <li>
+            <input class="btn btn-default" value="Check Document In" />
+            <span class="hidden">@Convert.ChangeType(SharepointActionEnum.CheckIn, SharepointActionEnum.CheckIn.GetTypeCode())</span>
+            @Html.TextBox("commitMessage", defaultText, new { @style = "width: 50%;max-width: initial;" })
+        </li>
+        <li><span style="min-height:20px;display:block;"></span></li>
+        <li><input class="btn btn-danger" value="Discard Changes"/><span class="hidden">@Convert.ChangeType(SharepointActionEnum.Discard,SharepointActionEnum.Discard.GetTypeCode())</span></li>
+    </ul>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('input.btn').click(function() {
+            var regex = /([/])+([a-z]*)+([?])+([a-z]*)+([=])+([0-9]*)/i;
+            var postData = {
+                docId: @Model.DocId,
+                action: $($(this).siblings('span.hidden')).text(),
+                message: $('#commitMessage').val()
+            };
+            $.ajax({
+                url: '@Url.Action("ButtonAction")',
+                type: 'POST',
+                data: postData,
+                success: function(returnData) {
+                    if (returnData != null && returnData.match(regex)) {
+                        window.location.href = returnData;
+                    } else {
+                        alert(returnData);
+                    }
+                },
+                failure: function() {
+                    alert("There was an issue with the system");
+                }
+            });
+        });
+
+        $('#commitMessage').focus(function() {
+            this.select();
+        });
+
+        var actionResponse = function() {
+            var actionReply = window.location.search;
+            var act = "upload=";
+            if (actionReply.contains(""+act+"")) {
+                alert(actionReply.substring((actionReply.indexOf(""+act+"") + act.length), actionReply.length));
+            }
+        };
+
+        actionResponse();
+    });
+</script>

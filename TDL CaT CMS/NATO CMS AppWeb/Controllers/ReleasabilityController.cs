@@ -1,12 +1,10 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -16,32 +14,15 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ReleasabilityController : Controller
     {
-        /// <summary>
-        /// Repository this controller will use
-        /// </summary>
-        private readonly IReleasabilityRepository m_releasabilityRepository = default(IReleasabilityRepository);
-
-        /// <summary>
-        /// Repository this controller will use to get community information
-        /// </summary>
-        private readonly ICommunityRepository m_communityRepository = default(ICommunityRepository);
-
-        /// <summary>
-        /// Repository this controller will use to get nation information
-        /// </summary>
-        private readonly INationRepository m_nationRepository = default(INationRepository);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Create the controller with the passed repositories
         /// </summary>
-        /// <param name="releasabilityRepository">Repository for the Releasability model</param>
-        /// <param name="communityRepository">Repository for the Community model</param>
-        /// <param name="nationRepository">Repository for the Nation model</param>
-        public ReleasabilityController(IReleasabilityRepository releasabilityRepository, ICommunityRepository communityRepository, INationRepository nationRepository)
+        /// <param name="repositoryFacade"></param>
+        public ReleasabilityController(RepositoryFacade repositoryFacade)
         {
-            m_releasabilityRepository = releasabilityRepository;
-            m_communityRepository = communityRepository;
-            m_nationRepository = nationRepository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -50,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing the Index page.</returns>
         public ActionResult Index()
         {
-            return View("Index", m_releasabilityRepository.Get());
+            return View("Index", _repositoryFacade.ReleasabilityRepository.Get());
         }
 
         /// <summary>
@@ -61,8 +42,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ReleasabilityViewModel();
 
-            viewModel.CommunitiesList = CommunitiesToCheckableList(m_communityRepository.Get().OrderBy(community => community.Name).ToList());
-            viewModel.NationsList = NationsToCheckableList(m_nationRepository.Get().OrderBy(nation => nation.Name).ToList());
+            viewModel.CommunitiesList = CommunitiesToCheckableList(_repositoryFacade.CommunityRepository.Get().OrderBy(community => community.Name).ToList());
+            viewModel.NationsList = NationsToCheckableList(_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name).ToList());
 
             return View("New", viewModel);
         }
@@ -78,7 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var community in communities)
             {
-                checkableList.Add(new CheckableListTableViewModel()
+                checkableList.Add(new CheckableListTableViewModel
                 {
                     Id = community.Id,
                     Label = community.Name,
@@ -100,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var nation in nations)
             {
-                checkableList.Add(new LinkedCheckableListTableViewModel()
+                checkableList.Add(new LinkedCheckableListTableViewModel
                 {
                     Id = nation.Id,
                     LinkedId = nation.CommunityId,
@@ -129,7 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    m_releasabilityRepository.Save(releasability);
+                    _repositoryFacade.ReleasabilityRepository.Save(releasability);
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -148,32 +129,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing edit form</returns>
         public ActionResult Update(int id)
         {
-            var view = default(ActionResult);
+            ActionResult view;
 
             try
             {
-                var releasability = m_releasabilityRepository.Get(id);
+                var releasability = _repositoryFacade.ReleasabilityRepository.Get(id);
 
-                var model = new ReleasabilityViewModel()
+                var model = new ReleasabilityViewModel
                 {
                     Id = releasability.Id,
                     Name = releasability.Name,
-                    CommunitiesList = CommunitiesToCheckableList(m_communityRepository.Get().OrderBy(community => community.Name).ToList()),
-                    NationsList = NationsToCheckableList(m_nationRepository.Get().OrderBy(nation => nation.Name).ToList())
+                    CommunitiesList = CommunitiesToCheckableList(_repositoryFacade.CommunityRepository.Get().OrderBy(community => community.Name).ToList()),
+                    NationsList = NationsToCheckableList(_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name).ToList())
                 };
 
                 foreach (var community in releasability.Communities)
                 {
-                    model.CommunitiesList
-                        .Where(listItem => listItem.Id == community.Id)
-                        .First().Checked = true;
+                    model.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
                 }
 
                 foreach (var nation in releasability.Nations)
                 {
-                    model.NationsList
-                        .Where(listItem => listItem.Id == nation.Id)
-                        .First().Checked = true;
+                    model.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
                 }
 
                 view = View("Update", model);
@@ -201,7 +178,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var releasability = m_releasabilityRepository.Get(model.Id);
+                    var releasability = _repositoryFacade.ReleasabilityRepository.Get(model.Id);
 
                     //Remove current saved communities and nations
                     foreach (var community in releasability.Communities.ToList())
@@ -221,7 +198,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         if (community.Checked)
                         {
-                            var communityObject = m_communityRepository.Get(community.Id);
+                            var communityObject = _repositoryFacade.CommunityRepository.Get(community.Id);
                             releasability.Communities.Add(communityObject);
                         }
                     }
@@ -230,12 +207,12 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         if (nation.Checked)
                         {
-                            var nationObject = m_nationRepository.Get(nation.Id);
+                            var nationObject = _repositoryFacade.NationRepository.Get(nation.Id);
                             releasability.Nations.Add(nationObject);
                         }
                     }
 
-                    m_releasabilityRepository.Save(releasability);
+                    _repositoryFacade.ReleasabilityRepository.Save(releasability);
 
                     returnView = RedirectToAction("Index");
                 }
@@ -265,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (community.Checked)
                 {
-                    var communityObject = m_communityRepository.Get(community.Id);
+                    var communityObject = _repositoryFacade.CommunityRepository.Get(community.Id);
                     releasability.Communities.Add(communityObject);
                 }
             }
@@ -274,7 +251,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (nation.Checked)
                 {
-                    var nationObject = m_nationRepository.Get(nation.Id);
+                    var nationObject = _repositoryFacade.NationRepository.Get(nation.Id);
                     releasability.Nations.Add(nationObject);
                 }
             }

@@ -96,6 +96,7 @@
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
     <Compile Include="DocumentGenerationController_Tests.cs" />
+    <Compile Include="RepositoryFacadeMocker.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
@@ -109,6 +110,10 @@
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
+      <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>
+      <Name>Nato.Cms.SharePoint</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

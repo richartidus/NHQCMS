@@ -1,0 +1,138 @@
+@model Nato.Cms.App.Web.Models.DocumentsViewModel
+    
+@{
+    ViewBag.Title = string.Format("Document details for {0}", Model.Name);
+}       
+<h2>@ViewBag.Title</h2>
+
+<style type="text/css">
+    table.table,table.table th {
+        text-align: center;
+    }
+    
+     .details {
+         width: 50%;
+         border: solid 1px #000000;
+     }
+
+    .details tr td {
+        padding: 5px;
+    }
+
+    .details tr > td:first-child {
+        font-weight: bold;
+    }
+    .details tr > td:last-child {
+        text-align: right;
+        padding-right: 10px;
+    }
+</style>
+<div class="row-fluid">
+    <h3>Summary</h3>
+    <table class="details">
+        <tr>
+            <td>Document Title</td>
+            <td>@Model.Name</td>
+        </tr>
+        <tr>
+            <td>Title</td>
+            <td>@Model.Title</td>
+        </tr>
+        <tr>
+            <td>CI</td>
+            <td>@Model.ConfigurationItem</td>
+        </tr>
+        <tr>
+            <td>CIR</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>NED</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Revising</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Security Classification</td>
+            <td>@Model.Classification</td>
+        </tr>
+        <tr>
+            <td>Releasability</td>
+            <td>@Model.Releasability</td>
+        </tr>
+    </table>
+</div>
+<div class="row-fluid">
+    <h3>Revisions</h3>
+    <table class="table table-bordered">
+        <tr>
+            <th>Revision number</th>
+            <th>Meeting</th>
+            <th>Date</th>
+            <th>Electronic Copy</th>
+        </tr>
+        @foreach (var revision in Model.Revisions)
+        {
+            <tr>
+                <td>@revision.RevisionNumber</td>
+                <td>@revision.MeetingNumber</td>
+                <td>@revision.RevisionDate.ToShortDateString()</td>
+                <td>@Html.ActionLink(revision.DocFile.Name,"Document",new{docId=revision.DocFile.Id})</td>
+            </tr>
+        }
+    </table>
+</div>
+
+@if (Model.DocTypeId == 2)
+{
+    <div class="row-fluid">
+        <h3>Comment Sheets</h3>
+        <table class="table table-bordered">
+            <tr>
+                <th>Meeting</th>
+                <th>Nation</th>
+                <th>Accepted Date</th>
+                <th>Electronic Copy</th>
+                <th>Status</th>
+            </tr>
+            @if (Model.CommentSheets.Any())
+            {
+                foreach (var comment in Model.CommentSheets)
+                {
+                    <tr>
+                        <td>@comment.MeetingNumber</td>
+                        <td>@comment.Nation</td>
+                        <td>@comment.AcceptedDate</td>
+                        <td>@Html.ActionLink(comment.Name,"Document",new{docId=comment.SheetId})</td>
+                        <td>@comment.Status</td>
+                    </tr>
+                }
+            }
+        </table>
+        @Html.ActionLink("New Comment Sheet", "NewCommentSheet", "DocumentGeneration", new {docId = Model.DocId}, null)
+    </div>
+}
+@if (Model.Movements!=null)
+{
+    <div class="row-fluid">
+        <h3>Movements</h3>
+        <table class="table table-bordered">
+            <tr>
+                <th>Section</th>
+                <th>Meeting</th>
+                <th>Date</th>
+            </tr>
+        
+            @foreach (var movement in Model.Movements)
+            {
+                <tr>
+                    <td>@movement.MovementName</td>
+                    <td>@movement.MeetingNumber</td>
+                    <td>@movement.MovedTime.ToShortDateString()</td>
+                </tr>
+            }
+        </table>
+    </div>
+}

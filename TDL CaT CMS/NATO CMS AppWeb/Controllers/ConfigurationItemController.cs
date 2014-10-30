@@ -3,11 +3,8 @@ using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -18,26 +15,16 @@ namespace Nato.Cms.App.Web.Controllers
     public class ConfigurationItemController : StandardMvcControllerBase<IConfigurationItemRepository,ConfigurationItemViewModel,ConfigurationItem,int>
     {
 
-        /// <summary>
-        /// Group Repository
-        /// </summary>
-        private IGroupRepository m_GroupRepository = default(IGroupRepository);
-
-        /// <summary>
-        /// Nation repository
-        /// </summary>
-        private INationRepository m_NationRepository = default(INationRepository);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="configurationItemRepository">Configuration item repository</param>
-        /// <param name="groupRepository">Group repository this group will use</param>
-        /// <param name="nationRepository">Nation repository</param>
-        public ConfigurationItemController(IConfigurationItemRepository configurationItemRepository, IGroupRepository groupRepository, INationRepository nationRepository):base(configurationItemRepository)
-        {       
-            this.m_GroupRepository = groupRepository;
-            this.m_NationRepository = nationRepository;
+        /// <param name="repositoryFacade"></param>
+        public ConfigurationItemController(IConfigurationItemRepository configurationItemRepository, RepositoryFacade repositoryFacade):base(configurationItemRepository)
+        {
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -47,14 +34,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group to show configuration items for</param>
         public ActionResult Index(int id)
         {
-            ActionResult view = default(ActionResult);
+            ActionResult view;
 
             try
             {
-                var group = m_GroupRepository.Get(id);
+                var group = _repositoryFacade.GroupRepository.Get(id);
                 ViewBag.GroupName = group.Name;
                 ViewBag.GroupId = group.Id;
-                var configurationItems = group.ConfigurationItems.Select(cItem => ConvertToViewModel(cItem));
+                var configurationItems = group.ConfigurationItems.Select(ConvertToViewModel);
                 view = View("Index", configurationItems);
             }
             catch (EntityNotFoundException)
@@ -71,7 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New(int groupId)
         {
-            var viewModel = new ConfigurationItemViewModel() { GroupId = groupId };
+            var viewModel = new ConfigurationItemViewModel { GroupId = groupId };
             AddAvailableCustodiansToViewBag();
             return View("New", viewModel);
         }
@@ -81,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableCustodiansToViewBag()
         {
-            var custodians = m_NationRepository.Get().OrderBy(nation => nation.Abbreviation);
+            var custodians = _repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Abbreviation);
             ViewBag.Custodians = custodians;
         }
 
@@ -92,9 +79,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Converted Model</returns>
         protected override ConfigurationItem ConvertToDomainModel(ConfigurationItemViewModel model)
         {
-            var custodian = m_NationRepository.Get(model.CustodianId);
+            var custodian = _repositoryFacade.NationRepository.Get(model.CustodianId);
             var domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian);
-            domainModel.SetGroup(m_GroupRepository.Get(model.GroupId));
+            domainModel.SetGroup(_repositoryFacade.GroupRepository.Get(model.GroupId));
             return domainModel;
         }
 

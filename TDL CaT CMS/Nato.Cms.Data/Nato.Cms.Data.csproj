@@ -148,6 +148,10 @@
     <Compile Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.Designer.cs">
       <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410271258067_RemoveLocationFromFileTable.cs" />
+    <Compile Include="Migrations\201410271258067_RemoveLocationFromFileTable.Designer.cs">
+      <DependentUpon>201410271258067_RemoveLocationFromFileTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.cs" />
     <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.Designer.cs">
       <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
@@ -168,11 +172,32 @@
     <Compile Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.Designer.cs">
       <DependentUpon>201410271509292_RemoveRequiredFromUserHouseNumber.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.cs" />
+    <Compile Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.Designer.cs">
+      <DependentUpon>201410281039076_AddMovementsAndChangeProposalTypes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410291011307_AddRevisionHistory.cs" />
+    <Compile Include="Migrations\201410291011307_AddRevisionHistory.Designer.cs">
+      <DependentUpon>201410291011307_AddRevisionHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410291211188_addMeetingToMovementHistory.cs" />
+    <Compile Include="Migrations\201410291211188_addMeetingToMovementHistory.Designer.cs">
+      <DependentUpon>201410291211188_addMeetingToMovementHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410291421588_AddCommentSheetModel.cs" />
+    <Compile Include="Migrations\201410291421588_AddCommentSheetModel.Designer.cs">
+      <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\ChangeProposalMap.cs" />
+    <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
+    <Compile Include="ModelMapping\MovementHistoryMap.cs" />
+    <Compile Include="ModelMapping\MovementMap.cs" />
+    <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
@@ -184,11 +209,15 @@
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\ChangeProposalRepository.cs" />
+    <Compile Include="Repositories\CommentSheetRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentFileRepository.cs" />
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
+    <Compile Include="Repositories\IChangeProposalRepository.cs" />
+    <Compile Include="Repositories\ICommentSheetRepository.cs" />
     <Compile Include="Repositories\ICommunityRepository.cs" />
     <Compile Include="Repositories\GroupRepository.cs" />
     <Compile Include="Repositories\ClassificationRepository.cs" />
@@ -200,18 +229,25 @@
     <Compile Include="Repositories\IDocumentTypeRepository.cs" />
     <Compile Include="Repositories\IGroupRepository.cs" />
     <Compile Include="Repositories\IMeetingRepository.cs" />
+    <Compile Include="Repositories\IMovementHistoryRepository.cs" />
+    <Compile Include="Repositories\IMovementRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
+    <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
     <Compile Include="Repositories\IUserRepository.cs" />
     <Compile Include="Repositories\IServiceRepository.cs" />
     <Compile Include="Repositories\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\IReleasabilityRepository.cs" />
     <Compile Include="Repositories\MeetingRepository.cs" />
+    <Compile Include="Repositories\MovementHistoryRepository.cs" />
+    <Compile Include="Repositories\MovementRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
+    <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
+    <Compile Include="RepositoryFacade.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -293,6 +329,9 @@
     <EmbeddedResource Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.resx">
       <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410271258067_RemoveLocationFromFileTable.resx">
+      <DependentUpon>201410271258067_RemoveLocationFromFileTable.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410211403346_ChangeUserHouseNoLength.resx">
       <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
     </EmbeddedResource>
@@ -307,6 +346,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.resx">
       <DependentUpon>201410271509292_RemoveRequiredFromUserHouseNumber.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.resx">
+      <DependentUpon>201410281039076_AddMovementsAndChangeProposalTypes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291011307_AddRevisionHistory.resx">
+      <DependentUpon>201410291011307_AddRevisionHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291211188_addMeetingToMovementHistory.resx">
+      <DependentUpon>201410291211188_addMeetingToMovementHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291421588_AddCommentSheetModel.resx">
+      <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

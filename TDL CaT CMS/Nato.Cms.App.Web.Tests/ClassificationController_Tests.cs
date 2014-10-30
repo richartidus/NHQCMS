@@ -22,9 +22,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexActionReturnsIndexView_Test()
         {
-            var mockContext = new Mock<IClassificationRepository>();
+            var mockContext = RepositoryFacadeMocker.MockFacade().Object;
 
-            var controller = new ClassificationController(mockContext.Object);
+            var controller = new ClassificationController(mockContext);
             var view = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", view.ViewName);
@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionReturnsNewView_Test()
         {
-            var mockContext = new Mock<IClassificationRepository>();
+            var mockContext = RepositoryFacadeMocker.MockFacade();
 
             var controller = new ClassificationController(mockContext.Object);
             var view = controller.New() as ViewResult;
@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionReturnsUpdateView_Test()
         {
-            var mockContext = new Mock<IClassificationRepository>() { DefaultValue = DefaultValue.Mock };
+            var mockContext = RepositoryFacadeMocker.MockFacade();
             var exampleId = 1;
 
             var controller = new ClassificationController(mockContext.Object);
@@ -77,8 +77,9 @@ namespace Nato.Cms.App.Web.Tests
             //Callback captures paramater passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Classification>()))
                 .Callback<Classification>(passedToMethod => passedObject = passedToMethod);
-
-            var controller = new ClassificationController(mockContext.Object);
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockFacade.ClassificationRepository = mockContext.Object;
+            var controller = new ClassificationController(mockFacade);
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -100,14 +101,15 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             var mockContext = new Mock<IClassificationRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Classification("TemporaryName", false); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Classification object, run the callback.
             //Callback captures paramater passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Classification>()))
                 .Callback<Classification>(passedToMethod => passedObject = passedToMethod);
-
-            var controller = new ClassificationController(mockContext.Object);
+            mockFacade.ClassificationRepository = mockContext.Object;
+            var controller = new ClassificationController(mockFacade);
             foreach (var model in testViewModels)
             {
                 controller.Update(model);

@@ -1,10 +1,8 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using System.Web.Mvc;
 using Moq;
 using Nato.Cms.Data.Repositories;
-using System.Collections;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Models;
 
@@ -22,7 +20,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexActionReturnsIndexView_Test()
         {
-            var mockContext = new Mock<ICommunityRepository>();
+            var mockContext = RepositoryFacadeMocker.MockFacade();
 
             var controller = new CommunityController(mockContext.Object);
             var view = controller.Index() as ViewResult;
@@ -36,7 +34,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionReturnsNewView_Test()
         {
-            var mockContext = new Mock<ICommunityRepository>();
+            var mockContext = RepositoryFacadeMocker.MockFacade();
 
             var controller = new CommunityController(mockContext.Object);
             var view = controller.New() as ViewResult;
@@ -50,7 +48,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionReturnsUpdateView_Test()
         {
-            var mockContext = new Mock<ICommunityRepository>();
+            var mockContext = RepositoryFacadeMocker.MockFacade();
             var exampleId = 1;
 
             var controller = new CommunityController(mockContext.Object);
@@ -66,19 +64,19 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionModelSaving_Test()
         {
             var testViewModels = new[]{
-                new CommunityViewModel(){ Name = "EAPC" },
-                new CommunityViewModel(){ Name = "PfP" }
+                new CommunityViewModel { Name = "EAPC" },
+                new CommunityViewModel { Name = "PfP" }
             };
 
             var mockContext = new Mock<ICommunityRepository>();
             var passedObject = new Community("TemporaryName"); //Will hold the object passed to repository.Save()
-
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             //When m_repository.Save is called using a Community object, run the callback.
             //Callback captures paramater passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Community>()))
                 .Callback<Community>(passedToMethod => passedObject = passedToMethod);
-
-            var controller = new CommunityController(mockContext.Object);
+            mockFacade.CommunityRepository = mockContext.Object;
+            var controller = new CommunityController(mockFacade);
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -95,19 +93,20 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateActionModelSaving_Test()
         {
             var testViewModels = new[]{
-                new CommunityViewModel(){ Id = 1, Name = "EAPC" },
-                new CommunityViewModel(){ Id = 2, Name = "PfP" }
+                new CommunityViewModel { Id = 1, Name = "EAPC" },
+                new CommunityViewModel { Id = 2, Name = "PfP" }
             };
 
             var mockContext = new Mock<ICommunityRepository>();
+                var mockFacade=RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Community("TemporaryName"); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Community object, run the callback.
             //Callback captures paramater passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Community>()))
                 .Callback<Community>(passedToMethod => passedObject = passedToMethod);
-
-            var controller = new CommunityController(mockContext.Object);
+            mockFacade.CommunityRepository = mockContext.Object;
+            var controller = new CommunityController(mockFacade);
             foreach (var model in testViewModels)
             {
                 controller.Update(model);

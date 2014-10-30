@@ -15,7 +15,6 @@ namespace Nato.Cms.Data.ModelMapping
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") {IsUnique = true}))
                 .HasMaxLength(400);
-            Property(df => df.Location).IsRequired().HasMaxLength(400);
         }
     }
 }
