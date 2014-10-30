@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain
 {
     public class CommentSheet : DataStoreEntityBase<CommentSheet, int>
     {
-        private static readonly DateTime MinDateTime = new DateTime(1910, 01, 01, 00, 00, 00);
+        public static readonly DateTime MinDateTime = new DateTime(1910, 01, 01, 00, 00, 00);
 
         #region Model Variables
         

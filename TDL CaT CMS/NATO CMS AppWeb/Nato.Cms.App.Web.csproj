@@ -173,6 +173,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\CommentSheetViewModel.cs" />
     <Compile Include="Models\LogOnViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
     <Compile Include="Models\CommunityViewModel.cs" />
@@ -190,6 +191,7 @@
     <Compile Include="Models\MovementHistoryViewModel.cs" />
     <Compile Include="Models\MovementsViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
+    <Compile Include="Models\RevisionHistoryViewModel.cs" />
     <Compile Include="Models\ServiceViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />

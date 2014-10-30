@@ -290,17 +290,21 @@ namespace Nato.Cms.App.Web.Controllers
             Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
             string nation = _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Abbreviation;
             List<ConfigurationItem> configItems = _configRepository.Get().ToList();
+            List<Classification> classifications = _classificationRepository.Get().ToList();
+            List<Releasability> releasabilities = _releasabilityRepository.Get().ToList();
 
             DocumentGenerationViewModel model = new DocumentGenerationViewModel
             {
-                Classifications = _classificationRepository.Get().ToList(),
+                Classifications = classifications,
+                Classification = classifications.First(),
                 Items = configItems,
                 Item = configItems.First(),
                 Nation = nation,
                 Meeting = meeting,
                 DocumentLink = new List<DocumentFile>{mainDoc},
                 Dnco = _dncoRepository.Get().Where(dnco => dnco.DocTypeId == docType.Id).Select(dnco => dnco.OrderList).First(),
-                Releasabilities = _releasabilityRepository.Get().ToList(),
+                Releasabilities = releasabilities,
+                Releasability = releasabilities.First(),
                 Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0),
                 DocType = docType,
                 Group = mainDoc.Meeting.Group
@@ -346,8 +350,8 @@ namespace Nato.Cms.App.Web.Controllers
             if (file.DocTypeId == _docTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id)
             {
                 SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-
-                CommentSheet cs = new CommentSheet(file.MeetingId, _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Id,file.Id,documentLink.First().Id,(int)CommentStatus.Active);
+                int changePropId =_changeProposalRepository.Get().First(cp => cp.DocFileId.Equals(documentLink.First().Id)).Id;
+                CommentSheet cs = new CommentSheet(file.MeetingId, _userRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Id,file.Id,changePropId,(int)CommentStatus.Active);
                 _commentSheetRepository.Save(cs);
             }
             SaveRevisionHistory(file);
@@ -456,9 +460,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private Meeting GetCurrentMeeting(Group group)
         {
-            return _meetingRepository.Get(group).First(m =>
-                            (0 <= DateTime.Compare(DateTime.UtcNow, m.Start)) &&
-                            (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+            return _meetingRepository.Get(group).First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
         }
 
     }

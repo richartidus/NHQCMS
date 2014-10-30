@@ -76,30 +76,45 @@
         @foreach (var revision in Model.Revisions)
         {
             <tr>
-                <td>@revision.Revision</td>
-                <td>@revision.MeetingId</td>
+                <td>@revision.RevisionNumber</td>
+                <td>@revision.MeetingNumber</td>
                 <td>@revision.RevisionDate.ToShortDateString()</td>
-                <td>@Html.ActionLink(revision.DocFile.Name,"Document",new{docId=revision.ThisDocumentId})</td>
+                <td>@Html.ActionLink(revision.DocFile.Name,"Document",new{docId=revision.DocFile.Id})</td>
             </tr>
         }
     </table>
 </div>
 
-<div class="row-fluid">
-    <h3>Comment Sheets</h3>
-    <table class="table table-bordered">
-        <tr>
-            <th>Meeting</th>
-            <th>Nation</th>
-            <th>Accepted Date</th>
-            <th>Electronic Copy</th>
-            <th>Status</th>
-        </tr>
-    </table>
-    @Html.ActionLink("New Comment Sheet", "NewCommentSheet", "DocumentGeneration", new { docId = Model.DocId },null)
-</div>
-
-@if (Model.Movements.Any())
+@if (Model.DocTypeId == 2)
+{
+    <div class="row-fluid">
+        <h3>Comment Sheets</h3>
+        <table class="table table-bordered">
+            <tr>
+                <th>Meeting</th>
+                <th>Nation</th>
+                <th>Accepted Date</th>
+                <th>Electronic Copy</th>
+                <th>Status</th>
+            </tr>
+            @if (Model.CommentSheets.Any())
+            {
+                foreach (var comment in Model.CommentSheets)
+                {
+                    <tr>
+                        <td>@comment.MeetingNumber</td>
+                        <td>@comment.Nation</td>
+                        <td>@comment.AcceptedDate</td>
+                        <td>@Html.ActionLink(comment.Name,"Document",new{docId=comment.SheetId})</td>
+                        <td>@comment.Status</td>
+                    </tr>
+                }
+            }
+        </table>
+        @Html.ActionLink("New Comment Sheet", "NewCommentSheet", "DocumentGeneration", new {docId = Model.DocId}, null)
+    </div>
+}
+@if (Model.Movements!=null)
 {
     <div class="row-fluid">
         <h3>Movements</h3>
