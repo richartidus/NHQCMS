@@ -5,6 +5,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Helpers;
 using Moq;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
@@ -37,7 +39,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             };
 
             var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
-
+            
             var mockMembershipService = new Mock<IMembershipService>();
             mockMembershipService.Setup(set => set.GetUser(It.IsAny<string>())).Returns((string s) =>
             {
@@ -49,7 +51,9 @@ namespace Nato.Cms.App.Web.Tests.Helpers
                 return null;
             });
 
-            var userHelper = new UserHelper(mockMembershipService.Object);
+            var mockUserRepository = new Mock<IUserRepository>();
+
+            var userHelper = new UserHelper(mockMembershipService.Object, mockUserRepository.Object);
 
             foreach (var test in testData)
             {
@@ -120,9 +124,9 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         {
             var testValues = new[]
             {
-                new{ UserName = "NewmanB01", Password = "TestPassword", Email = "Ben.Newman@borwell.com" },
-                new{ UserName = "MaddersonJ01", Password = "TestPassword", Email = "Jack.Madderson@borwell.com" },
-                new{ UserName = "GreenS01", Password = "TestPassword", Email = "simon@borwell.com" }
+                new{UserName = "NewmanB01", Password = "TestPassword", Email = "Ben.Newman@borwell.com"},
+                new{UserName = "MaddersonJ01", Password = "TestPassword", Email = "Jack.Madderson@borwell.com"},
+                new{UserName = "GreenS01", Password = "TestPassword", Email = "simon@borwell.com"}
             };
 
             var helper = GetMockUserHelper();
@@ -134,13 +138,40 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         }
 
         /// <summary>
+        /// Make sure that CreateUser runs correctly.
+        /// </summary>
+        [TestMethod]
+        public void CreateUser_Test()
+        {
+            var userModels = new[]
+            {
+                new User {FirstName = "Ben", LastName = "Newman", Email = "Ben.Newman@borwell.com"},
+                new User {FirstName = "Jack", LastName = "Madderson", Email = "Jack.Madderson@borwell.com"},
+                new User {FirstName = "Simon", LastName = "Green", Email = "simon@borwell.com"}
+            };
+
+            var mockMembershipService = new Mock<IMembershipService>{DefaultValue = DefaultValue.Mock};
+            mockMembershipService.Setup(m => m.GetUser(It.IsAny<String>())).Returns(() => null);
+            mockMembershipService.Setup(m => m.CreateUser(It.IsAny<String>(), It.IsAny<String>(), It.IsAny<String>()).ProviderUserKey).Returns(new Guid());
+
+            var mockUserRepository = new Mock<IUserRepository>();
+            var helper = new UserHelper(mockMembershipService.Object, mockUserRepository.Object);
+
+            foreach (var user in userModels)
+            {
+                Assert.AreEqual(user, helper.CreateUser(user));
+            }
+        }
+
+        /// <summary>
         /// Gets a UserHelper using a basic Mock instance as the membership service.
         /// </summary>
         /// <returns>UserHelper initialised with Mock object.</returns>
         private UserHelper GetMockUserHelper()
         {
             var mockMembershipService = new Mock<IMembershipService>();
-            var userHelper = new UserHelper(mockMembershipService.Object);
+            var mockUserRepository = new Mock<IUserRepository>();
+            var userHelper = new UserHelper(mockMembershipService.Object, mockUserRepository.Object);
 
             return userHelper;
         }

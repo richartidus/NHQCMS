@@ -28,5 +28,15 @@ namespace Nato.Cms.App.Web.Services
         {
             return Membership.CreateUser(userName, password, email);
         }
+
+        /// <summary>
+        /// Deletes an ASP.NET Membership user.
+        /// </summary>
+        /// <param name="userName">The username of the user to delete.</param>
+        /// <returns>True on successful deletion, false otherwise.</returns>
+        public bool DeleteUser(string userName)
+        {
+            return Membership.DeleteUser(userName);
+        }
     }
 }

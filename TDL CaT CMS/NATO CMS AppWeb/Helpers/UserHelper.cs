@@ -2,6 +2,7 @@ using System;
 using System.Text.RegularExpressions;
 using System.Web.Security;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -22,12 +23,19 @@ namespace Nato.Cms.App.Web.Helpers
         private readonly IMembershipService m_membershipService = default(IMembershipService);
 
         /// <summary>
+        /// Repository to use for User data.
+        /// </summary>
+        private readonly IUserRepository m_userRepository = default(IUserRepository);
+
+        /// <summary>
         /// Creates a new instance of the UserHelper.
         /// </summary>
-        /// <param name="membershipService"></param>
-        public UserHelper(IMembershipService membershipService)
+        /// <param name="membershipService">The MembershipService to use.</param>
+        /// 
+        public UserHelper(IMembershipService membershipService, IUserRepository userRepository)
         {
             m_membershipService = membershipService;
+            m_userRepository = userRepository;
         }
 
         /// <summary>
@@ -37,7 +45,20 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>User object representing the new user.</returns>
         public User CreateUser(User model)
         {
-            throw new NotImplementedException();
+            var userName = GetUniqueUsername(model.LastName, model.FirstName);
+            var membershipUser = CreateMembershipUser(userName, userName, model.Email);
+
+            if (membershipUser.ProviderUserKey != null)
+            {
+                model.AspNetMembershipId = new Guid(membershipUser.ProviderUserKey.ToString());
+                m_userRepository.Save(model);
+            }
+            else
+            {
+                throw new MembershipCreateUserException("Provider user key was not set.");
+            }
+            
+            return model;
         }
 
         /// <summary>
@@ -49,6 +70,7 @@ namespace Nato.Cms.App.Web.Helpers
         public string GetUniqueUsername(string lastName, string firstName)
         {
             var regex = new Regex(ALLOWED_USERNAME_REGEX);
+
             //Escape last name
             var escapedLastName = regex.Replace(lastName, "");
             if (escapedLastName == string.Empty)
