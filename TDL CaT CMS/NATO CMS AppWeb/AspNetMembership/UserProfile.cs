@@ -79,14 +79,35 @@ namespace Nato.Cms.App.Web.AspNetMembership
             set { base["HomeUrl"] = value; }
         }
 
+        /// <summary>
+        /// Gets the user profile for the passed username.
+        /// </summary>
+        /// <param name="username">The username of the profile to get.</param>
+        /// <returns>UserProfile of the username passed, null if not found.</returns>
         public static UserProfile GetUserProfile(string username)
         {
             return Create(username) as UserProfile;
         }
 
+        /// <summary>
+        /// Gets the user profile for the currently logged in user.
+        /// </summary>
+        /// <returns>UserProfile for the current user, or null on failure.</returns>
         public static UserProfile GetUserProfile()
         {
-            return Create(Membership.GetUser().UserName) as UserProfile;
+            UserProfile returnVal;
+            var currentUser = Membership.GetUser();
+
+            if (currentUser != null)
+            {
+                returnVal = Create(currentUser.UserName) as UserProfile;
+            }
+            else
+            {
+                returnVal = null;
+            }
+
+            return returnVal;
         }
     }
 }
