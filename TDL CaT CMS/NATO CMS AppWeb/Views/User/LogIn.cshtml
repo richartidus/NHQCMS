@@ -1,41 +1,23 @@
 @model Nato.Cms.App.Web.Models.Account.LogInViewModel
 @{
-    Layout = null;
     ViewBag.Title = "Log In";
-
     ViewBag.ReturnUrl = Request["ReturnUrl"];
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title</title>
-    @Styles.Render("~/Content/bootstrap.css")
-    @Styles.Render("~/Content/signin.css")
-    @Scripts.Render("~/bundles/modernizr")
-</head>
+@using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-signin" }))
+{
+    <h2 class="form-signin-heading">@ViewBag.Title</h2>
 
-<body>
-    <div class="container">        
-        @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-signin" }))
-        {
-            <h2 class="form-signin-heading">@ViewBag.Title</h2>
-            
-            @Html.AntiForgeryToken()
-            @Html.ValidationSummary(true)
-            
-            @Html.TextBoxFor(m => m.UserName, new { placeholder = Html.DisplayNameFor(m => m.UserName), @class = "form-control email", autofocus = "autofocus" })
-            @Html.PasswordFor(m => m.Password, new { placeholder = Html.DisplayNameFor(m => m.Password), @class = "form-control" })
-            
-            <label class="checkbox">
-                @Html.CheckBoxFor(m => m.RememberMe) @Html.DisplayNameFor(m => m.RememberMe)
-            </label>
-            
-            <button class="btn btn-lg btn-primary btn-block" type="submit">Log In</button>
-            @Html.ActionLink("Request Access", "RequestAccess", new { controller = "User" }, new { @class = "btn btn-default btn-lg btn-block" })
-        }
-    </div>
-</body>
-</html>
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    @Html.TextBoxFor(m => m.UserName, new { placeholder = Html.DisplayNameFor(m => m.UserName), @class = "form-control email", autofocus = "autofocus" })
+    @Html.PasswordFor(m => m.Password, new { placeholder = Html.DisplayNameFor(m => m.Password), @class = "form-control" })
+
+    <label class="checkbox">
+        @Html.CheckBoxFor(m => m.RememberMe) @Html.DisplayNameFor(m => m.RememberMe)
+    </label>
+
+    <button class="btn btn-lg btn-primary btn-block" type="submit">Log In</button>
+    @Html.ActionLink("Request Access", "RequestAccess", new { controller = "User" }, new { @class = "btn btn-default btn-lg btn-block" })
+}
