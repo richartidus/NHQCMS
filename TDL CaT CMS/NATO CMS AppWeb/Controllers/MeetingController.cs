@@ -1,11 +1,11 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.Common;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -24,9 +24,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="meetingRepository">Meeting repository to be used</param>
         /// <param name="repositoryFacade"></param>
-        public MeetingController(IMeetingRepository meetingRepository,RepositoryFacade repositoryFacade):base(meetingRepository)
+        public MeetingController(RepositoryFacade repositoryFacade):base(repositoryFacade.MeetingRepository)
         {
             _repositoryFacade = repositoryFacade;
         }
@@ -47,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
                 view = View("Index", viewModel);
 
-                var meetingsForGroup = PrimaryRepository.Get(group);
+                var meetingsForGroup = _repositoryFacade.MeetingRepository.Get(group);
                 var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
                 viewModel.Meetings = viewMeetingViewModels;
             }
@@ -103,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             int suggestedNumber = 1;
             var group = _repositoryFacade.GroupRepository.Get(groupId);
-            var meetingsForGroup = PrimaryRepository.Get(group);
+            var meetingsForGroup = _repositoryFacade.MeetingRepository.Get(group);
             var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m=>m.End).FirstOrDefault();
 
             if(latestScheduledMeeting != null && !(latestScheduledMeeting.Equals(default(Meeting))))
@@ -118,7 +117,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to convert</param>
         /// <returns>converted entity</returns>
-        protected  override Meeting ConvertToDomainModel(MeetingViewModel model)
+        protected override Meeting ConvertToDomainModel(MeetingViewModel model)
         {
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
@@ -151,7 +150,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Appropriate view depending on result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public override  ActionResult Update(MeetingViewModel model)
+        public  ActionResult Update(MeetingViewModel model)
         {
             ActionResult view;
 
@@ -159,13 +158,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var meetingToUpdate = PrimaryRepository.Get(model.Id);
+                    var meetingToUpdate = _repositoryFacade.MeetingRepository.Get(model.Id);
                     meetingToUpdate.ChangesDates(model.Start, model.End);
                     meetingToUpdate.Host = _repositoryFacade.NationRepository.Get(model.HostId);
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
 
-                    PrimaryRepository.Save(meetingToUpdate);
+                    _repositoryFacade.MeetingRepository.Save(meetingToUpdate);
                     view = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch(Exception ex)

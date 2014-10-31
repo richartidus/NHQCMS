@@ -1,13 +1,7 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Data.SqlClient;
 using System.Linq;
-using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -15,22 +9,21 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for Nation views
     /// </summary>
-    public class NationController : StandardMvcControllerBase<INationRepository,NationViewModel,Nation,int>
+    public class NationController : Controller
     {
-        
+
         /// <summary>
         /// Repository this controller will use to get community information
         /// </summary>
-        private readonly ICommunityRepository m_communityRepository = default(ICommunityRepository);
+        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="nationRepository">Repository to use</param>
-        /// <param name="communityRepository">Repository to use for community data</param>
-        public NationController(INationRepository nationRepository, ICommunityRepository communityRepository):base(nationRepository)
+        /// <param name="repositoryFacade"></param>
+        public NationController(RepositoryFacade repositoryFacade)
         {
-            m_communityRepository = communityRepository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -39,7 +32,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = PrimaryRepository.Get().Select(nation => new NationViewModel() {
+            var nations = _repositoryFacade.NationRepository.Get().Select(nation => new NationViewModel
+            {
                 Id = nation.Id,
                 Name = nation.Name,
                 Abbreviation = nation.Abbreviation,
@@ -63,9 +57,9 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", model);
         }
 
-        protected override NationViewModel ConvertToViewModel(Nation nation)
+        protected NationViewModel ConvertToViewModel(Nation nation)
         {
-            var model = new NationViewModel()
+            var model = new NationViewModel
             {
                 Id = nation.Id,
                 Name = nation.Name,
@@ -74,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CommunityId = nation.CommunityId
             };
 
-            model.Communities = new SelectList(m_communityRepository.Get(), "Id", "Name", model.CommunityId);
+            model.Communities = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", model.CommunityId);
             return model;
         }
  
@@ -83,12 +77,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The ViewModel to convert from.</param>
         /// <returns>The resulting Nation model.</returns>
-        protected override Nation ConvertToDomainModel(NationViewModel model)
+        protected Nation ConvertToDomainModel(NationViewModel model)
         {
-            var nation = new Nation(model.Name, model.Id);
-            nation.Abbreviation = model.Abbreviation;
-            nation.ShortAbbreviation = model.ShortAbbreviation;
-            nation.CommunityId = model.CommunityId;
+            var nation = new Nation(model.Name, model.Id)
+            {
+                Abbreviation = model.Abbreviation,
+                ShortAbbreviation = model.ShortAbbreviation,
+                CommunityId = model.CommunityId
+            };
 
             return nation;
         }
@@ -100,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A SelectList of communities</returns>
         private SelectList GetCommunitiesList(int initialSelection = 0)
         {
-            var communityList = new SelectList(m_communityRepository.Get(), "Id", "Name", initialSelection);
+            var communityList = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", initialSelection);
             return communityList;
         }
 
@@ -109,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model that can be used in the redirect</param>
         /// <returns>Redirect to route action</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
+        protected RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("index");
         }
@@ -119,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to  use in the view</param>
         /// <returns>The prepared view</returns>
-        protected override ActionResult PrepareNewView(NationViewModel model)
+        protected ActionResult PrepareNewView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
@@ -130,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
+        protected RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -140,7 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected override ActionResult PrepareUpdateView(NationViewModel model)
+        protected ActionResult PrepareUpdateView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);

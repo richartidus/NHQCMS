@@ -29,17 +29,12 @@ namespace Nato.Cms.App.Web.Tests
         private ConfigurationItem m_SampleConfigurationItem { get; set; }
 
         private RepositoryFacade MockRepositoryFacade { get; set; }
-
-        /// <summary>
-        /// Sample CI edition repository tests can utilise
-        /// </summary>
-        private IConfigurationItemEditionRepository m_sampleConfigurationItemEditionRepository { get; set; }
-
+        
         /// <summary>
         /// Number of times the save method of the ci edition repository has been called
         /// </summary>
         private int m_CiEditionRepositorySaveCallCount { get; set; }
-    
+
         /// <summary>
         /// Initilises the sample data for 
         /// </summary>
@@ -64,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests
             mockCiEditionRepo.Setup(repo => repo.Save(It.IsAny<ConfigurationItemEdition>())).Callback<ConfigurationItemEdition>
                 (n => m_CiEditionRepositorySaveCallCount++);
 
-            m_sampleConfigurationItemEditionRepository = mockCiEditionRepo.Object;
+            MockRepositoryFacade.ConfigurationItemEditionRepository = mockCiEditionRepo.Object;
         }
 
         /// <summary>
@@ -76,7 +71,7 @@ namespace Nato.Cms.App.Web.Tests
             sampleConfigurationItemRepository.Setup(r => r.Get(m_SampleConfigurationItem.Id))
                 .Returns(m_SampleConfigurationItem);
 
-            MockRepositoryFacade.ConfigRepository = sampleConfigurationItemRepository.Object;
+            MockRepositoryFacade.ConfigItemRepository = sampleConfigurationItemRepository.Object;
         }
 
         /// <summary>
@@ -86,26 +81,26 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionViewEmptyModel_Test()
         {
             //Arrange                        
-            var controller = new ConfigurationItemEditionController(null, MockRepositoryFacade);
-            
+            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
+
             //act
             var view = controller.New(1) as ViewResult;
-            
+
             //assert
             var model = view.Model as ConfigurationItemEditionViewModel;
             var isEmpty = model.Id == default(int) && model.Name == default(string) && model.ConfigurationItemId == m_SampleConfigurationItem.Id;
             Assert.IsTrue(isEmpty);
         }
 
-       
+
         /// <summary>
         /// Ensure that the new ci edition view model is saved to the repository 
         /// </summary>
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
-            var viewModel = new ConfigurationItemEditionViewModel() {Name = "STANAG 5516",ConfigurationItemId = m_SampleConfigurationItem.Id};
-            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository,MockRepositoryFacade);
+            var viewModel = new ConfigurationItemEditionViewModel() { Name = "STANAG 5516", ConfigurationItemId = m_SampleConfigurationItem.Id };
+            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
 
             var returnedAction = controller.New(viewModel);
 
@@ -120,7 +115,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionFailValidation_Test()
         {
             var viewModel = new ConfigurationItemEditionViewModel() { };
-            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository, null);
+            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
@@ -135,8 +130,8 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         [TestMethod]
         public void IndexAction_Test()
-        {           
-            var tdlCaT = new Group(1,"TDL CaT");
+        {
+            var tdlCaT = new Group(1, "TDL CaT");
             m_SampleConfigurationItem.SetGroup(tdlCaT);
             m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition One"));
             m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Two"));
@@ -146,7 +141,7 @@ namespace Nato.Cms.App.Web.Tests
             m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Six"));
             m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Seven"));
 
-            var controller = new ConfigurationItemEditionController(null, MockRepositoryFacade);
+            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
             var view = controller.Index(1) as ViewResult;
             var model = view.Model as ConfigurationItemViewModel;
 
@@ -162,8 +157,8 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockCiEditionRepo = new Mock<IConfigurationItemEditionRepository>();
             mockCiEditionRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
-
-            var controller = new ConfigurationItemEditionController(mockCiEditionRepo.Object, null);
+            MockRepositoryFacade.ConfigurationItemEditionRepository = mockCiEditionRepo.Object;
+            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
@@ -174,8 +169,8 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateConfigurationItemEdition_Test()
         {
-            var viewModel = new ConfigurationItemEditionViewModel() {Name="Edition 1",ConfigurationItemId=m_SampleConfigurationItem.Id};
-            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository,MockRepositoryFacade);
+            var viewModel = new ConfigurationItemEditionViewModel() { Name = "Edition 1", ConfigurationItemId = m_SampleConfigurationItem.Id };
+            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
@@ -191,7 +186,7 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateCIModelFailsValidation_Test()
         {
             var viewModel = new ConfigurationItemEditionViewModel();
-            var controller = new ConfigurationItemEditionController(m_sampleConfigurationItemEditionRepository, null);
+            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -209,12 +204,10 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockCIEditionRepo = new Mock<IConfigurationItemEditionRepository>();
 
-            mockCIEditionRepo
-                .Setup(r => r.Save(It.IsAny<ConfigurationItemEdition>()))
-                .Throws<Exception>();
-
-            var viewModel = new ConfigurationItemEditionViewModel() {Id = 1,ConfigurationItemId = 1,Name = "Edition 3"};
-            var controller = new ConfigurationItemEditionController(mockCIEditionRepo.Object,null);
+            mockCIEditionRepo.Setup(r => r.Save(It.IsAny<ConfigurationItemEdition>())).Throws<Exception>();
+            MockRepositoryFacade.ConfigurationItemEditionRepository = mockCIEditionRepo.Object;
+            var viewModel = new ConfigurationItemEditionViewModel() { Id = 1, ConfigurationItemId = 1, Name = "Edition 3" };
+            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 

@@ -3,23 +3,23 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MovementsController : Controller
     {
-        private readonly IMovementRepository _movementRepository = default (IMovementRepository);
+        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
 
-        public MovementsController(IMovementRepository movementRepository)
+        public MovementsController(RepositoryFacade repositoryFacade)
         {
-            _movementRepository = movementRepository;
+            _repositoryFacade = repositoryFacade;
         }
 
         public ActionResult Index()
         {
-            List<MovementsViewModel> movements = _movementRepository.Get().Select(ConvertToToViewModel).ToList();
+            List<MovementsViewModel> movements = _repositoryFacade.MovementRepository.Get().Select(ConvertToToViewModel).ToList();
 
             return View(movements);
         }
@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     Movement movement = ConvertToDomainModel(model);
-                    _movementRepository.Save(movement);
+                    _repositoryFacade.MovementRepository.Save(movement);
                     return RedirectToAction("Index");
                 }
                 catch (Exception ex)

@@ -4,24 +4,25 @@ namespace Nato.Cms.Data
 {
     public class RepositoryFacade
     {
-        public  IGroupRepository GroupRepository = default(IGroupRepository);
-        public  IConfigurationItemRepository ConfigRepository = default(IConfigurationItemRepository);
-        public  IMeetingRepository MeetingRepository = default(IMeetingRepository);
-        public  IDocumentNumberComponentOrderingRepository DncoRepository = default(IDocumentNumberComponentOrderingRepository);
-        public  IDocumentTypeRepository DocTypeRepository = default(IDocumentTypeRepository);
-        public  IDocumentFileRepository DocFileRepository = default(IDocumentFileRepository);
-        public  IClassificationRepository ClassificationRepository = default(IClassificationRepository);
-        public  IReleasabilityRepository ReleasabilityRepository = default(IReleasabilityRepository);
-        public  IUserRepository UserRepository = default(IUserRepository);
-        public  IChangeProposalRepository ChangeProposalRepository = default(IChangeProposalRepository);
-        public  IMovementHistoryRepository MovementHistoryRepository = default(IMovementHistoryRepository);
-        public  IMovementRepository MovementRepository = default(IMovementRepository);
-        public  IRevisionHistoryRepository RevisionHistoryRepository = default(IRevisionHistoryRepository);
-        public  ICommentSheetRepository CommentSheetRepository = default(ICommentSheetRepository);
-        public  INationRepository NationRepository = default(INationRepository);
-        public  INatoRankTitleRepository NatoRankTitleRepository = default(INatoRankTitleRepository);
-        public  IServiceRepository ServiceRepository = default(IServiceRepository);
-        public  ICommunityRepository CommunityRepository = default(ICommunityRepository);
+        public IGroupRepository GroupRepository = default(IGroupRepository);
+        public IConfigurationItemRepository ConfigItemRepository = default(IConfigurationItemRepository);
+        public IMeetingRepository MeetingRepository = default(IMeetingRepository);
+        public IDocumentNumberComponentOrderingRepository DncoRepository = default(IDocumentNumberComponentOrderingRepository);
+        public IDocumentTypeRepository DocTypeRepository = default(IDocumentTypeRepository);
+        public IDocumentFileRepository DocFileRepository = default(IDocumentFileRepository);
+        public IClassificationRepository ClassificationRepository = default(IClassificationRepository);
+        public IReleasabilityRepository ReleasabilityRepository = default(IReleasabilityRepository);
+        public IUserRepository UserRepository = default(IUserRepository);
+        public IChangeProposalRepository ChangeProposalRepository = default(IChangeProposalRepository);
+        public IMovementHistoryRepository MovementHistoryRepository = default(IMovementHistoryRepository);
+        public IMovementRepository MovementRepository = default(IMovementRepository);
+        public IRevisionHistoryRepository RevisionHistoryRepository = default(IRevisionHistoryRepository);
+        public ICommentSheetRepository CommentSheetRepository = default(ICommentSheetRepository);
+        public INationRepository NationRepository = default(INationRepository);
+        public INatoRankTitleRepository NatoRankTitleRepository = default(INatoRankTitleRepository);
+        public IServiceRepository ServiceRepository = default(IServiceRepository);
+        public ICommunityRepository CommunityRepository = default(ICommunityRepository);
+        public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
 
         public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo,
             IDocumentFileRepository docFileRepository, IClassificationRepository classificationRepository,
@@ -31,9 +32,9 @@ namespace Nato.Cms.Data
             IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
             IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository,
             INationRepository nationRepository, IServiceRepository serviceRepository,
-            INatoRankTitleRepository natoRankTitleRepository,ICommunityRepository communityRepository)
+            INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository, IConfigurationItemEditionRepository configurationItemEditionRepository)
         {
-            ConfigRepository = configRepo;
+            ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
             DncoRepository = dncoRepo;
             GroupRepository = grpRepo;
@@ -51,6 +52,7 @@ namespace Nato.Cms.Data
             NatoRankTitleRepository = natoRankTitleRepository;
             ServiceRepository = serviceRepository;
             CommunityRepository = communityRepository;
+            ConfigurationItemEditionRepository = configurationItemEditionRepository;
         }
     }
 }
