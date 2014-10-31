@@ -51,9 +51,10 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
                 return null;
             });
 
+            var mockProfileService = new Mock<IProfileService>();
             var mockUserRepository = new Mock<IUserRepository>();
 
-            var userHelper = new UserHelper(mockMembershipService.Object, mockUserRepository.Object);
+            var userHelper = new UserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
 
             foreach (var test in testData)
             {
@@ -124,16 +125,16 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
         {
             var testValues = new[]
             {
-                new{UserName = "NewmanB01", Password = "TestPassword", Email = "Ben.Newman@borwell.com"},
-                new{UserName = "MaddersonJ01", Password = "TestPassword", Email = "Jack.Madderson@borwell.com"},
-                new{UserName = "GreenS01", Password = "TestPassword", Email = "simon@borwell.com"}
+                new{UserName = "NewmanB01", Password = "TestPassword", User = new User{Email = "Ben.Newman@borwell.com", FirstName = "Ben", LastName = "Newman", Organisation = "borwell Ltd.", Position = "Junior Software Engineer"}},
+                new{UserName = "MaddersonJ01", Password = "TestPassword", User = new User{Email = "Jack.Madderson@borwell.com", FirstName = "Jack", LastName = "Madderson", Organisation = "borwell Ltd.", Position = "Software Engineer"}},
+                new{UserName = "GreenS01", Password = "TestPassword", User = new User{Email = "simon@borwell.com", FirstName = "Simon", LastName = "Green", Organisation = "borwell Ltd.", Position = "Software Engineer"}}
             };
 
             var helper = GetMockUserHelper();
 
             foreach (var test in testValues)
             {
-                helper.CreateMembershipUser(test.UserName, test.Password, test.Email);
+                helper.CreateMembershipUser(test.UserName, test.Password, test.User);
             }
         }
 
@@ -154,8 +155,9 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
             mockMembershipService.Setup(m => m.GetUser(It.IsAny<String>())).Returns(() => null);
             mockMembershipService.Setup(m => m.CreateUser(It.IsAny<String>(), It.IsAny<String>(), It.IsAny<String>()).ProviderUserKey).Returns(new Guid());
 
+            var mockProfileService = new Mock<IProfileService>{DefaultValue = DefaultValue.Mock};
             var mockUserRepository = new Mock<IUserRepository>();
-            var helper = new UserHelper(mockMembershipService.Object, mockUserRepository.Object);
+            var helper = new UserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
 
             foreach (var user in userModels)
             {
@@ -170,8 +172,10 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
         private UserHelper GetMockUserHelper()
         {
             var mockMembershipService = new Mock<IMembershipService>();
+            var mockProfileService = new Mock<IProfileService> { DefaultValue = DefaultValue.Mock };
             var mockUserRepository = new Mock<IUserRepository>();
-            var userHelper = new UserHelper(mockMembershipService.Object, mockUserRepository.Object);
+
+            var userHelper = new UserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
 
             return userHelper;
         }

@@ -15,8 +15,8 @@ namespace Nato.Cms.App.Web.AspNetMembership
         [SettingsAllowAnonymous(false)]
         public string FirstName
         {
-            get { return base["FirstName"] as string; }
-            set { base["FirstName"] = value; }
+            get { return GetPropertyValue("FirstName") as string; }
+            set { SetPropertyValue("FirstName", value); }
         }
 
         /// <summary>
@@ -25,8 +25,8 @@ namespace Nato.Cms.App.Web.AspNetMembership
         [SettingsAllowAnonymous(false)]
         public string LastName
         {
-            get { return base["LastName"] as string; }
-            set { base["LastName"] = value; }
+            get { return GetPropertyValue("LastName") as string; }
+            set { SetPropertyValue("LastName", value); }
         }
 
         /// <summary>
@@ -35,8 +35,8 @@ namespace Nato.Cms.App.Web.AspNetMembership
         [SettingsAllowAnonymous(false)]
         public string CompanyName
         {
-            get { return base["CompanyName"] as string; }
-            set { base["CompanyName"] = value; }
+            get { return GetPropertyValue("CompanyName") as string; }
+            set { SetPropertyValue("CompanyName", value); }
         }
 
         /// <summary>
@@ -45,8 +45,8 @@ namespace Nato.Cms.App.Web.AspNetMembership
         [SettingsAllowAnonymous(false)]
         public string JobTitle
         {
-            get { return base["JobTitle"] as string; }
-            set { base["JobTitle"] = value; }
+            get { return GetPropertyValue("JobTitle") as string; }
+            set { SetPropertyValue("JobTitle", value); }
         }
 
         /// <summary>
@@ -55,8 +55,8 @@ namespace Nato.Cms.App.Web.AspNetMembership
         [SettingsAllowAnonymous(false)]
         public string PhoneNumber
         {
-            get { return base["PhoneNumber"] as string; }
-            set { base["PhoneNumber"] = value; }
+            get { return GetPropertyValue("PhoneNumber") as string; }
+            set { SetPropertyValue("PhoneNumber", value); }
         }
 
         /// <summary>
@@ -65,8 +65,8 @@ namespace Nato.Cms.App.Web.AspNetMembership
         [SettingsAllowAnonymous(false)]
         public bool ChangePasswordAtNextLogin
         {
-            get { return Convert.ToBoolean(base["ChangePasswordAtNextLogin"]); }
-            set { base["ChangePasswordAtNextLogin"] = value; }
+            get { return Convert.ToBoolean(GetPropertyValue("ChangePasswordAtNextLogin")); }
+            set { SetPropertyValue("ChangePasswordAtNextLogin", value); }
         }
 
         /// <summary>
@@ -75,8 +75,8 @@ namespace Nato.Cms.App.Web.AspNetMembership
         [SettingsAllowAnonymous(false)]
         public string HomeUrl
         {
-            get { return base["HomeUrl"] as string; }
-            set { base["HomeUrl"] = value; }
+            get { return GetPropertyValue("HomeUrl") as string; }
+            set { SetPropertyValue("HomeUrl", value); }
         }
 
         /// <summary>

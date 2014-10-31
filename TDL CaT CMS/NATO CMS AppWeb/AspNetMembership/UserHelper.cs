@@ -23,6 +23,11 @@ namespace Nato.Cms.App.Web.AspNetMembership
         private readonly IMembershipService m_membershipService = default(IMembershipService);
 
         /// <summary>
+        /// Service to work with ASP.NET profiles.
+        /// </summary>
+        private readonly IProfileService m_profileService = default(IProfileService);
+
+        /// <summary>
         /// Repository to use for User data.
         /// </summary>
         private readonly IUserRepository m_userRepository = default(IUserRepository);
@@ -31,10 +36,12 @@ namespace Nato.Cms.App.Web.AspNetMembership
         /// Creates a new instance of the UserHelper.
         /// </summary>
         /// <param name="membershipService">The MembershipService to use.</param>
+        /// <param name="profileService">The ProfileService to use.</param>
         /// <param name="userRepository">The UserRepository to use.</param>
-        public UserHelper(IMembershipService membershipService, IUserRepository userRepository)
+        public UserHelper(IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository)
         {
             m_membershipService = membershipService;
+            m_profileService = profileService;
             m_userRepository = userRepository;
         }
 
@@ -46,7 +53,7 @@ namespace Nato.Cms.App.Web.AspNetMembership
         public User CreateUser(User model)
         {
             var userName = GetUniqueUsername(model.LastName, model.FirstName);
-            var membershipUser = CreateMembershipUser(userName, userName, model.Email);
+            var membershipUser = CreateMembershipUser(userName, userName, model);
 
             if (membershipUser.ProviderUserKey != null)
             {
@@ -117,11 +124,20 @@ namespace Nato.Cms.App.Web.AspNetMembership
         /// </summary>
         /// <param name="userName">The username the user will use to log in.</param>
         /// <param name="password">The password the user will use to log in.</param>
-        /// <param name="email">The email address of the user.</param>
+        /// <param name="model">The User model of the user.</param>
         /// <returns>MembershipUser of the new user, or null on creation failure.</returns>
-        public MembershipUser CreateMembershipUser(string userName, string password, string email)
+        public MembershipUser CreateMembershipUser(string userName, string password, User model)
         {
-            var membershipUser = m_membershipService.CreateUser(userName, password, email);
+            var membershipUser = m_membershipService.CreateUser(userName, password, model.Email);
+
+            var profile = m_profileService.GetUserProfile(userName);
+            profile.FirstName = model.FirstName;
+            profile.LastName = model.LastName;
+            profile.CompanyName = model.Organisation;
+            profile.JobTitle = model.Position;
+            profile.PhoneNumber = model.Phone;
+            profile.Save();
+
             return membershipUser;
         }
     }

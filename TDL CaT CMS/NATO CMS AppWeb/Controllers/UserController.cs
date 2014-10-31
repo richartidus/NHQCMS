@@ -4,7 +4,10 @@ using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.AspNetMembership;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
@@ -78,18 +81,21 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var entity = ConvertToDomainModel(model);
 
-                    var userName = model.LastName + model.FirstName.Substring(0, 1).ToUpper() + "01";
-                    MembershipCreateStatus aspCreateStatus;
-                    var newUser = Membership.CreateUser(userName, "B0rw3ll!", model.Email, "Question", "Answer", true, out aspCreateStatus);
+                    var user = new UserHelper(new MembershipService(), new ProfileService(), new UserRepository(new CmsDbContext("CmsContext")));
+                    user.CreateUser(entity);
 
-                    if (aspCreateStatus != MembershipCreateStatus.Success)
-                    {
-                        throw new Exception("Unable to create user: " + aspCreateStatus);
-                    }
+                    //var userName = model.LastName + model.FirstName.Substring(0, 1).ToUpper() + "01";
+                    //MembershipCreateStatus aspCreateStatus;
+                    //var newUser = Membership.CreateUser(userName, "B0rw3ll!", model.Email, "Question", "Answer", true, out aspCreateStatus);
 
-                    entity.AspNetMembershipId = new Guid(newUser.ProviderUserKey.ToString());
+                    //if (aspCreateStatus != MembershipCreateStatus.Success)
+                    //{
+                    //    throw new Exception("Unable to create user: " + aspCreateStatus);
+                    //}
 
-                    PrimaryRepository.Save(entity);
+                    //entity.AspNetMembershipId = new Guid(newUser.ProviderUserKey.ToString());
+
+                    //PrimaryRepository.Save(entity);
 
                     //var spHelper = new SharePointHelper((Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                     //var context = spHelper.GetContext();
