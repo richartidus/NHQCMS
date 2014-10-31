@@ -16,6 +16,11 @@ textarea {
     max-width: 280px;
 }
 
+/* Allow 100% wide text boxes on login page. */
+.login-form input {
+    max-width: 100%;
+}
+
 /* styles for validation helpers */
 .field-validation-error {
     color: #b94a48;

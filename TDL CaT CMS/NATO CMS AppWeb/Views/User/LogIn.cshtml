@@ -4,20 +4,31 @@
     ViewBag.ReturnUrl = Request["ReturnUrl"];
 }
 
-@using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-signin" }))
-{
-    <h2 class="form-signin-heading">@ViewBag.Title</h2>
+<div class="col-md-offset-4 col-md-4">
+    <h2>@ViewBag.Title</h2>
 
-    @Html.AntiForgeryToken()
-    @Html.ValidationSummary(true)
+    @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new{ @class = "login-form" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true)
 
-    @Html.TextBoxFor(m => m.UserName, new { placeholder = Html.DisplayNameFor(m => m.UserName), @class = "form-control email", autofocus = "autofocus" })
-    @Html.PasswordFor(m => m.Password, new { placeholder = Html.DisplayNameFor(m => m.Password), @class = "form-control" })
+        <div class="form-group">
+            @Html.LabelFor(m => m.UserName)
+            @Html.TextBoxFor(m => m.UserName, new { @class = "form-control email", autofocus = "autofocus" })
+        </div>
 
-    <label class="checkbox">
-        @Html.CheckBoxFor(m => m.RememberMe) @Html.DisplayNameFor(m => m.RememberMe)
-    </label>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Password)
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+        </div>
 
-    <button class="btn btn-lg btn-primary btn-block" type="submit">Log In</button>
-    @Html.ActionLink("Request Access", "RequestAccess", new { controller = "User" }, new { @class = "btn btn-default btn-lg btn-block" })
-}
+        <div class="checkbox">
+            <label>
+                @Html.CheckBoxFor(m => m.RememberMe) @Html.DisplayNameFor(m => m.RememberMe)
+            </label>
+        </div>
+
+        @Html.ActionLink("Request Access", "RequestAccess", new { controller = "User" }, new { @class = "btn btn-default" })
+        <button class="btn btn-primary pull-right" type="submit">Log In <span class="glyphicon glyphicon-log-in" style="padding-left: 5px;"></span></button>
+    }
+</div>

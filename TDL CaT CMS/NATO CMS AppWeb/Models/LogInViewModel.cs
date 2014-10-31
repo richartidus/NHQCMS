@@ -1,15 +1,11 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models.Account
 {
     public class LogInViewModel
     {
         [Required]
-        [Display(Name = "Email Address")]
+        [Display(Name = "Username")]
         public string UserName { get; set; }
 
         [Required]
