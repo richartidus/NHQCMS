@@ -20,9 +20,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="configurationItemRepository">Configuration item repository</param>
         /// <param name="repositoryFacade"></param>
-        public ConfigurationItemController(IConfigurationItemRepository configurationItemRepository, RepositoryFacade repositoryFacade):base(configurationItemRepository)
+        public ConfigurationItemController(RepositoryFacade repositoryFacade):base(repositoryFacade.ConfigItemRepository)
         {
             _repositoryFacade = repositoryFacade;
         }

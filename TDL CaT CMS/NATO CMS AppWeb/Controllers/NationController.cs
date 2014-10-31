@@ -2,12 +2,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Data.SqlClient;
 using System.Linq;
-using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -15,22 +10,21 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for Nation views
     /// </summary>
-    public class NationController : StandardMvcControllerBase<INationRepository,NationViewModel,Nation,int>
+    public class NationController : StandardMvcControllerBase<INationRepository, NationViewModel, Nation, int>
     {
-        
+
         /// <summary>
         /// Repository this controller will use to get community information
         /// </summary>
-        private readonly ICommunityRepository m_communityRepository = default(ICommunityRepository);
+        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="nationRepository">Repository to use</param>
-        /// <param name="communityRepository">Repository to use for community data</param>
-        public NationController(INationRepository nationRepository, ICommunityRepository communityRepository):base(nationRepository)
+        /// <param name="repositoryFacade"></param>
+        public NationController(RepositoryFacade repositoryFacade):base(repositoryFacade.NationRepository)
         {
-            m_communityRepository = communityRepository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -39,7 +33,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = PrimaryRepository.Get().Select(nation => new NationViewModel() {
+            var nations = _repositoryFacade.NationRepository.Get().Select(nation => new NationViewModel
+            {
                 Id = nation.Id,
                 Name = nation.Name,
                 Abbreviation = nation.Abbreviation,
@@ -65,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         protected override NationViewModel ConvertToViewModel(Nation nation)
         {
-            var model = new NationViewModel()
+            var model = new NationViewModel
             {
                 Id = nation.Id,
                 Name = nation.Name,
@@ -74,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CommunityId = nation.CommunityId
             };
 
-            model.Communities = new SelectList(m_communityRepository.Get(), "Id", "Name", model.CommunityId);
+            model.Communities = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", model.CommunityId);
             return model;
         }
  
@@ -85,10 +80,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The resulting Nation model.</returns>
         protected override Nation ConvertToDomainModel(NationViewModel model)
         {
-            var nation = new Nation(model.Name, model.Id);
-            nation.Abbreviation = model.Abbreviation;
-            nation.ShortAbbreviation = model.ShortAbbreviation;
-            nation.CommunityId = model.CommunityId;
+            var nation = new Nation(model.Name, model.Id)
+            {
+                Abbreviation = model.Abbreviation,
+                ShortAbbreviation = model.ShortAbbreviation,
+                CommunityId = model.CommunityId
+            };
 
             return nation;
         }
@@ -100,7 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A SelectList of communities</returns>
         private SelectList GetCommunitiesList(int initialSelection = 0)
         {
-            var communityList = new SelectList(m_communityRepository.Get(), "Id", "Name", initialSelection);
+            var communityList = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", initialSelection);
             return communityList;
         }
 
