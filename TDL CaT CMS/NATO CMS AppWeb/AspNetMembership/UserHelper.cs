@@ -5,7 +5,7 @@ using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Helpers
+namespace Nato.Cms.App.Web.AspNetMembership
 {
     /// <summary>
     /// Methods for working with user accounts in the CMS and within SharePoint/Extranet Collaboration Manager/ASP.NET Membership.

@@ -2,13 +2,13 @@ using System;
 using System.Linq;
 using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Helpers;
 using Moq;
+using Nato.Cms.App.Web.AspNetMembership;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Tests.Helpers
+namespace Nato.Cms.App.Web.Tests.AspNetMembership
 {
     /// <summary>
     /// Tests for the UserHelper helper
