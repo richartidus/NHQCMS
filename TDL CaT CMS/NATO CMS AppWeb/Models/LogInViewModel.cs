@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Nato.Cms.App.Web.Models.Account
+namespace Nato.Cms.App.Web.Models
 {
     public class LogInViewModel
     {

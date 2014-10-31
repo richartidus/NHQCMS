@@ -16,10 +16,20 @@ textarea {
     max-width: 280px;
 }
 
+/* /// Login styles /// */
 /* Allow 100% wide text boxes on login page. */
 .login-form input {
     max-width: 100%;
 }
+/* Make login form errors bold. */
+.login-form ul {
+    list-style-type: none;
+    padding: 0;
+}
+.login-form .alert {
+    font-weight: bold;
+}
+/* /// End login styles /// */
 
 /* styles for validation helpers */
 .field-validation-error {

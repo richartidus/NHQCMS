@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.Account.LogInViewModel
+@model Nato.Cms.App.Web.Models.LogInViewModel
 @{
     ViewBag.Title = "Log In";
     ViewBag.ReturnUrl = Request["ReturnUrl"];
@@ -7,19 +7,21 @@
 <div class="col-md-offset-4 col-md-4">
     <h2>@ViewBag.Title</h2>
 
-    @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new{ @class = "login-form" }))
+    @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "login-form" }))
     {
         @Html.AntiForgeryToken()
-        @Html.ValidationSummary(true)
+        @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 
         <div class="form-group">
             @Html.LabelFor(m => m.UserName)
-            @Html.TextBoxFor(m => m.UserName, new { @class = "form-control email", autofocus = "autofocus" })
+            @Html.TextBoxFor(m => m.UserName, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.UserName)
         </div>
 
         <div class="form-group">
             @Html.LabelFor(m => m.Password)
             @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Password)
         </div>
 
         <div class="checkbox">
@@ -32,3 +34,16 @@
         <button class="btn btn-primary pull-right" type="submit">Log In <span class="glyphicon glyphicon-log-in" style="padding-left: 5px;"></span></button>
     }
 </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            if ($("#UserName").val() === "") {
+                $("#UserName").focus();
+            } else {
+                $("#Password").focus();
+            }
+        });
+    </script>
+}
