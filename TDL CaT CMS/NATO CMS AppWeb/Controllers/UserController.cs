@@ -1,11 +1,10 @@
 using System;
 using System.Linq;
-using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.AspNetMembership;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Account;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
@@ -54,6 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
             var users = PrimaryRepository.Get();
             return View("Index", users);
         }
+
 
         public ActionResult New()
         {
@@ -115,6 +115,79 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Get log on page
+        /// </summary>
+        /// <returns>A log on view.</returns>
+        [AllowAnonymous]
+        public ActionResult LogIn()
+        {
+            var model = new LogInViewModel();
+
+            return View(model);
+        }
+
+        /// <summary>
+        /// Process a log on request
+        /// </summary>
+        /// <param name="model">The user details to authenticate with</param>
+        /// <param name="returnUrl">The address to redirect to on success</param>
+        /// <returns>Log on form on error, redirect otherwise</returns>
+        [AllowAnonymous]
+        [HttpPost]
+        public ActionResult LogIn(LogInViewModel model, string returnUrl)
+        {
+            if (ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
+            {
+                var spAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password);
+                Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, spAuthCookie);
+
+                FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
+                if (Url.IsLocalUrl(returnUrl))
+                {
+                    return Redirect(returnUrl);
+                }
+
+                return RedirectToAction("Index", "Home");
+            }
+
+            // If we got this far, something failed, redisplay form
+            ModelState.AddModelError("", "Incorrect user name or password.");
+            return View(model);
+        }
+
+        /// <summary>
+        /// Log a user off
+        /// </summary>
+        /// <returns>Redirect to log on page.</returns>
+        [HttpPost]
+        public ActionResult LogOut()
+        {
+            FormsAuthentication.SignOut();
+            Session.Clear();
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        /// <summary>
+        /// Get the registration form for a new user.
+        /// </summary>
+        /// <returns>View containing registration form.</returns>
+        [AllowAnonymous]
+        [HttpGet]
+        public ActionResult RequestAccess()
+        {
+            var model = GetModelWithPopulatedSelectLists(new UserViewModel());
+
+            return View(model);
+        }
+
+        [AllowAnonymous]
+        public ActionResult RequestAccess(UserViewModel model)
+        {
+            return base.New(model);
         }
 
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)

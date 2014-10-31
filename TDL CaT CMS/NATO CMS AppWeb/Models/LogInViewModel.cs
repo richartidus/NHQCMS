@@ -6,7 +6,7 @@ using System.Web;
 
 namespace Nato.Cms.App.Web.Models.Account
 {
-    public class LogOnViewModel
+    public class LogInViewModel
     {
         [Required]
         [Display(Name = "Email Address")]

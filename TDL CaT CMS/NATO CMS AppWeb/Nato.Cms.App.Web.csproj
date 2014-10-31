@@ -147,13 +147,13 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Filters\" />
+    <Folder Include="Views\Account\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="AspNetMembership\UserProfile.cs" />
-    <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
     <Compile Include="Controllers\ConfigurationItemController.cs" />
     <Compile Include="Controllers\ConfigurationItemEditionController.cs" />
@@ -177,7 +177,7 @@
     </Compile>
     <Compile Include="AspNetMembership\UserHelper.cs" />
     <Compile Include="Models\CommentSheetViewModel.cs" />
-    <Compile Include="Models\LogOnViewModel.cs" />
+    <Compile Include="Models\LogInViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
     <Compile Include="Models\CommunityViewModel.cs" />
     <Compile Include="Models\ClassificationViewModel.cs" />
@@ -389,7 +389,7 @@
     <Content Include="Views\NavBar\_NavBar.cshtml" />
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
-    <Content Include="Views\Account\LogOn.cshtml" />
+    <Content Include="Views\User\LogIn.cshtml" />
     <Content Include="Views\DocumentGeneration\NewDocument.cshtml" />
     <Content Include="Views\Documents\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\Index.cshtml" />
@@ -399,7 +399,7 @@
     <Content Include="Views\Service\New.cshtml" />
     <Content Include="Views\Service\Update.cshtml" />
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
-    <Content Include="Views\Account\New.cshtml" />
+    <Content Include="Views\User\RequestAccess.cshtml" />
     <Content Include="Views\User\Index.cshtml" />
     <Content Include="Views\User\New.cshtml" />
     <Content Include="Views\Movements\Index.cshtml" />
