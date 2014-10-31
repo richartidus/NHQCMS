@@ -55,6 +55,7 @@ namespace Nato.Cms.App.Web.Helpers
             }
             else
             {
+                m_membershipService.DeleteUser(userName);
                 throw new MembershipCreateUserException("Provider user key was not set.");
             }
             
