@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
-            docView.ConfigurationItem = _repositoryFacade.ConfigRepository.Get(docFile.ConfigItemId).Name;
+            docView.ConfigurationItem = _repositoryFacade.ConfigItemRepository.Get(docFile.ConfigItemId).Name;
             docView.Classification = _repositoryFacade.ClassificationRepository.Get(docFile.ClassificationId).Name;
             docView.Releasability = _repositoryFacade.ReleasabilityRepository.Get(docFile.ReleasabilityId).Name;
             docView.Title = docFile.Title;

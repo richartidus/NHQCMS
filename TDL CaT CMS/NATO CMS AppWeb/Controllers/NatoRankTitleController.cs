@@ -1,13 +1,9 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
-using Antlr.Runtime;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -17,15 +13,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository this controller will use
         /// </summary>
-        private readonly INatoRankTitleRepository m_natoRankTitleRepository = default(INatoRankTitleRepository);
-        
+        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
+
         /// <summary>
         /// Constructor.
         /// </summary>
-        /// <param name="repository">Repository to use.</param>
-        public NatoRankTitleController(INatoRankTitleRepository repository)
+        /// <param name="repositoryFacade"></param>
+        public NatoRankTitleController(RepositoryFacade repositoryFacade)
         {
-            m_natoRankTitleRepository = repository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -34,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all NATO Ranks and Titles</returns>      
         public ActionResult Index()
         {
-            var ranks = m_natoRankTitleRepository.Get().OrderBy(natoRankTitle => natoRankTitle.Name);
+            var ranks = _repositoryFacade.NatoRankTitleRepository.Get().OrderBy(natoRankTitle => natoRankTitle.Name);
             return View("Index", ranks);
         }
 
@@ -65,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    m_natoRankTitleRepository.Save(ConvertToEntity(model));
+                    _repositoryFacade.NatoRankTitleRepository.Save(ConvertToEntity(model));
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -85,11 +81,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var view = default(ActionResult);
+            ActionResult view;
             
             try
             {
-                var natoRankTitle = m_natoRankTitleRepository.Get(id);
+                var natoRankTitle = _repositoryFacade.NatoRankTitleRepository.Get(id);
 
                 var model = new NatoRankTitleViewModel
                 {
@@ -123,7 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var natoRankTitle = ConvertToEntity(model);
-                    m_natoRankTitleRepository.Save(natoRankTitle);
+                    _repositoryFacade.NatoRankTitleRepository.Save(natoRankTitle);
 
                     returnView = RedirectToAction("Index");
                 }

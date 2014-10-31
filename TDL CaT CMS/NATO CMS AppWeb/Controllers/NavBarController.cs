@@ -1,9 +1,6 @@
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data.Repositories;
-using System;
-using System.Collections.Generic;
+using Nato.Cms.Data;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -17,15 +14,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository for groups
         /// </summary>
-        private IGroupRepository m_GroupRepository = default(IGroupRepository);
-        
+        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
+
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="groupRepository">Group repository</param>
-        public NavBarController(IGroupRepository groupRepository)
+        /// <param name="repositoryFacade"></param>
+        public NavBarController(RepositoryFacade repositoryFacade)
         {
-            m_GroupRepository = groupRepository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -34,12 +31,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Navbar as partial view</returns>
         public PartialViewResult NavBar()
         {
-            var groups = m_GroupRepository.Get();
+            var groups = _repositoryFacade.GroupRepository.Get();
 
-            var navBarModel = new NavBarModel();
-          
-            navBarModel.Groups = groups.Select(group => new NavBarGroupModel() { Id = group.Id, Name = group.Name });
-            
+            var navBarModel = new NavBarModel
+            {
+                Groups = groups.Select(group => new NavBarGroupModel {Id = @group.Id, Name = @group.Name})
+            };
+
             return PartialView("_NavBar",navBarModel);
         }
 	}

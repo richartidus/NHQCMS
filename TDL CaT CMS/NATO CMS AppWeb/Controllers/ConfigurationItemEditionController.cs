@@ -21,10 +21,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Constructor 
         /// </summary>
-        /// <param name="configurationItemEditionRepository">Repository for configuration item edition</param>
         /// <param name="repositoryFacade"></param>
-        public ConfigurationItemEditionController(IConfigurationItemEditionRepository configurationItemEditionRepository, RepositoryFacade repositoryFacade)
-            :base(configurationItemEditionRepository)
+        public ConfigurationItemEditionController(RepositoryFacade repositoryFacade):base(repositoryFacade.ConfigurationItemEditionRepository)
         {
             _repositoryFacade = repositoryFacade;
         }
@@ -40,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var configurationItem = _repositoryFacade.ConfigRepository.Get(id);
+                var configurationItem = _repositoryFacade.ConfigItemRepository.Get(id);
 
                 var converter = new ConfigurationItemModelConverter();
                 var viewModel = converter.ToViewModel(configurationItem);
@@ -65,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view;
             try
             {
-                var configurationItem = _repositoryFacade.ConfigRepository.Get(id);
+                var configurationItem = _repositoryFacade.ConfigItemRepository.Get(id);
                 var newEdition = new ConfigurationItemEditionViewModel
                 {
                     ConfigurationItemId = configurationItem.Id
@@ -102,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
         {
             var edition = new ConfigurationItemEdition(item.Id, item.Name);
-            edition.SetConfigurationItem(_repositoryFacade.ConfigRepository.Get(item.ConfigurationItemId));
+            edition.SetConfigurationItem(_repositoryFacade.ConfigItemRepository.Get(item.ConfigurationItemId));
             return edition;
         }
 

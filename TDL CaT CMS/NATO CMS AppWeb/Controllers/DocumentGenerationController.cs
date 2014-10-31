@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            List<ConfigurationItem> configItems = _repositoryFacade.ConfigRepository.Get().ToList();
+            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
 
             if (!configItems.Any())
             {
@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (objectType)
             {
                 case "ConfigItem":
-                    returnModel.ConfigNumber = returnModel.ConfigNumbers[_repositoryFacade.ConfigRepository.Get().Where(ci => ci.Name.Equals(newSelection)).Select(ci => ci.Id).First()];
+                    returnModel.ConfigNumber = returnModel.ConfigNumbers[_repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.Name.Equals(newSelection)).Select(ci => ci.Id).First()];
                     break;
                 case "DocRelevancy":
                     returnModel.DocRelevancy = newSelection;
@@ -212,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Document = newFile,
                 DocType = _repositoryFacade.DocTypeRepository.Get(oldRevision.DocTypeId),
                 Title = oldRevision.Title,
-                Item = _repositoryFacade.ConfigRepository.Get(oldRevision.ConfigItemId),
+                Item = _repositoryFacade.ConfigItemRepository.Get(oldRevision.ConfigItemId),
                 Dnco =_repositoryFacade.DncoRepository.Get().Where(dnco => dnco.DocTypeId == oldRevision.DocTypeId)
                         .Select(dnco => dnco.OrderList).First(),
                 Meeting = oldRevision.Meeting,
@@ -247,7 +247,7 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
             Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
             string nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Abbreviation;
-            List<ConfigurationItem> configItems = _repositoryFacade.ConfigRepository.Get().ToList();
+            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
 

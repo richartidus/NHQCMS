@@ -4,7 +4,6 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -14,15 +13,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository this controller will use
         /// </summary>
-        private readonly IServiceRepository m_Repository = default(IServiceRepository);
+        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
         
         /// <summary>
         /// Constructor.
         /// </summary>
         /// <param name="repository">Repository to use.</param>
-        public ServiceController(IServiceRepository repository)
+        public ServiceController(RepositoryFacade repository)
         {
-            m_Repository = repository;
+            _repositoryFacade = repository;
         }
 
         /// <summary>
@@ -31,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all services</returns>      
         public ActionResult Index()
         {
-            var services = m_Repository.Get().OrderBy(service => service.Name);
+            var services = _repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name);
             return View("Index", services);
         }
 
@@ -62,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    m_Repository.Save(ConvertToEntity(model));
+                    _repositoryFacade.ServiceRepository.Save(ConvertToEntity(model));
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -82,11 +81,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var view = default(ActionResult);
+            ActionResult view;
             
             try
             {
-                var service = m_Repository.Get(id);
+                var service = _repositoryFacade.ServiceRepository.Get(id);
 
                 var model = new ServiceViewModel
                 {
@@ -120,7 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var service = ConvertToEntity(model);
-                    m_Repository.Save(service);
+                    _repositoryFacade.ServiceRepository.Save(service);
 
                     returnView = RedirectToAction("Index");
                 }
