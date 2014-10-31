@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// Creates a new instance of the UserHelper.
         /// </summary>
         /// <param name="membershipService">The MembershipService to use.</param>
-        /// 
+        /// <param name="userRepository">The UserRepository to use.</param>
         public UserHelper(IMembershipService membershipService, IUserRepository userRepository)
         {
             m_membershipService = membershipService;
