@@ -43,6 +43,11 @@ namespace Nato.Cms.Models.Domain
         public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
 
         /// <summary>
+        /// Regular expression for removing whitespace.
+        /// </summary>
+        public const string REMOVE_WHITESPACE_REGULAR_EXPRESSION = @"\s+";
+
+        /// <summary>
         /// Possible account statuses
         /// </summary>
         public enum AccountStatus
@@ -362,17 +367,16 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                value = value.Trim();
+                var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
+                whitespaceRegex.Replace(value, "");
 
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("NSN / DSN cannot be empty.");
-                }
-
-                var regex = new Regex(VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("NSN / DSN contains invalid characters.");
+                    var regex = new Regex(VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("NSN / DSN contains invalid characters.");
+                    }
                 }
 
                 m_NsnDsn = value;

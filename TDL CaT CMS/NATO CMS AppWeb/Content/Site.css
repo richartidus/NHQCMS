@@ -43,6 +43,13 @@ textarea {
 .request-access-form .intl-tel-input {
     display: block;
 }
+.request-access-form ul {
+    list-style-type: none;
+    padding: 0;
+}
+.request-access-form .alert {
+    font-weight: bold;
+}
 /* /// End request access styles /// */
 
 /* styles for validation helpers */

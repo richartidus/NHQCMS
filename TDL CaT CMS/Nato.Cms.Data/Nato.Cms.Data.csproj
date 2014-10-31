@@ -192,6 +192,10 @@
     <Compile Include="Migrations\201410291421588_AddCommentSheetModel.Designer.cs">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.cs" />
+    <Compile Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.Designer.cs">
+      <DependentUpon>201410311646550_RemoveRequiredFromNsnDsn.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
@@ -365,6 +369,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410291421588_AddCommentSheetModel.resx">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.resx">
+      <DependentUpon>201410311646550_RemoveRequiredFromNsnDsn.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

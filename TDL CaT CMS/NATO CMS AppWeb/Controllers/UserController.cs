@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.ServiceModel.Security;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.App.Web.AspNetMembership;
@@ -125,6 +126,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var model = new LogInViewModel();
 
+            if (Convert.ToBoolean(TempData["requestAccessSuccess"]))
+            {
+                ViewBag.RequestAccessSuccess = true;
+            }
+
             return View(model);
         }
 
@@ -184,9 +190,35 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [AllowAnonymous]
+        [HttpPost]
         public ActionResult RequestAccess(UserViewModel model)
         {
-            return base.New(model);
+            ActionResult view;
+
+            if (ModelState.IsValid)
+            {
+
+                try
+                {
+                    var entity = ConvertToDomainModel(model);
+                    PrimaryRepository.Save(entity);
+
+                    TempData["requestAccessSuccess"] = true;
+
+                    view = PrepareNewActionSuccessRedirect(model);
+                }
+                catch (Exception ex)
+                {
+                    view = PrepareNewView(model);
+                    ModelState.AddModelError("", ex.Message);
+                }
+            }
+            else
+            {
+                view = PrepareNewView(model);
+            }
+
+            return view;
         }
 
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)

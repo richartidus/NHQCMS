@@ -13,7 +13,7 @@
     @using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
     {
         @Html.AntiForgeryToken()
-        @Html.ValidationSummary(true)
+        @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 
         <div class="col-md-4">
             <h4>Personal</h4>
@@ -150,6 +150,8 @@
         </div>
         
         <div class="col-md-12">
+            <hr />
+
             @Html.ActionLink("Cancel", "LogIn", new { controller = "Account" }, new { @class = "btn btn-default" })
             <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
         </div>

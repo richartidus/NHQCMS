@@ -94,7 +94,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The users NSN or DSN number.
         /// </summary>
-        [Required]
         [MaxLength(8)]
         [DisplayName("NSN / DSN")]
         public string NsnDsn { get; set; }
