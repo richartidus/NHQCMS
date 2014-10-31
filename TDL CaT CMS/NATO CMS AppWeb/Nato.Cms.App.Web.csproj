@@ -211,6 +211,7 @@
     <Compile Include="Ninject\DocumentTypeRepositoryResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MovementHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\MovementRepositoryDependancyResolver.cs" />

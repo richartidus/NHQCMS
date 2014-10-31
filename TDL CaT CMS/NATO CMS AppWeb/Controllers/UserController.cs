@@ -36,6 +36,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IServiceRepository m_serviceRepository = default(IServiceRepository);
 
+        private readonly IUserRepository m_userRepository = default(IUserRepository);
+
+        private readonly IMembershipService m_membershipService = default(IMembershipService);
+        private readonly IProfileService m_profileService = default(IProfileService);
+
         /// <summary>
         /// Create a new AccountController and set repository members.
         /// </summary>
@@ -44,13 +49,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="nationRepository">Repository to use when working with Nation data.</param>
         /// <param name="natoRankTitleRepository">Repository to use when working with NATO Rank or Title data.</param>
         /// <param name="serviceRepository">Repository to use when working with Service data.</param>
-        public UserController(IUserRepository userRepository, IGroupRepository groupRepository, INationRepository nationRepository, INatoRankTitleRepository natoRankTitleRepository, IServiceRepository serviceRepository)
+        public UserController(IUserRepository userRepository, IGroupRepository groupRepository, INationRepository nationRepository, INatoRankTitleRepository natoRankTitleRepository, IServiceRepository serviceRepository, IMembershipService membershipService, IProfileService profileService)
             : base(userRepository)
         {
             m_groupRepository = groupRepository;
             m_nationRepository = nationRepository;
             m_natoRankTitleRepository = natoRankTitleRepository;
             m_serviceRepository = serviceRepository;
+            m_membershipService = membershipService;
+            m_userRepository = userRepository;
+            m_profileService = profileService;
         }
 
         /// <summary>
@@ -81,21 +89,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var entity = ConvertToDomainModel(model);
 
-                    var user = new UserHelper(new MembershipService(), new ProfileService(), new UserRepository(new CmsDbContext("CmsContext")));
+                    var user = new UserHelper(m_membershipService, m_profileService, m_userRepository);
                     user.CreateUser(entity);
-
-                    //var userName = model.LastName + model.FirstName.Substring(0, 1).ToUpper() + "01";
-                    //MembershipCreateStatus aspCreateStatus;
-                    //var newUser = Membership.CreateUser(userName, "B0rw3ll!", model.Email, "Question", "Answer", true, out aspCreateStatus);
-
-                    //if (aspCreateStatus != MembershipCreateStatus.Success)
-                    //{
-                    //    throw new Exception("Unable to create user: " + aspCreateStatus);
-                    //}
-
-                    //entity.AspNetMembershipId = new Guid(newUser.ProviderUserKey.ToString());
-
-                    //PrimaryRepository.Save(entity);
 
                     //var spHelper = new SharePointHelper((Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                     //var context = spHelper.GetContext();
