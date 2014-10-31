@@ -1,5 +1,6 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System.Linq;
 using System.Web.Mvc;
@@ -9,7 +10,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for Nation views
     /// </summary>
-    public class NationController : Controller
+    public class NationController : StandardMvcControllerBase<INationRepository, NationViewModel, Nation, int>
     {
 
         /// <summary>
@@ -21,7 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public NationController(RepositoryFacade repositoryFacade)
+        public NationController(RepositoryFacade repositoryFacade):base(repositoryFacade.NationRepository)
         {
             _repositoryFacade = repositoryFacade;
         }
@@ -57,7 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", model);
         }
 
-        protected NationViewModel ConvertToViewModel(Nation nation)
+        protected override NationViewModel ConvertToViewModel(Nation nation)
         {
             var model = new NationViewModel
             {
@@ -77,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The ViewModel to convert from.</param>
         /// <returns>The resulting Nation model.</returns>
-        protected Nation ConvertToDomainModel(NationViewModel model)
+        protected override Nation ConvertToDomainModel(NationViewModel model)
         {
             var nation = new Nation(model.Name, model.Id)
             {
@@ -105,7 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model that can be used in the redirect</param>
         /// <returns>Redirect to route action</returns>
-        protected RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("index");
         }
@@ -115,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to  use in the view</param>
         /// <returns>The prepared view</returns>
-        protected ActionResult PrepareNewView(NationViewModel model)
+        protected override ActionResult PrepareNewView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
@@ -126,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -136,7 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected ActionResult PrepareUpdateView(NationViewModel model)
+        protected override ActionResult PrepareUpdateView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
