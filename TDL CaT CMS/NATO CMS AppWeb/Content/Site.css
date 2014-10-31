@@ -31,6 +31,20 @@ textarea {
 }
 /* /// End login styles /// */
 
+/* /// Request access styles /// */
+/* Override intl-tel-input to display as block */
+.request-access-form input, .request-access-form select {
+    max-width: 100%;
+}
+.request-access-form .optional-tag {
+    color: #999;
+    font-style: italic;
+}
+.request-access-form .intl-tel-input {
+    display: block;
+}
+/* /// End request access styles /// */
+
 /* styles for validation helpers */
 .field-validation-error {
     color: #b94a48;

@@ -1,215 +1,172 @@
 @model Nato.Cms.App.Web.Models.UserViewModel
 @{
-    Layout = null;
-    ViewBag.Title = "Register";
+    ViewBag.Title = "Request Access";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title</title>
-    @Styles.Render("~/Content/bootstrap.css")
+@section Styles {
     @Styles.Render("~/Content/intlTelInput")
-    @Styles.Render("~/Content/signin.css")
-</head>
+}
 
-<body>
-    <div class="container">
-        @using (Html.BeginForm()) 
-        {
-            @Html.AntiForgeryToken()
-    
-            <div class="form-horizontal">
-                <h4>Register</h4>
-                <hr />
-                @Html.ValidationSummary(true)
-                
-                <div class="form-group">
-                    @Html.LabelFor(user => user.GroupId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(user => user.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(user => user.GroupId)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(user => user.NatoRankTitleId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(user => user.NatoRankTitleId, Model.NatoRankTitles, string.Empty, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(user => user.NatoRankTitles)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.LastName, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.LastName)
-                    </div>
-                </div>
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true)
+
+        <div class="col-md-4">
+            <h4>Personal</h4>
+            <div class="form-group">
+                @Html.LabelFor(user => user.GroupId)
+                @Html.DropDownListFor(user => user.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(user => user.GroupId)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(user => user.NatoRankTitleId)
+                @Html.DropDownListFor(user => user.NatoRankTitleId, Model.NatoRankTitles, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(user => user.NatoRankTitles)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.LastName)
+                @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.LastName)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.FirstName)
+                @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.FirstName)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(user => user.NationId)
+                @Html.DropDownListFor(user => user.NationId, Model.Nations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(user => user.NationId)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(user => user.ServiceId)
+                @Html.DropDownListFor(user => user.ServiceId, Model.Services, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(user => user.ServiceId)
+            </div>
+            
+            <div class="form-group">
+                @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
+                @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NsnDsn)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Organisation)
+                @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Organisation)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Position)
+                @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Position)
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <h4>Contact</h4>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Email)
+                @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Email)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.AdditionalEmail) <small class="optional-tag">Optional</small>
+                @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AdditionalEmail)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Phone)
+                <input type="tel" id="Phone" name="Phone" class="form-control" placeholder=" " />
+                @Html.ValidationMessageFor(model => model.Phone)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Fax) <small class="optional-tag">Optional</small>
+                <input type="tel" id="Fax" name="Fax" class="form-control" placeholder=" " />
+                @Html.ValidationMessageFor(model => model.Fax)
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <h4>Address</h4>
+            <div class="well">
+                <p><small>At least one of the following must be entered.</small></p>
 
                 <div class="form-group">
-                    @Html.LabelFor(model => model.FirstName, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.FirstName)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(user => user.NationId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(user => user.NationId, Model.Nations, string.Empty, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(user => user.NationId)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(user => user.ServiceId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(user => user.ServiceId, Model.Services, string.Empty, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(user => user.ServiceId)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.NsnDsn, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.NsnDsn)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Organisation, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.Organisation)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Position, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.Position)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Email, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.Email)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.AdditionalEmail, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.AdditionalEmail)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Phone, new { @class = "control-label col-md-2", @type = "tel" })
-                    <div class="col-md-10">
-                        <input type="tel" id="Phone" name="Phone" class="form-control" placeholder=" " />
-                        @Html.ValidationMessageFor(model => model.Phone)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Fax, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        <input type="tel" id="Fax" name="Fax" class="form-control" placeholder=" " />
-                        @Html.ValidationMessageFor(model => model.Fax)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.AdditionalAddressInfo, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.AdditionalAddressInfo, new { @class = "form-control", placeholder = "i.e. Building Name" })
-                        @Html.ValidationMessageFor(model => model.AdditionalAddressInfo)
-                    </div>
+                    @Html.LabelFor(model => model.AdditionalAddressInfo)
+                    @Html.TextBoxFor(model => model.AdditionalAddressInfo, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.AdditionalAddressInfo)
                 </div>
 
                 <div class="form-group">
-                    @Html.LabelFor(model => model.HouseNo, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.HouseNo, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.HouseNo)
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Street, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.Street, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.Street)
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.City, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.City, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.City)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.State, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.State)
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.ZipCode, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.ZipCode, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.ZipCode)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Country, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(model => model.Country, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.Country)
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <div class="col-md-offset-2 col-md-10">
-                        @Html.ActionLink("Back", "LogOn", new { controller = "Account" }, new { @class = "btn btn-default" })
-                        <input type="submit" value="Register" class="btn btn-primary" />
-                    </div>
+                    @Html.LabelFor(model => model.HouseNo)
+                    @Html.TextBoxFor(model => model.HouseNo, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.HouseNo)
                 </div>
             </div>
-        }
-    </div>
-    
-    @Scripts.Render("~/bundles/modernizr")
-    @Scripts.Render("~/bundles/jquery")
-    @Scripts.Render("~/bundles/bootstrap")
-    @Scripts.Render("~/bundles/spcontext")
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Street)
+                @Html.TextBoxFor(model => model.Street, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Street)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.City)
+                @Html.TextBoxFor(model => model.City, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.City)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.State)
+                @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.State)
+
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ZipCode)
+                @Html.TextBoxFor(model => model.ZipCode, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ZipCode)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Country)
+                @Html.TextBoxFor(model => model.Country, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Country)
+            </div>
+        </div>
+        
+        <div class="col-md-12">
+            @Html.ActionLink("Cancel", "LogIn", new { controller = "Account" }, new { @class = "btn btn-default" })
+            <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
+        </div>
+    }
+</div>
+
+@section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter.js")
     @Scripts.Render("~/bundles/intltelinput")
+
     <script>
         $(document).ready(function () {
             var intltelinputOptions = {
                 utilsScript: "@Scripts.Url("/Scripts/libphonenumber/utils.js")",
                 defaultCountry: "gb"
-            }
-
+            };
             $("#Phone").intlTelInput(intltelinputOptions);
             $("#Fax").intlTelInput(intltelinputOptions);
 
@@ -219,6 +176,4 @@
             });
         });
     </script>
-
-</body>
-</html>
+}
