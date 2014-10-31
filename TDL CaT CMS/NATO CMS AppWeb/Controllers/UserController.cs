@@ -4,7 +4,6 @@ using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.App.Web.AspNetMembership;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Account;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
