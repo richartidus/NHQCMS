@@ -17,47 +17,31 @@ namespace Nato.Cms.App.Web.Controllers
     public class UserController : StandardMvcControllerBase<IUserRepository, UserViewModel, User, int>
     {
         /// <summary>
-        /// Repository to work with Group data.
+        /// Repositories to use for DB access
         /// </summary>
-        private readonly IGroupRepository m_groupRepository = default(IGroupRepository);
+        private readonly RepositoryFacade m_repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
-        /// Repository to work with Nation data.
+        /// MembershipService to use for working with ASP.NET memberships.
         /// </summary>
-        private readonly INationRepository m_nationRepository = default(INationRepository);
-
-        /// <summary>
-        /// Repository to work with NATO Rank/Title data.
-        /// </summary>
-        private readonly INatoRankTitleRepository m_natoRankTitleRepository = default(INatoRankTitleRepository);
-
-        /// <summary>
-        /// Repository to work with service data.
-        /// </summary>
-        private readonly IServiceRepository m_serviceRepository = default(IServiceRepository);
-
-        private readonly IUserRepository m_userRepository = default(IUserRepository);
-
         private readonly IMembershipService m_membershipService = default(IMembershipService);
+
+        /// <summary>
+        /// ProfileService to use for working with ASP.NET profiles.
+        /// </summary>
         private readonly IProfileService m_profileService = default(IProfileService);
 
         /// <summary>
         /// Create a new AccountController and set repository members.
         /// </summary>
-        /// <param name="userRepository"></param>
-        /// <param name="groupRepository">Repository to use when working with Group data.</param>
-        /// <param name="nationRepository">Repository to use when working with Nation data.</param>
-        /// <param name="natoRankTitleRepository">Repository to use when working with NATO Rank or Title data.</param>
-        /// <param name="serviceRepository">Repository to use when working with Service data.</param>
-        public UserController(IUserRepository userRepository, IGroupRepository groupRepository, INationRepository nationRepository, INatoRankTitleRepository natoRankTitleRepository, IServiceRepository serviceRepository, IMembershipService membershipService, IProfileService profileService)
-            : base(userRepository)
+        /// <param name="repositoryFacade">Repositories to use for data access.</param>
+        /// <param name="membershipService">Service to access ASP.NET membership data.</param>
+        /// <param name="profileService">Service to access ASP.NET profile data.</param>
+        public UserController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
+            : base(repositoryFacade.UserRepository)
         {
-            m_groupRepository = groupRepository;
-            m_nationRepository = nationRepository;
-            m_natoRankTitleRepository = natoRankTitleRepository;
-            m_serviceRepository = serviceRepository;
+            m_repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
-            m_userRepository = userRepository;
             m_profileService = profileService;
         }
 
@@ -89,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var entity = ConvertToDomainModel(model);
 
-                    var user = new UserHelper(m_membershipService, m_profileService, m_userRepository);
+                    var user = new UserHelper(m_membershipService, m_profileService, m_repositoryFacade.UserRepository);
                     user.CreateUser(entity);
 
                     //var spHelper = new SharePointHelper((Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
@@ -158,16 +142,16 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var user = new User();
 
-            var rankOrTitle = m_natoRankTitleRepository.Get(viewModel.NatoRankTitleId);
+            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(viewModel.NatoRankTitleId);
             user.NatoRankTitle = rankOrTitle;
 
             user.FirstName = viewModel.FirstName;
             user.LastName = viewModel.LastName;
 
-            var nation = m_nationRepository.Get(viewModel.NationId);
+            var nation = m_repositoryFacade.NationRepository.Get(viewModel.NationId);
             user.Nationality = nation;
 
-            var service = m_serviceRepository.Get(viewModel.ServiceId);
+            var service = m_repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
             user.Service = service;
 
             user.NsnDsn = viewModel.NsnDsn;
@@ -203,10 +187,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>User view model with populated select lists</returns>
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
-            model.Groups = new SelectList(m_groupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
-            model.Nations = new SelectList(m_nationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            model.Services = new SelectList(m_serviceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
-            model.NatoRankTitles = new SelectList(m_natoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
+            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
+            model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Services = new SelectList(m_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
+            model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
 
             return model;
         }
