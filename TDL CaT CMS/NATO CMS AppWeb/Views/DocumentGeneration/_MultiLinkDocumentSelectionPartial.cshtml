@@ -1,0 +1,87 @@
+@using Nato.Cms.App.Web.Models
+@model MultiLinkDocumentsViewModel
+<div class="row-fluid">
+    <div class="hidden" id="groupId"></div>
+    <span><strong>Refine by:</strong></span><br />
+    @if (Model.Meetings != null)
+    {
+        <div>
+            <span>Meeting:</span>
+            <select id="meeting">
+                <option></option>
+                @foreach (var meeting in Model.Meetings)
+                {
+                    <option id="@meeting.Id">@meeting.Number</option>
+                }
+            </select>
+        </div>
+    }
+    @if (Model.Classifications != null)
+    {
+        <div>
+            <span>Classification:</span>
+            <select id="classification">
+                <option></option>
+                @foreach (var classification in Model.Classifications)
+                {
+                    <option id="@classification.Id">@classification.Name</option>
+                }
+            </select>
+        </div>
+    }
+    @if (Model.DocTypes != null)
+    {
+        <div>
+            <span>Document Type:</span>
+            <select id="docType">
+                <option></option>
+                @foreach (var docType in Model.DocTypes)
+                {
+                    <option id="@docType.Id">@docType.Title</option>
+                }
+            </select>
+        </div>
+    }
+    @if (Model.Items != null)
+    {
+        <div>
+            <span>Configuration Item:</span>
+            <select id="configItem">
+                <option></option>
+                @foreach (var item in Model.Items)
+                {
+                    <option id="@item.Id">@item.Name</option>
+                }
+            </select>
+        </div>
+    }
+</div>
+<div class="row-fluid" id="LinkDocumentsList">
+    @{
+        Html.RenderPartial("../DocumentGeneration/_LinkDocumentsListPartial", new LinkDocumentsListModel());
+    }
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var dropDowns = $('#MultiLinksPartial select');
+        dropDowns.change(function () {
+            var postData = {
+                groupId: $('#groupId').text(),
+                configItemId: $('#configItem option:selected').attr('id'),
+                docTypeId: $('#docType option:selected').attr('id'),
+                meetingId: $('#meeting option:selected').attr('id'),
+                classificationId: $('#classification option:selected').attr('id')
+            }
+            $.ajax({
+                url: '@Url.Action("GetDocumentsList","MultiLinkDocumentSelection")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success:function(returnData) {
+                    $('#LinkDocumentsList').html(returnData);
+                }
+            });
+        });
+    });
+</script>

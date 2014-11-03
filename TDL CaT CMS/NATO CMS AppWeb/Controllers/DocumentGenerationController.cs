@@ -226,7 +226,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
                 result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 if (result.Equals(LocalAndSharePointFileManager.Success))
-                    SaveDocumentToDatabase(newFile,model.DocumentLink);
+                    SaveDocumentToDatabase(newFile,model.DocumentLink,model.DocRelevancy);
             }
             catch (Exception ex)
             {
@@ -290,12 +290,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             if (result.Equals(LocalAndSharePointFileManager.Success))
-                SaveDocumentToDatabase(file,model.DocumentLink);
-
+                SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy);
+                
             return result;
         }
 
-        private void SaveDocumentToDatabase(DocumentFile file,List<DocumentFile> documentLink)
+        private void SaveDocumentToDatabase(DocumentFile file,List<DocumentFile> documentLink,string docRelevancy)
         {
             _repositoryFacade.DocFileRepository.Save(file);
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
@@ -304,6 +304,12 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.ChangeProposalRepository.Save(cp);
                 MovementHistory mh = new MovementHistory(cp.Id, _repositoryFacade.MovementRepository.Get().First(mr => mr.Name.Equals("B")).Id,file.MeetingId);
                 _repositoryFacade.MovementHistoryRepository.Save(mh);
+
+                if (docRelevancy.Equals(DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument)))
+                {
+                    MultiLinkDocuments mld = new MultiLinkDocuments(cp.Id) {DocFiles = documentLink};
+                    _repositoryFacade.MultiLinkDocumentsRepository.Save(mld);
+                }
             }
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id)
             {

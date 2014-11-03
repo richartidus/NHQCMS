@@ -1,0 +1,18 @@
+using System.Collections.Generic;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Models
+{
+    public class MultiLinkDocumentsViewModel
+    {
+        public List<Meeting> Meetings { get; set; }
+        public List<ConfigurationItem> Items { get; set; }
+        public List<DocumentType> DocTypes { get; set; }
+        public List<Classification> Classifications { get; set; }
+    }
+
+    public class LinkDocumentsListModel
+    {
+        public List<DocumentFile> Files { get; set; }
+    }
+}
