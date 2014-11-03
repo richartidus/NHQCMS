@@ -44,8 +44,8 @@ namespace Nato.Cms.App.Web.Controllers
                 tempfiles = files.Where(f => f.ClassificationId.Equals(classificationId));
                 files = tempfiles;
             }
-            LinkDocumentsListModel model = new LinkDocumentsListModel();
-            model.Files = files.ToList();
+            LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
+
             return PartialView("../DocumentGeneration/_LinkDocumentsListPartial", model);
         }
 
@@ -66,6 +66,32 @@ namespace Nato.Cms.App.Web.Controllers
                 Classifications = _repositoryFacade.ClassificationRepository.Get().ToList()
             };
             return PartialView("../DocumentGeneration/_MultiLinkDocumentSelectionPartial",model);
+        }
+
+        [HttpPost]
+        public PartialViewResult AddSelectedFileToDocumentsLinkList(int fileId)
+        {
+            DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
+            DocumentFile file = _repositoryFacade.DocFileRepository.Get(fileId);
+            if (model.DocumentLink == null)
+                model.DocumentLink = new List<DocumentFile> {file};
+            else if(!model.DocumentLink.Exists(f=>f.Id.Equals(file.Id)))
+                model.DocumentLink.Add(file);
+
+            Session["model"] = model;
+
+            return PartialView("../DocumentGeneration/_LinkedDocumentsListView",new LinkDocumentsListModel{Files = model.DocumentLink});
+        }
+
+        [HttpPost]
+        public PartialViewResult RemoveFileFromDocumentsLinkList(int fileId)
+        {
+            DocumentGenerationViewModel model = (DocumentGenerationViewModel)Session["model"];
+            model.DocumentLink.RemoveAll(f => f.Id.Equals(fileId));
+
+            Session["model"] = model;
+
+            return PartialView("../DocumentGeneration/_LinkedDocumentsListView", new LinkDocumentsListModel { Files = model.DocumentLink });
         }
     }
 }

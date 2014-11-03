@@ -1,7 +1,7 @@
 @using System.Text.RegularExpressions
 @using System.Web.Mvc.Html
 @using Nato.Cms.App.Web.Models
-@model Nato.Cms.App.Web.Models.DocumentGenerationViewModel
+@model DocumentGenerationViewModel
 
 @{
     ViewBag.Title = string.Format("New {0} Document for {1}", Model.DocType.Title, Model.Group.Name);
@@ -120,6 +120,11 @@
 <div class="span6" id="MultiLinksPartial" style="display: none">
     @{
         Html.RenderPartial("_MultiLinkDocumentSelectionPartial",new MultiLinkDocumentsViewModel());
+    }
+</div>
+<div id="LinkedDocuments">
+    @{
+        Html.RenderPartial("_LinkedDocumentsListView",new LinkDocumentsListModel());
     }
 </div>
 <script type="text/javascript">

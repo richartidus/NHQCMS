@@ -16,3 +16,22 @@
         }
     </table>
 }
+
+<script type="text/javascript">
+    $(function() {
+        var selects = $('td input.btn');
+
+        selects.click(function() {
+            var postData = { fileId: $(this).attr('id') };
+
+            $.ajax({
+                url: '@Url.Action("AddSelectedFileToDocumentsLinkList","MultiLinkDocumentSelection")',
+                type: 'POST',
+                data: postData,
+                success: function(returnData) {
+                    $('#LinkedDocuments').html(returnData);
+                }
+            });
+        });
+    });
+</script>

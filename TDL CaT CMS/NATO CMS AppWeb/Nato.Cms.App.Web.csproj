@@ -400,6 +400,7 @@
     <Content Include="Views\Documents\Document.cshtml" />
     <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_LinkedDocumentsListView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
