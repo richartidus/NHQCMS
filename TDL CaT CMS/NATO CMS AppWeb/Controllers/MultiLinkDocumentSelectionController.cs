@@ -63,7 +63,9 @@ namespace Nato.Cms.App.Web.Controllers
                 DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
                 Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
                 Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).ToList(),
-                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList()
+                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
+                NewMl = true,
+                NewMlNumber = _repositoryFacade.MultiLinkDocumentsRepository.Get().Select(ml=>ml.MlNumberId).Distinct().Count()+1,
             };
             return PartialView("../DocumentGeneration/_MultiLinkDocumentSelectionPartial",model);
         }

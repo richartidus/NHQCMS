@@ -5,6 +5,8 @@ namespace Nato.Cms.App.Web.Models
 {
     public class MultiLinkDocumentsViewModel
     {
+        public bool NewMl { get; set; }
+        public int NewMlNumber { get; set; }
         public List<Meeting> Meetings { get; set; }
         public List<ConfigurationItem> Items { get; set; }
         public List<DocumentType> DocTypes { get; set; }

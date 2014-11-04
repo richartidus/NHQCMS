@@ -86,7 +86,7 @@
         <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
                             break;
                         case "Relevancy":
-        <span class="DocRelevancy">@Model.DocRelevancy</span>
+        <span class="DocRelevancy">@Model.DocRelevancy</span><span class="mlNumber"></span>
                             break;
                         case "DocType":
         <span>@Model.DocType.Abbreviation</span>
@@ -180,6 +180,8 @@
                         populate();
                     } else {
                         $('#MultiLinksPartial').hide();
+                        update(null, "MlNumber");
+                        $('.mlNumber').text('');
                     }
                 }
             });
@@ -198,7 +200,6 @@
                         $('#MultiLinksPartial').html(returnData);
                         shown = true;
                         $('#MultiLinksPartial #groupId').text(postData.groupId);
-                        dropDowns = $('#MultiLinksPartial select');
                     }
             });
             }

@@ -148,6 +148,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case "Title":
                     returnModel.Title = newSelection;
                     break;
+                case "MlNumber":
+                    returnModel.MlNumber = string.IsNullOrEmpty(newSelection) ? (int?) null : Int32.Parse(newSelection);
+                    break;
             }
             if (Session["model"] != null)
                 Session["model"] = returnModel;
@@ -386,11 +389,11 @@ namespace Nato.Cms.App.Web.Controllers
                         break;
                     case "Revisions":
                         builder = new StringBuilder();
-                        _repositoryFacade.DocFileRepository.Get()
-                            .Where(
-                                df =>
-                                    df.Name.Contains(file.Name.Substring(0, file.Name.LastIndexOf("-", StringComparison.Ordinal))))
-                            .Select(df => df.RevisionNumber).ForEach(r => builder.Append("R" + r));
+                        ListExtensions.ForEach(_repositoryFacade.DocFileRepository.Get()
+                                .Where(
+                                    df =>
+                                        df.Name.Contains(file.Name.Substring(0, file.Name.LastIndexOf("-", StringComparison.Ordinal))))
+                                .Select(df => df.RevisionNumber), r => builder.Append("R" + r));
                         value = builder.ToString();
                         break;
                     case "ConfigItem":
@@ -440,7 +443,7 @@ namespace Nato.Cms.App.Web.Controllers
                         components.Add(component,model.Title);
                         break;
                     case "Relevancy":
-                        components.Add(component,model.DocRelevancy);
+                        components.Add(component,model.DocRelevancy+model.MlNumber);
                         break;
                     case "CPNumber":
                         components.Add(component,model.DocumentLink.First().Name.Replace(".docx",""));

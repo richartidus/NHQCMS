@@ -44,6 +44,6 @@ namespace Nato.Cms.App.Web.Models
 
         public List<DocumentFile> DocumentLink { get; set; }
 
-        public int MlNumber { get; set; }
+        public int? MlNumber { get; set; }
     }
 }

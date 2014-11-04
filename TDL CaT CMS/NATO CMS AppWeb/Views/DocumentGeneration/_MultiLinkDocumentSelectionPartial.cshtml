@@ -1,7 +1,18 @@
 @using Nato.Cms.App.Web.Models
 @model MultiLinkDocumentsViewModel
+           
+<div class="row-fluid" style="margin-top: 10px;">
+    <span class="hidden" id="mlNumber">@Model.NewMlNumber</span>
+    <strong>New ML Number? </strong>
+    @{
+        
+        @Html.RadioButtonFor(m=>m.NewMl,true)<span>Yes</span>
+        @Html.RadioButtonFor(m=>m.NewMl,false)<span>No</span>
+    }
+</div>
 <div class="row-fluid">
     <div class="hidden" id="groupId"></div>
+    <h3>Select Reference Documents:</h3>
     <span><strong>Refine by:</strong></span><br />
     @if (Model.Meetings != null)
     {
@@ -63,25 +74,36 @@
 </div>
 
 <script type="text/javascript">
-    $(function () {
-        var dropDowns = $('#MultiLinksPartial select');
-        dropDowns.change(function () {
-            var postData = {
-                groupId: $('#groupId').text(),
-                configItemId: $('#configItem option:selected').attr('id'),
-                docTypeId: $('#docType option:selected').attr('id'),
-                meetingId: $('#meeting option:selected').attr('id'),
-                classificationId: $('#classification option:selected').attr('id')
-            }
-            $.ajax({
-                url: '@Url.Action("GetDocumentsList","MultiLinkDocumentSelection")',
-                type: 'POST',
-                datatype: 'json',
-                data: postData,
-                success:function(returnData) {
-                    $('#LinkDocumentsList').html(returnData);
+    $(function() {
+        if ($('#mlNumber').text() != 0) {
+            var dropDowns = $('#MultiLinksPartial select');
+            dropDowns.change(function() {
+                var postData = {
+                    groupId: $('#groupId').text(),
+                    configItemId: $('#configItem option:selected').attr('id'),
+                    docTypeId: $('#docType option:selected').attr('id'),
+                    meetingId: $('#meeting option:selected').attr('id'),
+                    classificationId: $('#classification option:selected').attr('id')
+                }
+                $.ajax({
+                    url: '@Url.Action("GetDocumentsList","MultiLinkDocumentSelection")',
+                    type: 'POST',
+                    datatype: 'json',
+                    data: postData,
+                    success: function(returnData) {
+                        $('#LinkDocumentsList').html(returnData);
+                    }
+                });
+            });
+
+
+            var options = $('input[name="NewMl"]');
+            options.change(function() {
+                if ($(this).attr('value')==="True") {
+                    alert("badgers!");
                 }
             });
-        });
+            $('.mlNumber').text(@Model.NewMlNumber);
+        }
     });
 </script>
