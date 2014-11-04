@@ -118,10 +118,10 @@ namespace Nato.Cms.App.Web.Models
         public string Street { get; set; }
 
         /// <summary>
-        /// The users house number/name.
+        /// The users house number.
         /// </summary>
         [MaxLength(30)]
-        [DisplayName("House Number / Name")]
+        [DisplayName("House Number")]
         public string HouseNo { get; set; }
 
         /// <summary>

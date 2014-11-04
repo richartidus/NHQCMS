@@ -471,7 +471,7 @@ namespace Nato.Cms.Models.Domain
                     var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
-                        throw new ArgumentException("House Number / Name contains invalid characters.");
+                        throw new ArgumentException("House Number contains invalid characters.");
                     }
                 }
 
