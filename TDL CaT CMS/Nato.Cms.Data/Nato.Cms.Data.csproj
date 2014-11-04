@@ -200,6 +200,10 @@
     <Compile Include="Migrations\201411041537207_AddUserGroupRole.Designer.cs">
       <DependentUpon>201411041537207_AddUserGroupRole.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411041645599_RemoveOldGroupUserLink.cs" />
+    <Compile Include="Migrations\201411041645599_RemoveOldGroupUserLink.Designer.cs">
+      <DependentUpon>201411041645599_RemoveOldGroupUserLink.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
@@ -382,6 +386,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411041537207_AddUserGroupRole.resx">
       <DependentUpon>201411041537207_AddUserGroupRole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411041645599_RemoveOldGroupUserLink.resx">
+      <DependentUpon>201411041645599_RemoveOldGroupUserLink.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

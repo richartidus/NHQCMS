@@ -589,11 +589,6 @@ namespace Nato.Cms.Models.Domain
         public User(int id) : base(id) { }
 
         /// <summary>
-        /// The groups the user belongs to
-        /// </summary>
-        public virtual ICollection<Group> Groups { get; set; }
-
-        /// <summary>
         /// The NATO rank (or title) the user has
         /// </summary>
         public virtual NatoRankTitle NatoRankTitle { get; set; }
