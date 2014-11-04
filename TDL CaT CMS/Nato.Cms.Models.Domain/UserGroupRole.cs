@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The possible roles a user can have in a group.
         /// </summary>
-        enum Roles
+        public enum Roles
         {
             Member,
             Manager,
