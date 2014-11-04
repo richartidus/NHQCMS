@@ -197,13 +197,15 @@ namespace Nato.Cms.App.Web.Controllers
             Meeting meeting = GetCurrentMeeting(group);
             int newRevision = oldRevision.RevisionNumber + 1;
             _originalDocumentId = oldRevision.Id;
+            int? mlId = null;
+
             DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId)
             {
                 RevisionNumber = newRevision,
                 Status = FileStatus.Draft,
                 Name = oldRevision.Name.Substring(0,oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal))+"-R"+newRevision+".docx"
             };
-
+            
             DocumentGenerationViewModel model = new DocumentGenerationViewModel
             {
                 Classification = _repositoryFacade.ClassificationRepository.Get(oldRevision.ClassificationId),
@@ -218,6 +220,19 @@ namespace Nato.Cms.App.Web.Controllers
                 Meeting = oldRevision.Meeting,
                 ConfigNumber =oldRevision.ConfigItemId,
             };
+
+            if (oldRevision.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
+            {
+                var multiDoc =_repositoryFacade.MultiLinkDocumentsRepository.Get().Where(ml => ml.ChangeProp.DocFileId.Equals(_originalDocumentId)).ToList();
+                if (multiDoc.Any())
+                {
+                     mlId= multiDoc.First().MlNumberId;
+                    List<int> docIds =_repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Get().Where(mdl => mdl.MultiDocNumberId.Equals(mlId))
+                            .Select(mdl => mdl.DocFileId).ToList();
+                    model.DocumentLink = _repositoryFacade.DocFileRepository.Get().Where(df => docIds.Contains(df.Id)).ToList();
+                }
+            }
+            
             model.DocNumber = GenerateDocumentNumber(model);
             ActionResult view = Json(Url.Action("Index", "Documents", new { groupId = model.Group.Id }));
             string result = LocalAndSharePointFileManager.Success;
@@ -226,7 +241,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
                 result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 if (result.Equals(LocalAndSharePointFileManager.Success))
-                    SaveDocumentToDatabase(newFile,model.DocumentLink,model.DocRelevancy);
+                    SaveDocumentToDatabase(newFile,model.DocumentLink,model.DocRelevancy,mlId);
             }
             catch (Exception ex)
             {
@@ -290,12 +305,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             if (result.Equals(LocalAndSharePointFileManager.Success))
-                SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy);
+                SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy,model.MlNumber);
                 
             return result;
         }
 
-        private void SaveDocumentToDatabase(DocumentFile file,List<DocumentFile> documentLink,string docRelevancy)
+        private void SaveDocumentToDatabase(DocumentFile file,List<DocumentFile> documentLink,string docRelevancy,int? currentMl)
         {
             _repositoryFacade.DocFileRepository.Save(file);
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
@@ -307,14 +322,24 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (docRelevancy.Equals(DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument)))
                 {
-                    MultiLinkDocuments mld = new MultiLinkDocuments(cp.Id);
-                    _repositoryFacade.MultiLinkDocumentsRepository.Save(mld);
-                    foreach (DocumentFile documentFile in documentLink)
+                    MultiLinkDocuments mld;
+                    if (currentMl != null)
                     {
-                        MultiDocumentsDocumentFileLink mlddf = new MultiDocumentsDocumentFileLink(mld.Id,documentFile.Id);
-                        _repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Save(mlddf);
+                        mld = new MultiLinkDocuments(cp.Id, (int) currentMl);
+                        _repositoryFacade.MultiLinkDocumentsRepository.Save(mld);
                     }
-                    
+                    else
+                    {
+                        int mlNumbers =_repositoryFacade.MultiLinkDocumentsRepository.Get().Select(ml => ml.MlNumberId).Distinct().Count() + 1;
+                        mld = new MultiLinkDocuments(cp.Id, mlNumbers);
+                        _repositoryFacade.MultiLinkDocumentsRepository.Save(mld);
+                        foreach (DocumentFile documentFile in documentLink)
+                        {
+                            MultiDocumentsDocumentFileLink mlddf = new MultiDocumentsDocumentFileLink(mld.MlNumberId,documentFile.Id);
+                            _repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Save(mlddf);
+                        }
+                    }
+
                 }
             }
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id)

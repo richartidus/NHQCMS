@@ -4,8 +4,8 @@ namespace Nato.Cms.Models.Domain
 {
     public class MultiDocumentsDocumentFileLink : DataStoreEntityBase<MultiDocumentsDocumentFileLink, int>
     {
-        [ForeignKey("MultiDoc")]
-        public int MultiDocId { get; private set; }
+        [ForeignKey("MultiDoc"),Column("MlNumberID",Order = 0)]
+        public int MultiDocNumberId { get; private set; }
 
         public int DocFileId { get; private set; }
 
@@ -13,9 +13,9 @@ namespace Nato.Cms.Models.Domain
         {
         }
 
-        public MultiDocumentsDocumentFileLink(int mdId, int dfId, int id = default(int)) : base(id)
+        public MultiDocumentsDocumentFileLink(int mdNumberId, int dfId, int id = default(int)) : base(id)
         {
-            MultiDocId = mdId;
+            MultiDocNumberId = mdNumberId;
             DocFileId = dfId;
         }
 

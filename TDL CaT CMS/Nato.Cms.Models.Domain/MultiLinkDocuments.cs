@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -8,11 +7,15 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("ChangeProp")]
         public int ChangeProposalId { get; private set; }
 
+        [Column("MlNumberId",Order = 0)]
+        public int MlNumberId { get; private set; }
+
         protected MultiLinkDocuments() { }
 
-        public MultiLinkDocuments(int changePropId, int id = default(int)) : base(id)
+        public MultiLinkDocuments(int changePropId,int mlNumber, int id = default(int)) : base(id)
         {
             ChangeProposalId = changePropId;
+            MlNumberId = mlNumber;
         }
 
         public virtual ChangeProposal ChangeProp { get; set; }
