@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Tests
             return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object, mockClassification.Object, mockDnco.Object, mockConfig.Object,
                 mockDocType.Object, mockRelease.Object, mockUser.Object, mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object, mockRevisionHist.Object,
                 mockComment.Object, mockNation.Object, mockService.Object, mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object,mockMultiLinkDocs.Object,
-                mockMultiDocDocFileLink);
+                mockMultiDocDocFileLink.Object);
         }
     }
 }
