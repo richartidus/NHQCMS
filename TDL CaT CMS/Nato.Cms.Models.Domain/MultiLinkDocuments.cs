@@ -16,6 +16,5 @@ namespace Nato.Cms.Models.Domain
         }
 
         public virtual ChangeProposal ChangeProp { get; set; }
-        public virtual ICollection<DocumentFile> DocFiles { get; set; }
     }
 }

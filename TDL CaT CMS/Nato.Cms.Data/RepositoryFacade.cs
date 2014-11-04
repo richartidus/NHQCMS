@@ -24,6 +24,7 @@ namespace Nato.Cms.Data
         public ICommunityRepository CommunityRepository = default(ICommunityRepository);
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
         public IMultiLinkDocumentsRepository MultiLinkDocumentsRepository = default(IMultiLinkDocumentsRepository);
+        public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default (IMultiDocumentsDocumentFileLinkRepository);
 
         public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo,IDocumentFileRepository docFileRepository,
             IClassificationRepository classificationRepository,IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
@@ -31,7 +32,8 @@ namespace Nato.Cms.Data
             IChangeProposalRepository changeProposalRepository,IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
             IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository,INationRepository nationRepository, 
             IServiceRepository serviceRepository,INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
-            IConfigurationItemEditionRepository configurationItemEditionRepository,IMultiLinkDocumentsRepository multiLinkDocumentsRepository)
+            IConfigurationItemEditionRepository configurationItemEditionRepository,IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
+            IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -53,6 +55,7 @@ namespace Nato.Cms.Data
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
             MultiLinkDocumentsRepository = multiLinkDocumentsRepository;
+            MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
         }
     }
 }

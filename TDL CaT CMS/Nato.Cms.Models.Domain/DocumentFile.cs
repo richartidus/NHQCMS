@@ -95,7 +95,5 @@ namespace Nato.Cms.Models.Domain
         public virtual Releasability Releasability { get; set; }
 
         public virtual DocumentType DocType { get; set; }
-
-        public virtual ICollection<MultiLinkDocuments> MultiLinkDocs { get; set; }
     }
 }

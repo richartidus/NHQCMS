@@ -212,6 +212,7 @@
     <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\MovementHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\MovementRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\MultiDocumentsDocumentFileLinkRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\MultiLinkDocumentsRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\RevisionHistoryDependancyResolver.cs" />

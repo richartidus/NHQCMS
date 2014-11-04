@@ -307,8 +307,14 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (docRelevancy.Equals(DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument)))
                 {
-                    MultiLinkDocuments mld = new MultiLinkDocuments(cp.Id) {DocFiles = documentLink};
+                    MultiLinkDocuments mld = new MultiLinkDocuments(cp.Id);
                     _repositoryFacade.MultiLinkDocumentsRepository.Save(mld);
+                    foreach (DocumentFile documentFile in documentLink)
+                    {
+                        MultiDocumentsDocumentFileLink mlddf = new MultiDocumentsDocumentFileLink(mld.Id,documentFile.Id);
+                        _repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Save(mlddf);
+                    }
+                    
                 }
             }
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id)

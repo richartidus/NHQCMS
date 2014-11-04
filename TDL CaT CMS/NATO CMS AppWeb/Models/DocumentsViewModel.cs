@@ -19,5 +19,6 @@ namespace Nato.Cms.App.Web.Models
         public string Title { get; set; }
         public List<RevisionHistoryViewModel> Revisions { get; set; }
         public List<CommentSheetViewModel> CommentSheets { get; set; }
+        public List<DocumentFile> LinkedDocumentFiles { get; set; }
     }
 }

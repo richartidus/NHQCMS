@@ -85,6 +85,28 @@
     </table>
 </div>
 
+@if (Model.LinkedDocumentFiles != null)
+{
+    <div class="row-fluid">
+        <h3>Linked Documents</h3>
+        <table class="table table-bordered">
+            <tr>
+                <th>Document Name</th>
+                <th>Meeting</th>
+                <th>Revision</th>
+            </tr>
+            @foreach (var doc in Model.LinkedDocumentFiles)
+            {
+                <tr>
+                    <td>@Html.ActionLink(doc.Name,"Document",new{docId=doc.Id})</td>
+                    <td>@doc.Meeting.Number</td>
+                    <td>@doc.RevisionNumber</td>
+                </tr>
+            }
+        </table>
+    </div>
+}
+
 @if (Model.DocTypeId == 2)
 {
     <div class="row-fluid">

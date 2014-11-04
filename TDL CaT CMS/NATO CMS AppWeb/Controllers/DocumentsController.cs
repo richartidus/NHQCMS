@@ -62,6 +62,14 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 docView.CommentSheets =_repositoryFacade.CommentSheetRepository.Get().Where(cs => cs.ChangePropId.Equals(changeProposal.Id)).Select(ConvertToCommentSheetViewModel).ToList();
 
+                var multiLinks =_repositoryFacade.MultiLinkDocumentsRepository.Get().Where(mld => mld.ChangeProp.DocFileId.Equals(docId)).ToList();
+                if (multiLinks.Any())
+                {
+                    var linkedDocuments =_repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Get().Where(mddfl => mddfl.MultiDocId.Equals(multiLinks.First().Id)).ToList();
+                    docView.LinkedDocumentFiles= new List<DocumentFile>(linkedDocuments.Count);
+                    linkedDocuments.ForEach(ld=>docView.LinkedDocumentFiles.Add(_repositoryFacade.DocFileRepository.Get(ld.DocFileId)));
+                }
+
             }
             int originalDocId = _repositoryFacade.RevisionHistoryRepository.Get().First(rh => rh.ThisDocumentId.Equals(docFile.Id)).OriginalDocumentId;
             docView.Revisions = _repositoryFacade.RevisionHistoryRepository.Get().Where(rh => rh.OriginalDocumentId.Equals(originalDocId)).Select(ConvertToRevisionViewModel).ToList();

@@ -1,5 +1,6 @@
 namespace Nato.Cms.Data.Migrations
 {
+    using System;
     using System.Data.Entity.Migrations;
     
     public partial class AddMultiLinkDocuments : DbMigration
@@ -18,29 +19,26 @@ namespace Nato.Cms.Data.Migrations
                 .Index(t => t.ChangeProposalId);
             
             CreateTable(
-                "dbo.MultiLinkDocumentsDocumentFiles",
+                "dbo.MultiDocumentsDocumentFileLink",
                 c => new
                     {
-                        MultiLinkDocuments_Id = c.Int(nullable: false),
-                        DocumentFile_Id = c.Int(nullable: false),
+                        Id = c.Int(nullable: false, identity: true),
+                        MultiDocId = c.Int(nullable: false),
+                        DocFileId = c.Int(nullable: false),
                     })
-                .PrimaryKey(t => new { t.MultiLinkDocuments_Id, t.DocumentFile_Id })
-                .ForeignKey("dbo.MultiLinkDocuments", t => t.MultiLinkDocuments_Id, cascadeDelete: true)
-                .ForeignKey("dbo.DocumentFile", t => t.DocumentFile_Id, cascadeDelete: false)
-                .Index(t => t.MultiLinkDocuments_Id)
-                .Index(t => t.DocumentFile_Id);
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.MultiLinkDocuments", t => t.MultiDocId, cascadeDelete: true)
+                .Index(t => t.MultiDocId);
             
         }
         
         public override void Down()
         {
-            DropForeignKey("dbo.MultiLinkDocumentsDocumentFiles", "DocumentFile_Id", "dbo.DocumentFile");
-            DropForeignKey("dbo.MultiLinkDocumentsDocumentFiles", "MultiLinkDocuments_Id", "dbo.MultiLinkDocuments");
+            DropForeignKey("dbo.MultiDocumentsDocumentFileLink", "MultiDocId", "dbo.MultiLinkDocuments");
             DropForeignKey("dbo.MultiLinkDocuments", "ChangeProposalId", "dbo.ChangeProposal");
-            DropIndex("dbo.MultiLinkDocumentsDocumentFiles", new[] { "DocumentFile_Id" });
-            DropIndex("dbo.MultiLinkDocumentsDocumentFiles", new[] { "MultiLinkDocuments_Id" });
+            DropIndex("dbo.MultiDocumentsDocumentFileLink", new[] { "MultiDocId" });
             DropIndex("dbo.MultiLinkDocuments", new[] { "ChangeProposalId" });
-            DropTable("dbo.MultiLinkDocumentsDocumentFiles");
+            DropTable("dbo.MultiDocumentsDocumentFileLink");
             DropTable("dbo.MultiLinkDocuments");
         }
     }
