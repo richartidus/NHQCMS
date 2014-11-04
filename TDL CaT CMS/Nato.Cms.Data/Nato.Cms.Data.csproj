@@ -196,6 +196,10 @@
     <Compile Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.Designer.cs">
       <DependentUpon>201410311646550_RemoveRequiredFromNsnDsn.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411041537207_AddUserGroupRole.cs" />
+    <Compile Include="Migrations\201411041537207_AddUserGroupRole.Designer.cs">
+      <DependentUpon>201411041537207_AddUserGroupRole.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
@@ -206,6 +210,7 @@
     <Compile Include="ModelMapping\MovementHistoryMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
+    <Compile Include="ModelMapping\UserGroupRoleMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
@@ -242,6 +247,7 @@
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
     <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
+    <Compile Include="Repositories\IUserGroupRoleRepository.cs" />
     <Compile Include="Repositories\IUserRepository.cs" />
     <Compile Include="Repositories\IServiceRepository.cs" />
     <Compile Include="Repositories\INatoRankTitleRepository.cs" />
@@ -251,6 +257,7 @@
     <Compile Include="Repositories\MovementRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
+    <Compile Include="Repositories\UserGroupRoleRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
@@ -372,6 +379,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.resx">
       <DependentUpon>201410311646550_RemoveRequiredFromNsnDsn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411041537207_AddUserGroupRole.resx">
+      <DependentUpon>201411041537207_AddUserGroupRole.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents the group that a user belongs to and their role within the group.
     /// </summary>
-    class UserGroupRole : DataStoreEntityBase<UserGroupRole, int>
+    public class UserGroupRole : DataStoreEntityBase<UserGroupRole, int>
     {
         /// <summary>
         /// The possible roles a user can have in a group.
