@@ -10,6 +10,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
+using Nato.Cms.App.Web.Email;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -202,6 +203,24 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var entity = ConvertToDomainModel(model);
                     PrimaryRepository.Save(entity);
+
+                    var selectedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
+
+                    var hodGroupRole = m_repositoryFacade.UserGroupRoleRepository.Get()
+                        .FirstOrDefault(role => role.Group == selectedGroup && role.Role == Cms.Models.Domain.UserGroupRole.Roles.HeadOfDelegation);
+
+                    if (hodGroupRole == null)
+                    {
+                        throw new Exception("Unable to find a Head of Delegation for the selected group.");
+                    }
+
+                    var hodUser = hodGroupRole.User;
+
+                    var hodEmail = EmailHelper.NewMailMessageFromSystem(hodUser.Email);
+                    hodEmail.Subject = String.Format("Group access request from {0} {1}", model.FirstName, model.LastName);
+                    hodEmail.Body = String.Format("A new access request for the group {0} has been submitted by {1} {2}. Log in to the CMS to approve or reject the request.",
+                        selectedGroup.Name, model.FirstName, model.LastName);
+                    EmailHelper.SendMessage(hodEmail);
 
                     TempData["requestAccessSuccess"] = true;
 
