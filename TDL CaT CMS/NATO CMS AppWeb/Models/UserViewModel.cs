@@ -10,6 +10,11 @@ namespace Nato.Cms.App.Web.Models
     public class UserViewModel
     {
         /// <summary>
+        /// The ID of the user in the database.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// The ID of the users group.
         /// </summary>
         [Required]

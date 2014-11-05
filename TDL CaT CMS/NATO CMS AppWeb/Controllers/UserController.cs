@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using System.ServiceModel.Security;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.App.Web.AspNetMembership;
@@ -207,7 +206,8 @@ namespace Nato.Cms.App.Web.Controllers
                     var selectedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
 
                     var hodGroupRole = m_repositoryFacade.UserGroupRoleRepository.Get()
-                        .FirstOrDefault(role => role.Group == selectedGroup && role.Role == Cms.Models.Domain.UserGroupRole.Roles.HeadOfDelegation);
+                        .FirstOrDefault(role =>
+                            Equals(role.Group, selectedGroup) && role.Role == Cms.Models.Domain.UserGroupRole.Roles.HeadOfDelegation);
 
                     if (hodGroupRole == null)
                     {
@@ -253,17 +253,18 @@ namespace Nato.Cms.App.Web.Controllers
 
         protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(UserViewModel model)
         {
-            throw new NotImplementedException();
+            return RedirectToAction("Index");
         }
 
         protected override ActionResult PrepareUpdateView(UserViewModel model)
         {
-            throw new NotImplementedException();
+            model = GetModelWithPopulatedSelectLists(model);
+            return View(model);
         }
 
         protected override User ConvertToDomainModel(UserViewModel viewModel)
         {
-            var user = new User();
+            var user = new User(viewModel.Id);
 
             var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(viewModel.NatoRankTitleId);
             user.NatoRankTitle = rankOrTitle;
@@ -301,7 +302,39 @@ namespace Nato.Cms.App.Web.Controllers
 
         protected override UserViewModel ConvertToViewModel(User entity)
         {
-            throw new NotImplementedException();
+            var viewModel = new UserViewModel
+            {
+                Id = entity.Id,
+
+                NatoRankTitleId = entity.NatoRankTitle.Id,
+
+                FirstName = entity.FirstName,
+                LastName = entity.LastName,
+
+                NationId = entity.Nationality.Id,
+                ServiceId = entity.Service.Id,
+
+                NsnDsn = entity.NsnDsn,
+
+                Organisation = entity.Organisation,
+                Position = entity.Position,
+
+                Email = entity.Email,
+                AdditionalEmail = entity.AdditionalEmail,
+
+                Phone = entity.Phone,
+                Fax = entity.Fax,
+
+                AdditionalAddressInfo = entity.AdditionalAddressInfo,
+                HouseNo = entity.HouseNo,
+                Street = entity.Street,
+                City = entity.City,
+                State = entity.State,
+                ZipCode = entity.ZipCode,
+                Country = entity.Country
+            };
+
+            return viewModel;
         }
 
         /// <summary>
