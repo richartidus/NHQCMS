@@ -69,6 +69,9 @@ namespace Nato.Cms.App.Web.Controllers
                         .Where(mddfl => mddfl.MultiDoc.MlNumberId.Equals(multiLinks.First().MlNumberId)).ToList();
                     docView.LinkedDocumentFiles= new List<DocumentFile>(linkedDocuments.Count);
                     linkedDocuments.ForEach(ld=>docView.LinkedDocumentFiles.Add(_repositoryFacade.DocFileRepository.Get(ld.DocFileId)));
+
+                    docView.MlDocumentFiles = _repositoryFacade.MultiLinkDocumentsRepository.Get().Where(mld => mld.MlNumberId.Equals(multiLinks.First().MlNumberId))
+                        .Select(mld => mld.ChangeProp.DocFile).ToList();
                 }
 
             }
