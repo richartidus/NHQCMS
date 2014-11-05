@@ -2,14 +2,15 @@ using System;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Security;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.AspNetMembership;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
-using Nato.Cms.App.Web.Email;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -213,14 +214,12 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         throw new Exception("Unable to find a Head of Delegation for the selected group.");
                     }
-
                     var hodUser = hodGroupRole.User;
 
-                    var hodEmail = EmailHelper.NewMailMessageFromSystem(hodUser.Email);
-                    hodEmail.Subject = String.Format("Group access request from {0} {1}", model.FirstName, model.LastName);
-                    hodEmail.Body = String.Format("A new access request for the group {0} has been submitted by {1} {2}. Log in to the CMS to approve or reject the request.",
-                        selectedGroup.Name, model.FirstName, model.LastName);
-                    EmailHelper.SendMessage(hodEmail);
+                    NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                        hodUser,
+                        String.Format("A new access request for the group {0} has been submitted by {1} {2}.", selectedGroup.Name, model.FirstName, model.LastName),
+                        "User", "Pending");
 
                     TempData["requestAccessSuccess"] = true;
 

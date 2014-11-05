@@ -165,17 +165,19 @@
     <Compile Include="Controllers\MeetingController.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Controllers\NationController.cs" />
+    <Compile Include="Controllers\NotificationController.cs" />
     <Compile Include="Controllers\ServiceController.cs" />
     <Compile Include="Controllers\NatoRankTitleController.cs" />
     <Compile Include="Controllers\NavBarController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Controllers\StandardMvcControllerBase.cs" />
     <Compile Include="Controllers\UserController.cs" />
-    <Compile Include="Email\EmailHelper.cs" />
+    <Compile Include="Helpers\EmailHelper.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="AspNetMembership\UserHelper.cs" />
+    <Compile Include="Helpers\NotificationHelper.cs" />
     <Compile Include="Models\CommentSheetViewModel.cs" />
     <Compile Include="Models\LogInViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
@@ -221,6 +223,7 @@
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\UserGroupRoleRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NotificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\UserRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\IProfileService.cs" />
@@ -408,6 +411,7 @@
     <Content Include="Views\Documents\Document.cshtml" />
     <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
     <Content Include="Views\User\Update.cshtml" />
+    <Content Include="Views\Notification\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

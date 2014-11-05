@@ -1,0 +1,21 @@
+@model System.Collections.Generic.IEnumerable<Nato.Cms.Models.Domain.Notification>
+
+@{
+    ViewBag.Title = "Notifications";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <table class="table">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Message)</th>
+        </tr>
+
+        @foreach (var notification in Model)
+        {
+            <tr>
+                <td>@Html.ActionLink(notification.Message, notification.Action, notification.Controller)</td>
+            </tr>
+        }
+    </table>
+</div>

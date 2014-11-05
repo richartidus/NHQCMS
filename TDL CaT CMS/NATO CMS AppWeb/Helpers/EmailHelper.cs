@@ -1,10 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net.Mail;
-using System.Web;
 
-namespace Nato.Cms.App.Web.Email
+namespace Nato.Cms.App.Web.Helpers
 {
     /// <summary>
     /// Static functions for working with emails.
