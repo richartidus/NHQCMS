@@ -95,5 +95,47 @@ namespace Nato.Cms.App.Web.Controllers
 
             return PartialView("../DocumentGeneration/_LinkedDocumentsListView", new LinkDocumentsListModel { Files = model.DocumentLink });
         }
+
+        [HttpPost]
+        public PartialViewResult GetMlNumberList(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId)
+        {
+            var linkNumbers = _repositoryFacade.MultiLinkDocumentsRepository.Get().Where(ml => ml.ChangeProp.DocFile.Meeting.GroupId.Equals(groupId)).GroupBy(ml=>ml.MlNumberId).Select(grp=>grp.First());
+            IEnumerable<MultiLinkDocuments> tempfiles;
+            if (docTypeId != null)
+            {
+                tempfiles = linkNumbers.Where(f=>f.ChangeProp.DocFile.DocTypeId.Equals(docTypeId));
+                linkNumbers = tempfiles;
+            }
+            if (configItemId != null)
+            {
+                tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.ConfigItemId.Equals(configItemId));
+                linkNumbers = tempfiles;
+            }
+            if (meetingId != null)
+            {
+                tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.MeetingId.Equals(meetingId));
+                linkNumbers = tempfiles;
+            }
+            if (classificationId != null)
+            {
+                tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.ClassificationId.Equals(classificationId));
+                linkNumbers = tempfiles;
+            }
+
+
+            var docs = linkNumbers.Select(ConvertToListModel);
+
+            return PartialView("../DocumentGeneration/_LinkNumbersListPartial", docs);
+        }
+
+        private LinkNumbersViewModel ConvertToListModel(MultiLinkDocuments doc)
+        {
+            LinkNumbersViewModel model = new LinkNumbersViewModel
+            {
+                MlNumber=doc.MlNumberId,
+                FirstDocName=doc.ChangeProp.DocFile.Name,
+            };
+            return model;
+        }
     }
 }

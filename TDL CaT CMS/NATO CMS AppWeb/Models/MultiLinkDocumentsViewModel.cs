@@ -17,4 +17,10 @@ namespace Nato.Cms.App.Web.Models
     {
         public List<DocumentFile> Files { get; set; }
     }
+
+    public class LinkNumbersViewModel
+    {
+        public int MlNumber { get; set; }
+        public string FirstDocName { get; set; }
+    }
 }

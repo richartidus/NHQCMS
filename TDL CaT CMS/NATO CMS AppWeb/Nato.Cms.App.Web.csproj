@@ -402,6 +402,8 @@
     <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkedDocumentsListView.cshtml" />
+    <Content Include="Views\DocumentGeneration\_SelectionDropDownsPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_LinkNumbersListPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
@@ -428,6 +430,9 @@
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Views\DocumentGeneration\_SelectionDropDownsPartial.cshtml</ApplicationManifest>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
