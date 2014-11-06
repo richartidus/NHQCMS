@@ -3,14 +3,14 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Data.Repositories
 {
     /// <summary>
-    /// Repository for the UserGroupRole model
+    /// Repository for the Account model
     /// </summary>
-    public class UserGroupRoleRepository : EntityFrameworkRepositoryBase<UserGroupRole, int>, IUserGroupRoleRepository
+    public class AccountRepository : EntityFrameworkRepositoryBase<Account, int>, IAccountRepository
     {
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="dbContext">Name of the connection string in the config file</param>
-        public UserGroupRoleRepository(CmsDbContext dbContext) : base(dbContext) { }
+        public AccountRepository(CmsDbContext dbContext) : base(dbContext) { }
     }
 }

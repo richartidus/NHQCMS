@@ -215,9 +215,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var selectedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
 
-                    var hodGroupRole = m_repositoryFacade.UserGroupRoleRepository.Get()
+                    var hodGroupRole = m_repositoryFacade.AccountRepository.Get()
                         .FirstOrDefault(role =>
-                            Equals(role.Group, selectedGroup) && role.Role == Cms.Models.Domain.UserGroupRole.Roles.HeadOfDelegation);
+                            Equals(role.Group, selectedGroup) && role.Role == Cms.Models.Domain.Account.Roles.HeadOfDelegation);
 
                     if (hodGroupRole == null)
                     {

@@ -6,16 +6,16 @@ using System.Data.Entity.ModelConfiguration;
 namespace Nato.Cms.Data.ModelMapping
 {
     /// <summary>
-    /// Responsible for containing mapping information between UserGroupRole entity type and database
+    /// Responsible for containing mapping information between Account entity type and database
     /// </summary>
-    class UserGroupRoleMap : EntityTypeConfiguration<UserGroupRole>
+    class AccountMap : EntityTypeConfiguration<Account>
     {
-        public UserGroupRoleMap()
+        public AccountMap()
         {
-            ToTable("UserGroupRole");
-            HasKey(ugr => ugr.Id);
+            ToTable("Account");
+            HasKey(account => account.Id);
 
-            Property(ugr => ugr.Role)
+            Property(account => account.Role)
                 .IsRequired();
         }
     }

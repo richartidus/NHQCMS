@@ -27,12 +27,12 @@ namespace Nato.Cms.App.Web.Tests
             var mockNato = new Mock<INatoRankTitleRepository>();
             var mockCommunity = new Mock<ICommunityRepository>();
             var mockConfigItemEdition = new Mock<IConfigurationItemEditionRepository>();
-            var mockUserGroupRole = new Mock<IUserGroupRoleRepository>();
+            var mockAccount = new Mock<IAccountRepository>();
             var mockNotification = new Mock<INotificationRepository>();
 
             return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object, mockClassification.Object, mockDnco.Object, mockConfig.Object,
                 mockDocType.Object, mockRelease.Object, mockUser.Object, mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object, mockRevisionHist.Object,
-                mockComment.Object, mockNation.Object, mockService.Object, mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object, mockUserGroupRole.Object, mockNotification.Object);
+                mockComment.Object, mockNation.Object, mockService.Object, mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object, mockAccount.Object, mockNotification.Object);
         }
     }
 }

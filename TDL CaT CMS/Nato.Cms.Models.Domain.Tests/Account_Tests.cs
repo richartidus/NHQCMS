@@ -4,10 +4,10 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Nato.Cms.Models.Domain.Tests
 {
     /// <summary>
-    /// Tests for the UserGroupRole domain object.
+    /// Tests for the Account domain object.
     /// </summary>
     [TestClass]
-    public class UserGroupRole_Tests
+    public class Account_Tests
     {
         /// <summary>
         /// Make sure the User property can be correctly set.
@@ -17,12 +17,12 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var testUser = new User { FirstName = "Test", LastName = "User" };
 
-            var userGroupRole = new UserGroupRole();
+            var account = new Account();
 
-            userGroupRole.User = testUser;
+            account.User = testUser;
 
-            Assert.AreEqual(testUser.FirstName, userGroupRole.User.FirstName);
-            Assert.AreEqual(testUser.LastName, userGroupRole.User.LastName);
+            Assert.AreEqual(testUser.FirstName, account.User.FirstName);
+            Assert.AreEqual(testUser.LastName, account.User.LastName);
         }
 
         /// <summary>
@@ -33,11 +33,11 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var testGroup = new Group("TestGroup");
 
-            var userGroupRole = new UserGroupRole();
+            var account = new Account();
 
-            userGroupRole.Group = testGroup;
+            account.Group = testGroup;
 
-            Assert.AreEqual(testGroup.Name, userGroupRole.Group.Name);
+            Assert.AreEqual(testGroup.Name, account.Group.Name);
         }
 
         /// <summary>
@@ -46,12 +46,12 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SetRole_Test()
         {
-            var userGroupRole = new UserGroupRole();
-            var role = UserGroupRole.Roles.Member;
+            var account = new Account();
+            var role = Account.Roles.Member;
 
-            userGroupRole.Role = role;
+            account.Role = role;
 
-            Assert.AreEqual(role, userGroupRole.Role);
+            Assert.AreEqual(role, account.Role);
         }
     }
 }
