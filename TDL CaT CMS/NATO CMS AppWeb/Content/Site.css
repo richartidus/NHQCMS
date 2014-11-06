@@ -52,6 +52,19 @@ textarea {
 }
 /* /// End request access styles /// */
 
+/* /// Notification styles /// */
+.notification-table td {
+    vertical-align: middle !important;
+}
+
+.notification-table a {
+    height: 100%;
+    width: 100%;
+    display: block;
+    text-decoration: none;
+}
+/* /// End notification styles /// */
+
 /* styles for validation helpers */
 .field-validation-error {
     color: #b94a48;

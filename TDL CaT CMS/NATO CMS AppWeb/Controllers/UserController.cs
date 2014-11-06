@@ -190,6 +190,15 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Gets a list of pending users that the currently logged in user can accept/deny.
+        /// </summary>
+        /// <returns>View containing list of users.</returns>
+        public ActionResult Pending()
+        {
+            return View("Pending");
+        }
+
         [AllowAnonymous]
         [HttpPost]
         public ActionResult RequestAccess(UserViewModel model)

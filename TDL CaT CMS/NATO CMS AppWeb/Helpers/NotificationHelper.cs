@@ -1,3 +1,7 @@
+using System.Net;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Routing;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
@@ -12,6 +16,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Creates a new notification.
         /// </summary>
+        /// <param name="repository">The repository to store the notification in.</param>
         /// <param name="user">The user the notification will appear for.</param>
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
@@ -33,15 +38,26 @@ namespace Nato.Cms.App.Web.Helpers
 
             if (sendEmail)
             {
-                SendNotificationEmail(user.Email, message);
+                SendNotificationEmail(notification);
             }
         }
 
-        private static void SendNotificationEmail(string recipient, string message)
+        /// <summary>
+        /// Sends an email about a notification to the user the notification is for.
+        /// </summary>
+        /// <param name="notification">The notification to email.</param>
+        private static void SendNotificationEmail(Notification notification)
         {
-            var email = EmailHelper.NewMailMessageFromSystem(recipient);
+            var urlHelper = new UrlHelper(HttpContext.Current.Request.RequestContext);
+            var absoluteUrl = urlHelper.Action("Open", "Notification", new { id = notification.Id }, "https");
+
+            var email = EmailHelper.NewMailMessageFromSystem(notification.User.Email);
             email.Subject = "New CMS Notification";
-            email.Body = message;
+            email.Body = notification.Message
+                         + Environment.NewLine + Environment.NewLine
+                         + "Use the following link to open this notification in the CMS:  "
+                         + absoluteUrl;
+
             EmailHelper.SendMessage(email);
         }
     }
