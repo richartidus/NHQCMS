@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using DocumentFormat.OpenXml.Office2010.Excel;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -14,58 +12,43 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regular expression to validate for Alpha-Num-Spec
         /// </summary>
-        public const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
+        private const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
 
         /// <summary>
         /// Regular expression to validate for Alpha-Space
         /// </summary>
-        public const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
+        private const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
 
         /// <summary>
         /// Regular expression to validate for Alpha-Spec
         /// </summary>
-        public const string VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s\-]+$";
+        private const string VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s\-]+$";
 
         /// <summary>
         /// Regular expression to validate for Num-Spec
         /// </summary>
-        public const string VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[0-9\s\-]+$";
+        private const string VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[0-9\s\-]+$";
 
         /// <summary>
         /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
         /// </summary>
-        public const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
+        private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
 
         /// <summary>
         /// Regular expression for international phone numbers, using format from:
         /// https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9781449327453/ch04s03.html
         /// </summary>
-        public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
+        private const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
 
         /// <summary>
         /// Regular expression for removing whitespace.
         /// </summary>
-        public const string REMOVE_WHITESPACE_REGULAR_EXPRESSION = @"\s+";
-
-        /// <summary>
-        /// Possible account statuses
-        /// </summary>
-        public enum AccountStatus
-        {
-            None,
-            Activated,
-            Deactivated
-        };
+        private const string REMOVE_WHITESPACE_REGULAR_EXPRESSION = @"\s+";
 
         /// <summary>
         /// Member variable for <see cref="AspNetMembershipId"/> property
         /// </summary>
-        private Guid m_AspNetMembershipId = new Guid();
-
-        /// <summary>
-        /// Member variable for <see cref="Status"/> property
-        /// </summary>
-        private AccountStatus m_Status = AccountStatus.None;
+        private Guid m_AspNetMembershipId;
 
         /// <summary>
         /// Member variable for <see cref="LastName"/> property
@@ -154,14 +137,6 @@ namespace Nato.Cms.Models.Domain
         {
             get { return m_AspNetMembershipId; }
             set { m_AspNetMembershipId = value; }
-        }
-
-        /// <summary>
-        /// The status of the users account.
-        /// </summary>
-        public AccountStatus Status {
-            get { return m_Status; }
-            set { m_Status = value; } 
         }
 
         /// <summary>

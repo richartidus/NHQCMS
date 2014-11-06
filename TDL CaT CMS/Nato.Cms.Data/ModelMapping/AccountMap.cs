@@ -17,6 +17,9 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(account => account.Role)
                 .IsRequired();
+
+            Property(account => account.Status)
+                .IsRequired();
         }
     }
 }
