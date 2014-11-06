@@ -65,6 +65,14 @@ textarea {
 }
 /* /// End notification styles /// */
 
+/* Scrollable drop-down menu for long menus */
+/* See: http://stackoverflow.com/questions/19227496/scrollable-menu-with-bootstrap-3-menu-expanding-its-container-when-it-should-n */
+.scrollable-menu {
+    height: auto;
+    max-height: 600px;
+    overflow-x: hidden;
+}
+
 /* styles for validation helpers */
 .field-validation-error {
     color: #b94a48;

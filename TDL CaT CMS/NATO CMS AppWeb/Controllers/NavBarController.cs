@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var navBarModel = new NavBarModel
                 {
-                    Groups = groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name }),
+                    Groups = groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name }).OrderBy(x => x.Name),
                     UnreadNotifications = _repositoryFacade.NotificationRepository.Get().Where(x => x.User.Email == userEmail && x.Read == false).OrderByDescending(x => x.Time)
                 };
 

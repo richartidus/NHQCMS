@@ -1,4 +1,4 @@
-@model System.Collections.Generic.IEnumerable<Nato.Cms.Models.Domain.Notification>
+@model IEnumerable<Nato.Cms.Models.Domain.Notification>
 
 @{
     ViewBag.Title = "Notifications";
@@ -17,7 +17,9 @@
         @if (!Model.Any())
         {
             <tr><td colspan="3" style="text-align: center;">No notifications.</td></tr>
-        } else {
+        }
+        else 
+        {
             foreach (var notification in Model)
              {
                  <tr>
