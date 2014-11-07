@@ -107,14 +107,14 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Update(CommunityViewModel model)
         {
-            ActionResult returnView = View(model);
+            var community = ConvertToEntity(model);
+
+            ActionResult returnView = View(community);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var community = ConvertToEntity(model);
-
                     _repositoryFacade.CommunityRepository.Save(community);
                     returnView = RedirectToAction("Index");
                 }

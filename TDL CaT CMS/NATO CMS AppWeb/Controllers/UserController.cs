@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -54,7 +55,6 @@ namespace Nato.Cms.App.Web.Controllers
             var users = PrimaryRepository.Get();
             return View("Index", users);
         }
-
 
         public ActionResult New()
         {
@@ -143,6 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Log on form on error, redirect otherwise</returns>
         [AllowAnonymous]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult LogIn(LogInViewModel model, string returnUrl)
         {
             if (ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
@@ -199,21 +200,34 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Pending");
         }
 
+        /// <summary>
+        /// Processes a request access form.
+        /// </summary>
+        /// <param name="model">View model to process.</param>
+        /// <returns>Redirect to index on success with TempData. Reload RequestAccess view on failure.</returns>
         [AllowAnonymous]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult RequestAccess(UserViewModel model)
         {
             ActionResult view;
 
             if (ModelState.IsValid)
             {
-
                 try
                 {
                     var entity = ConvertToDomainModel(model);
                     PrimaryRepository.Save(entity);
 
                     var selectedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
+
+                    var groupAccount = new Account
+                    {
+                        User = entity,
+                        Group = selectedGroup,
+                        Role = Account.Roles.User
+                    };
+                    m_repositoryFacade.AccountRepository.Save(groupAccount);
 
                     var hodGroupRole = m_repositoryFacade.AccountRepository.Get()
                         .FirstOrDefault(role =>
@@ -231,7 +245,6 @@ namespace Nato.Cms.App.Web.Controllers
                         "User", "Pending");
 
                     TempData["requestAccessSuccess"] = true;
-
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
@@ -248,28 +261,114 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// Runs on successful New action. Redirect user to Index.
+        /// </summary>
+        /// <param name="model">The model to use to generate any views.</param>
+        /// <returns>Redirect to index.</returns>
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
         {
             return RedirectToAction("Index");
         }
 
+        /// <summary>
+        /// Runs before returning the New view. Populates the select lists with DB data.
+        /// </summary>
+        /// <param name="model">The view model to populate the view with.</param>
+        /// <returns>View of the New page.</returns>
         protected override ActionResult PrepareNewView(UserViewModel model)
         {
             model = GetModelWithPopulatedSelectLists(model);
             return View(model);
         }
 
+        /// <summary>
+        /// Runs on successful Update action. Redirect user to Index.
+        /// </summary>
+        /// <param name="model">The model to use to generate any views.</param>
+        /// <returns>Redirect to index.</returns>
         protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(UserViewModel model)
         {
             return RedirectToAction("Index");
         }
 
+        /// <summary>
+        /// Runs before returning the Update view. Populates select lists with DB data.
+        /// </summary>
+        /// <param name="model">The view model that should be used to generate the view.</param>
+        /// <returns>View of the update page.</returns>
         protected override ActionResult PrepareUpdateView(UserViewModel model)
         {
             model = GetModelWithPopulatedSelectLists(model);
             return View(model);
         }
 
+        /// <summary>
+        /// Shows the details of the passed user.
+        /// </summary>
+        /// <param name="id">Database ID of the user to get the details for.</param>
+        /// <returns>View containing the users details.</returns>
+        [HttpGet]
+        public ActionResult Details(int id)
+        {
+            ActionResult result;
+
+            var user = m_repositoryFacade.UserRepository.Get(id);
+
+            if (user == null)
+            {
+                result = HttpNotFound();
+            }
+            else
+            {
+                result = View("Details", ConvertToDetailsViewModel(user));
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Converts a User entity object from the database to a UserDetailsViewModel.
+        /// </summary>
+        /// <param name="entity">The user entity from the database.</param>
+        /// <returns>UserDetailsViewModel from passed entity.</returns>
+        private UserDetailsViewModel ConvertToDetailsViewModel(User entity)
+        {
+            var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity)).ToList();
+
+            var detailsViewModel = new UserDetailsViewModel
+            {
+                Id = entity.Id,
+                NatoRankTitle = entity.NatoRankTitle.Name,
+                LastName = entity.LastName,
+                FirstName = entity.FirstName,
+                NsnDsn = entity.NsnDsn,
+                Organisation = entity.Organisation,
+                Position = entity.Position,
+                Email = entity.Email,
+                AdditionalEmail = entity.AdditionalEmail,
+                Phone = entity.Phone,
+                Fax = entity.Fax,
+                Nationality = entity.Nationality.Name,
+                Service = entity.Service.Name,
+                AdditionalAddressInfo = entity.AdditionalAddressInfo,
+                HouseNo = entity.HouseNo,
+                Street = entity.Street,
+                City = entity.City,
+                State = entity.State,
+                ZipCode = entity.ZipCode,
+                Country = entity.Country,
+                GroupAccounts = groupAccounts
+            };
+
+            return detailsViewModel;
+        }
+
+        /// <summary>
+        /// Convert a UserViewModel to a User entity for database interactions.
+        /// </summary>
+        /// <param name="viewModel">The view model to convert to a domain model.</param>
+        /// <returns>Domain model of the passed UserViewModel.</returns>
         protected override User ConvertToDomainModel(UserViewModel viewModel)
         {
             var user = new User(viewModel.Id);
@@ -308,6 +407,11 @@ namespace Nato.Cms.App.Web.Controllers
             return user;
         }
 
+        /// <summary>
+        /// Converts a User entity from the DB to a UserViewModel object.
+        /// </summary>
+        /// <param name="entity">The user entity from the DB to convert.</param>
+        /// <returns>View model of the User entity.</returns>
         protected override UserViewModel ConvertToViewModel(User entity)
         {
             var viewModel = new UserViewModel

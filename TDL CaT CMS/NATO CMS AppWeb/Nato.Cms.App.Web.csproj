@@ -201,6 +201,7 @@
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\UserDetailsViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
     <Compile Include="Ninject\ChangeProposalRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
@@ -413,6 +414,7 @@
     <Content Include="Views\User\Update.cshtml" />
     <Content Include="Views\Notification\Index.cshtml" />
     <Content Include="Views\User\Pending.cshtml" />
+    <Content Include="Views\User\Details.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
