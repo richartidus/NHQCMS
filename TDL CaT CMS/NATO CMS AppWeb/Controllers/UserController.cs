@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Dynamic;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Security;
@@ -11,6 +14,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Ninject.Planning.Targets;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -148,6 +152,18 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
             {
+                var membershipUser = Membership.GetUser(model.UserName);
+                if (!UserExistsInCmsDb(membershipUser.Email))
+                {
+                    ModelState.AddModelError("", "The provided credentials exists in SharePoint but do not exist in the CMS database.");
+                    return View(model);
+                }
+                if (!UserHasCmsAccount(membershipUser.Email))
+                {
+                    ModelState.AddModelError("", "The provided credentials has no active group accounts.");
+                    return View(model);
+                }
+
                 var spAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password);
                 Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, spAuthCookie);
 
@@ -166,16 +182,44 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Checks to see if a user exists in the CMS database.
+        /// </summary>
+        /// <param name="email">The email address of the user to look for.</param>
+        /// <returns>True if user exists, false otherwise</returns>
+        private bool UserExistsInCmsDb(string email)
+        {
+            const int ONE_USER = 1;
+            return m_repositoryFacade.UserRepository.Get().Count(user => user.Email == email) == ONE_USER;
+        }
+
+        /// <summary>
+        /// Checks to make sure the passed email has at least one active group account.
+        /// </summary>
+        /// <param name="email">The email address to look for.</param>
+        /// <returns>True if the user has at least one active account, false otherwise.</returns>
+        private bool UserHasCmsAccount(string email)
+        {
+            const int ONE_ACCOUNT = 1;
+
+            var targetUser = m_repositoryFacade.UserRepository.Get().First(user => user.Email == email);
+            var userAccountCount = m_repositoryFacade.AccountRepository.Get()
+                    .Count(account => account.Status == Account.AccountStatus.Activated && Equals(account.User, targetUser));
+
+            return userAccountCount >= ONE_ACCOUNT;
+        }
+
+        /// <summary>
         /// Log a user off
         /// </summary>
         /// <returns>Redirect to log on page.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult LogOut()
         {
             FormsAuthentication.SignOut();
             Session.Clear();
 
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("LogIn", "User");
         }
 
         /// <summary>
@@ -192,12 +236,91 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a list of pending users that the currently logged in user can accept/deny.
+        /// Gets a list of pending group accounts that the currently logged in user can accept/deny.
         /// </summary>
-        /// <returns>View containing list of users.</returns>
+        /// <returns>View containing list of pending accounts.</returns>
         public ActionResult Pending()
         {
-            return View("Pending");
+            var groupsWithHoDRole =
+                m_repositoryFacade.AccountRepository.Get()
+                    .Where(
+                        account =>
+                            account.Role == Account.Roles.HeadOfDelegation &&
+                            account.User.Email == Membership.GetUser().Email)
+                    .Select(account => account.Group);
+            var pendingHoDAccounts =
+                m_repositoryFacade.AccountRepository.Get().Where(account => groupsWithHoDRole.Contains(account.Group) && account.ApprovedByHoD == false);
+
+            var groupsWithManagerRole =
+                m_repositoryFacade.AccountRepository.Get()
+                    .Where(
+                        account =>
+                            account.Role == Account.Roles.Manager &&
+                            account.User.Email == Membership.GetUser().Email)
+                    .Select(account => account.Group);
+            var pendingManagerAccounts =
+                m_repositoryFacade.AccountRepository.Get().Where(account => groupsWithManagerRole.Contains(account.Group) && account.ApprovedByManager == false);
+
+            var model = new PendingAccountsViewModel(pendingHoDAccounts.ToList(), pendingManagerAccounts.ToList());
+            return View("Pending", model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Pending(PendingAccountActionViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var targetAccount = m_repositoryFacade.AccountRepository.Get(model.AccountId);
+
+                var activeUsersRoleInGroup = m_repositoryFacade.AccountRepository.Get()
+                    .FirstOrDefault(account => account.User.Email == Membership.GetUser().Email && Equals(account.Group, targetAccount.Group)).Role;
+
+                if (activeUsersRoleInGroup == Account.Roles.HeadOfDelegation && targetAccount.ApprovedByHoD == false &&
+                    model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                {
+                    TempData["ApprovalSuccess"] = true;
+                    targetAccount.ApprovedByHoD = true;
+                    m_repositoryFacade.AccountRepository.Save(targetAccount);
+
+                    var groupManagers =
+                        m_repositoryFacade.AccountRepository.Get()
+                            .Where(account => Equals(account.Group, targetAccount.Group) && account.Role == Account.Roles.Manager);
+                    foreach (var manager in groupManagers)
+                    {
+                        NotificationHelper.CreateNotification(
+                            m_repositoryFacade.NotificationRepository, manager.User,
+                            String.Format("The Head of Delegation for the group {0} has approved {1} {2} for access.",
+                                targetAccount.Group.Name, targetAccount.User.FirstName, targetAccount.User.LastName),
+                            "User", "Pending");
+                    }
+                }
+                else if (activeUsersRoleInGroup == Account.Roles.Manager && targetAccount.ApprovedByManager == false &&
+                         model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                {
+                    targetAccount.ApprovedByManager = true;
+                    targetAccount.Status = Account.AccountStatus.Activated;
+                    
+                    var userHelper = new UserHelper(m_membershipService, m_profileService,
+                        m_repositoryFacade.UserRepository);
+                    userHelper.CreateMembershipUser(
+                        userHelper.GetUniqueUsername(targetAccount.User.LastName, targetAccount.User.FirstName),
+                        "B0rw3ll!", targetAccount.User);
+                    m_repositoryFacade.AccountRepository.Save(targetAccount);
+
+                    TempData["ApprovalSuccess"] = true;
+                }
+                else
+                {
+                    //TODO: Find out what to do for reject actions (i.e. delete account? mark as rejected?)
+                }
+
+                result = RedirectToAction("Pending", "User");
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -231,7 +354,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var hodGroupRole = m_repositoryFacade.AccountRepository.Get()
                         .FirstOrDefault(role =>
-                            Equals(role.Group, selectedGroup) && role.Role == Cms.Models.Domain.Account.Roles.HeadOfDelegation);
+                            Equals(role.Group, selectedGroup) && role.Role == Account.Roles.HeadOfDelegation);
 
                     if (hodGroupRole == null)
                     {

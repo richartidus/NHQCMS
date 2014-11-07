@@ -196,6 +196,8 @@
     <Compile Include="Models\MovementHistoryViewModel.cs" />
     <Compile Include="Models\MovementsViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
+    <Compile Include="Models\PendingAccountsViewModel.cs" />
+    <Compile Include="Models\PendingAccountActionViewModel.cs" />
     <Compile Include="Models\RevisionHistoryViewModel.cs" />
     <Compile Include="Models\ServiceViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
