@@ -20,6 +20,7 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasColumnAnnotation("Index",
                     new IndexAnnotation(new IndexAttribute("unique_Abbreviation") {IsUnique = true}))
                 .HasMaxLength(3);
+            Property(dt => dt.FileTypeId).IsRequired();
         }
     }
 }

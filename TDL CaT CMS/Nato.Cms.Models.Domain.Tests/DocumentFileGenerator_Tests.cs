@@ -12,8 +12,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             const string location = @"C:\Development";
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" };
-            DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP");
-            DocumentFile file = new DocumentFile(1,1,1,1,1){RevisionNumber = 1,Name="testDoc.docx",DocType = docType};
+            DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP",1);
+            DocumentFile file = new DocumentFile(1,1,1,1,1,1){RevisionNumber = 1,Name="testDoc.docx",DocType = docType};
             
 
             
