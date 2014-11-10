@@ -11,36 +11,32 @@ namespace Nato.Cms.Data.Migrations
                 "dbo.MultiLinkDocuments",
                 c => new
                     {
-                        MlNumberId = c.Int(nullable: false),
                         Id = c.Int(nullable: false, identity: true),
                         ChangeProposalId = c.Int(nullable: false),
+                        MlNumberId = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.ChangeProposal", t => t.ChangeProposalId, cascadeDelete: true)
-                .Index(t => t.MlNumberId, name: "Ml_Number")
-                .Index(t => t.ChangeProposalId);
+                .Index(t => t.ChangeProposalId)
+                .Index(t => t.MlNumberId, name: "Ml_Number");
             
             CreateTable(
                 "dbo.MultiDocumentsDocumentFileLink",
                 c => new
                     {
-                        MlNumberID = c.Int(nullable: false),
                         Id = c.Int(nullable: false, identity: true),
+                        MlNumberId = c.Int(nullable: false),
                         DocFileId = c.Int(nullable: false),
                     })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.MultiLinkDocuments", t => t.MlNumberID, cascadeDelete: true)
-                .Index(t => t.MlNumberID);
+                .PrimaryKey(t => t.Id);
             
         }
         
         public override void Down()
         {
-            DropForeignKey("dbo.MultiDocumentsDocumentFileLink", "MlNumberID", "dbo.MultiLinkDocuments");
             DropForeignKey("dbo.MultiLinkDocuments", "ChangeProposalId", "dbo.ChangeProposal");
-            DropIndex("dbo.MultiDocumentsDocumentFileLink", new[] { "MlNumberID" });
-            DropIndex("dbo.MultiLinkDocuments", new[] { "ChangeProposalId" });
             DropIndex("dbo.MultiLinkDocuments", "Ml_Number");
+            DropIndex("dbo.MultiLinkDocuments", new[] { "ChangeProposalId" });
             DropTable("dbo.MultiDocumentsDocumentFileLink");
             DropTable("dbo.MultiLinkDocuments");
         }

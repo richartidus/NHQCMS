@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             List<Meeting> meetings = _repositoryFacade.MeetingRepository.Get(group).ToList();
 
-            if (!meetings.Any())
+            if (!meetings.Any() || !meetings.Where(m=>(DateTime.Compare(m.End,DateTime.UtcNow)>=0)).Any())
             {
                 string error = string.Format("No Meetings Available for group {0}", group.Name);
                 if (Session["error"] != null)
@@ -230,7 +230,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (multiDoc.Any())
                 {
                      mlId= multiDoc.First().MlNumberId;
-                    List<int> docIds =_repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Get().Where(mdl => mdl.MultiDocNumberId.Equals(mlId))
+                    List<int> docIds =_repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Get().Where(mdl => mdl.MlNumberId.Equals(mlId))
                             .Select(mdl => mdl.DocFileId).ToList();
                     model.DocumentLink = _repositoryFacade.DocFileRepository.Get().Where(df => docIds.Contains(df.Id)).ToList();
                 }
@@ -336,13 +336,15 @@ namespace Nato.Cms.App.Web.Controllers
                         int mlNumbers =_repositoryFacade.MultiLinkDocumentsRepository.Get().Select(ml => ml.MlNumberId).Distinct().Count() + 1;
                         mld = new MultiLinkDocuments(cp.Id, mlNumbers);
                         _repositoryFacade.MultiLinkDocumentsRepository.Save(mld);
+                    }
+                    if (documentLink != null)
+                    {
                         foreach (DocumentFile documentFile in documentLink)
                         {
-                            MultiDocumentsDocumentFileLink mlddf = new MultiDocumentsDocumentFileLink(mld.MlNumberId,documentFile.Id);
+                            MultiDocumentsDocumentFileLink mlddf = new MultiDocumentsDocumentFileLink(mld.MlNumberId, documentFile.Id);
                             _repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Save(mlddf);
                         }
                     }
-
                 }
             }
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id)

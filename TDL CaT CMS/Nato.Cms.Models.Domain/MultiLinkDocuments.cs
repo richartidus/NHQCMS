@@ -7,7 +7,6 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("ChangeProp")]
         public int ChangeProposalId { get; private set; }
 
-        [Column("MlNumberId",Order = 0)]
         public int MlNumberId { get; private set; }
 
         protected MultiLinkDocuments() { }

@@ -9,7 +9,7 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("MultiDocumentsDocumentFileLink");
             HasKey(mlddf => mlddf.Id);
-            Property(mlddf => mlddf.MultiDocNumberId).IsRequired();
+            Property(mlddf => mlddf.MlNumberId).IsRequired();
             Property(mlddf => mlddf.DocFileId).IsRequired();
         }
     }
