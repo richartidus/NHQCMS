@@ -7,7 +7,6 @@ namespace Nato.Cms.App.Web.Services
     /// </summary>
     public interface IProfileService
     {
-        UserProfile GetUserProfile();
         UserProfile GetUserProfile(string userName);
     }
 }

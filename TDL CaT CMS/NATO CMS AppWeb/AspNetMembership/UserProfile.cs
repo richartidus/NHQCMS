@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.AspNetMembership
         }
 
         /// <summary>
-        /// URL of the users website
+        /// URL of the users website.
         /// </summary>
         [SettingsAllowAnonymous(false)]
         public string HomeUrl
@@ -87,27 +87,6 @@ namespace Nato.Cms.App.Web.AspNetMembership
         public static UserProfile GetUserProfile(string username)
         {
             return Create(username) as UserProfile;
-        }
-
-        /// <summary>
-        /// Gets the user profile for the currently logged in user.
-        /// </summary>
-        /// <returns>UserProfile for the current user, or null on failure.</returns>
-        public static UserProfile GetUserProfile()
-        {
-            UserProfile returnVal;
-            var currentUser = Membership.GetUser();
-
-            if (currentUser != null)
-            {
-                returnVal = Create(currentUser.UserName) as UserProfile;
-            }
-            else
-            {
-                returnVal = null;
-            }
-
-            return returnVal;
         }
     }
 }

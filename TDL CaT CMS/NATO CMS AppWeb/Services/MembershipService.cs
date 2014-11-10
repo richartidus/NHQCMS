@@ -8,10 +8,19 @@ namespace Nato.Cms.App.Web.Services
     public class MembershipService : IMembershipService
     {
         /// <summary>
+        /// Gets the currently logged in ASP.NET Membership user.
+        /// </summary>
+        /// <returns>MembershipUser if user is logged in, null otherwise.</returns>
+        public MembershipUser GetUser()
+        {
+            return Membership.GetUser();
+        }
+
+        /// <summary>
         /// Gets a user from the ASP.NET Membership database.
         /// </summary>
         /// <param name="userName">The username of the user to get.</param>
-        /// <returns>MembershipUser is user is found, null otherwise.</returns>
+        /// <returns>MembershipUser if user is found, null otherwise.</returns>
         public MembershipUser GetUser(string userName)
         {
             return Membership.GetUser(userName);

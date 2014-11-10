@@ -8,15 +8,6 @@ namespace Nato.Cms.App.Web.Services
     public class ProfileService : IProfileService
     {
         /// <summary>
-        /// Gets the user profile for the currently logged in user.
-        /// </summary>
-        /// <returns>UserProfile of the user, or null on failure.</returns>
-        public UserProfile GetUserProfile()
-        {
-            return UserProfile.GetUserProfile();
-        }
-
-        /// <summary>
         /// Gets the user profile for the passed username.
         /// </summary>
         /// <param name="userName">The username of the profile to get.</param>
