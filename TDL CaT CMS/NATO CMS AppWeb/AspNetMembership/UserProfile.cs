@@ -7,7 +7,7 @@ namespace Nato.Cms.App.Web.AspNetMembership
     /// <summary>
     /// Represents a users profile in ASP.NET Membership.
     /// </summary>
-    public class UserProfile : ProfileBase
+    public class UserProfile : ProfileBase, IUserProfile
     {
         /// <summary>
         /// The first name of the user.

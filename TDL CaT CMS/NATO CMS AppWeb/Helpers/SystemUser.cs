@@ -15,17 +15,8 @@ namespace Nato.Cms.App.Web.Helpers
     [Serializable]
     public class UserNotLoggedInException : Exception
     {
-        public UserNotLoggedInException()
-        {
-        }
-
         public UserNotLoggedInException(string message)
             : base(message)
-        {
-        }
-
-        public UserNotLoggedInException(string message, Exception inner)
-            : base(message, inner)
         {
         }
 
@@ -33,31 +24,6 @@ namespace Nato.Cms.App.Web.Helpers
             SerializationInfo info,
             StreamingContext context)
             : base(info, context)
-        {
-        }
-    }
-
-    /// <summary>
-    /// Exception thrown if a required MembershipUser or User model is null.
-    /// </summary>
-    [Serializable]
-    public class NullUserException : Exception
-    {
-        public NullUserException()
-        {
-        }
-
-        public NullUserException(string message) : base(message)
-        {
-        }
-
-        public NullUserException(string message, Exception inner) : base(message, inner)
-        {
-        }
-
-        protected NullUserException(
-            SerializationInfo info,
-            StreamingContext context) : base(info, context)
         {
         }
     }
@@ -75,39 +41,17 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// The users ASP.NET profile (used by SharePoint/Extranet; Primarily used for storing user information).
         /// </summary>
-        private UserProfile m_profile;
+        private readonly IUserProfile m_profile;
 
         /// <summary>
         /// The users CMS account (used internally by this app; Primarily used for holding information that cannot be stored in ASP.NET).
         /// </summary>
-        private User m_cmsUser;
+        private readonly User m_cmsUser;
 
         /// <summary>
         /// User repository to work with CMS User model data.
         /// </summary>
-        private IUserRepository m_userRepository;
-
-        /// <summary>
-        /// The first name of the user.
-        /// </summary>
-        public string FirstName
-        {
-            get
-            {
-                //If ASP.NET profile and CMS model are different, sync them.
-                if (!string.Equals(m_cmsUser.FirstName, m_profile.FirstName))
-                {
-                    SyncProfiles();
-                }
-
-                return m_cmsUser.FirstName;
-            }
-            set
-            {
-                m_cmsUser.FirstName = value;
-                m_profile.FirstName = value;
-            }
-        }
+        private readonly IUserRepository m_userRepository;
 
         /// <summary>
         /// The last name of the user.
@@ -116,12 +60,6 @@ namespace Nato.Cms.App.Web.Helpers
         {
             get
             {
-                //If ASP.NET profile and CMS model are different, sync them.
-                if (!string.Equals(m_cmsUser.LastName, m_profile.LastName))
-                {
-                    SyncProfiles();
-                }
-
                 return m_cmsUser.LastName;
             }
             set
@@ -132,18 +70,28 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
+        /// The first name of the user.
+        /// </summary>
+        public string FirstName
+        {
+            get
+            {
+                return m_cmsUser.FirstName;
+            }
+            set
+            {
+                m_cmsUser.FirstName = value;
+                m_profile.FirstName = value;
+            }
+        }
+
+        /// <summary>
         /// The organisation the user belongs to.
         /// </summary>
         public string Organisation
         {
             get
             {
-                //If ASP.NET profile and CMS model are different, sync them.
-                if (!string.Equals(m_cmsUser.Organisation, m_profile.CompanyName))
-                {
-                    SyncProfiles();
-                }
-
                 return m_cmsUser.Organisation;
             }
             set
@@ -160,12 +108,6 @@ namespace Nato.Cms.App.Web.Helpers
         {
             get
             {
-                //If ASP.NET profile and CMS model are different, sync them.
-                if (!string.Equals(m_cmsUser.Position, m_profile.JobTitle))
-                {
-                    SyncProfiles();
-                }
-
                 return m_cmsUser.Position;
             }
             set
@@ -182,12 +124,6 @@ namespace Nato.Cms.App.Web.Helpers
         {
             get
             {
-                //If ASP.NET profile and CMS model are different, sync them.
-                if (!string.Equals(m_cmsUser.Phone, m_profile.PhoneNumber))
-                {
-                    SyncProfiles();
-                }
-
                 return m_cmsUser.Phone;
             }
             set
@@ -204,12 +140,27 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="profile">The ASP.NET profile to use for the user.</param>
         /// <param name="cmsUser">The internal CMS account to use for the user.</param>
         /// <param name="userRepository">The user repository to use to save CMS User models.</param>
-        public SystemUser(MembershipUser membershipUser, UserProfile profile, User cmsUser, IUserRepository userRepository)
+        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser, IUserRepository userRepository)
         {
             m_membershipUser = membershipUser;
             m_profile = profile;
             m_cmsUser = cmsUser;
             m_userRepository = userRepository;
+
+            if (MultipleProfilesCheck() && !CheckProfilesInSync())
+            {
+                SyncProfiles();
+            }
+        }
+
+        /// <summary>
+        /// Checks to see if this user has multiple profiles (e.g. a CMS and ASP.NET profile).
+        /// </summary>
+        /// <returns>True if user has multiple profiles, false otherwise.</returns>
+        private bool MultipleProfilesCheck()
+        {
+            var multipleProfiles = m_cmsUser != null && m_profile != null;
+            return multipleProfiles;
         }
 
         /// <summary>
@@ -222,24 +173,32 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
+        /// Checks to see if profile data is in sync or not.
+        /// </summary>
+        private bool CheckProfilesInSync()
+        {
+            var areSynced = true;
+
+            foreach (var keys in GetPropertyKeys())
+            {
+                var cmsValue = GetPropertyValue(m_cmsUser, keys.CmsKey);
+                var profileValue = GetPropertyValue(m_profile, keys.ProfileKey);
+
+                if (!string.Equals(cmsValue, profileValue))
+                {
+                    areSynced = false;
+                }
+            }
+
+            return areSynced;
+        }
+
+        /// <summary>
         /// Sync the ASP.NET Profile and the CMS model to have the same data. The CMS data takes priority unless it is null.
         /// </summary>
         private void SyncProfiles()
         {
-            if (m_membershipUser == null || m_cmsUser == null)
-            {
-                throw new NullUserException("Profiles cannot be synced unless the user exists in both SharePoint and the CMS.");
-            }
-
-            var propertyKeys = new[]
-            {
-                new {CmsKey = "FirstName",    ProfileKey = "FirstName"},
-                new {CmsKey = "LastName",     ProfileKey = "LastName"},
-                new {CmsKey = "Organisation", ProfileKey = "CompanyName"},
-                new {CmsKey = "Position",     ProfileKey = "JobTitle"},
-                new {CmsKey = "Phone",        ProfileKey = "PhoneNumber"}
-            };
-            foreach (var keys in propertyKeys)
+            foreach (var keys in GetPropertyKeys())
             {
                 SyncProperty(keys.CmsKey, keys.ProfileKey);
             }
@@ -257,7 +216,7 @@ namespace Nato.Cms.App.Web.Helpers
             var cmsValue = GetPropertyValue(m_cmsUser, propertyCmsName);
             var profileValue = GetPropertyValue(m_profile, propertyProfileName);
 
-            var valueToSync = cmsValue ?? profileValue;
+            var valueToSync = string.IsNullOrEmpty((string) cmsValue) ? profileValue : cmsValue;
 
             SetPropertyValue(m_cmsUser, propertyCmsName, valueToSync);
             SetPropertyValue(m_profile, propertyProfileName, valueToSync);
@@ -356,6 +315,24 @@ namespace Nato.Cms.App.Web.Helpers
             }
 
             return currentUser;
+        }
+
+        /// <summary>
+        /// Gets an object containing the property names of each properties in the different profiles.
+        /// </summary>
+        /// <returns>Object of objects containing CMS key and Profile key of each property.</returns>
+        private static dynamic GetPropertyKeys()
+        {
+            var propertyKeys = new[]
+            {
+                new {CmsKey = "FirstName",    ProfileKey = "FirstName"},
+                new {CmsKey = "LastName",     ProfileKey = "LastName"},
+                new {CmsKey = "Organisation", ProfileKey = "CompanyName"},
+                new {CmsKey = "Position",     ProfileKey = "JobTitle"},
+                new {CmsKey = "Phone",        ProfileKey = "PhoneNumber"}
+            };
+
+            return propertyKeys;
         }
     }
 }
