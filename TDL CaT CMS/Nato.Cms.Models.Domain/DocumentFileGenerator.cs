@@ -7,6 +7,8 @@ using PdfSharp.Pdf;
 using PdfSharp.Drawing;
 using System.Text;
 using System;
+using OpenXmlPowerTools;
+using System.Xml.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -14,15 +16,15 @@ namespace Nato.Cms.Models.Domain
     {
         private const string TemplatesPath = "{0}/templates/{1}_template.dotx";
 
-        public static bool CreateNewDocument(DocumentFile docFile,Dictionary<string,string> metaTags,DocumentType docType,string location)
+        public static bool CreateNewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
         {
             byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
 
-            using (MemoryStream stream=new MemoryStream())
+            using (MemoryStream stream = new MemoryStream())
             {
-                stream.Write(byteArray,0,byteArray.Length);
+                stream.Write(byteArray, 0, byteArray.Length);
 
-                using (WordprocessingDocument doc = WordprocessingDocument.Open(stream,true))
+                using (WordprocessingDocument doc = WordprocessingDocument.Open(stream, true))
                 {
                     doc.ChangeDocumentType(WordprocessingDocumentType.Document);
                     foreach (string tag in docType.ParagraphTags)
@@ -53,7 +55,7 @@ namespace Nato.Cms.Models.Domain
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
-                File.WriteAllBytes(string.Format("{0}/{1}",location,docFile.Name),stream.ToArray());
+                File.WriteAllBytes(string.Format("{0}/{1}", location, docFile.Name), stream.ToArray());
             }
 
             return File.Exists(string.Format("{0}/{1}", location, docFile.Name));
@@ -61,70 +63,24 @@ namespace Nato.Cms.Models.Domain
 
         public static bool ConvertToPdf(string location, DocumentFile docFile)
         {
-            string path=string.Format("{0}/{1}", location, docFile.Name);
-            string pdfName = docFile.Name.Replace(docFile.DocType.FileType.FileExtension, ".pdf");
-            using (WordprocessingDocument doc = WordprocessingDocument.Open(path,true))
+            string path = string.Format("{0}/{1}", location, docFile.Name);
+            string pdfName = string.Format("{0}/{1}", location, docFile.Name.Replace(docFile.DocType.FileType.FileExtension, ".pdf"));
+            byte[] byteArray = File.ReadAllBytes(path);
+            using (MemoryStream memoryStream = new MemoryStream())
             {
-                using (PdfDocument pdf = new PdfDocument())
+                memoryStream.Write(byteArray, 0, byteArray.Length);
+                using (WordprocessingDocument doc = WordprocessingDocument.Open(memoryStream, true))
                 {
-                    PdfPage page = pdf.AddPage();
-                    XGraphics graph = XGraphics.FromPdfPage(page);
-                    OpenXmlElement element = doc.MainDocumentPart.Document.Body;
-                    
-                    int yPoint = 40;
-                    foreach (OpenXmlElement piece in element.Elements())
-                    {
-                        graph.DrawString(GetPlainText(piece), new XFont("Verdana", 14), XBrushes.Black, new XRect(20,yPoint,page.Width.Point, 40), XStringFormats.TopLeft);
-                        yPoint += 40;
-                    }
-
-                    pdf.Save(string.Format("{0}/{1}", location, pdfName));
-                }
-            }
-            return File.Exists(string.Format("{0}/{1}", location, pdfName));
-        }
-
-        /// <summary>
-        ///  Read Plain Text in all XmlElements of word document
-        ///  code obtained from https://code.msdn.microsoft.com/office/CSOpenXmlGetPlainText-554918c3
-        /// </summary>
-        /// <param name="element">XmlElement in document</param>
-        /// <returns>Plain Text in XmlElement</returns>
-        private static string GetPlainText(OpenXmlElement element)
-        {
-            StringBuilder PlainTextInWord = new StringBuilder();
-            foreach (OpenXmlElement section in element.Elements())
-            {
-                switch (section.LocalName)
-                {
-                    // Text
-                    case "t":
-                        PlainTextInWord.Append(section.InnerText);
-                        break;
-
-                    case "cr":                          // Carriage return
-                    case "br":                          // Page break
-                        PlainTextInWord.Append(Environment.NewLine);
-                        break;
-
-                    // Tab
-                    case "tab":
-                        PlainTextInWord.Append("\t");
-                        break;
-
-                    // Paragraph
-                    case "p":
-                        PlainTextInWord.Append(GetPlainText(section));
-                        PlainTextInWord.AppendLine(Environment.NewLine);
-                        break;
-
-                    default:
-                        PlainTextInWord.Append(GetPlainText(section));
-                        break;
+                    HtmlConverterSettings settings = new HtmlConverterSettings();
+                    XElement html = HtmlConverter.ConvertToHtml(doc, settings);
+                    File.WriteAllText(pdfName.Replace("pdf", "html"), html.ToStringNewLineOnAttributes());
                 }
             }
 
-            return PlainTextInWord.ToString();
+            NReco.PdfGenerator.HtmlToPdfConverter converter = new NReco.PdfGenerator.HtmlToPdfConverter();
+            byteArray= converter.GeneratePdfFromFile(pdfName.Replace("pdf", "html"), null);
+            File.WriteAllBytes(pdfName, byteArray);
+            return File.Exists(pdfName);
         }
     }
 }
