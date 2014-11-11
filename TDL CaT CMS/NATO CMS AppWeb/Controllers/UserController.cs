@@ -1,20 +1,16 @@
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Dynamic;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Security;
-using Microsoft.SharePoint.Client;
-using Nato.Cms.App.Web.AspNetMembership;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
+using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using Ninject.Planning.Targets;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -58,68 +54,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var users = PrimaryRepository.Get();
             return View("Index", users);
-        }
-
-        public ActionResult New()
-        {
-            return View("New", GetModelWithPopulatedSelectLists(new UserViewModel()));
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public override ActionResult New(UserViewModel model)
-        {
-            ActionResult view;
-
-            if (ModelState.IsValid)
-            {
-
-                try
-                {
-                    var entity = ConvertToDomainModel(model);
-
-                    var user = new UserHelper(m_membershipService, m_profileService, m_repositoryFacade.UserRepository);
-                    user.CreateUser(entity);
-
-                    //var spHelper = new SharePointHelper((Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-                    //var context = spHelper.GetContext();
-                    
-                    //var spUser = context.Web.EnsureUser(userName);
-                    //context.Load(spUser);
-                    //context.ExecuteQuery();
-                    //spUser.IsSiteAdmin = true;
-                    //spUser.Update();
-
-                    //var groupCollection = context.Web.SiteGroups;
-                    //context.Load(groupCollection);
-                    //context.ExecuteQuery();
-
-                    //var group = groupCollection.First(grp => grp.Title == "Development Site Members");
-                    //context.Load(group);
-                    //context.ExecuteQuery();
-
-                    //var usrs = group.Users;
-                    //context.Load(usrs);
-                    //context.ExecuteQuery();
-
-                    //var oSur = usrs.AddUser(spUser);
-                    //context.Load(oSur);
-                    //context.ExecuteQuery();
-
-                    view = PrepareNewActionSuccessRedirect(model);
-                }
-                catch (Exception ex)
-                {
-                    view = PrepareNewView(model);
-                    ModelState.AddModelError("", ex.Message);
-                }
-            }
-            else
-            {
-                view = PrepareNewView(model);
-            }
-
-            return view;
         }
 
         /// <summary>
@@ -172,7 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     return Redirect(returnUrl);
                 }
-
+                
                 return RedirectToAction("Index", "Home");
             }
 

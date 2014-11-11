@@ -3,8 +3,8 @@ using System.Linq;
 using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.AspNetMembership;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 

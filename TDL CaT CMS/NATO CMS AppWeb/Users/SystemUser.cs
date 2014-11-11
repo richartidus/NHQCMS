@@ -2,12 +2,12 @@ using System;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Web.Security;
-using Nato.Cms.App.Web.AspNetMembership;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Helpers
+namespace Nato.Cms.App.Web.Users
 {
     /// <summary>
     /// Exception thrown if a request is made that requiers a user to be logged in to ASP.NET membership.

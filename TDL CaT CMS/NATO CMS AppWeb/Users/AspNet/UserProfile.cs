@@ -1,8 +1,7 @@
 using System;
 using System.Web.Profile;
-using System.Web.Security;
 
-namespace Nato.Cms.App.Web.AspNetMembership
+namespace Nato.Cms.App.Web.Users.AspNet
 {
     /// <summary>
     /// Represents a users profile in ASP.NET Membership.
@@ -89,4 +88,4 @@ namespace Nato.Cms.App.Web.AspNetMembership
             return Create(username) as UserProfile;
         }
     }
-}
+} 

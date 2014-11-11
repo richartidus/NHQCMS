@@ -1,4 +1,4 @@
-using Nato.Cms.App.Web.AspNetMembership;
+using Nato.Cms.App.Web.Users.AspNet;
 
 namespace Nato.Cms.App.Web.Services
 {
