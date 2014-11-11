@@ -71,6 +71,18 @@ namespace Nato.Cms.Models.Domain
                 memoryStream.Write(byteArray, 0, byteArray.Length);
                 using (WordprocessingDocument doc = WordprocessingDocument.Open(memoryStream, true))
                 {
+                    Body body = doc.MainDocumentPart.Document.Body;
+                    var first = body.ChildElements.First<Paragraph>();
+                    foreach (var part in doc.MainDocumentPart.HeaderParts)
+                    {
+                        foreach (var innerPart in part.Header)
+                        {
+                            Paragraph para = body.InsertBefore(new Paragraph(), first);
+                            Run run = para.AppendChild(new Run());
+                            run.AppendChild(new Text(innerPart.InnerText));
+                        }
+                    }
+                    doc.MainDocumentPart.Document.Save();
                     HtmlConverterSettings settings = new HtmlConverterSettings();
                     XElement html = HtmlConverter.ConvertToHtml(doc, settings);
                     File.WriteAllText(pdfName.Replace("pdf", "html"), html.ToStringNewLineOnAttributes());
