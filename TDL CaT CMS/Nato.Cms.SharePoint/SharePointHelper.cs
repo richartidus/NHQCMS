@@ -60,14 +60,30 @@ namespace Nato.Cms.SharePoint
             return context;
         }
 
-
-        public string GetUser()
+        /// <summary>
+        /// Gets the current users username.
+        /// </summary>
+        /// <returns>The current SharePoint users username.</returns>
+        public string GetUserId()
         {
             var context = GetContext();
             context.Load(context.Web.CurrentUser);
             context.ExecuteQuery();
             return context.Web.CurrentUser.UserId.NameId;
         }
+
+        /// <summary>
+        /// Gets the current users email address.
+        /// </summary>
+        /// <returns>The current SharePoint users email address.</returns>
+        public string GetUserEmail()
+        {
+            var context = GetContext();
+            context.Load(context.Web.CurrentUser);
+            context.ExecuteQuery();
+            return context.Web.CurrentUser.Email;
+        }
+
         /// <summary>
         /// Gets the FedAuth cookie for the SharePoint context.
         /// </summary>
