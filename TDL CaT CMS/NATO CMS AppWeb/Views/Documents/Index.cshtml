@@ -6,6 +6,11 @@
 }
 
 <h3>@ViewBag.Title</h3>
+<div class="row-fluid" id="filters">
+    @{
+        Html.RenderPartial("_SelectionDropDownsPartial",new MultiLinkDocumentsViewModel());
+    }
+</div>
 <div class="row-fluid">
     <table class="table">
         <tr>
@@ -131,5 +136,23 @@
             e.preventDefault();
             window.open(filepath);
         };
+
+        var filter = function () {
+            var postData = {
+                groupId: window.location.search.split('=')[1]
+            };
+            
+            $.ajax({
+                url: '@Url.Action("PopulateFilters")',
+                type: 'POST',
+                datatype:'json',
+                data: postData,
+                success: function(returnData){
+                    $('#filters').html(returnData);
+                },
+            });
+        };
+
+        filter();
     });
 </script>

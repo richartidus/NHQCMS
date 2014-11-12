@@ -14,7 +14,7 @@
     <div id="MlNumberLink" style="display:none;">
         <h3>Select Existing ML Number:</h3>
         @{
-            Html.RenderPartial("../DocumentGeneration/_SelectionDropDownsPartial", Model);
+            Html.RenderPartial("_SelectionDropDownsPartial", Model);
         }
     </div>
     <div id="MlNumberLinkList">
@@ -27,7 +27,7 @@
     <div class="hidden" id="groupId"></div>
     <h3>Select Reference Documents:</h3>
     @{
-        Html.RenderPartial("../DocumentGeneration/_SelectionDropDownsPartial", Model);
+        Html.RenderPartial("_SelectionDropDownsPartial", Model);
     }
 </div>
 <div class="row-fluid" id="LinkDocumentsList">

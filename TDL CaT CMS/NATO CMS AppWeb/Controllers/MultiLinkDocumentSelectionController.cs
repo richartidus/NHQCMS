@@ -4,6 +4,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -22,28 +23,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult GetDocumentsList(int? docTypeId, int? configItemId, int? meetingId,int? classificationId,int groupId)
         {
-            var files = _repositoryFacade.DocFileRepository.Get().Where(f=>f.Meeting.GroupId.Equals(groupId));
-            IEnumerable<DocumentFile> tempfiles;
-            if (docTypeId != null)
-            {
-                tempfiles = files.Where(f => f.DocTypeId.Equals(docTypeId));
-                files = tempfiles;
-            }
-            if (configItemId != null)
-            {
-                tempfiles = files.Where(f => f.ConfigItemId.Equals(configItemId));
-                files = tempfiles;
-            }
-            if (meetingId != null)
-            {
-                tempfiles = files.Where(f => f.MeetingId.Equals(meetingId));
-                files = tempfiles;
-            }
-            if (classificationId != null)
-            {
-                tempfiles = files.Where(f => f.ClassificationId.Equals(classificationId));
-                files = tempfiles;
-            }
+            IEnumerable<DocumentFile> files = _repositoryFacade.DocFileRepository.Get().Where(f=>f.Meeting.GroupId.Equals(groupId));
+            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files);
             LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
 
             return PartialView("../DocumentGeneration/_LinkDocumentsListPartial", model);

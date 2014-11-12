@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -171,6 +172,27 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.DocFileRepository.Get(docId).Meeting.Group.Name, file.FileName,(Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             
             return RedirectToAction("CheckedOutDocument",new {documentId=docId,upload="upload Complete"});
+        }
+
+        [HttpPost]
+        public ActionResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId)
+        {
+            IEnumerable<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId.Equals(groupId));
+            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs);
+            return View("Index", docs.Select(ConvertToViewModel));
+        }
+
+        [HttpPost]
+        public PartialViewResult PopulateFilters(int groupId)
+        {
+            MultiLinkDocumentsViewModel model = new MultiLinkDocumentsViewModel
+            {
+                DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
+                Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
+                Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).ToList(),
+                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList()
+            };
+            return PartialView("_SelectionDropDownsPartial",model);
         }
 
         private DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
