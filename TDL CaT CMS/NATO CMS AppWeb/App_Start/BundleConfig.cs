@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web
             bundles.Add(new StyleBundle("~/Content/intltelinput").Include(
                        "~/Content/intlTelInput/css/intlTelInput.css"));
 
-            bundles.Add(new ScriptBundle("~/bundles/formatter.js").Include(
+            bundles.Add(new ScriptBundle("~/bundles/formatter").Include(
                 "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
         }
     }
