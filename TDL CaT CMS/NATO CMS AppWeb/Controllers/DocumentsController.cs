@@ -175,11 +175,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        public ActionResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId)
+        public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId)
         {
             IEnumerable<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId.Equals(groupId));
             docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs);
-            return View("Index", docs.Select(ConvertToViewModel));
+            return PartialView("DisplayTemplates/_DocumentsDisplaytablePartial", docs.Select(ConvertToViewModel));
         }
 
         [HttpPost]
