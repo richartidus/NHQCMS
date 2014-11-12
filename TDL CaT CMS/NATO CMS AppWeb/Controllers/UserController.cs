@@ -271,43 +271,52 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                using (var transaction = m_repositoryFacade.UserRepository.BeginTransaction())
                 {
-                    var entity = ConvertToDomainModel(model);
-                    PrimaryRepository.Save(entity);
-
-                    var selectedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
-
-                    var groupAccount = new Account
+                    try
                     {
-                        User = entity,
-                        Group = selectedGroup,
-                        Role = Account.Roles.User
-                    };
-                    m_repositoryFacade.AccountRepository.Save(groupAccount);
 
-                    var hodGroupRole = m_repositoryFacade.AccountRepository.Get()
-                        .FirstOrDefault(role =>
-                            Equals(role.Group, selectedGroup) && role.Role == Account.Roles.HeadOfDelegation);
+                        var entity = ConvertToDomainModel(model);
 
-                    if (hodGroupRole == null)
-                    {
-                        throw new Exception("Unable to find a Head of Delegation for the selected group.");
+                        m_repositoryFacade.UserRepository.Save(entity);
+
+                        var selectedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
+
+                        var groupAccount = new Account
+                        {
+                            User = entity,
+                            Group = selectedGroup,
+                            Role = Account.Roles.User
+                        };
+                        m_repositoryFacade.AccountRepository.Save(groupAccount);
+
+                        var hodGroupRole = m_repositoryFacade.AccountRepository.Get()
+                            .FirstOrDefault(role =>
+                                Equals(role.Group, selectedGroup) && role.Role == Account.Roles.HeadOfDelegation);
+
+                        if (hodGroupRole == null)
+                        {
+                            throw new Exception("Unable to find a Head of Delegation for the selected group.");
+                        }
+                        var hodUser = hodGroupRole.User;
+
+                        NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                            hodUser,
+                            String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
+                                selectedGroup.Name, model.FirstName, model.LastName),
+                            "User", "Pending");
+
+                        transaction.Commit();
+                        TempData["requestAccessSuccess"] = true;
+                        view = PrepareNewActionSuccessRedirect(model);
                     }
-                    var hodUser = hodGroupRole.User;
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
 
-                    NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                        hodUser,
-                        String.Format("A new access request for the group {0} has been submitted by {1} {2}.", selectedGroup.Name, model.FirstName, model.LastName),
-                        "User", "Pending");
-
-                    TempData["requestAccessSuccess"] = true;
-                    view = PrepareNewActionSuccessRedirect(model);
-                }
-                catch (Exception ex)
-                {
-                    view = PrepareNewView(model);
-                    ModelState.AddModelError("", ex.Message);
+                        view = PrepareNewView(model);
+                        ModelState.AddModelError("", ex.Message);
+                    }
                 }
             }
             else

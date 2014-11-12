@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -28,6 +29,15 @@ namespace Nato.Cms.Data
         protected EntityFrameworkRepositoryBase(CmsDbContext dbContext)
         {
             this.m_DbContext = dbContext;
+        }
+
+        /// <summary>
+        /// Begins a new transaction on the database and returns the transactions context.
+        /// </summary>
+        /// <returns>Context for working with the transaction.</returns>
+        public DbContextTransaction BeginTransaction()
+        {
+            return m_DbContext.Database.BeginTransaction();
         }
 
         /// <summary>
