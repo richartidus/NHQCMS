@@ -178,28 +178,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing list of pending accounts.</returns>
         public ActionResult Pending()
         {
-            var groupsWithHoDRole =
-                m_repositoryFacade.AccountRepository.Get()
-                    .Where(
-                        account =>
-                            account.Role == Account.Roles.HeadOfDelegation &&
-                            account.User.Email == Membership.GetUser().Email)
-                    .Select(account => account.Group);
-            var pendingHoDAccounts =
-                m_repositoryFacade.AccountRepository.Get().Where(account => groupsWithHoDRole.Contains(account.Group) && account.ApprovedByHoD == false);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade);
 
-            var groupsWithManagerRole =
-                m_repositoryFacade.AccountRepository.Get()
-                    .Where(
-                        account =>
-                            account.Role == Account.Roles.Manager &&
-                            account.User.Email == Membership.GetUser().Email)
-                    .Select(account => account.Group);
-            var pendingManagerAccounts =
-                m_repositoryFacade.AccountRepository.Get().Where(account => groupsWithManagerRole.Contains(account.Group) && account.ApprovedByManager == false);
+            var groupsWithHoDRole = currentUser.GetGroupsWithRole(Account.Roles.HeadOfDelegation);
+            var pendingHoDAccounts = GetAccountsInGroupWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingHoDApproval);
 
-            var model = new PendingAccountsViewModel(pendingHoDAccounts.ToList(), pendingManagerAccounts.ToList());
+            var groupsWithManagerRole = currentUser.GetGroupsWithRole(Account.Roles.Manager);
+            var pendingManagerAccounts = GetAccountsInGroupWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
+
+            var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts);
             return View("Pending", model);
+        }
+
+        /// <summary>
+        /// Gets a list of accounts in a group with the passed status.
+        /// </summary>
+        /// <param name="group">The groups the accounts should match.</param>
+        /// <param name="status">The status the accounts have.</param>
+        /// <returns>List of accounts matching passed parameters.</returns>
+        private List<Account> GetAccountsInGroupWithStatus(IEnumerable<Group> group, Account.AccountStatus status)
+        {
+            var accounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                group.Contains(account.Group)
+                && account.Status == status);
+
+            return accounts.ToList();
         }
 
         [HttpPost]
@@ -366,7 +369,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade.UserRepository);
+                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade);
                 userList.Add(systemUser);
             }
 
