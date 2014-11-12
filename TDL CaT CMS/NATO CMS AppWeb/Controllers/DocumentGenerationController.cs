@@ -222,6 +222,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .Select(dnco => dnco.OrderList).First(),
                 Meeting = oldRevision.Meeting,
                 ConfigNumber =oldRevision.ConfigItemId,
+                DocRelevancy = DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.SingleDocument)
             };
 
             if (oldRevision.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
@@ -229,6 +230,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var multiDoc =_repositoryFacade.MultiLinkDocumentsRepository.Get().Where(ml => ml.ChangeProp.DocFileId.Equals(_originalDocumentId)).ToList();
                 if (multiDoc.Any())
                 {
+                    model.DocRelevancy = DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument);
                      mlId= multiDoc.First().MlNumberId;
                     List<int> docIds =_repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Get().Where(mdl => mdl.MlNumberId.Equals(mlId))
                             .Select(mdl => mdl.DocFileId).ToList();

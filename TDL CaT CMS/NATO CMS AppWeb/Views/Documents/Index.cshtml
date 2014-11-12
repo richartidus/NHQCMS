@@ -124,7 +124,6 @@
                     meetingId: $('#filters .meeting option:selected').attr('id'),
                     classificationId: $('#filters .classification option:selected').attr('id')
                 }
-                alert("bob");
                 $.ajax({
                     url: '@Url.Action("FilterDocuments")',
                     type: 'POST',
