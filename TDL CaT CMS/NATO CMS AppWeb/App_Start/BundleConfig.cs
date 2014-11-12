@@ -31,7 +31,8 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new StyleBundle("~/Content/css").Include(
                       "~/Content/bootstrap.css",
-                      "~/Content/site.css"));
+                      "~/Content/site.css",
+                      "~/Content/intlTelInput.css"));
 
             bundles.Add(new StyleBundle("~/Content/jquery-ui").Include(
                        "~/Content/themes/base/datepicker.css",
@@ -39,8 +40,6 @@ namespace Nato.Cms.App.Web
             
             bundles.Add(new ScriptBundle("~/bundles/intltelinput").Include(
                        "~/Scripts/intlTelInput.js"));
-            bundles.Add(new StyleBundle("~/Content/intltelinput").Include(
-                       "~/Content/intlTelInput/css/intlTelInput.css"));
 
             bundles.Add(new ScriptBundle("~/bundles/formatter").Include(
                 "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
