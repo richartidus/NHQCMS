@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Security;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -11,6 +13,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -275,39 +278,48 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
+                        var requestingUserEntity = ConvertToDomainModel(model);
+                        m_repositoryFacade.UserRepository.Save(requestingUserEntity);
 
-                        var entity = ConvertToDomainModel(model);
+                        var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
 
-                        m_repositoryFacade.UserRepository.Save(entity);
+                        var usersToNotify = GetGroupNationHoD(requestedGroup, requestingUserEntity.Nationality);
+                        var requestedAccountStatus = Account.AccountStatus.AwaitingHoDApproval;
 
-                        var selectedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
-
-                        var groupAccount = new Account
+                        if (!usersToNotify.Any())
                         {
-                            User = entity,
-                            Group = selectedGroup,
+                            //The selected nation doesn't have a HoD in this group. Bypass and go straight to managers.
+                            usersToNotify = GetGroupManagers(requestedGroup);
+                            requestedAccountStatus = Account.AccountStatus.AwaitingManagerApproval;
+
+                            if (!usersToNotify.Any())
+                            {
+                                //No HoDs or Managers were found
+                                throw new Exception("No Head of Delegate or Managers were found for the selected group and nationality.");
+                            }
+                        }
+                        
+                        var requestedAccount = new Account
+                        {
+                            User = requestingUserEntity,
+                            Group = requestedGroup,
+                            Status = requestedAccountStatus,
                             Role = Account.Roles.User
                         };
-                        m_repositoryFacade.AccountRepository.Save(groupAccount);
+                        m_repositoryFacade.AccountRepository.Save(requestedAccount);
 
-                        var hodGroupRole = m_repositoryFacade.AccountRepository.Get()
-                            .FirstOrDefault(role =>
-                                Equals(role.Group, selectedGroup) && role.Role == Account.Roles.HeadOfDelegation);
-
-                        if (hodGroupRole == null)
+                        foreach (var userToNotify in usersToNotify)
                         {
-                            throw new Exception("Unable to find a Head of Delegation for the selected group.");
+                            NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                                userToNotify.CmsUser,
+                                String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
+                                    requestedGroup.Name, model.FirstName, model.LastName),
+                                "User", "Pending");
                         }
-                        var hodUser = hodGroupRole.User;
-
-                        NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                            hodUser,
-                            String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
-                                selectedGroup.Name, model.FirstName, model.LastName),
-                            "User", "Pending");
-
+                        
                         transaction.Commit();
                         TempData["requestAccessSuccess"] = true;
+
                         view = PrepareNewActionSuccessRedirect(model);
                     }
                     catch (Exception ex)
@@ -325,6 +337,58 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Gets the managers of the passed group.
+        /// </summary>
+        /// <param name="group">The group to get managers for.</param>
+        /// <returns>List of SystemUsers for group managers.</returns>
+        private List<SystemUser> GetGroupManagers(Group group)
+        {
+            var groupManagerAccounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                account.Role == Account.Roles.Manager
+                && Equals(account.Group, group)
+                && account.Status == Account.AccountStatus.Activated);
+
+            var managerList = ConvertAccountEnumToSystemUserList(groupManagerAccounts);
+            return managerList;
+        }
+
+        /// <summary>
+        /// Converts an IEnumerable of Account to a List of SystemUser.
+        /// </summary>
+        /// <param name="accounts">The accounts to convert.</param>
+        /// <returns>List of SystemUser accounts.</returns>
+        private List<SystemUser> ConvertAccountEnumToSystemUserList(IEnumerable<Account> accounts)
+        {
+            var userList = new List<SystemUser>();
+
+            foreach (var account in accounts)
+            {
+                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade.UserRepository);
+                userList.Add(systemUser);
+            }
+
+            return userList;
+        }
+
+        /// <summary>
+        /// Gets the Head of Delegation of the passed nation within the passed group.
+        /// </summary>
+        /// <param name="group">The group the nation belongs to.</param>
+        /// <param name="nation">The nation the HoD belongs to.</param>
+        /// <returns>SystemUser containing the HoDs account or null if HoD is not found.</returns>
+        private List<SystemUser> GetGroupNationHoD(Group group, Nation nation)
+        {
+            var accountsOfHoD = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                account.Role == Account.Roles.HeadOfDelegation
+                && Equals(account.Group, group)
+                && Equals(account.User.Nationality, nation)
+                && account.Status == Account.AccountStatus.Activated);
+
+            var listOfHoD = ConvertAccountEnumToSystemUserList(accountsOfHoD);
+            return listOfHoD;
         }
 
         /// <summary>

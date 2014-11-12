@@ -133,6 +133,16 @@ namespace Nato.Cms.App.Web.Users
             }
         }
 
+        public MembershipUser MembershipUser
+        {
+            get { return m_membershipUser; }
+        }
+
+        public User CmsUser
+        {
+            get { return m_cmsUser; }
+        }
+
         /// <summary>
         /// Creates a new SystemUser object
         /// </summary>
@@ -242,6 +252,28 @@ namespace Nato.Cms.App.Web.Users
         private static object GetPropertyValue(object obj, string propertyName)
         {
             return obj.GetType().GetProperty(propertyName).GetValue(obj);
+        }
+
+        /// <summary>
+        /// Gets a SystemUser object using a CMS User domain object.
+        /// </summary>
+        /// <param name="user">The user to get the SystemUser for.</param>
+        /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
+        /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
+        /// <param name="userRepository">The repository to use for working with CMS user data.</param>
+        /// <returns>SystemUser for the user if found, null otherwise.</returns>
+        public static SystemUser GetByUser(User user, IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository)
+        {
+            var membershipUser = membershipService.GetUser(user.AspNetMembershipId);
+
+            UserProfile profile = null;
+            if (membershipUser != null)
+            {
+                profile = profileService.GetUserProfile(membershipUser.UserName);
+            }
+
+            var systemUser = new SystemUser(membershipUser, profile, user, userRepository);
+            return systemUser;
         }
 
         /// <summary>

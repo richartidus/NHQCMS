@@ -9,6 +9,7 @@ namespace Nato.Cms.App.Web.Services
     {
         MembershipUser GetUser();
         MembershipUser GetUser(string userName);
+        MembershipUser GetUser(object providerUserKey);
         MembershipUser CreateUser(string userName, string password, string email);
         bool DeleteUser(string userName);
     }

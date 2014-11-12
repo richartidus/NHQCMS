@@ -27,6 +27,16 @@ namespace Nato.Cms.App.Web.Services
         }
 
         /// <summary>
+        /// Gets a user from the ASP.NET membership database by their unique key.
+        /// </summary>
+        /// <param name="providerUserKey">The key of the user to get.</param>
+        /// <returns>The user if the passed key exists, null otherwise.</returns>
+        public MembershipUser GetUser(object providerUserKey)
+        {
+            return Membership.GetUser(providerUserKey);
+        }
+
+        /// <summary>
         /// Creates a new ASP.NET Membership user.
         /// </summary>
         /// <param name="userName">The username of the new user.</param>

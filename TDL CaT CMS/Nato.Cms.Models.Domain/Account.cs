@@ -10,7 +10,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum AccountStatus
         {
-            None,
+            AwaitingHoDApproval,
+            AwaitingManagerApproval,
             Activated,
             Deactivated
         };
@@ -31,7 +32,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="Status"/> property.
         /// </summary>
-        private AccountStatus m_Status = AccountStatus.None;
+        private AccountStatus m_Status = AccountStatus.Deactivated;
 
         /// <summary>
         /// Member variable for <see cref="Role"/> property.
