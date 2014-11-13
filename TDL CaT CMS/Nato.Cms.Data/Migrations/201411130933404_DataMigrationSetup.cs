@@ -10,10 +10,16 @@ namespace Nato.Cms.Data.Migrations
             AddColumn("dbo.ConfigurationItem", "Active", c => c.Boolean(nullable: false));
             AddColumn("dbo.ConfigurationItem", "Dormant", c => c.Boolean(nullable: false));
             AddColumn("dbo.ConfigurationItem", "CiOrder", c => c.Int(nullable: false));
+            AddColumn("dbo.ConfigurationItemEdition", "Active", c => c.Boolean(nullable: false));
+            AddColumn("dbo.ConfigurationItemEdition", "CurrentBaseline", c => c.Boolean(nullable: false));
+            AddColumn("dbo.ConfigurationItemEdition", "StatusOrder", c => c.Int(nullable: false));
         }
         
         public override void Down()
         {
+            DropColumn("dbo.ConfigurationItemEdition", "StatusOrder");
+            DropColumn("dbo.ConfigurationItemEdition", "CurrentBaseline");
+            DropColumn("dbo.ConfigurationItemEdition", "Active");
             DropColumn("dbo.ConfigurationItem", "CiOrder");
             DropColumn("dbo.ConfigurationItem", "Dormant");
             DropColumn("dbo.ConfigurationItem", "Active");

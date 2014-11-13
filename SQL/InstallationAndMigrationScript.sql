@@ -216,13 +216,13 @@ SET IDENTITY_INSERT [cms].[dbo].[Service] OFF;
 
 DECLARE @TempConfigurationItem TABLE (Id int,Name nvarchar(100),Abbreviation nvarchar(10),active bit,CiOrder int,dormant bit,custodian int,groupId int)
 DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
+DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
 
 INSERT INTO @TempNationMatching
 SELECT NewNation.Id,OldNation.NationID
 FROM [DLWGCMDB].DBO.Nation OldNation
 INNER JOIN [cms].dbo.Nation NewNation
 ON OldNation.[2Character] COLLATE DATABASE_DEFAULT = NewNation.ShortAbbreviation COLLATE DATABASE_DEFAULT
-
 
 INSERT INTO @TempConfigurationItem
 SELECT oci.ConfigurationItemID,oci.Title,oci.AbbreviatedForm,oci.Active,oci.CIOrder,oci.Dormant,tnm.newNationId,3
@@ -236,3 +236,15 @@ INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","
 SELECT *
 FROM @TempConfigurationItem
 SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
+
+INSERT INTO @TempConfigurationItemEdition
+SELECT cie.ConfigurationItemEditionID,cie.CIID,cie.Title,cie.Active,cie.CurrentBaseline,cie.StatusOrder
+FROM [DLWGCMDB].[dbo].ConfigurationItemEdition cie
+join @TempConfigurationItem ci
+on cie.CIID = ci.Id
+
+SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] ON;
+INSERT INTO [cms].[dbo].[ConfigurationItemEdition] ("Id","ConfigurationItemId","Name","Active","CurrentBaseline","StatusOrder")
+SELECT *
+FROM @TempConfigurationItemEdition
+SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
