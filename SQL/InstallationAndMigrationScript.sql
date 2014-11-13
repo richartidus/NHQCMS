@@ -1,18 +1,21 @@
-SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
-INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", "InternetTransmissible") VALUES
+---- insert standard data into the new DB  --------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Classification])
+BEGIN
+	SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
+	INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", "InternetTransmissible") VALUES
 	(1, 'NATO Unclassified', 'True'),
 	(2, 'NATO/EAPC Unclassified', 'True');
-SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
-SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
-INSERT INTO [cms].[dbo].[Community] ("Id", "Name") VALUES
+	SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
+	INSERT INTO [cms].[dbo].[Community] ("Id", "Name") VALUES
 	(3, 'EAPC'),
 	(1, 'NATO Full'),
 	(4, 'PfP');
-SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
-SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
-INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType") VALUES
+	SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
+	INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType") VALUES
 	(3, 'TDL CaT', 11,'TDL',3),
 	(4, 'C3 Board', NULL,'AC/322',1),
 	(5, 'MC3 CaT', 4,'MC3',3),
@@ -57,10 +60,10 @@ INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","Grou
 	(45, 'SC (CISS)', 37,'SC (CISS)',3),
 	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3),
 	(48, 'WECDIS CaT', 37,'WECDIS',3);
-SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
-SET IDENTITY_INSERT [cms].[dbo].[Nation] ON;
-INSERT INTO [cms].[dbo].[Nation] ("Id", "Name", "Abbreviation", "ShortAbbreviation", "CommunityId") VALUES
+	SET IDENTITY_INSERT [cms].[dbo].[Nation] ON;
+	INSERT INTO [cms].[dbo].[Nation] ("Id", "Name", "Abbreviation", "ShortAbbreviation", "CommunityId") VALUES
 	(2, 'Albania', 'ALB', 'AL', 4),
 	(3, 'Belgium', 'BEL', 'BE', 3),
 	(4, 'Bulgaria', 'BGR', 'BU', 3),
@@ -138,10 +141,10 @@ INSERT INTO [cms].[dbo].[Nation] ("Id", "Name", "Abbreviation", "ShortAbbreviati
 	(104, 'Singapore', 'SIN', 'SG', 3),
 	(105, 'China', 'CHI', 'CH', 3),
 	(666,'DLSS','DLS','DL',1);
-SET IDENTITY_INSERT [cms].[dbo].[Nation] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[Nation] OFF;
 
-SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
-INSERT INTO [cms].[dbo].[NatoRankTitle] ("Id", "Name") VALUES
+	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
+	INSERT INTO [cms].[dbo].[NatoRankTitle] ("Id", "Name") VALUES
 	(32, 'A1'),
 	(33, 'A2'),
 	(34, 'A3'),
@@ -178,18 +181,18 @@ INSERT INTO [cms].[dbo].[NatoRankTitle] ("Id", "Name") VALUES
 	(11, 'OR-9'),
 	(25, 'Prof'),
 	(12, 'WO');
-SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
 
-SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
-INSERT INTO [cms].[dbo].[Releasability] ("Id", "Name") VALUES
+	SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
+	INSERT INTO [cms].[dbo].[Releasability] ("Id", "Name") VALUES
 	(4, 'Australia'),
 	(2, 'EAPC'),
 	(1, 'EAPC and Australia'),
 	(3, 'PfP'),
 	(5,'Default');
-SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
 
-INSERT INTO [cms].[dbo].[ReleasabilityCommunities] ("Releasability_Id", "Community_Id") VALUES
+	INSERT INTO [cms].[dbo].[ReleasabilityCommunities] ("Releasability_Id", "Community_Id") VALUES
 	(1, 1),
 	(2, 1),
 	(3, 1),
@@ -199,96 +202,169 @@ INSERT INTO [cms].[dbo].[ReleasabilityCommunities] ("Releasability_Id", "Communi
 	(3, 4),
 	(5,1);
 
-INSERT INTO [cms].[dbo].[ReleasabilityNations] ("Releasability_Id", "Nation_Id") VALUES
+	INSERT INTO [cms].[dbo].[ReleasabilityNations] ("Releasability_Id", "Nation_Id") VALUES
 	(1, 30),
 	(4, 30);
 
-SET IDENTITY_INSERT [cms].[dbo].[Service] ON;
-INSERT INTO [cms].[dbo].[Service] ("Id", "Name") VALUES
+	SET IDENTITY_INSERT [cms].[dbo].[Service] ON;
+	INSERT INTO [cms].[dbo].[Service] ("Id", "Name") VALUES
 	(2, 'Air Force'),
 	(1, 'Army'),
 	(6, 'Civilian'),
 	(5, 'Coast Guard'),
 	(4, 'Marines'),
 	(3, 'Navy');
-SET IDENTITY_INSERT [cms].[dbo].[Service] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[Service] OFF;
 
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON;
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags")
+	VALUES (1,'WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId'),
+		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId')
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF;
 
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
+	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order","DocTypeId")
+	VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title',1),
+	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2)
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
+END
+--------------------------------------------------------------------------------------------------------------------------
 
+---------- declare the temporary tables and variables required for the transfer-------------------------------------------
 DECLARE @TempConfigurationItem TABLE (Id int,Name nvarchar(100),Abbreviation nvarchar(10),active bit,CiOrder int,dormant bit,custodian int,groupId int)
 DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
 DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
 DECLARE @TempMovement TABLE (Id int,Name nvarchar(1),Active bit,[Order] int,vote bit)
 DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location nvarchar(max),hostId int,groupId int)
+DECLARE @TempDocument Table (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int)
+DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(50))
+DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
 DECLARE @TDLCatId int
 SET @TDLCatId = (SELECT Id FROM [cms].[dbo].[Group] WHERE Name='TDL CaT')
+--------------------------------------------------------------------------------------------------------------------------
 
+----- populate the nation matching table ---------------------------------------------------------------------------------
 INSERT INTO @TempNationMatching
 SELECT NewNation.Id,OldNation.NationID
 FROM [DLWGCMDB].DBO.Nation OldNation
 INNER JOIN [cms].dbo.Nation NewNation
 ON OldNation.[2Character] COLLATE DATABASE_DEFAULT = NewNation.ShortAbbreviation COLLATE DATABASE_DEFAULT
+--------------------------------------------------------------------------------------------------------------------------
 
-INSERT INTO @TempConfigurationItem
-SELECT oci.ConfigurationItemID,oci.Title,oci.AbbreviatedForm,oci.Active,oci.CIOrder,oci.Dormant,tnm.newNationId,@TDLCatId
-FROM [DLWGCMDB].dbo.ConfigurationItem oci
-INNER JOIN @TempNationMatching tnm
-ON tnm.oldNationId = oci.CustodianNation
-WHERE OCI.CustodianNation != 8
+----- populate the file status matcher------------------------------------------------------------------------------------
+INSERT INTO @FileStatusMatcher
+VALUES (1,1,'Draft'),(4,2,'Accepted'),(6,3,'Withdrawn'),(3,4,'ClarificationRequested'),(2,5,'Submitted'),(5,2,'Accepted')
+--------------------------------------------------------------------------------------------------------------------------
 
-SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] ON;
-INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
-SELECT *
-FROM @TempConfigurationItem
-SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
+----- populate the releasability matcher ---------------------------------------------------------------------------------
+INSERT INTO @ReleasabilityMatcher
+VALUES (13,4,'Australia'),(7,4,'Australia'),(9,4,'Australia'),(10,1,'EAPC and Australia'),(12,3,'PfP'),(11,2,'EAPC'),(1,5,'DEFAULT'),
+(3,5,'DEFAULT'),(5,5,'DEFAULT'),(6,5,'DEFAULT'),(8,5,'DEFAULT'),(-1,5,'DEFAULT')
+--------------------------------------------------------------------------------------------------------------------------
 
-INSERT INTO @TempConfigurationItemEdition
-SELECT cie.ConfigurationItemEditionID,cie.CIID,cie.Title,cie.Active,cie.CurrentBaseline,cie.StatusOrder
-FROM [DLWGCMDB].[dbo].ConfigurationItemEdition cie
-join @TempConfigurationItem ci
-on cie.CIID = ci.Id
+---- populate configuration item transfer table and pass the data into the new DB ----------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItem])
+BEGIN
+	INSERT INTO @TempConfigurationItem
+	SELECT oci.ConfigurationItemID,oci.Title,oci.AbbreviatedForm,oci.Active,oci.CIOrder,oci.Dormant,tnm.newNationId,@TDLCatId
+	FROM [DLWGCMDB].dbo.ConfigurationItem oci
+	INNER JOIN @TempNationMatching tnm
+	ON tnm.oldNationId = oci.CustodianNation
+	WHERE OCI.CustodianNation != 8
 
-SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] ON;
-INSERT INTO [cms].[dbo].[ConfigurationItemEdition] ("Id","ConfigurationItemId","Name","Active","CurrentBaseline","StatusOrder")
-SELECT *
-FROM @TempConfigurationItemEdition
-SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] ON;
+	INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
+	SELECT *
+	FROM @TempConfigurationItem
+	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
+END
+--------------------------------------------------------------------------------------------------------------------------
 
-INSERT INTO @TempMovement
-SELECT s.SectionID,s.Title,s.Active,s.SectionOrder,s.AllowVote
-FROM [DLWGCMDB].[dbo].[Section] s
+----- populate the configuaration item edition transfer table and pass into the new DB------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItemEdition])
+BEGIN
+	INSERT INTO @TempConfigurationItemEdition
+	SELECT cie.ConfigurationItemEditionID,cie.CIID,cie.Title,cie.Active,cie.CurrentBaseline,cie.StatusOrder
+	FROM [DLWGCMDB].[dbo].ConfigurationItemEdition cie
+	JOIN @TempConfigurationItem ci
+	ON cie.CIID = ci.Id
 
-SET IDENTITY_INSERT [cms].[dbo].[Movement] ON;
-INSERT INTO [cms].[dbo].[Movement] ("Id","Name","Active","Order","AllowVote")
-SELECT * FROM @TempMovement
-SET IDENTITY_INSERT [cms].[dbo].[Movement] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] ON;
+	INSERT INTO [cms].[dbo].[ConfigurationItemEdition] ("Id","ConfigurationItemId","Name","Active","CurrentBaseline","StatusOrder")
+	SELECT *
+	FROM @TempConfigurationItemEdition
+	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
+END
+--------------------------------------------------------------------------------------------------------------------------
 
-INSERT INTO @TempMeeting
-SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,tnm.newNationId,@TDLCatId
-FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
-JOIN @TempNationMatching tnm
-ON m.HostNationID = tnm.oldNationId
-WHERE m.HostNationID IS NOT NULL
-AND m.EndDate IS NOT NULL
-AND m.StartDate IS NOT NULL
-AND M.HostNationID != 8
+------ populate movement transfer table and pass into the new DB----------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Movement])
+BEGIN
+	INSERT INTO @TempMovement
+	SELECT s.SectionID,s.Title,s.Active,s.SectionOrder,s.AllowVote
+	FROM [DLWGCMDB].[dbo].[Section] s
 
-INSERT INTO @TempMeeting
-SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
-FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
-WHERE m.HostNationID IS NULL
-AND m.StartDate IS NOT NULL
-AND m.StartDate IS NOT NULL
+	SET IDENTITY_INSERT [cms].[dbo].[Movement] ON;
+	INSERT INTO [cms].[dbo].[Movement] ("Id","Name","Active","Order","AllowVote")
+	SELECT * FROM @TempMovement
+	SET IDENTITY_INSERT [cms].[dbo].[Movement] OFF;
+END
+--------------------------------------------------------------------------------------------------------------------------
 
-INSERT INTO @TempMeeting
-SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
-FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
-WHERE m.HostNationID =8
-AND m.StartDate IS NOT NULL
-AND m.StartDate IS NOT NULL
+------ populate the Meeting transfer table, manage the null data in dates or host nations, then pass to new DB------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Meeting])
+BEGIN
+	INSERT INTO @TempMeeting
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,tnm.newNationId,@TDLCatId
+	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+	JOIN @TempNationMatching tnm
+	ON m.HostNationID = tnm.oldNationId
+	WHERE m.HostNationID IS NOT NULL
+	AND m.EndDate IS NOT NULL
+	AND m.StartDate IS NOT NULL
+	AND M.HostNationID != 8
+
+	INSERT INTO @TempMeeting
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
+	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+	WHERE m.HostNationID IS NULL
+	AND m.StartDate IS NOT NULL
+	AND m.StartDate IS NOT NULL
+
+	INSERT INTO @TempMeeting
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
+	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+	WHERE m.HostNationID =8
+	AND m.StartDate IS NOT NULL
+	AND m.StartDate IS NOT NULL
 
 
-SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
-INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId")
-SELECT * FROM @TempMeeting
-SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
+	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId")
+	SELECT * FROM @TempMeeting
+	SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
+END
+--------------------------------------------------------------------------------------------------------------------------
+
+-- gather the document data and pass into the new DB  --------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile])
+BEGIN
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,fsm.NewStatusId,rm.NewReleasabilityId
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	WHERE docRev.RevisionNumber=0
+	AND docRev.ElectronicDocument!= 'null'
+	AND docRev.ElectronicDocument!=''
+
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentFile] ON;
+	INSERT INTO [cms].[dbo].[DocumentFile] ("Id","ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId")
+	SELECT * FROM @TempDocument
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentFile] OFF;
+END
+--------------------------------------------------------------------------------------------------------------------------
