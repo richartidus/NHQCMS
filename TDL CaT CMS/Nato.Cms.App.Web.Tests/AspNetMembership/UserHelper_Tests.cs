@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
             var mockProfileService = new Mock<IProfileService>();
             var mockUserRepository = new Mock<IUserRepository>();
 
-            var userHelper = new UserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
+            var userHelper = new MembershipUserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
 
             foreach (var test in testData)
             {
@@ -157,7 +157,7 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
 
             var mockProfileService = new Mock<IProfileService>{DefaultValue = DefaultValue.Mock};
             var mockUserRepository = new Mock<IUserRepository>();
-            var helper = new UserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
+            var helper = new MembershipUserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
 
             foreach (var user in userModels)
             {
@@ -169,13 +169,13 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
         /// Gets a UserHelper using a basic Mock instance as the membership service.
         /// </summary>
         /// <returns>UserHelper initialised with Mock object.</returns>
-        private UserHelper GetMockUserHelper()
+        private MembershipUserHelper GetMockUserHelper()
         {
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService> { DefaultValue = DefaultValue.Mock };
             var mockUserRepository = new Mock<IUserRepository>();
 
-            var userHelper = new UserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
+            var userHelper = new MembershipUserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
 
             return userHelper;
         }

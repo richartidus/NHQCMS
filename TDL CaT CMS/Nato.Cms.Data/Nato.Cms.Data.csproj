@@ -220,6 +220,10 @@
     <Compile Include="Migrations\201411061521331_UpdateUserAndAccountProperties.Designer.cs">
       <DependentUpon>201411061521331_UpdateUserAndAccountProperties.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411131452539_AddCreationTokenToUser.cs" />
+    <Compile Include="Migrations\201411131452539_AddCreationTokenToUser.Designer.cs">
+      <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
@@ -420,6 +424,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411061521331_UpdateUserAndAccountProperties.resx">
       <DependentUpon>201411061521331_UpdateUserAndAccountProperties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411131452539_AddCreationTokenToUser.resx">
+      <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

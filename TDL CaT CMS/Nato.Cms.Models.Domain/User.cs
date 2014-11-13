@@ -131,6 +131,11 @@ namespace Nato.Cms.Models.Domain
         private string m_Country = string.Empty;
 
         /// <summary>
+        /// Member variable for <see cref="CreationToken"/> property
+        /// </summary>
+        private string m_CreationToken = string.Empty;
+
+        /// <summary>
         /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
         /// </summary>
         public Guid AspNetMembershipId
@@ -552,6 +557,15 @@ namespace Nato.Cms.Models.Domain
 
                 m_Country = value;
             }
+        }
+
+        /// <summary>
+        /// Token used when creating a user account.
+        /// </summary>
+        public string CreationToken
+        {
+            get { return m_CreationToken; }
+            set { m_CreationToken = value; }
         }
 
         //constructor for EF

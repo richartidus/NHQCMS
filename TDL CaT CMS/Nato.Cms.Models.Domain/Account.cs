@@ -12,6 +12,7 @@ namespace Nato.Cms.Models.Domain
         {
             AwaitingHoDApproval,
             AwaitingManagerApproval,
+            AwaitingUserCreation, //Used when user needs to create/verify their account via email link
             Activated,
             Deactivated
         };

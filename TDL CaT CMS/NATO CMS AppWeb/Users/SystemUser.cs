@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Tracing;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Web.Security;
+using Microsoft.SharePoint.Client.Sharing;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Data;
@@ -39,7 +41,7 @@ namespace Nato.Cms.App.Web.Users
         /// <summary>
         /// The users ASP.NET membership account (used by SharePoint/Extranet; Primarily used for authentication).
         /// </summary>
-        private readonly MembershipUser m_membershipUser;
+        private MembershipUser m_membershipUser;
 
         /// <summary>
         /// The users ASP.NET profile (used by SharePoint/Extranet; Primarily used for storing user information).
@@ -137,6 +139,19 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// The email address of the user.
+        /// </summary>
+        public string Email
+        {
+            get { return m_cmsUser.Email; }
+            set
+            {
+                m_cmsUser.Email = value;
+                m_membershipUser.Email = value;
+            }
+        }
+
+        /// <summary>
         /// The nationality of the user.
         /// </summary>
         public Nation Nationality
@@ -151,6 +166,7 @@ namespace Nato.Cms.App.Web.Users
         public MembershipUser MembershipUser
         {
             get { return m_membershipUser; }
+            set { m_membershipUser = value; }
         }
 
         /// <summary>
@@ -194,10 +210,17 @@ namespace Nato.Cms.App.Web.Users
         /// <summary>
         /// Saves and commits any changes made to the ASP.NET Profile and CMS model.
         /// </summary>
-        private void SaveChanges()
+        public void SaveChanges()
         {
-            m_repositoryFacade.UserRepository.Save(m_cmsUser);
-            m_profile.Save();
+            if (CmsUser != null)
+            {
+                m_repositoryFacade.UserRepository.Save(m_cmsUser);
+            }
+
+            if (m_profile != null)
+            {
+                m_profile.Save();
+            }
         }
 
         /// <summary>
@@ -234,6 +257,41 @@ namespace Nato.Cms.App.Web.Users
                 && account.Status == Account.AccountStatus.Activated).Select(account => account.Group);
 
             return groupResults;
+        }
+
+        /// <summary>
+        /// Checks to see if the user has the passed role in the passed group.
+        /// </summary>
+        /// <param name="role">The role to check for.</param>
+        /// <param name="group">The group to get the users role from.</param>
+        /// <returns>True if the user has the role in the group, false otherwise.</returns>
+        public bool UserHasRoleInGroup(Account.Roles role, Group group)
+        {
+            var groupAccount = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                Equals(account.User, m_cmsUser)
+                && account.Status == Account.AccountStatus.Activated).Select(account => account.Role).FirstOrDefault();
+
+            return groupAccount == role;
+        }
+
+        /// <summary>
+        /// Checks if the user already has login credentials (an ASP.NET Membership account).
+        /// </summary>
+        /// <returns>True if user has login credentials, false otherwise.</returns>
+        public bool HasLoginCredentials()
+        {
+            return MembershipUser != null;
+        }
+
+        /// <summary>
+        /// Creates an ASP.NET MembershipUser using the existing CMS user model. If MembershipUser already exists does nothing.
+        /// </summary>
+        public void CreateMembershipUser(IMembershipService membershipService, IProfileService profileService)
+        {
+            if (MembershipUser == null)
+            {
+                MembershipUser = MembershipUserHelper.CreateUser(CmsUser, m_repositoryFacade.UserRepository, membershipService, profileService);
+            }
         }
 
         /// <summary>

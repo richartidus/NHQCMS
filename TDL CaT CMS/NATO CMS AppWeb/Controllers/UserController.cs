@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.IdentityModel.Tokens;
 using System.Linq;
+using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -12,6 +15,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Ninject.Planning.Targets;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -251,47 +255,125 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var targetAccount = m_repositoryFacade.AccountRepository.Get(model.AccountId);
 
-                var activeUsersRoleInGroup = m_repositoryFacade.AccountRepository.Get()
-                    .FirstOrDefault(account => account.User.Email == Membership.GetUser().Email && Equals(account.Group, targetAccount.Group)).Role;
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade);
 
-                if (activeUsersRoleInGroup == Account.Roles.HeadOfDelegation && targetAccount.ApprovedByHoD == false &&
-                    model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                if (targetAccount.Status == Account.AccountStatus.AwaitingHoDApproval
+                    && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, targetAccount.Group)
+                    && model.Action == PendingAccountActionViewModel.PendingAction.Approve)
                 {
-                    TempData["ApprovalSuccess"] = true;
-                    targetAccount.ApprovedByHoD = true;
-                    m_repositoryFacade.AccountRepository.Save(targetAccount);
-
-                    var groupManagers =
-                        m_repositoryFacade.AccountRepository.Get()
-                            .Where(account => Equals(account.Group, targetAccount.Group) && account.Role == Account.Roles.Manager);
-                    foreach (var manager in groupManagers)
+                    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
                     {
-                        NotificationHelper.CreateNotification(
-                            m_repositoryFacade.NotificationRepository, manager.User,
-                            String.Format("The Head of Delegation for the group {0} has approved {1} {2} for access.",
-                                targetAccount.Group.Name, targetAccount.User.FirstName, targetAccount.User.LastName),
-                            "User", "Pending");
+                        try
+                        {
+                            targetAccount.ApprovedByHoD = true;
+                            targetAccount.Status = Account.AccountStatus.AwaitingManagerApproval;
+                            m_repositoryFacade.AccountRepository.Save(targetAccount);
+
+                            var usersToNotify = GetGroupManagers(targetAccount.Group);
+                            foreach (var userToNotify in usersToNotify)
+                            {
+                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                                userToNotify.CmsUser,
+                                String.Format("A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now approve or reject the access request.",
+                                    targetAccount.User.FirstName, targetAccount.User.LastName, targetAccount.Group.Name),
+                                "User", "Pending");
+                            }
+
+                            transaction.Commit();
+                            TempData["ApprovalSuccess"] = true;
+                        }
+                        catch (Exception e)
+                        {
+                            transaction.Rollback();
+                        }
                     }
                 }
-                else if (activeUsersRoleInGroup == Account.Roles.Manager && targetAccount.ApprovedByManager == false &&
-                         model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                else if (targetAccount.Status == Account.AccountStatus.AwaitingManagerApproval
+                         && currentUser.UserHasRoleInGroup(Account.Roles.Manager, targetAccount.Group)
+                         && model.Action == PendingAccountActionViewModel.PendingAction.Approve)
                 {
-                    targetAccount.ApprovedByManager = true;
-                    targetAccount.Status = Account.AccountStatus.Activated;
-                    
-                    var userHelper = new UserHelper(m_membershipService, m_profileService,
-                        m_repositoryFacade.UserRepository);
-                    userHelper.CreateMembershipUser(
-                        userHelper.GetUniqueUsername(targetAccount.User.LastName, targetAccount.User.FirstName),
-                        "B0rw3ll!", targetAccount.User);
-                    m_repositoryFacade.AccountRepository.Save(targetAccount);
+                    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                    {
+                        try
+                        {
+                            targetAccount.ApprovedByManager = true;
 
-                    TempData["ApprovalSuccess"] = true;
+                            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
+                                m_profileService, m_repositoryFacade);
+
+                            if (!systemUser.HasLoginCredentials())
+                            {
+                                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+                                
+                                systemUser.CmsUser.CreationToken = creationToken;
+                                systemUser.SaveChanges();
+
+                                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
+                                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
+
+                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email);
+                                email.Subject = "Activate CMS Account";
+                                email.Body = String.Format(
+                                    "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
+                                    targetAccount.Group.Name, creationLink
+                                );
+                                EmailHelper.SendMessage(email);
+
+                                targetAccount.Status = Account.AccountStatus.Activated;
+                                m_repositoryFacade.AccountRepository.Save(targetAccount);
+                            }
+
+                            //var sharePointContext = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).GetContext();
+                            
+                            ////var sharePointUser = sharePointContext.Web.EnsureUser()
+
+                            //var groups = sharePointContext.Web.SiteGroups;
+                            //sharePointContext.Load(groups);
+                            //sharePointContext.ExecuteQuery();
+
+                            //var group = groups.First(grp => grp.Title == "Development Site Owners");
+                            //sharePointContext.Load(group);
+                            //sharePointContext.ExecuteQuery();
+                            
+                            //var users = group.Users;
+                            //sharePointContext.Load(users);
+                            //sharePointContext.ExecuteQuery();
+                            
+
+                            transaction.Commit();
+                            TempData["ApprovalSuccess"] = true;
+                        }
+                        catch (Exception e)
+                        {
+                            transaction.Rollback();
+                        }
+                    }
                 }
-                else
-                {
-                    //TODO: Find out what to do for reject actions (i.e. delete account? mark as rejected?)
-                }
+
+
+
+                //var activeUsersRoleInGroup = m_repositoryFacade.AccountRepository.Get()
+                //    .FirstOrDefault(account => account.User.Email == Membership.GetUser().Email && Equals(account.Group, targetAccount.Group)).Role;
+
+                //else if (activeUsersRoleInGroup == Account.Roles.Manager && targetAccount.ApprovedByManager == false &&
+                //         model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                //{
+                //    targetAccount.ApprovedByManager = true;
+                //    targetAccount.Status = Account.AccountStatus.Activated;
+                    
+                //    var userHelper = new MembershipUserHelper(m_membershipService, m_profileService,
+                //        m_repositoryFacade.UserRepository);
+                //    userHelper.CreateMembershipUser(
+                //        userHelper.GetUniqueUsername(targetAccount.User.LastName, targetAccount.User.FirstName),
+                //        "B0rw3ll!", targetAccount.User);
+                //    m_repositoryFacade.AccountRepository.Save(targetAccount);
+
+                //    TempData["ApprovalSuccess"] = true;
+                //}
+                //else
+                //{
+                //    //TODO: Find out what to do for reject actions (i.e. delete account? mark as rejected?)
+                //}
 
                 result = RedirectToAction("Pending", "User");
             }

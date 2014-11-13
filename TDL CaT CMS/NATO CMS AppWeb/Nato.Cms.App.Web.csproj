@@ -177,7 +177,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Users\AspNet\UserHelper.cs" />
+    <Compile Include="Users\AspNet\MembershipUserHelper.cs" />
     <Compile Include="Helpers\NotificationHelper.cs" />
     <Compile Include="Users\SystemUser.cs" />
     <Compile Include="Models\CommentSheetViewModel.cs" />

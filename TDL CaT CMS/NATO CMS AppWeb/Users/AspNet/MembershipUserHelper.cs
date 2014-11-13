@@ -8,9 +8,9 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Users.AspNet
 {
     /// <summary>
-    /// Methods for working with user accounts in the CMS and within SharePoint/Extranet Collaboration Manager/ASP.NET Membership.
+    /// Methods for working with user accounts within SharePoint/Extranet Collaboration Manager/ASP.NET Membership.
     /// </summary>
-    public class UserHelper
+    public static class MembershipUserHelper
     {
         /// <summary>
         /// Regex to check if username contains any invalid characters.
@@ -18,55 +18,27 @@ namespace Nato.Cms.App.Web.Users.AspNet
         private const string ALLOWED_USERNAME_REGEX = "[^a-zA-Z]";
 
         /// <summary>
-        /// Service to work with ASP.NET membership.
-        /// </summary>
-        private readonly IMembershipService m_membershipService = default(IMembershipService);
-
-        /// <summary>
-        /// Service to work with ASP.NET profiles.
-        /// </summary>
-        private readonly IProfileService m_profileService = default(IProfileService);
-
-        /// <summary>
-        /// Repository to use for User data.
-        /// </summary>
-        private readonly IUserRepository m_userRepository = default(IUserRepository);
-
-        /// <summary>
-        /// Creates a new instance of the UserHelper.
-        /// </summary>
-        /// <param name="membershipService">The MembershipService to use.</param>
-        /// <param name="profileService">The ProfileService to use.</param>
-        /// <param name="userRepository">The UserRepository to use.</param>
-        public UserHelper(IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository)
-        {
-            m_membershipService = membershipService;
-            m_profileService = profileService;
-            m_userRepository = userRepository;
-        }
-
-        /// <summary>
-        /// Creates a new user in ASP .NET Membership (incl. SharePoint & Extranet) and adds the user to the CMS database.
+        /// Creates a new user in ASP .NET Membership (incl. SharePoint & Extranet) using an existing user from the CMS database.
         /// The new user will have no permissions to any SharePoint site and can only log in.
         /// </summary>
-        /// <returns>User object representing the new user.</returns>
-        public User CreateUser(User model)
+        /// <returns>MembershipUser object representing the new user.</returns>
+        public static MembershipUser CreateUser(User cmsUser, IUserRepository userRepository, IMembershipService membershipService, IProfileService profileService)
         {
-            var userName = GetUniqueUsername(model.LastName, model.FirstName);
-            var membershipUser = CreateMembershipUser(userName, userName, model);
+            var userName = GetUniqueUsername(cmsUser.LastName, cmsUser.FirstName, membershipService);
+            var membershipUser = CreateMembershipUser(userName, userName, cmsUser, membershipService, profileService);
 
             if (membershipUser.ProviderUserKey != null)
             {
-                model.AspNetMembershipId = new Guid(membershipUser.ProviderUserKey.ToString());
-                m_userRepository.Save(model);
+                cmsUser.AspNetMembershipId = new Guid(membershipUser.ProviderUserKey.ToString());
+                userRepository.Save(cmsUser);
             }
             else
             {
-                m_membershipService.DeleteUser(userName);
+                membershipService.DeleteUser(userName);
                 throw new MembershipCreateUserException("Provider user key was not set.");
             }
             
-            return model;
+            return membershipUser;
         }
 
         /// <summary>
@@ -74,8 +46,9 @@ namespace Nato.Cms.App.Web.Users.AspNet
         /// </summary>
         /// <param name="lastName">The last name of the user.</param>
         /// <param name="firstName">The first name of the user.</param>
+        /// <param name="membershipService">The IMembershipService to use for working with ASP.NET membership data.</param>
         /// <returns>Username in the format [Last Name][FirstInitial][Unique 2 digit number] (e.g. Newman Ben -> NewmanB01).</returns>
-        public string GetUniqueUsername(string lastName, string firstName)
+        public static string GetUniqueUsername(string lastName, string firstName, IMembershipService membershipService)
         {
             var regex = new Regex(ALLOWED_USERNAME_REGEX);
 
@@ -102,7 +75,7 @@ namespace Nato.Cms.App.Web.Users.AspNet
             {
                 userName = string.Format(baseUserName + "{0:D2}", uniqueNumber);
 
-                if (m_membershipService.GetUser(userName) == null)
+                if (membershipService.GetUser(userName) == null)
                 {
                     nameIsUnique = true;
                 }
@@ -125,12 +98,14 @@ namespace Nato.Cms.App.Web.Users.AspNet
         /// <param name="userName">The username the user will use to log in.</param>
         /// <param name="password">The password the user will use to log in.</param>
         /// <param name="model">The User model of the user.</param>
+        /// <param name="membershipService">The MembershipService to use for working with ASP.NET Membership.</param>
+        /// <param name="profileService">The service to use to work with ASP.NET profiles.</param>
         /// <returns>MembershipUser of the new user, or null on creation failure.</returns>
-        public MembershipUser CreateMembershipUser(string userName, string password, User model)
+        public static MembershipUser CreateMembershipUser(string userName, string password, User model, IMembershipService membershipService, IProfileService profileService)
         {
-            var membershipUser = m_membershipService.CreateUser(userName, password, model.Email);
+            var membershipUser = membershipService.CreateUser(userName, password, model.Email);
 
-            var profile = m_profileService.GetUserProfile(userName);
+            var profile = profileService.GetUserProfile(userName);
             profile.FirstName = model.FirstName;
             profile.LastName = model.LastName;
             profile.CompanyName = model.Organisation;
