@@ -136,11 +136,26 @@ namespace Nato.Cms.App.Web.Users
             }
         }
 
+        /// <summary>
+        /// The nationality of the user.
+        /// </summary>
+        public Nation Nationality
+        {
+            get { return m_cmsUser.Nationality; }
+            set { m_cmsUser.Nationality = value; }
+        }
+
+        /// <summary>
+        /// The users associated ASP.NET MembershipUser account.
+        /// </summary>
         public MembershipUser MembershipUser
         {
             get { return m_membershipUser; }
         }
 
+        /// <summary>
+        /// The User model for the user within the CMS database.
+        /// </summary>
         public User CmsUser
         {
             get { return m_cmsUser; }

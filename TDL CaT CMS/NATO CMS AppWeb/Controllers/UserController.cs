@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Security;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -119,33 +118,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to see if a user exists in the CMS database.
-        /// </summary>
-        /// <param name="email">The email address of the user to look for.</param>
-        /// <returns>True if user exists, false otherwise</returns>
-        private bool UserExistsInCmsDb(string email)
-        {
-            const int ONE_USER = 1;
-            return m_repositoryFacade.UserRepository.Get().Count(user => user.Email == email) == ONE_USER;
-        }
-
-        /// <summary>
-        /// Checks to make sure the passed email has at least one active group account.
-        /// </summary>
-        /// <param name="email">The email address to look for.</param>
-        /// <returns>True if the user has at least one active account, false otherwise.</returns>
-        private bool UserHasCmsAccount(string email)
-        {
-            const int ONE_ACCOUNT = 1;
-
-            var targetUser = m_repositoryFacade.UserRepository.Get().First(user => user.Email == email);
-            var userAccountCount = m_repositoryFacade.AccountRepository.Get()
-                    .Count(account => account.Status == Account.AccountStatus.Activated && Equals(account.User, targetUser));
-
-            return userAccountCount >= ONE_ACCOUNT;
-        }
-
-        /// <summary>
         /// Log a user off
         /// </summary>
         /// <returns>Redirect to log on page.</returns>
@@ -173,6 +145,85 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request access form.
+        /// </summary>
+        /// <param name="model">View model to process.</param>
+        /// <returns>Redirect to index on success with TempData. Reload RequestAccess view on failure.</returns>
+        [AllowAnonymous]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult RequestAccess(UserViewModel model)
+        {
+            ActionResult view;
+
+            if (ModelState.IsValid)
+            {
+                using (var transaction = m_repositoryFacade.UserRepository.BeginTransaction())
+                {
+                    try
+                    {
+                        var requestingUserEntity = ConvertToDomainModel(model);
+                        m_repositoryFacade.UserRepository.Save(requestingUserEntity);
+
+                        var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
+
+                        var usersToNotify = GetGroupNationHoD(requestedGroup, requestingUserEntity.Nationality);
+                        var requestedAccountStatus = Account.AccountStatus.AwaitingHoDApproval;
+
+                        if (!usersToNotify.Any())
+                        {
+                            //The selected nation doesn't have a HoD in this group. Bypass and go straight to managers.
+                            usersToNotify = GetGroupManagers(requestedGroup);
+                            requestedAccountStatus = Account.AccountStatus.AwaitingManagerApproval;
+
+                            if (!usersToNotify.Any())
+                            {
+                                //No HoDs or Managers were found
+                                throw new Exception("No Head of Delegate or Managers were found for the selected group and nationality.");
+                            }
+                        }
+
+                        var requestedAccount = new Account
+                        {
+                            User = requestingUserEntity,
+                            Group = requestedGroup,
+                            Status = requestedAccountStatus,
+                            Role = Account.Roles.User
+                        };
+                        m_repositoryFacade.AccountRepository.Save(requestedAccount);
+
+                        foreach (var userToNotify in usersToNotify)
+                        {
+                            NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                                userToNotify.CmsUser,
+                                String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
+                                    requestedGroup.Name, model.FirstName, model.LastName),
+                                "User", "Pending");
+                        }
+
+                        transaction.Commit();
+                        TempData["requestAccessSuccess"] = true;
+
+                        view = PrepareNewActionSuccessRedirect(model);
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+
+                        view = PrepareNewView(model);
+                        ModelState.AddModelError("", ex.Message);
+                    }
+                }
+            }
+            else
+            {
+                view = PrepareNewView(model);
+            }
+
+            return view;
+        }
+
+        /// <summary>
         /// Gets a list of pending group accounts that the currently logged in user can accept/deny.
         /// </summary>
         /// <returns>View containing list of pending accounts.</returns>
@@ -181,28 +232,13 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade);
 
             var groupsWithHoDRole = currentUser.GetGroupsWithRole(Account.Roles.HeadOfDelegation);
-            var pendingHoDAccounts = GetAccountsInGroupWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingHoDApproval);
+            var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingHoDApproval, currentUser.Nationality);
 
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Account.Roles.Manager);
-            var pendingManagerAccounts = GetAccountsInGroupWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
+            var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
 
             var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts);
             return View("Pending", model);
-        }
-
-        /// <summary>
-        /// Gets a list of accounts in a group with the passed status.
-        /// </summary>
-        /// <param name="group">The groups the accounts should match.</param>
-        /// <param name="status">The status the accounts have.</param>
-        /// <returns>List of accounts matching passed parameters.</returns>
-        private List<Account> GetAccountsInGroupWithStatus(IEnumerable<Group> group, Account.AccountStatus status)
-        {
-            var accounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
-                group.Contains(account.Group)
-                && account.Status == status);
-
-            return accounts.ToList();
         }
 
         [HttpPost]
@@ -261,179 +297,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Processes a request access form.
-        /// </summary>
-        /// <param name="model">View model to process.</param>
-        /// <returns>Redirect to index on success with TempData. Reload RequestAccess view on failure.</returns>
-        [AllowAnonymous]
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult RequestAccess(UserViewModel model)
-        {
-            ActionResult view;
-
-            if (ModelState.IsValid)
-            {
-                using (var transaction = m_repositoryFacade.UserRepository.BeginTransaction())
-                {
-                    try
-                    {
-                        var requestingUserEntity = ConvertToDomainModel(model);
-                        m_repositoryFacade.UserRepository.Save(requestingUserEntity);
-
-                        var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
-
-                        var usersToNotify = GetGroupNationHoD(requestedGroup, requestingUserEntity.Nationality);
-                        var requestedAccountStatus = Account.AccountStatus.AwaitingHoDApproval;
-
-                        if (!usersToNotify.Any())
-                        {
-                            //The selected nation doesn't have a HoD in this group. Bypass and go straight to managers.
-                            usersToNotify = GetGroupManagers(requestedGroup);
-                            requestedAccountStatus = Account.AccountStatus.AwaitingManagerApproval;
-
-                            if (!usersToNotify.Any())
-                            {
-                                //No HoDs or Managers were found
-                                throw new Exception("No Head of Delegate or Managers were found for the selected group and nationality.");
-                            }
-                        }
-                        
-                        var requestedAccount = new Account
-                        {
-                            User = requestingUserEntity,
-                            Group = requestedGroup,
-                            Status = requestedAccountStatus,
-                            Role = Account.Roles.User
-                        };
-                        m_repositoryFacade.AccountRepository.Save(requestedAccount);
-
-                        foreach (var userToNotify in usersToNotify)
-                        {
-                            NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                                userToNotify.CmsUser,
-                                String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
-                                    requestedGroup.Name, model.FirstName, model.LastName),
-                                "User", "Pending");
-                        }
-                        
-                        transaction.Commit();
-                        TempData["requestAccessSuccess"] = true;
-
-                        view = PrepareNewActionSuccessRedirect(model);
-                    }
-                    catch (Exception ex)
-                    {
-                        transaction.Rollback();
-
-                        view = PrepareNewView(model);
-                        ModelState.AddModelError("", ex.Message);
-                    }
-                }
-            }
-            else
-            {
-                view = PrepareNewView(model);
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// Gets the managers of the passed group.
-        /// </summary>
-        /// <param name="group">The group to get managers for.</param>
-        /// <returns>List of SystemUsers for group managers.</returns>
-        private List<SystemUser> GetGroupManagers(Group group)
-        {
-            var groupManagerAccounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
-                account.Role == Account.Roles.Manager
-                && Equals(account.Group, group)
-                && account.Status == Account.AccountStatus.Activated);
-
-            var managerList = ConvertAccountEnumToSystemUserList(groupManagerAccounts);
-            return managerList;
-        }
-
-        /// <summary>
-        /// Converts an IEnumerable of Account to a List of SystemUser.
-        /// </summary>
-        /// <param name="accounts">The accounts to convert.</param>
-        /// <returns>List of SystemUser accounts.</returns>
-        private List<SystemUser> ConvertAccountEnumToSystemUserList(IEnumerable<Account> accounts)
-        {
-            var userList = new List<SystemUser>();
-
-            foreach (var account in accounts)
-            {
-                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade);
-                userList.Add(systemUser);
-            }
-
-            return userList;
-        }
-
-        /// <summary>
-        /// Gets the Head of Delegation of the passed nation within the passed group.
-        /// </summary>
-        /// <param name="group">The group the nation belongs to.</param>
-        /// <param name="nation">The nation the HoD belongs to.</param>
-        /// <returns>SystemUser containing the HoDs account or null if HoD is not found.</returns>
-        private List<SystemUser> GetGroupNationHoD(Group group, Nation nation)
-        {
-            var accountsOfHoD = m_repositoryFacade.AccountRepository.Get().Where(account =>
-                account.Role == Account.Roles.HeadOfDelegation
-                && Equals(account.Group, group)
-                && Equals(account.User.Nationality, nation)
-                && account.Status == Account.AccountStatus.Activated);
-
-            var listOfHoD = ConvertAccountEnumToSystemUserList(accountsOfHoD);
-            return listOfHoD;
-        }
-
-        /// <summary>
-        /// Runs on successful New action. Redirect user to Index.
-        /// </summary>
-        /// <param name="model">The model to use to generate any views.</param>
-        /// <returns>Redirect to index.</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Runs before returning the New view. Populates the select lists with DB data.
-        /// </summary>
-        /// <param name="model">The view model to populate the view with.</param>
-        /// <returns>View of the New page.</returns>
-        protected override ActionResult PrepareNewView(UserViewModel model)
-        {
-            model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
-        }
-
-        /// <summary>
-        /// Runs on successful Update action. Redirect user to Index.
-        /// </summary>
-        /// <param name="model">The model to use to generate any views.</param>
-        /// <returns>Redirect to index.</returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(UserViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Runs before returning the Update view. Populates select lists with DB data.
-        /// </summary>
-        /// <param name="model">The view model that should be used to generate the view.</param>
-        /// <returns>View of the update page.</returns>
-        protected override ActionResult PrepareUpdateView(UserViewModel model)
-        {
-            model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
         }
 
         /// <summary>
@@ -594,6 +457,149 @@ namespace Nato.Cms.App.Web.Controllers
             model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
 
             return model;
+        }
+
+        /// <summary>
+        /// Gets a list of accounts in a group with the passed status.
+        /// </summary>
+        /// <param name="group">The groups the accounts should match.</param>
+        /// <param name="status">The status the accounts have.</param>
+        /// <param name="nationality">The nationality of the users to return. If null users of all nationalities will be returned.</param>
+        /// <returns>List of accounts matching passed parameters.</returns>
+        private List<Account> GetAccountsInGroupsWithStatus(IEnumerable<Group> group, Account.AccountStatus status, Nation nationality = null)
+        {
+            var accounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                group.Contains(account.Group)
+                && account.Status == status);
+
+            if (nationality != null)
+            {
+                accounts = accounts.Where(account =>
+                    Equals(account.User.Nationality, nationality));
+            }
+
+            return accounts.ToList();
+        }
+
+        /// <summary>
+        /// Gets the managers of the passed group.
+        /// </summary>
+        /// <param name="group">The group to get managers for.</param>
+        /// <returns>List of SystemUsers for group managers.</returns>
+        private List<SystemUser> GetGroupManagers(Group group)
+        {
+            var groupManagerAccounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                account.Role == Account.Roles.Manager
+                && Equals(account.Group, group)
+                && account.Status == Account.AccountStatus.Activated);
+
+            var managerList = ConvertAccountEnumToSystemUserList(groupManagerAccounts);
+            return managerList;
+        }
+
+        /// <summary>
+        /// Converts an IEnumerable of Account to a List of SystemUser.
+        /// </summary>
+        /// <param name="accounts">The accounts to convert.</param>
+        /// <returns>List of SystemUser accounts.</returns>
+        private List<SystemUser> ConvertAccountEnumToSystemUserList(IEnumerable<Account> accounts)
+        {
+            var userList = new List<SystemUser>();
+
+            foreach (var account in accounts)
+            {
+                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade);
+                userList.Add(systemUser);
+            }
+
+            return userList;
+        }
+
+        /// <summary>
+        /// Gets the Head of Delegation of the passed nation within the passed group.
+        /// </summary>
+        /// <param name="group">The group the nation belongs to.</param>
+        /// <param name="nation">The nation the HoD belongs to.</param>
+        /// <returns>SystemUser containing the HoDs account or null if HoD is not found.</returns>
+        private List<SystemUser> GetGroupNationHoD(Group group, Nation nation)
+        {
+            var accountsOfHoD = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                account.Role == Account.Roles.HeadOfDelegation
+                && Equals(account.Group, group)
+                && Equals(account.User.Nationality, nation)
+                && account.Status == Account.AccountStatus.Activated);
+
+            var listOfHoD = ConvertAccountEnumToSystemUserList(accountsOfHoD);
+            return listOfHoD;
+        }
+
+        /// <summary>
+        /// Runs on successful New action. Redirect user to Index.
+        /// </summary>
+        /// <param name="model">The model to use to generate any views.</param>
+        /// <returns>Redirect to index.</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Runs before returning the New view. Populates the select lists with DB data.
+        /// </summary>
+        /// <param name="model">The view model to populate the view with.</param>
+        /// <returns>View of the New page.</returns>
+        protected override ActionResult PrepareNewView(UserViewModel model)
+        {
+            model = GetModelWithPopulatedSelectLists(model);
+            return View(model);
+        }
+
+        /// <summary>
+        /// Runs on successful Update action. Redirect user to Index.
+        /// </summary>
+        /// <param name="model">The model to use to generate any views.</param>
+        /// <returns>Redirect to index.</returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(UserViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Runs before returning the Update view. Populates select lists with DB data.
+        /// </summary>
+        /// <param name="model">The view model that should be used to generate the view.</param>
+        /// <returns>View of the update page.</returns>
+        protected override ActionResult PrepareUpdateView(UserViewModel model)
+        {
+            model = GetModelWithPopulatedSelectLists(model);
+            return View(model);
+        }
+
+        /// <summary>
+        /// Checks to see if a user exists in the CMS database.
+        /// </summary>
+        /// <param name="email">The email address of the user to look for.</param>
+        /// <returns>True if user exists, false otherwise</returns>
+        private bool UserExistsInCmsDb(string email)
+        {
+            const int ONE_USER = 1;
+            return m_repositoryFacade.UserRepository.Get().Count(user => user.Email == email) == ONE_USER;
+        }
+
+        /// <summary>
+        /// Checks to make sure the passed email has at least one active group account.
+        /// </summary>
+        /// <param name="email">The email address to look for.</param>
+        /// <returns>True if the user has at least one active account, false otherwise.</returns>
+        private bool UserHasCmsAccount(string email)
+        {
+            const int ONE_ACCOUNT = 1;
+
+            var targetUser = m_repositoryFacade.UserRepository.Get().First(user => user.Email == email);
+            var userAccountCount = m_repositoryFacade.AccountRepository.Get()
+                    .Count(account => account.Status == Account.AccountStatus.Activated && Equals(account.User, targetUser));
+
+            return userAccountCount >= ONE_ACCOUNT;
         }
     }
 }
