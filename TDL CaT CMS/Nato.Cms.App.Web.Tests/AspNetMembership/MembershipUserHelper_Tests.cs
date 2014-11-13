@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
     /// Tests for the UserHelper helper
     /// </summary>
     [TestClass]
-    public class UserHelper_Tests
+    public class MembershipUserHelper_Tests
     {
         /// <summary>
         /// Makes sure that GetUniqueUsername returns a unique, escaped username.
@@ -51,14 +51,9 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
                 return null;
             });
 
-            var mockProfileService = new Mock<IProfileService>();
-            var mockUserRepository = new Mock<IUserRepository>();
-
-            var userHelper = new MembershipUserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
-
             foreach (var test in testData)
             {
-                var username = userHelper.GetUniqueUsername(test.LastName, test.FirstName);
+                var username = MembershipUserHelper.GetUniqueUsername(test.LastName, test.FirstName, mockMembershipService.Object);
                 Assert.AreEqual(test.ExpectedUsername, username);
             }
         }
@@ -77,13 +72,11 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
                 "áíúéó"
             };
 
-            var userHelper = GetMockUserHelper();
-
             foreach (var invalidName in invalidNames)
             {
                 try
                 {
-                    userHelper.GetUniqueUsername(invalidName, "FirstName");
+                    MembershipUserHelper.GetUniqueUsername(invalidName, "FirstName", GetMembershipService().Object);
                     Assert.Fail("Exception was not thrown on: " + invalidName);
                 }
                 catch (ArgumentException) { }
@@ -104,13 +97,11 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
                 "áíúéó"
             };
 
-            var userHelper = GetMockUserHelper();
-
             foreach (var invalidName in invalidNames)
             {
                 try
                 {
-                    userHelper.GetUniqueUsername("LastName", invalidName);
+                    MembershipUserHelper.GetUniqueUsername("LastName", invalidName, GetMembershipService().Object);
                     Assert.Fail("Exception was not thrown on: " + invalidName);
                 }
                 catch (ArgumentException) { }
@@ -130,54 +121,43 @@ namespace Nato.Cms.App.Web.Tests.AspNetMembership
                 new{UserName = "GreenS01", Password = "TestPassword", User = new User{Email = "simon@borwell.com", FirstName = "Simon", LastName = "Green", Organisation = "borwell Ltd.", Position = "Software Engineer"}}
             };
 
-            var helper = GetMockUserHelper();
-
             foreach (var test in testValues)
             {
-                helper.CreateMembershipUser(test.UserName, test.Password, test.User);
+                MembershipUserHelper.CreateMembershipUser(test.UserName, test.Password, test.User, GetMembershipService().Object, GetProfileService().Object);
             }
         }
 
         /// <summary>
-        /// Make sure that CreateUser runs correctly.
+        /// Gets a mock membership service.
         /// </summary>
-        [TestMethod]
-        public void CreateUser_Test()
+        /// <returns>The new mock.</returns>
+        private Mock<IMembershipService> GetMembershipService()
         {
-            var userModels = new[]
-            {
-                new User {FirstName = "Ben", LastName = "Newman", Email = "Ben.Newman@borwell.com"},
-                new User {FirstName = "Jack", LastName = "Madderson", Email = "Jack.Madderson@borwell.com"},
-                new User {FirstName = "Simon", LastName = "Green", Email = "simon@borwell.com"}
-            };
-
-            var mockMembershipService = new Mock<IMembershipService>{DefaultValue = DefaultValue.Mock};
-            mockMembershipService.Setup(m => m.GetUser(It.IsAny<String>())).Returns(() => null);
-            mockMembershipService.Setup(m => m.CreateUser(It.IsAny<String>(), It.IsAny<String>(), It.IsAny<String>()).ProviderUserKey).Returns(new Guid());
-
-            var mockProfileService = new Mock<IProfileService>{DefaultValue = DefaultValue.Mock};
-            var mockUserRepository = new Mock<IUserRepository>();
-            var helper = new MembershipUserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
-
-            foreach (var user in userModels)
-            {
-                Assert.AreEqual(user, helper.CreateUser(user));
-            }
+            return new Mock<IMembershipService>{DefaultValue = DefaultValue.Mock};
         }
 
         /// <summary>
-        /// Gets a UserHelper using a basic Mock instance as the membership service.
+        /// Gets a mock profile service.
         /// </summary>
-        /// <returns>UserHelper initialised with Mock object.</returns>
-        private MembershipUserHelper GetMockUserHelper()
+        /// <returns>The new mock.</returns>
+        private Mock<IProfileService> GetProfileService()
         {
-            var mockMembershipService = new Mock<IMembershipService>();
-            var mockProfileService = new Mock<IProfileService> { DefaultValue = DefaultValue.Mock };
-            var mockUserRepository = new Mock<IUserRepository>();
-
-            var userHelper = new MembershipUserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
-
-            return userHelper;
+            return new Mock<IProfileService>{ DefaultValue = DefaultValue.Mock };
         }
+
+        ///// <summary>
+        ///// Gets a UserHelper using a basic Mock instance as the membership service.
+        ///// </summary>
+        ///// <returns>UserHelper initialised with Mock object.</returns>
+        //private MembershipUserHelper GetMockUserHelper()
+        //{
+        //    var mockMembershipService = new Mock<IMembershipService>();
+        //    var mockProfileService = new Mock<IProfileService> { DefaultValue = DefaultValue.Mock };
+        //    var mockUserRepository = new Mock<IUserRepository>();
+
+        //    var userHelper = new MembershipUserHelper(mockMembershipService.Object, mockProfileService.Object, mockUserRepository.Object);
+
+        //    return userHelper;
+        //}
     }
 }
