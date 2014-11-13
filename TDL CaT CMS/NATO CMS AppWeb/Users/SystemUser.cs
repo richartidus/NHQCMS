@@ -4,6 +4,7 @@ using System.Diagnostics.Tracing;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Web.Security;
+using System.Web.WebPages.Scope;
 using Microsoft.SharePoint.Client.Sharing;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users.AspNet;
@@ -365,6 +366,22 @@ namespace Nato.Cms.App.Web.Users
 
             var systemUser = new SystemUser(membershipUser, profile, user, repositoryFacade);
             return systemUser;
+        }
+
+        /// <summary>
+        /// Gets a SystemUser object via a creation token.
+        /// </summary>
+        /// <param name="creationToken">The creation token of the user to find.</param>
+        /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
+        /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
+        /// <param name="repositoryFacade">The repoistory to use for accessing CMS data.</param>
+        /// <returns>SystemUser for the user if the creation token exists, null otherwise.</returns>
+        public static SystemUser GetByCreationToken(string creationToken, IMembershipService membershipService,
+            IProfileService profileService, RepositoryFacade repositoryFacade)
+        {
+            var cmsUser = repositoryFacade.UserRepository.Get().FirstOrDefault(user => user.CreationToken == creationToken);
+
+            return cmsUser == null ? null : GetByUser(cmsUser, membershipService, profileService, repositoryFacade);
         }
 
         /// <summary>

@@ -24,6 +24,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class UserController : StandardMvcControllerBase<IUserRepository, UserViewModel, User, int>
     {
         /// <summary>
+        /// The length of the creation token.
+        /// </summary>
+        private const int CREATION_TOKEN_LENGTH = 24;
+
+        /// <summary>
         /// Repositories to use for DB access
         /// </summary>
         private readonly RepositoryFacade m_repositoryFacade = default(RepositoryFacade);
@@ -403,6 +408,40 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public ActionResult CreateFromEmailVerification(string creationToken)
+        {
+            if (!CheckCreationTokenFormat(creationToken))
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            var creatingUser = SystemUser.GetByCreationToken(creationToken, m_membershipService, m_profileService, m_repositoryFacade);
+            if (creatingUser == null)
+            {
+                return HttpNotFound();
+            }
+
+            var model = new CreateAccountViewModel
+            {
+                CreationToken = creationToken,
+                UserName = MembershipUserHelper.GetUniqueUsername(creatingUser.LastName, creatingUser.FirstName, m_membershipService)
+            };
+
+            return View("CreateFromEmailVerification", model);
+        }
+
+        /// <summary>
+        /// Checks to see if the passed creation token is in a correct format.
+        /// </summary>
+        /// <param name="token">The token to check.</param>
+        /// <returns>True if token is in a valid format, false otherwise.</returns>
+        private static bool CheckCreationTokenFormat(string token)
+        {
+            return token != null && token.Length == CREATION_TOKEN_LENGTH;
         }
 
         /// <summary>

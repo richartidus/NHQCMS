@@ -152,6 +152,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
@@ -418,6 +419,7 @@
     <Content Include="Views\Notification\Index.cshtml" />
     <Content Include="Views\User\Pending.cshtml" />
     <Content Include="Views\User\Details.cshtml" />
+    <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
