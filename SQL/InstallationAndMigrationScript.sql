@@ -136,7 +136,8 @@ INSERT INTO [cms].[dbo].[Nation] ("Id", "Name", "Abbreviation", "ShortAbbreviati
 	(99, 'Brazil', 'BRA', 'BR', 3),
 	(101, 'Taiwan', 'TAI', 'TI', 4),
 	(104, 'Singapore', 'SIN', 'SG', 3),
-	(105, 'China', 'CHI', 'CH', 3);
+	(105, 'China', 'CHI', 'CH', 3),
+	(666,'DLSS','DLS','DL',1);
 SET IDENTITY_INSERT [cms].[dbo].[Nation] OFF;
 
 SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
@@ -218,6 +219,9 @@ DECLARE @TempConfigurationItem TABLE (Id int,Name nvarchar(100),Abbreviation nva
 DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
 DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
 DECLARE @TempMovement TABLE (Id int,Name nvarchar(1),Active bit,[Order] int,vote bit)
+DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location nvarchar(max),hostId int,groupId int)
+DECLARE @TDLCatId int
+SET @TDLCatId = (SELECT Id FROM [cms].[dbo].[Group] WHERE Name='TDL CaT')
 
 INSERT INTO @TempNationMatching
 SELECT NewNation.Id,OldNation.NationID
@@ -226,7 +230,7 @@ INNER JOIN [cms].dbo.Nation NewNation
 ON OldNation.[2Character] COLLATE DATABASE_DEFAULT = NewNation.ShortAbbreviation COLLATE DATABASE_DEFAULT
 
 INSERT INTO @TempConfigurationItem
-SELECT oci.ConfigurationItemID,oci.Title,oci.AbbreviatedForm,oci.Active,oci.CIOrder,oci.Dormant,tnm.newNationId,3
+SELECT oci.ConfigurationItemID,oci.Title,oci.AbbreviatedForm,oci.Active,oci.CIOrder,oci.Dormant,tnm.newNationId,@TDLCatId
 FROM [DLWGCMDB].dbo.ConfigurationItem oci
 INNER JOIN @TempNationMatching tnm
 ON tnm.oldNationId = oci.CustodianNation
@@ -257,3 +261,34 @@ FROM [DLWGCMDB].[dbo].[Section] s
 SET IDENTITY_INSERT [cms].[dbo].[Movement] ON;
 INSERT INTO [cms].[dbo].[Movement] ("Id","Name","Active","Order","AllowVote")
 SELECT * FROM @TempMovement
+SET IDENTITY_INSERT [cms].[dbo].[Movement] OFF;
+
+INSERT INTO @TempMeeting
+SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,tnm.newNationId,@TDLCatId
+FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+JOIN @TempNationMatching tnm
+ON m.HostNationID = tnm.oldNationId
+WHERE m.HostNationID IS NOT NULL
+AND m.EndDate IS NOT NULL
+AND m.StartDate IS NOT NULL
+AND M.HostNationID != 8
+
+INSERT INTO @TempMeeting
+SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
+FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+WHERE m.HostNationID IS NULL
+AND m.StartDate IS NOT NULL
+AND m.StartDate IS NOT NULL
+
+INSERT INTO @TempMeeting
+SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
+FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+WHERE m.HostNationID =8
+AND m.StartDate IS NOT NULL
+AND m.StartDate IS NOT NULL
+
+
+SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
+INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId")
+SELECT * FROM @TempMeeting
+SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
