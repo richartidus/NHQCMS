@@ -217,6 +217,7 @@ SET IDENTITY_INSERT [cms].[dbo].[Service] OFF;
 DECLARE @TempConfigurationItem TABLE (Id int,Name nvarchar(100),Abbreviation nvarchar(10),active bit,CiOrder int,dormant bit,custodian int,groupId int)
 DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
 DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
+DECLARE @TempMovement TABLE (Id int,Name nvarchar(1),Active bit,[Order] int,vote bit)
 
 INSERT INTO @TempNationMatching
 SELECT NewNation.Id,OldNation.NationID
@@ -248,3 +249,11 @@ INSERT INTO [cms].[dbo].[ConfigurationItemEdition] ("Id","ConfigurationItemId","
 SELECT *
 FROM @TempConfigurationItemEdition
 SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
+
+INSERT INTO @TempMovement
+SELECT s.SectionID,s.Title,s.Active,s.SectionOrder,s.AllowVote
+FROM [DLWGCMDB].[dbo].[Section] s
+
+SET IDENTITY_INSERT [cms].[dbo].[Movement] ON;
+INSERT INTO [cms].[dbo].[Movement] ("Id","Name","Active","Order","AllowVote")
+SELECT * FROM @TempMovement
