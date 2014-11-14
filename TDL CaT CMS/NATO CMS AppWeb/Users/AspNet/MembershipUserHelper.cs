@@ -22,10 +22,10 @@ namespace Nato.Cms.App.Web.Users.AspNet
         /// The new user will have no permissions to any SharePoint site and can only log in.
         /// </summary>
         /// <returns>MembershipUser object representing the new user.</returns>
-        public static MembershipUser CreateUser(User cmsUser, IUserRepository userRepository, IMembershipService membershipService, IProfileService profileService)
+        public static MembershipUser CreateUser(User cmsUser, string password, IUserRepository userRepository, IMembershipService membershipService, IProfileService profileService)
         {
             var userName = GetUniqueUsername(cmsUser.LastName, cmsUser.FirstName, membershipService);
-            var membershipUser = CreateMembershipUser(userName, userName, cmsUser, membershipService, profileService);
+            var membershipUser = CreateMembershipUser(userName, password, cmsUser, membershipService, profileService);
 
             if (membershipUser.ProviderUserKey != null)
             {

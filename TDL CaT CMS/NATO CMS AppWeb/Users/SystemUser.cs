@@ -153,6 +153,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// The CreationToken assigned to the CMS user.
+        /// </summary>
+        public string CreationToken
+        {
+            get { return m_cmsUser.CreationToken; }
+            set { m_cmsUser.CreationToken = null; }
+        }
+
+        /// <summary>
         /// The nationality of the user.
         /// </summary>
         public Nation Nationality
@@ -246,6 +255,33 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// Gets a enumerable of accounts where the user has the passed status.
+        /// </summary>
+        /// <param name="status">The status to find.</param>
+        /// <returns>Enumerable of accounts where this user has the passed status.</returns>
+        public IEnumerable<Account> GetAccountsWithStatus(Account.AccountStatus status)
+        {
+            var accountResults = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                Equals(account.User, m_cmsUser)
+                && account.Status == status);
+
+            return accountResults;
+        }
+
+        /// <summary>
+        /// Sets all accounts for the user with the status AwaitingUserCreation to Activated.
+        /// </summary>
+        public void ActivateAccountsAwaitingUserCreation()
+        {
+            var accountsToBeActivated = GetAccountsWithStatus(Account.AccountStatus.AwaitingUserCreation);
+            foreach (var account in accountsToBeActivated)
+            {
+                account.Status = Account.AccountStatus.Activated;
+                m_repositoryFacade.AccountRepository.Save(account);
+            }
+        }
+
+        /// <summary>
         /// Gets a enumerable of groups where the user has an active account and the passed role.
         /// </summary>
         /// <param name="role">The role to find.</param>
@@ -286,13 +322,26 @@ namespace Nato.Cms.App.Web.Users
 
         /// <summary>
         /// Creates an ASP.NET MembershipUser using the existing CMS user model. If MembershipUser already exists does nothing.
+        /// Creation token is also cleared and any accounts awaiting user creation are changed to Activated.
         /// </summary>
-        public void CreateMembershipUser(IMembershipService membershipService, IProfileService profileService)
+        public void CreateMembershipUser(string password, IMembershipService membershipService, IProfileService profileService)
         {
             if (MembershipUser == null)
             {
-                MembershipUser = MembershipUserHelper.CreateUser(CmsUser, m_repositoryFacade.UserRepository, membershipService, profileService);
+                MembershipUser = MembershipUserHelper.CreateUser(CmsUser, password, m_repositoryFacade.UserRepository, membershipService, profileService);
             }
+
+            ClearCreationToken();
+            ActivateAccountsAwaitingUserCreation();
+        }
+
+        /// <summary>
+        /// Removes the users creation token so an account can no longer be created using it and saves user changes.
+        /// </summary>
+        private void ClearCreationToken()
+        {
+            CreationToken = null;
+            SaveChanges();
         }
 
         /// <summary>

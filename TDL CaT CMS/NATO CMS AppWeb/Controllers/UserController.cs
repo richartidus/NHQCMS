@@ -434,6 +434,35 @@ namespace Nato.Cms.App.Web.Controllers
             return View("CreateFromEmailVerification", model);
         }
 
+
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public ActionResult CreateFromEmailVerification(CreateAccountViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, m_membershipService, m_profileService, m_repositoryFacade);
+                    systemUser.CreateMembershipUser(model.NewPassword, m_membershipService, m_profileService);
+
+                    
+
+                    result = RedirectToAction("LogIn", "User");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError("", ex.Message);
+                    result = View("CreateFromEmailVerification", model);
+                }
+            }
+
+            return result;
+        }
+
         /// <summary>
         /// Checks to see if the passed creation token is in a correct format.
         /// </summary>
