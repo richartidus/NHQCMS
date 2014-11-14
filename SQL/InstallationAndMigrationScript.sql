@@ -236,10 +236,14 @@ DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
 DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
 DECLARE @TempMovement TABLE (Id int,Name nvarchar(1),Active bit,[Order] int,vote bit)
 DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location nvarchar(max),hostId int,groupId int)
-DECLARE @TempDocument Table (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int)
+DECLARE @TempDocument Table (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
+	subDate datetime,approvedDate datetime)
 DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(50))
 DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
+DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassificationId int)
 DECLARE @TDLCatId int
+DECLARE @DefaultDate datetime
+SET @DefaultDate = '1901-01-01 00:00:00.000'
 SET @TDLCatId = (SELECT Id FROM [cms].[dbo].[Group] WHERE Name='TDL CaT')
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -260,6 +264,15 @@ VALUES (1,1,'Draft'),(4,2,'Accepted'),(6,3,'Withdrawn'),(3,4,'ClarificationReque
 INSERT INTO @ReleasabilityMatcher
 VALUES (13,4,'Australia'),(7,4,'Australia'),(9,4,'Australia'),(10,1,'EAPC and Australia'),(12,3,'PfP'),(11,2,'EAPC'),(1,5,'DEFAULT'),
 (3,5,'DEFAULT'),(5,5,'DEFAULT'),(6,5,'DEFAULT'),(8,5,'DEFAULT'),(-1,5,'DEFAULT')
+--------------------------------------------------------------------------------------------------------------------------
+
+--- populate the classification matcher ----------------------------------------------------------------------------------
+INSERT INTO @ClassificationMatcher
+SELECT sc.SecurityClassificationID,c.Id
+FROM [DLWGCMDB].[dbo].[SecurityClassification] sc
+JOIN [cms].[dbo].[Classification] c
+ON sc.Title COLLATE DATABASE_DEFAULT = c.Name COLLATE DATABASE_DEFAULT
+WHERE sc.Active= 1
 --------------------------------------------------------------------------------------------------------------------------
 
 ---- populate configuration item transfer table and pass the data into the new DB ----------------------------------------
@@ -346,11 +359,12 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
--- gather the document data and pass into the new DB  --------------------------------------------------------------------
-IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile])
+-- gather the R0 document data and pass into the new DB  --------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=0)
 BEGIN
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,fsm.NewStatusId,rm.NewReleasabilityId
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -358,13 +372,41 @@ BEGIN
 	ON docRev.SubmissionStatusID = fsm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
 	WHERE docRev.RevisionNumber=0
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
+	AND docRev.AcceptedDate IS NULL
+	AND doc.DLCPID  NOT IN (69081,69079,69082,69164,69165,69245,69246,69244,69288,69292,69304,69308,69134,69135,68239,68241,69224,69228,69236)
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=0
+	AND docRev.ElectronicDocument!= 'null'
+	AND docRev.ElectronicDocument!=''
+	AND docRev.AcceptedDate IS NOT NULL
+	AND doc.DLCPID  NOT IN (69081,69079,69082,69164,69165,69245,69246,69244,69288,69292,69304,69308,69134,69135,68239,68241,69224,69228,69236)
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentFile] ON;
-	INSERT INTO [cms].[dbo].[DocumentFile] ("Id","ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId")
+	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
+	INSERT INTO [cms].[dbo].[DocumentFile] ("Id","ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
 	SELECT * FROM @TempDocument
+	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentFile] OFF;
+
+	INSERT INTO [cms].[dbo].[RevisionHistory] ("ThisDocumentId","OriginalDocumentId","RevisionDate","MeetingId","Revision")
+	SELECT Id,Id,subDate,MeetingId,revNumber
+	FROM @TempDocument
 END
 --------------------------------------------------------------------------------------------------------------------------
