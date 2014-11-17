@@ -150,7 +150,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Appropriate view depending on result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public  ActionResult Update(MeetingViewModel model)
+        public override  ActionResult Update(MeetingViewModel model)
         {
             ActionResult view;
 
