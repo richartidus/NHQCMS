@@ -50,6 +50,7 @@
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
+    <Compile Include="ParticipatingEntity.cs" />
     <Compile Include="GroupType.cs" />
     <Compile Include="FileStatus.cs" />
     <Compile Include="DocumentFile.cs" />
