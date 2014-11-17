@@ -242,6 +242,7 @@ DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(
 DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
 DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassificationId int)
 DECLARE @IgnoreList TABLE (Id int)
+DECLARE @badMeetings table (id int)
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
 SET @DefaultDate = '1901-01-01 00:00:00.000'
@@ -359,7 +360,10 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
-
+INSERT INTO @badMeetings
+SELECT MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting]
+where MeetingID not in (select Id from [cms].[dbo].[Meeting])
+INSERT INTO @badMeetings VALUES (-1)
 -- gather the R0 document data and pass into the new DB  --------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=0)
 BEGIN
@@ -420,6 +424,40 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.AcceptedDate IS NOT NULL
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R0',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=0
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	AND docRev.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R0',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=0
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	AND docRev.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentFile] ON;
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
@@ -499,6 +537,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+		INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R1',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=1
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R1',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=1
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -580,7 +653,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R2',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=2
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R2',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=2
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
 	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate FROM @TempDocument
@@ -659,6 +766,40 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R3',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=3
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R3',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=3
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -738,6 +879,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R4',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=4
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R4',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=4
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -817,6 +993,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R5',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=5
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R5',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=5
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -896,6 +1107,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R6',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=6
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R6',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=6
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -975,6 +1221,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R7',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=7
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R7',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=7
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -1054,6 +1335,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R8',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=8
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R8',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=8
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -1133,6 +1449,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R9',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=9
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R9',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=9
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -1212,6 +1563,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R10',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=10
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R10',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=10
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -1291,6 +1677,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R11',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=11
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R11',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=11
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -1370,6 +1791,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R12',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=12
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R12',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=12
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -1449,6 +1905,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R13',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=13
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R13',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=13
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -1528,6 +2019,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R14',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=14
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R14',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=14
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
@@ -1607,6 +2133,41 @@ BEGIN
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R15',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=15
+	AND docRev.AcceptedDate IS NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+
+	INSERT INTO @TempDocument
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R15',docRev.RevisionNumber,
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCP] doc
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
+	ON doc.DLCPID = docRev.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON docRev.SubmissionStatusID = fsm.OldStatusId
+	JOIN @ReleasabilityMatcher rm
+	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	WHERE docRev.RevisionNumber=15
+	AND docRev.AcceptedDate IS NOT NULL
+	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
+	
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 	
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
