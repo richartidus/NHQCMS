@@ -214,7 +214,9 @@ SET IDENTITY_INSERT [dbo].[Service] OFF;
 
 INSERT INTO DocumentType VALUES ('WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId')
 INSERT INTO DocumentType VALUES ('ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId')
-INSERT INTO DocumentNumberComponentOrdering VALUES('Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2)
+INSERT INTO DocumentType VALUES ('CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs')
+INSERT INTO DocumentNumberComponentOrdering VALUES('Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision')
 INSERT INTO DocumentNumberComponentOrdering VALUES('Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title',1)
+insert into DocumentNumberComponentOrdering values('CPNumber|-|Nation|-|DocType|-|Meeting',3)
 
 

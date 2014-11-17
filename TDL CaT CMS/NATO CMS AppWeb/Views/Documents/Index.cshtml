@@ -21,31 +21,25 @@
             if (doc.DocId == 0)
             {
                 <tr>
-                    <td>@Html.DisplayFor(m=>doc.Name)</td>
+                    <td>@Html.DisplayFor(m => doc.Name)</td>
                 </tr>
             }
             else
             {
                 <tr>
-                    <td>@Html.ActionLink(doc.Name, "Document", new {docId = doc.DocId})</td>
+                    <td>@Html.ActionLink(doc.Name, "Document", new { docId = doc.DocId })</td>
                     <td>@Html.DisplayFor(m => doc.Revision)</td>
                     <td>@Html.DisplayFor(m => doc.Status)</td>
                     @{
-                        if (doc.Available && doc.Status != FileStatus.Accepted)
-                        {
-                            <td><input class="btn btn-default edit" value="Edit Document"/><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
-                        }
-                        else
-                        {
-                            <td><input class="btn btn-default view" value="View Document" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
-                        }
+                        <td><input class="btn btn-default view" value="View Document" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                        
                         if (doc.Status == FileStatus.Accepted)
                         {
                             <td><input class="btn btn-danger newRevision" value="Create New Revision" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
                         }
                         else
                         {
-                            <td></td>
+                            <td><input class="btn btn-default edit" value="Edit Document" /><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
                         }
                     }
                 </tr>
@@ -54,7 +48,7 @@
     </table>
 </div>
 <script type="text/javascript">
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('.newRevision').click(function () {
             var doc = $(this).siblings('span.hidden');
             var postData = {
@@ -66,24 +60,24 @@
                 type: "POST",
                 datatype: 'json',
                 data: postData,
-                success: function(returnData) {
+                success: function (returnData) {
                     if (returnData != null && !$.isEmptyObject(returnData)) {
                         window.location.href = returnData;
                     } else {
                         alert("the document was not created successfully");
                     }
                 },
-                failure: function() {
+                failure: function () {
                     alert("the document was not created successfully");
                 }
             });
         });
 
-        $('.edit').click(function(e) {
+        $('.edit').click(function (e) {
             var doc = $(this).siblings('span.hidden');
             var postData = {
                 docName: doc.text(),
-                docId:$(doc).attr('id')
+                docId: $(doc).attr('id')
             }
             var regex = /([/])+([a-z]*)+([/])+([a-z]*)+([?])+([a-z]*)+([=])+([0-9]*)/i;
             $.ajax({
@@ -91,20 +85,20 @@
                 type: 'POST',
                 datatype: 'json',
                 data: postData,
-                success: function(returnData) {
+                success: function (returnData) {
                     if (returnData != null && returnData.view.match(regex)) {
                         window.location.href = returnData.view;
                     } else {
                         alert(returnData);
                     }
                 },
-                failure: function() {
+                failure: function () {
                     alert("Could not check out document");
                 }
             });
         });
 
-        $('.view').click(function(e) {
+        $('.view').click(function (e) {
             var doc = $(this).siblings('span.hidden');
             var postData = {
                 docName: doc.text(),
@@ -116,18 +110,18 @@
                 type: 'POST',
                 datatype: 'json',
                 data: postData,
-                success: function(returnData) {
+                success: function (returnData) {
                     if (returnData != null && returnData.filePath.match(regex)) {
                         download(e, returnData.filePath);
                     }
                 },
-                failure: function() {
+                failure: function () {
                     alert("Could not open document");
                 }
             });
         });
 
-        var download = function(e, filepath) {
+        var download = function (e, filepath) {
             e.preventDefault();
             window.open(filepath);
         };

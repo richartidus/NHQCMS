@@ -172,9 +172,6 @@ namespace Nato.Cms.App.Web.Controllers
                 DocTypeId = docFile.DocTypeId,
                 DocId = docFile.Id,
                 Group = docFile.Meeting.Group.Name,
-                Available =
-                    SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,
-                        _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Email, (Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
             };
 
             return docView;

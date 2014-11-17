@@ -219,13 +219,15 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON;
 	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags")
 	VALUES (1,'WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId'),
-		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId')
+		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId'),
+		(3,'CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs')
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
 	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order","DocTypeId")
 	VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title',1),
-	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2)
+	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2),
+	(3,'CPNumber|-|Nation|-|DocType|-|Meeting',3)
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
@@ -242,7 +244,9 @@ DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(
 DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
 DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassificationId int)
 DECLARE @IgnoreList TABLE (Id int)
-DECLARE @badMeetings table (id int)
+DECLARE @badMeetings TABLE (id int)
+DECLARE @TempMovementHistory TABLE (SectionId int,MovementDate datetime,DocId int,RevisionId int,MeetingId int)
+DECLARE @NotCp TABLE (Id int)
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
 SET @DefaultDate = '1901-01-01 00:00:00.000'
@@ -2179,5 +2183,90 @@ BEGIN
 	FROM @TempDocument td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON TD.Name = DF.Name
+END
+--------------------------------------------------------------------------------------------------------------------------
+
+-- populate the ChangeProposal table from DocumentFile -------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
+BEGIN
+	INSERT INTO @NotCp
+	SELECT DLCPID FROM [DLWGCMDB].[dbo].[DLCPCommentSheet]
+
+	INSERT INTO [cms].[dbo].[ChangeProposal] ("DocFileId")
+	SELECT Id FROM [cms].[dbo].[DocumentFile] df
+	WHERE df.Id NOT IN (SELECT * FROM @NotCp)
+END
+--------------------------------------------------------------------------------------------------------------------------
+
+-- populate the Movement history and pass into the new DB  ---------------------------------------------------------------
+IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[MovementHistory])
+BEGIN
+	DECLARE @i int
+	SET @i=0
+	WHILE(@i<16)
+	BEGIN
+		INSERT INTO @TempMovementHistory("SectionId","DocId","RevisionId","MeetingId","MovementDate")
+		SELECT om.SectionID,rh.ThisDocumentId,rh.Revision,om.MeetingID,om.MovementDate
+		FROM [DLWGCMDB].[dbo].[DLCPMovement] om
+		JOIN [DLWGCMDB].[dbo].[Section] os
+		ON om.SectionID=os.SectionID
+		JOIN [DLWGCMDB].[dbo].DLCP od
+		ON om.DLCPID = od.DLCPID
+		JOIN [DLWGCMDB].[dbo].[DLCPRevision] olr
+		ON od.DLCPID = olr.DLCPID
+		JOIN [cms].[dbo].RevisionHistory rh
+		ON olr.DLCPID = rh.OriginalDocumentId
+		where om.DLCPID IN (select id from [cms].[dbo].[DocumentFile])
+		AND om.MeetingID IN (select id from [cms].[dbo].[Meeting])
+		AND olr.RevisionNumber=@i
+		AND rh.Revision=@i
+		ORDER BY OM.DLCPMovementID
+
+		SET @i=@i+1
+	END
+
+	INSERT INTO [cms].[dbo].[MovementHistory] ("ChangePropId","MovementId","MovedTime" ,"MeetingId")
+	SELECT cp.Id,mh.SectionId,mh.MovementDate,mh.MeetingId FROM @TempMovementHistory mh
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON mh.DocId=cp.DocFileId
+	where mh.DocId in (select id from [cms].[dbo].[DocumentFile])
+	
+END
+--------------------------------------------------------------------------------------------------------------------------
+
+-- populate the CommentSheet table with comment sheet documents ----------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
+BEGIN
+	IF EXISTS (SELECT * FROM @NotCp)
+	BEGIN
+		DELETE FROM @NotCp
+	END
+	INSERT INTO @NotCp
+	SELECT DLCPID FROM [DLWGCMDB].[dbo].[DLCPCommentSheet]
+
+	INSERT INTO [cms].[dbo].[DocumentFile] ("DocTypeId","ClassificationId","ConfigItemId","MeetingId","ReleasabilityId","Status","Name")
+	SELECT *
+	FROM 
+
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("ChangePropId","MeetingId","NationId","Status","DocId","AcceptedDate")
+	SELECT cp.Id,cs.MeetingID,CS.OriginatingNationID,fsm.NewStatusId,cs.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON cp.DocFileId=cs.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON fsm.OldStatusId = cs.SubmissionStatusID
+	WHERE CS.DLCPID IN (SELECT * FROM @NotCp)
+	AND cs.AcceptedDate IS NOT NULL
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("ChangePropId","MeetingId","NationId","Status","DocId","AcceptedDate")
+	SELECT cp.Id,cs.MeetingID,CS.OriginatingNationID,fsm.NewStatusId,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON cp.DocFileId=cs.DLCPID
+	JOIN @FileStatusMatcher fsm
+	ON fsm.OldStatusId = cs.SubmissionStatusID
+	WHERE CS.DLCPID IN (SELECT * FROM @NotCp)
+	AND cs.AcceptedDate IS NULL
 END
 --------------------------------------------------------------------------------------------------------------------------
