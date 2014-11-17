@@ -246,7 +246,7 @@ DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassification
 DECLARE @IgnoreList TABLE (Id int)
 DECLARE @badMeetings TABLE (id int)
 DECLARE @TempMovementHistory TABLE (SectionId int,MovementDate datetime,DocId int,RevisionId int,MeetingId int)
-DECLARE @NotCp TABLE (Id int)
+DECLARE @CommentSheet TABLE (Id int)
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
 SET @DefaultDate = '1901-01-01 00:00:00.000'
@@ -2189,12 +2189,8 @@ END
 -- populate the ChangeProposal table from DocumentFile -------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
-	INSERT INTO @NotCp
-	SELECT DLCPID FROM [DLWGCMDB].[dbo].[DLCPCommentSheet]
-
 	INSERT INTO [cms].[dbo].[ChangeProposal] ("DocFileId")
 	SELECT Id FROM [cms].[dbo].[DocumentFile] df
-	WHERE df.Id NOT IN (SELECT * FROM @NotCp)
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -2237,36 +2233,114 @@ END
 -- populate the CommentSheet table with comment sheet documents ----------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
-	IF EXISTS (SELECT * FROM @NotCp)
+	IF EXISTS (SELECT * FROM @TempDocument)
 	BEGIN
-		DELETE FROM @NotCp
+		DELETE FROM @TempDocument
 	END
-	INSERT INTO @NotCp
-	SELECT DLCPID FROM [DLWGCMDB].[dbo].[DLCPCommentSheet]
 
-	INSERT INTO [cms].[dbo].[DocumentFile] ("DocTypeId","ClassificationId","ConfigItemId","MeetingId","ReleasabilityId","Status","Name")
-	SELECT *
-	FROM 
-
-
-	INSERT INTO [cms].[dbo].[CommentSheet] ("ChangePropId","MeetingId","NationId","Status","DocId","AcceptedDate")
-	SELECT cp.Id,cs.MeetingID,CS.OriginatingNationID,fsm.NewStatusId,cs.AcceptedDate
+	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
+	SELECT cs.ElectronicDocument,cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
-	JOIN [cms].[dbo].[ChangeProposal] cp
-	ON cp.DocFileId=cs.DLCPID
-	JOIN @FileStatusMatcher fsm
-	ON fsm.OldStatusId = cs.SubmissionStatusID
-	WHERE CS.DLCPID IN (SELECT * FROM @NotCp)
-	AND cs.AcceptedDate IS NOT NULL
+	JOIN @ClassificationMatcher cm
+	ON cm.OldClassificationId = cs.SecurityClassification
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON d.DLCPID = cs.DLCPID
+	JOIN @ReleasabilityMatcher rm
+	ON rm.OldReleasabilityId = cs.DistributionCaveat
+	JOIN @FileStatusMatcher fm
+	ON fm.OldStatusId = cs.SubmissionStatusID
+	WHERE cs.AcceptedDate IS NOT NULL
+	AND cs.DateCreated IS NOT NULL
+	AND CS.DLCPCommentSheetID NOT IN (20989,20914,20710,20524,20669,20616,20576,20541,20655,20648,20900,20859,20691,20611)
 
-	INSERT INTO [cms].[dbo].[CommentSheet] ("ChangePropId","MeetingId","NationId","Status","DocId","AcceptedDate")
-	SELECT cp.Id,cs.MeetingID,CS.OriginatingNationID,fsm.NewStatusId,@DefaultDate
+	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
+	SELECT replace(cs.ElectronicDocument,'.doc','GBR-C-M01.doc'),cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
-	JOIN [cms].[dbo].[ChangeProposal] cp
-	ON cp.DocFileId=cs.DLCPID
-	JOIN @FileStatusMatcher fsm
-	ON fsm.OldStatusId = cs.SubmissionStatusID
-	WHERE CS.DLCPID IN (SELECT * FROM @NotCp)
-	AND cs.AcceptedDate IS NULL
+	JOIN @ClassificationMatcher cm
+	ON cm.OldClassificationId = cs.SecurityClassification
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON d.DLCPID = cs.DLCPID
+	JOIN @ReleasabilityMatcher rm
+	ON rm.OldReleasabilityId = cs.DistributionCaveat
+	JOIN @FileStatusMatcher fm
+	ON fm.OldStatusId = cs.SubmissionStatusID
+	WHERE cs.DLCPCommentSheetID = 20576
+
+	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
+	SELECT cs.ElectronicDocument,cs.DateCreated,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
+	JOIN @ClassificationMatcher cm
+	ON cm.OldClassificationId = cs.SecurityClassification
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON d.DLCPID = cs.DLCPID
+	JOIN @ReleasabilityMatcher rm
+	ON rm.OldReleasabilityId = cs.DistributionCaveat
+	JOIN @FileStatusMatcher fm
+	ON fm.OldStatusId = cs.SubmissionStatusID
+	WHERE cs.AcceptedDate IS NULL
+	AND cs.DateCreated IS NOT NULL
+	and cs.DLCPCommentSheetID not in (20851,20843,20847,20845,20846,20849,20842,20844,20848,20850,21016,20654,20507,20391,20840)
+	
+	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
+	SELECT cs.ElectronicDocument,@DefaultDate,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
+	JOIN @ClassificationMatcher cm
+	ON cm.OldClassificationId = cs.SecurityClassification
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON d.DLCPID = cs.DLCPID
+	JOIN @ReleasabilityMatcher rm
+	ON rm.OldReleasabilityId = cs.DistributionCaveat
+	JOIN @FileStatusMatcher fm
+	ON fm.OldStatusId = cs.SubmissionStatusID
+	WHERE cs.AcceptedDate IS NOT NULL
+	AND cs.DateCreated IS NULL
+	
+
+
+	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
+	SELECT cs.ElectronicDocument,@DefaultDate,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
+	JOIN @ClassificationMatcher cm
+	ON cm.OldClassificationId = cs.SecurityClassification
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON d.DLCPID = cs.DLCPID
+	
+	JOIN @ReleasabilityMatcher rm
+	ON rm.OldReleasabilityId = cs.DistributionCaveat
+	JOIN @FileStatusMatcher fm
+	ON fm.OldStatusId = cs.SubmissionStatusID
+	WHERE cs.AcceptedDate IS NULL
+	AND cs.DateCreated IS NULL
+
+	update @TempDocument
+	set revNumber=0 
+	where Name not like '%-R[0-9].doc'
+	and Name not like '%-R[0-9].docx'
+
+	update @TempDocument
+	set revNumber=1
+	where name like '%-R1.doc'
+
+	update @TempDocument
+	set revNumber=2
+	where name like '%-R2.doc'
+
+	update @TempDocument
+	set revNumber=3
+	where name like '%-R3.doc'
+
+	delete from @TempDocument where Name like ''
+
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate FROM @TempDocument
+
+	INSERT INTO [cms].[dbo].[RevisionHistory]("OriginalDocumentId","MeetingId","ThisDocumentId","Revision","RevisionDate")
+	SELECT df.Id,df.MeetingId,df.Id,df.RevisionNumber,df.UploadedTime
+	FROM @TempDocument td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON df.Name = td.Name
+	WHERE td.revNumber=0
+
+
 END
 --------------------------------------------------------------------------------------------------------------------------
