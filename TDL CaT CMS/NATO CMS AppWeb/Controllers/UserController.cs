@@ -80,6 +80,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 ViewBag.RequestAccessSuccess = true;
             }
+            if (Convert.ToBoolean(TempData["CreateAccountSuccess"]))
+            {
+                ViewBag.CreateAccountSuccess = true;
+            }
 
             return View(model);
         }
@@ -250,6 +254,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Pending", model);
         }
 
+        /// <summary>
+        /// Processes a pending user using the action selected.
+        /// </summary>
+        /// <param name="model">Model of what to do to which user.</param>
+        /// <returns>Redirect to Pending view with result.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Pending(PendingAccountActionViewModel model)
@@ -452,6 +461,7 @@ namespace Nato.Cms.App.Web.Controllers
                     //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
                     SharePointAdmin.AddUserToSiteAsOwner(systemUser.MembershipUser.UserName);
 
+                    TempData["CreateAccountSuccess"] = true;
                     result = RedirectToAction("LogIn", "User");
                 }
                 catch (Exception ex)

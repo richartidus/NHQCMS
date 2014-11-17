@@ -14,6 +14,14 @@
             You will receive your credentials once your request has been accepted.
         </div>
     }
+    
+    @if (ViewBag.CreateAccountSuccess != null)
+    {
+        <div class="alert alert-success" role="alert">
+            <strong>Your account has been created.</strong><br />
+            You can now log in using your credentials below.
+        </div>
+    }
 
     @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "login-form" }))
     {
