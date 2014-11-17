@@ -170,7 +170,7 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
-        /// Gets URL encoded version of passed string. Characters ' ', '&' and '/' are first replaced with '_'.
+        /// Gets URL encoded version of passed string. Characters ' ', '&amp;' and '/' are first replaced with '_'.
         /// </summary>
         /// <param name="str">The string to convert.</param>
         /// <returns>URL encoded string.</returns>

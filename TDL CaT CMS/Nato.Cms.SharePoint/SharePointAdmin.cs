@@ -69,10 +69,24 @@ namespace Nato.Cms.SharePoint
             return user;
         }
 
-        public static void AddUserToSite(Site site, User user)
+        //TODO: Finish this for groups/roles integration in SharePoint.
+        public static Web CreateWeb(string title, string description)
         {
             var context = GetAdministrativeContext();
-            
+
+            var url = SharePointHelper.SHAREPOINT_URL + SharePointHelper.GetSiteUrl(title);
+            var webCreationInformation = new WebCreationInformation
+            {
+                Title = title,
+                Description = description,
+                Url = url,
+                UseSamePermissionsAsParentSite = false
+            };
+            var web = context.Web.Webs.Add(webCreationInformation);
+
+            var groups = web.SiteGroups;
+
+            return web;
         }
     }
 }
