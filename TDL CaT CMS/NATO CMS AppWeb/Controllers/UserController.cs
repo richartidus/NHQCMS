@@ -412,14 +412,14 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public ActionResult CreateFromEmailVerification(string creationToken)
+        public ActionResult CreateFromEmailVerification(string token)
         {
-            if (!CheckCreationTokenFormat(creationToken))
+            if (!CheckCreationTokenFormat(token))
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
 
-            var creatingUser = SystemUser.GetByCreationToken(creationToken, m_membershipService, m_profileService, m_repositoryFacade);
+            var creatingUser = SystemUser.GetByCreationToken(token, m_membershipService, m_profileService, m_repositoryFacade);
             if (creatingUser == null)
             {
                 return HttpNotFound();
@@ -427,7 +427,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var model = new CreateAccountViewModel
             {
-                CreationToken = creationToken,
+                CreationToken = token,
                 UserName = MembershipUserHelper.GetUniqueUsername(creatingUser.LastName, creatingUser.FirstName, m_membershipService)
             };
 
@@ -449,7 +449,8 @@ namespace Nato.Cms.App.Web.Controllers
                     var systemUser = SystemUser.GetByCreationToken(model.CreationToken, m_membershipService, m_profileService, m_repositoryFacade);
                     systemUser.CreateMembershipUser(model.NewPassword, m_membershipService, m_profileService);
 
-                    
+                    //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
+                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.MembershipUser.UserName);
 
                     result = RedirectToAction("LogIn", "User");
                 }
@@ -458,6 +459,10 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelError("", ex.Message);
                     result = View("CreateFromEmailVerification", model);
                 }
+            }
+            else
+            {
+                result = View("CreateFromEmailVerification", model);
             }
 
             return result;

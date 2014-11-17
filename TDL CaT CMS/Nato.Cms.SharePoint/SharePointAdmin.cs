@@ -69,6 +69,23 @@ namespace Nato.Cms.SharePoint
             return user;
         }
 
+        /// <summary>
+        /// Adds the passed user to the applications SharePoint site as an owner.
+        /// </summary>
+        /// <param name="userName">Username of the user to add to the site.</param>
+        public static void AddUserToSiteAsOwner(string logonName)
+        {
+            var context = GetAdministrativeContext();
+
+            var user = context.Web.EnsureUser(logonName);
+            context.Web.SiteUsers.AddUser(user);
+
+            var ownerGroup = context.Web.AssociatedOwnerGroup;
+            ownerGroup.Users.AddUser(user);
+
+            context.ExecuteQuery();
+        }
+
         //TODO: Finish this for groups/roles integration in SharePoint.
         public static Web CreateWeb(string title, string description)
         {
