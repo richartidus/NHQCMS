@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     {
         public const string LocalPath = "/docs";
         public const string Success = "true";
-        private const string TemplatesPath = "templates/{0}_template.dotx";
+        private const string TemplatesPath = "templates/{0}_template";
 
         /// <summary>
         /// create new document with the DocumentFileGenerator, then upload to sharepoint with the SharePointFileHandler
@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         {
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
 
-            string localTemplateName = String.Format(TemplatesPath, docType.Name);
+            string localTemplateName = String.Format(TemplatesPath+docType.FileType.TemplateExtension, docType.Name);
             string file;
             string result = CheckoutDocument(groupName, localTemplateName, false,cookie, out file);
 

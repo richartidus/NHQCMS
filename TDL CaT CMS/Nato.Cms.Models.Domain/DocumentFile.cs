@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -62,6 +63,8 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Meeting")]
         public int MeetingId { get; private set; }
 
+        public int NationId { get; private set; }
+
         /// <summary>
         /// EF constructor
         /// </summary>
@@ -76,7 +79,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docTypeId"></param>
         /// <param name="configItemId"></param>
         /// <param name="id">Datastore id of the file</param>
-        public DocumentFile(int meetingId,int classificationId,int releasabiliyId,int docTypeId,int configItemId, int id = default(int)) : base(id)
+        public DocumentFile(int meetingId,int classificationId,int releasabiliyId,int docTypeId,int configItemId,int nationId, int id = default(int)) : base(id)
         {
             MeetingId = meetingId;
             UploadedTime = DateTime.UtcNow;
@@ -85,6 +88,7 @@ namespace Nato.Cms.Models.Domain
             ClassificationId = classificationId;
             DocTypeId = docTypeId;
             ConfigItemId = configItemId;
+            NationId = nationId;
         }
 
         public virtual Meeting Meeting { get; set; }

@@ -1,0 +1,135 @@
+@using Nato.Cms.App.Web.Models
+@model MultiLinkDocumentsViewModel
+
+<div class="row-fluid" style="margin-top: 10px;">
+    <span class="hidden" id="mlNumber">@Model.NewMlNumber</span>
+    <strong>New ML Number? </strong>
+    @{
+
+        @Html.RadioButtonFor(m => m.NewMl, true)<span>Yes</span>
+        @Html.RadioButtonFor(m => m.NewMl, false)<span>No</span>
+
+
+    }
+    <div id="MlNumberLink" style="display:none;">
+        <h3>Select Existing ML Number:</h3>
+        @{
+            Html.RenderPartial("_SelectionDropDownsPartial", Model);
+        }
+    </div>
+    <div id="MlNumberLinkList">
+        @{
+            Html.RenderPartial("../DocumentGeneration/_LinkNumbersListPartial",new List<LinkNumbersViewModel>());    
+        }
+    </div>
+</div>
+<div class="row-fluid" id="ReferenceDocs">
+    <div class="hidden" id="groupId"></div>
+    <h3>Select Reference Documents:</h3>
+    @{
+        Html.RenderPartial("_SelectionDropDownsPartial", Model);
+    }
+</div>
+<div class="row-fluid" id="LinkDocumentsList">
+    @{
+        Html.RenderPartial("../DocumentGeneration/_LinkDocumentsListPartial", new LinkDocumentsListModel());
+    }
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        if ($('#mlNumber').text() != 0) {
+            var referenceDropDowns = $('#MultiLinksPartial #ReferenceDocs select');
+            var linkDropDowns = $('#MultiLinksPartial #MlNumberLink select');
+            var referenceSelects = $('#LinkDocumentsList td input.btn');
+            var linkSelects = $('#MlNumberLinkList td input.btn');
+            var numb = @Model.NewMlNumber
+            
+
+            referenceDropDowns.change(function () {
+                var postData = {
+                    groupId: $('#groupId').text(),
+                    configItemId: $('#ReferenceDocs .configItem option:selected').attr('id'),
+                    docTypeId: $('#ReferenceDocs .docType option:selected').attr('id'),
+                    meetingId: $('#ReferenceDocs .meeting option:selected').attr('id'),
+                    classificationId: $('#ReferenceDocs .classification option:selected').attr('id')
+                }
+                var action = '@Url.Action("GetDocumentsList","MultiLinkDocumentSelection")';
+                getUpdatedFilterList(postData, action, $('#LinkDocumentsList'));
+            });
+
+
+            var options = $('input[name="NewMl"]');
+            options.change(function () {
+                if ($(this).attr('value') === "True") {
+                    update(numb, "MlNumber")
+                    $('#MlNumberLink').hide();
+                    $('#MlNumberLinkList').hide();
+                    $('.mlNumber').text(numb);
+                } else {
+                    $('#MlNumberLink').show();
+                }
+            });
+
+            linkDropDowns.change(function () {
+                var postData = {
+                    groupId: $('#groupId').text(),
+                    configItemId: $('#MlNumberLink .configItem option:selected').attr('id'),
+                    docTypeId: $('#MlNumberLink .docType option:selected').attr('id'),
+                    meetingId: $('#MlNumberLink .meeting option:selected').attr('id'),
+                    classificationId: $('#MlNumberLink .classification option:selected').attr('id')
+                }
+                var action = '@Url.Action("GetMlNumberList", "MultiLinkDocumentSelection")';
+                getUpdatedFilterList(postData, action, $('#MlNumberLinkList'));
+            });
+
+            var getUpdatedFilterList = function (postData, actionUrl, successObj) {
+                $.ajax({
+                    url: actionUrl,
+                    type: 'POST',
+                    datatype: 'json',
+                    data: postData,
+                    success: function (returnData) {
+                        successObj.html(returnData);
+                        referenceSelects = $('#LinkDocumentsList td input.btn');
+                        linkSelects = $('#MlNumberLinkList td input.btn');
+                        bindSelects();
+                    }
+                });
+            }
+
+            var update = function (selectionText, obj) {
+                var postData = { newSelection: selectionText, objectType: obj };
+
+                $.ajax({
+                    url: '@Url.Action("UpdateDocumentName","DocumentGeneration")',
+                    type: "POST",
+                    dataType: 'json',
+                    data: postData
+                });
+            };
+
+            var bindSelects = function () {
+                referenceSelects.click(function () {
+                    var postData = { fileId: $(this).attr('id') };
+                    $.ajax({
+                        url: '@Url.Action("AddSelectedFileToDocumentsLinkList","MultiLinkDocumentSelection")',
+                        type: 'POST',
+                        data: postData,
+                        success: function (returnData) {
+                            $('#LinkedDocuments').html(returnData);
+                        }
+                    });
+                });
+
+                linkSelects.click(function () {
+                    var id=$(this).attr('id');
+                    update(id, "MlNumber");
+                    $('.mlNumber').text(id);
+                });
+            };
+            $('.mlNumber').text(numb);
+            update(numb, "MlNumber");
+        }
+    });
+</script>

@@ -192,15 +192,26 @@
     <Compile Include="Migrations\201411130933404_DataMigrationSetup.Designer.cs">
       <DependentUpon>201411130933404_DataMigrationSetup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.cs" />
+    <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.Designer.cs">
+      <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411101127041_NationDocumentPermissions.cs" />
+    <Compile Include="Migrations\201411101127041_NationDocumentPermissions.Designer.cs">
+      <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
+    <Compile Include="ModelMapping\FileTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementHistoryMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
+    <Compile Include="ModelMapping\MultiDocumentsDocumentFileLinkMap.cs" />
+    <Compile Include="ModelMapping\MultiLinkDocumentsMap.cs" />
     <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
@@ -220,6 +231,7 @@
     <Compile Include="Repositories\DocumentFileRepository.cs" />
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
+    <Compile Include="Repositories\FileTypeRepository.cs" />
     <Compile Include="Repositories\IChangeProposalRepository.cs" />
     <Compile Include="Repositories\ICommentSheetRepository.cs" />
     <Compile Include="Repositories\ICommunityRepository.cs" />
@@ -231,10 +243,13 @@
     <Compile Include="Repositories\IDocumentFileRepository.cs" />
     <Compile Include="Repositories\IDocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\IDocumentTypeRepository.cs" />
+    <Compile Include="Repositories\IFileTypeRepository.cs" />
     <Compile Include="Repositories\IGroupRepository.cs" />
     <Compile Include="Repositories\IMeetingRepository.cs" />
     <Compile Include="Repositories\IMovementHistoryRepository.cs" />
     <Compile Include="Repositories\IMovementRepository.cs" />
+    <Compile Include="Repositories\IMultiDocumentsDocumentFileLinkRepository.cs" />
+    <Compile Include="Repositories\IMultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
     <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
@@ -245,6 +260,8 @@
     <Compile Include="Repositories\MeetingRepository.cs" />
     <Compile Include="Repositories\MovementHistoryRepository.cs" />
     <Compile Include="Repositories\MovementRepository.cs" />
+    <Compile Include="Repositories\MultiDocumentsDocumentFileLinkRepository.cs" />
+    <Compile Include="Repositories\MultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
@@ -365,6 +382,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411130933404_DataMigrationSetup.resx">
       <DependentUpon>201411130933404_DataMigrationSetup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411030934269_AddMultiLinkDocuments.resx">
+      <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411101127041_NationDocumentPermissions.resx">
+      <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

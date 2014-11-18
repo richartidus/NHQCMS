@@ -164,6 +164,7 @@
     <Compile Include="Controllers\CommunityController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
+    <Compile Include="Controllers\MultiLinkDocumentSelectionController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\ServiceController.cs" />
     <Compile Include="Controllers\NatoRankTitleController.cs" />
@@ -190,6 +191,7 @@
     <Compile Include="Models\MeetingViewModel.cs" />
     <Compile Include="Models\MovementHistoryViewModel.cs" />
     <Compile Include="Models\MovementsViewModel.cs" />
+    <Compile Include="Models\MultiLinkDocumentsViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Models\RevisionHistoryViewModel.cs" />
     <Compile Include="Models\ServiceViewModel.cs" />
@@ -206,10 +208,13 @@
     <Compile Include="Ninject\DocumentFileRepositoryResolver.cs" />
     <Compile Include="Ninject\DocumentNumberComponentOrderingRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\DocumentTypeRepositoryResolver.cs" />
+    <Compile Include="Ninject\FileTypeRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\MovementHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\MovementRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\MultiDocumentsDocumentFileLinkRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\MultiLinkDocumentsRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\RevisionHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
@@ -395,6 +400,11 @@
     <Content Include="Views\Home\Error.cshtml" />
     <Content Include="Views\Movements\New.cshtml" />
     <Content Include="Views\Documents\Document.cshtml" />
+    <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_LinkedDocumentsListView.cshtml" />
+    <Content Include="Views\Shared\_SelectionDropDownsPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_LinkNumbersListPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
@@ -415,12 +425,17 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="packages.config" />
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
     <None Include="Project_Readme.html" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Views\Shared\_SelectionDropDownsPartial.cshtml</ApplicationManifest>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />

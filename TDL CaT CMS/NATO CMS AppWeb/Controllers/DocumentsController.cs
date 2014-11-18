@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -23,7 +24,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         public ActionResult Index(int groupId)
         {
-            List<DocumentsViewModel> documents = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId).OrderBy(df=>df.Id).Select(ConvertToViewModel).ToList();
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            List<DocumentsViewModel> documents = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
+                .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Id))
+                .OrderBy(df => df.Id).Select(ConvertToViewModel).ToList();
+
             if (documents.Any())
             {
                 documents.First().Group = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
@@ -31,7 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                documents.Add(new DocumentsViewModel{Name = "No Documents in this group."});
+                documents.Add(new DocumentsViewModel{Name = "No Documents in this group available for viewing."});
             }
             return View(documents);
         }
@@ -61,6 +66,18 @@ namespace Nato.Cms.App.Web.Controllers
                     });
                 }
                 docView.CommentSheets =_repositoryFacade.CommentSheetRepository.Get().Where(cs => cs.ChangePropId.Equals(changeProposal.Id)).Select(ConvertToCommentSheetViewModel).ToList();
+
+                var multiLinks =_repositoryFacade.MultiLinkDocumentsRepository.Get().Where(mld => mld.ChangeProp.DocFileId.Equals(docId)).ToList();
+                if (multiLinks.Any())
+                {
+                    var linkedDocuments =_repositoryFacade.MultiDocumentsDocumentFileLinkRepository.Get()
+                        .Where(mddfl => mddfl.MlNumberId.Equals(multiLinks.First().MlNumberId)).ToList();
+                    docView.LinkedDocumentFiles= new List<DocumentFile>(linkedDocuments.Count);
+                    linkedDocuments.ForEach(ld=>docView.LinkedDocumentFiles.Add(_repositoryFacade.DocFileRepository.Get(ld.DocFileId)));
+
+                    docView.MlDocumentFiles = _repositoryFacade.MultiLinkDocumentsRepository.Get().Where(mld => mld.MlNumberId.Equals(multiLinks.First().MlNumberId))
+                        .Select(mld => mld.ChangeProp.DocFile).ToList();
+                }
 
             }
             int originalDocId = _repositoryFacade.RevisionHistoryRepository.Get().First(rh => rh.ThisDocumentId.Equals(docFile.Id)).OriginalDocumentId;
@@ -159,6 +176,27 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.DocFileRepository.Get(docId).Meeting.Group.Name, file.FileName,(Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             
             return RedirectToAction("CheckedOutDocument",new {documentId=docId,upload="upload Complete"});
+        }
+
+        [HttpPost]
+        public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId)
+        {
+            IEnumerable<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId.Equals(groupId));
+            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs);
+            return PartialView("DisplayTemplates/_DocumentsDisplaytablePartial", docs.Select(ConvertToViewModel));
+        }
+
+        [HttpPost]
+        public PartialViewResult PopulateFilters(int groupId)
+        {
+            MultiLinkDocumentsViewModel model = new MultiLinkDocumentsViewModel
+            {
+                DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
+                Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
+                Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).ToList(),
+                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList()
+            };
+            return PartialView("_SelectionDropDownsPartial",model);
         }
 
         private DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
