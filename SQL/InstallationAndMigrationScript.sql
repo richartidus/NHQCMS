@@ -1,4 +1,4 @@
----- insert standard data into the new DB  --------------------------------------------------------------------------
+---- INSERT standard data INTO the new DB  --------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Classification])
 BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
@@ -36,7 +36,7 @@ BEGIN
 	(20, 'BLOS Comms', 18,'BLOS Comms',3),
 	(21, 'MTF CaT', 11,'MTF',3),
 	(22, 'SATCOM CaT', 11,'SATCOM',3),
-	(23, 'Network and Security', 11,'Network and Security',3),
+	(23, 'Network AND Security', 11,'Network AND Security',3),
 	(24, 'IIS CaT', 11,'IIS',3),
 	(25, 'NSG', 24,'NSG',3),
 	(26, 'CaP/2 Nav/Ident', 4,'AC/322(CP2)',2),
@@ -187,7 +187,7 @@ BEGIN
 	INSERT INTO [cms].[dbo].[Releasability] ("Id", "Name") VALUES
 	(4, 'Australia'),
 	(2, 'EAPC'),
-	(1, 'EAPC and Australia'),
+	(1, 'EAPC AND Australia'),
 	(3, 'PfP'),
 	(5,'Default');
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
@@ -232,7 +232,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----------- declare the temporary tables and variables required for the transfer-------------------------------------------
+---------- declare the temporary tables AND variables required for the transfer-------------------------------------------
 DECLARE @TempConfigurationItem TABLE (Id int,Name nvarchar(100),Abbreviation nvarchar(10),active bit,CiOrder int,dormant bit,custodian int,groupId int)
 DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
 DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
@@ -240,6 +240,8 @@ DECLARE @TempMovement TABLE (Id int,Name nvarchar(1),Active bit,[Order] int,vote
 DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location nvarchar(max),hostId int,groupId int)
 DECLARE @TempDocument Table (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
 	subDate datetime,approvedDate datetime)
+DECLARE @TempCommentSheetData TABLE (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
+	subDate datetime,approvedDate datetime,NationId int)
 DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(50))
 DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
 DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassificationId int)
@@ -268,7 +270,7 @@ VALUES (1,1,'Draft'),(4,2,'Accepted'),(6,3,'Withdrawn'),(3,4,'ClarificationReque
 
 ----- populate the releasability matcher ---------------------------------------------------------------------------------
 INSERT INTO @ReleasabilityMatcher
-VALUES (13,4,'Australia'),(7,4,'Australia'),(9,4,'Australia'),(10,1,'EAPC and Australia'),(12,3,'PfP'),(11,2,'EAPC'),(1,5,'DEFAULT'),
+VALUES (13,4,'Australia'),(7,4,'Australia'),(9,4,'Australia'),(10,1,'EAPC AND Australia'),(12,3,'PfP'),(11,2,'EAPC'),(1,5,'DEFAULT'),
 (3,5,'DEFAULT'),(5,5,'DEFAULT'),(6,5,'DEFAULT'),(8,5,'DEFAULT'),(-1,5,'DEFAULT')
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -281,7 +283,7 @@ ON sc.Title COLLATE DATABASE_DEFAULT = c.Name COLLATE DATABASE_DEFAULT
 WHERE sc.Active= 1
 --------------------------------------------------------------------------------------------------------------------------
 
----- populate configuration item transfer table and pass the data into the new DB ----------------------------------------
+---- populate configuration item transfer table AND pass the data INTO the new DB ----------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItem])
 BEGIN
 	INSERT INTO @TempConfigurationItem
@@ -299,7 +301,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
------ populate the configuaration item edition transfer table and pass into the new DB------------------------------------
+----- populate the configuaration item edition transfer table AND pass INTO the new DB------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItemEdition])
 BEGIN
 	INSERT INTO @TempConfigurationItemEdition
@@ -316,7 +318,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
------- populate movement transfer table and pass into the new DB----------------------------------------------------------
+------ populate movement transfer table AND pass INTO the new DB----------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Movement])
 BEGIN
 	INSERT INTO @TempMovement
@@ -368,7 +370,7 @@ INSERT INTO @badMeetings
 SELECT MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting]
 where MeetingID not in (select Id from [cms].[dbo].[Meeting])
 INSERT INTO @badMeetings VALUES (-1)
--- gather the R0 document data and pass into the new DB  --------------------------------------------------------------------
+-- gather the R0 document data AND pass INTO the new DB  --------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=0)
 BEGIN
 	INSERT INTO @IgnoreList
@@ -476,7 +478,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R1 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R1 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=1)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -590,7 +592,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R2 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R2 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=2)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -705,7 +707,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R3 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R3 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=3)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -818,7 +820,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R4 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R4 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=4)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -932,7 +934,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R5 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R5 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=5)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1046,7 +1048,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R6 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R6 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=6)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1160,7 +1162,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R7 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R7 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=7)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1274,7 +1276,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R8 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R8 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=8)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1388,7 +1390,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R9 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R9 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=9)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1502,7 +1504,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R10 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R10 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=10)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1616,7 +1618,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R11 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R11 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=11)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1730,7 +1732,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R12 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R12 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=12)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1844,7 +1846,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R13 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R13 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=13)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -1958,7 +1960,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R14 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R14 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=14)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -2072,7 +2074,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
----  insert R15 documents into the new DB  --------------------------------------------------------------------------------
+---  INSERT R15 documents INTO the new DB  --------------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE RevisionNumber=15)
 BEGIN
 	IF EXISTS (SELECT * FROM @TempDocument)
@@ -2194,7 +2196,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
--- populate the Movement history and pass into the new DB  ---------------------------------------------------------------
+-- populate the Movement history AND pass INTO the new DB  ---------------------------------------------------------------
 IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[MovementHistory])
 BEGIN
 	DECLARE @i int
@@ -2233,13 +2235,13 @@ END
 -- populate the CommentSheet table with comment sheet documents ----------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
-	IF EXISTS (SELECT * FROM @TempDocument)
+	IF EXISTS (SELECT * FROM @TempCommentSheetData)
 	BEGIN
-		DELETE FROM @TempDocument
+		DELETE FROM @TempCommentSheetData
 	END
 
-	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
-	SELECT cs.ElectronicDocument,cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
+	SELECT cs.ElectronicDocument,cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2253,8 +2255,8 @@ BEGIN
 	AND cs.DateCreated IS NOT NULL
 	AND CS.DLCPCommentSheetID NOT IN (20989,20914,20710,20524,20669,20616,20576,20541,20655,20648,20900,20859,20691,20611)
 
-	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
-	SELECT replace(cs.ElectronicDocument,'.doc','GBR-C-M01.doc'),cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
+	SELECT replace(cs.ElectronicDocument,'.doc','GBR-C-M01.doc'),cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2266,8 +2268,8 @@ BEGIN
 	ON fm.OldStatusId = cs.SubmissionStatusID
 	WHERE cs.DLCPCommentSheetID = 20576
 
-	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
-	SELECT cs.ElectronicDocument,cs.DateCreated,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
+	SELECT cs.ElectronicDocument,cs.DateCreated,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2279,10 +2281,10 @@ BEGIN
 	ON fm.OldStatusId = cs.SubmissionStatusID
 	WHERE cs.AcceptedDate IS NULL
 	AND cs.DateCreated IS NOT NULL
-	and cs.DLCPCommentSheetID not in (20851,20843,20847,20845,20846,20849,20842,20844,20848,20850,21016,20654,20507,20391,20840)
+	AND cs.DLCPCommentSheetID not in (20851,20843,20847,20845,20846,20849,20842,20844,20848,20850,21016,20654,20507,20391,20840)
 	
-	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
-	SELECT cs.ElectronicDocument,@DefaultDate,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
+	SELECT cs.ElectronicDocument,@DefaultDate,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2297,14 +2299,13 @@ BEGIN
 	
 
 
-	INSERT INTO @TempDocument ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id")
-	SELECT cs.ElectronicDocument,@DefaultDate,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
+	SELECT cs.ElectronicDocument,@DefaultDate,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
 	ON d.DLCPID = cs.DLCPID
-	
 	JOIN @ReleasabilityMatcher rm
 	ON rm.OldReleasabilityId = cs.DistributionCaveat
 	JOIN @FileStatusMatcher fm
@@ -2312,35 +2313,518 @@ BEGIN
 	WHERE cs.AcceptedDate IS NULL
 	AND cs.DateCreated IS NULL
 
-	update @TempDocument
+	update @TempCommentSheetData
 	set revNumber=0 
 	where Name not like '%-R[0-9].doc'
-	and Name not like '%-R[0-9].docx'
+	AND Name not like '%-R[0-9].docx'
 
-	update @TempDocument
+	update @TempCommentSheetData
 	set revNumber=1
 	where name like '%-R1.doc'
 
-	update @TempDocument
+	update @TempCommentSheetData
 	set revNumber=2
 	where name like '%-R2.doc'
 
-	update @TempDocument
+	update @TempCommentSheetData
 	set revNumber=3
 	where name like '%-R3.doc'
 
-	delete from @TempDocument where Name like ''
+	delete from @TempCommentSheetData where Name like ''
 
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate FROM @TempDocument
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate FROM @TempCommentSheetData
 
-	INSERT INTO [cms].[dbo].[RevisionHistory]("OriginalDocumentId","MeetingId","ThisDocumentId","Revision","RevisionDate")
+	INSERT INTO [cms].[dbo].[RevisionHistory] ("OriginalDocumentId","MeetingId","ThisDocumentId","Revision","RevisionDate")
 	SELECT df.Id,df.MeetingId,df.Id,df.RevisionNumber,df.UploadedTime
-	FROM @TempDocument td
+	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON df.Name = td.Name
 	WHERE td.revNumber=0
 
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND (td.Name NOT LIKE '%-R[0-9]-%' 	OR td.Name LIKE '%-R0-%')
 
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND (td.Name LIKE '%-R[0-9]-%' AND td.Name NOT LIKE '%-R0-%')
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R1-%'
+	AND rh.Revision=1
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R1-%'
+	AND rh.Revision=1
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R2-%'
+	AND rh.Revision=2
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R2-%'
+	AND rh.Revision=2
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R3-%'
+	AND rh.Revision=3
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R3-%'
+	AND rh.Revision=3
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R4-%'
+	AND rh.Revision=4
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R4-%'
+	AND rh.Revision=4
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R5-%'
+	AND rh.Revision=5
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R5-%'
+	AND rh.Revision=5
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R6-%'
+	AND rh.Revision=6
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R6-%'
+	AND rh.Revision=6
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R7-%'
+	AND rh.Revision=7
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R7-%'
+	AND rh.Revision=7
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R8-%'
+	AND rh.Revision=8
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R8-%'
+	AND rh.Revision=8
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R9-%'
+	AND rh.Revision=9
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R9-%'
+	AND rh.Revision=9
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R10-%'
+	AND rh.Revision=10
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R10-%'
+	AND rh.Revision=10
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R11-%'
+	AND rh.Revision=11
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R11-%'
+	AND rh.Revision=11
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R12-%'
+	AND rh.Revision=12
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R12-%'
+	AND rh.Revision=12
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R13-%'
+	AND rh.Revision=13
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R13-%'
+	AND rh.Revision=13
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R14-%'
+	AND rh.Revision=14
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R14-%'
+	AND rh.Revision=14
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	WHERE df.DocTypeId = 3
+	AND td.NationId=8
+	AND td.Name like '%-R15-%'
+	AND rh.Revision=15
+
+	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
+	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	FROM @TempCommentSheetData td
+	JOIN [cms].[dbo].[DocumentFile] df
+	ON td.Name = df.Name
+	JOIN [cms].[dbo].[ChangeProposal] cp
+	ON td.Id = cp.DocFileId
+	JOIN [cms].[dbo].[RevisionHistory] rh
+	ON rh.OriginalDocumentId = cp.DocFileId
+	JOIN @TempNationMatching nm
+	ON nm.oldNationId = td.NationId
+	WHERE df.DocTypeId = 3
+	AND td.NationId!=8
+	AND td.Name like '%-R15-%'
+	AND rh.Revision=15
 END
 --------------------------------------------------------------------------------------------------------------------------
