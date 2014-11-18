@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
+            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c=>c.GroupId.Equals(groupId)).ToList();
 
             if (!configItems.Any())
             {

@@ -216,11 +216,13 @@ BEGIN
 	(3, 'Navy');
 	SET IDENTITY_INSERT [cms].[dbo].[Service] OFF;
 
+	insert into FileTypes values('.docx','.dotx','WordDoc')
+
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON;
-	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags")
-	VALUES (1,'WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId'),
-		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId'),
-		(3,'CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs')
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags","FileTypeId")
+	VALUES (1,'WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1),
+		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1),
+		(3,'CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs',1)
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
