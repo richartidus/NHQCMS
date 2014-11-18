@@ -91,8 +91,8 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (ConfigurationItem configItem in configItems)
                 {
                     configNumbers.Add(configItem.Id,_repositoryFacade.DocFileRepository.Get()
-                            .Where(df => df.RevisionNumber == 0).Select(df => df)
-                            .Count(df => df.Meeting.Group.ConfigurationItems.Contains(configItem)) + 1);
+                            .Where(df => df.RevisionNumber == 0 && df.ConfigItemId.Equals(configItem.Id)).Select(df=>df.Id)
+                            .Count() + 1);
                 }
             }
 
@@ -134,7 +134,8 @@ namespace Nato.Cms.App.Web.Controllers
             switch (objectType)
             {
                 case "ConfigItem":
-                    returnModel.ConfigNumber = returnModel.ConfigNumbers[_repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.Name.Equals(newSelection)).Select(ci => ci.Id).First()];
+                    int id = returnModel.Items.Where(ci => ci.Abbreviation.Equals(newSelection)).First().Id;
+                    returnModel.ConfigNumber = returnModel.ConfigNumbers[id];
                     break;
                 case "DocRelevancy":
                     returnModel.DocRelevancy = newSelection;
