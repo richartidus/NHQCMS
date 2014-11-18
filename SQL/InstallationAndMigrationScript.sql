@@ -244,6 +244,7 @@ DECLARE @TempDocument Table (Id int, configItemId int,DocTypeId int,MeetingId in
 	subDate datetime,approvedDate datetime)
 DECLARE @TempCommentSheetData TABLE (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
 	subDate datetime,approvedDate datetime,NationId int)
+DECLARE @TempMultiLinkData TABLE (MlNumber int,cpId int)
 DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(50))
 DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
 DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassificationId int)
@@ -2828,5 +2829,17 @@ BEGIN
 	AND td.NationId!=8
 	AND td.Name like '%-R15-%'
 	AND rh.Revision=15
+END
+--------------------------------------------------------------------------------------------------------------------------
+-- migrate the data for ML Documents  ------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[MultiLinkDocuments]) AND EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
+BEGIN
+	insert into [cms].[dbo].[MultiLinkDocuments] ("MlNumberId","ChangeProposalId")
+	select ml.MultilinkNumber,cp.Id
+	from [DLWGCMDB].[dbo].[Multilink] ml
+	join [DLWGCMDB].[dbo].[MultilinkMembership] mlm
+	on ml.MultilinkID = mlm.MultilinkID
+	join [cms].[dbo].[ChangeProposal] cp
+	on mlm.DLCPID = cp.DocFileId
 END
 --------------------------------------------------------------------------------------------------------------------------
