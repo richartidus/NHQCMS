@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// The address of the SMTP server to use for sending mail.
         /// </summary>
-        public const string SMTP_HOST = "localhost";
+        public const string SMTP_HOST = "mail.borwell.com";
         
         /// <summary>
         /// Email address used when sending emails from the system.

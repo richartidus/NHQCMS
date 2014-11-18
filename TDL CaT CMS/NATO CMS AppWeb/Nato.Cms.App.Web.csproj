@@ -419,16 +419,17 @@
     <Content Include="Views\Home\Error.cshtml" />
     <Content Include="Views\Movements\New.cshtml" />
     <Content Include="Views\Documents\Document.cshtml" />
-  <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkedDocumentsListView.cshtml" />
     <Content Include="Views\Shared\_SelectionDropDownsPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkNumbersListPartial.cshtml" />
-<Content Include="Views\User\Update.cshtml" />
+    <Content Include="Views\User\Update.cshtml" />
     <Content Include="Views\Notification\Index.cshtml" />
     <Content Include="Views\User\Pending.cshtml" />
     <Content Include="Views\User\Details.cshtml" />
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
+    <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

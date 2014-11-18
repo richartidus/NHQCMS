@@ -15,7 +15,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The URL of the SharePoint site this application is installed to. Must include trailing slash.
         /// </summary>
-        public const string SHAREPOINT_URL = "https://spsrv-bn:83/";
+        public const string SHAREPOINT_URL = "https://spsrv-live:83/";
 
         /// <summary>
         /// Name of the Cookie containing the SharePoint authentication token.
