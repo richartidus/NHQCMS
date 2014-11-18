@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             List<DocumentsViewModel> documents = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
-                .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Id))
+                .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id))
                 .OrderBy(df => df.Id).Select(ConvertToViewModel).ToList();
 
             if (documents.Any())

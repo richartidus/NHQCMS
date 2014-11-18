@@ -192,7 +192,7 @@
     <Compile Include="Migrations\201410291421588_AddCommentSheetModel.Designer.cs">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </Compile>
- <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.cs" />
+    <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.cs" />
     <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.Designer.cs">
       <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
     </Compile>
@@ -200,19 +200,13 @@
     <Compile Include="Migrations\201411101127041_NationDocumentPermissions.Designer.cs">
       <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
     </Compile>
-
-
-
-    </Compile>
-     <Compile Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.cs" />
+    <Compile Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.cs" />
     <Compile Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.Designer.cs">
       <DependentUpon>201410311646550_RemoveRequiredFromNsnDsn.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201411041537207_AddUserGroupRole.cs" />
     <Compile Include="Migrations\201411041537207_AddUserGroupRole.Designer.cs">
       <DependentUpon>201411041537207_AddUserGroupRole.cs</DependentUpon>
-    </Compile>
-
     </Compile>
     <Compile Include="Migrations\201411041645599_RemoveOldGroupUserLink.cs" />
     <Compile Include="Migrations\201411041645599_RemoveOldGroupUserLink.Designer.cs">
@@ -427,21 +421,17 @@
     <EmbeddedResource Include="Migrations\201410291421588_AddCommentSheetModel.resx">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </EmbeddedResource>
-  </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411030934269_AddMultiLinkDocuments.resx">
       <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411101127041_NationDocumentPermissions.resx">
       <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
-
-    </EmbeddedResource>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.resx">
       <DependentUpon>201410311646550_RemoveRequiredFromNsnDsn.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411041537207_AddUserGroupRole.resx">
       <DependentUpon>201411041537207_AddUserGroupRole.cs</DependentUpon>
-
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411041645599_RemoveOldGroupUserLink.resx">
       <DependentUpon>201411041645599_RemoveOldGroupUserLink.cs</DependentUpon>
