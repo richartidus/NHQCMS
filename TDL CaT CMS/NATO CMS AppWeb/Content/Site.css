@@ -49,3 +49,7 @@ input[type="checkbox"].input-validation-error {
 .container > * {
     float: left;
 }
+
+.span6 {
+    width: 50%;
+}

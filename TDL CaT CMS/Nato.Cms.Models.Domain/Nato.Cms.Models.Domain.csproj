@@ -83,6 +83,8 @@
     <Compile Include="MeetingDateValidator.cs" />
     <Compile Include="Movement.cs" />
     <Compile Include="MovementHistory.cs" />
+    <Compile Include="MultiDocumentsDocumentFileLink.cs" />
+    <Compile Include="MultiLinkDocuments.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="RevisionHistory.cs" />
     <Compile Include="Service.cs" />

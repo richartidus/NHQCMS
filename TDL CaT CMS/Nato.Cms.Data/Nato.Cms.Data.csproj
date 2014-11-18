@@ -188,7 +188,10 @@
     <Compile Include="Migrations\201410291421588_AddCommentSheetModel.Designer.cs">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201411101127041_NationDocumentPermissions.cs" />
+ <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.cs" />
+    <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.Designer.cs">
+      <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
+       <Compile Include="Migrations\201411101127041_NationDocumentPermissions.cs" />
     <Compile Include="Migrations\201411101127041_NationDocumentPermissions.Designer.cs">
       <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
     </Compile>
@@ -202,6 +205,8 @@
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementHistoryMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
+    <Compile Include="ModelMapping\MultiDocumentsDocumentFileLinkMap.cs" />
+    <Compile Include="ModelMapping\MultiLinkDocumentsMap.cs" />
     <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
@@ -238,6 +243,8 @@
     <Compile Include="Repositories\IMeetingRepository.cs" />
     <Compile Include="Repositories\IMovementHistoryRepository.cs" />
     <Compile Include="Repositories\IMovementRepository.cs" />
+    <Compile Include="Repositories\IMultiDocumentsDocumentFileLinkRepository.cs" />
+    <Compile Include="Repositories\IMultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
     <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
@@ -248,6 +255,8 @@
     <Compile Include="Repositories\MeetingRepository.cs" />
     <Compile Include="Repositories\MovementHistoryRepository.cs" />
     <Compile Include="Repositories\MovementRepository.cs" />
+    <Compile Include="Repositories\MultiDocumentsDocumentFileLinkRepository.cs" />
+    <Compile Include="Repositories\MultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
@@ -366,7 +375,9 @@
     <EmbeddedResource Include="Migrations\201410291421588_AddCommentSheetModel.resx">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201411101127041_NationDocumentPermissions.resx">
+ <EmbeddedResource Include="Migrations\201411030934269_AddMultiLinkDocuments.resx">
+      <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
+  <EmbeddedResource Include="Migrations\201411101127041_NationDocumentPermissions.resx">
       <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>

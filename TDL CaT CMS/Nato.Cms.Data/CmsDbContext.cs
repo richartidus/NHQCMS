@@ -50,6 +50,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new MovementHistoryMap());
             modelBuilder.Configurations.Add(new RevisionHistoryMap());
             modelBuilder.Configurations.Add(new CommentSheetMap());
+            modelBuilder.Configurations.Add(new MultiLinkDocumentsMap());
+            modelBuilder.Configurations.Add(new MultiDocumentsDocumentFileLinkMap());
         }
 
         /// <summary>
