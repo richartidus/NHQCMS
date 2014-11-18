@@ -23,8 +23,10 @@ namespace Nato.Cms.Data
         public IServiceRepository ServiceRepository = default(IServiceRepository);
         public ICommunityRepository CommunityRepository = default(ICommunityRepository);
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
+        public IFileTypeRepository FileTypeRepository = default(IFileTypeRepository);
         public IMultiLinkDocumentsRepository MultiLinkDocumentsRepository = default(IMultiLinkDocumentsRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default (IMultiDocumentsDocumentFileLinkRepository);
+        
 
         public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo,IDocumentFileRepository docFileRepository,
             IClassificationRepository classificationRepository,IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
@@ -33,7 +35,7 @@ namespace Nato.Cms.Data
             IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository,INationRepository nationRepository, 
             IServiceRepository serviceRepository,INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository,IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
-            IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository)
+            IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -54,6 +56,7 @@ namespace Nato.Cms.Data
             ServiceRepository = serviceRepository;
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
+            FileTypeRepository = fileTypeRepository;
             MultiLinkDocumentsRepository = multiLinkDocumentsRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
         }

@@ -24,7 +24,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         public ActionResult Index(int groupId)
         {
-            List<DocumentsViewModel> documents = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId).OrderBy(df=>df.Id).Select(ConvertToViewModel).ToList();
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            List<DocumentsViewModel> documents = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
+                .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Id))
+                .OrderBy(df => df.Id).Select(ConvertToViewModel).ToList();
+
             if (documents.Any())
             {
                 documents.First().Group = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
@@ -32,7 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                documents.Add(new DocumentsViewModel{Name = "No Documents in this group."});
+                documents.Add(new DocumentsViewModel{Name = "No Documents in this group available for viewing."});
             }
             return View(documents);
         }
