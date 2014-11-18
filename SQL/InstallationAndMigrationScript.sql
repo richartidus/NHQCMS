@@ -216,7 +216,7 @@ BEGIN
 	(3, 'Navy');
 	SET IDENTITY_INSERT [cms].[dbo].[Service] OFF;
 
-	insert into FileTypes values('.docx','.dotx','WordDoc')
+	insert into [cms].[dbo].[FileTypes] values('.docx','.dotx','WordDoc')
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON;
 	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags","FileTypeId")
