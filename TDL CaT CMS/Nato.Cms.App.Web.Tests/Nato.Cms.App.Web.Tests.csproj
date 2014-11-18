@@ -47,6 +47,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.0\lib\net45\System.Web.Helpers.dll</HintPath>
@@ -88,6 +89,7 @@
     <Compile Include="ConfigurationItemController_Tests.cs" />
     <Compile Include="ConfigurationItemEditionController_Tests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
+    <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="NationController_Tests.cs" />
     <Compile Include="CommunityController_Tests.cs" />
@@ -96,6 +98,7 @@
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
     <Compile Include="RepositoryFacadeMocker.cs" />
+    <Compile Include="SystemUser_Tests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">

@@ -30,10 +30,11 @@ namespace Nato.Cms.App.Web.Tests
  var mockFileTypeRepository = new Mock<IFileTypeRepository>();
  var mockMultiLinkDocs = new Mock<IMultiLinkDocumentsRepository>();
             var mockMultiDocDocFileLink = new Mock<IMultiDocumentsDocumentFileLinkRepository>();
-
+             var mockAccount = new Mock<IAccountRepository>();
+            var mockNotification = new Mock<INotificationRepository>();
             return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object, mockClassification.Object, mockDnco.Object, mockConfig.Object,
                 mockDocType.Object, mockRelease.Object, mockUser.Object, mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object, mockRevisionHist.Object,
-                mockComment.Object, mockNation.Object, mockService.Object, mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object,mockMultiLinkDocs.Object,
+ mockComment.Object, mockNation.Object, mockService.Object, mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object,mockMultiLinkDocs.Object, mockAccount.Object, mockNotification.Object
                 mockMultiDocDocFileLink.Object);
         }
     }

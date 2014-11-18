@@ -1,4 +1,5 @@
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -23,8 +24,11 @@ namespace Nato.Cms.Data
         public IServiceRepository ServiceRepository = default(IServiceRepository);
         public ICommunityRepository CommunityRepository = default(ICommunityRepository);
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
-        public IFileTypeRepository FileTypeRepository = default(IFileTypeRepository);
+ public IFileTypeRepository FileTypeRepository = default(IFileTypeRepository);
         public IMultiLinkDocumentsRepository MultiLinkDocumentsRepository = default(IMultiLinkDocumentsRepository);
+ public IAccountRepository AccountRepository = default(IAccountRepository);
+        public INotificationRepository NotificationRepository = default(INotificationRepository);
+
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default (IMultiDocumentsDocumentFileLinkRepository);
         
 
@@ -35,7 +39,8 @@ namespace Nato.Cms.Data
             IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository,INationRepository nationRepository, 
             IServiceRepository serviceRepository,INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository,IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
-            IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository)
+  IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository)
+            IAccountRepository accountRepository, INotificationRepository notificationRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -56,8 +61,10 @@ namespace Nato.Cms.Data
             ServiceRepository = serviceRepository;
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
-            FileTypeRepository = fileTypeRepository;
+ FileTypeRepository = fileTypeRepository;
             MultiLinkDocumentsRepository = multiLinkDocumentsRepository;
+  AccountRepository = accountRepository;
+            NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
         }
     }

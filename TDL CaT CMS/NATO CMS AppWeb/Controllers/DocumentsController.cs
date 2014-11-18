@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
                     result =
                         LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name,
                             docFile.Name, message,
-                            _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Email, (Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                            _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Email, (Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
 
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                             ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
@@ -212,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Group = docFile.Meeting.Group.Name,
                 Available =
                     SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,
-                        _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Email, (Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
+                        _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Email, (Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
             };
 
             return docView;
