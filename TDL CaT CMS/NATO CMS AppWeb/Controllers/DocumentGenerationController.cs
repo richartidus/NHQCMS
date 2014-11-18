@@ -169,6 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CreateDocumentFile(string docNumber)
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
+            model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
             model.DocNumber = GenerateDocumentNumber(model);
             model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
             string result = LocalAndSharePointFileManager.Success;
