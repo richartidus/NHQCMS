@@ -136,6 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
                 case "ConfigItem":
                     int id = returnModel.Items.Where(ci => ci.Abbreviation.Equals(newSelection)).First().Id;
                     returnModel.ConfigNumber = returnModel.ConfigNumbers[id];
+                    returnModel.Item = returnModel.Items[id];
                     break;
                 case "DocRelevancy":
                     returnModel.DocRelevancy = newSelection;
@@ -158,7 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
                 Session.Add("model", returnModel);
 
-            return View("NewDocument",returnModel);
+            return Json(returnModel.ConfigNumber);
         }
 
         /// <summary>
