@@ -35,8 +35,7 @@ namespace Nato.Cms.Data
             IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository,INationRepository nationRepository, 
             IServiceRepository serviceRepository,INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository,IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
-            INationRepository nationRepository, IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, 
-            ICommunityRepository communityRepository, IConfigurationItemEditionRepository configurationItemEditionRepository,IFileTypeRepository fileTypeRepository)
+            IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;

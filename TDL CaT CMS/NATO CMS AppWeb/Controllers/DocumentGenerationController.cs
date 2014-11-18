@@ -10,7 +10,6 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using WebGrease.Css.Extensions;
-using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -202,8 +201,9 @@ namespace Nato.Cms.App.Web.Controllers
             Meeting meeting = GetCurrentMeeting(group);
             int newRevision = oldRevision.RevisionNumber + 1;
             _originalDocumentId = oldRevision.Id;
-            DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId,oldRevision.NationId)
+            int? mlId = null;
 
+            DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId,oldRevision.NationId)
             {
                 RevisionNumber = newRevision,
                 Status = FileStatus.Draft,

@@ -188,10 +188,11 @@
     <Compile Include="Migrations\201410291421588_AddCommentSheetModel.Designer.cs">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </Compile>
- <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.cs" />
+    <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.cs" />
     <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.Designer.cs">
       <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
-       <Compile Include="Migrations\201411101127041_NationDocumentPermissions.cs" />
+    </Compile>
+    <Compile Include="Migrations\201411101127041_NationDocumentPermissions.cs" />
     <Compile Include="Migrations\201411101127041_NationDocumentPermissions.Designer.cs">
       <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
     </Compile>
@@ -375,9 +376,10 @@
     <EmbeddedResource Include="Migrations\201410291421588_AddCommentSheetModel.resx">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </EmbeddedResource>
- <EmbeddedResource Include="Migrations\201411030934269_AddMultiLinkDocuments.resx">
+    <EmbeddedResource Include="Migrations\201411030934269_AddMultiLinkDocuments.resx">
       <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
-  <EmbeddedResource Include="Migrations\201411101127041_NationDocumentPermissions.resx">
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411101127041_NationDocumentPermissions.resx">
       <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
