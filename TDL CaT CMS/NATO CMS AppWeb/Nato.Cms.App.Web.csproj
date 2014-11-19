@@ -430,6 +430,7 @@
     <Content Include="Views\User\Details.cshtml" />
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
     <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
