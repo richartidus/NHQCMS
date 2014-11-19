@@ -3,7 +3,7 @@ namespace Nato.Cms.Data.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class DataMigrationSetup : DbMigration
+    public partial class DataMigrationSeup : DbMigration
     {
         public override void Up()
         {

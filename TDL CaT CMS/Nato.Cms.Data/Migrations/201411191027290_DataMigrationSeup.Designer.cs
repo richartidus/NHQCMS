@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class DataMigrationSetup : IMigrationMetadata
+    public sealed partial class DataMigrationSeup : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(DataMigrationSetup));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(DataMigrationSeup));
         
         string IMigrationMetadata.Id
         {
-            get { return "201411130933404_DataMigrationSetup"; }
+            get { return "201411191027290_DataMigrationSeup"; }
         }
         
         string IMigrationMetadata.Source

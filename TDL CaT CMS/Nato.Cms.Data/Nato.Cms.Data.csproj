@@ -192,10 +192,6 @@
     <Compile Include="Migrations\201410291421588_AddCommentSheetModel.Designer.cs">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201411130933404_DataMigrationSetup.cs" />
-    <Compile Include="Migrations\201411130933404_DataMigrationSetup.Designer.cs">
-      <DependentUpon>201411130933404_DataMigrationSetup.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.cs" />
     <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.Designer.cs">
       <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
@@ -235,6 +231,10 @@
     <Compile Include="Migrations\201411131452539_AddCreationTokenToUser.cs" />
     <Compile Include="Migrations\201411131452539_AddCreationTokenToUser.Designer.cs">
       <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411191027290_DataMigrationSeup.cs" />
+    <Compile Include="Migrations\201411191027290_DataMigrationSeup.Designer.cs">
+      <DependentUpon>201411191027290_DataMigrationSeup.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
@@ -425,9 +425,6 @@
     <EmbeddedResource Include="Migrations\201410291421588_AddCommentSheetModel.resx">
       <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201411130933404_DataMigrationSetup.resx">
-      <DependentUpon>201411130933404_DataMigrationSetup.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411030934269_AddMultiLinkDocuments.resx">
       <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
     </EmbeddedResource>
@@ -457,6 +454,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411131452539_AddCreationTokenToUser.resx">
       <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411191027290_DataMigrationSeup.resx">
+      <DependentUpon>201411191027290_DataMigrationSeup.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
