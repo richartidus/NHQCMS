@@ -55,9 +55,14 @@ namespace Nato.Cms.App.Web.Users
         private readonly User m_cmsUser;
 
         /// <summary>
-        /// Repository to work database data.
+        /// Repository to work user data.
         /// </summary>
-        private readonly RepositoryFacade m_repositoryFacade;
+        private readonly IUserRepository m_userRepository;
+
+        /// <summary>
+        /// Repository to work user account data.
+        /// </summary>
+        private readonly IAccountRepository m_accountRepository;
 
         /// <summary>
         /// The last name of the user.
@@ -171,6 +176,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// Whether the user has Super User privileges or not.
+        /// </summary>
+        public bool SuperUser
+        {
+            get { return m_cmsUser.SuperUser; }
+            set { m_cmsUser.SuperUser = true; }
+        }
+
+        /// <summary>
         /// The users associated ASP.NET MembershipUser account.
         /// </summary>
         public MembershipUser MembershipUser
@@ -194,12 +208,13 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="profile">The ASP.NET profile to use for the user.</param>
         /// <param name="cmsUser">The internal CMS account to use for the user.</param>
         /// <param name="userRepository">The user repository to use to save CMS User models.</param>
-        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser, RepositoryFacade repositoryFacade)
+        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser, IUserRepository userRepository, IAccountRepository accountRepository)
         {
             m_membershipUser = membershipUser;
             m_profile = profile;
             m_cmsUser = cmsUser;
-            m_repositoryFacade = repositoryFacade;
+            m_userRepository = userRepository;
+            m_accountRepository = accountRepository;
 
             if (MultipleProfilesCheck() && !CheckProfilesInSync())
             {
@@ -224,7 +239,7 @@ namespace Nato.Cms.App.Web.Users
         {
             if (CmsUser != null)
             {
-                m_repositoryFacade.UserRepository.Save(m_cmsUser);
+                m_userRepository.Save(m_cmsUser);
             }
 
             if (m_profile != null)
@@ -261,7 +276,7 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>Enumerable of accounts where this user has the passed status.</returns>
         public IEnumerable<Account> GetAccountsWithStatus(Account.AccountStatus status)
         {
-            var accountResults = m_repositoryFacade.AccountRepository.Get().Where(account =>
+            var accountResults = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
                 && account.Status == status);
 
@@ -277,7 +292,7 @@ namespace Nato.Cms.App.Web.Users
             foreach (var account in accountsToBeActivated)
             {
                 account.Status = Account.AccountStatus.Activated;
-                m_repositoryFacade.AccountRepository.Save(account);
+                m_accountRepository.Save(account);
             }
         }
 
@@ -288,7 +303,7 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>Enumerable of groups where this user has the passed role.</returns>
         public IEnumerable<Group> GetGroupsWithRole(Account.Roles role)
         {
-            var groupResults = m_repositoryFacade.AccountRepository.Get().Where(account =>
+            var groupResults = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
                 && account.Role == role
                 && account.Status == Account.AccountStatus.Activated).Select(account => account.Group);
@@ -304,7 +319,7 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>True if the user has the role in the group, false otherwise.</returns>
         public bool UserHasRoleInGroup(Account.Roles role, Group group)
         {
-            var groupAccount = m_repositoryFacade.AccountRepository.Get().Where(account =>
+            var groupAccount = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
                 && account.Status == Account.AccountStatus.Activated).Select(account => account.Role).FirstOrDefault();
 
@@ -328,7 +343,7 @@ namespace Nato.Cms.App.Web.Users
         {
             if (MembershipUser == null)
             {
-                MembershipUser = MembershipUserHelper.CreateUser(CmsUser, password, m_repositoryFacade.UserRepository, membershipService, profileService);
+                MembershipUser = MembershipUserHelper.CreateUser(CmsUser, password, m_userRepository, membershipService, profileService);
             }
 
             ClearCreationToken();
@@ -403,7 +418,7 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
         /// <param name="repositoryFacade">The repoistory to use for accessing CMS data.</param>
         /// <returns>SystemUser for the user if found, null otherwise.</returns>
-        public static SystemUser GetByUser(User user, IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
+        public static SystemUser GetByUser(User user, IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
         {
             var membershipUser = membershipService.GetUser(user.AspNetMembershipId);
 
@@ -413,7 +428,7 @@ namespace Nato.Cms.App.Web.Users
                 profile = profileService.GetUserProfile(membershipUser.UserName);
             }
 
-            var systemUser = new SystemUser(membershipUser, profile, user, repositoryFacade);
+            var systemUser = new SystemUser(membershipUser, profile, user, userRepository, accountRepository);
             return systemUser;
         }
 
@@ -426,11 +441,11 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="repositoryFacade">The repoistory to use for accessing CMS data.</param>
         /// <returns>SystemUser for the user if the creation token exists, null otherwise.</returns>
         public static SystemUser GetByCreationToken(string creationToken, IMembershipService membershipService,
-            IProfileService profileService, RepositoryFacade repositoryFacade)
+            IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
         {
-            var cmsUser = repositoryFacade.UserRepository.Get().FirstOrDefault(user => user.CreationToken == creationToken);
+            var cmsUser = userRepository.Get().FirstOrDefault(user => user.CreationToken == creationToken);
 
-            return cmsUser == null ? null : GetByUser(cmsUser, membershipService, profileService, repositoryFacade);
+            return cmsUser == null ? null : GetByUser(cmsUser, membershipService, profileService, userRepository, accountRepository);
         }
 
         /// <summary>
@@ -440,13 +455,13 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="profileService">The service to use for accessing ASP.NET profile data.</param>
         /// <param name="repositoryFacade">The repoistory to use for accessing CMS data.</param>
         /// <returns>SystemUser for the currently logged in user.</returns>
-        public static SystemUser GetCurrentUser(IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
+        public static SystemUser GetCurrentUser(IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
         {
             var currentMembershipUser = GetCurrentMembershipUser(membershipService);
             var currentProfile = GetProfileForMembershipUser(profileService, currentMembershipUser);
-            var currentCmsUser = GetCmsUserByMembershipUser(repositoryFacade.UserRepository, currentMembershipUser);
+            var currentCmsUser = GetCmsUserByMembershipUser(userRepository, currentMembershipUser);
             
-            var currentUser = new SystemUser(currentMembershipUser, currentProfile, currentCmsUser, repositoryFacade);
+            var currentUser = new SystemUser(currentMembershipUser, currentProfile, currentCmsUser, userRepository, accountRepository);
             return currentUser;
         }
 
