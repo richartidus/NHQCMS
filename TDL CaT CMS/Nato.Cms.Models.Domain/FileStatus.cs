@@ -33,6 +33,6 @@ namespace Nato.Cms.Models.Domain
     {
         Active=1,
 
-        Inactive=2,
+        Inactive=0,
     }
 }

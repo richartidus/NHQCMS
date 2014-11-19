@@ -16,10 +16,12 @@ namespace Nato.Cms.Data.Migrations
             AddColumn("dbo.Movement", "Active", c => c.Boolean(nullable: false));
             AddColumn("dbo.Movement", "Order", c => c.Int(nullable: false));
             AddColumn("dbo.Movement", "AllowVote", c => c.Boolean(nullable: false));
+            AlterColumn("dbo.CommentSheet", "Status", c => c.Boolean(nullable: false));
         }
         
         public override void Down()
         {
+            AlterColumn("dbo.CommentSheet", "Status", c => c.Int(nullable: false));
             DropColumn("dbo.Movement", "AllowVote");
             DropColumn("dbo.Movement", "Order");
             DropColumn("dbo.Movement", "Active");

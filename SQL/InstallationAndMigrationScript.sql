@@ -243,7 +243,7 @@ DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location n
 DECLARE @TempDocument Table (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
 	subDate datetime,approvedDate datetime)
 DECLARE @TempCommentSheetData TABLE (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
-	subDate datetime,approvedDate datetime,NationId int)
+	subDate datetime,approvedDate datetime,NationId int,Active bit)
 DECLARE @TempMultiLinkData TABLE (MlNumber int,cpId int)
 DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(50))
 DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
@@ -2243,8 +2243,8 @@ BEGIN
 		DELETE FROM @TempCommentSheetData
 	END
 
-	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
-	SELECT cs.ElectronicDocument,cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId","Active")
+	SELECT cs.ElectronicDocument,cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID,cs.Active
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2258,8 +2258,8 @@ BEGIN
 	AND cs.DateCreated IS NOT NULL
 	AND CS.DLCPCommentSheetID NOT IN (20989,20914,20710,20524,20669,20616,20576,20541,20655,20648,20900,20859,20691,20611)
 
-	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
-	SELECT replace(cs.ElectronicDocument,'.doc','GBR-C-M01.doc'),cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId","Active")
+	SELECT replace(cs.ElectronicDocument,'.doc','GBR-C-M01.doc'),cs.DateCreated,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID,cs.Active
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2271,8 +2271,8 @@ BEGIN
 	ON fm.OldStatusId = cs.SubmissionStatusID
 	WHERE cs.DLCPCommentSheetID = 20576
 
-	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
-	SELECT cs.ElectronicDocument,cs.DateCreated,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId","Active")
+	SELECT cs.ElectronicDocument,cs.DateCreated,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID,cs.Active
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2286,8 +2286,8 @@ BEGIN
 	AND cs.DateCreated IS NOT NULL
 	AND cs.DLCPCommentSheetID not in (20851,20843,20847,20845,20846,20849,20842,20844,20848,20850,21016,20654,20507,20391,20840)
 	
-	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
-	SELECT cs.ElectronicDocument,@DefaultDate,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId","Active")
+	SELECT cs.ElectronicDocument,@DefaultDate,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID,cs.Active
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2302,8 +2302,8 @@ BEGIN
 	
 
 
-	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId")
-	SELECT cs.ElectronicDocument,@DefaultDate,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID
+	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId","Active")
+	SELECT cs.ElectronicDocument,@DefaultDate,@DefaultDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID,cs.Active
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
 	JOIN @ClassificationMatcher cm
 	ON cm.OldClassificationId = cs.SecurityClassification
@@ -2346,7 +2346,7 @@ BEGIN
 	WHERE td.revNumber=0
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2360,7 +2360,7 @@ BEGIN
 
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2373,7 +2373,7 @@ BEGIN
 	AND (td.Name LIKE '%-R[0-9]-%' AND td.Name NOT LIKE '%-R0-%')
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2389,7 +2389,7 @@ BEGIN
 	AND rh.Revision=1
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2405,7 +2405,7 @@ BEGIN
 	AND rh.Revision=1
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2421,7 +2421,7 @@ BEGIN
 	AND rh.Revision=2
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2437,7 +2437,7 @@ BEGIN
 	AND rh.Revision=2
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2453,7 +2453,7 @@ BEGIN
 	AND rh.Revision=3
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2469,7 +2469,7 @@ BEGIN
 	AND rh.Revision=3
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2483,7 +2483,7 @@ BEGIN
 	AND rh.Revision=4
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2499,7 +2499,7 @@ BEGIN
 	AND rh.Revision=4
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2513,7 +2513,7 @@ BEGIN
 	AND rh.Revision=5
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2529,7 +2529,7 @@ BEGIN
 	AND rh.Revision=5
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2545,7 +2545,7 @@ BEGIN
 	AND rh.Revision=6
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2561,7 +2561,7 @@ BEGIN
 	AND rh.Revision=6
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2575,7 +2575,7 @@ BEGIN
 	AND rh.Revision=7
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2591,7 +2591,7 @@ BEGIN
 	AND rh.Revision=7
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2605,7 +2605,7 @@ BEGIN
 	AND rh.Revision=8
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2621,7 +2621,7 @@ BEGIN
 	AND rh.Revision=8
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2635,7 +2635,7 @@ BEGIN
 	AND rh.Revision=9
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2651,7 +2651,7 @@ BEGIN
 	AND rh.Revision=9
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2665,7 +2665,7 @@ BEGIN
 	AND rh.Revision=10
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2681,7 +2681,7 @@ BEGIN
 	AND rh.Revision=10
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2695,7 +2695,7 @@ BEGIN
 	AND rh.Revision=11
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2711,7 +2711,7 @@ BEGIN
 	AND rh.Revision=11
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2725,7 +2725,7 @@ BEGIN
 	AND rh.Revision=12
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2741,7 +2741,7 @@ BEGIN
 	AND rh.Revision=12
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2755,7 +2755,7 @@ BEGIN
 	AND rh.Revision=13
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2771,7 +2771,7 @@ BEGIN
 	AND rh.Revision=13
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2785,7 +2785,7 @@ BEGIN
 	AND rh.Revision=14
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2801,7 +2801,7 @@ BEGIN
 	AND rh.Revision=14
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.statusid,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2815,7 +2815,7 @@ BEGIN
 	AND rh.Revision=15
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.statusid,td.approvedDate,nm.newNationId
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,nm.newNationId
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
