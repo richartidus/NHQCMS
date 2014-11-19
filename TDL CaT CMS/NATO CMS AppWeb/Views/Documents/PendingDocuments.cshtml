@@ -1,0 +1,30 @@
+@using Nato.Cms.App.Web.Models
+@using Nato.Cms.Models.Domain
+@model IEnumerable<PendingDocumentsViewModel>
+
+@{
+    ViewBag.Title = string.Format("Documents Pending Release for Group {0} and Nation {1}", Model.First().Group,Model.First().Nation);
+}
+
+<h3>@ViewBag.Title</h3>
+<div class="row-fluid">
+    @if (Model.First().docId==null)
+    {
+        <h4>
+            @Model.First().Name
+        </h4>
+    }
+    else
+    {
+        <table class="table">
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td><button class="btn btn-default view">View Document</button><span id="@item.docId" class="hidden">@item.Name</span></td>
+                    <td>@Html.ActionLink("Approve","")</td>
+                </tr>
+            }
+        </table>
+    }
+</div>
