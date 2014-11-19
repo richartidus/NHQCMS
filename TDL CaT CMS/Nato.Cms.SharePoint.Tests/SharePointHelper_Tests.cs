@@ -114,73 +114,73 @@ namespace Nato.Cms.SharePoint.Tests
             }
         }
 
-        /// <summary>
-        /// Makes sure that GetAuthCookie returns a FedAuth cookie.
-        /// TODO: Use integration tests for this.
-        /// </summary>
-        [TestMethod]
-        public void GetAuthCookie_Test()
-        {
-            var cookie = SharePointHelper.GetAuthCookie(SP_TEST_USERNAME, SP_TEST_PASSWORD);
-            Assert.AreEqual(SharePointHelper.AUTH_COOKIE_NAME, cookie.Name);
-        }
+        ///// <summary>
+        ///// Makes sure that GetAuthCookie returns a FedAuth cookie.
+        ///// TODO: Use integration tests for this.
+        ///// </summary>
+        //[TestMethod]
+        //public void GetAuthCookie_Test()
+        //{
+        //    var cookie = SharePointHelper.GetAuthCookie(SP_TEST_USERNAME, SP_TEST_PASSWORD);
+        //    Assert.AreEqual(SharePointHelper.AUTH_COOKIE_NAME, cookie.Name);
+        //}
 
-        /// <summary>
-        /// Makes sure that new SharePoint sites can be correctly added to the parent site.
-        /// TODO: Use integration tests for this.
-        /// </summary>
-        [TestMethod]
-        public void AddSite_Test()
-        {
-            var helper = GetInitialisedSharePointHelper();
-            var newSiteTitle = "UnitTestSite_" + Guid.NewGuid().ToString();
+        ///// <summary>
+        ///// Makes sure that new SharePoint sites can be correctly added to the parent site.
+        ///// TODO: Use integration tests for this.
+        ///// </summary>
+        //[TestMethod]
+        //public void AddSite_Test()
+        //{
+        //    var helper = GetInitialisedSharePointHelper();
+        //    var newSiteTitle = "UnitTestSite_" + Guid.NewGuid().ToString();
 
-            //Create the site
-            helper.AddSite(newSiteTitle);
+        //    //Create the site
+        //    helper.AddSite(newSiteTitle);
 
-            //Make sure the site exists
-            var context = helper.GetContext();
-            context.Load(context.Web.Webs);
-            context.ExecuteQuery();
+        //    //Make sure the site exists
+        //    var context = helper.GetContext();
+        //    context.Load(context.Web.Webs);
+        //    context.ExecuteQuery();
 
-            var siteResult = context.Web.Webs.First(web => web.Title == newSiteTitle);
+        //    var siteResult = context.Web.Webs.First(web => web.Title == newSiteTitle);
 
-            Assert.AreEqual(newSiteTitle, siteResult.Title);
+        //    Assert.AreEqual(newSiteTitle, siteResult.Title);
 
-            //Cleanup by removing the test site
-            siteResult.DeleteObject();
-            context.ExecuteQuery();
-        }
+        //    //Cleanup by removing the test site
+        //    siteResult.DeleteObject();
+        //    context.ExecuteQuery();
+        //}
 
-        /// <summary>
-        /// Makes sure that a SharePoint site can be correctly renamed.
-        /// TODO: Use integration tests for this.
-        /// </summary>
-        [TestMethod]
-        public void RenameSite_Test()
-        {
-            var helper = GetInitialisedSharePointHelper();
+        ///// <summary>
+        ///// Makes sure that a SharePoint site can be correctly renamed.
+        ///// TODO: Use integration tests for this.
+        ///// </summary>
+        //[TestMethod]
+        //public void RenameSite_Test()
+        //{
+        //    var helper = GetInitialisedSharePointHelper();
 
-            //Create a site to rename.
-            var siteTitle = "UnitTestSite_" + Guid.NewGuid().ToString();
-            helper.AddSite(siteTitle);
+        //    //Create a site to rename.
+        //    var siteTitle = "UnitTestSite_" + Guid.NewGuid().ToString();
+        //    helper.AddSite(siteTitle);
 
-            //Rename the site.
-            var newSiteTitle = siteTitle + "_Renamed";
-            helper.RenameSite(siteTitle, newSiteTitle);
+        //    //Rename the site.
+        //    var newSiteTitle = siteTitle + "_Renamed";
+        //    helper.RenameSite(siteTitle, newSiteTitle);
 
-            //Get the renamed site and check title.
-            var context = helper.GetContext();
-            context.Load(context.Web.Webs);
-            context.ExecuteQuery();
+        //    //Get the renamed site and check title.
+        //    var context = helper.GetContext();
+        //    context.Load(context.Web.Webs);
+        //    context.ExecuteQuery();
 
-            var site = context.Web.Webs.First(web => web.Title == newSiteTitle);
-            Assert.AreEqual(newSiteTitle, site.Title);
+        //    var site = context.Web.Webs.First(web => web.Title == newSiteTitle);
+        //    Assert.AreEqual(newSiteTitle, site.Title);
 
-            //Cleanup by removing the test site.
-            site.DeleteObject();
-            context.ExecuteQuery();
-        }
+        //    //Cleanup by removing the test site.
+        //    site.DeleteObject();
+        //    context.ExecuteQuery();
+        //}
 
         /// <summary>
         /// Gets a new SharePointHelper object using auth cookie.

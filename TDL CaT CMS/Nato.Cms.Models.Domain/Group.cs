@@ -248,10 +248,5 @@ namespace Nato.Cms.Models.Domain
                 m_ConfigurationItems.Add(item);
 
         }
-
-        /// <summary>
-        /// The users that belong to this group
-        /// </summary>
-        public virtual ICollection<User> Users { get; set; }
     }
 }

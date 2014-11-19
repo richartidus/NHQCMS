@@ -43,5 +43,7 @@ namespace Nato.Cms.App.Web.Models
         public string Nation { get; set; }
 
         public List<DocumentFile> DocumentLink { get; set; }
+
+        public int? MlNumber { get; set; }
     }
 }

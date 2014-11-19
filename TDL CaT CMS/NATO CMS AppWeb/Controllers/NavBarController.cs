@@ -1,3 +1,4 @@
+using System.Web.Security;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using System.Linq;
@@ -29,16 +30,30 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns the navbar
         /// </summary>
         /// <returns>Navbar as partial view</returns>
+        [AllowAnonymous]
         public PartialViewResult NavBar()
         {
-            var groups = _repositoryFacade.GroupRepository.Get();
+            var view = default(PartialViewResult);
 
-            var navBarModel = new NavBarModel
+            if (!User.Identity.IsAuthenticated)
             {
-                Groups = groups.Select(group => new NavBarGroupModel {Id = @group.Id, Name = @group.Name})
-            };
+                view = PartialView("_NavBarBlank");
+            }
+            else
+            {
+                var groups = _repositoryFacade.GroupRepository.Get();
+                var userEmail = Membership.GetUser().Email;
 
-            return PartialView("_NavBar",navBarModel);
+                var navBarModel = new NavBarModel
+                {
+                    Groups = groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name }).OrderBy(x => x.Name),
+                    UnreadNotifications = _repositoryFacade.NotificationRepository.Get().Where(x => x.User.Email == userEmail && x.Read == false).OrderByDescending(x => x.Time)
+                };
+
+                view = PartialView("_NavBar", navBarModel);
+            }
+
+            return view;
         }
 	}
 }

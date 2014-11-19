@@ -1,12 +1,7 @@
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.ModelMapping
 {
@@ -17,68 +12,67 @@ namespace Nato.Cms.Data.ModelMapping
     {
         public UserMap()
         {
-            this.ToTable("User");           
-            this.HasKey(user => user.Id);
+            ToTable("User");           
+            HasKey(user => user.Id);
 
-            this.Property(user => user.LastName)
+            Property(user => user.LastName)
                 .IsRequired()
                 .HasMaxLength(30);
 
-            this.Property(user => user.FirstName)
+            Property(user => user.FirstName)
                 .IsRequired()
                 .HasMaxLength(30);
 
-            this.Property(user => user.Organisation)
+            Property(user => user.Organisation)
                 .IsRequired()
                 .HasMaxLength(30);
 
-            this.Property(user => user.Position)
+            Property(user => user.Position)
                 .IsRequired()
                 .HasMaxLength(50);
 
-            this.Property(user => user.Email)
+            Property(user => user.Email)
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Email") { IsUnique = true }))
                 .HasMaxLength(255);
 
-            this.Property(user => user.AdditionalEmail)
+            Property(user => user.AdditionalEmail)
                 .HasMaxLength(255);
 
-            this.Property(user => user.Phone)
+            Property(user => user.Phone)
                 .IsRequired()
                 .HasMaxLength(25);
 
-            this.Property(user => user.NsnDsn)
-                .IsRequired()
+            Property(user => user.NsnDsn)
                 .HasMaxLength(8);
 
-            this.Property(user => user.Fax)
+            Property(user => user.Fax)
                 .HasMaxLength(25);
 
-            this.Property(user => user.Street)
+            Property(user => user.Street)
                 .IsRequired()
                 .HasMaxLength(50);
 
-            this.Property(user => user.HouseNo)
+            Property(user => user.HouseNo)
                 .HasMaxLength(30);
 
-            this.Property(user => user.City)
+            Property(user => user.City)
                 .IsRequired()
                 .HasMaxLength(30);
 
-            this.Property(user => user.ZipCode)
+            Property(user => user.ZipCode)
                 .IsRequired()
                 .HasMaxLength(10);
 
-            this.Property(user => user.State)
+            Property(user => user.State)
                 .IsRequired()
                 .HasMaxLength(30);
 
-            this.Property(user => user.Country)
+            Property(user => user.Country)
                 .IsRequired()
                 .HasMaxLength(50);
 
-            this.Property(user => user.Status)
+            Property(user => user.AspNetMembershipId)
                 .IsRequired();
         }
     }

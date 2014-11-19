@@ -56,9 +56,9 @@ namespace Nato.Cms.SharePoint
 
             List list = GetGroupList(groupName,cookie, out context, out web);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
-            context.Load(file);
-
-            if(checkout && file.CheckedOutByUser==null)
+            context.Load(file, f=>f.CheckOutType,f=>f.ServerRelativeUrl);
+            context.ExecuteQuery();
+            if(checkout && file.CheckOutType==CheckOutType.None)
                 file.CheckOut();
 
             context.ExecuteQuery();

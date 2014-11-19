@@ -1,0 +1,99 @@
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a users account for a specific group.
+    /// </summary>
+    public class Account : DataStoreEntityBase<Account, int>
+    {
+        /// <summary>
+        /// Possible account statuses.
+        /// </summary>
+        public enum AccountStatus
+        {
+            AwaitingHoDApproval,
+            AwaitingManagerApproval,
+            AwaitingUserCreation, //Used when user needs to create/verify their account via email link
+            Activated,
+            Deactivated
+        };
+
+        /// <summary>
+        /// The possible roles a user can have in a group.
+        /// </summary>
+        public enum Roles
+        {
+            Administrator,
+ 	        Manager,
+ 	        HeadOfDelegation,
+ 	        User,
+	        LimitedUser,
+ 	        ApprovedPartner
+        };
+
+        /// <summary>
+        /// Member variable for <see cref="Status"/> property.
+        /// </summary>
+        private AccountStatus m_Status = AccountStatus.Deactivated;
+
+        /// <summary>
+        /// Member variable for <see cref="Role"/> property.
+        /// </summary>
+        private Roles m_Role = default(Roles);
+
+        /// <summary>
+        /// Member variable for <see cref="ApprovedByHoD"/> property.
+        /// </summary>
+        private bool m_ApprovedByHoD = false;
+
+        /// <summary>
+        /// Member variable for <see cref="ApprovedByManager"/> property.
+        /// </summary>
+        private bool m_ApprovedByManager = false;
+
+        /// <summary>
+        /// The user this account belongs to.
+        /// </summary>
+        public virtual User User { get; set; }
+
+        /// <summary>
+        /// The group this account belongs to.
+        /// </summary>
+        public virtual Group Group { get; set; }
+
+        /// <summary>
+        /// The status of the users account for this group.
+        /// </summary>
+        public AccountStatus Status
+        {
+            get { return m_Status; }
+            set { m_Status = value; }
+        }
+
+        /// <summary>
+        /// The role of the user within the group.
+        /// </summary>
+        public Roles Role
+        {
+            get { return m_Role; }
+            set { m_Role = value; }
+        }
+
+        /// <summary>
+        /// Whether this account has been approved by the group Head of Delegation.
+        /// </summary>
+        public bool ApprovedByHoD
+        {
+            get { return m_ApprovedByHoD; }
+            set { m_ApprovedByHoD = value; }
+        }
+
+        /// <summary>
+        /// Whether this account has been approved by a group manager.
+        /// </summary>
+        public bool ApprovedByManager
+        {
+            get { return m_ApprovedByManager; }
+            set { m_ApprovedByManager = value; }
+        }
+    }
+}

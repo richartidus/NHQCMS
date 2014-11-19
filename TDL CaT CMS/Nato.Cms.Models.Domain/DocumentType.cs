@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 
@@ -9,9 +10,12 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class DocumentType : DataStoreEntityBase<DocumentType, int>
     {
-        public string Name { get; set; }
-        public string Abbreviation { get; set; }
-        public string Title { get; set; }
+        public string Name { get; private set; }
+        public string Abbreviation { get; private set; }
+        public string Title { get; private set; }
+
+        [ForeignKey("FileType")]
+        public int FileTypeId { get; private set; }
 
         public List<string> ParagraphTags
         {
@@ -28,12 +32,15 @@ namespace Nato.Cms.Models.Domain
 
         protected DocumentType() { }
 
-        public DocumentType(List<string> tags, string name, string title,string abbreviation, int id = default(int)) : base(id)
+        public DocumentType(List<string> tags, string name, string title,string abbreviation,int fileTypeId, int id = default(int)) : base(id)
         {
             ParagraphTags = tags;
             Name = name;
             Title = title;
             Abbreviation = abbreviation;
+            FileTypeId = fileTypeId;
         }
+
+        public virtual FileType FileType { get; set; }
     }
 }

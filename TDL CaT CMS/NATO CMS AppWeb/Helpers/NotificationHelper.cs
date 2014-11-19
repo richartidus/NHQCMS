@@ -1,0 +1,64 @@
+using System.Net;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Routing;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
+using System;
+
+namespace Nato.Cms.App.Web.Helpers
+{
+    /// <summary>
+    /// Helpers for working with notifications.
+    /// </summary>
+    public static class NotificationHelper
+    {
+        /// <summary>
+        /// Creates a new notification.
+        /// </summary>
+        /// <param name="repository">The repository to store the notification in.</param>
+        /// <param name="user">The user the notification will appear for.</param>
+        /// <param name="message">The content of the notification.</param>
+        /// <param name="controller">The controller the notification is related to. Used in links.</param>
+        /// <param name="action">The action the notification is related to. Used in links.</param>
+        /// <param name="sendEmail">Whether to email the user the notification is for.</param>
+        public static void CreateNotification(INotificationRepository repository, User user, string message, string controller = null, string action = null,
+            bool sendEmail = true)
+        {
+            var notification = new Notification
+            {
+                Time = DateTime.Now,
+                User = user,
+                Message = message,
+                Action = action,
+                Controller = controller
+            };
+
+            repository.Save(notification);
+
+            if (sendEmail)
+            {
+                SendNotificationEmail(notification);
+            }
+        }
+
+        /// <summary>
+        /// Sends an email about a notification to the user the notification is for.
+        /// </summary>
+        /// <param name="notification">The notification to email.</param>
+        private static void SendNotificationEmail(Notification notification)
+        {
+            var urlHelper = new UrlHelper(HttpContext.Current.Request.RequestContext);
+            var absoluteUrl = urlHelper.Action("Open", "Notification", new { id = notification.Id }, "https");
+
+            var email = EmailHelper.NewMailMessageFromSystem(notification.User.Email);
+            email.Subject = "New CMS Notification";
+            email.Body = notification.Message
+                         + Environment.NewLine + Environment.NewLine
+                         + "Use the following link to open this notification in the CMS:  "
+                         + absoluteUrl;
+
+            EmailHelper.SendMessage(email);
+        }
+    }
+}

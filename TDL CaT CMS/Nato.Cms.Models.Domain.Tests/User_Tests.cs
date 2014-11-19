@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidLastName_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "Bob Bill",
                 "%",
@@ -35,7 +35,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidLastName_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "Smith",
                 "Mathieson",
@@ -46,7 +46,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.LastName);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.LastName);
         }
 
         /// <summary>
@@ -56,7 +56,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnLastName_Test()
         {
             const string expectedValue = "Smith";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " Smith",
                 "Smith ",
@@ -66,7 +66,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { LastName = untrimmedValue };
+                var user = new User { LastName = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.LastName);
             }
         }
@@ -77,7 +77,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidFirstName_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "Fred d",
                 "John!",
@@ -97,7 +97,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidFirstName_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "John",
                 "Jack",
@@ -107,7 +107,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.FirstName);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.FirstName);
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnFirstName_Test()
         {
             const string expectedValue = "John";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " John",
                 "John ",
@@ -127,7 +127,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { FirstName = untrimmedValue };
+                var user = new User { FirstName = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.FirstName);
             }
         }
@@ -138,7 +138,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidOrganisation_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "Super Amazing Company Inc!",
                 "Aéééééééééé",
@@ -158,7 +158,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidOrganisation_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "borwell",
                 "Dell",
@@ -169,7 +169,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.Organisation);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Organisation);
         }
 
         /// <summary>
@@ -179,7 +179,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnOrganisation_Test()
         {
             const string expectedValue = "NATO";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " NATO",
                 "NATO ",
@@ -189,7 +189,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { Organisation = untrimmedValue };
+                var user = new User { Organisation = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Organisation);
             }
         }
@@ -200,7 +200,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidPosition_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "Super amazing job!",
                 "A.b.c.d",
@@ -220,7 +220,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidPosition_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "Software Engineer",
                 "Corporal",
@@ -230,7 +230,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.Position);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Position);
         }
 
         /// <summary>
@@ -240,7 +240,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnPosition_Test()
         {
             const string expectedValue = "Engineer";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " Engineer",
                 "Engineer ",
@@ -250,7 +250,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { Position = untrimmedValue };
+                var user = new User { Position = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Position);
             }
         }
@@ -261,7 +261,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidEmail_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "some@really_£wrong.email.address.com.net",
                 "A.b.c.d",
@@ -281,7 +281,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidEmail_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "Ben.Newman@borwell.com",
                 "test@example.com",
@@ -291,7 +291,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.Email);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Email);
         }
 
         /// <summary>
@@ -301,7 +301,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnEmail_Test()
         {
             const string expectedValue = "test@example.com";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " test@example.com",
                 "test@example.com ",
@@ -311,7 +311,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { Email = untrimmedValue };
+                var user = new User { Email = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Email);
             }
         }
@@ -322,7 +322,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidAdditonalEmail_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "some@really_£wrong.email.address.com.net",
                 "A.b.c.d",
@@ -342,7 +342,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidAdditionalEmail_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "Ben.Newman@borwell.com",
                 "test@example.com",
@@ -352,7 +352,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.AdditionalEmail);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.AdditionalEmail);
         }
 
         /// <summary>
@@ -362,7 +362,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnAdditionalEmail_Test()
         {
             const string expectedValue = "test@example.com";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " test@example.com",
                 "test@example.com ",
@@ -372,7 +372,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { AdditionalEmail = untrimmedValue };
+                var user = new User { AdditionalEmail = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.AdditionalEmail);
             }
         }
@@ -383,7 +383,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidPhone_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "+g49ae4g98r8e4ga",
                 "+44.2452456444",
@@ -401,7 +401,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidPhone_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "441684377980",
                 "14564561231",
@@ -411,7 +411,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.Phone);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Phone);
         }
 
         /// <summary>
@@ -421,7 +421,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnPhone_Test()
         {
             const string expectedValue = "441684377980";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " 441684377980",
                 "441684377980 ",
@@ -431,7 +431,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { Phone = untrimmedValue };
+                var user = new User { Phone = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Phone);
             }
         }
@@ -442,7 +442,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidFax_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "+g49ae4g98r8e4ga",
                 "+44.2452456444",
@@ -460,7 +460,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidFax_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "441684377980",
                 "14564561231",
@@ -470,7 +470,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.Fax);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Fax);
         }
 
         /// <summary>
@@ -480,7 +480,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnFax_Test()
         {
             const string expectedValue = "441684377980";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " 441684377980",
                 "441684377980 ",
@@ -490,7 +490,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { Fax = untrimmedValue };
+                var user = new User { Fax = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Fax);
             }
         }
@@ -501,10 +501,10 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidAdditionalAddressInfo_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "%this)Isn't!!valid",
-                "G _ GR _G $G RA_ GRA£",
+                "G _ GR _G $G RA_ GRA£"
             };
 
             var user = new User();
@@ -518,7 +518,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidAdditionalAddressInfo_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "The house which is painted in blue.",
                 "Some extra contact information for post."
@@ -526,7 +526,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.AdditionalAddressInfo);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.AdditionalAddressInfo);
         }
 
         /// <summary>
@@ -536,7 +536,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnAdditionalAddressInfo_Test()
         {
             const string expectedValue = "Some additional address information text.";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " Some additional address information text.",
                 "Some additional address information text. ",
@@ -546,7 +546,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { AdditionalAddressInfo = untrimmedValue };
+                var user = new User { AdditionalAddressInfo = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.AdditionalAddressInfo);
             }
         }
@@ -557,7 +557,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidStreet_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "%this)Isn't!!valid",
                 "G _ GR _G $G RA_ GRA£"
@@ -574,7 +574,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidStreet_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "Geraldine Road",
                 "High Street"
@@ -582,7 +582,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.Street);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Street);
         }
 
         /// <summary>
@@ -592,7 +592,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnStreet_Test()
         {
             const string expectedValue = "High Street";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " High Street",
                 "High Street ",
@@ -602,7 +602,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { Street = untrimmedValue };
+                var user = new User { Street = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Street);
             }
         }
@@ -613,7 +613,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidHouseNo_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "1",
                 "10"
@@ -621,7 +621,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.HouseNo);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.HouseNo);
         }
 
         /// <summary>
@@ -631,7 +631,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnHouseNo_Test()
         {
             const string expectedValue = "5";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " 5",
                 "5 ",
@@ -641,7 +641,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { HouseNo = untrimmedValue };
+                var user = new User { HouseNo = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.HouseNo);
             }
         }
@@ -652,7 +652,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidZip_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "%this)Isn't!!valid",
                 "G _ GR"
@@ -669,7 +669,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidZip_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "WR10 1AB",
                 "456781",
@@ -678,7 +678,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.ZipCode);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.ZipCode);
         }
 
         /// <summary>
@@ -688,7 +688,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnZip_Test()
         {
             const string expectedValue = "AB12 3CD";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " AB12 3CD",
                 "AB12 3CD ",
@@ -698,7 +698,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { ZipCode = untrimmedValue };
+                var user = new User { ZipCode = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.ZipCode);
             }
         }
@@ -709,7 +709,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidState_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "Worces_tershire",
                 "New.York"
@@ -726,7 +726,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidState_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "Worcestershire",
                 "New York",
@@ -735,7 +735,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.State);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.State);
         }
 
         /// <summary>
@@ -745,7 +745,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnState_Test()
         {
             const string expectedValue = "Worcestershire";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " Worcestershire",
                 "Worcestershire ",
@@ -755,7 +755,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { State = untrimmedValue };
+                var user = new User { State = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.State);
             }
         }
@@ -766,7 +766,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidCountry_Test()
         {
-            var invalidValues = new string[]
+            var invalidValues = new[]
             {
                 "United_Kingdom",
                 "G3rmany"
@@ -783,7 +783,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ValidCountry_Test()
         {
-            var validValues = new string[]
+            var validValues = new[]
             {
                 "United Kingdom",
                 "France",
@@ -792,7 +792,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper<User>(user, validValues, x => x.Country);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Country);
         }
 
         /// <summary>
@@ -802,7 +802,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnCountry_Test()
         {
             const string expectedValue = "United Kingdom";
-            var untrimmedValues = new string[]
+            var untrimmedValues = new[]
             {
                 " United Kingdom",
                 "United Kingdom ",
@@ -812,7 +812,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User() { Country = untrimmedValue };
+                var user = new User { Country = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Country);
             }
         }
