@@ -24,24 +24,6 @@
                 <td>@Html.ActionLink(doc.Name, "Document", new { docId = doc.DocId })</td>
                 <td>@Html.DisplayFor(m => doc.Revision)</td>
                 <td>@Html.DisplayFor(m => doc.Status)</td>
-                @{
-            if (doc.Available && doc.Status != FileStatus.Accepted && doc.Status != FileStatus.Pending)
-            {
-                <td><button class="btn btn-default edit">Edit Document</button><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
-            }
-            else
-            {
-                <td><button class="btn btn-default view">View Document</button><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
-            }
-            if (doc.Status == FileStatus.Accepted)
-            {
-                <td><button class="btn btn-danger newRevision">Create New Revision</button><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
-            }
-            else
-            {
-                <td></td>
-            }
-                }
             </tr>
         }
     }
