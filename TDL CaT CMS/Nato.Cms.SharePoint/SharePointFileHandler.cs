@@ -203,7 +203,6 @@ namespace Nato.Cms.SharePoint
             return true;
         }
 
-
         /// <summary>
         /// collects all the data required to create or edit a sharepoint file
         /// </summary>

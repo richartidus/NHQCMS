@@ -79,8 +79,8 @@ namespace Nato.Cms.App.Web.Controllers
             documentRelevancies.ForEach(r =>docRelevancies.Add(r,DocumentRelevancyAbbreviations
                 .GetDocumentRelevancyAbbreviations((DocumentRelevancy) Enum.Parse(typeof (DocumentRelevancy), r))));
             DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
-            DocumentFile document = new DocumentFile(meeting.Id, 0, 0, docTypeId, 0, _repositoryFacade.UserRepository.Get()
-                .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id) { RevisionNumber = revision };
+            int nationality = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id;
+            DocumentFile document = new DocumentFile(meeting.Id, 0, 0, docTypeId, 0, nationality, docType.FileTypeId) { RevisionNumber = revision };
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
@@ -218,7 +218,7 @@ namespace Nato.Cms.App.Web.Controllers
             _originalDocumentId = oldRevision.Id;
             int? mlId = null;
 
-            DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId,oldRevision.NationId)
+            DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId,oldRevision.NationId,oldRevision.DocType.FileTypeId)
             {
                 RevisionNumber = newRevision,
                 Status = FileStatus.Draft,
@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dnco = _repositoryFacade.DncoRepository.Get().Where(dnco => dnco.DocTypeId == docType.Id).Select(dnco => dnco.OrderList).First(),
                 Releasabilities = releasabilities,
                 Releasability = releasabilities.First(),
-                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Id),
+                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Id,docType.FileTypeId),
                 DocType = docType,
                 Group = mainDoc.Meeting.Group
             };
@@ -324,7 +324,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private string GenerateDocument(DocumentGenerationViewModel model)
         {
-            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.Item.Id,model.Document.NationId)
+            DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.Item.Id,model.Document.NationId,model.DocType.FileTypeId)
             {
                 Meeting = _repositoryFacade.MeetingRepository.Get(model.Meeting.Id),
                 Name = model.DocNumber+model.DocType.FileType.FileExtension,

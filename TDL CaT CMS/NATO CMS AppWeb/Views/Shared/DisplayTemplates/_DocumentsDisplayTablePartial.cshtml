@@ -27,7 +27,7 @@
                 @{
             if (doc.Available && doc.Status != FileStatus.Accepted && doc.Status != FileStatus.Pending)
             {
-                <td><button class="btn btn-default view">Edit Document</button><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                <td><button class="btn btn-default edit">Edit Document</button><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
             }
             else
             {
@@ -35,7 +35,7 @@
             }
             if (doc.Status == FileStatus.Accepted)
             {
-                <td><button class="btn btn-default view">Create New Revision</button><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
+                <td><button class="btn btn-danger newRevision">Create New Revision</button><span id="@doc.DocId" class="hidden">@doc.Name</span></td>
             }
             else
             {

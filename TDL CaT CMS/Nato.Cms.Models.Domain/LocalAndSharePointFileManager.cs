@@ -152,5 +152,22 @@ namespace Nato.Cms.Models.Domain
 
             return Success;
         }
+
+        public static string PublishDocumentAsPdf(DocumentFile inDoc,FileType pdf,FileType existing,Cookie cookie,out DocumentFile doc)
+        {
+            doc = inDoc;
+            string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+            if (!DocumentFileGenerator.ConvertToPdf(location, doc))
+                return "could not convert file";
+
+            doc.Status = FileStatus.Accepted;
+            doc.SetFileType(pdf.Id);
+            doc.Name = doc.Name.Replace(existing.FileExtension, pdf.FileExtension);
+
+            if (!SharePointFileHandler.CreateNewFile(doc.Name, doc.Meeting.Group.Name, location, cookie))
+                return "Uploading File to SharePoint failed";
+
+            return Success;
+        }
     }
 }

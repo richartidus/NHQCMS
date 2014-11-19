@@ -26,6 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
             _repositoryFacade = repositoryFacade;
         }
 
+        #region View Actions
         /// <summary>
         /// 
         /// </summary>
@@ -124,6 +125,60 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// display checked out document view
+        /// </summary>
+        /// <param name="documentId"></param>
+        /// <returns></returns>
+        public ActionResult CheckedOutDocument(int documentId)
+        {
+            DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.DocFileRepository.Get(documentId));
+            string fileLocation;
+            string result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
+
+            ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
+
+            return View(model);
+        }
+
+        public ActionResult RejectDocument(int docId)
+        {
+            DocumentFile doc = _repositoryFacade.DocFileRepository.Get(docId);
+            doc.Status = FileStatus.Draft;
+            _repositoryFacade.DocFileRepository.Save(doc);
+            return RedirectToAction("PendingDocuments", "Documents", new { groupId = doc.Meeting.GroupId });
+        }
+
+
+        public ActionResult ApproveDocument(int docId)
+        {
+            DocumentFile doc = _repositoryFacade.DocFileRepository.Get(docId);
+            FileType pdf = _repositoryFacade.FileTypeRepository.Get().First(ft => ft.TypeName.Equals("PDF"));
+            FileType current = _repositoryFacade.FileTypeRepository.Get(doc.DocType.FileTypeId);
+            Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
+
+            // send existing document into the method, altered document is returned along with the result message
+            string result = LocalAndSharePointFileManager.PublishDocumentAsPdf(doc, pdf, current, cookie, out doc);
+
+            if (!result.Equals(LocalAndSharePointFileManager.Success))
+            {
+                string error = string.Format("Unable to Publish Document at this time");
+
+                if (Session["error"] != null)
+                    Session["error"] = error;
+                else
+                    Session.Add("error", error);
+
+                return RedirectToAction("Error", "Home");
+            }
+
+            _repositoryFacade.DocFileRepository.Save(doc);
+
+            return RedirectToAction("PendingDocuments", new { groupId = doc.Meeting.GroupId });
+        }
+        #endregion
+
+        #region PostBacks
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="docName"></param>
@@ -201,21 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        /// <summary>
-        /// display checked out document view
-        /// </summary>
-        /// <param name="documentId"></param>
-        /// <returns></returns>
-        public ActionResult CheckedOutDocument(int documentId)
-        {
-            DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.DocFileRepository.Get(documentId));
-            string fileLocation;
-            string result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
 
-            ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
-
-            return View(model);
-        }
 
         /// <summary>
         /// upload updated document
@@ -279,6 +320,10 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_SelectionDropDownsPartial", model);
         }
 
+        
+        #endregion
+
+        #region Converters
         /// <summary>
         /// convert file object to DocumentsViewModel
         /// </summary>
@@ -356,5 +401,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             return model;
         }
+        #endregion
     }
 }

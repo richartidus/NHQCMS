@@ -212,7 +212,10 @@ INSERT INTO "Service" ("Id", "Name") VALUES
 	(3, 'Navy');
 SET IDENTITY_INSERT [dbo].[Service] OFF;
 
-insert into FileTypes values('.docx','.dotx','WordDoc')
+insert into FileTypes 
+values('.docx','.dotx','WordDoc'),
+('.pdf','.pdf','PDF')
+
 
 insert into DocumentType values ('WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1)
 insert into DocumentType values ('ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1)
