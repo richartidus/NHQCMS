@@ -122,6 +122,15 @@ namespace Nato.Cms.Models.Domain
             return Success;
         }
 
+        /// <summary>
+        /// checkin document changes
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <param name="description"></param>
+        /// <param name="email"></param>
+        /// <param name="cookie"></param>
+        /// <returns></returns>
         public static string CheckInDocumentChangesWithDescription(string groupName, string fileName, string description,string email,Cookie cookie)
         {
             string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);

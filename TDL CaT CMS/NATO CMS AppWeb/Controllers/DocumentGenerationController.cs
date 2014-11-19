@@ -127,6 +127,12 @@ namespace Nato.Cms.App.Web.Controllers
             return View("NewDocument", docGenerator);
         }
 
+        /// <summary>
+        /// update the document name
+        /// </summary>
+        /// <param name="newSelection"></param>
+        /// <param name="objectType"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult UpdateDocumentName(string newSelection,string objectType)
         {
@@ -196,6 +202,12 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// create new document revision
+        /// </summary>
+        /// <param name="docName"></param>
+        /// <param name="docId"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult CreateNewRevision(string docName, int docId)
         {
@@ -264,6 +276,11 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// create new commment sheet
+        /// </summary>
+        /// <param name="docId"></param>
+        /// <returns></returns>
         public ActionResult NewCommentSheet(int docId)
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
@@ -300,6 +317,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View("NewDocument", model);
         }
 
+        /// <summary>
+        /// generate the document
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         private string GenerateDocument(DocumentGenerationViewModel model)
         {
             DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.Item.Id,model.Document.NationId)
@@ -319,6 +341,13 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// save the document details to the DB
+        /// </summary>
+        /// <param name="file"></param>
+        /// <param name="documentLink"></param>
+        /// <param name="docRelevancy"></param>
+        /// <param name="currentMl"></param>
         private void SaveDocumentToDatabase(DocumentFile file,List<DocumentFile> documentLink,string docRelevancy,int? currentMl)
         {
             _repositoryFacade.DocFileRepository.Save(file);
@@ -363,6 +392,10 @@ namespace Nato.Cms.App.Web.Controllers
             SaveRevisionHistory(file);
         }
 
+        /// <summary>
+        /// save the revision history
+        /// </summary>
+        /// <param name="file"></param>
         private void SaveRevisionHistory(DocumentFile file)
         {
             int origDocId = _originalDocumentId == 0 ? file.Id : _originalDocumentId;
@@ -370,6 +403,12 @@ namespace Nato.Cms.App.Web.Controllers
             _repositoryFacade.RevisionHistoryRepository.Save(revision);
         }
 
+        /// <summary>
+        /// generate the meta data for passing into the document
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="file"></param>
+        /// <returns></returns>
         private Dictionary<string, string> GenerateMetaTags(DocumentGenerationViewModel model, DocumentFile file)
         {
             Dictionary<string, string> metaTags = new Dictionary<string, string>();
@@ -421,6 +460,11 @@ namespace Nato.Cms.App.Web.Controllers
             return metaTags;
         }
 
+        /// <summary>
+        /// generate the document number
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         private static string GenerateDocumentNumber(DocumentGenerationViewModel model)
         {
             Dictionary<string,string> components = new Dictionary<string, string>();
@@ -464,6 +508,11 @@ namespace Nato.Cms.App.Web.Controllers
             return DocumentNumberGenerator.BuildDocNumberString(model.Dnco,components);
         }
 
+        /// <summary>
+        /// get the current meeting for a group
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
         private Meeting GetCurrentMeeting(Group group)
         {
             return _repositoryFacade.MeetingRepository.Get(group).First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));

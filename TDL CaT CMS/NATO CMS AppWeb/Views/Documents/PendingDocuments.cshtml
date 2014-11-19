@@ -20,9 +20,10 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@item.Name</td>
-                    <td><button class="btn btn-default view">View Document</button><span id="@item.docId" class="hidden">@item.Name</span></td>
-                    <td>@Html.ActionLink("Approve","")</td>
+                    <td style="vertical-align:middle">@item.Name</td>
+                    <td><button class="btn btn-primary view">View Document</button><span id="@item.docId" class="hidden">@item.Name</span></td>
+                    <td>@Html.ActionLink("Approve", "", new { docId=item.docId }, new { @class="btn btn-success"})</td>
+                    <td>@Html.ActionLink("Reject", "", new { docId = item.docId }, new { @class = "btn btn-danger" })</td>
                 </tr>
             }
         </table>

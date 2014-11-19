@@ -17,11 +17,20 @@ namespace Nato.Cms.App.Web.Controllers
     {
         private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="repositoryFacade"></param>
         public DocumentsController(RepositoryFacade repositoryFacade)
         {
             _repositoryFacade = repositoryFacade;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         public ActionResult Index(int groupId)
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
@@ -41,6 +50,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(documents);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         public ActionResult PendingDocuments(int groupId)
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
@@ -59,6 +73,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(pendingDocuments);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="docId"></param>
+        /// <returns></returns>
         public ActionResult Document(int docId)
         {
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
@@ -104,6 +123,12 @@ namespace Nato.Cms.App.Web.Controllers
             return View(docView);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="docName"></param>
+        /// <param name="docId"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult EditDocument(string docName, int docId)
         {
@@ -119,6 +144,12 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="docName"></param>
+        /// <param name="docId"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult ViewDocument(string docName, int docId)
         {
@@ -134,6 +165,13 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="docId"></param>
+        /// <param name="action"></param>
+        /// <param name="message"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult ButtonAction(int docId, int action, string message)
         {
@@ -163,6 +201,11 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// display checked out document view
+        /// </summary>
+        /// <param name="documentId"></param>
+        /// <returns></returns>
         public ActionResult CheckedOutDocument(int documentId)
         {
             DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.DocFileRepository.Get(documentId));
@@ -174,6 +217,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// upload updated document
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult Upload(DocumentsViewModel model)
         {
@@ -196,6 +244,15 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("CheckedOutDocument", new { documentId = docId, upload = "upload Complete" });
         }
 
+        /// <summary>
+        /// filter the documents list by the arguments
+        /// </summary>
+        /// <param name="docTypeId"></param>
+        /// <param name="configItemId"></param>
+        /// <param name="meetingId"></param>
+        /// <param name="classificationId"></param>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         [HttpPost]
         public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId)
         {
@@ -204,6 +261,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("DisplayTemplates/_DocumentsDisplaytablePartial", docs.Select(ConvertToViewModel));
         }
 
+        /// <summary>
+        /// populates filters available for document selection
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         [HttpPost]
         public PartialViewResult PopulateFilters(int groupId)
         {
@@ -217,6 +279,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_SelectionDropDownsPartial", model);
         }
 
+        /// <summary>
+        /// convert file object to DocumentsViewModel
+        /// </summary>
+        /// <param name="docFile"></param>
+        /// <returns></returns>
         private DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
@@ -236,6 +303,12 @@ namespace Nato.Cms.App.Web.Controllers
             return docView;
         }
 
+
+        /// <summary>
+        /// Convert file object to PendingDocumentsViewModel
+        /// </summary>
+        /// <param name="file"></param>
+        /// <returns></returns>
         private PendingDocumentsViewModel ConvertToPendingDocsViewModel(DocumentFile file)
         {
             PendingDocumentsViewModel docView = new PendingDocumentsViewModel
@@ -247,6 +320,11 @@ namespace Nato.Cms.App.Web.Controllers
             return docView;
         }
 
+        /// <summary>
+        /// convert revision object to RevisionViewModel
+        /// </summary>
+        /// <param name="revision"></param>
+        /// <returns></returns>
         private RevisionHistoryViewModel ConvertToRevisionViewModel(RevisionHistory revision)
         {
             RevisionHistoryViewModel viewModel = new RevisionHistoryViewModel
@@ -259,6 +337,11 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModel;
         }
 
+        /// <summary>
+        /// convert comment sheet object to CommentSheetViewModel
+        /// </summary>
+        /// <param name="sheet"></param>
+        /// <returns></returns>
         private CommentSheetViewModel ConvertToCommentSheetViewModel(CommentSheet sheet)
         {
             CommentSheetViewModel model = new CommentSheetViewModel

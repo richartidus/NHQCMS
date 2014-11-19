@@ -158,6 +158,14 @@ namespace Nato.Cms.SharePoint
             return (file.CheckOutType == CheckOutType.None);
         }
 
+        /// <summary>
+        /// update the document stored in sharepoint
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="groupName"></param>
+        /// <param name="localPath"></param>
+        /// <param name="cookie"></param>
+        /// <returns></returns>
         public static bool UpdateExistingFile(string name, string groupName, string localPath,Cookie cookie)
         {
             try
