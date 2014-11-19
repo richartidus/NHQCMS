@@ -10,6 +10,11 @@ namespace Nato.Cms.App.Web.Models
     public class UserViewModel
     {
         /// <summary>
+        /// The ID of the user in the database.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// The ID of the users group.
         /// </summary>
         [Required]
@@ -94,7 +99,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The users NSN or DSN number.
         /// </summary>
-        [Required]
         [MaxLength(8)]
         [DisplayName("NSN / DSN")]
         public string NsnDsn { get; set; }
@@ -119,10 +123,10 @@ namespace Nato.Cms.App.Web.Models
         public string Street { get; set; }
 
         /// <summary>
-        /// The users house number/name.
+        /// The users house number.
         /// </summary>
         [MaxLength(30)]
-        [DisplayName("House Number / Name")]
+        [DisplayName("House Number")]
         public string HouseNo { get; set; }
 
         /// <summary>

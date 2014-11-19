@@ -1,4 +1,5 @@
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -25,17 +26,20 @@ namespace Nato.Cms.Data
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
         public IFileTypeRepository FileTypeRepository = default(IFileTypeRepository);
         public IMultiLinkDocumentsRepository MultiLinkDocumentsRepository = default(IMultiLinkDocumentsRepository);
-        public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default (IMultiDocumentsDocumentFileLinkRepository);
-        
+        public IAccountRepository AccountRepository = default(IAccountRepository);
+        public INotificationRepository NotificationRepository = default(INotificationRepository);
+        public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
 
-        public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo,IDocumentFileRepository docFileRepository,
-            IClassificationRepository classificationRepository,IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
-            IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository,IUserRepository userRepository, 
-            IChangeProposalRepository changeProposalRepository,IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
-            IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository,INationRepository nationRepository, 
-            IServiceRepository serviceRepository,INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
-            IConfigurationItemEditionRepository configurationItemEditionRepository,IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
-            IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository)
+
+        public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
+            IClassificationRepository classificationRepository, IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
+            IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository, IUserRepository userRepository,
+            IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
+            IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, INationRepository nationRepository,
+            IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
+            IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
+            IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
+            IAccountRepository accountRepository, INotificationRepository notificationRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -58,6 +62,8 @@ namespace Nato.Cms.Data
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
             FileTypeRepository = fileTypeRepository;
             MultiLinkDocumentsRepository = multiLinkDocumentsRepository;
+            AccountRepository = accountRepository;
+            NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
         }
     }

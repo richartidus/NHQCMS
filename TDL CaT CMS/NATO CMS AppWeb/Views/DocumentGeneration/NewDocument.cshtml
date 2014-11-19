@@ -212,7 +212,12 @@
                 url: '@Url.Action("UpdateDocumentName","DocumentGeneration")',
                 type: "POST",
                 dataType: 'json',
-                data: postData
+                data: postData,
+                success:function(returnData){
+                    if(obj=="ConfigItem"){
+                        $('.number').text(returnData);
+                    }
+                }
             });
         };
     });

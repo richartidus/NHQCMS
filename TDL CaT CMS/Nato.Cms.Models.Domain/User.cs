@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using DocumentFormat.OpenXml.Office2010.Excel;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -14,48 +12,43 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regular expression to validate for Alpha-Num-Spec
         /// </summary>
-        public const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
+        private const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
 
         /// <summary>
         /// Regular expression to validate for Alpha-Space
         /// </summary>
-        public const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
+        private const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
 
         /// <summary>
         /// Regular expression to validate for Alpha-Spec
         /// </summary>
-        public const string VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s\-]+$";
+        private const string VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s\-]+$";
 
         /// <summary>
         /// Regular expression to validate for Num-Spec
         /// </summary>
-        public const string VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[0-9\s\-]+$";
+        private const string VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[0-9\s\-]+$";
 
         /// <summary>
         /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
         /// </summary>
-        public const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
+        private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
 
         /// <summary>
         /// Regular expression for international phone numbers, using format from:
         /// https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9781449327453/ch04s03.html
         /// </summary>
-        public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
+        private const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
 
         /// <summary>
-        /// Possible account statuses
+        /// Regular expression for removing whitespace.
         /// </summary>
-        public enum AccountStatus
-        {
-            None,
-            Activated,
-            Deactivated
-        };
+        private const string REMOVE_WHITESPACE_REGULAR_EXPRESSION = @"\s+";
 
         /// <summary>
-        /// Member variable for <see cref="Status"/> property
+        /// Member variable for <see cref="AspNetMembershipId"/> property
         /// </summary>
-        private AccountStatus m_Status = AccountStatus.None;
+        private Guid m_AspNetMembershipId;
 
         /// <summary>
         /// Member variable for <see cref="LastName"/> property
@@ -138,9 +131,18 @@ namespace Nato.Cms.Models.Domain
         private string m_Country = string.Empty;
 
         /// <summary>
-        /// The status of the users account.
+        /// Member variable for <see cref="CreationToken"/> property
         /// </summary>
-        public AccountStatus Status { get; set; }
+        private string m_CreationToken = string.Empty;
+
+        /// <summary>
+        /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
+        /// </summary>
+        public Guid AspNetMembershipId
+        {
+            get { return m_AspNetMembershipId; }
+            set { m_AspNetMembershipId = value; }
+        }
 
         /// <summary>
         /// The last name of the user
@@ -345,17 +347,16 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                value = value.Trim();
+                var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
+                whitespaceRegex.Replace(value, "");
 
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("NSN / DSN cannot be empty.");
-                }
-
-                var regex = new Regex(VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("NSN / DSN contains invalid characters.");
+                    var regex = new Regex(VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("NSN / DSN contains invalid characters.");
+                    }
                 }
 
                 m_NsnDsn = value;
@@ -450,7 +451,7 @@ namespace Nato.Cms.Models.Domain
                     var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
-                        throw new ArgumentException("House Number / Name contains invalid characters.");
+                        throw new ArgumentException("House Number contains invalid characters.");
                     }
                 }
 
@@ -558,6 +559,15 @@ namespace Nato.Cms.Models.Domain
             }
         }
 
+        /// <summary>
+        /// Token used when creating a user account.
+        /// </summary>
+        public string CreationToken
+        {
+            get { return m_CreationToken; }
+            set { m_CreationToken = value; }
+        }
+
         //constructor for EF
         public User() { }
 
@@ -566,11 +576,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="id"></param>
         public User(int id) : base(id) { }
-
-        /// <summary>
-        /// The groups the user belongs to
-        /// </summary>
-        public virtual ICollection<Group> Groups { get; set; }
 
         /// <summary>
         /// The NATO rank (or title) the user has

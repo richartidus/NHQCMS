@@ -17,7 +17,7 @@
 
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Group Management<span class="caret"></span></a>
-                    <ul class="dropdown-menu" role="menu">
+                    <ul class="dropdown-menu scrollable-menu" role="menu">
                         <li>@Html.ActionLink("Manage All", "Index", "Group")</li>
                         <li class="divider"></li>
 
@@ -39,20 +39,40 @@
                         <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
                         <li>@Html.ActionLink("NATO Ranks & Titles", "Index", "NatoRankTitle")</li>
                         <li>@Html.ActionLink("Services", "Index", "Service")</li>
+                        <li>@Html.ActionLink("Users", "Index", "User")</li>
                         <li>@Html.ActionLink("Movements","Index","Movements")</li>
                     </ul>
                 </li>
             </ul>
         </div>
         <ul class="nav navbar-nav navbar-right">
+                @if (Model.UnreadNotifications.Any())
+                {
+                    <li class="dropdown">
+                        <a title="Notifications" href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="badge"><span class="glyphicon glyphicon-bell"></span> @Model.UnreadNotifications.Count()</span></a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li role="presentation" class="dropdown-header">New Notifications</li>
+                            @foreach (var notification in Model.UnreadNotifications)
+                            {
+                                <li>@Html.ActionLink(notification.Message, "Open", "Notification", new { id = notification.Id } , null)</li>
+                            }
+                            <li class="divider"></li>
+                            <li>@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li><a title="Notifications" href="@Url.Action("Index", "Notification")"><span class="glyphicon glyphicon-bell"></span></a></li>
+                }
             <li class="dropdown">
                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">@User.Identity.Name <span class="caret"></span></a>
                 <ul class="dropdown-menu" role="menu">
-                    @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logOffForm" }))
+                    @using (Html.BeginForm("LogOut", "User", FormMethod.Post, new { id = "logOutForm" }))
                     {
                         @Html.AntiForgeryToken()
                     }
-                    <li><a href="javascript:$('#logOffForm').submit()">Log Off</a></li>
+                    <li><a href="javascript:$('#logOutForm').submit()">Log Out</a></li>
                 </ul>
             </li>
         </ul>

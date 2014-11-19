@@ -80,19 +80,19 @@ namespace Nato.Cms.App.Web.Controllers
                 .GetDocumentRelevancyAbbreviations((DocumentRelevancy) Enum.Parse(typeof (DocumentRelevancy), r))));
             DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
             DocumentFile document = new DocumentFile(meeting.Id, 0, 0, docTypeId, 0, _repositoryFacade.UserRepository.Get()
-                .First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Id) { RevisionNumber = revision };
+                .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id) { RevisionNumber = revision };
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
-            string nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Abbreviation;
+            string nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Abbreviation;
 
             if (docType.Tags.Contains("ConfigItem"))
             {
                 foreach (ConfigurationItem configItem in configItems)
                 {
                     configNumbers.Add(configItem.Id,_repositoryFacade.DocFileRepository.Get()
-                            .Where(df => df.RevisionNumber == 0).Select(df => df)
-                            .Count(df => df.Meeting.Group.ConfigurationItems.Contains(configItem)) + 1);
+                            .Where(df => df.RevisionNumber == 0 && df.ConfigItemId.Equals(configItem.Id)).Select(df=>df.Id)
+                            .Count() + 1);
                 }
             }
 
@@ -134,7 +134,9 @@ namespace Nato.Cms.App.Web.Controllers
             switch (objectType)
             {
                 case "ConfigItem":
-                    returnModel.ConfigNumber = returnModel.ConfigNumbers[_repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.Name.Equals(newSelection)).Select(ci => ci.Id).First()];
+                    int id = returnModel.Items.Where(ci => ci.Abbreviation.Equals(newSelection)).First().Id;
+                    returnModel.ConfigNumber = returnModel.ConfigNumbers[id];
+                    returnModel.Item = returnModel.Items[id];
                     break;
                 case "DocRelevancy":
                     returnModel.DocRelevancy = newSelection;
@@ -157,7 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
                 Session.Add("model", returnModel);
 
-            return View("NewDocument",returnModel);
+            return Json(returnModel.ConfigNumber);
         }
 
         /// <summary>
@@ -169,6 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CreateDocumentFile(string docNumber)
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
+            model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
             model.DocNumber = GenerateDocumentNumber(model);
             model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
             string result = LocalAndSharePointFileManager.Success;
@@ -267,7 +270,7 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentFile mainDoc = _repositoryFacade.DocFileRepository.Get(docId);
             DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
             Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
-            string nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Abbreviation;
+            string nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Abbreviation;
             List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
@@ -284,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dnco = _repositoryFacade.DncoRepository.Get().Where(dnco => dnco.DocTypeId == docType.Id).Select(dnco => dnco.OrderList).First(),
                 Releasabilities = releasabilities,
                 Releasability = releasabilities.First(),
-                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Id),
+                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Id),
                 DocType = docType,
                 Group = mainDoc.Meeting.Group
             };
@@ -354,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 int changePropId =_repositoryFacade.ChangeProposalRepository.Get().First(cp => cp.DocFileId.Equals(documentLink.First().Id)).Id;
-                CommentSheet cs = new CommentSheet(file.MeetingId, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUser())).Nationality.Id,file.Id,changePropId,true);
+                CommentSheet cs = new CommentSheet(file.MeetingId, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id,file.Id,changePropId,(int)CommentStatus.Active);
                 _repositoryFacade.CommentSheetRepository.Save(cs);
             }
             SaveRevisionHistory(file);

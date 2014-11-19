@@ -15,7 +15,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The URL of the SharePoint site this application is installed to. Must include trailing slash.
         /// </summary>
-        public const string SHAREPOINT_URL = "https://spsrv-bn:83/";
+        public const string SHAREPOINT_URL = "https://spsrv-live:83/";
 
         /// <summary>
         /// Name of the Cookie containing the SharePoint authentication token.
@@ -60,14 +60,30 @@ namespace Nato.Cms.SharePoint
             return context;
         }
 
-
-        public string GetUser()
+        /// <summary>
+        /// Gets the current users username.
+        /// </summary>
+        /// <returns>The current SharePoint users username.</returns>
+        public string GetUserId()
         {
             var context = GetContext();
             context.Load(context.Web.CurrentUser);
             context.ExecuteQuery();
             return context.Web.CurrentUser.UserId.NameId;
         }
+
+        /// <summary>
+        /// Gets the current users email address.
+        /// </summary>
+        /// <returns>The current SharePoint users email address.</returns>
+        public string GetUserEmail()
+        {
+            var context = GetContext();
+            context.Load(context.Web.CurrentUser);
+            context.ExecuteQuery();
+            return context.Web.CurrentUser.Email;
+        }
+
         /// <summary>
         /// Gets the FedAuth cookie for the SharePoint context.
         /// </summary>
@@ -154,7 +170,7 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
-        /// Gets URL encoded version of passed string. Characters ' ', '&' and '/' are first replaced with '_'.
+        /// Gets URL encoded version of passed string. Characters ' ', '&amp;' and '/' are first replaced with '_'.
         /// </summary>
         /// <param name="str">The string to convert.</param>
         /// <returns>URL encoded string.</returns>

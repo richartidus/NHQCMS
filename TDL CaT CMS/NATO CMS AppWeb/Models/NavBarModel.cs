@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -16,11 +14,17 @@ namespace Nato.Cms.App.Web.Models
         public IEnumerable<NavBarGroupModel> Groups { get; set; }
 
         /// <summary>
+        /// List of unread notifications for the current user
+        /// </summary>
+        public IEnumerable<Notification> UnreadNotifications { get; set; } 
+
+        /// <summary>
         /// Constructors
         /// </summary>
         public NavBarModel()
         {
             Groups = new List<NavBarGroupModel>();
+            UnreadNotifications = new List<Notification>();
         }
     }
 
