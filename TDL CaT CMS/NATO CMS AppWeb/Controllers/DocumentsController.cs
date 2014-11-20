@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// 
+        /// display list of pending documents
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// 
+        /// display document details
         /// </summary>
         /// <param name="docId"></param>
         /// <returns></returns>
