@@ -432,6 +432,7 @@
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
     <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
     <Content Include="Views\Documents\PendingDocuments.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml">
       <SubType>Code</SubType>
     </Content>

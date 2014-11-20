@@ -81,7 +81,7 @@ namespace Nato.Cms.SharePoint
             var context = GetContext();
             context.Load(context.Web.CurrentUser);
             context.ExecuteQuery();
-            return context.Web.CurrentUser.Email;
+            return context.Web.CurrentUser.Email.ToLower();
         }
 
         /// <summary>
