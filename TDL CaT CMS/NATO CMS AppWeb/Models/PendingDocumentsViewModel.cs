@@ -9,5 +9,6 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
         public string Group { get; set; }
         public string Nation { get; set; }
+        public int Role { get; set; }
     }
 }

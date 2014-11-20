@@ -59,16 +59,17 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult PendingDocuments(int groupId)
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            Nation userNation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
+            User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
             List<PendingDocumentsViewModel> pendingDocuments = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId.Equals(groupId))
-                .Where(df => df.Status.Equals(FileStatus.Pending) && df.NationId.Equals(userNation.Id)).OrderBy(df => df.Id).Select(ConvertToPendingDocsViewModel).ToList();
+                .Where(df => df.Status.Equals(FileStatus.Pending) && df.NationId.Equals(user.Nationality.Id)).OrderBy(df => df.Id).Select(ConvertToPendingDocsViewModel).ToList();
 
             if (!pendingDocuments.Any())
             {
                 pendingDocuments.Add(new PendingDocumentsViewModel { Name = "No Documents Pending." });
             }
             pendingDocuments.First().Group = _repositoryFacade.GroupRepository.Get(groupId).Name;
-            pendingDocuments.First().Nation = userNation.Name;
+            pendingDocuments.First().Nation = user.Nationality.Name;
+            pendingDocuments.First().Role = (int)_repositoryFacade.AccountRepository.Get().First(a => a.User.Equals(user)).Role;
 
 
             return View(pendingDocuments);
@@ -81,13 +82,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Document(int docId)
         {
+            SharePointHelper helper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
+            User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(helper.GetUserEmail()));
             docView.ConfigurationItem = _repositoryFacade.ConfigItemRepository.Get(docFile.ConfigItemId).Name;
             docView.Classification = _repositoryFacade.ClassificationRepository.Get(docFile.ClassificationId).Name;
             docView.Releasability = _repositoryFacade.ReleasabilityRepository.Get(docFile.ReleasabilityId).Name;
             docView.Title = docFile.Title;
-
+            docView.UserRole = (int)_repositoryFacade.AccountRepository.Get().First(a => a.User.Equals(user)).Role;
             var changeProposals = _repositoryFacade.ChangeProposalRepository.Get().ToList();
             if (changeProposals.Exists(cp => cp.DocFileId.Equals(docId)))
             {
@@ -119,7 +122,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             }
             int originalDocId = _repositoryFacade.RevisionHistoryRepository.Get().First(rh => rh.ThisDocumentId.Equals(docFile.Id)).OriginalDocumentId;
-            docView.Revisions = _repositoryFacade.RevisionHistoryRepository.Get().Where(rh => rh.OriginalDocumentId.Equals(originalDocId)).Select(ConvertToRevisionViewModel).ToList();
+            docView.Revisions = _repositoryFacade.RevisionHistoryRepository.Get().Where(rh => rh.OriginalDocumentId.Equals(originalDocId))
+                .Select(rh=>ConvertToRevisionViewModel(rh,user)).ToList();
 
             return View(docView);
         }
@@ -140,6 +144,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// reject a pending document
+        /// </summary>
+        /// <param name="docId"></param>
+        /// <returns></returns>
         public ActionResult RejectDocument(int docId)
         {
             DocumentFile doc = _repositoryFacade.DocFileRepository.Get(docId);
@@ -148,7 +157,25 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("PendingDocuments", "Documents", new { groupId = doc.Meeting.GroupId });
         }
 
+        /// <summary>
+        /// request a document to be published
+        /// </summary>
+        /// <param name="docId"></param>
+        /// <returns></returns>
+        public ActionResult RequestPublish(int docId)
+        {
+            DocumentFile doc = _repositoryFacade.DocFileRepository.Get(docId);
+            doc.Status = FileStatus.Pending;
+            _repositoryFacade.DocFileRepository.Save(doc);
 
+            return RedirectToAction("Document", new { docId = docId });
+        }
+
+        /// <summary>
+        /// publish a pending document
+        /// </summary>
+        /// <param name="docId"></param>
+        /// <returns></returns>
         public ActionResult ApproveDocument(int docId)
         {
             DocumentFile doc = _repositoryFacade.DocFileRepository.Get(docId);
@@ -370,15 +397,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="revision"></param>
         /// <returns></returns>
-        private RevisionHistoryViewModel ConvertToRevisionViewModel(RevisionHistory revision)
+        private RevisionHistoryViewModel ConvertToRevisionViewModel(RevisionHistory revision, User user)
         {
             RevisionHistoryViewModel viewModel = new RevisionHistoryViewModel
             {
                 DocFile = revision.DocFile,
                 MeetingNumber = revision.DocFile.Meeting.Number,
                 RevisionDate = revision.RevisionDate,
-                RevisionNumber = revision.Revision
+                RevisionNumber = revision.Revision,
+                linkAvailable=false,
             };
+
+            if (user.Nationality.Id == revision.DocFile.NationId || revision.DocFile.Status == FileStatus.Accepted)
+                viewModel.linkAvailable = true;
+
             return viewModel;
         }
 
