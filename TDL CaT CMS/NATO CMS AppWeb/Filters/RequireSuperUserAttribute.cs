@@ -12,11 +12,12 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Filters
 {
-    public class RequireSuperUserAttribute : ActionFilterAttribute
+    /// <summary>
+    /// Authorize attribute to require the current user to have Super User permission.
+    /// </summary>
+    public class RequireSuperUserAttribute : AuthorizeAttribute
     {
-        public string Group { get; set; }
-
-        public override void OnActionExecuting(ActionExecutingContext filterContext)
+        public override void OnAuthorization(AuthorizationContext filterContext)
         {
             var kernel = new StandardKernel();
             kernel.Bind<CmsDbContext>().To<CmsDbContext>().WithConstructorArgument("CmsContext");
@@ -25,9 +26,7 @@ namespace Nato.Cms.App.Web.Filters
 
             if (!currentUser.SuperUser)
             {
-                var controller = (AdministratorController)filterContext.Controller;
-                controller.Session.Add("Error", "The requested page requires Super User permissions.");
-                filterContext.Result = controller.RedirectToAction("Error", "Home");
+                filterContext.Result = new ViewResult { ViewName = @"~\Views\Shared\AccessDenied.cshtml" };
             }
         }
     }
