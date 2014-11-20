@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -32,7 +33,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns the index view for the groups
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View with list of all groups.</returns>
+        [RequireSuperUser]
         public ActionResult Index()
         {
             var groups = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);

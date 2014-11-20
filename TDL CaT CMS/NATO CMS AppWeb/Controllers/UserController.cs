@@ -18,9 +18,14 @@ using Nato.Cms.SharePoint;
 using Ninject.Planning.Targets;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for working with User actions and views.
+    /// </summary>
+    [RequireSuperUser]
     public class UserController : StandardMvcControllerBase<IUserRepository, UserViewModel, User, int>
     {
         /// <summary>
