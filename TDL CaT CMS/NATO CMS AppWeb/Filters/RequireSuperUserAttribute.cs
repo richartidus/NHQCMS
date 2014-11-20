@@ -19,11 +19,10 @@ namespace Nato.Cms.App.Web.Filters
     {
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
-            var kernel = new StandardKernel();
-            kernel.Bind<CmsDbContext>().To<CmsDbContext>().WithConstructorArgument("CmsContext");
+            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
 
-            var currentUser = SystemUser.GetCurrentUser(kernel.Get<MembershipService>(), kernel.Get<ProfileService>(), kernel.Get<UserRepository>(), kernel.Get<AccountRepository>());
-
+            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<IUserRepository>(), kernel.Get<IAccountRepository>());
+            
             if (!currentUser.SuperUser)
             {
                 filterContext.Result = new ViewResult { ViewName = @"~\Views\Shared\AccessDenied.cshtml" };
