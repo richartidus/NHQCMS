@@ -82,10 +82,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Document(int docId)
         {
-            SharePointHelper helper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
+            SharePointHelper helper = new SharePointHelper(cookie);
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
             User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(helper.GetUserEmail()));
+            docView.Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,user.Email,cookie);
+
             docView.ConfigurationItem = _repositoryFacade.ConfigItemRepository.Get(docFile.ConfigItemId).Name;
             docView.Classification = _repositoryFacade.ClassificationRepository.Get(docFile.ClassificationId).Name;
             docView.Releasability = _repositoryFacade.ReleasabilityRepository.Get(docFile.ReleasabilityId).Name;
@@ -358,7 +361,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private DocumentsViewModel ConvertToViewModel(DocumentFile docFile)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             DocumentsViewModel docView = new DocumentsViewModel
             {
                 Name = docFile.Name,
@@ -367,9 +369,6 @@ namespace Nato.Cms.App.Web.Controllers
                 DocTypeId = docFile.DocTypeId,
                 DocId = docFile.Id,
                 Group = docFile.Meeting.Group.Name,
-                Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,
-                    _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Email,
-                    (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
             };
 
             return docView;
