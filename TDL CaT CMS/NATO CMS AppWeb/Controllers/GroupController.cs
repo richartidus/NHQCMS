@@ -46,6 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Blank view</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
             AddAvailableParentsToViewBag();
@@ -67,6 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to create</param>
         /// <returns>View</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
         {
@@ -105,6 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of entity to update</param>
         /// <returns>View to update the model with</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             ActionResult view;
@@ -130,6 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View depends on success</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireSuperUser]
         public ActionResult Update(GroupViewModel model)
         {
             ActionResult view = View(model);
@@ -223,7 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group</param>
         /// <returns>View for managing a group</returns>
-        [RequireUserInGroup(3)]
+        [RequireUserInGroup("id")]
         public ActionResult Manage(int id)
         {
             var group = _repositoryFacade.GroupRepository.Get(id);
