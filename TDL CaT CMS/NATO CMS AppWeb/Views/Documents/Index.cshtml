@@ -16,6 +16,7 @@
         Html.RenderPartial("DisplayTemplates/_DocumentsDisplayTablePartial", Model);
     }
 </div>
+@{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
 <script type="text/javascript">
     $(document).ready(function () {
         var filters = $('#filters select');
@@ -124,6 +125,7 @@
                     meetingId: $('#filters .meeting option:selected').attr('id'),
                     classificationId: $('#filters .classification option:selected').attr('id')
                 }
+                $('#waitingModalTrigger').click();
                 $.ajax({
                     url: '@Url.Action("FilterDocuments")',
                     type: 'POST',
@@ -131,6 +133,7 @@
                     data: postData,
                     success: function (returnData) {
                         $('#docTable').html(returnData);
+                        $('#waitingModalTrigger').click();
                     }
                 })
             });
