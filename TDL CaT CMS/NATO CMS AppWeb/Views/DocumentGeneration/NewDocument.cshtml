@@ -150,6 +150,7 @@
 
         $('#submit').click(function () {
             var postData = {docNumber:$('#docNumber').text()}
+            $('#waitingModalTrigger').click();
             $.ajax({
                 url: '@Url.Action("CreateDocumentFile","DocumentGeneration")',
                 type: "POST",
@@ -159,10 +160,12 @@
                     if (returnData != null && !$.isEmptyObject(returnData)) {
                         window.location.href = returnData;
                     } else {
+                        $('#waitingModalTrigger').click();
                         alert("the document was not created successfully");
                     }
                 },
                 failure: function () {
+                    $('#waitingModalTrigger').click();
                     alert("the document was not created successfully");
                 }
             });
