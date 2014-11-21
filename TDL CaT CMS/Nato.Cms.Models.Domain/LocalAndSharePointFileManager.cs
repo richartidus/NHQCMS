@@ -157,6 +157,11 @@ namespace Nato.Cms.Models.Domain
         {
             doc = inDoc;
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+            string file = doc.Name;
+            string result=CheckoutDocument(doc.Meeting.Group.Name,doc.Name,false,cookie,out file);
+            if (!result.Equals(Success))
+                return result;
+
             if (!DocumentFileGenerator.ConvertToPdf(location, doc))
                 return "could not convert file";
 
