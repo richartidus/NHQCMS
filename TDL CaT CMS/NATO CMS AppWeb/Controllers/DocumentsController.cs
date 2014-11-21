@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentsViewModel docView = ConvertToViewModel(docFile);
             User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(helper.GetUserEmail()));
             docView.Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,user.Email,cookie);
-
+            docView.Revisable = docFile.NationId.Equals(user.Nationality.Id) && docFile.Status.Equals(FileStatus.Accepted);
             docView.ConfigurationItem = _repositoryFacade.ConfigItemRepository.Get(docFile.ConfigItemId).Name;
             docView.Classification = _repositoryFacade.ClassificationRepository.Get(docFile.ClassificationId).Name;
             docView.Releasability = _repositoryFacade.ReleasabilityRepository.Get(docFile.ReleasabilityId).Name;

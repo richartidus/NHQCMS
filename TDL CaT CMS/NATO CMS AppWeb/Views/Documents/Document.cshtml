@@ -76,7 +76,7 @@
                     <td><button class="btn btn-danger edit">Edit Document</button><span id="@Model.DocId" class="hidden">@Model.Name</span></td>
                 }
 
-                if (Model.Status == FileStatus.Accepted)
+                if (Model.Revisable)
                 {
                     <td><button class="btn btn-danger newRevision">Create New Revision</button><span id="@Model.DocId" class="hidden">@Model.Name</span></td>
                 }
