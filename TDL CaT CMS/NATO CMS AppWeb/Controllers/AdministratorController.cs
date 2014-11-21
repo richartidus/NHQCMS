@@ -12,11 +12,13 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for Administrator actions
     /// </summary>
+    [RequireSuperUser]
     public class AdministratorController : Controller
     {
-        //
-        // GET: /Administrator/
-        [RequireSuperUser]
+        /// <summary>
+        /// Gets a view showing a list of links to administrative options.
+        /// </summary>
+        /// <returns>View containing list of links to admin pages.</returns>
         public ActionResult Index()
         {
             return View("Index");
