@@ -96,6 +96,7 @@
     <Compile Include="User.cs" />
     <Compile Include="Notification.cs" />
     <Compile Include="Account.cs" />
+    <Compile Include="VotingPeriod.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
