@@ -343,6 +343,19 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// Gets all groups the user has an activated account in.
+        /// </summary>
+        /// <returns>IEnumerable of Groups which the user belongs to and has an activated account.</returns>
+        public IEnumerable<Group> GetActiveGroups()
+        {
+            var groupResults = m_accountRepository.Get().Where(account =>
+                Equals(account.User, m_cmsUser)
+                && account.Status == Account.AccountStatus.Activated).Select(account => account.Group);
+
+            return groupResults;
+        }
+
+        /// <summary>
         /// Checks if the user already has login credentials (an ASP.NET Membership account).
         /// </summary>
         /// <returns>True if user has login credentials, false otherwise.</returns>

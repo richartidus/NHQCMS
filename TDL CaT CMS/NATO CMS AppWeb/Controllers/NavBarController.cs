@@ -48,10 +48,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var groups = _repositoryFacade.GroupRepository.Get();
                 var userEmail = Membership.GetUser().Email;
 
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+                var groups = currentUser.GetActiveGroups();
 
                 var navBarModel = new NavBarModel
                 {
