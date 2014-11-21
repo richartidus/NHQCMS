@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Nato.Cms.Data.Repositories.Interfaces
+namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
     /// <summary>
     /// Additional functionality a repository must implement over the basic repository

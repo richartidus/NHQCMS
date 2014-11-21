@@ -3,7 +3,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
 using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.Interfaces;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System;
 

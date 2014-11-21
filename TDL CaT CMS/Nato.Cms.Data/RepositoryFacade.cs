@@ -1,4 +1,4 @@
-using Nato.Cms.Data.Repositories.Interfaces;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
@@ -30,6 +30,8 @@ namespace Nato.Cms.Data
         public IAccountRepository AccountRepository = default(IAccountRepository);
         public INotificationRepository NotificationRepository = default(INotificationRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
+        public IVotingPeriodRepository VotingRepository = default(IVotingPeriodRepository);
+        
 
 
         public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
@@ -40,7 +42,7 @@ namespace Nato.Cms.Data
             IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
             IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
-            IAccountRepository accountRepository, INotificationRepository notificationRepository)
+            IAccountRepository accountRepository, INotificationRepository notificationRepository,IVotingPeriodRepository votingRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -66,6 +68,7 @@ namespace Nato.Cms.Data
             AccountRepository = accountRepository;
             NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
+            VotingRepository = votingRepository;
         }
     }
 }

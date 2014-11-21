@@ -257,6 +257,7 @@
     <Compile Include="ModelMapping\ConfigurationItemMap.cs" />
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
+    <Compile Include="ModelMapping\VotingPeriodMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\ChangeProposalRepository.cs" />
     <Compile Include="Repositories\CommentSheetRepository.cs" />

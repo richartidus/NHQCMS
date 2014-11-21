@@ -1,7 +1,7 @@
 using Moq;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.Interfaces;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -33,10 +33,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockMultiDocDocFileLink = new Mock<IMultiDocumentsDocumentFileLinkRepository>();
             var mockAccount = new Mock<IAccountRepository>();
             var mockNotification = new Mock<INotificationRepository>();
+            var mockVotingPeriod = new Mock<IVotingPeriodRepository>();
             return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object, mockClassification.Object, mockDnco.Object, mockConfig.Object,
                 mockDocType.Object, mockRelease.Object, mockUser.Object, mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object, mockRevisionHist.Object,
-                 mockComment.Object, mockNation.Object, mockService.Object, mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object,mockMultiLinkDocs.Object, mockAccount.Object, mockNotification.Object,
-                mockMultiDocDocFileLink.Object);
+                 mockComment.Object, mockNation.Object, mockService.Object, mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object,mockMultiLinkDocs.Object, 
+                mockMultiDocDocFileLink.Object,mockAccount.Object, mockNotification.Object,mockVotingPeriod.Object);
         }
     }
 }

@@ -21,6 +21,16 @@ namespace Nato.Cms.Models.Domain
             MeetingId = meetingId;
         }
 
+        public void CloseVotingPeriod()
+        {
+            PeriodEnd = DateTime.UtcNow;
+        }
+
+        public void ChangePeriodStart(DateTime newDate)
+        {
+            PeriodStart = newDate;
+        }
+
         public virtual Meeting Meeting { get; set; }
     }
 }

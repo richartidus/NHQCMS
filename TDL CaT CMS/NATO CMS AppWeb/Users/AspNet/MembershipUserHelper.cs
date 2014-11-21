@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 using System.Web.Security;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.Interfaces;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Users.AspNet
