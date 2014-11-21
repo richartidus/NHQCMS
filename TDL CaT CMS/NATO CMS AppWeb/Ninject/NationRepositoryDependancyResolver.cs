@@ -1,5 +1,6 @@
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.Interfaces;
 using Ninject.Modules;
 using System;
 using System.Collections.Generic;

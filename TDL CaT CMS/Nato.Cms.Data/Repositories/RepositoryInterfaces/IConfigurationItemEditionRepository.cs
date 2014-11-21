@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Nato.Cms.Data.Repositories
+namespace Nato.Cms.Data.Repositories.Interfaces
 {
     /// <summary>
     /// Additional functionality repository for configuration items must support

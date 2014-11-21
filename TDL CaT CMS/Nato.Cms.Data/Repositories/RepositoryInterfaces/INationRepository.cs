@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Nato.Cms.Data.Repositories
+namespace Nato.Cms.Data.Repositories.Interfaces
 {
     /// <summary>
     /// Additional operations a nation repository must support over the <see cref="IBasicRepository"/>

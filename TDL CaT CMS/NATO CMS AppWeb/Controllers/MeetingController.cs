@@ -6,6 +6,7 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.Common;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.Interfaces;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers

@@ -1,6 +1,6 @@
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Data.Repositories
+namespace Nato.Cms.Data.Repositories.Interfaces
 {
     public interface IChangeProposalRepository:IBasicRepository<ChangeProposal,int>
     {

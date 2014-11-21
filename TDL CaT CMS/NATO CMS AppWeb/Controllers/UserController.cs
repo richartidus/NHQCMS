@@ -13,6 +13,7 @@ using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.Interfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Ninject.Planning.Targets;

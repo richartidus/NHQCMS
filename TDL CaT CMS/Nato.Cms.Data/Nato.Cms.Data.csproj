@@ -299,6 +299,7 @@
     <Compile Include="Repositories\MultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\MultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IVotingPeriodRepository.cs" />
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
@@ -306,6 +307,7 @@
     <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
+    <Compile Include="Repositories\VotingPeriodRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -1,3 +1,4 @@
+using Nato.Cms.Data.Repositories.Interfaces;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 

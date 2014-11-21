@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Controllers;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.Interfaces;
 using Moq;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;

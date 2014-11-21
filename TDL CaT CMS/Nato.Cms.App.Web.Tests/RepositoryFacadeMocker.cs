@@ -1,6 +1,7 @@
 using Moq;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests
 {
