@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Participating Entities are either Nations or agencies that particpate in the system
     /// </summary>
-    public abstract class ParticipatingEntity<TMeh> : DataStoreEntityBase<TMeh, int> where TMeh : DataStoreEntityBase<TMeh, int>
+    public abstract class ParticipatingEntity<TParticipatingEntity> : DataStoreEntityBase<TParticipatingEntity, int> where TParticipatingEntity : DataStoreEntityBase<TParticipatingEntity, int>
     {
         /// <summary>
         /// Member variable for <see cref="Name"/> property
