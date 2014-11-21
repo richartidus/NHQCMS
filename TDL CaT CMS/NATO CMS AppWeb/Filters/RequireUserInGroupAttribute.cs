@@ -7,6 +7,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Ninject;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -42,7 +43,13 @@ namespace Nato.Cms.App.Web.Filters
             
             if(!currentUser.IsActiveInGroup(group))
             {
-                filterContext.Result = new ViewResult { ViewName = @"~\Views\Shared\AccessDenied.cshtml" };
+                var errorAlert = new ErrorAlertView
+                {
+                    Title = "Access Denied",
+                    Message = "You are not a member of the required group."
+                };
+
+                filterContext.Result = errorAlert.ErrorViewResult;
             }
         }
     }

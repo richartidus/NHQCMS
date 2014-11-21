@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
@@ -25,7 +26,13 @@ namespace Nato.Cms.App.Web.Filters
             
             if (!currentUser.SuperUser)
             {
-                filterContext.Result = new ViewResult { ViewName = @"~\Views\Shared\AccessDenied.cshtml" };
+                var errorAlert = new ErrorAlertView
+                {
+                    Title = "Access Denied",
+                    Message = "You do not have the correct permissions to access to this page."
+                };
+
+                filterContext.Result = errorAlert.ErrorViewResult;
             }
         }
     }

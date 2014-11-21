@@ -77,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>A log on view.</returns>
         [AllowAnonymous]
+        [RequireAnonymous]
         public ActionResult LogIn()
         {
             var model = new LogInViewModel();
@@ -100,6 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="returnUrl">The address to redirect to on success</param>
         /// <returns>Log on form on error, redirect otherwise</returns>
         [AllowAnonymous]
+        [RequireAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult LogIn(LogInViewModel model, string returnUrl)
@@ -154,6 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing registration form.</returns>
         [AllowAnonymous]
+        [RequireAnonymous]
         [HttpGet]
         public ActionResult RequestAccess()
         {
@@ -168,6 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">View model to process.</param>
         /// <returns>Redirect to index on success with TempData. Reload RequestAccess view on failure.</returns>
         [AllowAnonymous]
+        [RequireAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult RequestAccess(UserViewModel model)
@@ -392,6 +396,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with form to create account.</returns>
         [HttpGet]
         [AllowAnonymous]
+        [RequireAnonymous]
         public ActionResult CreateFromEmailVerification(string token)
         {
             if (!CheckCreationTokenFormat(token))
@@ -421,6 +426,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to LogIn page with message on success. View with errors on failure.</returns>
         [HttpPost]
         [AllowAnonymous]
+        [RequireAnonymous]
         [ValidateAntiForgeryToken]
         public ActionResult CreateFromEmailVerification(CreateAccountViewModel model)
         {

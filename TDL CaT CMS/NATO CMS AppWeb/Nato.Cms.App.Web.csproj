@@ -151,7 +151,9 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Filters\RequireAnonymousAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupAttribute.cs" />
+    <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
@@ -432,7 +434,7 @@
     <Content Include="Views\User\Details.cshtml" />
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
     <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
-    <Content Include="Views\Shared\AccessDenied.cshtml" />
+    <Content Include="Views\Shared\ErrorAlert.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
