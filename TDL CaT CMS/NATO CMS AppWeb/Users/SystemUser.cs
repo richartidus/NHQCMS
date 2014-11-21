@@ -321,9 +321,25 @@ namespace Nato.Cms.App.Web.Users
         {
             var groupAccount = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
+                && Equals(account.Group, group)
                 && account.Status == Account.AccountStatus.Activated).Select(account => account.Role).FirstOrDefault();
 
             return groupAccount == role;
+        }
+
+        /// <summary>
+        /// Checks to see if the user has an activated account in the passed group.
+        /// </summary>
+        /// <param name="group">The group to check for an account.</param>
+        /// <returns>True if the user is in the group with an active account, false otherwise.</returns>
+        public bool IsActiveInGroup(Group group)
+        {
+            var groupAccount = m_accountRepository.Get().Where(account =>
+                Equals(account.User, m_cmsUser)
+                && Equals(account.Group, group)
+                && account.Status == Account.AccountStatus.Activated).FirstOrDefault();
+
+            return groupAccount != null;
         }
 
         /// <summary>

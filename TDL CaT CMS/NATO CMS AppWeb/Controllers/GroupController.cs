@@ -223,6 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group</param>
         /// <returns>View for managing a group</returns>
+        [RequireUserInGroup(3)]
         public ActionResult Manage(int id)
         {
             var group = _repositoryFacade.GroupRepository.Get(id);
