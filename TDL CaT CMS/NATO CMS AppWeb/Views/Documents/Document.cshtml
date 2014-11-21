@@ -119,7 +119,7 @@
                 <td>@revision.MeetingNumber</td>
                 <td>@revision.RevisionDate.ToShortDateString()</td>
                 <td>
-                    @if(revision.linkAvailable)
+                    @if(revision.linkAvailable && revision.DocFile.Id!=Model.DocId)
                     {
                         @Html.ActionLink(revision.DocFile.Name, "Document", new { docId = revision.DocFile.Id })
                     }
