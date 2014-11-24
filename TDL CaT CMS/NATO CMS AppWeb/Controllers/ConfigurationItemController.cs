@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         /// <param name="id">Id of the group to show configuration items for</param>
-        [RequireUserInGroup("id")]
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         public ActionResult New(int id)
         {
             var viewModel = new ConfigurationItemViewModel { GroupId = id };
@@ -71,14 +71,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the configuration ID to update.</param>
         /// <returns>View with form to update the configuration item.</returns>
         [HttpGet]
-        [RequireUserInGroupFromConfigurationItem("id")]
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
         public override ActionResult Update(int id)
         {
             return base.Update(id);
         }
 
         [HttpPost]
-        [RequireUserInGroupFromConfigurationItem("id")]
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
         public override ActionResult Update(ConfigurationItemViewModel model)
         {
             return base.Update(model);

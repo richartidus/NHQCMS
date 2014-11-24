@@ -1,5 +1,7 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -21,13 +23,24 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
+        /// Service to use to work with ASP.NET membership.
+        /// </summary>
+        private readonly IMembershipService m_membershipService = default(IMembershipService);
+
+        /// <summary>
+        /// Service to use to work with ASP.NET profiles.
+        /// </summary>
+        private readonly IProfileService m_profileSerivce = default(IProfileService);
+
+        /// <summary>
         /// Group controller constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public GroupController(RepositoryFacade repositoryFacade)
+        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
         {
             _repositoryFacade = repositoryFacade;
-
+            m_membershipService = membershipService;
+            m_profileSerivce = profileService;
         }
 
         /// <summary>
@@ -233,6 +246,9 @@ namespace Nato.Cms.App.Web.Controllers
             var group = _repositoryFacade.GroupRepository.Get(id);
             var groupView = ConvertToViewModel(group);
             groupView.DocumentTypes= _repositoryFacade.DocTypeRepository.Get().Select(dt => dt).ToList();
+
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
 
             return View("Manage", groupView);
         }
