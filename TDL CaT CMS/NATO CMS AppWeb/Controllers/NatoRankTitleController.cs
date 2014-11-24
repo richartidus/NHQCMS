@@ -126,9 +126,18 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var natoRankTitle = ConvertToEntity(model);
-                    _repositoryFacade.NatoRankTitleRepository.Save(natoRankTitle);
+                    var existingNatoRankTitle = _repositoryFacade.NatoRankTitleRepository.Get(model.Id);
 
+                    if (!existingNatoRankTitle.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase)
+                        && !CheckNameIsUnique(model.Name))
+                    {
+                        ModelState.AddModelError("Name", "Name must be unique.");
+                        throw new NotUniqueException(String.Format("The name \"{0}\" already exists.", model.Name));
+                    }
+
+                    existingNatoRankTitle.Name = model.Name;
+
+                    _repositoryFacade.NatoRankTitleRepository.Save(existingNatoRankTitle);
                     returnView = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -159,8 +168,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if the name is unique, false otherwise.</returns>
         private bool CheckNameIsUnique(string name)
         {
-            //Name is lowercased so case sensitivity doesn't matter.
-            var nameIsUnique = !_repositoryFacade.NatoRankTitleRepository.Get().Any(rankTitle => rankTitle.Name.ToLower() == name.ToLower());
+            var nameIsUnique = !_repositoryFacade.NatoRankTitleRepository.Get().Any(rankTitle => rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
             return nameIsUnique;
         }
     }
