@@ -5,6 +5,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -61,7 +62,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
+                    if (!CheckNameIsUnique(model.Name))
+                    {
+                        ModelState.AddModelError("Name", "Name must be unique.");
+                        throw new NotUniqueException(String.Format("The name \"{0}\" already exists.", model.Name));
+                    }
+
                     _repositoryFacade.NatoRankTitleRepository.Save(ConvertToEntity(model));
+
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -142,6 +150,18 @@ namespace Nato.Cms.App.Web.Controllers
             var natoRankTitle = new NatoRankTitle(model.Name, model.Id);
 
             return natoRankTitle;
+        }
+
+        /// <summary>
+        /// Checks to see if the passed name is unique in the database.
+        /// </summary>
+        /// <param name="name">The name to check for.</param>
+        /// <returns>True if the name is unique, false otherwise.</returns>
+        private bool CheckNameIsUnique(string name)
+        {
+            //Name is lowercased so case sensitivity doesn't matter.
+            var nameIsUnique = !_repositoryFacade.NatoRankTitleRepository.Get().Any(rankTitle => rankTitle.Name.ToLower() == name.ToLower());
+            return nameIsUnique;
         }
     }
 }
