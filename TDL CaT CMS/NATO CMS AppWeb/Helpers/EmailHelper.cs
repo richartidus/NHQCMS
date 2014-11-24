@@ -1,4 +1,5 @@
 using System.Net.Mail;
+using System.Web.Configuration;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -10,7 +11,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// The address of the SMTP server to use for sending mail.
         /// </summary>
-        public const string SMTP_HOST = "localhost";
+        public static string SMTP_HOST = WebConfigurationManager.AppSettings["SmtpHost"];
         
         /// <summary>
         /// Email address used when sending emails from the system.
