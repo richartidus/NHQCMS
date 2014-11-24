@@ -152,8 +152,9 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupFromConfigurationItemModelAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupFromConfigurationItemAttribute.cs" />
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />

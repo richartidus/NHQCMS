@@ -343,6 +343,23 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// Checks to see if the user has an activated account with the passed role in the passed group.
+        /// </summary>
+        /// <param name="group">The group to check for an account.</param>
+        /// <param name="role">The role the user needs to have.</param>
+        /// <returns>True if the user is in the group with an active account and the specified role, false otherwise.</returns>
+        public bool IsActiveInGroupWithRole(Group group, Account.Roles role)
+        {
+            var groupAccount = m_accountRepository.Get().Where(account =>
+                Equals(account.User, m_cmsUser)
+                && Equals(account.Group, group)
+                && Equals(account.Role, role)
+                && account.Status == Account.AccountStatus.Activated).FirstOrDefault();
+
+            return groupAccount != null;
+        }
+
+        /// <summary>
         /// Gets all groups the user has an activated account in.
         /// </summary>
         /// <returns>IEnumerable of Groups which the user belongs to and has an activated account.</returns>

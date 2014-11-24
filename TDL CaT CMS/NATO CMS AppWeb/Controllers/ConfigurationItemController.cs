@@ -65,11 +65,6 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", viewModel);
         }
 
-        //public override ActionResult New([Bind(Exclude = "Id")]ConfigurationItemViewModel model)
-        //{
-        //    return base.New(model);
-        //}
-
         /// <summary>
         /// Gets the update page for a configuration item. Needs this override so we can use attributes.
         /// </summary>
