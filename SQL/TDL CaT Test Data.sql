@@ -212,13 +212,13 @@ INSERT INTO "Service" ("Id", "Name") VALUES
 	(3, 'Navy');
 SET IDENTITY_INSERT [dbo].[Service] OFF;
 
-insert into FileTypes values('.docx','.dotx','WordDoc')
+insert into FileTypes values('.docx','.dotx','WordDoc', 0)
 
-insert into DocumentType values ('WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1)
-insert into DocumentType values ('ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1)
-insert into DocumentType values('CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs',1)
+insert into DocumentType values ('WorkingPaper','WP','Working Paper','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1,0)
+insert into DocumentType values ('ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1,0)
+insert into DocumentType values('CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs',1,0)
 
-insert into DocumentNumberComponentOrdering values('Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2)
-insert into DocumentNumberComponentOrdering values('Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title',1)
-insert into DocumentNumberComponentOrdering values('CPNumber|-|Nation|-|DocType|-|Meeting',3)
+insert into DocumentNumberComponentOrdering values('Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2,0)
+insert into DocumentNumberComponentOrdering values('Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title',1,0)
+insert into DocumentNumberComponentOrdering values('CPNumber|-|Nation|-|DocType|-|Meeting',3,0)
 
