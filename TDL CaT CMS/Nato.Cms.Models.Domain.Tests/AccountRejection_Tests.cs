@@ -3,6 +3,9 @@ using System;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
+    /// <summary>
+    /// Tests for the AccountRejection class.
+    /// </summary>
     [TestClass]
     public class AccountRejection_Tests
     {
