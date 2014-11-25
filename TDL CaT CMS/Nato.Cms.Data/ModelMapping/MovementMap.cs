@@ -15,7 +15,10 @@ namespace Nato.Cms.Data.ModelMapping
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") {IsUnique = true}))
                 .HasMaxLength(1);
+            Property(m => m.Active).IsRequired();
+            Property(m => m.AllowVote).IsRequired();
             Property(m => m.MovementOrder).IsRequired().HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_order") { IsUnique = true }));
+
         }
     }
 }

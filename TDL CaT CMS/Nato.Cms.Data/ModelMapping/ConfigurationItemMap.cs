@@ -27,6 +27,9 @@ namespace Nato.Cms.Data.ModelMapping
                 .IsRequired()
                 .HasMaxLength(10);
 
+            Property(ci => ci.Active).IsRequired();
+            Property(ci => ci.CiOrder).IsRequired();
+            Property(ci => ci.Dormant).IsRequired();
 
             this.HasRequired(ci => ci.Custodian);
             
