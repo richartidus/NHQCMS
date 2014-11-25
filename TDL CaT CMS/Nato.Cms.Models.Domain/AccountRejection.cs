@@ -58,7 +58,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Reason cannot be blank.");
                 }
                 
-                value.Trim();
+                value = value.Trim();
                 m_Reason = value;
             }
         }
