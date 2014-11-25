@@ -436,6 +436,9 @@
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml">
       <SubType>Code</SubType>
     </Content>
+    <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
+    <Content Include="Views\Movements\Update.cshtml" />
+    <Content Include="Views\Movements\ChangeMovement.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

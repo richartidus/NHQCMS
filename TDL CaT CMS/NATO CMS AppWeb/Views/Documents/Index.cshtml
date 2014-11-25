@@ -16,10 +16,17 @@
         Html.RenderPartial("DisplayTemplates/_DocumentsDisplayTablePartial", Model);
     }
 </div>
+@{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
 <script type="text/javascript">
     $(document).ready(function () {
         var filters = $('#filters select');
         var group = window.location.search.split('=')[1];
+                success: function (returnData) {
+                failure: function () {
+        $('.edit').click(function (e) {
+                docId: $(doc).attr('id')
+                success: function (returnData) {
+                failure: function () {
 
         var bindFilters = function () {
             filters.change(function () {
@@ -37,9 +44,11 @@
                     data: postData,
                     success: function (returnData) {
                         $('#docTable').html(returnData);
+                failure: function () {
                     }
                 })
             });
+        var download = function (e, filepath) {
         };
 
         var filter = function () {
@@ -61,5 +70,7 @@
         };
 
         filter();
+                $('#waitingModalTrigger').click();
+                        $('#waitingModalTrigger').click();
     });
 </script>

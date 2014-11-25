@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
+            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c=>c.GroupId.Equals(groupId)).ToList();
 
             if (!configItems.Any())
             {
@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dnco = _repositoryFacade.DncoRepository.Get().Where(dnco => dnco.DocTypeId == docType.Id).Select(dnco => dnco.OrderList).First(),
                 Releasabilities = releasabilities,
                 Releasability = releasabilities.First(),
-                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Id,docType.FileTypeId),
+                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id),
                 DocType = docType,
                 Group = mainDoc.Meeting.Group
             };
@@ -386,7 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 int changePropId =_repositoryFacade.ChangeProposalRepository.Get().First(cp => cp.DocFileId.Equals(documentLink.First().Id)).Id;
-                CommentSheet cs = new CommentSheet(file.MeetingId, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id,file.Id,changePropId,(int)CommentStatus.Active);
+                CommentSheet cs = new CommentSheet(file.MeetingId, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id,file.Id,changePropId,true);
                 _repositoryFacade.CommentSheetRepository.Save(cs);
             }
             SaveRevisionHistory(file);
