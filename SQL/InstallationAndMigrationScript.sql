@@ -329,7 +329,7 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[Section] s
 
 	SET IDENTITY_INSERT [cms].[dbo].[Movement] ON;
-	INSERT INTO [cms].[dbo].[Movement] ("Id","Name","Active","Order","AllowVote")
+	INSERT INTO [cms].[dbo].[Movement] ("Id","Name","Active","MovementOrder","AllowVote")
 	SELECT * FROM @TempMovement
 	SET IDENTITY_INSERT [cms].[dbo].[Movement] OFF;
 END

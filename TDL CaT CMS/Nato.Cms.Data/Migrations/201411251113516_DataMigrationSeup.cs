@@ -14,7 +14,6 @@ namespace Nato.Cms.Data.Migrations
             AddColumn("dbo.ConfigurationItemEdition", "CurrentBaseline", c => c.Boolean(nullable: false));
             AddColumn("dbo.ConfigurationItemEdition", "StatusOrder", c => c.Int(nullable: false));
             AddColumn("dbo.Movement", "Active", c => c.Boolean(nullable: false));
-            AddColumn("dbo.Movement", "Order", c => c.Int(nullable: false));
             AddColumn("dbo.Movement", "AllowVote", c => c.Boolean(nullable: false));
             AlterColumn("dbo.CommentSheet", "Status", c => c.Boolean(nullable: false));
         }
@@ -23,7 +22,6 @@ namespace Nato.Cms.Data.Migrations
         {
             AlterColumn("dbo.CommentSheet", "Status", c => c.Int(nullable: false));
             DropColumn("dbo.Movement", "AllowVote");
-            DropColumn("dbo.Movement", "Order");
             DropColumn("dbo.Movement", "Active");
             DropColumn("dbo.ConfigurationItemEdition", "StatusOrder");
             DropColumn("dbo.ConfigurationItemEdition", "CurrentBaseline");

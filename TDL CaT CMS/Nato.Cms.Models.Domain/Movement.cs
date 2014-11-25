@@ -5,7 +5,6 @@ namespace Nato.Cms.Models.Domain
     {
         public string Name { get; private set; }
         public bool Active { get; private set; }
-        public int Order { get; set; }
         public bool AllowVote { get; set; }
         public int MovementOrder { get; private set; }
 
