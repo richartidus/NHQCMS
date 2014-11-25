@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests
         private void PrepareSampleNationRepository()
         {
             var mockNationRepo = new Mock<INationRepository>();
-            mockNationRepo.Setup(r => r.Get())
+            mockNationRepo.Setup(r => r.Get(false))
                 .Returns
                 (
                     new List<Nation>()

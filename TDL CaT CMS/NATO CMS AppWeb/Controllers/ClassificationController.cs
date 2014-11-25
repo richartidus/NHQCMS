@@ -1,5 +1,6 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Linq;
@@ -11,7 +12,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for Classification actions.
     /// </summary>
-    public class ClassificationController : Controller
+    public class ClassificationController : StandardMvcControllerBase<IClassificationRepository, ClassificationViewModel, Classification, int>
     {
         /// <summary>
         /// Repository this controller will use.
@@ -22,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor.
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public ClassificationController(RepositoryFacade repositoryFacade)
+        public ClassificationController(RepositoryFacade repositoryFacade) : base(repositoryFacade.ClassificationRepository)
         {
             _repositoryFacade = repositoryFacade;
         }
@@ -41,114 +42,105 @@ namespace Nato.Cms.App.Web.Controllers
                     InternetTransmissible = classification.InternetTransmissible
                 })
                 .OrderBy(classification => classification.Name);
+
             return View("Index", classifications);
         }
 
-        /// <summary>
-        /// Creates a view with a blank form to create a new Classification.
-        /// </summary>
-        /// <returns>View with a blank new form.</returns>
+        //<summary>
+        //Creates a view with a blank form to create a new Classification.
+        //</summary>
+        //<returns>View with a blank new form.</returns>
         public ActionResult New()
         {
             return View("New", new ClassificationViewModel());
         }
 
         /// <summary>
-        /// Process a passed ViewModel and create it in the database if valid.
+        /// Prepares the New view.
         /// </summary>
-        /// <param name="model">The ViewModel to process.</param>
-        /// <returns>View if model is invalid containing passed data. Redirect to Index otherwise.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]ClassificationViewModel model)
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareNewView(ClassificationViewModel model)
         {
-            ActionResult returnResult = View(model);
-
-            if (ModelState.IsValid)
-            {
-                var classification = ConvertToEntity(model);
-
-                try
-                {
-                    _repositoryFacade.ClassificationRepository.Save(classification);
-                    returnResult = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-            return returnResult;
+            return View(model);
         }
 
         /// <summary>
-        /// Gets a view to update the passed Classification.
+        /// Actions to perform on a successful New action.
         /// </summary>
-        /// <param name="id">ID of the Classification to update.</param>
-        /// <returns>View with a form to update the passed Classification.</returns>
-        public ActionResult Update(int id)
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(ClassificationViewModel model)
         {
-            ActionResult view;
-
-            try
-            {
-                var classification = _repositoryFacade.ClassificationRepository.Get(id);
-
-                var viewModel = new ClassificationViewModel
-                {
-                    Id = classification.Id,
-                    Name = classification.Name,
-                    InternetTransmissible = classification.InternetTransmissible
-                };
-
-                view = View("Update", viewModel);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
+            return RedirectToAction("Index");
         }
 
         /// <summary>
-        /// Processes the passed ViewModel and update the Classification in the database.
+        /// Prepares the Update view.
         /// </summary>
-        /// <param name="model">The ViewModel to process.</param>
-        /// <returns>View containing errors if model was invalid, redirection to Index otherwise.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Update(ClassificationViewModel model)
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareUpdateView(ClassificationViewModel model)
         {
-            ActionResult returnView = View("Update", model);
-
-            if (ModelState.IsValid)
-            {
-                var classificaiton = ConvertToEntity(model);
-
-                try
-                {
-                    _repositoryFacade.ClassificationRepository.Save(classificaiton);
-                    returnView = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-
-            return returnView;
+            return View(model);
         }
 
         /// <summary>
-        /// Converts a ClassificationViewModel to a Classification model
+        /// Actions to perform on a successful Update action.
         /// </summary>
-        /// <param name="model">The view model to convert form</param>
-        /// <returns>Classification model</returns>
-        private static Classification ConvertToEntity(ClassificationViewModel model)
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(ClassificationViewModel model)
         {
-            var classification = new Classification(model.Name, model.InternetTransmissible, model.Id);
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Prepares the Delete view.
+        /// </summary>
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareDeleteView(ClassificationViewModel model)
+        {
+            return View(model);
+        }
+
+        /// <summary>
+        /// Actions to perform on a successful Delete action.
+        /// </summary>
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ClassificationViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Converts a ClassificationViewModel to a Classification model.
+        /// </summary>
+        /// <param name="viewModel">The view model to convert from.</param>
+        /// <returns>Classification model.</returns>
+        protected override Classification ConvertToDomainModel(ClassificationViewModel viewModel)
+        {
+            var classification = new Classification(viewModel.Name, viewModel.InternetTransmissible, viewModel.Id);
             return classification;
+        }
+
+        /// <summary>
+        /// Converts a Classification entity to a ClassificationViewModel.
+        /// </summary>
+        /// <param name="entity">The entity to convert from.</param>
+        /// <returns>Classification view model.</returns>
+        protected override ClassificationViewModel ConvertToViewModel(Classification entity)
+        {
+            var viewModel = new ClassificationViewModel
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+                InternetTransmissible = entity.InternetTransmissible
+            };
+
+            return viewModel;
         }
     }
 }

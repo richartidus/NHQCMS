@@ -1,16 +1,18 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Net;
 using System.Web.Mvc;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Controller for Community actions
     /// </summary>
-    public class CommunityController : Controller
+    public class CommunityController : StandardMvcControllerBase<ICommunityRepository, CommunityViewModel, Community, int>
     {
         /// <summary>
         /// Repository for the controller
@@ -21,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Create the controller with the passed repository
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public CommunityController(RepositoryFacade repositoryFacade)
+        public CommunityController(RepositoryFacade repositoryFacade) : base(repositoryFacade.CommunityRepository)
         {
             _repositoryFacade = repositoryFacade;
         }
@@ -32,111 +34,111 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with all communities listed</returns>
         public ActionResult Index()
         {
-            var communities = _repositoryFacade.CommunityRepository.Get();
-            var view = View("Index", communities);
+            var communities = _repositoryFacade.CommunityRepository.Get()
+                .Select(community => new CommunityViewModel
+                {
+                    Id = community.Id,
+                    Name = community.Name
+                })
+                .OrderBy(community => community.Name);
             
-            return view;
+            return View("Index", communities);;
         }
 
         /// <summary>
-        /// Get the new community view
+        /// Creates a view with a blank form to create a new Classification.
         /// </summary>
-        /// <returns>View with form to create a new community</returns>
+        /// <returns>View with a blank new form.</returns>
         public ActionResult New()
         {
-            return View("New");
+            return View("New", new CommunityViewModel());
         }
 
         /// <summary>
-        /// Create a new community using POST data
+        /// Prepares the New view.
         /// </summary>
-        /// <param name="model">Model the form will bind to</param>
-        /// <returns>The same form if model is invalid or redirect to index</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]CommunityViewModel model)
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareNewView(CommunityViewModel model)
         {
-            ActionResult returnResult = View(model);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var community = ConvertToEntity(model);
-                    _repositoryFacade.CommunityRepository.Save(community);
-
-                    returnResult = RedirectToAction("index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-
-            return returnResult;
+            return View(model);
         }
 
         /// <summary>
-        /// Returns a view for updating a community matching the supplied Id
+        /// Actions to perform on a successful New action.
         /// </summary>
-        /// <param name="id">Id of entity</param>
-        /// <returns></returns>
-        public ActionResult Update(int id)
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(CommunityViewModel model)
         {
-            ActionResult view;
-
-            try
-            {
-                var community = _repositoryFacade.CommunityRepository.Get(id);
-                view = View("Update", community);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
+            return RedirectToAction("Index");
         }
 
         /// <summary>
-        /// Updates the Community within the database
+        /// Prepares the Update view.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Update(CommunityViewModel model)
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareUpdateView(CommunityViewModel model)
         {
-            var community = ConvertToEntity(model);
-
-            ActionResult returnView = View(community);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _repositoryFacade.CommunityRepository.Save(community);
-                    returnView = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-
-            return returnView;
+            return View(model);
         }
 
         /// <summary>
-        /// Converts a CommunityViewModel to a Community entity
+        /// Actions to perform on a successful Update action.
         /// </summary>
-        /// <param name="model">CommunityViewModel to convert</param>
-        /// <returns>Community entity</returns>
-        private static Community ConvertToEntity(CommunityViewModel model)
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(CommunityViewModel model)
         {
-            var community = new Community(model.Name, model.Id);
+            return RedirectToAction("Index");
+        }
 
+        /// <summary>
+        /// Prepares the Delete view.
+        /// </summary>
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareDeleteView(CommunityViewModel model)
+        {
+            return View(model);
+        }
+
+        /// <summary>
+        /// Actions to perform on a successful Delete action.
+        /// </summary>
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(CommunityViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Converts a CommunityViewModel to a Community entity.
+        /// </summary>
+        /// <param name="viewModel">CommunityViewModel to convert.</param>
+        /// <returns>Community entity.</returns>
+        protected override Community ConvertToDomainModel(CommunityViewModel viewModel)
+        {
+            var community = new Community(viewModel.Name, viewModel.Id);
             return community;
+        }
+
+        /// <summary>
+        /// Converts a community entity to a CommunityViewModel.
+        /// </summary>
+        /// <param name="entity">Entity to convert.</param>
+        /// <returns>View model of converted entity.</returns>
+        protected override CommunityViewModel ConvertToViewModel(Community entity)
+        {
+            var viewModel = new CommunityViewModel
+            {
+                Id = entity.Id,
+                Name = entity.Name
+            };
+
+            return viewModel;
         }
     }
 }

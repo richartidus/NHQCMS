@@ -132,5 +132,25 @@ namespace Nato.Cms.Data
                 m_DbContext.SaveChanges();
             }
         }
+
+        public void Archive(TId id)
+        {
+            var entity = Entities.Find(id);
+
+            if (entity == default(TEntity))
+            {
+                var errorMessage = string.Format("Entity of type {0} with id of {1} not found", typeof(TEntity), id);
+                throw new EntityNotFoundException(errorMessage);
+            }
+            else
+            {
+                entity.Archived = true;
+
+                var entry = m_DbContext.Entry(entity);
+                entry.State = EntityState.Modified;
+
+                m_DbContext.SaveChanges();
+            }
+        }
     }
 }
