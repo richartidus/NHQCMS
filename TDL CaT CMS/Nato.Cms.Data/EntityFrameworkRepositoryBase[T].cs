@@ -82,12 +82,13 @@ namespace Nato.Cms.Data
 
 
         /// <summary>
-        /// Returns all entities of type from the database
+        /// Returns all entities of type from the database.
         /// </summary>
-        /// <returns></returns>
-        public virtual IEnumerable<TEntity> Get()
+        /// <param name="includeArchive">Whether results should include archived entities.</param>
+        /// <returns>IEnumerable of entities.</returns>
+        public virtual IEnumerable<TEntity> Get(bool includeArchive = false)
         {
-            return Entities.ToList();
+            return Entities.Where(entity => entity.Archived == includeArchive).ToList();
         }
 
         /// <summary>
