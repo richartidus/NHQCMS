@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dnco = _repositoryFacade.DncoRepository.Get().Where(dnco => dnco.DocTypeId == docType.Id).Select(dnco => dnco.OrderList).First(),
                 Releasabilities = releasabilities,
                 Releasability = releasabilities.First(),
-                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id),
+                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id,docType.Id),
                 DocType = docType,
                 Group = mainDoc.Meeting.Group
             };

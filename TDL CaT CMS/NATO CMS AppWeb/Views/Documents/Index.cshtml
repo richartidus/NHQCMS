@@ -20,14 +20,7 @@
 <script type="text/javascript">
     $(document).ready(function () {
         var filters = $('#filters select');
-        var group = window.location.search.split('=')[1];
-                success: function (returnData) {
-                failure: function () {
-        $('.edit').click(function (e) {
-                docId: $(doc).attr('id')
-                success: function (returnData) {
-                failure: function () {
-
+        var group = window.location.search.split('=')[1];             
         var bindFilters = function () {
             filters.change(function () {
                 var postData = {
@@ -44,33 +37,31 @@
                     data: postData,
                     success: function (returnData) {
                         $('#docTable').html(returnData);
-                failure: function () {
                     }
                 })
             });
-        var download = function (e, filepath) {
-        };
-
-        var filter = function () {
-            var postData = {
-                groupId: group
+           
             };
-            
-            $.ajax({
-                url: '@Url.Action("PopulateFilters")',
-                type: 'POST',
-                datatype:'json',
-                data: postData,
-                success: function(returnData){
-                    $('#filters').html(returnData);
-                    filters = $('#filters select');
-                    bindFilters();
-                },
-            });
-        };
 
-        filter();
-                $('#waitingModalTrigger').click();
-                        $('#waitingModalTrigger').click();
-    });
+            var filter = function () {
+                var postData = {
+                    groupId: group
+                };
+            
+                $.ajax({
+                    url: '@Url.Action("PopulateFilters")',
+                    type: 'POST',
+                    datatype:'json',
+                    data: postData,
+                    success: function(returnData){
+                        $('#filters').html(returnData);
+                        filters = $('#filters select');
+                        bindFilters();
+                    },
+                });
+            };
+
+            filter();
+               
+        });
 </script>

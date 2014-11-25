@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201411191505510_SetupApprovalProcess"; }
+            get { return "201411251611222_SetupApprovalProcess"; }
         }
         
         string IMigrationMetadata.Source

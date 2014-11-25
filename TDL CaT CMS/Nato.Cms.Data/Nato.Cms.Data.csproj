@@ -240,9 +240,9 @@
     <Compile Include="Migrations\201411251113516_DataMigrationSeup.Designer.cs">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </Compile>
-        <Compile Include="Migrations\201411191505510_SetupApprovalProcess.cs" />
-    <Compile Include="Migrations\201411191505510_SetupApprovalProcess.Designer.cs">
-      <DependentUpon>201411191505510_SetupApprovalProcess.cs</DependentUpon>
+    <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
+    <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
+      <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
@@ -469,8 +469,9 @@
     <EmbeddedResource Include="Migrations\201411251113516_DataMigrationSeup.resx">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </EmbeddedResource>
-     <EmbeddedResource Include="Migrations\201411191505510_SetupApprovalProcess.resx">
-      <DependentUpon>201411191505510_SetupApprovalProcess.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201411251611222_SetupApprovalProcess.resx">
+      <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />

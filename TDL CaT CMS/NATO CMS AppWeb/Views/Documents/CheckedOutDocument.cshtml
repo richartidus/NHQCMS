@@ -74,7 +74,7 @@
         var actionResponse = function() {
             var actionReply = window.location.search;
             var act = "upload=";
-            if (actionReply.contains(""+act+"")) {
+            if (actionReply.indexOf(""+act+"")>-1) {
                 alert(actionReply.substring((actionReply.indexOf(""+act+"") + act.length), actionReply.length));
                 $('#modalTrigger').click();
                 $('#commitMessage').focus();
