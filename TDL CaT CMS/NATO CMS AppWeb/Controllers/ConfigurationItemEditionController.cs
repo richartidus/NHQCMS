@@ -143,5 +143,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return View("Update", model);         
         }
+
+        protected override ActionResult PrepareDeleteView(ConfigurationItemEditionViewModel model)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ConfigurationItemEditionViewModel model)
+        {
+            throw new System.NotImplementedException();
+        }
     }
 }

@@ -117,5 +117,15 @@ namespace Nato.Cms.App.Web.Controllers
             AddAvailableCustodiansToViewBag();
             return View(model);
         }
+
+        protected override ActionResult PrepareDeleteView(ConfigurationItemViewModel model)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ConfigurationItemViewModel model)
+        {
+            throw new System.NotImplementedException();
+        }
     }
 }
