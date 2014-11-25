@@ -240,7 +240,12 @@
     <Compile Include="Migrations\201411251113516_DataMigrationSeup.Designer.cs">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411251615594_AddAccountRejection.cs" />
+    <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
+      <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
@@ -266,6 +271,7 @@
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\ChangeProposalRepository.cs" />
     <Compile Include="Repositories\CommentSheetRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
@@ -289,6 +295,7 @@
     <Compile Include="Repositories\IGroupRepository.cs" />
     <Compile Include="Repositories\IMeetingRepository.cs" />
     <Compile Include="Repositories\IMovementHistoryRepository.cs" />
+    <Compile Include="Repositories\IAccountRejectionRepository.cs" />
     <Compile Include="Repositories\IMovementRepository.cs" />
     <Compile Include="Repositories\IMultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\IMultiLinkDocumentsRepository.cs" />
@@ -464,6 +471,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411251113516_DataMigrationSeup.resx">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411251615594_AddAccountRejection.resx">
+      <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

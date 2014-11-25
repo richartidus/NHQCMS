@@ -14,7 +14,8 @@ namespace Nato.Cms.Models.Domain
             AwaitingManagerApproval,
             AwaitingUserCreation, //Used when user needs to create/verify their account via email link
             Activated,
-            Deactivated
+            Deactivated,
+            Rejected
         };
 
         /// <summary>
@@ -49,6 +50,11 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="ApprovedByManager"/> property.
         /// </summary>
         private bool m_ApprovedByManager = false;
+
+        /// <summary>
+        /// Reason for the accounts rejection (if rejected).
+        /// </summary>
+        public virtual AccountRejection AccountRejection { get; set; }
 
         /// <summary>
         /// The user this account belongs to.
