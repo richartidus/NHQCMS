@@ -193,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
                 Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
-                Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m=>m.Id).ToList(),
+                Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m=>m.Start).ToList(),
                 Classifications = _repositoryFacade.ClassificationRepository.Get().ToList()
             };
             return PartialView("_SelectionDropDownsPartial",model);
