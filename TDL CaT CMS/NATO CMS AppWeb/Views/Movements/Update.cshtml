@@ -1,0 +1,44 @@
+@model Nato.Cms.App.Web.Models.MovementsViewModel
+
+@{
+    ViewBag.Title = "Update Movement";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <hr />
+            @Html.ValidationSummary(true)
+            <div class="form-group hidden">
+                @Html.LabelFor(model=>model.MovementId)
+                @Html.EditorFor(model=>model.MovementId)
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.MovementName)
+                @Html.EditorFor(model => model.MovementName)
+                @Html.ValidationMessageFor(model => model.MovementName)
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model=>model.MovementOrder)
+                @Html.DropDownListFor(model => model.MovementOrder, new SelectList(Model.AlternativeOrders))
+                @Html.LabelFor(model => model.AlternativeOrders, new { @class="hidden" })
+            </div>
+            <div class="form-group hidden">
+                @for (int i = 0; i < Model.AlternativeOrders.Length; i++)
+                {
+                    <input type="hidden" name="AlternativeOrders[@i]" value="@Model.AlternativeOrders[i]"/>
+                }
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </div>
+    }
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+</div>

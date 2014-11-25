@@ -433,6 +433,8 @@
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
     <Content Include="Views\Nation\Delete.cshtml" />
     <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Movements\Update.cshtml" />
+    <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Community\Delete.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
   </ItemGroup>

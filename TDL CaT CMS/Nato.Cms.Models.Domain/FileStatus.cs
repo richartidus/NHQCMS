@@ -23,12 +23,16 @@ namespace Nato.Cms.Models.Domain
         /// The document has been withdrawn from the commmunity
         /// </summary>
         Withdrawn = 3,
+
+        ClarificationRequested = 4,
+
+        Submitted = 5,
     }
 
     public enum CommentStatus : byte
     {
         Active=1,
 
-        Inactive=2,
+        Inactive=0,
     }
 }
