@@ -193,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
                 Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
-                Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).ToList(),
+                Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m=>m.Start).ToList(),
                 Classifications = _repositoryFacade.ClassificationRepository.Get().ToList()
             };
             return PartialView("_SelectionDropDownsPartial",model);
@@ -210,6 +210,9 @@ namespace Nato.Cms.App.Web.Controllers
                 DocTypeId = docFile.DocTypeId,
                 DocId = docFile.Id,
                 Group = docFile.Meeting.Group.Name,
+				 Available =
+                    SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,
+                        _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Email, (Cookie) Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
             };
 
             return docView;

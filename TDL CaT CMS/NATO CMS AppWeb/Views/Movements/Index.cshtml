@@ -13,15 +13,16 @@
     </p>
     <table class="table">
         <tr>
-            <th>@Html.DisplayNameFor(model=>model.MovementId)</th>
+            <th>@Html.DisplayNameFor(model=>model.MovementOrder)</th>
             <th>@Html.DisplayNameFor(model=>model.MovementName)</th>
         </tr>
         
         @foreach (MovementsViewModel item in Model)
         {
             <tr>
-                <td>@Html.DisplayName(item.MovementId.ToString(CultureInfo.InvariantCulture))</td>
+                <td>@Html.DisplayName(item.MovementOrder.ToString(CultureInfo.InvariantCulture))</td>
                 <td>@Html.DisplayName(item.MovementName)</td>
+                <td>@Html.ActionLink("Edit", "Update", new {Id = item.MovementId })</td>
             </tr>
         }
     </table>
