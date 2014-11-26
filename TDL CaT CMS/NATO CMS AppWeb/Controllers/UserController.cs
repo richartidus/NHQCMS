@@ -335,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
                                 var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
 
-                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email);
+                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
                                 email.Subject = "Activate CMS Account";
                                 email.Body = String.Format(
                                     "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
