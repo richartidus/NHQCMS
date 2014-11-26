@@ -158,6 +158,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// The additional email address of the user.
+        /// </summary>
+        public string AdditionalEmail
+        {
+            get { return m_cmsUser.AdditionalEmail; }
+            set { m_cmsUser.AdditionalEmail = value; }
+        }
+
+        /// <summary>
         /// The CreationToken assigned to the CMS user.
         /// </summary>
         public string CreationToken
