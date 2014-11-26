@@ -8,7 +8,7 @@
 <h3>@ViewBag.Title</h3>
 <div class="row-fluid" id="filters">
     @{
-        Html.RenderPartial("_SelectionDropDownsPartial",new MultiLinkDocumentsViewModel());
+        Html.RenderPartial("_SelectionDropDownsPartial", new MultiLinkDocumentsViewModel());
     }
 </div>
 <div class="row-fluid" id="docTable">
@@ -16,11 +16,25 @@
         Html.RenderPartial("DisplayTemplates/_DocumentsDisplayTablePartial", Model);
     }
 </div>
+<div class="row-fluid">
+    @if (Model.First().StartIndex > 0)
+    {
+        <span class="pull-left">
+            @Html.ActionLink("Previous Page", "Index", new { groupId = Model.First().GroupId, startIndex = (Model.First().StartIndex - 20) })
+        </span>
+    }
+    @if (Model.First().StartIndex < Model.First().MaxCount)
+    {
+        <span class="pull-right">
+            @Html.ActionLink("Next Page", "Index", new { groupId = Model.First().GroupId, startIndex = (Model.First().StartIndex + 20) })
+        </span>
+    }
+</div>
 @{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
 <script type="text/javascript">
     $(document).ready(function () {
         var filters = $('#filters select');
-        var group = window.location.search.split('=')[1];             
+        var group = window.location.search.split('=')[1].split('&')[0];
         var bindFilters = function () {
             filters.change(function () {
                 $('#waitingModalTrigger').click();
@@ -42,28 +56,28 @@
                     }
                 })
             });
-           
+
+        };
+
+        var filter = function () {
+            var postData = {
+                groupId: group
             };
 
-            var filter = function () {
-                var postData = {
-                    groupId: group
-                };
-            
-                $.ajax({
-                    url: '@Url.Action("PopulateFilters")',
-                    type: 'POST',
-                    datatype:'json',
-                    data: postData,
-                    success: function(returnData){
-                        $('#filters').html(returnData);
-                        filters = $('#filters select');
-                        bindFilters();
-                    },
-                });
-            };
+            $.ajax({
+                url: '@Url.Action("PopulateFilters")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function (returnData) {
+                    $('#filters').html(returnData);
+                    filters = $('#filters select');
+                    bindFilters();
+                },
+            });
+        };
 
-            filter();
-               
-        });
+        filter();
+
+    });
 </script>

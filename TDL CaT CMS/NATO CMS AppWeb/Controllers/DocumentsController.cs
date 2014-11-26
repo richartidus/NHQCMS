@@ -32,17 +32,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
-        public ActionResult Index(int groupId)
+        public ActionResult Index(int groupId, int? startIndex)
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            List<DocumentsViewModel> documents = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
-                .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
-                    .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id)).OrderBy(df => df.Id).Select(ConvertToViewModel).ToList();
+            var fullDocList = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
+                    .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
+                    .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id)).OrderBy(df => df.Id);
+            List<DocumentsViewModel> documents = fullDocList.Skip(startIndex ?? 0).Take(20).Select(ConvertToViewModel).ToList();
 
             if (documents.Any())
             {
-                documents.First().Group = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
-                    .Select(df => df.Meeting.Group.Name).First();
+                documents.First().Group = _repositoryFacade.DocFileRepository.Get().First(df => df.Meeting.GroupId == groupId).Name;
+                documents.First().GroupId = groupId;
+                documents.First().StartIndex = startIndex ?? 0;
+                documents.First().MaxCount = fullDocList.Count() - 20;
             }
             else
             {
