@@ -537,6 +537,14 @@ namespace Nato.Cms.App.Web.Controllers
                         account.AccountRejection = accountRejection;
                         m_repositoryFacade.AccountRepository.Save(account);
 
+                        var email = EmailHelper.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
+                        email.Subject = "CMS Account Rejected";
+                        email.Body = String.Format(
+                            "Your request for access to the {0} group has been rejected by a group {1}. The reason was:" + Environment.NewLine + "{2}",
+                            account.Group.Name, accountRejection.RejectorRole, accountRejection.Reason
+                        );
+                        EmailHelper.SendMessage(email);
+
                         transaction.Commit();
 
                         TempData["RejectionSuccess"] = true;
