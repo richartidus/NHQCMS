@@ -1,4 +1,7 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -20,19 +23,31 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
+        /// Service to use to work with ASP.NET membership.
+        /// </summary>
+        private readonly IMembershipService m_membershipService = default(IMembershipService);
+
+        /// <summary>
+        /// Service to use to work with ASP.NET profiles.
+        /// </summary>
+        private readonly IProfileService m_profileSerivce = default(IProfileService);
+
+        /// <summary>
         /// Group controller constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public GroupController(RepositoryFacade repositoryFacade)
+        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
         {
             _repositoryFacade = repositoryFacade;
-
+            m_membershipService = membershipService;
+            m_profileSerivce = profileService;
         }
 
         /// <summary>
         /// Returns the index view for the groups
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View with list of all groups.</returns>
+        [RequireSuperUser]
         public ActionResult Index()
         {
             var groups = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
@@ -44,6 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Blank view</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
             AddAvailableParentsToViewBag();
@@ -65,6 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to create</param>
         /// <returns>View</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
         {
@@ -103,6 +120,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of entity to update</param>
         /// <returns>View to update the model with</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             ActionResult view;
@@ -128,6 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View depends on success</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireSuperUser]
         public ActionResult Update(GroupViewModel model)
         {
             ActionResult view = View(model);
@@ -221,11 +240,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group</param>
         /// <returns>View for managing a group</returns>
+        [RequireUserInGroup("id")]
         public ActionResult Manage(int id)
         {
             var group = _repositoryFacade.GroupRepository.Get(id);
             var groupView = ConvertToViewModel(group);
             groupView.DocumentTypes= _repositoryFacade.DocTypeRepository.Get().Select(dt => dt).ToList();
+
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
 
             return View("Manage", groupView);
         }

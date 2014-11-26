@@ -5,10 +5,12 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Filters;
 using System.Net;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    [RequireSuperUser]
     public class MovementsController : Controller
     {
         private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
