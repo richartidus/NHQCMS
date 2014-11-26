@@ -52,6 +52,10 @@ namespace Nato.Cms.Models.Domain
             private set;
         }
 
+        public bool Active { get; set; }
+        public bool CurrentBaseline { get; set; }
+        public int StatusOrder { get; set; }
+
         /// <summary>
         /// Sets the configuration item of the parent
         /// </summary>

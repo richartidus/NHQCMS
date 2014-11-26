@@ -21,7 +21,9 @@ namespace Nato.Cms.Data.ModelMapping
                 .IsRequired()
                 .HasMaxLength(100);
             this.HasRequired(ciEd => ciEd.ConfigurationItem);
-
+            Property(cie => cie.Active).IsRequired();
+            Property(cie => cie.CurrentBaseline).IsRequired();
+            Property(cie => cie.StatusOrder).IsRequired();
         }
 
     }

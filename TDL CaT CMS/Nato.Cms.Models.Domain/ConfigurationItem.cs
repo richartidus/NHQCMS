@@ -166,6 +166,10 @@ namespace Nato.Cms.Models.Domain
 
         }
 
+        public bool Active { get; set; }
+        public bool Dormant { get; set; }
+        public int CiOrder { get; set; }
+
         /// <summary>
         /// Constructor for EF
         /// </summary>

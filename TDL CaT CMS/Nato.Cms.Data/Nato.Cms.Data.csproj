@@ -236,6 +236,14 @@
     <Compile Include="Migrations\201411191415007_AddSuperUserToUserTable.Designer.cs">
       <DependentUpon>201411191415007_AddSuperUserToUserTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411201150278_AddMovementOrderToMovementTable.cs" />
+    <Compile Include="Migrations\201411201150278_AddMovementOrderToMovementTable.Designer.cs">
+      <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411251113516_DataMigrationSeup.cs" />
+    <Compile Include="Migrations\201411251113516_DataMigrationSeup.Designer.cs">
+      <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
@@ -455,8 +463,14 @@
     <EmbeddedResource Include="Migrations\201411131452539_AddCreationTokenToUser.resx">
       <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201411191415007_AddSuperUserToUserTable.resx">
+    <EmbeddedResource Include="Migrations\201411201150278_AddMovementOrderToMovementTable.resx">
+      <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>     
+    </EmbeddedResource>
+     <EmbeddedResource Include="Migrations\201411191415007_AddSuperUserToUserTable.resx">
       <DependentUpon>201411191415007_AddSuperUserToUserTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411251113516_DataMigrationSeup.resx">
+      <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
