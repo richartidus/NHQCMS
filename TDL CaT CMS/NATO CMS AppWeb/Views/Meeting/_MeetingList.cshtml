@@ -19,7 +19,7 @@
             @Html.DisplayNameFor(model => model.Location)
         </th>
         <th>
-            Agenda
+            <center>Agenda</center>
         </th>
     </tr>
 
@@ -42,7 +42,7 @@
                 @Html.DisplayFor(modelItem => item.Location)
             </td>
             <td>
-                @Html.ActionLink("Manage", "Manage", "Agenda", new { id = item.Id }, null)
+                <center>@Html.ActionLink("Manage", "Manage", "Agenda", new { id = item.Id }, new { @class = "btn btn-default" })</center>
             </td>
         </tr>
     }
