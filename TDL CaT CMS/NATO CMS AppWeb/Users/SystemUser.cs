@@ -336,6 +336,25 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// Gets the users role within the passed group.
+        /// </summary>
+        /// <param name="group">The group to get the role from.</param>
+        /// <returns>Users role in group. Throws exception if the user is not in the group.</returns>
+        public Account.Roles GetRoleInGroup(Group group)
+        {
+            var roleInGroup = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                Equals(account.User, m_cmsUser)
+                && account.Status == Account.AccountStatus.Activated).Select(account => account.Role).FirstOrDefault();
+
+            if (roleInGroup == null)
+            {
+                throw new EntityNotFoundException(String.Format("Cannot get role as user does not have an account in the {0} group.", group.Name));
+            }
+
+            return roleInGroup;
+        }
+
+        /// <summary>
         /// Removes the users creation token so an account can no longer be created using it and saves user changes.
         /// </summary>
         private void ClearCreationToken()
