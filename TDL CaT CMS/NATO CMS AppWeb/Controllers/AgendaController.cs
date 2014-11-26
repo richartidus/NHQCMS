@@ -14,5 +14,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return View();
         }
+
+        /// <summary>
+        /// Given a Meeting Id, we return the matching Agenda for the Meeting.
+        /// </summary>
+        /// <returns>View with Manage Agenda options.</returns>
+        public ActionResult Manage(int? meetingId)
+        {
+            throw new NotImplementedException();
+        }
 	}
 }
