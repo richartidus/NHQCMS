@@ -49,6 +49,8 @@ namespace Nato.Cms.Models.Domain
 
         public int ConfigItemId { get; private set; }
 
+        public int DLCPNumber { get; private set; }
+
         /// <summary>
         /// Type of the document
         /// </summary>
@@ -86,7 +88,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docTypeId"></param>
         /// <param name="configItemId"></param>
         /// <param name="id">Datastore id of the file</param>
-        public DocumentFile(int meetingId,int classificationId,int releasabiliyId,int docTypeId,int configItemId,int nationId,int fileTypeId, int id = default(int)) : base(id)
+        public DocumentFile(int meetingId,int classificationId,int releasabiliyId,int docTypeId,int configItemId,int nationId,int fileTypeId,int DLCPNumb, int id = default(int)) : base(id)
         {
             MeetingId = meetingId;
             UploadedTime = DateTime.UtcNow;
@@ -97,6 +99,7 @@ namespace Nato.Cms.Models.Domain
             ConfigItemId = configItemId;
             NationId = nationId;
             CurrentFileTypeId = fileTypeId;
+            DLCPNumber = DLCPNumb;
         }
 
         public virtual Meeting Meeting { get; set; }
