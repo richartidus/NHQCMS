@@ -460,6 +460,157 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a form to reject a pending account.
+        /// </summary>
+        /// <param name="id">The ID of the account to reject.</param>
+        /// <returns>View with a reject form.</returns>
+        [HttpGet]
+        public ActionResult PendingReject(int id)
+        {
+            var result = default(ActionResult);
+
+            var account = m_repositoryFacade.AccountRepository.Get(id);
+
+            if (account == null)
+            {
+                result = HttpNotFound();
+            }
+            else if (!CurrentUserCanApproveOrRejectAccount(account) || !AccountIsAwaitingApproval(account))
+            {
+                result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            else
+            {
+                var model = new AccountRejectionViewModel
+                {
+                    Account = account,
+                    AccountId = account.Id
+                };
+
+                result = View("PendingReject", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Processes a request to reject a pending account.
+        /// </summary>
+        /// <param name="model">Form data to be processed.</param>
+        /// <returns>Redirect to Pending if OK, view with error otherwise.</returns>
+        [HttpPost]
+        public ActionResult PendingReject(AccountRejectionViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                {
+                    try
+                    {
+                        var account = m_repositoryFacade.AccountRepository.Get(model.AccountId);
+                        model.Account = account;
+
+                        if (account == null)
+                        {
+                            throw new EntityNotFoundException();
+                        }
+
+                        if (!CurrentUserCanApproveOrRejectAccount(account) || !AccountIsAwaitingApproval(account))
+                        {
+                            throw new UnauthorizedAccessException("Current user cannot reject this account.");
+                        }
+
+                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository,m_repositoryFacade.AccountRepository);
+
+                        var accountRejection = new AccountRejection
+                        {
+                            Account = account,
+                            Reason = model.Reason,
+                            Rejector = currentUser.CmsUser,
+                            RejectorRole = currentUser.GetRoleInGroup(account.Group)
+                        };
+                        m_repositoryFacade.AccountRejectionRepository.Save(accountRejection);
+
+                        account.Status = Account.AccountStatus.Rejected;
+                        account.AccountRejection = accountRejection;
+                        m_repositoryFacade.AccountRepository.Save(account);
+
+                        var email = EmailHelper.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
+                        email.Subject = "CMS Account Rejected";
+                        email.Body = String.Format(
+                            "Your request for access to the {0} group has been rejected by a group {1}. The reason was:" + Environment.NewLine + "{2}",
+                            account.Group.Name, accountRejection.RejectorRole, accountRejection.Reason
+                        );
+                        EmailHelper.SendMessage(email);
+
+                        transaction.Commit();
+
+                        TempData["RejectionSuccess"] = true;
+                        result = RedirectToAction("Pending");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        ModelState.AddModelError("", ex.Message);
+                        result = View("PendingReject", model);
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
+        /// </summary>
+        /// <param name="account">The account to check.</param>
+        /// <returns>True if user can approve/reject account, false otherwise.</returns>
+        private bool CurrentUserCanApproveOrRejectAccount(Account account)
+        {
+            var canApproveRejectAccount = false;
+
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+
+            if (account.Status == Account.AccountStatus.AwaitingHoDApproval
+                && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
+            {
+                canApproveRejectAccount = true;
+            }
+            else if(account.Status == Account.AccountStatus.AwaitingManagerApproval
+                && currentUser.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
+            {
+                canApproveRejectAccount = true;
+            }
+
+            return canApproveRejectAccount;
+        }
+
+        /// <summary>
+        /// Checks to see if the passed account is awaiting approval from a HoD or Manager.
+        /// </summary>
+        /// <param name="account">The account to check.</param>
+        /// <returns>True if the account is awaiting approval, false otherwise.</returns>
+        private bool AccountIsAwaitingApproval(Account account)
+        {
+            var awaitingApproval = default(bool);
+
+            switch (account.Status)
+            {
+                case Account.AccountStatus.AwaitingHoDApproval:
+                case Account.AccountStatus.AwaitingManagerApproval:
+                    awaitingApproval = true;
+                    break;
+                default:
+                    awaitingApproval = false;
+                    break;
+            }
+
+            return awaitingApproval;
+        }
+
+        /// <summary>
         /// Checks to see if the passed creation token is in a correct format.
         /// </summary>
         /// <param name="token">The token to check.</param>
@@ -686,7 +837,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index.</returns>
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
         {
-            return RedirectToAction("Index");
+            return RedirectToAction("Login");
         }
 
         /// <summary>
