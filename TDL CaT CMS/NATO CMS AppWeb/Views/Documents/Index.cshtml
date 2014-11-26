@@ -17,24 +17,20 @@
     }
 </div>
 <div class="row-fluid">
-    @if (Model.First().StartIndex > 0)
-    {
         <span class="pull-left">
-            @Html.ActionLink("Previous Page", "Index", new { groupId = Model.First().GroupId, startIndex = (Model.First().StartIndex - 20) })
+            <button class="btn btn-default" id="previous">Previous Page</button>
         </span>
-    }
-    @if (Model.First().StartIndex < Model.First().MaxCount)
-    {
         <span class="pull-right">
-            @Html.ActionLink("Next Page", "Index", new { groupId = Model.First().GroupId, startIndex = (Model.First().StartIndex + 20) })
+            <button class="btn btn-default" id="next">Next Page</button>
         </span>
-    }
 </div>
 @{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
 <script type="text/javascript">
     $(document).ready(function () {
         var filters = $('#filters select');
-        var group = window.location.search.split('=')[1].split('&')[0];
+        var group = window.location.search.split('=')[1];
+        var index = 0;
+        var maxCount=$('#MaxCount').val();
         var bindFilters = function () {
             filters.change(function () {
                 $('#waitingModalTrigger').click();
@@ -43,7 +39,8 @@
                     configItemId: $('#filters .configItem option:selected').attr('id'),
                     docTypeId: $('#filters .docType option:selected').attr('id'),
                     meetingId: $('#filters .meeting option:selected').attr('id'),
-                    classificationId: $('#filters .classification option:selected').attr('id')
+                    classificationId: $('#filters .classification option:selected').attr('id'),
+                    startIndex:index
                 }
                 $.ajax({
                     url: '@Url.Action("FilterDocuments")',
@@ -53,6 +50,8 @@
                     success: function (returnData) {
                         $('#docTable').html(returnData);
                         $('#waitingModalTrigger').click();
+                        maxCount = $('#MaxCount').val();
+                        navigation();
                     }
                 })
             });
@@ -77,7 +76,16 @@
             });
         };
 
-        filter();
+        var navigation = function () {
+            if (index === 0) {
+                $('#previous').hide();
+            }
+            if (index <= (maxCount-20)) {
+                $('#next').hide();
+            }
+        };
 
+        filter();
+        navigation();
     });
 </script>

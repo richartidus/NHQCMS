@@ -37,7 +37,8 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult GetDocumentsList(int? docTypeId, int? configItemId, int? meetingId,int? classificationId,int groupId)
         {
             IEnumerable<DocumentFile> files = _repositoryFacade.DocFileRepository.Get().Where(f=>f.Meeting.GroupId.Equals(groupId));
-            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files);
+            int count;
+            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files,out count);
             LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
 
             return PartialView("../DocumentGeneration/_LinkDocumentsListPartial", model);
