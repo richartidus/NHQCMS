@@ -837,7 +837,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index.</returns>
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
         {
-            return RedirectToAction("Index");
+            return RedirectToAction("Login");
         }
 
         /// <summary>
