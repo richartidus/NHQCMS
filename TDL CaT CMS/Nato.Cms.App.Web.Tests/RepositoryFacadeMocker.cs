@@ -35,14 +35,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockNotification = new Mock<INotificationRepository>();
             var mockVotingPeriod = new Mock<IVotingPeriodRepository>();
             return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object,
-                mockClassification.Object, mockDnco.Object, mockConfig.Object,
-                 mockComment.Object, mockNation.Object, mockService.Object, mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object,mockMultiLinkDocs.Object, mockAccount.Object, mockNotification.Object,
-                mockMultiDocDocFileLink.Object);
-                mockRevisionHist.Object, mockComment.Object, mockNation.Object,
-                mockService.Object, mockNato.Object, mockCommunity.Object,
-                mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
-                mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,
-                mockAccount.Object, mockNotification.Object);
+                mockClassification.Object, mockDnco.Object, mockConfig.Object, mockComment.Object, mockNation.Object, mockService.Object, 
+                mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object,mockMultiLinkDocs.Object, mockMultiDocDocFileLink.Object,
+                mockAccount.Object, mockNotification.Object, mockVotingPeriod.Object);
         }
     }
 }
