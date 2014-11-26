@@ -522,7 +522,7 @@ namespace Nato.Cms.App.Web.Controllers
                             throw new UnauthorizedAccessException("Current user cannot reject this account.");
                         }
 
-                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade);
+                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository,m_repositoryFacade.AccountRepository);
 
                         var accountRejection = new AccountRejection
                         {
@@ -563,7 +563,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var canApproveRejectAccount = false;
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
             if (account.Status == Account.AccountStatus.AwaitingHoDApproval
                 && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
