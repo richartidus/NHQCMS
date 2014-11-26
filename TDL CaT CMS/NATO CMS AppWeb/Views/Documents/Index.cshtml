@@ -23,6 +23,7 @@
         var group = window.location.search.split('=')[1];             
         var bindFilters = function () {
             filters.change(function () {
+                $('#waitingModalTrigger').click();
                 var postData = {
                     groupId: group,
                     configItemId: $('#filters .configItem option:selected').attr('id'),
@@ -37,6 +38,7 @@
                     data: postData,
                     success: function (returnData) {
                         $('#docTable').html(returnData);
+                        $('#waitingModalTrigger').click();
                     }
                 })
             });
