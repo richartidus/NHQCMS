@@ -512,6 +512,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Processes a request to reject a pending account.
+        /// </summary>
+        /// <param name="model">Form data to be processed.</param>
+        /// <returns>Redirect to Pending if OK, view with error otherwise.</returns>
         [HttpPost]
         public ActionResult PendingReject(AccountRejectionViewModel model)
         {
