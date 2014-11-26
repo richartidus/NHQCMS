@@ -6,8 +6,11 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class AgendaController_Tests
     {
+        /// <summary>
+        /// The page will 
+        /// </summary>
         [TestMethod]
-        public void TestMethod1()
+        public void Manage_Agenda_Displays_Argument_Meeting_Id()
         {
         }
     }
