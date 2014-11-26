@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
@@ -32,6 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         /// <param name="id">Id of the group to show configuration items for</param>
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -56,11 +58,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult New(int groupId)
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        public ActionResult New(int id)
         {
-            var viewModel = new ConfigurationItemViewModel { GroupId = groupId };
+            var viewModel = new ConfigurationItemViewModel { GroupId = id };
             AddAvailableCustodiansToViewBag();
             return View("New", viewModel);
+        }
+
+        /// <summary>
+        /// Gets the update page for a configuration item. Needs this override so we can use attributes.
+        /// </summary>
+        /// <param name="id">ID of the configuration ID to update.</param>
+        /// <returns>View with form to update the configuration item.</returns>
+        [HttpGet]
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
+        public override ActionResult Update(int id)
+        {
+            return base.Update(id);
+        }
+
+        [HttpPost]
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
+        public override ActionResult Update(ConfigurationItemViewModel model)
+        {
+            return base.Update(model);
         }
 
         /// <summary>

@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
@@ -33,6 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the configuration item to manage editions for</param>
         /// <returns>View</returns>
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -59,6 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>view for creating new edition</returns>
         /// <param name="id">Id of the configuration item</param>
         [HttpGet]
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
         public ActionResult New(int id)
         {
             ActionResult view;
@@ -80,6 +83,27 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// Overrides the base Update method so attributes can be used.
+        /// </summary>
+        /// <param name="id">ID of the configuration item edition to update.</param>
+        /// <returns>View to update the configuration item edition.</returns>
+        [RequireUserInGroupWithRoleFromConfigurationItemEdition("id", Account.Roles.Manager)]
+        public override ActionResult Update(int id)
+        {
+            return base.Update(id);
+        }
+
+        /// <summary>
+        /// Overrides the base Update method so attributes can be used.
+        /// </summary>
+        /// <param name="model">Model to update the configuration item edition with.</param>
+        /// <returns>View model with the outcome of the update.</returns>
+        [RequireUserInGroupWithRoleFromConfigurationItemEdition("id", Account.Roles.Manager)]
+        public override ActionResult Update(ConfigurationItemEditionViewModel model)
+        {
+            return base.Update(model);
+        }
 
         /// <summary>
         /// Converts the domain model to the view model

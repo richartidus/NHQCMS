@@ -8,6 +8,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -36,6 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group to manage meetings for</param>
         /// <returns>Index view </returns>
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -84,14 +86,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a view for creating new meetings
         /// </summary>
         /// <returns></returns>
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         [HttpGet]
         public ActionResult New(int id)
         {
-            
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
             var model = new MeetingViewModel { Number=suggestedNumber, GroupId = id, Start = DateTime.Now, End = DateTime.Now };     
             var view = PrepareNewView(model);            
             return view;
+        }
+
+        /// <summary>
+        /// Ovveride the New method so we can use attributes on it.
+        /// </summary>
+        /// <param name="model">The view model to pass to the base New method.</param>
+        /// <returns>Result of inherited classes New method.</returns>
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [HttpPost]
+        public override ActionResult New(MeetingViewModel model)
+        {
+            return base.New(model);
         }
 
         /// <summary>
@@ -145,12 +159,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Overrides the base Update method so we can use attributes on it.
+        /// </summary>
+        /// <param name="id">ID of the meeting to update.</param>
+        /// <returns>Base classes Update method result.</returns>
+        [HttpGet]
+        [RequireUserInGroupWithRoleFromMeeting("id", Account.Roles.Manager)]
+        public override ActionResult Update(int id)
+        {
+            return base.Update(id);
+        }
+
+        /// <summary>
         /// Updates the meeting in the database
         /// </summary>
         /// <param name="model">Model to update meeting with</param>
         /// <returns>Appropriate view depending on result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireUserInGroupWithRoleFromMeeting("id", Account.Roles.Manager)]
         public override ActionResult Update(MeetingViewModel model)
         {
             ActionResult view;

@@ -18,7 +18,7 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("ChangeProp")]
         public int ChangePropId { get; private set; }
 
-        public int Status { get; private set; }
+        public bool Status { get; private set; }
 
         public DateTime AcceptedDate { get; private set; }
 
@@ -27,7 +27,7 @@ namespace Nato.Cms.Models.Domain
         #region Methods
         protected CommentSheet() { }
 
-        public CommentSheet(int meetingId,int nationId,int docFileId,int changePropId,int status, int id = default(int)) : base(id)
+        public CommentSheet(int meetingId,int nationId,int docFileId,int changePropId,bool status, int id = default(int)) : base(id)
         {
             MeetingId = meetingId;
             NationId = nationId;
