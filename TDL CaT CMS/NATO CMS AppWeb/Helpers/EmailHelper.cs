@@ -34,9 +34,14 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="recipient">The address the message will be send to.</param>
         /// <returns>MailMessage with 'From' set to the no-reply address and 'To' set to recipient.</returns>
-        static public MailMessage NewMailMessageFromSystem(string recipient)
+        static public MailMessage NewMailMessageFromSystem(string recipient, string secondaryRecipient = null)
         {
             var mailMessage = new MailMessage(NO_REPLY_ADDRESS, recipient);
+
+            if (secondaryRecipient != null)
+            {
+                mailMessage.To.Add(secondaryRecipient);
+            }
 
             return mailMessage;
         }
