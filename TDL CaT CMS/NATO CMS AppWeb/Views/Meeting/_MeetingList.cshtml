@@ -18,6 +18,9 @@
         <th>
             @Html.DisplayNameFor(model => model.Location)
         </th>
+        <th>
+            Agenda
+        </th>
     </tr>
 
     @foreach (var item in Model.OrderByDescending(m=>m.Start))
@@ -38,7 +41,9 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Location)
             </td>
-
+            <td>
+                @Html.ActionLink("Manage", "manage", "Agenda", new { id = item.Id }, null)
+            </td>
         </tr>
     }
 </table>
