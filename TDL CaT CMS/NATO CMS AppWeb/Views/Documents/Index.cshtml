@@ -31,31 +31,45 @@
         var group = window.location.search.split('=')[1];
         var index = 0;
         var maxCount=$('#MaxCount').val();
+
         var bindFilters = function () {
             filters.change(function () {
-                $('#waitingModalTrigger').click();
-                var postData = {
-                    groupId: group,
-                    configItemId: $('#filters .configItem option:selected').attr('id'),
-                    docTypeId: $('#filters .docType option:selected').attr('id'),
-                    meetingId: $('#filters .meeting option:selected').attr('id'),
-                    classificationId: $('#filters .classification option:selected').attr('id'),
-                    startIndex:index
-                }
-                $.ajax({
-                    url: '@Url.Action("FilterDocuments")',
-                    type: 'POST',
-                    datatype: 'json',
-                    data: postData,
-                    success: function (returnData) {
-                        $('#docTable').html(returnData);
-                        $('#waitingModalTrigger').click();
-                        maxCount = $('#MaxCount').val();
-                        navigation();
-                    }
-                })
+                filterTriggered();
             });
+        };
 
+        $('#next').click(function () {
+            index += 20;
+            filterTriggered();
+        });
+
+        $('#previous').click(function () {
+            index -= 20;
+            filterTriggered();
+        });
+
+        var filterTriggered = function () {
+            $('#waitingModalTrigger').click();
+            var postData = {
+                groupId: group,
+                configItemId: $('#filters .configItem option:selected').attr('id'),
+                docTypeId: $('#filters .docType option:selected').attr('id'),
+                meetingId: $('#filters .meeting option:selected').attr('id'),
+                classificationId: $('#filters .classification option:selected').attr('id'),
+                startIndex: index
+            }
+            $.ajax({
+                url: '@Url.Action("FilterDocuments")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function (returnData) {
+                    $('#docTable').html(returnData);
+                    $('#waitingModalTrigger').click();
+                    maxCount = $('#MaxCount').val();
+                    navigation();
+                }
+            })
         };
 
         var filter = function () {
@@ -79,9 +93,13 @@
         var navigation = function () {
             if (index === 0) {
                 $('#previous').hide();
+            } else {
+                $('#previous').show();
             }
-            if (index <= (maxCount-20)) {
+            if (index >= (maxCount-20)) {
                 $('#next').hide();
+            } else {
+                $('#next').show();
             }
         };
 

@@ -338,7 +338,15 @@ namespace Nato.Cms.App.Web.Controllers
             int maxCount;
             docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs, out maxCount).Skip(startIndex).Take(20);
             List<DocumentsViewModel> documents=docs.Select(ConvertToViewModel).ToList();
-            documents.First().MaxCount = maxCount;
+
+            if (documents.Any())
+            {
+                documents.First().MaxCount = maxCount;
+            }
+            else
+            {
+                documents.Add(new DocumentsViewModel { Name = "No Documents in this group available for viewing." });
+            }
 
             return PartialView("DisplayTemplates/_DocumentsDisplaytablePartial", documents);
         }
