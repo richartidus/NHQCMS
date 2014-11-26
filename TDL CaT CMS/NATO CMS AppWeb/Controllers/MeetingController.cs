@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the meeting to update.</param>
         /// <returns>Base classes Update method result.</returns>
         [HttpGet]
-        [RequireUserInGroupWithRoleFromMeeting("id", Account.Roles.Manager)]
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
         public override ActionResult Update(int id)
         {
             return base.Update(id);
@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Appropriate view depending on result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroupWithRoleFromMeeting("id", Account.Roles.Manager)]
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
         public override ActionResult Update(MeetingViewModel model)
         {
             ActionResult view;

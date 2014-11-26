@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using System;
 using System.Web.Mvc;
 
@@ -16,9 +17,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
         /// </summary>
         /// <returns>View with Manage Agenda options.</returns>
-        public ActionResult Manage(int? meetingId)
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
+        public ActionResult Manage(int id)
         {
-            throw new NotImplementedException();
+            ViewBag.id = id;
+            return View();
+
         }
 	}
 }
