@@ -1,0 +1,64 @@
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
+using Nato.Cms.Data.Repositories;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Ninject;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Filters
+{
+    /// <summary>
+    /// Attribute to make sure the current user is within the passed group id with the passed role.
+    /// </summary>
+    public class RequireUserInGroupWithRoleAttribute : AuthorizeAttribute
+    {
+        /// <summary>
+        /// The name of the property containing the database ID of the group the user needs to be in.
+        /// </summary>
+        public string GroupIdProperty { get; set; }
+
+        /// <summary>
+        /// The required role within the group the user needs.
+        /// </summary>
+        public Account.Roles Role { get; set; }
+
+        /// <summary>
+        /// Constructor which prepares the attribute.
+        /// </summary>
+        /// <param name="groupIdProperty">The name of the property containing the ID of the group the user needs to be in.</param>
+        /// <param name="role">The role the user needs to access the page.</param>
+        public RequireUserInGroupWithRoleAttribute(string groupIdProperty, Account.Roles role)
+        {
+            GroupIdProperty = groupIdProperty;
+            Role = role;
+        }
+
+        public override void OnAuthorization(AuthorizationContext filterContext)
+        {
+            var groupId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(GroupIdProperty).AttemptedValue);
+
+            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+            var groupRepository = kernel.Get<IGroupRepository>();
+
+            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<IUserRepository>(), kernel.Get<IAccountRepository>());
+
+            var group = groupRepository.Get(groupId);
+            
+            if(!currentUser.IsActiveInGroupWithRole(group, Role))
+            {
+                var errorAlert = new ErrorAlertView
+                {
+                    Title = "Access Denied",
+                    Message = "You do not have the required role in the group."
+                };
+
+                filterContext.Result = errorAlert.ErrorViewResult;
+            }
+        }
+    }
+}

@@ -5,9 +5,14 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for managing NATO Ranks and/or Titles.
+    /// </summary>
+    [RequireSuperUser]
     public class NatoRankTitleController : Controller
     {
         /// <summary>
