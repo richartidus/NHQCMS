@@ -127,6 +127,7 @@
         Html.RenderPartial("_LinkedDocumentsListView",new LinkDocumentsListModel());
     }
 </div>
+@{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
 <script type="text/javascript">
     
     $(document).ready(function () {
@@ -149,6 +150,7 @@
 
         $('#submit').click(function () {
             var postData = {docNumber:$('#docNumber').text()}
+            $('#waitingModalTrigger').click();
             $.ajax({
                 url: '@Url.Action("CreateDocumentFile","DocumentGeneration")',
                 type: "POST",
@@ -158,10 +160,12 @@
                     if (returnData != null && !$.isEmptyObject(returnData)) {
                         window.location.href = returnData;
                     } else {
+                        $('#waitingModalTrigger').click();
                         alert("the document was not created successfully");
                     }
                 },
                 failure: function () {
+                    $('#waitingModalTrigger').click();
                     alert("the document was not created successfully");
                 }
             });
@@ -207,7 +211,7 @@
 
         var update = function(selectionText, obj) {
             var postData = { newSelection: selectionText, objectType: obj };
-
+            $('#waitingModalTrigger').click();
             $.ajax({
                 url: '@Url.Action("UpdateDocumentName","DocumentGeneration")',
                 type: "POST",
@@ -217,6 +221,7 @@
                     if(obj=="ConfigItem"){
                         $('.number').text(returnData);
                     }
+                    $('#waitingModalTrigger').click();
                 }
             });
         };

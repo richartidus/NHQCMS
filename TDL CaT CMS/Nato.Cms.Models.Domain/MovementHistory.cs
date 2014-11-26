@@ -17,6 +17,11 @@ namespace Nato.Cms.Models.Domain
 
         protected MovementHistory() { }
 
+        public void ChangeTime(DateTime time)
+        {
+            MovedTime = time;
+        }
+
         public MovementHistory(int cpId, int mId,int meetId, int id = default(int)) : base(id)
         {
             ChangePropId = cpId;
