@@ -35,7 +35,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
         public ActionResult Manage(int id)
         {
-            ViewBag.id = id;
+            var meetingForGroup = _repositoryFacade.MeetingRepository.Get(id);
+            ViewBag.id = meetingForGroup.Number;
             return View();
 
         }
