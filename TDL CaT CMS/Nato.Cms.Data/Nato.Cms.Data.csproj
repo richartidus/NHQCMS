@@ -254,6 +254,14 @@
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
+    <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
+    <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
+      <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411261008448_FixDocNumberingIssues.cs" />
+    <Compile Include="Migrations\201411261008448_FixDocNumberingIssues.Designer.cs">
+      <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
+    </Compile>
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
@@ -488,6 +496,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411251615594_AddAccountRejection.resx">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411251611222_SetupApprovalProcess.resx">
+      <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
+      <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

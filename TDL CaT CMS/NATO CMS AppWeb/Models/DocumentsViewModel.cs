@@ -17,9 +17,14 @@ namespace Nato.Cms.App.Web.Models
         public string Classification { get; set; }
         public string Releasability { get; set; }
         public string Title { get; set; }
+        public int UserRole { get; set; }
+        public bool Revisable { get; set; }
         public List<RevisionHistoryViewModel> Revisions { get; set; }
         public List<CommentSheetViewModel> CommentSheets { get; set; }
         public List<DocumentFile> LinkedDocumentFiles { get; set; }
         public List<DocumentFile> MlDocumentFiles { get; set; }
+        public int GroupId { get; set; }
+        public int StartIndex { get; set; }
+        public int MaxCount { get; set; }
     }
 }

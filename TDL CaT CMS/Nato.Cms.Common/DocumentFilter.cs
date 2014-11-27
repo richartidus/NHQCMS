@@ -9,7 +9,7 @@ namespace Nato.Cms.Common
 {
     public static class DocumentFilter
     {
-        public static IEnumerable<DocumentFile> FilterDocumentsList(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, IEnumerable<DocumentFile> files)
+        public static IEnumerable<DocumentFile> FilterDocumentsList(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, IEnumerable<DocumentFile> files, out int maxCount)
         {
             IEnumerable<DocumentFile> tempfiles;
             if (docTypeId != null)
@@ -32,6 +32,7 @@ namespace Nato.Cms.Common
                 tempfiles = files.Where(f => f.ClassificationId.Equals(classificationId));
                 files = tempfiles;
             }
+            maxCount = files.Count();
             return files;
         }
     }

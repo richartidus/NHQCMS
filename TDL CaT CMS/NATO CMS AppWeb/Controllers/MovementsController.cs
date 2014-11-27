@@ -15,11 +15,19 @@ namespace Nato.Cms.App.Web.Controllers
     {
         private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
 
+        /// <summary>
+        /// constructor
+        /// </summary>
+        /// <param name="repositoryFacade"></param>
         public MovementsController(RepositoryFacade repositoryFacade)
         {
             _repositoryFacade = repositoryFacade;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns>Index View</returns>
         public ActionResult Index()
         {
             List<MovementsViewModel> movements = _repositoryFacade.MovementRepository.Get().Select(ConvertToToViewModel).OrderBy(m=>m.MovementOrder).ToList();
@@ -27,12 +35,21 @@ namespace Nato.Cms.App.Web.Controllers
             return View(movements);
         }
         #region New
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns>New movement View</returns>
         [HttpGet]
         public ActionResult New()
         {
             return View("New", new MovementsViewModel());
         }
 
+        /// <summary>
+        /// Create New Movements
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")] MovementsViewModel model)
@@ -147,11 +164,15 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelError(string.Empty, ex.Message);
                 }
             }
-
+            
             return view;
-        }
-        #endregion
-        #region Converters
+        }    
+
+        /// <summary>
+        /// convert Movement to MovementViewModel
+        /// </summary>
+        /// <param name="movement"></param>
+        /// <returns></returns>
         private static MovementsViewModel ConvertToToViewModel(Movement movement)
         {
             MovementsViewModel movementsView= new MovementsViewModel
@@ -164,6 +185,11 @@ namespace Nato.Cms.App.Web.Controllers
             return movementsView;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="mvm"></param>
+        /// <returns></returns>
         private static Movement ConvertToDomainModel(MovementsViewModel mvm)
         {
             return new Movement(mvm.MovementName,mvm.MovementOrder,mvm.MovementId);
