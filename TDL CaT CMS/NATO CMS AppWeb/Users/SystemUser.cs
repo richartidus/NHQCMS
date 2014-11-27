@@ -159,6 +159,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
+        /// The additional email address of the user.
+        /// </summary>
+        public string AdditionalEmail
+        {
+            get { return m_cmsUser.AdditionalEmail; }
+            set { m_cmsUser.AdditionalEmail = value; }
+        }
+
+        /// <summary>
         /// The CreationToken assigned to the CMS user.
         /// </summary>
         public string CreationToken
@@ -395,6 +404,25 @@ namespace Nato.Cms.App.Web.Users
 
             ClearCreationToken();
             ActivateAccountsAwaitingUserCreation();
+        }
+
+        /// <summary>
+        /// Gets the users role within the passed group.
+        /// </summary>
+        /// <param name="group">The group to get the role from.</param>
+        /// <returns>Users role in group. Throws exception if the user is not in the group.</returns>
+        public Account.Roles GetRoleInGroup(Group group)
+        {
+            var roleInGroup = m_accountRepository.Get().Where(account =>
+                Equals(account.User, m_cmsUser)
+                && account.Status == Account.AccountStatus.Activated).Select(account => account.Role).FirstOrDefault();
+
+            if (roleInGroup == null)
+            {
+                throw new EntityNotFoundException(String.Format("Cannot get role as user does not have an account in the {0} group.", group.Name));
+            }
+
+            return roleInGroup;
         }
 
         /// <summary>

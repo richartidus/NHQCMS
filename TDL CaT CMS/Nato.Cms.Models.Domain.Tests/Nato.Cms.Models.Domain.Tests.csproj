@@ -66,6 +66,7 @@
     <Compile Include="Nation_Tests.cs" />
     <Compile Include="Account_Tests.cs" />
     <Compile Include="Notification_Tests.cs" />
+    <Compile Include="AccountRejection_Tests.cs" />
     <Compile Include="User_Tests.cs" />
     <Compile Include="Service_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

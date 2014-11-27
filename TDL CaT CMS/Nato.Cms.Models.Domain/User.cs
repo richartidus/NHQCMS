@@ -352,11 +352,11 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
-                whitespaceRegex.Replace(value, "");
-
                 if (!string.IsNullOrEmpty(value))
                 {
+                    var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
+                    whitespaceRegex.Replace(value, "");
+
                     var regex = new Regex(VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
