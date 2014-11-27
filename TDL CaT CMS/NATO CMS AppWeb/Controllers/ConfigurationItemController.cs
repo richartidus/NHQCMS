@@ -42,7 +42,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = _repositoryFacade.GroupRepository.Get(id);
                 ViewBag.GroupName = group.Name;
                 ViewBag.GroupId = group.Id;
-                var configurationItems = group.ConfigurationItems.Select(ConvertToViewModel);
+                var configurationItems = _repositoryFacade.ConfigItemRepository.Get()
+                    .Where(ci => ci.Group == group).Select(ConvertToViewModel);
                 view = View("Index", configurationItems);
             }
             catch (EntityNotFoundException)
@@ -113,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected override ConfigurationItemViewModel ConvertToViewModel(ConfigurationItem item)
         {
-            var converter = new ConfigurationItemModelConverter();
+            var converter = new ConfigurationItemModelConverter(_repositoryFacade.ConfigurationItemEditionRepository);
             return converter.ToViewModel(item);
         }
 
@@ -140,14 +141,24 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// Prepares the Delete view.
+        /// </summary>
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
         protected override ActionResult PrepareDeleteView(ConfigurationItemViewModel model)
         {
-            throw new System.NotImplementedException();
+            return View(model);
         }
 
+        /// <summary>
+        /// Actions to perform on a successful Delete action.
+        /// </summary>
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
         protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ConfigurationItemViewModel model)
         {
-            throw new System.NotImplementedException();
+            return RedirectToAction("Index", new { id = model.GroupId });
         }
     }
 }

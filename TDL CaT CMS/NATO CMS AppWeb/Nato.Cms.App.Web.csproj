@@ -458,6 +458,8 @@
     <Content Include="Views\Community\Delete.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\User\PendingReject.cshtml" />
+    <Content Include="Views\ConfigurationItem\Delete.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

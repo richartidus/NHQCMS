@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var configurationItem = _repositoryFacade.ConfigItemRepository.Get(id);
 
-                var converter = new ConfigurationItemModelConverter();
+                var converter = new ConfigurationItemModelConverter(_repositoryFacade.ConfigurationItemEditionRepository);
                 var viewModel = converter.ToViewModel(configurationItem);
                 view = View("Index", viewModel);
             }
@@ -168,14 +168,24 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Update", model);         
         }
 
+        /// <summary>
+        /// Prepares the Delete view.
+        /// </summary>
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
         protected override ActionResult PrepareDeleteView(ConfigurationItemEditionViewModel model)
         {
-            throw new System.NotImplementedException();
+            return View(model);
         }
 
+        /// <summary>
+        /// Actions to perform on a successful Delete action.
+        /// </summary>
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
         protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ConfigurationItemEditionViewModel model)
         {
-            throw new System.NotImplementedException();
+            return RedirectToAction("Index", new { id = model.ConfigurationItemId });
         }
     }
 }
