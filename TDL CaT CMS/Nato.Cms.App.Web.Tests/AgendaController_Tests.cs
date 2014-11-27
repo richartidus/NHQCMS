@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
@@ -34,6 +35,21 @@ namespace Nato.Cms.App.Web.Tests
             var returnedModel = (AgendaViewModel)view.Model;   // Must cast as view model type.
 
             Assert.AreEqual(returnedModel.Meeting_Number, expectedMeetingNumber);
+        }
+
+        /// <summary>
+        /// Checks that the list of Section Headers are returned in Json, and that the 
+        /// type of serialized item is of the Section Header model.
+        /// </summary>
+        [TestMethod]
+        public void Get_Json_Result_From_Controller_For_Agenda_Section_Headers()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result = controller.PopulateSectionHeaders();
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+            Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeaderItems>));
         }
     }
 }
