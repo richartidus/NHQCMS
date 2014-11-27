@@ -14,6 +14,7 @@ namespace Nato.Cms.Data.Migrations
                         Id = c.Int(nullable: false, identity: true),
                         PeriodStart = c.DateTime(nullable: false),
                         PeriodEnd = c.DateTime(nullable: false),
+                        Active = c.Boolean(nullable: false),
                         MeetingId = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)

@@ -150,7 +150,8 @@
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
-    <Compile Include="App_Start\RouteConfig.cs" />        
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\VotingController.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
@@ -163,6 +164,10 @@
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\VotingIndexViewModel.cs" />
+    <Compile Include="Models\VotingPeriodIndexViewModel.cs" />
+    <Compile Include="Models\VotingPeriodViewModel.cs" />
+    <Compile Include="Ninject\DocumentVotingLinkRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingPeriodRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
@@ -448,6 +453,9 @@
     <Content Include="Views\Movements\Update.cshtml" />
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\User\PendingReject.cshtml" />
+    <Content Include="Views\Voting\Index.cshtml" />
+    <Content Include="Views\Voting\VotingPeriodsIndex.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

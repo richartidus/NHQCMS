@@ -9,6 +9,8 @@ namespace Nato.Cms.Models.Domain
 
         public DateTime PeriodEnd { get; private set; }
 
+        public bool Active { get; private set; }
+
         [ForeignKey("Meeting")]
         public int MeetingId { get; private set; }
 

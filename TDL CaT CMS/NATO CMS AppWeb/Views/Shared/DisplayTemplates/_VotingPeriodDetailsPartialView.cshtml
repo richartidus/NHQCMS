@@ -1,0 +1,20 @@
+@using Nato.Cms.App.Web.Models
+
+@model IEnumerable<VotingPeriodViewModel>
+
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model=>model.First().StartDate)</th>
+        <th>@Html.DisplayNameFor(model => model.First().EndDate)</th>
+        <th>@Html.DisplayNameFor(model => model.First().Status)</th>
+    </tr>
+
+    @foreach (var model in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(m=>model.StartDate)</td>
+            <td>@Html.DisplayFor(m=>model.EndDate)</td>
+            <td>@Html.DisplayFor(m=>model.Status)</td>
+        </tr>
+    }
+</table>
