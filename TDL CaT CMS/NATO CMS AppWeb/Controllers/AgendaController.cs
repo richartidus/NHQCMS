@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Data;
 using System;
 using System.Web.Mvc;
 
@@ -6,6 +7,20 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class AgendaController : Controller
     {
+        /// <summary>
+        /// Repository this controller will use.
+        /// </summary>
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+
+        /// <summary>
+        /// Constructor.
+        /// </summary>
+        /// <param name="repositoryFacade"></param>
+        public AgendaController(RepositoryFacade repositoryFacade)
+        {
+            _repositoryFacade = repositoryFacade;
+        }
+
         //
         // GET: /Agenda/
         public ActionResult Index()
