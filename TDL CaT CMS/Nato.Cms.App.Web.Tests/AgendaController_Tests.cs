@@ -1,5 +1,10 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -7,12 +12,28 @@ namespace Nato.Cms.App.Web.Tests
     public class AgendaController_Tests
     {
         /// <summary>
-        /// The page will 
+        /// We expect the Agenda to display the number of the meeting. This is not 
+        /// to be confused with the Id of the meeting (which is passed in to the URL).
         /// </summary>
         [TestMethod]
         public void Manage_Agenda_Displays_Argument_Meeting_Id()
         {
+            const int expectedMeetingNumber = 5;
+            var mockContext = new Mock<IMeetingRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockContext.Setup(g => g.Get(It.IsAny<int>()))
+                .Returns(() =>
+                {
+                    var mockMeeting = new Mock<Meeting>().Object;
+                    mockMeeting.Number = expectedMeetingNumber;
+                    return mockMeeting;
+                });
+            mockFacade.MeetingRepository = mockContext.Object; 
+            var controller = new AgendaController(mockFacade); 
+            var view = controller.Manage(3) as ViewResult;     // Store our view.
+            var returnedModel = (AgendaViewModel)view.Model;   // Must cast as view model type.
 
+            Assert.AreEqual(returnedModel.Meeting_Number, expectedMeetingNumber);
         }
     }
 }
