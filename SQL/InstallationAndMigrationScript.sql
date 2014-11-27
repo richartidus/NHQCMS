@@ -216,7 +216,8 @@ BEGIN
 	(3, 'Navy');
 	SET IDENTITY_INSERT [cms].[dbo].[Service] OFF;
 
-	insert into [cms].[dbo].[FileTypes] values('.docx','.dotx','WordDoc')
+	INSERT INTO [cms].[dbo].[FileTypes] ("FileExtension", "TemplateExtension", "TypeName") VALUES
+	('.docx','.dotx','WordDoc');
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON;
 	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags","FileTypeId")
@@ -231,6 +232,22 @@ BEGIN
 	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2),
 	(3,'CPNumber|-|Nation|-|DocType|-|Meeting',3)
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
+	
+	SET IDENTITY_INSERT [cms].[dbo].[User] ON;
+	INSERT INTO [cms].[dbo].[User] ("Id", "LastName", "FirstName", "Organisation", "Position", "Email", "Phone", "AdditionalAddressInfo", "HouseNo", "Street", "City", "State", "ZipCode", "Country", "Nationality_Id", "NatoRankTitle_Id", "Service_Id", "AspNetMembershipId") VALUES
+		(1, 'Newman', 'Ben', 'borwell Ltd.', 'Software Engineer', 'Ben.Newman@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 'United Kingdom', 28, 1, 6, '747c121d-5ef1-4d70-ad45-4c81be80080c'),
+		(2, 'Green', 'Simon', 'borwell Ltd.', 'Software Engineer', 'simon@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 'United Kingdom', 28, 1, 6, 'ed04451d-0b1a-4e58-98cc-d7ac0ff631dc'),
+		(3, 'Madderson', 'Jack', 'borwell Ltd.', 'Software Engineer', 'jack.madderson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 'United Kingdom', 28, 1, 6, '46842bbb-8e6a-4ffd-92fc-618d2c1678f7'),
+		(4, 'Mathieson', 'George', 'borwell Ltd.', 'Software Engineer', 'george.mathieson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 'United Kingdom', 28, 1, 6, '90f44761-51b1-4176-8a75-2e52fb837205');
+	SET IDENTITY_INSERT [cms].[dbo].[User] OFF;
+
+	SET IDENTITY_INSERT [cms].[dbo].[Account] ON;
+	INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "Group_Id", "User_Id", "Status", "ApprovedByHoD", "ApprovedByManager") VALUES
+	                                  (   1,      1,          3,         1,        3,               1,                   1),
+	                                  (   2,      1,          3,         2,        3,               1,                   1),
+	                                  (   3,      1,          3,         3,        3,               1,                   1),
+	                                  (   4,      1,          3,         4,        3,               1,                   1);
+	SET IDENTITY_INSERT [cms].[dbo].[Account] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
 
