@@ -16,5 +16,7 @@ namespace Nato.Cms.App.Web.Models
         /// The number of the meeting relating to the Agenda being edited.
         /// </summary>
         public int Meeting_Number { get; set; }
+
+        public List<SectionHeaderItems> Section_Header_Items { get; set; }
     }
 }
