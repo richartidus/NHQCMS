@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             List<VotingPeriodViewModel> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meetingId)).Select(ConvertToViewModel).ToList();
 
-            return PartialView("~/DisplayTemplates/_VotingPeriodDetailsPartialView", votingPeriods);
+            return PartialView("DisplayTemplates/_VotingPeriodDetailsPartialView", votingPeriods);
         }
 
         private VotingPeriodViewModel ConvertToViewModel(VotingPeriod votePeriod)

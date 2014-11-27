@@ -20,10 +20,12 @@
 <div class="row-fluid" id="VotingPeriodsList">
     @{Html.RenderPartial("DisplayTemplates/_VotingPeriodDetailsPartialView",new List<VotingPeriodViewModel>());}
 </div>
+@{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
 
 <script type="text/javascript">
     $(document).ready(function () {
         $('#meetings').change(function () {
+            $('#waitingModalTrigger').click();
             var postData = {
                 meetingId: $('#meetings option:selected').attr('id'),
             };
@@ -34,6 +36,7 @@
                 data: postData,
                 success: function (returnData) {
                     $('#VotingPeriodsList').html(returnData);
+                    $('#waitingModalTrigger').click();
                 },
             });
         });
