@@ -1,4 +1,5 @@
 using System.Net.Mail;
+using System.Web.Configuration;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -10,7 +11,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// The address of the SMTP server to use for sending mail.
         /// </summary>
-        public const string SMTP_HOST = "localhost";
+        public static string SMTP_HOST = WebConfigurationManager.AppSettings["SmtpHost"];
         
         /// <summary>
         /// Email address used when sending emails from the system.
@@ -33,9 +34,14 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="recipient">The address the message will be send to.</param>
         /// <returns>MailMessage with 'From' set to the no-reply address and 'To' set to recipient.</returns>
-        static public MailMessage NewMailMessageFromSystem(string recipient)
+        static public MailMessage NewMailMessageFromSystem(string recipient, string secondaryRecipient = null)
         {
             var mailMessage = new MailMessage(NO_REPLY_ADDRESS, recipient);
+
+            if (secondaryRecipient != null)
+            {
+                mailMessage.To.Add(secondaryRecipient);
+            }
 
             return mailMessage;
         }

@@ -18,9 +18,13 @@ using Nato.Cms.SharePoint;
 using Ninject.Planning.Targets;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for working with User actions and views.
+    /// </summary>
     public class UserController : StandardMvcControllerBase<IUserRepository, UserViewModel, User, int>
     {
         /// <summary>
@@ -61,6 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Loads the Index view containing a list of Users.
         /// </summary>
         /// <returns>View containing User page.</returns>
+        [RequireSuperUser]
         public ActionResult Index()
         {
             var users = PrimaryRepository.Get();
@@ -72,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>A log on view.</returns>
         [AllowAnonymous]
+        [RequireAnonymous]
         public ActionResult LogIn()
         {
             var model = new LogInViewModel();
@@ -95,6 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="returnUrl">The address to redirect to on success</param>
         /// <returns>Log on form on error, redirect otherwise</returns>
         [AllowAnonymous]
+        [RequireAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult LogIn(LogInViewModel model, string returnUrl)
@@ -149,6 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing registration form.</returns>
         [AllowAnonymous]
+        [RequireAnonymous]
         [HttpGet]
         public ActionResult RequestAccess()
         {
@@ -163,6 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">View model to process.</param>
         /// <returns>Redirect to index on success with TempData. Reload RequestAccess view on failure.</returns>
         [AllowAnonymous]
+        [RequireAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult RequestAccess(UserViewModel model)
@@ -242,7 +251,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing list of pending accounts.</returns>
         public ActionResult Pending()
         {
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
             var groupsWithHoDRole = currentUser.GetGroupsWithRole(Account.Roles.HeadOfDelegation);
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingHoDApproval, currentUser.Nationality);
@@ -269,7 +278,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var targetAccount = m_repositoryFacade.AccountRepository.Get(model.AccountId);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade);
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
                 if (targetAccount.Status == Account.AccountStatus.AwaitingHoDApproval
                     && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, targetAccount.Group)
@@ -296,8 +305,9 @@ namespace Nato.Cms.App.Web.Controllers
                             transaction.Commit();
                             TempData["ApprovalSuccess"] = true;
                         }
-                        catch (Exception e)
+                        catch (Exception ex)
                         {
+                            TempData["ApprovalErrorMessage"] = ex.Message;
                             transaction.Rollback();
                         }
                     }
@@ -313,7 +323,7 @@ namespace Nato.Cms.App.Web.Controllers
                             targetAccount.ApprovedByManager = true;
 
                             var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
-                                m_profileService, m_repositoryFacade);
+                                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
                             if (!systemUser.HasLoginCredentials())
                             {
@@ -325,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
                                 var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
 
-                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email);
+                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
                                 email.Subject = "Activate CMS Account";
                                 email.Body = String.Format(
                                     "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
@@ -337,57 +347,16 @@ namespace Nato.Cms.App.Web.Controllers
                                 m_repositoryFacade.AccountRepository.Save(targetAccount);
                             }
 
-                            //var sharePointContext = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).GetContext();
-                            
-                            ////var sharePointUser = sharePointContext.Web.EnsureUser()
-
-                            //var groups = sharePointContext.Web.SiteGroups;
-                            //sharePointContext.Load(groups);
-                            //sharePointContext.ExecuteQuery();
-
-                            //var group = groups.First(grp => grp.Title == "Development Site Owners");
-                            //sharePointContext.Load(group);
-                            //sharePointContext.ExecuteQuery();
-                            
-                            //var users = group.Users;
-                            //sharePointContext.Load(users);
-                            //sharePointContext.ExecuteQuery();
-                            
-
                             transaction.Commit();
                             TempData["ApprovalSuccess"] = true;
                         }
-                        catch (Exception e)
+                        catch (Exception ex)
                         {
+                            TempData["ApprovalErrorMessage"] = ex.Message;
                             transaction.Rollback();
                         }
                     }
                 }
-
-
-
-                //var activeUsersRoleInGroup = m_repositoryFacade.AccountRepository.Get()
-                //    .FirstOrDefault(account => account.User.Email == Membership.GetUser().Email && Equals(account.Group, targetAccount.Group)).Role;
-
-                //else if (activeUsersRoleInGroup == Account.Roles.Manager && targetAccount.ApprovedByManager == false &&
-                //         model.Action == PendingAccountActionViewModel.PendingAction.Approve)
-                //{
-                //    targetAccount.ApprovedByManager = true;
-                //    targetAccount.Status = Account.AccountStatus.Activated;
-                    
-                //    var userHelper = new MembershipUserHelper(m_membershipService, m_profileService,
-                //        m_repositoryFacade.UserRepository);
-                //    userHelper.CreateMembershipUser(
-                //        userHelper.GetUniqueUsername(targetAccount.User.LastName, targetAccount.User.FirstName),
-                //        "B0rw3ll!", targetAccount.User);
-                //    m_repositoryFacade.AccountRepository.Save(targetAccount);
-
-                //    TempData["ApprovalSuccess"] = true;
-                //}
-                //else
-                //{
-                //    //TODO: Find out what to do for reject actions (i.e. delete account? mark as rejected?)
-                //}
 
                 result = RedirectToAction("Pending", "User");
             }
@@ -401,6 +370,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the user to get the details for.</param>
         /// <returns>View containing the users details.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Details(int id)
         {
             ActionResult result;
@@ -419,8 +389,14 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Gets a view to create an account using an emailed creation token.
+        /// </summary>
+        /// <param name="token">The creation token from the email sent to the user.</param>
+        /// <returns>View with form to create account.</returns>
         [HttpGet]
         [AllowAnonymous]
+        [RequireAnonymous]
         public ActionResult CreateFromEmailVerification(string token)
         {
             if (!CheckCreationTokenFormat(token))
@@ -428,7 +404,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
 
-            var creatingUser = SystemUser.GetByCreationToken(token, m_membershipService, m_profileService, m_repositoryFacade);
+            var creatingUser = SystemUser.GetByCreationToken(token, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
             if (creatingUser == null)
             {
                 return HttpNotFound();
@@ -443,9 +419,14 @@ namespace Nato.Cms.App.Web.Controllers
             return View("CreateFromEmailVerification", model);
         }
 
-
+        /// <summary>
+        /// Proccess a request to create an account from an emailed creation token
+        /// </summary>
+        /// <param name="model">The data submitted from the user.</param>
+        /// <returns>Redirect to LogIn page with message on success. View with errors on failure.</returns>
         [HttpPost]
         [AllowAnonymous]
+        [RequireAnonymous]
         [ValidateAntiForgeryToken]
         public ActionResult CreateFromEmailVerification(CreateAccountViewModel model)
         {
@@ -455,7 +436,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, m_membershipService, m_profileService, m_repositoryFacade);
+                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
                     systemUser.CreateMembershipUser(model.NewPassword, m_membershipService, m_profileService);
 
                     //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
@@ -476,6 +457,157 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets a form to reject a pending account.
+        /// </summary>
+        /// <param name="id">The ID of the account to reject.</param>
+        /// <returns>View with a reject form.</returns>
+        [HttpGet]
+        public ActionResult PendingReject(int id)
+        {
+            var result = default(ActionResult);
+
+            var account = m_repositoryFacade.AccountRepository.Get(id);
+
+            if (account == null)
+            {
+                result = HttpNotFound();
+            }
+            else if (!CurrentUserCanApproveOrRejectAccount(account) || !AccountIsAwaitingApproval(account))
+            {
+                result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            else
+            {
+                var model = new AccountRejectionViewModel
+                {
+                    Account = account,
+                    AccountId = account.Id
+                };
+
+                result = View("PendingReject", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Processes a request to reject a pending account.
+        /// </summary>
+        /// <param name="model">Form data to be processed.</param>
+        /// <returns>Redirect to Pending if OK, view with error otherwise.</returns>
+        [HttpPost]
+        public ActionResult PendingReject(AccountRejectionViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                {
+                    try
+                    {
+                        var account = m_repositoryFacade.AccountRepository.Get(model.AccountId);
+                        model.Account = account;
+
+                        if (account == null)
+                        {
+                            throw new EntityNotFoundException();
+                        }
+
+                        if (!CurrentUserCanApproveOrRejectAccount(account) || !AccountIsAwaitingApproval(account))
+                        {
+                            throw new UnauthorizedAccessException("Current user cannot reject this account.");
+                        }
+
+                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository,m_repositoryFacade.AccountRepository);
+
+                        var accountRejection = new AccountRejection
+                        {
+                            Account = account,
+                            Reason = model.Reason,
+                            Rejector = currentUser.CmsUser,
+                            RejectorRole = currentUser.GetRoleInGroup(account.Group)
+                        };
+                        m_repositoryFacade.AccountRejectionRepository.Save(accountRejection);
+
+                        account.Status = Account.AccountStatus.Rejected;
+                        account.AccountRejection = accountRejection;
+                        m_repositoryFacade.AccountRepository.Save(account);
+
+                        var email = EmailHelper.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
+                        email.Subject = "CMS Account Rejected";
+                        email.Body = String.Format(
+                            "Your request for access to the {0} group has been rejected by a group {1}. The reason was:" + Environment.NewLine + "{2}",
+                            account.Group.Name, accountRejection.RejectorRole, accountRejection.Reason
+                        );
+                        EmailHelper.SendMessage(email);
+
+                        transaction.Commit();
+
+                        TempData["RejectionSuccess"] = true;
+                        result = RedirectToAction("Pending");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        ModelState.AddModelError("", ex.Message);
+                        result = View("PendingReject", model);
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
+        /// </summary>
+        /// <param name="account">The account to check.</param>
+        /// <returns>True if user can approve/reject account, false otherwise.</returns>
+        private bool CurrentUserCanApproveOrRejectAccount(Account account)
+        {
+            var canApproveRejectAccount = false;
+
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+
+            if (account.Status == Account.AccountStatus.AwaitingHoDApproval
+                && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
+            {
+                canApproveRejectAccount = true;
+            }
+            else if(account.Status == Account.AccountStatus.AwaitingManagerApproval
+                && currentUser.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
+            {
+                canApproveRejectAccount = true;
+            }
+
+            return canApproveRejectAccount;
+        }
+
+        /// <summary>
+        /// Checks to see if the passed account is awaiting approval from a HoD or Manager.
+        /// </summary>
+        /// <param name="account">The account to check.</param>
+        /// <returns>True if the account is awaiting approval, false otherwise.</returns>
+        private bool AccountIsAwaitingApproval(Account account)
+        {
+            var awaitingApproval = default(bool);
+
+            switch (account.Status)
+            {
+                case Account.AccountStatus.AwaitingHoDApproval:
+                case Account.AccountStatus.AwaitingManagerApproval:
+                    awaitingApproval = true;
+                    break;
+                default:
+                    awaitingApproval = false;
+                    break;
+            }
+
+            return awaitingApproval;
         }
 
         /// <summary>
@@ -673,7 +805,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade);
+                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
                 userList.Add(systemUser);
             }
 
@@ -705,7 +837,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index.</returns>
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
         {
-            return RedirectToAction("Index");
+            return RedirectToAction("Login");
         }
 
         /// <summary>

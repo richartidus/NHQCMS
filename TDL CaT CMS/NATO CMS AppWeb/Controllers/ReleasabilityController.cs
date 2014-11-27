@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -12,6 +13,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for Releasability actions
     /// </summary>
+    [RequireSuperUser]
     public class ReleasabilityController : Controller
     {
         private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);

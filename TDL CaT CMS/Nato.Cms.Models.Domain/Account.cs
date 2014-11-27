@@ -10,11 +10,12 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum AccountStatus
         {
-            AwaitingHoDApproval,
-            AwaitingManagerApproval,
-            AwaitingUserCreation, //Used when user needs to create/verify their account via email link
-            Activated,
-            Deactivated
+            AwaitingHoDApproval = 0,
+            AwaitingManagerApproval = 1,
+            AwaitingUserCreation = 2, //Used when user needs to create/verify their account via email link
+            Activated = 3,
+            Deactivated = 4,
+            Rejected = 5
         };
 
         /// <summary>
@@ -22,12 +23,12 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Roles
         {
-            Administrator,
- 	        Manager,
- 	        HeadOfDelegation,
- 	        User,
-	        LimitedUser,
- 	        ApprovedPartner
+            Administrator = 0,
+ 	        Manager = 1,
+ 	        HeadOfDelegation = 2,
+ 	        User = 3,
+	        LimitedUser = 4,
+ 	        ApprovedPartner = 5
         };
 
         /// <summary>
@@ -49,6 +50,11 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="ApprovedByManager"/> property.
         /// </summary>
         private bool m_ApprovedByManager = false;
+
+        /// <summary>
+        /// Reason for the accounts rejection (if rejected).
+        /// </summary>
+        public virtual AccountRejection AccountRejection { get; set; }
 
         /// <summary>
         /// The user this account belongs to.
