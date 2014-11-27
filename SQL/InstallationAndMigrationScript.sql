@@ -252,6 +252,8 @@ DECLARE @IgnoreList TABLE (Id int)
 DECLARE @badMeetings TABLE (id int)
 DECLARE @TempMovementHistory TABLE (SectionId int,MovementDate datetime,DocId int,RevisionId int,MeetingId int)
 DECLARE @CommentSheet TABLE (Id int)
+DECLARE @TempVotingPeriod TABLE (StartDate datetime, EndDate datetime,MeetingId int,Active bit)
+DECLARE @MeetingId int
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
 SET @DefaultDate = '1901-01-01 00:00:00.000'
@@ -2841,5 +2843,16 @@ BEGIN
 	on ml.MultilinkID = mlm.MultilinkID
 	join [cms].[dbo].[ChangeProposal] cp
 	on mlm.DLCPID = cp.DocFileId
+END
+--------------------------------------------------------------------------------------------------------------------------
+-- migrate Voting Periods for meetings------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[VotingPeriod])
+BEGIN
+	INSERT INTO @TempVotingPeriod ("StartDate","EndDate","MeetingId","Active")
+	SELECT *
+	FROM [DLWGCMDB].[dbo].[VotingPeriod] vp
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
+	ON vp.DLCPRevisionID = r.DLCPRevisionID
+	WHERE vp.StartDate
 END
 --------------------------------------------------------------------------------------------------------------------------
