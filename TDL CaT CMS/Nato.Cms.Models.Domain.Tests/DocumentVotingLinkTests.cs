@@ -24,5 +24,17 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.IsTrue(docVoting.VotingEnded.Equals(DateTime.UtcNow));
         }
+
+        [TestMethod]
+        public void ChangeVotingStart_Test()
+        {
+            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1);
+
+            DateTime newDate = DateTime.UtcNow.AddDays(3);
+
+            docVoting.ChangeVotingStart(newDate);
+
+            Assert.IsTrue(docVoting.VotingStarted.Equals(newDate));
+        }
     }
 }
