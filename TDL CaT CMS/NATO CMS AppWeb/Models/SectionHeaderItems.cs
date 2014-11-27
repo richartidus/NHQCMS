@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
@@ -25,16 +26,18 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the section.
         /// </summary>
         [Required]
+        [Display(Name = "Section")]
         public String Section_Title { get; set; }
 
         /// <summary>
-        /// Don't know what this is, is present in the old system.
+        /// Determines whether this Section should be copied into the next agenda
         /// </summary>
+        [Required]
         public Boolean Repeating { get; set; }
 
         /// <summary>
         /// A section header can have many Agenda Items.
         /// </summary>
-        public virtual AgendaViewModel Agenda_Items { get; set; }
+        /// public virtual ICollection<AgendaItems> Agenda_Items { get; set; }
     }
 }
