@@ -146,13 +146,24 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Filters\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
-    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />        
+    <Compile Include="Models\AccountRejectionViewModel.cs" />
+    <Compile Include="Helpers\NotUniqueException.cs" />
+    <Compile Include="Filters\RequireAnonymousAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromConfigurationItemEditionAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromConfigurationItemAttribute.cs" />
+    <Compile Include="Helpers\ErrorAlertView.cs" />
+    <Compile Include="Helpers\NinjectHelper.cs" />
+    <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
@@ -433,10 +444,13 @@
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
     <Content Include="Views\Nation\Delete.cshtml" />
     <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Shared\ErrorAlert.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
     <Content Include="Views\Movements\Update.cshtml" />
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Community\Delete.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
+    <Content Include="Views\User\PendingReject.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

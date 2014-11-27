@@ -6,24 +6,30 @@
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    <div>
-        @using (Html.BeginForm())
-        {
-            @Html.AntiForgeryToken()
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
 
-            <ul>
-                <li>
-                    @Html.LabelFor(rank => rank.Name)
-                    @Html.TextBoxFor(rank => rank.Name, new { autofocus = "autofocus" })
-                    @Html.ValidationMessageFor(rank => rank.Name)
-                </li>
-                <li>
-                    <input type="submit" value="Create" formaction="new" />
-                    @Html.ActionLink("Cancel", "index")
-                </li>
-            </ul>
-
+        <div class="form-horizontal">
             @Html.ValidationSummary(true)
-        }
-    </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
+                    @Html.ValidationMessageFor(model => model.Name)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                </div>
+            </div>
+        </div>
+    }
 </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

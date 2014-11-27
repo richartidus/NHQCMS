@@ -29,7 +29,7 @@ namespace Nato.Cms.Data
         public IAccountRepository AccountRepository = default(IAccountRepository);
         public INotificationRepository NotificationRepository = default(INotificationRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
-
+        public IAccountRejectionRepository AccountRejectionRepository = default(IAccountRejectionRepository);
 
         public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
             IClassificationRepository classificationRepository, IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
@@ -39,7 +39,7 @@ namespace Nato.Cms.Data
             IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
             IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
-            IAccountRepository accountRepository, INotificationRepository notificationRepository)
+            IAccountRepository accountRepository, INotificationRepository notificationRepository, IAccountRejectionRepository accountRejectionRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -65,6 +65,7 @@ namespace Nato.Cms.Data
             AccountRepository = accountRepository;
             NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
+            AccountRejectionRepository = accountRejectionRepository;
         }
     }
 }

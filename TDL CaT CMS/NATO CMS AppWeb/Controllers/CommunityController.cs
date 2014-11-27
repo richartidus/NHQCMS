@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
@@ -12,6 +13,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for Community actions
     /// </summary>
+    [RequireSuperUser]
     public class CommunityController : StandardMvcControllerBase<ICommunityRepository, CommunityViewModel, Community, int>
     {
         /// <summary>

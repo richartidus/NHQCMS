@@ -6,6 +6,16 @@ namespace Nato.Cms.Models.Domain
     public class NatoRankTitle : DataStoreEntityBase<NatoRankTitle, int>
     {
         /// <summary>
+        /// Max length for the Name property.
+        /// </summary>
+        public const int NAME_MAX_LENGTH = 5;
+
+        /// <summary>
+        /// Allowed regex in the Name property.
+        /// </summary>
+        public const string NAME_ALLOWED_REGEX = @"^[a-zA-Z0-9\-]*$";
+
+        /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
         private string m_Name = string.Empty;
@@ -25,7 +35,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Name cannot be empty.");
                 }
 
-                var regex = new Regex(@"^[a-zA-Z0-9\-]*$");
+                var regex = new Regex(NAME_ALLOWED_REGEX);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Name contains invalid characters.");

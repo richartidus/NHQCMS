@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockRepository = RepositoryFacadeMocker.MockFacade();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
             Assert.IsNotNull(mockUser);
             Assert.AreEqual(cmsUser.Object.FirstName, userProfile.Object.FirstName);
         }
@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests
             var cmsUser = GetMockUser();
             var mockRepository = RepositoryFacadeMocker.MockFacade();
 
-            var systemUser = new SystemUser(null, null, cmsUser.Object, mockRepository.Object);
+            var systemUser = new SystemUser(null, null, cmsUser.Object, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
             Assert.IsNotNull(systemUser);
         }
 
@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Tests
             var cmsUser = new Mock<User>();
             var mockRepository = RepositoryFacadeMocker.MockFacade();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
 
             Assert.IsNotNull(mockUser.FirstName);
         }
@@ -109,7 +109,7 @@ namespace Nato.Cms.App.Web.Tests
             mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
 
             var mockUser = SystemUser.GetCurrentUser(mockMembershipService.Object, mockProfileService.Object,
-                mockRepositories.Object);
+                mockRepositories.Object.UserRepository, mockRepositories.Object.AccountRepository);
 
             Assert.IsNotNull(mockUser);
         }
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Tests
                 var mockProfileService = new Mock<IProfileService>();
                 var mockRepositories = RepositoryFacadeMocker.MockFacade();
 
-                SystemUser.GetCurrentUser(mockMembershipService.Object, mockProfileService.Object, mockRepositories.Object);
+                SystemUser.GetCurrentUser(mockMembershipService.Object, mockProfileService.Object, mockRepositories.Object.UserRepository, mockRepositories.Object.AccountRepository);
 
                 Assert.Fail("Exception was not thrown!");
             }
@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Tests
             var cmsUser = GetMockUser();
             var mockRepository = RepositoryFacadeMocker.MockFacade();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
 
             return mockUser;
         }

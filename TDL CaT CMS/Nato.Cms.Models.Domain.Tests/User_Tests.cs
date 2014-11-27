@@ -816,5 +816,17 @@ namespace Nato.Cms.Models.Domain.Tests
                 Assert.AreEqual(expectedValue, user.Country);
             }
         }
+
+        /// <summary>
+        /// Makes sure the SuperUser property can be set correctly.
+        /// </summary>
+        [TestMethod]
+        public void SetSuperUser_Test()
+        {
+            var expectedValue = true;
+
+            var user = new User { SuperUser = expectedValue };
+            Assert.AreEqual(expectedValue, user.SuperUser);
+        }
     }
 }
