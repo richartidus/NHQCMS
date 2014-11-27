@@ -14,8 +14,19 @@ namespace Nato.Cms.Models.Domain
 {
     public class DocumentFileGenerator
     {
+        /// <summary>
+        /// constant position of the templates for documents
+        /// </summary>
         private const string TemplatesPath = "{0}/templates/{1}_template.dotx";
 
+        /// <summary>
+        /// create new document
+        /// </summary>
+        /// <param name="docFile"></param>
+        /// <param name="metaTags"></param>
+        /// <param name="docType"></param>
+        /// <param name="location"></param>
+        /// <returns></returns>
         public static bool CreateNewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
         {
             byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
@@ -61,6 +72,12 @@ namespace Nato.Cms.Models.Domain
             return File.Exists(string.Format("{0}/{1}", location, docFile.Name));
         }
 
+        /// <summary>
+        /// converts a document to pdf
+        /// </summary>
+        /// <param name="location"></param>
+        /// <param name="docFile"></param>
+        /// <returns></returns>
         public static bool ConvertToPdf(string location, DocumentFile docFile)
         {
             string path = string.Format("{0}/{1}", location, docFile.Name);

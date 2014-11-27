@@ -211,7 +211,9 @@
 
         var update = function(selectionText, obj) {
             var postData = { newSelection: selectionText, objectType: obj };
-            $('#waitingModalTrigger').click();
+            if(obj!='Title'){
+                $('#waitingModalTrigger').click();
+            }
             $.ajax({
                 url: '@Url.Action("UpdateDocumentName","DocumentGeneration")',
                 type: "POST",
@@ -221,7 +223,9 @@
                     if(obj=="ConfigItem"){
                         $('.number').text(returnData);
                     }
-                    $('#waitingModalTrigger').click();
+                    if(obj!='Title'){
+                        $('#waitingModalTrigger').click();
+                    }
                 }
             });
         };

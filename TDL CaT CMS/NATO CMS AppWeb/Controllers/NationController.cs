@@ -61,6 +61,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", model);
         }
 
+        /// <summary>
+        /// convert to NationViewModel
+        /// </summary>
+        /// <param name="nation"></param>
+        /// <returns></returns>
         protected override NationViewModel ConvertToViewModel(Nation nation)
         {
             var model = new NationViewModel
