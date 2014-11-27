@@ -28,5 +28,18 @@ namespace Nato.Cms.Models.Domain.Tests
 
             votePeriod.ChangePeriodStart(DateTime.UtcNow);
         }
+
+        [TestMethod]
+        public void CloseVotingPeriod()
+        {
+            DateTime startDate = DateTime.UtcNow;
+            DateTime finishTime = DateTime.UtcNow.AddMonths(1);
+
+            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1);
+
+            votePeriod.CloseVotingPeriod();
+
+            Assert.IsTrue(votePeriod.PeriodEnd.Equals(DateTime.UtcNow));
+        }
     }
 }

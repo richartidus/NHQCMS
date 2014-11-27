@@ -1,0 +1,28 @@
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Globalization;
+
+namespace Nato.Cms.Models.Domain.Tests
+{
+    [TestClass]
+    public class DocumentVotingLinkTests
+    {
+        [TestMethod]
+        public void NewDocumentVotingLink_Test()
+        {
+            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1);
+            
+            Assert.IsTrue(docVoting.VotingStarted.Equals(DateTime.UtcNow));
+        }
+
+        [TestMethod]
+        public void EndVoting_Test()
+        {
+            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1);
+
+            docVoting.EndVoting();
+
+            Assert.IsTrue(docVoting.VotingEnded.Equals(DateTime.UtcNow));
+        }
+    }
+}
