@@ -161,6 +161,7 @@
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Ninject\VotingPeriodRepositoryDependancyResolver.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />

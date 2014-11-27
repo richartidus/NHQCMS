@@ -31,6 +31,7 @@ namespace Nato.Cms.Data
         public INotificationRepository NotificationRepository = default(INotificationRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
         public IVotingPeriodRepository VotingRepository = default(IVotingPeriodRepository);
+        public IDocumentVotingLinkRepository DocumentVotingLinkRepository = default(IDocumentVotingLinkRepository);
         
 
 
@@ -42,7 +43,7 @@ namespace Nato.Cms.Data
             IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
             IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
-            IAccountRepository accountRepository, INotificationRepository notificationRepository,IVotingPeriodRepository votingRepository)
+            IAccountRepository accountRepository, INotificationRepository notificationRepository,IVotingPeriodRepository votingRepository,IDocumentVotingLinkRepository docVotingLinkRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -69,6 +70,7 @@ namespace Nato.Cms.Data
             NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
             VotingRepository = votingRepository;
+            DocumentVotingLinkRepository = docVotingLinkRepository;
         }
     }
 }
