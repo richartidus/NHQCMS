@@ -1,7 +1,9 @@
 
 @{
-    ViewBag.Title = "manage";
+    ViewBag.Title = "Manage Meeting Agenda";
 }
-
-<h2>Manage Agenda for Meeting: @ViewBag.id</h2>
-
+<div class="row-fluid">
+    <h2>Manage Agenda for Meeting: @ViewBag.id</h2>
+    <br />
+    @{Html.RenderPartial("_SectionHeaders");}
+</div>
