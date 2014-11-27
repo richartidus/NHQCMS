@@ -161,6 +161,7 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />

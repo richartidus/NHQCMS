@@ -1,9 +1,9 @@
-
+@model Nato.Cms.App.Web.Models.AgendaViewModel
 @{
     ViewBag.Title = "Manage Meeting Agenda";
 }
 <div class="row-fluid">
-    <h2>Manage Agenda for Meeting: @ViewBag.id</h2>
+    <h2>Manage Agenda for Meeting: @Model.Meeting_Number</h2>
     <br />
     @{Html.RenderPartial("_SectionHeaders");}
 </div>

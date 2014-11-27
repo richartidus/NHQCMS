@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using System;
 using System.Web.Mvc;
@@ -36,9 +37,12 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Manage(int id)
         {
             var meetingForGroup = _repositoryFacade.MeetingRepository.Get(id);
-            ViewBag.id = meetingForGroup.Number;
-            return View();
+            var viewModel = new AgendaViewModel
+            {
+               Meeting_Number = meetingForGroup.Number
+            };
 
+            return View(viewModel);
         }
 	}
 }
