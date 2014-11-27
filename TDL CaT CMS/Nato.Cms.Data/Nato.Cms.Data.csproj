@@ -480,9 +480,6 @@
     <EmbeddedResource Include="Migrations\201411201150278_AddMovementOrderToMovementTable.resx">
       <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201411201150278_AddMovementOrderToMovementTable.resx">
-      <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>     
-    </EmbeddedResource>
      <EmbeddedResource Include="Migrations\201411191415007_AddSuperUserToUserTable.resx">
       <DependentUpon>201411191415007_AddSuperUserToUserTable.cs</DependentUpon>
     </EmbeddedResource>
