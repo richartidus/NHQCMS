@@ -15,6 +15,7 @@ namespace Nato.Cms.Data.Migrations
                         Rejector_Id = c.Int(nullable: false),
                         RejectorRole = c.Int(nullable: false),
                         Reason = c.String(nullable: false),
+                        Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.Account", t => t.Id)

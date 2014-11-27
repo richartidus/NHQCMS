@@ -443,6 +443,9 @@
     <Content Include="Views\User\Details.cshtml" />
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
     <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
+    <Content Include="Views\Nation\Delete.cshtml" />
+    <Content Include="Views\Classification\Delete.cshtml" />
     <Content Include="Views\Documents\PendingDocuments.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml">
@@ -452,7 +455,11 @@
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
     <Content Include="Views\Movements\Update.cshtml" />
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
+    <Content Include="Views\Community\Delete.cshtml" />
+    <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\User\PendingReject.cshtml" />
+    <Content Include="Views\ConfigurationItem\Delete.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

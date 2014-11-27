@@ -46,25 +46,6 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensure the correct view is loaded for Update
-        /// </summary>
-        [TestMethod]
-        public void UpdateActionReturnsUpdateView_Test()
-        {
-            var mockContext = new Mock<IReleasabilityRepository>();
-            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var exampleId = 1;
-
-            mockContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns(new Releasability("Test"));
-            mockFacade.ReleasabilityRepository = mockContext.Object;
-            var controller = new ReleasabilityController(mockFacade);
-            var view = controller.Update(exampleId) as ViewResult;
-
-            Assert.AreEqual("Update", view.ViewName);
-        }
-
-        /// <summary>
         /// Makes sure that the model that gets saved is the same as the one passed to the action
         /// </summary>
         [TestMethod]
