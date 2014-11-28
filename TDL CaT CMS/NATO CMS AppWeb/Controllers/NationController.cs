@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 //using Nato.Cms.App.Web.Models;
 //using Nato.Cms.Data;
 //using Nato.Cms.Data.Repositories;
@@ -10,9 +11,9 @@
 //    /// <summary>
 //    /// Controller responsible for Nation views
 //    /// </summary>
+//    [RequireSuperUser]
 //    public class NationController : StandardMvcControllerBase<INationRepository, NationViewModel, Nation, int>
 //    {
-
 //        /// <summary>
 //        /// Repository this controller will use to get community information
 //        /// </summary>
@@ -59,6 +60,11 @@
 //            return View("New", model);
 //        }
 
+        /// <summary>
+        /// convert to NationViewModel
+        /// </summary>
+        /// <param name="nation"></param>
+        /// <returns></returns>
 //        protected override NationViewModel ConvertToViewModel(Nation nation)
 //        {
 //            var model = new NationViewModel
@@ -143,5 +149,18 @@
 //            model.Communities = GetCommunitiesList(model.CommunityId);
 //            return View(model);
 //        }
+
+        //protected override ActionResult PrepareDeleteView(NationViewModel model)
+        //{
+        //    var nation = PrimaryRepository.Get(model.Id);
+        //    model.CommunityName = nation.Community.Name;
+
+        //    return View(model);
+        //}
+
+        //protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
+        //{
+        //    return RedirectToAction("Index");
+        //}
 //    }
 //}

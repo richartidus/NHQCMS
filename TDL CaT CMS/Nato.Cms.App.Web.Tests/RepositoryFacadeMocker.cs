@@ -32,6 +32,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMultiDocDocFileLink = new Mock<IMultiDocumentsDocumentFileLinkRepository>();
             var mockAccount = new Mock<IAccountRepository>();
             var mockNotification = new Mock<INotificationRepository>();
+            var mockAccountRejection = new Mock<IAccountRejectionRepository>();
 
             return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object,
                 mockClassification.Object, mockDnco.Object, mockConfig.Object,
@@ -40,8 +41,8 @@ namespace Nato.Cms.App.Web.Tests
                 mockRevisionHist.Object, mockComment.Object, mockNation.Object,
                 mockService.Object, mockNato.Object, mockCommunity.Object,
                 mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
-                mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,
-                mockAccount.Object, mockNotification.Object);
+                mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,            
+                mockAccount.Object, mockNotification.Object, mockAccountRejection.Object);
         }
     }
 }

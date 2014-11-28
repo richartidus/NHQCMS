@@ -23,12 +23,16 @@ namespace Nato.Cms.Models.Domain
         /// The document has been withdrawn from the commmunity
         /// </summary>
         Withdrawn = 3,
+        /// <summary>
+        /// document is pending acceptance by the HoD
+        /// </summary>
+        Pending = 4,
     }
 
     public enum CommentStatus : byte
     {
         Active=1,
 
-        Inactive=2,
+        Inactive=0,
     }
 }

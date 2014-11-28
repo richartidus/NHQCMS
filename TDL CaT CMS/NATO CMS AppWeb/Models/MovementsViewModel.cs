@@ -11,5 +11,11 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Movement Name")]
         [Required]
         public string MovementName { get; set; }
+
+        [DisplayName("Movement Order")]
+        [Required]
+        public int MovementOrder { get; set; }
+
+        public int[] AlternativeOrders { get; set; }
     }
 }

@@ -4,6 +4,7 @@ using System.Runtime.Remoting.Contexts;
 using Microsoft.SharePoint.Client;
 using System;
 using System.Linq;
+using System.Web.Configuration;
 
 namespace Nato.Cms.SharePoint
 {
@@ -15,7 +16,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The URL of the SharePoint site this application is installed to. Must include trailing slash.
         /// </summary>
-        public const string SHAREPOINT_URL = "https://spsrv-bn:83/";
+        public static string SHAREPOINT_URL = WebConfigurationManager.AppSettings["SharePointUrl"];
 
         /// <summary>
         /// Name of the Cookie containing the SharePoint authentication token.

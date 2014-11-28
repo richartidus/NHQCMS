@@ -74,6 +74,9 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(user => user.AspNetMembershipId)
                 .IsRequired();
+
+            Property(user => user.SuperUser)
+                .IsRequired();
         }
     }
 }

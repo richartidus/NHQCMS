@@ -1,6 +1,9 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
+using Nato.Cms.App.Web.Tests;
+using Nato.Cms.Data.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,9 +25,10 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ConvertToConfigurationItemViewModel_Test()
         {
+            var mockRepository = new Mock<IConfigurationItemEditionRepository>() { DefaultValue = DefaultValue.Mock };
 
             var domainModel = CreateConfigurationItem();
-            var converter = new ConfigurationItemModelConverter();
+            var converter = new ConfigurationItemModelConverter(mockRepository.Object);
             var viewModel = converter.ToViewModel(domainModel);
 
             Assert.AreEqual(domainModel.Id,viewModel.Id);
@@ -33,7 +37,6 @@ namespace Nato.Cms.Models.Domain.Tests
             Assert.AreEqual(domainModel.Name,viewModel.Name);
             Assert.AreEqual(domainModel.Group.Id, viewModel.GroupId);
             Assert.AreEqual(domainModel.Custodian.Name, viewModel.CustodianName);
-            Assert.AreEqual(3, viewModel.Editions.Count);          
         }
 
         /// <summary>

@@ -25,6 +25,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Whether the current entity has been archived (soft deleted)
+        /// </summary>
+        public bool Archived { get; set; }
+
+        /// <summary>
         /// Was the entity retrieved from the datastore
         /// </summary>
         /// <returns>Whether entity was instantiated from a datastore</returns>

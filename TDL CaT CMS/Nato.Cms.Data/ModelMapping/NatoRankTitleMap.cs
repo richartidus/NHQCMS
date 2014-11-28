@@ -18,7 +18,7 @@ namespace Nato.Cms.Data.ModelMapping
             this.Property(natoRankTitle => natoRankTitle.Name)
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
-                .HasMaxLength(5);
+                .HasMaxLength(NatoRankTitle.NAME_MAX_LENGTH);
         }
     }
 }

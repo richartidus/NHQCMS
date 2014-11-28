@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Helpers
             var urlHelper = new UrlHelper(HttpContext.Current.Request.RequestContext);
             var absoluteUrl = urlHelper.Action("Open", "Notification", new { id = notification.Id }, "https");
 
-            var email = EmailHelper.NewMailMessageFromSystem(notification.User.Email);
+            var email = EmailHelper.NewMailMessageFromSystem(notification.User.Email, notification.User.AdditionalEmail);
             email.Subject = "New CMS Notification";
             email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine

@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
@@ -32,6 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the configuration item to manage editions for</param>
         /// <returns>View</returns>
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -40,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var configurationItem = _repositoryFacade.ConfigItemRepository.Get(id);
 
-                var converter = new ConfigurationItemModelConverter();
+                var converter = new ConfigurationItemModelConverter(_repositoryFacade.ConfigurationItemEditionRepository);
                 var viewModel = converter.ToViewModel(configurationItem);
                 view = View("Index", viewModel);
             }
@@ -58,6 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>view for creating new edition</returns>
         /// <param name="id">Id of the configuration item</param>
         [HttpGet]
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
         public ActionResult New(int id)
         {
             ActionResult view;
@@ -79,6 +82,27 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// Overrides the base Update method so attributes can be used.
+        /// </summary>
+        /// <param name="id">ID of the configuration item edition to update.</param>
+        /// <returns>View to update the configuration item edition.</returns>
+        [RequireUserInGroupWithRoleFromConfigurationItemEdition("id", Account.Roles.Manager)]
+        public override ActionResult Update(int id)
+        {
+            return base.Update(id);
+        }
+
+        /// <summary>
+        /// Overrides the base Update method so attributes can be used.
+        /// </summary>
+        /// <param name="model">Model to update the configuration item edition with.</param>
+        /// <returns>View model with the outcome of the update.</returns>
+        [RequireUserInGroupWithRoleFromConfigurationItemEdition("id", Account.Roles.Manager)]
+        public override ActionResult Update(ConfigurationItemEditionViewModel model)
+        {
+            return base.Update(model);
+        }
 
         /// <summary>
         /// Converts the domain model to the view model
@@ -142,6 +166,26 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ActionResult PrepareUpdateView(ConfigurationItemEditionViewModel model)
         {
             return View("Update", model);         
+        }
+
+        /// <summary>
+        /// Prepares the Delete view.
+        /// </summary>
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareDeleteView(ConfigurationItemEditionViewModel model)
+        {
+            return View(model);
+        }
+
+        /// <summary>
+        /// Actions to perform on a successful Delete action.
+        /// </summary>
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ConfigurationItemEditionViewModel model)
+        {
+            return RedirectToAction("Index", new { id = model.ConfigurationItemId });
         }
     }
 }

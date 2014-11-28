@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests
         private void PrepareSampleNationRepository()
         {
             var mockNationRepo = new Mock<INationRepository>();
-            mockNationRepo.Setup(r => r.Get())
+            mockNationRepo.Setup(r => r.Get(false))
                 .Returns
                 (
                     new List<Nation>()
@@ -173,11 +173,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var controller = new ConfigurationItemController(mockRepositoryFacade);
             var view = controller.Index(m_SampleGroup.Id) as ViewResult;
-            var model = view.Model as IEnumerable<ConfigurationItemViewModel>;
 
             Assert.AreEqual(m_SampleGroup.Id, (int)controller.ViewBag.GroupId);
             Assert.AreEqual(m_SampleGroup.Name, (string)controller.ViewBag.GroupName);
-            Assert.AreEqual(3, model.Count());
         }
 
         /// <summary>

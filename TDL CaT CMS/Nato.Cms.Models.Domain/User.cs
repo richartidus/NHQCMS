@@ -131,6 +131,11 @@ namespace Nato.Cms.Models.Domain
         private string m_Country = string.Empty;
 
         /// <summary>
+        /// Member variable for <see cref="SuperUser"/> property
+        /// </summary>
+        private bool m_SuperUser = false;
+
+        /// <summary>
         /// Member variable for <see cref="CreationToken"/> property
         /// </summary>
         private string m_CreationToken = string.Empty;
@@ -347,11 +352,11 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
-                whitespaceRegex.Replace(value, "");
-
                 if (!string.IsNullOrEmpty(value))
                 {
+                    var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
+                    whitespaceRegex.Replace(value, "");
+
                     var regex = new Regex(VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
@@ -557,6 +562,15 @@ namespace Nato.Cms.Models.Domain
 
                 m_Country = value;
             }
+        }
+
+        /// <summary>
+        /// Whether the user has Super User privileges or not.
+        /// </summary>
+        public bool SuperUser
+        {
+            get { return m_SuperUser;  }
+            set { m_SuperUser = value; }
         }
 
         /// <summary>

@@ -14,6 +14,15 @@
     </div>
 }
 
+@if (TempData["RejectionSuccess"] != null)
+{
+    <div class="row-fluid">
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-check"></span> User has been rejected.
+        </div>
+    </div>
+}
+
 @if (!Model.PendingHoDApprovals.Any() && !Model.PendingManagerApprovals.Any())
 {
     <div class="row-fluid">
@@ -41,7 +50,7 @@ else
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <div class="pull-left" style="font-size: 24px;">@account.User.FirstName @account.User.LastName</div>
-                            <div class="pull-right"><!--<button name="Action" value="Reject" class="btn btn-danger"><span class="glyphicon glyphicon-remove"></span> Reject</button>--> <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Approve</button></div>
+                            <div class="pull-right"><a href="@Url.Action("PendingReject", new { id = @account.Id })" class="btn btn-danger"><span class="glyphicon glyphicon-remove"></span> Reject</a> <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Approve</button></div>
                             <div class="clearfix"></div>
                         </div>
 
@@ -97,7 +106,7 @@ else
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <div class="pull-left" style="font-size: 24px;">@account.User.FirstName @account.User.LastName</div>
-                            <div class="pull-right"><!--<button name="Action" value="Reject" class="btn btn-danger"><span class="glyphicon glyphicon-remove"></span> Reject</button>--> <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Approve</button></div>
+                            <div class="pull-right"><a href="@Url.Action("PendingReject", new { id = @account.Id })" class="btn btn-danger"><span class="glyphicon glyphicon-remove"></span> Reject</a> <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Approve</button></div>
                             <div class="clearfix"></div>
                         </div>
 

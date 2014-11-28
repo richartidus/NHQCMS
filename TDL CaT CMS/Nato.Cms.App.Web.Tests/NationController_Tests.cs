@@ -57,7 +57,7 @@
 //        private void PrepareSampleCommunityRepository()
 //        {
 //            var mockCommunityRepo = new Mock<ICommunityRepository>();
-//            mockCommunityRepo.Setup(m => m.Get()).Returns
+            //mockCommunityRepo.Setup(m => m.Get()).Returns
 //                (
 //                    new List<Community>()
 //                    {
@@ -139,7 +139,7 @@
 
 //            var nato = new Community("NATO");
 
-//            mockNationRepo.Setup(m => m.Get()).Returns
+            //mockNationRepo.Setup(m => m.Get()).Returns
 //                (
 //                    new List<Nation>()
 //                    {
