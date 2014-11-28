@@ -1,4 +1,4 @@
-using Nato.Cms.App.Web.Filters;
+//using Nato.Cms.App.Web.Filters;
 //using Nato.Cms.App.Web.Models;
 //using Nato.Cms.Data;
 //using Nato.Cms.Data.Repositories;
@@ -60,11 +60,11 @@ using Nato.Cms.App.Web.Filters;
 //            return View("New", model);
 //        }
 
-        /// <summary>
-        /// convert to NationViewModel
-        /// </summary>
-        /// <param name="nation"></param>
-        /// <returns></returns>
+//         ///<summary>
+//         ///convert to NationViewModel
+//         ///</summary>
+//         ///<param name="nation"></param>
+//         ///<returns></returns>
 //        protected override NationViewModel ConvertToViewModel(Nation nation)
 //        {
 //            var model = new NationViewModel
@@ -150,17 +150,17 @@ using Nato.Cms.App.Web.Filters;
 //            return View(model);
 //        }
 
-        //protected override ActionResult PrepareDeleteView(NationViewModel model)
-        //{
-        //    var nation = PrimaryRepository.Get(model.Id);
-        //    model.CommunityName = nation.Community.Name;
+//        protected override ActionResult PrepareDeleteView(NationViewModel model)
+//        {
+//            var nation = PrimaryRepository.Get(model.Id);
+//            model.CommunityName = nation.Community.Name;
 
-        //    return View(model);
-        //}
+//            return View(model);
+//        }
 
-        //protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
-        //{
-        //    return RedirectToAction("Index");
-        //}
+//        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
+//        {
+//            return RedirectToAction("Index");
+//        }
 //    }
 //}

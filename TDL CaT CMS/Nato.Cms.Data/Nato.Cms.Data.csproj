@@ -252,6 +252,10 @@
     <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411281730530_IntroduceNationHeirarchy.cs" />
+    <Compile Include="Migrations\201411281730530_IntroduceNationHeirarchy.Designer.cs">
+      <DependentUpon>201411281730530_IntroduceNationHeirarchy.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -504,6 +508,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
       <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411281730530_IntroduceNationHeirarchy.resx">
+      <DependentUpon>201411281730530_IntroduceNationHeirarchy.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
