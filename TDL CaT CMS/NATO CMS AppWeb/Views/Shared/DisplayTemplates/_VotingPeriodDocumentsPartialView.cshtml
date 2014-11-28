@@ -1,0 +1,31 @@
+@using Nato.Cms.App.Web.Models
+
+@model IEnumerable<VotingPeriodDocumentsViewModel>
+
+@foreach (var model in Model)
+{
+
+    Html.RenderPartial("DisplayTemplates/_VotingPeriodDetailsPartialView", new List<VotingPeriodViewModel>{model.VotingPeriod});
+
+
+    <table class="table">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.First().documents.First().Document.DLCPNumber)</th>
+            <th>@Html.DisplayNameFor(m => m.First().documents.First().Document.Name)</th>
+            <th>@Html.DisplayNameFor(m=>m.First().documents.First().Document.RevisionNumber)</th>
+            <th>@Html.DisplayNameFor(m => m.First().documents.First().VotingStarted)</th>
+            <th>@Html.DisplayNameFor(m => m.First().documents.First().VotingEnded)</th>
+        </tr>
+        @foreach (var docLink in model.documents)
+        {
+            <tr>
+                <td>@Html.DisplayFor(m=>docLink.Document.DLCPNumber)</td>
+                <td>@Html.DisplayFor(m => docLink.Document.Name)</td>
+                <td>@Html.DisplayFor(m=>docLink.Document.RevisionNumber)</td>
+                <td>@Html.DisplayFor(m => docLink.VotingStarted)</td>
+                <td>@Html.DisplayFor(m=>docLink.VotingEnded)</td>
+            </tr>
+        }
+    </table>
+
+}

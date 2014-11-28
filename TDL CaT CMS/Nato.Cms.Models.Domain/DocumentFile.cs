@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -13,6 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Name of the file
         /// </summary>
+        [DisplayName("Document Name")]
         public string Name { get; set; }
         
         /// <summary>
@@ -49,6 +51,7 @@ namespace Nato.Cms.Models.Domain
 
         public int ConfigItemId { get; private set; }
 
+        [DisplayName("DLCP Number")]
         public int DLCPNumber { get; private set; }
 
         /// <summary>

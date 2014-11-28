@@ -35,20 +35,48 @@ namespace Nato.Cms.App.Web.Controllers
             VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
             {
                 GroupName = group.Name,
-                Meetings = _repositoryFacade.MeetingRepository.Get(group).ToList(),
+                Meetings = _repositoryFacade.MeetingRepository.Get(group).OrderByDescending(m=>m.Id).ToList(),
             };
 
             return View(model);
         }
 
+        public ActionResult VotingPeriodDocumentsIndex(int groupId)
+        {
+            Group group = _repositoryFacade.GroupRepository.Get(groupId);
+
+            VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
+            {
+                GroupName = group.Name,
+                Meetings = _repositoryFacade.MeetingRepository.Get(group).OrderByDescending(m => m.Id).ToList(),
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
         public PartialViewResult VotingPeriodByMeeting(int meetingId)
         {
-            List<VotingPeriodViewModel> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meetingId)).Select(ConvertToViewModel).ToList();
+            List<VotingPeriodViewModel> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meetingId)).Select(ConvertToVotingPeriodViewModel).ToList();
 
             return PartialView("DisplayTemplates/_VotingPeriodDetailsPartialView", votingPeriods);
         }
 
-        private VotingPeriodViewModel ConvertToViewModel(VotingPeriod votePeriod)
+        [HttpPost]
+        public PartialViewResult DocumentsByVotingPeriodByMeeting(int meetingId)
+        {
+            List<VotingPeriod> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meetingId)).ToList();
+            List<VotingPeriodDocumentsViewModel> periodDocuments = new List<VotingPeriodDocumentsViewModel>();
+            foreach (VotingPeriod period in votingPeriods)
+            {
+                List<DocumentVotingLink> documents = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(d=>d.VotingPeriodId.Equals(period.Id)).ToList();
+                periodDocuments.Add(new VotingPeriodDocumentsViewModel { documents = documents, VotingPeriod = ConvertToVotingPeriodViewModel(period) });
+            }
+
+            return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
+        }
+
+        private VotingPeriodViewModel ConvertToVotingPeriodViewModel(VotingPeriod votePeriod)
         {
 
             VotingPeriodViewModel model = new VotingPeriodViewModel

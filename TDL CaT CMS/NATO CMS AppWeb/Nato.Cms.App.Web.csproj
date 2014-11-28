@@ -165,6 +165,7 @@
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\VotingIndexViewModel.cs" />
+    <Compile Include="Models\VotingPeriodDocumentsViewModel.cs" />
     <Compile Include="Models\VotingPeriodIndexViewModel.cs" />
     <Compile Include="Models\VotingPeriodViewModel.cs" />
     <Compile Include="Ninject\DocumentVotingLinkRepositoryDependancyResolver.cs" />
@@ -462,6 +463,8 @@
     <Content Include="Views\Voting\Index.cshtml" />
     <Content Include="Views\Voting\VotingPeriodsIndex.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
+    <Content Include="Views\Voting\VotingPeriodDocumentsIndex.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
