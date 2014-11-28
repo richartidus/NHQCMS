@@ -20,7 +20,7 @@
         {
             <tr>
                 <td>@Html.DisplayFor(m=>docLink.Document.DLCPNumber)</td>
-                <td>@Html.DisplayFor(m => docLink.Document.Name)</td>
+                <td>@Html.ActionLink(docLink.Document.Name, "Document", "Documents", new {docId = docLink.DocumentId })</td>
                 <td>@Html.DisplayFor(m=>docLink.Document.RevisionNumber)</td>
                 <td>@Html.DisplayFor(m => docLink.VotingStarted)</td>
                 <td>@Html.DisplayFor(m=>docLink.VotingEnded)</td>

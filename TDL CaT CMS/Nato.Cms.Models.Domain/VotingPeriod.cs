@@ -1,12 +1,14 @@
 using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
     public class VotingPeriod :DataStoreEntityBase<VotingPeriod, int>
     {
+        [DisplayName("Period Start")]
         public DateTime PeriodStart { get; private set; }
-
+        [DisplayName("Period End")]
         public DateTime PeriodEnd { get; private set; }
 
         public bool Active { get; private set; }
@@ -21,16 +23,23 @@ namespace Nato.Cms.Models.Domain
             PeriodStart = start;
             PeriodEnd = end;
             MeetingId = meetingId;
+            Active = false;
         }
 
         public void CloseVotingPeriod()
         {
             PeriodEnd = DateTime.UtcNow;
+            Active = false;
         }
 
         public void ChangePeriodStart(DateTime newDate)
         {
             PeriodStart = newDate;
+        }
+
+        public void ActivatePeriod()
+        {
+            Active = true;
         }
 
         public virtual Meeting Meeting { get; set; }

@@ -2,19 +2,34 @@
 
 @model IEnumerable<VotingPeriodViewModel>
 
+<div class="row-fluid">
+    <button id="newVote">New Voting Period</button>
+</div>
+
 <table class="table">
     <tr>
-        <th>@Html.DisplayNameFor(model=>model.First().StartDate)</th>
+        <th>@Html.DisplayNameFor(model => model.First().StartDate)</th>
         <th>@Html.DisplayNameFor(model => model.First().EndDate)</th>
         <th>@Html.DisplayNameFor(model => model.First().Status)</th>
+        <th></th>
     </tr>
 
     @foreach (var model in Model)
     {
         <tr>
-            <td>@Html.DisplayFor(m=>model.StartDate)</td>
-            <td>@Html.DisplayFor(m=>model.EndDate)</td>
-            <td>@Html.DisplayFor(m=>model.Status)</td>
+            <td>@Html.DisplayFor(m => model.StartDate)</td>
+            <td>@Html.DisplayFor(m => model.EndDate)</td>
+            <td>@Html.DisplayFor(m => model.Status)</td>
+            <td>@Html.ActionLink("Edit Voting Period","")</td>
         </tr>
     }
 </table>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#newVote').click(function () {
+            var groupId = window.location.search.split('=')[1];
+            window.location.href = "/Voting/NewVotingPeriod?groupId=" + groupId;
+        });
+    });
+</script>

@@ -63,6 +63,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Revision number of the document
         /// </summary>
+        [DisplayName("Revison Number")]
         public int RevisionNumber { get; set; }
 
         [ForeignKey("Meeting")]

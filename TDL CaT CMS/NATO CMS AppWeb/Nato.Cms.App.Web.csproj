@@ -465,6 +465,7 @@
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
     <Content Include="Views\Voting\VotingPeriodDocumentsIndex.cshtml" />
+    <Content Include="Views\Voting\NewVotingPeriod.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

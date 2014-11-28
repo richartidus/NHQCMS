@@ -1,11 +1,28 @@
+using Nato.Cms.Models.Domain;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
 {
     public class VotingPeriodViewModel
     {
+        [DisplayName("Period Start")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        [Required]
         public DateTime StartDate { get; set; }
+
+        [DisplayName("Period End")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        [Required]
         public DateTime EndDate { get; set; }
+
         public string Status { get; set; }
+
+        public List<MeetingViewModel> Meetings { get; set; }
+
+        [Required]
+        public int MeetingId { get; set; }
     }
 }
