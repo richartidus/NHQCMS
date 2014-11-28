@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests
         private void PrepareSampleCommunityRepository()
         {
             var mockCommunityRepo = new Mock<ICommunityRepository>();
-            mockCommunityRepo.Setup(m => m.Get()).Returns
+            mockCommunityRepo.Setup(m => m.Get(false)).Returns
                 (
                     new List<Community>()
                     {
@@ -140,7 +140,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var nato = new Community("NATO");
 
-            mockNationRepo.Setup(m => m.Get()).Returns
+            mockNationRepo.Setup(m => m.Get(false)).Returns
                 (
                     new List<Nation>()
                     {

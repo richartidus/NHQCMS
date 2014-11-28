@@ -82,12 +82,13 @@ namespace Nato.Cms.Data
 
 
         /// <summary>
-        /// Returns all entities of type from the database
+        /// Returns all entities of type from the database.
         /// </summary>
-        /// <returns></returns>
-        public virtual IEnumerable<TEntity> Get()
+        /// <param name="includeArchive">Whether results should include archived entities.</param>
+        /// <returns>IEnumerable of entities.</returns>
+        public virtual IEnumerable<TEntity> Get(bool includeArchive = false)
         {
-            return Entities.ToList();
+            return Entities.Where(entity => entity.Archived == includeArchive).ToList();
         }
 
         /// <summary>
@@ -128,6 +129,26 @@ namespace Nato.Cms.Data
             else
             {
                 Entities.Remove(entity);
+                m_DbContext.SaveChanges();
+            }
+        }
+
+        public void Archive(TId id)
+        {
+            var entity = Entities.Find(id);
+
+            if (entity == default(TEntity))
+            {
+                var errorMessage = string.Format("Entity of type {0} with id of {1} not found", typeof(TEntity), id);
+                throw new EntityNotFoundException(errorMessage);
+            }
+            else
+            {
+                entity.Archived = true;
+
+                var entry = m_DbContext.Entry(entity);
+                entry.State = EntityState.Modified;
+
                 m_DbContext.SaveChanges();
             }
         }

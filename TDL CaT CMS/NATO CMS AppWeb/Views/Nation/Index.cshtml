@@ -1,4 +1,4 @@
-@model System.Collections.Generic.IEnumerable<Nato.Cms.App.Web.Models.NationViewModel>
+@model IEnumerable<Nato.Cms.App.Web.Models.NationViewModel>
 
 @{
     ViewBag.Title = "Nation Management";
@@ -6,33 +6,26 @@
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    @Html.ActionLink("New...", "new")
+    <p>@Html.ActionLink("New...", "New")</p>
 
-    <table class="table">
+    <table class="table table-hover table-middle">
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Abbreviation)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ShortAbbreviation)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CommunityName)
-            </th>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Abbreviation)</th>
+            <th>@Html.DisplayNameFor(model => model.ShortAbbreviation)</th>
+            <th>@Html.DisplayNameFor(model => model.CommunityName)</th>
+            <th></th>
         </tr>
 
-        @foreach (var nation in Model)
+        @foreach (var item in Model)
         {
             <tr>
-                <td>@Html.ActionLink(nation.Name, "Update", "Nation", new { nation.Id }, null)</td>
-                <td>@Html.DisplayFor(modelItem => nation.Abbreviation)</td>
-                <td>@Html.DisplayFor(modelItem => nation.ShortAbbreviation)</td>
-                <td>@Html.DisplayFor(modelItem => nation.CommunityName)</td>
+                <td>@Html.ActionLink(item.Name, "Update", "Nation", new { item.Id }, null)</td>
+                <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
+                <td>@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
+                <td>@Html.DisplayFor(modelItem => item.CommunityName)</td>
+                <td class="text-right">@Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
             </tr>
         }
-
     </table>
 </div>

@@ -15,7 +15,6 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class NationController : StandardMvcControllerBase<INationRepository, NationViewModel, Nation, int>
     {
-
         /// <summary>
         /// Repository this controller will use to get community information
         /// </summary>
@@ -149,6 +148,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
+        }
+
+        protected override ActionResult PrepareDeleteView(NationViewModel model)
+        {
+            var nation = PrimaryRepository.Get(model.Id);
+            model.CommunityName = nation.Community.Name;
+
+            return View(model);
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
+        {
+            return RedirectToAction("Index");
         }
     }
 }

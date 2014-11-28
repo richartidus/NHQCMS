@@ -122,31 +122,6 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.AreEqual(actionResult.Model, viewModel);
             Assert.AreEqual(0, m_CiEditionRepositorySaveCallCount);
-
-
-        }
-
-        /// <summary>
-        /// Ensure that index action returns a view with appropriate data
-        /// </summary>
-        [TestMethod]
-        public void IndexAction_Test()
-        {
-            var tdlCaT = new Group(1, "TDL CaT");
-            m_SampleConfigurationItem.SetGroup(tdlCaT);
-            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition One"));
-            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Two"));
-            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Three"));
-            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Four"));
-            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Five"));
-            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Six"));
-            m_SampleConfigurationItem.AddEdition(new ConfigurationItemEdition("Edition Seven"));
-
-            var controller = new ConfigurationItemEditionController(MockRepositoryFacade);
-            var view = controller.Index(1) as ViewResult;
-            var model = view.Model as ConfigurationItemViewModel;
-
-            Assert.AreEqual(7, model.Editions.Count());
         }
 
         /// <summary>
@@ -155,7 +130,6 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdatingCiEditionNotExistRequest()
         {
-
             var mockCiEditionRepo = new Mock<IConfigurationItemEditionRepository>();
             mockCiEditionRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
             MockRepositoryFacade.ConfigurationItemEditionRepository = mockCiEditionRepo.Object;
