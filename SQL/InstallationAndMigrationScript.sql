@@ -254,7 +254,7 @@ DECLARE @IgnoreList TABLE (Id int)
 DECLARE @badMeetings TABLE (id int)
 DECLARE @TempMovementHistory TABLE (SectionId int,MovementDate datetime,DocId int,RevisionId int,MeetingId int)
 DECLARE @CommentSheet TABLE (Id int)
-DECLARE @TempVotingPeriod TABLE (StartDate datetime, EndDate datetime,MeetingId int)
+DECLARE @TempVotingPeriod TABLE (StartDate datetime, EndDate datetime,MeetingId int,docId int,periodId int)
 DECLARE @MeetingId int
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
@@ -2870,14 +2870,16 @@ BEGIN
 	DECLARE @BeginDate datetime
 	DECLARE @EndDate datetime
 	DECLARE @MaxMeeting int
-	set @MaxMeeting = (SELECT TOP 1 MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting] ORDER BY MeetingID DESC)
+	DECLARE @PeriodID int
+	SET @MaxMeeting = (SELECT TOP 1 MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting] ORDER BY MeetingID DESC)
+	SET	@PeriodID = 1
 	WHILE (@MeetingId < @MaxMeeting)
 	BEGIN
 		SET @BeginDate=(SELECT m.EndDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = (@MeetingId))
 		SET @EndDate=(SELECT m.StartDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = @MeetingId+1)
 
-		INSERT INTO @TempVotingPeriod ("StartDate","EndDate","MeetingId")
-		SELECT vp.StartDate, vp.EndDate, (@MeetingId+1)
+		INSERT INTO @TempVotingPeriod ("StartDate","EndDate","MeetingId","docId","periodId")
+		SELECT vp.StartDate, vp.EndDate, (@MeetingId+1),(SELECT rh.ThisDocumentId FROM [cms].[dbo].[RevisionHistory] rh WHERE rh.Revision=r.RevisionNumber AND rh.OriginalDocumentId=r.DLCPID),@PeriodID
 		FROM [DLWGCMDB].[dbo].[VotingPeriod] vp
 		JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
 		ON vp.DLCPRevisionID = r.DLCPRevisionID
@@ -2885,17 +2887,21 @@ BEGIN
 		AND vp.EndDate <= @EndDate
 		AND vp.DLCPVotingPeriodID IN (SELECT ov.VotingPeriodID FROM [DLWGVoting].[dbo].[OnlineVoting] ov)
 
-		IF EXISTS (SELECT * FROM @TempMeeting)
+		IF EXISTS (SELECT * FROM @TempVotingPeriod)
 		BEGIN
-			INSERT INTO [cms].[dbo].[VotingPeriod] ("PeriodStart","PeriodEnd","MeetingId","Active")
-			SELECT @BeginDate,@EndDate,@MeetingId,0
+			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
+			INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active")
+			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId,0
+			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
 
 			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("DocumentId","VotingPeriodId","VotingStarted","VotingEnded")
-			SELECT * 
-			FROM @TempVotingPeriod
+			SELECT tvp.docId,tvp.periodId,tvp.StartDate,tvp.EndDate
+			FROM @TempVotingPeriod tvp
+			WHERE tvp.docId IS NOT NULL
 		END
-
+		
 		SET @MeetingId = @MeetingId + 1
+		SET @PeriodID = @PeriodID + 1
 		DELETE FROM @TempVotingPeriod
 	END
 END
