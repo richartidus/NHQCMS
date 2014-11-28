@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Responsible for representing a Nation within the Domain model 
     /// </summary>
-    public class Nation:ParticipatingEntity<Nation>
+    public class Nation:ParticipatingEntity
     {
         /// <summary>
         /// Length of standard abbreviation
@@ -87,7 +87,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor for Nation
         /// </summary>
         /// <param name="name">Name of Nation</param>
-        public Nation(string name,int id =default(int)):base(id,name,ABBREVIATION_LENGTH,PartcipatingEntityType.Nation)
+        public Nation(string name,int id =default(int)):base(id,name,ABBREVIATION_LENGTH,ParticipatingEntityType.Nation)
         {
             Name = name;
         }

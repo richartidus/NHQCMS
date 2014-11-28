@@ -244,6 +244,7 @@
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\MultiDocumentsDocumentFileLinkMap.cs" />
     <Compile Include="ModelMapping\MultiLinkDocumentsMap.cs" />
+    <Compile Include="ModelMapping\ParticipatingEntityMap.cs" />
     <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
@@ -286,6 +287,7 @@
     <Compile Include="Repositories\IMultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
+    <Compile Include="Repositories\IParticipatingEntityRepository.cs" />
     <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
     <Compile Include="Repositories\IAccountRepository.cs" />
     <Compile Include="Repositories\INotificationRepository.cs" />

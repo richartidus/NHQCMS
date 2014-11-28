@@ -10,8 +10,18 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Participating Entities are either Nations or agencies that particpate in the system
     /// </summary>
-    public abstract class ParticipatingEntity<TParticipatingEntity> : DataStoreEntityBase<TParticipatingEntity, int> where TParticipatingEntity : DataStoreEntityBase<TParticipatingEntity, int>
+    public abstract class ParticipatingEntity : DataStoreEntityBase<ParticipatingEntity, int>
     {
+          /// <summary>
+        /// Regualar expression that validates Nations abbreviations   
+        /// </summary>
+        public const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z]+$";
+
+        /// <summary>
+        /// Regular expression to validate Nation name
+        /// </summary>
+        public const string VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
+              
         /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
@@ -103,14 +113,14 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Type of particpating entity
         /// </summary>
-        public PartcipatingEntityType Type { get; set; }
+        public ParticipatingEntityType Type { get; set; }
 
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="abbreviation"></param>
-        protected ParticipatingEntity(int id, string name, ushort abbreviationLength, PartcipatingEntityType type)
+        protected ParticipatingEntity(int id, string name, ushort abbreviationLength, ParticipatingEntityType type)
             : base(id)
         {
             m_Abbreviation_Length = abbreviationLength;
@@ -126,23 +136,10 @@ namespace Nato.Cms.Models.Domain
         }
     }
 
-    public static class ParticipatingEntity
-    {
-        /// <summary>
-        /// Regualar expression that validates Nations abbreviations   
-        /// </summary>
-        public const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z]+$";
-
-        /// <summary>
-        /// Regular expression to validate Nation name
-        /// </summary>
-        public const string VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
-    }
-
     /// <summary>
     /// Type of participating entity
     /// </summary>
-    public enum PartcipatingEntityType : byte 
+    public enum ParticipatingEntityType : byte 
     {
         Nation= 0,
         NatoEntity= 1,
