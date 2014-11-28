@@ -122,6 +122,15 @@ namespace Nato.Cms.Models.Domain
             return Success;
         }
 
+        /// <summary>
+        /// checkin document changes
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <param name="description"></param>
+        /// <param name="email"></param>
+        /// <param name="cookie"></param>
+        /// <returns></returns>
         public static string CheckInDocumentChangesWithDescription(string groupName, string fileName, string description,string email,Cookie cookie)
         {
             string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
@@ -140,6 +149,28 @@ namespace Nato.Cms.Models.Domain
             {
                 return "Could Not Delete File";
             }
+
+            return Success;
+        }
+
+        public static string PublishDocumentAsPdf(DocumentFile inDoc,FileType pdf,FileType existing,Cookie cookie,out DocumentFile doc)
+        {
+            doc = inDoc;
+            string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+            string file = doc.Name;
+            string result=CheckoutDocument(doc.Meeting.Group.Name,doc.Name,false,cookie,out file);
+            if (!result.Equals(Success))
+                return result;
+
+            if (!DocumentFileGenerator.ConvertToPdf(location, doc))
+                return "could not convert file";
+
+            doc.Status = FileStatus.Accepted;
+            doc.SetFileType(pdf.Id);
+            doc.Name = doc.Name.Replace(existing.FileExtension, pdf.FileExtension);
+
+            if (!SharePointFileHandler.CreateNewFile(doc.Name, doc.Meeting.Group.Name, location, cookie))
+                return "Uploading File to SharePoint failed";
 
             return Success;
         }

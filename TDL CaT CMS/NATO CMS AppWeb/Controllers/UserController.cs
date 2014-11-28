@@ -898,5 +898,15 @@ namespace Nato.Cms.App.Web.Controllers
 
             return userAccountCount >= ONE_ACCOUNT;
         }
+
+        protected override ActionResult PrepareDeleteView(UserViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserViewModel model)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

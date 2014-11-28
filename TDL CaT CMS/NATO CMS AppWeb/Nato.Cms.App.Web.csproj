@@ -168,6 +168,8 @@
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
+    <Compile Include="Models\PendingDocumentsViewModel.cs" />
+    <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
@@ -447,11 +449,22 @@
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
     <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
+    <Content Include="Views\Nation\Delete.cshtml" />
+    <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Documents\PendingDocuments.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml">
+      <SubType>Code</SubType>
+    </Content>
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
     <Content Include="Views\Movements\Update.cshtml" />
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
+    <Content Include="Views\Community\Delete.cshtml" />
+    <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\User\PendingReject.cshtml" />
+    <Content Include="Views\ConfigurationItem\Delete.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -132,6 +132,68 @@ namespace Nato.Cms.App.Web.Controllers
             return returnView;
         }
 
+        protected abstract ActionResult PrepareDeleteView(TViewModel model);
+        protected abstract RedirectToRouteResult PrepareDeleteActionSuccessRedirect(TViewModel model);
+
+        [HttpGet]
+        public virtual ActionResult Delete(TId id)
+        {
+            var view = default(ActionResult);
+            var model = default(TViewModel);
+
+            try
+            {
+                var entity = PrimaryRepository.Get(id);
+                model = ConvertToViewModel(entity);
+
+                view = PrepareDeleteView(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                view = PrepareDeleteView(model);
+            }
+
+            return view;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public virtual ActionResult Delete(TViewModel model)
+        {
+            var view = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var entity = ConvertToDomainModel(model);
+                    PrimaryRepository.Archive(entity.Id);
+
+                    view = PrepareDeleteActionSuccessRedirect(model);
+                }
+                catch (EntityNotFoundException)
+                {
+                    view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    view = PrepareDeleteView(model);
+                }
+            }
+            else
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            return view;
+        }
+
         /// <summary>
         /// Prepares the redirect following successful update of an entity
         /// </summary>

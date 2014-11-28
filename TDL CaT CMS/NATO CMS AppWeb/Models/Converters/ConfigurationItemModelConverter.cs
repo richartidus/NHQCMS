@@ -17,6 +17,13 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         private ConfigurationItemEditionModelConverter m_configurationItemEditionConverter = new ConfigurationItemEditionModelConverter();
 
+        private IConfigurationItemEditionRepository m_configurationItemEditionRepository;
+
+        public ConfigurationItemModelConverter(IConfigurationItemEditionRepository configurationItemEditionRepository)
+        {
+            m_configurationItemEditionRepository = configurationItemEditionRepository;
+        }
+
         /// <summary>
         /// Converts from the domain model to the view model
         /// </summary>
@@ -34,7 +41,9 @@ namespace Nato.Cms.App.Web.Models.Converters
                  CustodianName = domainModel.Custodian.Name
              };
 
-             foreach (var edition in domainModel.Editions)
+             var configurationItemEditions = m_configurationItemEditionRepository.Get().Where(cie => cie.ConfigurationItemId == domainModel.Id);
+
+             foreach (var edition in configurationItemEditions)
                  viewModel.Editions.Add(m_configurationItemEditionConverter.ToViewModel(edition));
 
              return viewModel;     

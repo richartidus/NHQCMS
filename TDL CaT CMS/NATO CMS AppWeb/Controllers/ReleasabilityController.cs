@@ -1,6 +1,7 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
@@ -14,15 +15,18 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Releasability actions
     /// </summary>
     [RequireSuperUser]
-    public class ReleasabilityController : Controller
+    public class ReleasabilityController : StandardMvcControllerBase<IReleasabilityRepository, ReleasabilityViewModel, Releasability, int>
     {
+        /// <summary>
+        /// Repository facade to use for data access.
+        /// </summary>
         private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
-        /// Create the controller with the passed repositories
+        /// Create the controller with the passed repository facade.
         /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public ReleasabilityController(RepositoryFacade repositoryFacade)
+        /// <param name="repositoryFacade">The RepositoryFacade to use for data access.</param>
+        public ReleasabilityController(RepositoryFacade repositoryFacade) : base(repositoryFacade.ReleasabilityRepository)
         {
             _repositoryFacade = repositoryFacade;
         }
@@ -33,7 +37,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing the Index page.</returns>
         public ActionResult Index()
         {
-            return View("Index", _repositoryFacade.ReleasabilityRepository.Get());
+            var releasabilities = _repositoryFacade.ReleasabilityRepository.Get()
+                .Select(releasability => new ReleasabilityViewModel
+                {
+                    Id = releasability.Id,
+                    Name = releasability.Name
+                })
+                .OrderBy(releasability => releasability.Name);
+
+            return View("Index", releasabilities);
         }
 
         /// <summary>
@@ -48,6 +60,180 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.NationsList = NationsToCheckableList(_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name).ToList());
 
             return View("New", viewModel);
+        }
+
+        /// <summary>
+        /// Updates the Releasability within the database
+        /// </summary>
+        /// <param name="model">View model the form will bind to</param>
+        /// <returns>Redirect to index on success, view with errors otherwise</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult Update(ReleasabilityViewModel model)
+        {
+            ActionResult returnView = View(model);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var releasability = _repositoryFacade.ReleasabilityRepository.Get(model.Id);
+                    ClearExistingCommunitiesAndNations(releasability);
+
+                    //Set new name & communites and nations
+                    releasability.Name = model.Name;
+
+                    foreach (var community in model.CommunitiesList)
+                    {
+                        if (community.Checked)
+                        {
+                            var communityObject = _repositoryFacade.CommunityRepository.Get(community.Id);
+                            releasability.Communities.Add(communityObject);
+                        }
+                    }
+
+                    foreach (var nation in model.NationsList)
+                    {
+                        if (nation.Checked)
+                        {
+                            var nationObject = _repositoryFacade.NationRepository.Get(nation.Id);
+                            releasability.Nations.Add(nationObject);
+                        }
+                    }
+
+                    _repositoryFacade.ReleasabilityRepository.Save(releasability);
+
+                    returnView = RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
+
+            return returnView;
+        }
+
+        /// <summary>
+        /// Prepares the New view.
+        /// </summary>
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareNewView(ReleasabilityViewModel model)
+        {
+            return View(model);
+        }
+
+        /// <summary>
+        /// Actions to perform on a successful New action.
+        /// </summary>
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(ReleasabilityViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Prepares the Update view.
+        /// </summary>
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareUpdateView(ReleasabilityViewModel model)
+        {
+            return View(model);
+        }
+
+        /// <summary>
+        /// Actions to perform on a successful Update action.
+        /// </summary>
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(ReleasabilityViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Prepares the Delete view.
+        /// </summary>
+        /// <param name="model">View model to use when preparing the view.</param>
+        /// <returns>The requested view.</returns>
+        protected override ActionResult PrepareDeleteView(ReleasabilityViewModel model)
+        {
+            return View(model);
+        }
+
+        /// <summary>
+        /// Actions to perform on a successful Delete action.
+        /// </summary>
+        /// <param name="model">View model to use when creating the result.</param>
+        /// <returns>Redirect to Index page.</returns>
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ReleasabilityViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Converts a ReleasabilityViewModel to a Releasability entity
+        /// </summary>
+        /// <param name="model">CommunityViewModel to convert</param>
+        /// <returns>Community entity</returns>
+        protected override Releasability ConvertToDomainModel(ReleasabilityViewModel viewModel)
+        {
+            var releasability = new Releasability(viewModel.Name, viewModel.Id)
+            {
+                Communities = new List<Community>(),
+                Nations = new List<Nation>()
+            };
+
+            foreach (var community in viewModel.CommunitiesList)
+            {
+                if (community.Checked)
+                {
+                    var communityObject = _repositoryFacade.CommunityRepository.Get(community.Id);
+                    releasability.Communities.Add(communityObject);
+                }
+            }
+
+            foreach (var nation in viewModel.NationsList)
+            {
+                if (nation.Checked)
+                {
+                    var nationObject = _repositoryFacade.NationRepository.Get(nation.Id);
+                    releasability.Nations.Add(nationObject);
+                }
+            }
+
+            return releasability;
+        }
+
+        /// <summary>
+        /// Converts a Classification entity to a ReleasabilityViewModel.
+        /// </summary>
+        /// <param name="entity">The entity to convert from.</param>
+        /// <returns>Classification view model.</returns>
+        protected override ReleasabilityViewModel ConvertToViewModel(Releasability entity)
+        {
+            var model = new ReleasabilityViewModel
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+                CommunitiesList = CommunitiesToCheckableList(_repositoryFacade.CommunityRepository.Get().OrderBy(community => community.Name).ToList()),
+                NationsList = NationsToCheckableList(_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name).ToList())
+            };
+
+            foreach (var community in entity.Communities)
+            {
+                model.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
+            }
+
+            foreach (var nation in entity.Nations)
+            {
+                model.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
+            }
+
+            return model;
         }
 
         /// <summary>
@@ -96,169 +282,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Create a new Releasability using POST data
+        /// Removes any existing communities and/or nations from a releasability model.
         /// </summary>
-        /// <param name="model">Model the form will bind to</param>
-        /// <returns>The same form if model is invalid or redirect to index</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]ReleasabilityViewModel model)
+        /// <param name="releasability">The releasability object to remove from.</param>
+        private void ClearExistingCommunitiesAndNations(Releasability releasability)
         {
-            ActionResult returnResult = View(model);
-
-            if (ModelState.IsValid)
+            foreach (var community in releasability.Communities.ToList())
             {
-                var releasability = ConvertToEntity(model);
-
-                try
-                {
-                    _repositoryFacade.ReleasabilityRepository.Save(releasability);
-                    returnResult = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
+                releasability.Communities.Remove(community);
             }
 
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Returns a view for updating a Releasability matching the supplied Id
-        /// </summary>
-        /// <param name="id">Id of entity</param>
-        /// <returns>View containing edit form</returns>
-        public ActionResult Update(int id)
-        {
-            ActionResult view;
-
-            try
+            foreach (var nation in releasability.Nations.ToList())
             {
-                var releasability = _repositoryFacade.ReleasabilityRepository.Get(id);
-
-                var model = new ReleasabilityViewModel
-                {
-                    Id = releasability.Id,
-                    Name = releasability.Name,
-                    CommunitiesList = CommunitiesToCheckableList(_repositoryFacade.CommunityRepository.Get().OrderBy(community => community.Name).ToList()),
-                    NationsList = NationsToCheckableList(_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name).ToList())
-                };
-
-                foreach (var community in releasability.Communities)
-                {
-                    model.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
-                }
-
-                foreach (var nation in releasability.Nations)
-                {
-                    model.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
-                }
-
-                view = View("Update", model);
+                releasability.Nations.Remove(nation);
             }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// Updates the Releasability within the database
-        /// </summary>
-        /// <param name="model">View model the form will bind to</param>
-        /// <returns>Redirect to index on success, view with errors otherwise</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Update(ReleasabilityViewModel model)
-        {
-            ActionResult returnView = View(model);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var releasability = _repositoryFacade.ReleasabilityRepository.Get(model.Id);
-
-                    //Remove current saved communities and nations
-                    foreach (var community in releasability.Communities.ToList())
-                    {
-                        releasability.Communities.Remove(community);
-                    }
-
-                    foreach (var nation in releasability.Nations.ToList())
-                    {
-                        releasability.Nations.Remove(nation);
-                    }
-
-                    //Set new name & communites and nations
-                    releasability.Name = model.Name;
-
-                    foreach (var community in model.CommunitiesList)
-                    {
-                        if (community.Checked)
-                        {
-                            var communityObject = _repositoryFacade.CommunityRepository.Get(community.Id);
-                            releasability.Communities.Add(communityObject);
-                        }
-                    }
-
-                    foreach (var nation in model.NationsList)
-                    {
-                        if (nation.Checked)
-                        {
-                            var nationObject = _repositoryFacade.NationRepository.Get(nation.Id);
-                            releasability.Nations.Add(nationObject);
-                        }
-                    }
-
-                    _repositoryFacade.ReleasabilityRepository.Save(releasability);
-
-                    returnView = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-
-            return returnView;
-        }
-
-        /// <summary>
-        /// Converts a ReleasabilityViewModel to a Releasability entity
-        /// </summary>
-        /// <param name="model">CommunityViewModel to convert</param>
-        /// <returns>Community entity</returns>
-        private Releasability ConvertToEntity(ReleasabilityViewModel model)
-        {
-            var releasability = new Releasability(model.Name, model.Id)
-            {
-                Communities = new List<Community>(),
-                Nations = new List<Nation>()
-            };
-
-            foreach (var community in model.CommunitiesList)
-            {
-                if (community.Checked)
-                {
-                    var communityObject = _repositoryFacade.CommunityRepository.Get(community.Id);
-                    releasability.Communities.Add(communityObject);
-                }
-            }
-
-            foreach (var nation in model.NationsList)
-            {
-                if (nation.Checked)
-                {
-                    var nationObject = _repositoryFacade.NationRepository.Get(nation.Id);
-                    releasability.Nations.Add(nationObject);
-                }
-            }
-
-            return releasability;
         }
     }
 }

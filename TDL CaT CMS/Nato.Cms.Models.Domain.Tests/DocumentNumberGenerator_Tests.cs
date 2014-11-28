@@ -331,7 +331,7 @@ namespace Nato.Cms.Models.Domain.Tests
             List<string> docOrder= new List<string>{"Group","DocType","Year","Number","Meeting","Revision"};
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
             DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1);
-            DocumentFile docFile = new DocumentFile(meeting.Id,1,1,1,1,1) {RevisionNumber = 10};
+            DocumentFile docFile = new DocumentFile(meeting.Id,1,1,1,1,1,1,1) {RevisionNumber = 10};
             
             string docNumber = GenerateAgendaDocumentNumber(docOrder, group, docType,Number,meeting,docFile.RevisionNumber);
             string expectedString = group.DocumentPrefix + docType.Abbreviation + "(" +DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number + "-REV" + docFile.RevisionNumber;
