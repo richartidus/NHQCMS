@@ -150,7 +150,8 @@
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
-    <Compile Include="App_Start\RouteConfig.cs" />        
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
@@ -163,7 +164,10 @@
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
+    <Compile Include="Services\FormsAuthenticationService.cs" />
+    <Compile Include="Services\IFormsAuthenticationService.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
@@ -376,6 +380,7 @@
     </Content>
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
+      <SubType>Designer</SubType>
     </Content>
     <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
