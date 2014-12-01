@@ -319,7 +319,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IGroupRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMeetingRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMovementHistoryRepository.cs" />
-    <Compile Include="Repositories\IAccountRejectionRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IAccountRejectionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMovementRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMultiLinkDocumentsRepository.cs" />

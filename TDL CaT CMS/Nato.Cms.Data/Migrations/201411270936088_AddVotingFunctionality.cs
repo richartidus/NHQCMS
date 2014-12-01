@@ -16,6 +16,7 @@ namespace Nato.Cms.Data.Migrations
                         PeriodEnd = c.DateTime(nullable: false),
                         Active = c.Boolean(nullable: false),
                         MeetingId = c.Int(nullable: false),
+                        Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.Meeting", t => t.MeetingId, cascadeDelete: true)
@@ -30,6 +31,7 @@ namespace Nato.Cms.Data.Migrations
                         VotingPeriodId = c.Int(nullable: false),
                         VotingStarted = c.DateTime(nullable: false),
                         VotingEnded = c.DateTime(nullable: false),
+                        Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.DocumentFile", t => t.DocumentId, cascadeDelete: true)
