@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c=>c.GroupId.Equals(groupId)).ToList();
+            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c=> !c.Id.Equals(0) && c.GroupId.Equals(groupId)).ToList();
 
             if (!configItems.Any())
             {
@@ -119,6 +119,11 @@ namespace Nato.Cms.App.Web.Controllers
                 docGenerator.ConfigNumbers = configNumbers;
                 docGenerator.ConfigNumber = configNumbers.First().Value;
             }
+            else
+            {
+                docGenerator.ConfigNumber = _repositoryFacade.DocFileRepository.Get().Where(df => df.MeetingId.Equals(meeting.Id) && df.DocTypeId.Equals(docTypeId)).Count() + 1;
+            }
+
             if (Session["model"] != null)
                 Session["model"]= docGenerator;
             else
@@ -330,8 +335,12 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = model.DocNumber+model.DocType.FileType.FileExtension,
                 RevisionNumber = model.Document.RevisionNumber,
                 Status = FileStatus.Draft,
+                Title = model.Title,
             };
-            
+            if (!model.Dnco.Contains("ConfigItem"))
+            {
+                file.SetConfigItemIdToDummyId();
+            }
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
 
             string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);

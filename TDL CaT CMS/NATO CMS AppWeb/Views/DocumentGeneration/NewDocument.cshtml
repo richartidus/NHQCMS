@@ -13,102 +13,105 @@
         <select class="Classification">
             @foreach (var c in Model.Classifications)
             {
-            <option>@c.Name</option>
-            <option class="hidden">@c.Name</option>
+                <option>@c.Name</option>
+                <option class="hidden">@c.Name</option>
             }
         </select>
         <span>Releasability:</span>
         <select class="Releaseability">
             @foreach (var r in Model.Releasabilities)
             {
-            <option>@r.Name</option>
-            <option class="hidden">@r.Name</option>
+                <option>@r.Name</option>
+                <option class="hidden">@r.Name</option>
             }
         </select>
     </div>
     <div class="row-fluid">
         @if (Model.Dnco.Contains("Relevancy"))
-    {
-    <span>Document Relevancy</span>
-    <select class="DocRelevancy">
-        @foreach (var rel in Model.DocRelevancies)
-            {
-            <option>@rel.Key</option>
-            <option class="hidden">@rel.Value</option>
-            }
-    </select>
-    }
-        <span>Configuration Item:</span>
-        <select class="ConfigItem">
-            @foreach (var item in Model.Items)
         {
-        <option>@item.Name</option>
-        <option class="hidden">@item.Abbreviation</option>
+            <span>Document Relevancy</span>
+            <select class="DocRelevancy">
+                @foreach (var rel in Model.DocRelevancies)
+                {
+                    <option>@rel.Key</option>
+                    <option class="hidden">@rel.Value</option>
+                }
+            </select>
         }
-        </select>
+        @if (Model.Dnco.Contains("ConfigItem"))
+        {
+            <span>Configuration Item:</span>
+            <select class="ConfigItem">
+                @foreach (var item in Model.Items)
+                {
+                    <option>@item.Name</option>
+                    <option class="hidden">@item.Abbreviation</option>
+                }
+            </select>
+        }
         @{
-        if (Model.Dnco.Contains("Title"))
-        {
-    <span>Title:</span>
-    @Html.TextBoxFor(m => m.Title)
-    <style type="text/css">
-        #Title {
-            height: 25px;
-            width: 500px;
-            vertical-align: middle;
-        }
-    </style>
-        }
+            if (Model.Dnco.Contains("Title"))
+            {
+                <span>Title:</span>
+                @Html.TextBoxFor(m => m.Title)
+                <style type="text/css">
+                    #Title {
+                        height: 25px;
+                        width: 500px;
+                        vertical-align: middle;
+                    }
+                </style>
+            }
         }
     </div>
 
     <div id="docNumber" class="row-fluid">
         <p>
             @{
-            foreach (var orderItem in Model.Dnco)
-            {
-                const string regex = "[^?a-zA-Z0-9 ]";
-                if (Regex.IsMatch(orderItem, regex))
+                foreach (var orderItem in Model.Dnco)
                 {
-        <span>@orderItem</span>
-                }
-                else
-                {
-                    switch (orderItem)
+                    const string regex = "[^?a-zA-Z0-9 ]";
+                    if (Regex.IsMatch(orderItem, regex))
                     {
-                        case "Group":
-        <span>@Model.Group.DocumentPrefix</span>
-                            break;
-                        case "ConfigurationItem":
-        <span class="ConfigItem">@Model.Item.Abbreviation</span>
-                            break;
-                        case "Revision":
-        <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
-                            break;
-                        case "Relevancy":
-        <span class="DocRelevancy">@Model.DocRelevancy</span><span class="mlNumber"></span>
-                            break;
-                        case "DocType":
-        <span>@Model.DocType.Abbreviation</span>
-                            break;
-                        case "Nation":
-        <span>@Model.Nation</span>
-                            break;
-                        case "Meeting":
-        <span>@string.Format("M{0}",Model.Meeting.Number)</span>
-                            break;
-                        case "Title":
-        <span class="Title">@Model.Title</span>
-                            break;
-                        case "Number":
-        <span class="number">@Model.ConfigNumber</span>
-                            break;
+                        <span>@orderItem</span>
+                    }
+                    else
+                    {
+                        switch (orderItem)
+                        {
+                            case "Group":
+                                <span>@Model.Group.DocumentPrefix</span>
+                                break;
+                            case "ConfigurationItem":
+                            <span class="ConfigItem">@Model.Item.Abbreviation</span>
+                                break;
+                            case "Revision":
+                            <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
+                                break;
+                            case "Relevancy":
+                            <span class="DocRelevancy">@Model.DocRelevancy</span><span class="mlNumber"></span>
+                                break;
+                            case "DocType":
+                            <span>@Model.DocType.Abbreviation</span>
+                                break;
+                            case "Nation":
+                            <span>@Model.Nation</span>
+                                break;
+                            case "Meeting":
+                            <span>@string.Format("M{0}", Model.Meeting.Number)</span>
+                                break;
+                            case "Title":
+                            <span class="Title">@Model.Title</span>
+                                break;
+                            case "Number":
+                            <span class="number">@Model.ConfigNumber</span>
+                                break;
                             case "CPNumber":
-        <span>@Model.DocumentLink.First().Name.Replace(".docx","")</span>
-                            break;
+                            <span>@Model.DocumentLink.First().Name.Replace(".docx", "")</span>
+                                break;
+                        }
                     }
                 }
-            }
             }
         </p>
     </div>
@@ -119,17 +122,17 @@
 </div>
 <div class="span6" id="MultiLinksPartial" style="display: none">
     @{
-        Html.RenderPartial("_MultiLinkDocumentSelectionPartial",new MultiLinkDocumentsViewModel());
+        Html.RenderPartial("_MultiLinkDocumentSelectionPartial", new MultiLinkDocumentsViewModel());
     }
 </div>
 <div id="LinkedDocuments">
     @{
-        Html.RenderPartial("_LinkedDocumentsListView",new LinkDocumentsListModel());
+        Html.RenderPartial("_LinkedDocumentsListView", new LinkDocumentsListModel());
     }
 </div>
 @{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
 <script type="text/javascript">
-    
+
     $(document).ready(function () {
         var changed = function (selected, id) {
             $('span.' + id).text(selected);
@@ -205,7 +208,7 @@
                         shown = true;
                         $('#MultiLinksPartial #groupId').text(postData.groupId);
                     }
-            });
+                });
             }
         }
 
