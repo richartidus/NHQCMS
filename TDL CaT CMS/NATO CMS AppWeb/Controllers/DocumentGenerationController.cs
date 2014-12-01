@@ -187,21 +187,22 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
             string result = LocalAndSharePointFileManager.Success;
             ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
-
+            int id=0;
             if (ModelState.IsValid)
             {
                 try
                 {
-                    result=GenerateDocument(model);
+                    result=GenerateDocument(model,out id);
                 }
                 catch (Exception ex)
                 {
                     view = null;
                     ModelState.AddModelError("",ex.Message);
                 }
+                view = Json(Url.Action("CheckedOutDocument", "Documents", new { docId = id }));
             }
 
-            if (!result.Equals(LocalAndSharePointFileManager.Success))
+            if (!result.Equals(LocalAndSharePointFileManager.Success) && id!=0)
                 view = Json(result);
 
             return view;
@@ -267,7 +268,10 @@ namespace Nato.Cms.App.Web.Controllers
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
                 result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 if (result.Equals(LocalAndSharePointFileManager.Success))
-                    SaveDocumentToDatabase(newFile,model.DocumentLink,model.DocRelevancy,mlId);
+                {
+                    int id = SaveDocumentToDatabase(newFile, model.DocumentLink, model.DocRelevancy, mlId);
+                    view = Json(Url.Action("CheckedOutDocument", "Documents", new { docId = id }));
+                }
             }
             catch (Exception ex)
             {
@@ -327,7 +331,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        private string GenerateDocument(DocumentGenerationViewModel model)
+        private string GenerateDocument(DocumentGenerationViewModel model, out int id)
         {
             DocumentFile file = new DocumentFile(model.Meeting.Id,model.Classification.Id,model.Releasability.Id,model.DocType.Id,model.Item.Id,model.Document.NationId,model.DocType.FileTypeId,model.ConfigNumber)
             {
@@ -341,12 +345,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 file.SetConfigItemIdToDummyId();
             }
+            id = 0;
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
-
             string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             if (result.Equals(LocalAndSharePointFileManager.Success))
-                SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy,model.MlNumber);
-                
+                id=SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy,model.MlNumber);
+
             return result;
         }
 
@@ -357,7 +361,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentLink"></param>
         /// <param name="docRelevancy"></param>
         /// <param name="currentMl"></param>
-        private void SaveDocumentToDatabase(DocumentFile file,List<DocumentFile> documentLink,string docRelevancy,int? currentMl)
+        private int SaveDocumentToDatabase(DocumentFile file,List<DocumentFile> documentLink,string docRelevancy,int? currentMl)
         {
             _repositoryFacade.DocFileRepository.Save(file);
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
@@ -399,6 +403,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.CommentSheetRepository.Save(cs);
             }
             SaveRevisionHistory(file);
+            return file.Id;
         }
 
         /// <summary>

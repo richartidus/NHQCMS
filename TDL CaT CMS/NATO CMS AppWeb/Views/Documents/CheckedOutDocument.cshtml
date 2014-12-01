@@ -19,7 +19,7 @@
                 @Html.HiddenFor(m => m.DocId)
                 <input type="submit" class="btn-default"  value="Upload Changes" />
             }
-            <span class="pull-right"><a class="btn btn-primary" href="@ViewBag.DocLocation">Open Document</a></span>
+            <span class="pull-right"><a class="btn btn-primary" id="open" href="@ViewBag.DocLocation">Open Document</a></span>
         </li>
         <li><span style="min-height:20px;display:block;"></span></li>
         <li><button class="btn btn-danger">Discard Changes</button><span class="hidden">@Convert.ChangeType(SharepointActionEnum.Discard, SharepointActionEnum.Discard.GetTypeCode())</span></li>
@@ -80,7 +80,11 @@
             }
         };
 
+        var autoOpenDocument = function(){
+            window.location.href= $('a#open').attr('href');
+        };
 
         actionResponse();
+        autoOpenDocument();
     });
 </script>
