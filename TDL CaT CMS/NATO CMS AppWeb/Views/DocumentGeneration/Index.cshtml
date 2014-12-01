@@ -1,0 +1,19 @@
+@using Nato.Cms.App.Web.Models;
+@using Nato.Cms.Models.Domain;
+@model GenerateDocumentViewModel
+
+@{
+    ViewBag.Title = "Document Generation";
+}
+
+<h3>@ViewBag.Title</h3>
+
+<div class="row-fluid">
+    <p>
+        Which group do you wish to generate a document for:
+    </p>
+    @foreach (Group group in Model.Groups)
+    {
+        @Html.ActionLink(group.Name, "DocumentTypeChooser", new { groupId = group.Id })
+    }
+</div>

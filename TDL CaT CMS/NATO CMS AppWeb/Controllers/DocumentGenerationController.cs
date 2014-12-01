@@ -35,6 +35,35 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Index for document generation, gets user to select the group they wish to generate a document for
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult Index()
+        {
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            var userAccount = _repositoryFacade.AccountRepository.Get().Where(a => a.User.Email.Equals(sharePointHelper.GetUserEmail()));
+
+            GenerateDocumentViewModel model = new GenerateDocumentViewModel
+            {
+                Groups = userAccount.Select(ua => ua.Group).ToList(),
+            };
+
+            return View(model);
+        }
+
+        public ActionResult DocumentTypeChooser(int groupId)
+        {
+            GenerateDocumentViewModel model = new GenerateDocumentViewModel
+            {
+                DocumentTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
+                Id = groupId,
+                Groups = new List<Group> { _repositoryFacade.GroupRepository.Get(groupId) },
+            };
+
+            return View(model);
+        }
+
+        /// <summary>
         /// Action for starting the Document Generation process, collects basic info to aid wih Document Number Generation
         /// </summary>
         /// <param name="docTypeId">get the type of the Document to be generated</param>
