@@ -1,11 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens;
-using System.Linq;
-using System.Net;
-using System.Web.Mvc;
-using System.Web.Security;
-using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -15,10 +8,14 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using Ninject.Planning.Targets;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web.Mvc;
+using System.Web.Security;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
-using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -749,6 +746,7 @@ namespace Nato.Cms.App.Web.Controllers
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
             model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
+            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
             model.Services = new SelectList(m_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
             model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");

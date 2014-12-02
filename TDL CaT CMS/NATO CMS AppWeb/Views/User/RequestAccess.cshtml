@@ -20,6 +20,12 @@
             </div>
 
             <div class="form-group">
+                @Html.LabelFor(user => user.UserType)
+                @Html.DropDownListFor(user => user.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(user => user.UserType)
+            </div>
+
+            <div class="form-group">
                 @Html.LabelFor(user => user.NatoRankTitleId)
                 @Html.DropDownListFor(user => user.NatoRankTitleId, Model.NatoRankTitles, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(user => user.NatoRankTitles)
