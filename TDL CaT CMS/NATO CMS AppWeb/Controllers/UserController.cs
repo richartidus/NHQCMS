@@ -652,7 +652,7 @@ namespace Nato.Cms.App.Web.Controllers
                 City = entity.City,
                 State = entity.State,
                 ZipCode = entity.ZipCode,
-                Country = entity.Country,
+                CountryId = entity.Country.Id,
                 GroupAccounts = groupAccounts
             };
 
@@ -680,6 +680,9 @@ namespace Nato.Cms.App.Web.Controllers
             var service = m_repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
             user.Service = service;
 
+            var country = m_repositoryFacade.NationRepository.Get(viewModel.CountryId);
+            user.Country = country;
+
             user.NsnDsn = viewModel.NsnDsn;
 
             user.Organisation = viewModel.Organisation;
@@ -696,7 +699,6 @@ namespace Nato.Cms.App.Web.Controllers
             user.City = viewModel.City;
             user.State = viewModel.State;
             user.ZipCode = viewModel.ZipCode;
-            user.Country = viewModel.Country;
             user.AdditionalAddressInfo = viewModel.AdditionalAddressInfo;
 
             return user;
@@ -738,7 +740,7 @@ namespace Nato.Cms.App.Web.Controllers
                 City = entity.City,
                 State = entity.State,
                 ZipCode = entity.ZipCode,
-                Country = entity.Country
+                CountryId = entity.Country.Id
             };
 
             return viewModel;

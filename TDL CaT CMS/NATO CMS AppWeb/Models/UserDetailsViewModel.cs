@@ -152,8 +152,7 @@ namespace Nato.Cms.App.Web.Models
         /// The country of the users address.
         /// </summary>
         [Required]
-        [MaxLength(50)]
-        public string Country { get; set; }
+        public int CountryId { get; set; }
 
         /// <summary>
         /// The group accounts this user has.

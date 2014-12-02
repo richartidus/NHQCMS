@@ -761,63 +761,6 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid country cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidCountry_Test()
-        {
-            var invalidValues = new[]
-            {
-                "United_Kingdom",
-                "G3rmany"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Country);
-        }
-
-        /// <summary>
-        /// Makes sure valid countries can be correctly set
-        /// </summary>
-        [TestMethod]
-        public void ValidCountry_Test()
-        {
-            var validValues = new[]
-            {
-                "United Kingdom",
-                "France",
-                "Germany"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Country);
-        }
-
-        /// <summary>
-        /// Make sure whitespace is correctly trimmed from the country property
-        /// </summary>
-        [TestMethod]
-        public void TrimWhiteSpaceOnCountry_Test()
-        {
-            const string expectedValue = "United Kingdom";
-            var untrimmedValues = new[]
-            {
-                " United Kingdom",
-                "United Kingdom ",
-                " United Kingdom ",
-                "   United Kingdom  "
-            };
-
-            foreach (var untrimmedValue in untrimmedValues)
-            {
-                var user = new User { Country = untrimmedValue };
-                Assert.AreEqual(expectedValue, user.Country);
-            }
-        }
-
-        /// <summary>
         /// Makes sure the SuperUser property can be set correctly.
         /// </summary>
         [TestMethod]

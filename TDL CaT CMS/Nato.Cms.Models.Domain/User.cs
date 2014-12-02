@@ -126,11 +126,6 @@ namespace Nato.Cms.Models.Domain
         private string m_State = string.Empty;
 
         /// <summary>
-        /// Member variable for <see cref="Country"/> property
-        /// </summary>
-        private string m_Country = string.Empty;
-
-        /// <summary>
         /// Member variable for <see cref="SuperUser"/> property
         /// </summary>
         private bool m_SuperUser = false;
@@ -540,31 +535,6 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The country the users address is in
-        /// </summary>
-        public string Country
-        {
-            get { return m_Country; }
-            set
-            {
-                value = value.Trim();
-
-                if (value == string.Empty)
-                {
-                    throw new ArgumentException("Country cannot be empty.");
-                }
-
-                var regex = new Regex(VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Country contains invalid characters.");
-                }
-
-                m_Country = value;
-            }
-        }
-
-        /// <summary>
         /// Whether the user has Super User privileges or not.
         /// </summary>
         public bool SuperUser
@@ -605,5 +575,10 @@ namespace Nato.Cms.Models.Domain
         /// The service the user belongs to
         /// </summary>
         public virtual Service Service { get; set; }
+
+        /// <summary>
+        /// The users country for their address
+        /// </summary>
+        public virtual Nation Country { get; set; }
     }
 }
