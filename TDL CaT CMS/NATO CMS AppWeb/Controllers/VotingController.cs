@@ -124,6 +124,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
+        [RequireSuperUser]
+        public ActionResult ChangeStatus(int periodId)
+        {
+            VotingPeriod period = _repositoryFacade.VotingRepository.Get(periodId);
+
+            if (period.Active)
+                period.CloseVotingPeriod();
+            else 
+                period.ActivatePeriod();
+
+            return RedirectToAction("Index", period.Meeting.GroupId);
+        }
+
+        [HttpPost]
         public PartialViewResult VotingPeriodByMeeting(int meetingId)
         {
             List<VotingPeriodViewModel> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meetingId)).Select(ConvertToVotingPeriodViewModel).ToList();

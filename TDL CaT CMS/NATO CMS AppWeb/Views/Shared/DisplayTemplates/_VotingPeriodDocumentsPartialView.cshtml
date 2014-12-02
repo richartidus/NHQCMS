@@ -4,7 +4,10 @@
 
 @foreach (var model in Model)
 {
-
+    <div class="row-fluid">
+        <button id="newVote">New Voting Period</button>
+    </div>
+    
     Html.RenderPartial("DisplayTemplates/_VotingPeriodDetailsPartialView", new List<VotingPeriodViewModel>{model.VotingPeriod});
 
 
