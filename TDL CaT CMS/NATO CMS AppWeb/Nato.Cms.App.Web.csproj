@@ -151,6 +151,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
@@ -165,6 +166,7 @@
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
+    <Compile Include="Models\RequestAccessViewModel.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
@@ -461,6 +463,7 @@
     <Content Include="Views\User\PendingReject.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
+    <Content Include="Views\RequestAccess\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
