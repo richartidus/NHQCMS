@@ -470,6 +470,7 @@
     <Content Include="Views\User\PendingReject.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
+    <Content Include="Views\Voting\EditPeriod.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

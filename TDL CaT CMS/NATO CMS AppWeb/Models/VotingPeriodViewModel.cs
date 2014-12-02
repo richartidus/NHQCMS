@@ -8,6 +8,8 @@ namespace Nato.Cms.App.Web.Models
 {
     public class VotingPeriodViewModel
     {
+        public int Id { get; set; }
+
         [DisplayName("Period Start")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         [Required]

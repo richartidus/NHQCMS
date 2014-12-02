@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class VotingPeriod :DataStoreEntityBase<VotingPeriod, int>
+    public class VotingPeriod : DataStoreEntityBase<VotingPeriod, int>
     {
         [DisplayName("Period Start")]
         public DateTime PeriodStart { get; private set; }
@@ -18,7 +18,7 @@ namespace Nato.Cms.Models.Domain
 
         protected VotingPeriod() { }
 
-        public VotingPeriod(DateTime start, DateTime end, int meetingId)
+        public VotingPeriod(DateTime start, DateTime end, int meetingId, int id): base(id)
         {
             PeriodStart = start;
             PeriodEnd = end;
@@ -35,6 +35,11 @@ namespace Nato.Cms.Models.Domain
         public void ChangePeriodStart(DateTime newDate)
         {
             PeriodStart = newDate;
+        }
+
+        public void ChangePeriodEnd(DateTime newDate)
+        {
+            PeriodEnd = newDate;
         }
 
         public void ActivatePeriod()

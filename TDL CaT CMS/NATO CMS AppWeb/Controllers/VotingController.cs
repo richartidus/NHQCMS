@@ -56,6 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        #region Getters
         [HttpGet]
         [RequireSuperUser]
         public ActionResult NewVotingPeriod(int groupId)
@@ -68,6 +69,17 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        [HttpGet]
+        [RequireSuperUser]
+        public ActionResult EditPeriod(int periodId)
+        {
+            VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(_repositoryFacade.VotingRepository.Get(periodId));
+
+            return View(model);
+        }
+        #endregion
+
+        #region PostBacks
         [HttpPost]
         [RequireSuperUser]
         [ValidateAntiForgeryToken]
@@ -86,6 +98,29 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        [HttpPost]
+        [RequireSuperUser]
+        [ValidateAntiForgeryToken]
+        public ActionResult EditPeriod(VotingPeriodViewModel model)
+        {
+            ActionResult view = View(model);
+
+            VerifyRestraints(model);
+
+            if (ModelState.IsValid)
+            {
+                VotingPeriod updates = ConvertToVotingPeriodDomainModel(model);
+                VotingPeriod period = _repositoryFacade.VotingRepository.Get(updates.Id);
+                period.ChangePeriodStart(updates.PeriodStart);
+                period.ChangePeriodEnd(updates.PeriodEnd);
+                _repositoryFacade.VotingRepository.Save(period);
+
+                view = RedirectToAction("Index", new { groupId = period.Meeting.GroupId });
+            }
+
+            return view;
         }
 
         [HttpPost]
@@ -109,7 +144,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
         }
-
+        #endregion
+        #region Converters
         private VotingPeriodViewModel ConvertToVotingPeriodViewModel(VotingPeriod votePeriod)
         {
 
@@ -118,6 +154,8 @@ namespace Nato.Cms.App.Web.Controllers
                 StartDate = votePeriod.PeriodStart,
                 EndDate = votePeriod.PeriodEnd,
                 Status = votePeriod.Active ? "Active" : "Closed",
+                Id = votePeriod.Id,
+                MeetingId = votePeriod.MeetingId,
             };
 
             return model;
@@ -125,7 +163,10 @@ namespace Nato.Cms.App.Web.Controllers
 
         private VotingPeriod ConvertToVotingPeriodDomainModel(VotingPeriodViewModel model)
         {
-            return new VotingPeriod(model.StartDate, model.EndDate, model.MeetingId);
+            return new VotingPeriod(model.StartDate, model.EndDate, model.MeetingId, model.Id)
+            {
+                Meeting = _repositoryFacade.MeetingRepository.Get(model.MeetingId),
+            };
         }
 
         private MeetingViewModel ConvertToMeetingViewModel(Meeting meeting)
@@ -145,6 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return viewModel;
         }
+        #endregion
 
         private void VerifyRestraints(VotingPeriodViewModel model)
         {
@@ -160,6 +202,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (meeting.End < DateTime.UtcNow || meeting.Start < DateTime.UtcNow)
                 ModelState.AddModelError("", "Cannot create Voting Periods for meetings that have already started or finished");
+
+            List<VotingPeriod> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meeting.Id) && !v.Id.Equals(model.Id)).ToList();
+
+            foreach (VotingPeriod period in votingPeriods)
+            {
+                if ((model.EndDate > period.PeriodStart && model.StartDate < period.PeriodStart)|| (model.StartDate < period.PeriodEnd && model.StartDate >= period.PeriodStart))
+                    ModelState.AddModelError("", "Voting Periods cannot overlap");
+            }
         }
     }
 }
