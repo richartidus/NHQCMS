@@ -130,9 +130,9 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Entity framework constructor
         /// </summary>
-        protected ParticipatingEntity()
+        protected ParticipatingEntity(ushort abbreviationLength)
         {
-
+            m_Abbreviation_Length = abbreviationLength;
         }
     }
 

@@ -78,7 +78,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
-        protected Nation()
+        protected Nation():base(ABBREVIATION_LENGTH)
         {
 
         }
