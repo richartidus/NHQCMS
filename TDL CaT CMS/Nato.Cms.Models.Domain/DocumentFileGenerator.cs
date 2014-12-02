@@ -37,6 +37,9 @@ namespace Nato.Cms.Models.Domain
 
                 using (WordprocessingDocument doc = WordprocessingDocument.Open(stream, true))
                 {
+                    string pages = doc.ExtendedFilePropertiesPart.Properties.Pages.InnerText.ToString();
+                    metaTags.Add("Pages", pages);
+
                     doc.ChangeDocumentType(WordprocessingDocumentType.Document);
                     foreach (string tag in docType.ParagraphTags)
                     {
@@ -56,6 +59,7 @@ namespace Nato.Cms.Models.Domain
                         }
                         //main document body section
                         IEnumerable<BookmarkStart> bookmarks = doc.MainDocumentPart.Document.Body.Descendants<BookmarkStart>();
+
                         foreach (BookmarkStart bookmark in bookmarks)
                         {
                             if (bookmark.Name.ToString().Equals(tag))
@@ -63,6 +67,7 @@ namespace Nato.Cms.Models.Domain
                                 bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
                             }
                         }
+
                         doc.MainDocumentPart.Document.Save();
                     }
                 }

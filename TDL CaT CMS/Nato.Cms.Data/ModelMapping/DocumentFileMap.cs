@@ -17,6 +17,7 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(400);
             Property(df => df.CurrentFileTypeId).IsRequired();
             Property(df => df.DLCPNumber).IsRequired();
+            Property(df => df.AuthorId).IsOptional();
         }
     }
 }
