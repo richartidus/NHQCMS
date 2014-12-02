@@ -202,12 +202,17 @@ namespace Nato.Cms.App.Web.Controllers
                             }
                         }
 
+                        if (!EnumHelper.CheckIfAttributeExistsOnValue<Account.Roles>(model.UserType, typeof(ShowOnRequestAccessPageAttribute)))
+                        {
+                            throw new Exception("Selected user type is not available when requesting access.");
+                        }
+
                         var requestedAccount = new Account
                         {
                             User = requestingUserEntity,
                             Group = requestedGroup,
                             Status = requestedAccountStatus,
-                            Role = Account.Roles.User
+                            Role = model.UserType
                         };
                         m_repositoryFacade.AccountRepository.Save(requestedAccount);
 

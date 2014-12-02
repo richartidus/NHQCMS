@@ -67,5 +67,25 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             }
             Assert.IsTrue(existsInSelectList);
         }
+
+        /// <summary>
+        /// Makes sure that CheckIfAttributeExistsOnValue returns false when the attribute does not exist on the value.
+        /// </summary>
+        [TestMethod]
+        public void CheckIfAttributeExistsOnValueWhenAttributeDoesNotExist_Test()
+        {
+            var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(TestEnum.Value1, typeof(TestInclusionAttribute));
+            Assert.IsFalse(attributeCheckResult);
+        }
+
+        /// <summary>
+        /// Makes sure that CheckIfAttributeExistsOnValue returns true when the attribute does exist on the value.
+        /// </summary>
+        [TestMethod]
+        public void CheckIfAttributeExistsOnValueWhenAttributeExists_Test()
+        {
+            var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(TestEnum.Value2, typeof(TestInclusionAttribute));
+            Assert.IsTrue(attributeCheckResult);
+        }
     }
 }
