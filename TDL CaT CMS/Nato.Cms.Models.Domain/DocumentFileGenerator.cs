@@ -68,6 +68,19 @@ namespace Nato.Cms.Models.Domain
                             }
                         }
 
+                        var footer = doc.MainDocumentPart.FooterParts;
+                        foreach (FooterPart footerPart in footer)
+                        {
+                            var headerText = footerPart.Footer.Descendants<BookmarkStart>();
+                            foreach (BookmarkStart bookmark in headerText)
+                            {
+                                if (bookmark.Name.ToString().Equals(tag))
+                                {
+                                    bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
+                                }
+                            }
+                        }
+
                         doc.MainDocumentPart.Document.Save();
                     }
                 }

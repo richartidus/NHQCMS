@@ -348,7 +348,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Releasability = releasabilities.First(),
                 Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _user.Nationality.Id, docType.Id, mainDoc.DLCPNumber, _user.Id),
                 DocType = docType,
-                Group = mainDoc.Meeting.Group
+                Group = mainDoc.Meeting.Group,
+                Title = mainDoc.Title,
             };
 
             if (Session["model"] != null)
@@ -473,6 +474,7 @@ namespace Nato.Cms.App.Web.Controllers
                     case "Group":
                         value = model.Group.DocumentPrefix;
                         break;
+                    case "Classification2":
                     case "Classification":
                         value = model.Classification.Name;
                         break;
