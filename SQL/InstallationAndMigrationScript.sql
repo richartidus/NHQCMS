@@ -2909,12 +2909,12 @@ BEGIN
 		IF EXISTS (SELECT * FROM @TempVotingPeriod)
 		BEGIN
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
-			INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active")
-			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId,0
+			INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active","Archived")
+			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId,0,0
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
 
-			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("DocumentId","VotingPeriodId","VotingStarted","VotingEnded")
-			SELECT tvp.docId,tvp.periodId,tvp.StartDate,tvp.EndDate
+			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("DocumentId","VotingPeriodId","VotingStarted","VotingEnded","Archived")
+			SELECT tvp.docId,tvp.periodId,tvp.StartDate,tvp.EndDate,0
 			FROM @TempVotingPeriod tvp
 			WHERE tvp.docId IS NOT NULL
 		END
