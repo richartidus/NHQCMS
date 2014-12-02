@@ -257,6 +257,10 @@
       <DependentUpon>201411281730530_IntroduceNationHeirarchy.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
+    <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
+    <Compile Include="Migrations\Operation\MigrationExtensions.cs" />
+    <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
