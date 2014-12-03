@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = _repositoryFacade.NationRepository.Get().Select(nation => new NationViewModel
+            var nations = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>().Select(nation => new NationViewModel
             {
                 Id = nation.Id,
                 Name = nation.Name,
@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         protected  ActionResult PrepareDeleteView(NationViewModel model)
         {
-            var nation = _repositoryFacade.NationRepository.Get(model.Id);
+            var nation = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.Id);
             model.CommunityName = nation.Community.Name;
 
             return View(model);
@@ -187,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);   
-                    _repositoryFacade.NationRepository.Save(entity);
+                    _repositoryFacade.ParticipatingEntityRepository.Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view;
             try
             {
-                var entity = _repositoryFacade.NationRepository.Get(id);
+                var entity = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(id);
                 var model = ConvertToViewModel(entity);
                 view = PrepareUpdateView(model);
             }
@@ -240,7 +240,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    _repositoryFacade.NationRepository.Save(entity);
+                    _repositoryFacade.ParticipatingEntityRepository.Save(entity);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch(Exception ex)
@@ -266,7 +266,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var entity = _repositoryFacade.NationRepository.Get(id);
+                var entity = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(id);
                 model = ConvertToViewModel(entity);
 
                 view = PrepareDeleteView(model);
@@ -295,7 +295,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    _repositoryFacade.NationRepository.Archive(entity.Id);
+                    _repositoryFacade.ParticipatingEntityRepository.Archive(entity.Id);
 
                     view = PrepareDeleteActionSuccessRedirect(model);
                 }
@@ -329,7 +329,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (disposing)
             {
-                _repositoryFacade.NationRepository.Dispose();
+                _repositoryFacade.ParticipatingEntityRepository.Dispose();
             }
             m_disposed = true;
             base.Dispose(disposing);

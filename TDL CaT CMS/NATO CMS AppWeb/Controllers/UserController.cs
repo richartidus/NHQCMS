@@ -672,7 +672,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.FirstName = viewModel.FirstName;
             user.LastName = viewModel.LastName;
 
-            var nation = m_repositoryFacade.NationRepository.Get(viewModel.NationId);
+            var nation = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(viewModel.NationId);
             user.Nationality = nation;
 
             var service = m_repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
@@ -749,7 +749,7 @@ namespace Nato.Cms.App.Web.Controllers
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
             model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
-            model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
             model.Services = new SelectList(m_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
             model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
 

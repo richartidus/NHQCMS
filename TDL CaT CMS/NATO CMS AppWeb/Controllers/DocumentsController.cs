@@ -444,7 +444,7 @@ namespace Nato.Cms.App.Web.Controllers
                 AcceptedDate = sheet.AcceptedDate.Equals(CommentSheet.MinDateTime) ? "" : sheet.AcceptedDate.ToShortDateString(),
                 MeetingNumber = _repositoryFacade.MeetingRepository.Get(sheet.MeetingId).Number,
                 Name = _repositoryFacade.DocFileRepository.Get(sheet.DocId).Name,
-                Nation = _repositoryFacade.NationRepository.Get(sheet.NationId).Abbreviation,
+                Nation = _repositoryFacade.ParticipatingEntityRepository.Get(sheet.NationId).Abbreviation,
                 Status = Enum.GetName(typeof(CommentStatus), sheet.Status),
                 SheetId = sheet.DocId
             };

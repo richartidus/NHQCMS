@@ -45,10 +45,10 @@ namespace Nato.Cms.App.Web.Tests
         private void PrepareSampleNationRepository()
         {
             m_SampleNationRepositoryCallCount = 0;
-            var mockNationRepo = new Mock<INationRepository>();
+            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
             mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>
                 (n => m_SampleNationRepositoryCallCount++);
-            MockRepositoryFacade.NationRepository = mockNationRepo.Object;
+            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
         }
 
         /// <summary>
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexAction_Test()
         {
-            var mockNationRepo = new Mock<INationRepository>();
+            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
 
             var nato = new Community("NATO");
 
@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.Tests
 
                     }
                 );
-            MockRepositoryFacade.NationRepository = mockNationRepo.Object;
+            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
             var controller = new NationController(MockRepositoryFacade);
             var view = controller.Index() as ViewResult;
             var model = view.Model as IEnumerable<NationViewModel>;
@@ -168,9 +168,9 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdatingNationNotExistRequest()
         {
 
-            var mockNationRepo = new Mock<INationRepository>();
+            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
             mockNationRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
-            MockRepositoryFacade.NationRepository = mockNationRepo.Object;
+            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
             var controller = new NationController(MockRepositoryFacade);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
@@ -216,11 +216,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateNationExceptionThrown_Test()
         {
-            var mockNationRepo = new Mock<INationRepository>();
+            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
 
             mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
                 .Throws<Exception>();
-            MockRepositoryFacade.NationRepository = mockNationRepo.Object;
+            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
             var viewModel = new NationViewModel() { Name = "Test", Abbreviation = "TES", ShortAbbreviation = "TE" };
             var controller = new NationController(MockRepositoryFacade);
 

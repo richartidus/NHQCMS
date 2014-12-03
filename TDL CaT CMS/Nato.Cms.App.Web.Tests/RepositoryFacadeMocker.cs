@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMovement = new Mock<IMovementRepository>();
             var mockRevisionHist = new Mock<IRevisionHistoryRepository>();
             var mockComment = new Mock<ICommentSheetRepository>();
-            var mockNation = new Mock<INationRepository>();
+            var mockParticipatingEntity = new Mock<IParticipatingEntityRepository>();
             var mockService = new Mock<IServiceRepository>();
             var mockNato = new Mock<INatoRankTitleRepository>();
             var mockCommunity = new Mock<ICommunityRepository>();
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests
                 mockClassification.Object, mockDnco.Object, mockConfig.Object,
                 mockDocType.Object, mockRelease.Object, mockUser.Object,
                 mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object,
-                mockRevisionHist.Object, mockComment.Object, mockNation.Object,
+                mockRevisionHist.Object, mockComment.Object, mockParticipatingEntity.Object,
                 mockService.Object, mockNato.Object, mockCommunity.Object,
                 mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
                 mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,            
