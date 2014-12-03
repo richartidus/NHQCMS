@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [RequireSuperUser]
-        public ActionResult ChangeStatus(int periodId)
+        public ActionResult ChangeStatus(int periodId, bool docs)
         {
             VotingPeriod period = _repositoryFacade.VotingRepository.Get(periodId);
 
@@ -133,8 +133,11 @@ namespace Nato.Cms.App.Web.Controllers
                 period.CloseVotingPeriod();
             else 
                 period.ActivatePeriod();
+            _repositoryFacade.VotingRepository.Save(period);
 
-            return RedirectToAction("Index", period.Meeting.GroupId);
+            var result = docs ? DocumentsByVotingPeriodByMeeting(period.MeetingId) : VotingPeriodByMeeting(period.MeetingId);
+
+            return result;
         }
 
         [HttpPost]

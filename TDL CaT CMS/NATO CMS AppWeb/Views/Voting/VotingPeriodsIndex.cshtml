@@ -21,7 +21,7 @@
     @{Html.RenderPartial("DisplayTemplates/_VotingPeriodDetailsPartialView",new List<VotingPeriodViewModel>());}
 </div>
 @{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
-
+<div class="hidden" id="docs">false</div>
 <script type="text/javascript">
     $(document).ready(function () {
         $('#meetings').change(function () {
