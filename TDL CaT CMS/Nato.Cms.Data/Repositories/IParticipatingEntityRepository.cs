@@ -15,9 +15,17 @@ namespace Nato.Cms.Data.Repositories
         /// <summary>
         /// Returns all partcipating entities of matching type
         /// </summary>
-        /// <typeparam name="TPartcipatingEntity">Fileter for Partcipating entity</typeparam>
+        /// <typeparam name="TParticipatingEntitycipatingEntity">Fileter for Partcipating entity</typeparam>
         /// <returns></returns>
-        IEnumerable<TPartcipatingEntity> Get<TPartcipatingEntity>() where TPartcipatingEntity : ParticipatingEntity;
+        IEnumerable<TParticipatingEntitycipatingEntity> Get<TParticipatingEntitycipatingEntity>(bool includeArchive = false) where TParticipatingEntitycipatingEntity : ParticipatingEntity;
+
+        /// <summary>
+        /// Returns participating entity with matching id as the specified type.
+        /// Throws exception when cast is not possible
+        /// </summary>
+        /// <typeparam name="TParticipatingEntitycipatingEntity">Filter for Partcipating entity</typeparam>
+        /// <returns></returns>
+       TParticipatingEntitycipatingEntity Get<TParticipatingEntitycipatingEntity>(int id) where TParticipatingEntitycipatingEntity : ParticipatingEntity;
 
     }
 }

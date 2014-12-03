@@ -17,9 +17,9 @@ namespace Nato.Cms.Data.Repositories
         /// </summary>
         /// <typeparam name="TPartcipatingEntity"></typeparam>
         /// <returns></returns>
-        public IEnumerable<TPartcipatingEntity> Get<TPartcipatingEntity>() where TPartcipatingEntity : ParticipatingEntity
+        public IEnumerable<TPartcipatingEntity> Get<TPartcipatingEntity>(bool includeArchive =false) where TPartcipatingEntity : ParticipatingEntity
         {
-            return m_DbContext.Set<TPartcipatingEntity>().ToList();
+            return m_DbContext.Set<TPartcipatingEntity>().Where(entity => entity.Archived == includeArchive).ToList();
         }
 
         /// <summary>
@@ -30,6 +30,19 @@ namespace Nato.Cms.Data.Repositories
             : base(dbContext)
         {
 
+        }
+
+        /// <summary>
+        /// Retrieves participating entity matching the supplied Id
+        /// </summary>
+        /// <typeparam name="TParticipatingEntitycipatingEntity"></typeparam>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception">Thrown when participating entity found cannot be cast to specified type</exception>
+        public TParticipatingEntitycipatingEntity Get<TParticipatingEntitycipatingEntity>(int id) where TParticipatingEntitycipatingEntity : ParticipatingEntity
+        {
+            var entity = base.Get(id);
+            return (TParticipatingEntitycipatingEntity) entity;
         }
     }
 }
