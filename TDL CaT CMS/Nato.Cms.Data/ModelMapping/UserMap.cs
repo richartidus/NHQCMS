@@ -23,6 +23,9 @@ namespace Nato.Cms.Data.ModelMapping
                 .IsRequired()
                 .HasMaxLength(30);
 
+            Property(user => user.Status)
+                .IsRequired();
+
             Property(user => user.Organisation)
                 .IsRequired()
                 .HasMaxLength(30);

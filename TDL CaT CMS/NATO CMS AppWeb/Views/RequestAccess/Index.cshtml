@@ -1,3 +1,6 @@
+@using Nato.Cms.App.Web.Helpers
+@using CmsUser = Nato.Cms.Models.Domain.User
+
 @model Nato.Cms.App.Web.Models.RequestAccessViewModel
 @{
     ViewBag.Title = "Request Access";
@@ -14,22 +17,22 @@
         <div class="col-md-4">
             <h4>Personal</h4>
             <div class="form-group">
-                @Html.LabelFor(user => user.GroupId)
-                @Html.DropDownListFor(user => user.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(user => user.GroupId)
+                @Html.LabelFor(model => model.GroupId)
+                @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.GroupId)
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(user => user.RequestedRole)
-                @Html.DropDownListFor(user => user.RequestedRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(user => user.RequestedRole)
+                @Html.LabelFor(model => model.RequestedRole)
+                @Html.DropDownListFor(model => model.RequestedRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.RequestedRole)
             </div>
 
-            <div class="form-group">
-                @Html.LabelFor(user => user.NatoRankTitleId)
-                @Html.DropDownListFor(user => user.NatoRankTitleId, Model.NatoRankTitles, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(user => user.NatoRankTitles)
-            </div>
+            @*<div class="form-group">
+                    @Html.LabelFor(model => model.NatoRankTitleId)
+                    @Html.DropDownListFor(model => model.NatoRankTitleId, Model.NatoRankTitles, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.NatoRankTitles)
+                </div>*@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.LastName)
@@ -44,15 +47,21 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(user => user.NationId)
-                @Html.DropDownListFor(user => user.NationId, Model.Nations, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(user => user.NationId)
+                @Html.LabelFor(model => model.Status)
+                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Status)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.SubStatus)
+                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.SubStatus)
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(user => user.ServiceId)
-                @Html.DropDownListFor(user => user.ServiceId, Model.Services, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(user => user.ServiceId)
+                @Html.LabelFor(model => model.NationId)
+                @Html.DropDownListFor(model => model.NationId, Model.Nations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NationId)
             </div>
 
             <div class="form-group">
@@ -106,7 +115,7 @@
                 @Html.ValidationMessageFor(model => model.Fax)
             </div>
         </div>
-        
+
         <div class="col-md-4">
             <h4>Address</h4>
             <div class="form-group">
@@ -152,7 +161,7 @@
                 @Html.ValidationMessageFor(model => model.CountryId)
             </div>
         </div>
-        
+
         <div class="col-md-12">
             <hr />
 
@@ -166,11 +175,27 @@
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter")
 
+    @(Html.GetEnums<CmsUser.Statuses>())
+
     <script>
         $(document).ready(function () {
             $("#NsnDsn").formatter({
                 'pattern': '{{999}} {{9999}}',
                 'persistent': true
+            });
+
+            $("#@Html.IdFor(model => model.Status)").change(function (e) {
+                var parentNode = $("#@Html.IdFor(model => model.SubStatus)").parent();
+
+                if ($(this).val() == Enum.Statuses.NATO || $(this).val() == Enum.Statuses.Government)
+                {
+                    parentNode.removeClass("hide");
+                    $("#@Html.IdFor(model => model.SubStatus)").rules("add", "required");
+                }
+                else {
+                    parentNode.addClass("hide");
+                    $("#@Html.IdFor(model => model.SubStatus)").rules("remove", "required");
+                }
             });
         });
     </script>

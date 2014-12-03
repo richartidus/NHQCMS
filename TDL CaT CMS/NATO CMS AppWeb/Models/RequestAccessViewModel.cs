@@ -1,10 +1,6 @@
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
@@ -52,18 +48,23 @@ namespace Nato.Cms.App.Web.Models
         public string FirstName { get; set; }
 
         /// <summary>
+        /// The status the user belongs to.
+        /// Nullable so the dropdown defaults to a blank option.
+        /// </summary>
+        [Required]
+        public User.Statuses? Status { get; set; }
+
+        /// <summary>
+        /// The users substatus within their status (e.g. Military, Civilian).
+        /// </summary>
+        public User.SubStatuses? SubStatus { get; set; }
+
+        /// <summary>
         /// The ID of the users nationality.
         /// </summary>
         [Required]
         [DisplayName("Nationality")]
         public int NationId { get; set; }
-
-        /// <summary>
-        /// The ID of the service the user belongs to.
-        /// </summary>
-        [Required]
-        [DisplayName("Service")]
-        public int ServiceId { get; set; }
 
         /// <summary>
         /// The organisation / company the user belongs to.
@@ -179,18 +180,18 @@ namespace Nato.Cms.App.Web.Models
         public SelectList UserTypes { get; set; }
 
         /// <summary>
+        /// List of NATO ranks for the rank dropdown.
+        /// </summary>
+        public SelectList Ranks { get; set; }
+
+        /// <summary>
+        /// List of titles for the title dropdown.
+        /// </summary>
+        public SelectList Titles { get; set; }
+
+        /// <summary>
         /// List of nations for nationality dropdown.
         /// </summary>
         public SelectList Nations { get; set; }
-
-        /// <summary>
-        /// List of services for service dropdown.
-        /// </summary>
-        public SelectList Services { get; set; }
-
-        /// <summary>
-        /// List of NATO ranks and titles for Rank/Title dropdown.
-        /// </summary>
-        public SelectList NatoRankTitles { get; set; }
     }
 }

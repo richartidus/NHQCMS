@@ -50,9 +50,9 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The ID of the service the user belongs to.
         /// </summary>
-        [Required]
-        [DisplayName("Service")]
-        public string Service { get; set; }
+        //[Required]
+        //[DisplayName("Service")]
+        //public string Service { get; set; }
 
         /// <summary>
         /// The organisation / company the user belongs to.

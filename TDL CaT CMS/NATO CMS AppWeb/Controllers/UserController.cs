@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     return Redirect(returnUrl);
                 }
-                
+
                 return RedirectToAction("Index", "Home");
             }
 
@@ -330,7 +330,7 @@ namespace Nato.Cms.App.Web.Controllers
                             if (!systemUser.HasLoginCredentials())
                             {
                                 var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-                                
+
                                 systemUser.CmsUser.CreationToken = creationToken;
                                 systemUser.SaveChanges();
 
@@ -524,7 +524,7 @@ namespace Nato.Cms.App.Web.Controllers
                             throw new UnauthorizedAccessException("Current user cannot reject this account.");
                         }
 
-                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository,m_repositoryFacade.AccountRepository);
+                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
                         var accountRejection = new AccountRejection
                         {
@@ -580,7 +580,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 canApproveRejectAccount = true;
             }
-            else if(account.Status == Account.AccountStatus.AwaitingManagerApproval
+            else if (account.Status == Account.AccountStatus.AwaitingManagerApproval
                 && currentUser.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
             {
                 canApproveRejectAccount = true;
@@ -645,7 +645,6 @@ namespace Nato.Cms.App.Web.Controllers
                 Phone = entity.Phone,
                 Fax = entity.Fax,
                 Nationality = entity.Nationality.Name,
-                Service = entity.Service.Name,
                 AdditionalAddressInfo = entity.AdditionalAddressInfo,
                 HouseNo = entity.HouseNo,
                 Street = entity.Street,
@@ -677,8 +676,8 @@ namespace Nato.Cms.App.Web.Controllers
             var nation = m_repositoryFacade.NationRepository.Get(viewModel.NationId);
             user.Nationality = nation;
 
-            var service = m_repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
-            user.Service = service;
+            //var service = m_repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
+            //user.Service = service;
 
             var country = m_repositoryFacade.NationRepository.Get(viewModel.CountryId);
             user.Country = country;
@@ -721,7 +720,6 @@ namespace Nato.Cms.App.Web.Controllers
                 LastName = entity.LastName,
 
                 NationId = entity.Nationality.Id,
-                ServiceId = entity.Service.Id,
 
                 NsnDsn = entity.NsnDsn,
 
@@ -755,7 +753,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            model.Services = new SelectList(m_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
+            //model.Services = new SelectList(m_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
             model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
 
             return model;

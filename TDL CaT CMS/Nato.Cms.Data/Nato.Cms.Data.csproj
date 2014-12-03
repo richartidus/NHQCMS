@@ -260,6 +260,14 @@
     <Compile Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.Designer.cs">
       <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412031049520_ReplaceServiceWithStatus.cs" />
+    <Compile Include="Migrations\201412031049520_ReplaceServiceWithStatus.Designer.cs">
+      <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.cs" />
+    <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.Designer.cs">
+      <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -285,7 +293,6 @@
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
-    <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CommunityMap.cs" />
@@ -329,7 +336,6 @@
     <Compile Include="Repositories\IAccountRepository.cs" />
     <Compile Include="Repositories\INotificationRepository.cs" />
     <Compile Include="Repositories\IUserRepository.cs" />
-    <Compile Include="Repositories\IServiceRepository.cs" />
     <Compile Include="Repositories\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\IReleasabilityRepository.cs" />
     <Compile Include="Repositories\MeetingRepository.cs" />
@@ -342,7 +348,6 @@
     <Compile Include="Repositories\AccountRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
-    <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
@@ -516,6 +521,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
       <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031049520_ReplaceServiceWithStatus.resx">
+      <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031113258_UserMarkSubStatusNullable.resx">
+      <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

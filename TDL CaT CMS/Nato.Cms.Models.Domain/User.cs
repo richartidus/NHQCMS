@@ -4,11 +4,58 @@ using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
 {
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresSubStatusAttribute : Attribute
+    {
+        public RequiresSubStatusAttribute() { }
+    }
+
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    sealed class DefaultSubStatusAttribute : Attribute
+    {
+        readonly User.SubStatuses m_subStatus;
+
+        // This is a positional argument
+        public DefaultSubStatusAttribute(User.SubStatuses subStatus)
+        {
+            m_subStatus = subStatus;
+        }
+
+        public User.SubStatuses SubStatus
+        {
+            get { return m_subStatus; }
+        }
+    }
+
     /// <summary>
     /// Represents a user in the system
     /// </summary>
     public class User : DataStoreEntityBase<User, int>
     {
+        /// <summary>
+        /// The sector the person belongs to.
+        /// </summary>
+        public enum Statuses
+        {
+            [DefaultSubStatus(SubStatuses.Military)]
+            Military = 0,
+            [RequiresSubStatus]
+            Government = 1,
+            [RequiresSubStatus]
+            NATO = 2,
+            [DefaultSubStatus(SubStatuses.Civilian)]
+            Industry = 3
+        }
+
+        /// <summary>
+        /// The sub sector the person belongs to. Used when sector is set to Government or NATO.
+        /// </summary>
+        public enum SubStatuses
+        {
+            Military = 0,
+            Civilian = 1
+        }
+
         /// <summary>
         /// Regular expression to validate for Alpha-Num-Spec
         /// </summary>
@@ -59,6 +106,16 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="FirstName"/> property
         /// </summary>
         private string m_FirstName = string.Empty;
+
+        /// <summary>
+        /// Member variable for <see cref="Status"/> property
+        /// </summary>
+        private Statuses m_Status;
+
+        /// <summary>
+        /// Member variable for <see cref="SubStatus"/> property
+        /// </summary>
+        private SubStatuses? m_SubStatus;
 
         /// <summary>
         /// Member variable for <see cref="Organisation"/> property
@@ -196,6 +253,24 @@ namespace Nato.Cms.Models.Domain
 
                 m_FirstName = value;
             }
+        }
+
+        /// <summary>
+        /// The status the user belongs to.
+        /// </summary>
+        public Statuses Status
+        {
+            get { return m_Status; }
+            set { m_Status = value; }
+        }
+
+        /// <summary>
+        /// The sub status the user has within their main status (e.g. Military or Civilian).
+        /// </summary>
+        public SubStatuses? SubStatus
+        {
+            get { return m_SubStatus; }
+            set { m_SubStatus = value; }
         }
 
         /// <summary>
@@ -539,7 +614,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public bool SuperUser
         {
-            get { return m_SuperUser;  }
+            get { return m_SuperUser; }
             set { m_SuperUser = value; }
         }
 
@@ -552,15 +627,6 @@ namespace Nato.Cms.Models.Domain
             set { m_CreationToken = value; }
         }
 
-        //constructor for EF
-        public User() { }
-
-        /// <summary>
-        /// constructor
-        /// </summary>
-        /// <param name="id"></param>
-        public User(int id) : base(id) { }
-
         /// <summary>
         /// The NATO rank (or title) the user has
         /// </summary>
@@ -572,13 +638,17 @@ namespace Nato.Cms.Models.Domain
         public virtual Nation Nationality { get; set; }
 
         /// <summary>
-        /// The service the user belongs to
-        /// </summary>
-        public virtual Service Service { get; set; }
-
-        /// <summary>
         /// The users country for their address
         /// </summary>
         public virtual Nation Country { get; set; }
+
+        //constructor for EF
+        public User() { }
+
+        /// <summary>
+        /// constructor
+        /// </summary>
+        /// <param name="id"></param>
+        public User(int id) : base(id) { }
     }
 }
