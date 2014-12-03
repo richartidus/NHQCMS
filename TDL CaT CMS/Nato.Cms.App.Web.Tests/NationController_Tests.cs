@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             m_SampleNationRepositoryCallCount = 0;
             var mockNationRepo = new Mock<IParticipatingEntityRepository>();
-            mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>
+            mockNationRepo.Setup(repo => repo.Save(It.IsAny<ParticipatingEntity>())).Callback<ParticipatingEntity>
                 (n => m_SampleNationRepositoryCallCount++);
             MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
         }
@@ -139,7 +139,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var nato = new Community("NATO");
 
-            mockNationRepo.Setup(m => m.Get(false)).Returns
+            mockNationRepo.Setup(m => m.Get<Nation>(false)).Returns
                 (
                     new List<Nation>()
                     {
@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var mockNationRepo = new Mock<IParticipatingEntityRepository>();
-            mockNationRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
+            mockNationRepo.Setup(repo => repo.Get<Nation>(It.IsAny<int>())).Throws<EntityNotFoundException>();
             MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
             var controller = new NationController(MockRepositoryFacade);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;

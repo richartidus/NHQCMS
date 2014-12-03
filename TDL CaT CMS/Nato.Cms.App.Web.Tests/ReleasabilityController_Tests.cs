@@ -162,7 +162,7 @@ namespace Nato.Cms.App.Web.Tests
             mockReleasabilityContext.Setup(repository => repository.Save(It.IsAny<Releasability>()))
                 .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
 
-            mockNationContext.Setup(repository => repository.Get(It.IsAny<int>()))
+            mockNationContext.Setup(repository => repository.Get<Nation>(It.IsAny<int>()))
                 .Returns((int id) => new Nation("test", id));
             mockFacade.ParticipatingEntityRepository = mockNationContext.Object;
             mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;
@@ -222,7 +222,7 @@ namespace Nato.Cms.App.Web.Tests
                 .Returns((int id) => new Releasability("test", id));
             mockCommunityContext.Setup(repository => repository.Get(It.IsAny<int>()))
                 .Returns((int id) => new Community("test", id));
-            mockNationContext.Setup(repository => repository.Get(It.IsAny<int>()))
+            mockNationContext.Setup(repository => repository.Get<Nation>(It.IsAny<int>()))
                 .Returns((int id) => new Nation("test", id));
             mockFacade.ParticipatingEntityRepository = mockNationContext.Object;
             mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;

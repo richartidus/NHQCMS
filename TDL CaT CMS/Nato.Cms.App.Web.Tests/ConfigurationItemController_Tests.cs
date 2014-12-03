@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Tests
                     }
                 );
 
-            mockNationRepo.Setup(r => r.Get(m_SampleCustodian.Id))
+            mockNationRepo.Setup(r => r.Get<Nation>(m_SampleCustodian.Id))
                 .Returns(m_SampleCustodian);
 
             mockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;

@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableCustodiansToViewBag()
         {
-            var custodians = _repositoryFacade.ParticipatingEntityRepository.Get().OrderBy(nation => nation.Abbreviation);
+            var custodians = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Abbreviation);
             ViewBag.Custodians = custodians;
         }
 
