@@ -18,6 +18,11 @@ namespace Nato.Cms.App.Web.Controllers
             _repositoryFacade = repositoryFacade;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         public ActionResult Index(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -30,6 +35,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         public ActionResult VotingPeriodsIndex(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -43,6 +53,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -57,6 +72,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         #region Getters
+        /// <summary>
+        /// New Voting Period View
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         [HttpGet]
         [RequireSuperUser]
         public ActionResult NewVotingPeriod(int groupId)
@@ -69,6 +89,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// create the View for Editing a Voting Period
+        /// </summary>
+        /// <param name="periodId"></param>
+        /// <returns></returns>
         [HttpGet]
         [RequireSuperUser]
         public ActionResult EditPeriod(int periodId)
@@ -80,6 +105,11 @@ namespace Nato.Cms.App.Web.Controllers
         #endregion
 
         #region PostBacks
+        /// <summary>
+        /// create a New Voting Period from data returned from the View
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         [RequireSuperUser]
         [ValidateAntiForgeryToken]
@@ -100,6 +130,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Update the Voting Period with the data from the View
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         [RequireSuperUser]
         [ValidateAntiForgeryToken]
@@ -123,6 +158,12 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// Activate or Deactivate the Voting period
+        /// </summary>
+        /// <param name="periodId"></param>
+        /// <param name="docs"></param>
+        /// <returns>Returns the appropriate Partial View, depending on which page the Request came from</returns>
         [HttpPost]
         [RequireSuperUser]
         public ActionResult ChangeStatus(int periodId, bool docs)
@@ -140,6 +181,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Partial View for Voting Periods filtered by Meeting
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
         [HttpPost]
         public PartialViewResult VotingPeriodByMeeting(int meetingId)
         {
@@ -148,6 +194,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("DisplayTemplates/_VotingPeriodDetailsPartialView", votingPeriods);
         }
 
+        /// <summary>
+        /// Partial View for Voting Periods and Documents within those periods filtered by Meeting
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
         [HttpPost]
         public PartialViewResult DocumentsByVotingPeriodByMeeting(int meetingId)
         {
@@ -163,6 +214,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
         #endregion
         #region Converters
+        /// <summary>
+        /// Convert  VotingPeriod Entity to its ViewModel
+        /// </summary>
+        /// <param name="votePeriod"></param>
+        /// <returns></returns>
         private VotingPeriodViewModel ConvertToVotingPeriodViewModel(VotingPeriod votePeriod)
         {
 
@@ -178,6 +234,11 @@ namespace Nato.Cms.App.Web.Controllers
             return model;
         }
 
+        /// <summary>
+        /// Convert  VotingPeriod ViewModel to its Entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         private VotingPeriod ConvertToVotingPeriodDomainModel(VotingPeriodViewModel model)
         {
             return new VotingPeriod(model.StartDate, model.EndDate, model.MeetingId, model.Id)
@@ -186,6 +247,11 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
+        /// <summary>
+        /// Convert  Meeting Entity to its ViewModel
+        /// </summary>
+        /// <param name="meeting"></param>
+        /// <returns></returns>
         private MeetingViewModel ConvertToMeetingViewModel(Meeting meeting)
         {
             var viewModel = new MeetingViewModel
@@ -205,6 +271,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
         #endregion
 
+        /// <summary>
+        /// verify that the restraints for when a voting period can be placed are adhered to
+        /// </summary>
+        /// <param name="model"></param>
         private void VerifyRestraints(VotingPeriodViewModel model)
         {
             
