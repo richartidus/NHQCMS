@@ -165,6 +165,7 @@
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\ParticipatingEntityRepositoryDependancyResolver.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
