@@ -345,6 +345,7 @@
     <Compile Include="Repositories\MultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\MultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
+    <Compile Include="Repositories\ParticipatingEntityRepository.cs" />
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
