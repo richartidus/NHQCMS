@@ -71,6 +71,7 @@
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
+    <Compile Include="NatoBody.cs" />
     <Compile Include="ParticipatingEntity.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />

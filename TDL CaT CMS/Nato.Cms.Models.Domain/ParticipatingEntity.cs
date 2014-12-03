@@ -142,7 +142,8 @@ namespace Nato.Cms.Models.Domain
     public enum ParticipatingEntityType : byte 
     {
         Nation= 0,
-        NatoEntity= 1,
-        NonNatoEntity= 2,
+        NatoBody= 1,
+        NonNatoAgency= 2,
+        NatoAgency = 3,
     }
 }
