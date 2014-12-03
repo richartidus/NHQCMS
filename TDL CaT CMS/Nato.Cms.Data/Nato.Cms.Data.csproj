@@ -256,6 +256,10 @@
     <Compile Include="Migrations\201411281730530_IntroduceNationHeirarchy.Designer.cs">
       <DependentUpon>201411281730530_IntroduceNationHeirarchy.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412031136012_AddNatoBody.cs" />
+    <Compile Include="Migrations\201412031136012_AddNatoBody.Designer.cs">
+      <DependentUpon>201412031136012_AddNatoBody.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -516,6 +520,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411281730530_IntroduceNationHeirarchy.resx">
       <DependentUpon>201411281730530_IntroduceNationHeirarchy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031136012_AddNatoBody.resx">
+      <DependentUpon>201412031136012_AddNatoBody.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
