@@ -46,20 +46,13 @@ namespace Nato.Cms.Data.Migrations
               .WithDependentColumn("dbo.Meeting", "HostId")
               .WithDependentColumn("dbo.ReleasabilityNations", "Nation_Id")
               .WithDependentColumn("dbo.User", "Nationality_Id");
-            
-            
+                      
             AddColumn("dbo.Nation", "Archived", c => c.Boolean(nullable: false));
             AddColumn("dbo.Nation", "Abbreviation", c => c.String(nullable: false, maxLength: 3));
             AddColumn("dbo.Nation", "Name", c => c.String(nullable: false, maxLength: 60));
-            
-  
-            
-                     
-            
             DropIndex("dbo.Nation", new[] { "Id" });
             DropIndex("dbo.ParticipatingEntity", "unique_name");
             DropIndex("dbo.ParticipatingEntity", "unique_Abbreviation");
-
             DropTable("dbo.ParticipatingEntity");
             CreateIndex("dbo.Nation", "Abbreviation", unique: true, name: "unique_Abbreviation");
             CreateIndex("dbo.Nation", "Name", unique: true, name: "unique_Name");
