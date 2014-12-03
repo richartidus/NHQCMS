@@ -206,6 +206,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             _repositoryFacade.DocFileRepository.Save(doc);
 
+            VotingPeriod vote = _repositoryFacade.VotingRepository.Get().First(v => v.Meeting.GroupId.Equals(doc.Meeting.GroupId) && v.Active);
+            DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id,vote.PeriodEnd);
+            _repositoryFacade.DocumentVotingLinkRepository.Save(link);
+
             return RedirectToAction("PendingDocuments", new { groupId = doc.Meeting.GroupId });
         }
         #endregion

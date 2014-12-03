@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             List<Meeting> meetings = _repositoryFacade.MeetingRepository.Get(group).ToList();
 
-            if (!meetings.Any() || !meetings.Where(m=>(DateTime.Compare(m.End,DateTime.UtcNow)>=0)).Any())
+            if (!meetings.Any() || !meetings.Any(m => (DateTime.Compare(m.End,DateTime.UtcNow)>=0)))
             {
                 string error = string.Format("No Meetings Available for group {0}", group.Name);
                 if (Session["error"] != null)
@@ -90,8 +90,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (ConfigurationItem configItem in configItems)
                 {
-                    var lastDoc = _repositoryFacade.DocFileRepository.Get().Where(df => df.RevisionNumber == 0 && df.ConfigItemId.Equals(configItem.Id)).OrderBy(df=>df.DLCPNumber);
-                    int dlcpNumber = lastDoc.Count()>0 ? lastDoc.Last().DLCPNumber : 0;
+                    ConfigurationItem item = configItem;
+                    var lastDoc = _repositoryFacade.DocFileRepository.Get().Where(df => df.RevisionNumber == 0 && df.ConfigItemId.Equals(item.Id)).OrderBy(df=>df.DLCPNumber);
+                    int dlcpNumber = lastDoc.Any() ? lastDoc.Last().DLCPNumber : 0;
                     configNumbers.Add(configItem.Id, dlcpNumber + 1);
                 }
             }
@@ -140,7 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (objectType)
             {
                 case "ConfigItem":
-                    int id = returnModel.Items.Where(ci => ci.Abbreviation.Equals(newSelection)).First().Id;
+                    int id = returnModel.Items.First(ci => ci.Abbreviation.Equals(newSelection)).Id;
                     returnModel.ConfigNumber = returnModel.ConfigNumbers[id];
                     returnModel.Item = returnModel.Items.First(i=>i.Id.Equals(id));
                     break;
@@ -382,7 +383,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
-            if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id)
+            if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id && documentLink!=null)
             {
                 SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 int changePropId =_repositoryFacade.ChangeProposalRepository.Get().First(cp => cp.DocFileId.Equals(documentLink.First().Id)).Id;
@@ -436,11 +437,9 @@ namespace Nato.Cms.App.Web.Controllers
                         break;
                     case "Revisions":
                         builder = new StringBuilder();
-                        ListExtensions.ForEach(_repositoryFacade.DocFileRepository.Get()
-                                .Where(
-                                    df =>
-                                        df.Name.Contains(file.Name.Substring(0, file.Name.LastIndexOf("-", StringComparison.Ordinal))))
-                                .Select(df => df.RevisionNumber), r => builder.Append("R" + r));
+                        _repositoryFacade.DocFileRepository.Get()
+                            .Where(df => df.Name.Contains(file.Name.Substring(0, file.Name.LastIndexOf("-", StringComparison.Ordinal))))
+                            .Select(df => df.RevisionNumber).ForEach(r => builder.Append("R" + r));
                         value = builder.ToString();
                         break;
                     case "ConfigItem":

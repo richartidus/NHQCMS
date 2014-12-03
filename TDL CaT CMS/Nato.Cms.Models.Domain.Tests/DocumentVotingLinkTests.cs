@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void NewDocumentVotingLink_Test()
         {
-            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1);
+            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1, DateTime.UtcNow.AddDays(10));
             
             Assert.IsTrue(docVoting.VotingStarted.Equals(DateTime.UtcNow));
         }
@@ -18,7 +18,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void EndVoting_Test()
         {
-            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1);
+            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1, DateTime.UtcNow.AddDays(10));
 
             docVoting.EndVoting();
 
@@ -28,7 +28,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ChangeVotingStart_Test()
         {
-            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1);
+            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1, DateTime.UtcNow.AddDays(10));
 
             DateTime newDate = DateTime.UtcNow.AddDays(3);
 

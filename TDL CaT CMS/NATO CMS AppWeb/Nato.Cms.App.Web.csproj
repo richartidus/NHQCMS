@@ -163,12 +163,14 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\VotingIndexViewModel.cs" />
     <Compile Include="Models\VotingPeriodDocumentsViewModel.cs" />
     <Compile Include="Models\VotingPeriodIndexViewModel.cs" />
     <Compile Include="Models\VotingPeriodViewModel.cs" />
     <Compile Include="Ninject\DocumentVotingLinkRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\VotingHistoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingPeriodRepositoryDependancyResolver.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />

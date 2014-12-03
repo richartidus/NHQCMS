@@ -36,12 +36,13 @@ namespace Nato.Cms.App.Web.Tests
             var mockVotingPeriod = new Mock<IVotingPeriodRepository>();
             var mockDocVotingLink = new Mock<IDocumentVotingLinkRepository>();
             var mockAccountRejection = new Mock<IAccountRejectionRepository>();
+            var mockVotingHistory = new Mock<IVotingHistoryRepository>();
 
             return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object,
                 mockClassification.Object, mockDnco.Object,mockConfig.Object, mockDocType.Object, mockRelease.Object,mockUser.Object,mockChangeProp.Object,
                 mockMovementHist.Object, mockMovement.Object, mockRevisionHist.Object, mockComment.Object, mockNation.Object, mockService.Object, 
                 mockNato.Object, mockCommunity.Object,mockConfigItemEdition.Object,mockMultiLinkDocs.Object,mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,
-                mockAccount.Object, mockNotification.Object, mockVotingPeriod.Object,mockDocVotingLink.Object, mockAccountRejection.Object);
+                mockAccount.Object, mockNotification.Object, mockVotingPeriod.Object,mockDocVotingLink.Object, mockAccountRejection.Object,mockVotingHistory.Object);
         }
     }
 }

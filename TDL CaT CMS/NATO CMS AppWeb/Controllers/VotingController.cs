@@ -71,6 +71,12 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        public ActionResult ActiveVotingPeriodIndex(int groupId)
+        {
+            
+            return View();
+        }
+
         #region Getters
         /// <summary>
         /// New Voting Period View

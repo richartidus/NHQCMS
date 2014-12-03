@@ -13,7 +13,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DateTime startDate = DateTime.UtcNow;
             DateTime finishTime = DateTime.UtcNow.AddMonths(1);
 
-            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1);
+            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1,1);
 
             Assert.IsTrue(votePeriod.PeriodStart.Equals(startDate));
         }
@@ -24,7 +24,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DateTime startDate = DateTime.ParseExact("03.01.1995","dd.mm.yyyy",CultureInfo.InvariantCulture);
             DateTime finishTime = DateTime.UtcNow.AddMonths(1);
 
-            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1);
+            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1,1);
 
             votePeriod.ChangePeriodStart(DateTime.UtcNow);
         }
@@ -35,7 +35,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DateTime startDate = DateTime.UtcNow;
             DateTime finishTime = DateTime.UtcNow.AddMonths(1);
 
-            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1);
+            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1,1);
 
             votePeriod.CloseVotingPeriod();
 

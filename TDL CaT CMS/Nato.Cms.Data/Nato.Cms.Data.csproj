@@ -256,6 +256,10 @@
     <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.cs" />
+    <Compile Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.Designer.cs">
+      <DependentUpon>201412031518145_AddVotingHistoryAndMovementRestrictions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -291,6 +295,7 @@
     <Compile Include="ModelMapping\ConfigurationItemMap.cs" />
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
+    <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
@@ -338,6 +343,7 @@
     <Compile Include="Repositories\MultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\MultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\NationRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IVotingHistoryRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IVotingPeriodRepository.cs" />
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
@@ -346,6 +352,7 @@
     <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
+    <Compile Include="Repositories\VotingHistoryRepository.cs" />
     <Compile Include="Repositories\VotingPeriodRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
   </ItemGroup>
@@ -515,6 +522,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
       <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.resx">
+      <DependentUpon>201412031518145_AddVotingHistoryAndMovementRestrictions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

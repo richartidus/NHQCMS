@@ -20,11 +20,12 @@ namespace Nato.Cms.Models.Domain
 
         protected DocumentVotingLink() { }
 
-        public DocumentVotingLink(int docId, int votePeriodId)
+        public DocumentVotingLink(int docId, int votePeriodId,DateTime periodEnd)
         {
             DocumentId = docId;
             VotingPeriodId = votePeriodId;
             VotingStarted = DateTime.UtcNow;
+            VotingEnded = periodEnd;
         }
 
         public void EndVoting()

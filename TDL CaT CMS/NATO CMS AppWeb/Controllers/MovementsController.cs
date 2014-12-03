@@ -106,8 +106,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    Movement movement = ConvertToDomainModel(mvm);
-                    _repositoryFacade.MovementRepository.Save(movement);
+                    Movement oldMovement = _repositoryFacade.MovementRepository.Get(mvm.MovementId);
+                    Movement newMovement = new Movement(mvm.MovementName,mvm.MovementOrder,oldMovement.AllowRevisions,oldMovement.AllowVote,mvm.MovementId);
+                    _repositoryFacade.MovementRepository.Save(newMovement);
 
                     view = RedirectToAction("Index");
                 }
@@ -124,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult UpdateMovementHistory(int docId)
         {
             ChangeProposal doc = _repositoryFacade.ChangeProposalRepository.Get().First(cp=>cp.DocFileId.Equals(docId));
-            Meeting currentMeeting = _repositoryFacade.MeetingRepository.Get().Where(m=>DateTime.Compare(m.End,DateTime.UtcNow)>=0).First();
+            Meeting currentMeeting = _repositoryFacade.MeetingRepository.Get().First(m => DateTime.Compare(m.End,DateTime.UtcNow)>=0);
             MovementHistoryViewModel viewModel = new MovementHistoryViewModel
             {
                 Movements=_repositoryFacade.MovementRepository.Get().ToList(),
@@ -134,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MovedTime = DateTime.UtcNow,
                 MeetingNumber=currentMeeting.Number,
                 ChangePropId =doc.Id,
-                MovementId=_repositoryFacade.MovementHistoryRepository.Get().Where(mh=>mh.ChangePropId.Equals(doc.Id)).Last().MovementId,
+                MovementId=_repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangePropId.Equals(doc.Id)).MovementId,
             };
             viewModel.RecentMeetingNumbers.Add(currentMeeting);
             viewModel.MeetingId = currentMeeting.Id;
@@ -192,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private static Movement ConvertToDomainModel(MovementsViewModel mvm)
         {
-            return new Movement(mvm.MovementName,mvm.MovementOrder,mvm.MovementId);
+            return new Movement(mvm.MovementName,mvm.MovementOrder,true,true,mvm.MovementId);
         }
 
         private static MovementHistory ConvertToMovementHistory(MovementHistoryViewModel movehist)

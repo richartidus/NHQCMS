@@ -57,6 +57,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new VotingPeriodMap());
             modelBuilder.Configurations.Add(new DocumentVotingLinkMap());
             modelBuilder.Configurations.Add(new AccountRejectionMap());
+            modelBuilder.Configurations.Add(new VotingHistoyMap());
         }
 
         /// <summary>
