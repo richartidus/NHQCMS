@@ -329,7 +329,6 @@
     <Compile Include="Repositories\IMovementRepository.cs" />
     <Compile Include="Repositories\IMultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\IMultiLinkDocumentsRepository.cs" />
-    <Compile Include="Repositories\INationRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
     <Compile Include="Repositories\IParticipatingEntityRepository.cs" />
     <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
@@ -344,7 +343,6 @@
     <Compile Include="Repositories\MovementRepository.cs" />
     <Compile Include="Repositories\MultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\MultiLinkDocumentsRepository.cs" />
-    <Compile Include="Repositories\NationRepository.cs" />
     <Compile Include="Repositories\ParticipatingEntityRepository.cs" />
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
