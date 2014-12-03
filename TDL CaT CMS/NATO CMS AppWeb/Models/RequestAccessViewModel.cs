@@ -25,11 +25,36 @@ namespace Nato.Cms.App.Web.Models
         public Account.Roles RequestedRole { get; set; }
 
         /// <summary>
-        /// The users NATO Rank or Title.
+        /// The status the user belongs to.
+        /// Nullable so the dropdown defaults to a blank option.
         /// </summary>
         [Required]
-        [DisplayName("Rank / Title")]
-        public int NatoRankTitleId { get; set; }
+        public User.Statuses? Status { get; set; }
+
+        /// <summary>
+        /// The users substatus within their status (e.g. Military, Civilian).
+        /// </summary>
+        public User.SubStatuses? SubStatus { get; set; }
+
+        /// <summary>
+        /// The users NATO Rank.
+        /// Only used for views, controllers need to bind this to the RankTitleId property.
+        /// </summary>
+        [DisplayName("Rank")]
+        public int? RankId { get; set; }
+
+        /// <summary>
+        /// The users title.
+        /// Only used for views, controllers need to bind this to the RankTitleId property.
+        /// </summary>
+        [DisplayName("Title")]
+        public int? TitleId { get; set; }
+
+        /// <summary>
+        /// The Id of the users rank or title.
+        /// </summary>
+        [Required]
+        public int RankTitleId { get; set; }
 
         /// <summary>
         /// The last name of the user.
@@ -46,18 +71,6 @@ namespace Nato.Cms.App.Web.Models
         [MaxLength(30)]
         [DisplayName("First Name")]
         public string FirstName { get; set; }
-
-        /// <summary>
-        /// The status the user belongs to.
-        /// Nullable so the dropdown defaults to a blank option.
-        /// </summary>
-        [Required]
-        public User.Statuses? Status { get; set; }
-
-        /// <summary>
-        /// The users substatus within their status (e.g. Military, Civilian).
-        /// </summary>
-        public User.SubStatuses? SubStatus { get; set; }
 
         /// <summary>
         /// The ID of the users nationality.

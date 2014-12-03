@@ -28,11 +28,29 @@
                 @Html.ValidationMessageFor(model => model.RequestedRole)
             </div>
 
-            @*<div class="form-group">
-                    @Html.LabelFor(model => model.NatoRankTitleId)
-                    @Html.DropDownListFor(model => model.NatoRankTitleId, Model.NatoRankTitles, string.Empty, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.NatoRankTitles)
-                </div>*@
+            <div class="form-group">
+                @Html.LabelFor(model => model.Status)
+                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Status)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.SubStatus)
+                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.SubStatus)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.RankId)
+                @Html.DropDownListFor(model => model.RankId, Model.Ranks, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.RankId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.TitleId)
+                @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.TitleId)
+            </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.LastName)
@@ -44,18 +62,6 @@
                 @Html.LabelFor(model => model.FirstName)
                 @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.FirstName)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Status)
-                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Status)
-            </div>
-
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.SubStatus)
-                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.SubStatus)
             </div>
 
             <div class="form-group">
@@ -176,6 +182,7 @@
     @Scripts.Render("~/bundles/formatter")
 
     @(Html.GetEnums<CmsUser.Statuses>())
+    @(Html.GetEnums<CmsUser.SubStatuses>())
 
     <script>
         $(document).ready(function () {
@@ -185,16 +192,45 @@
             });
 
             $("#@Html.IdFor(model => model.Status)").change(function (e) {
-                var parentNode = $("#@Html.IdFor(model => model.SubStatus)").parent();
+                var subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
+                var subStatusParentNode = subStatusInput.parent();
 
-                if ($(this).val() == Enum.Statuses.NATO || $(this).val() == Enum.Statuses.Government)
-                {
-                    parentNode.removeClass("hide");
+                var selectedValue = parseInt($(this).val());
+
+                subStatusInput.val("").parent().addClass("hide");
+                $("#@Html.IdFor(model => model.RankId)").val("").parent().addClass("hide");
+                $("#@Html.IdFor(model => model.TitleId)").val("").parent().addClass("hide");
+
+                console.log(selectedValue);
+
+                if (selectedValue === Enum.Statuses.NATO || selectedValue === Enum.Statuses.Government) {
+                    subStatusParentNode.removeClass("hide");
+
                     $("#@Html.IdFor(model => model.SubStatus)").rules("add", "required");
                 }
-                else {
-                    parentNode.addClass("hide");
+                else if (selectedValue === Enum.Statuses.Industry || selectedValue === Enum.Statuses.Military) {
                     $("#@Html.IdFor(model => model.SubStatus)").rules("remove", "required");
+
+                    if (selectedValue == Enum.Statuses.Military) {
+                        $("#@Html.IdFor(model => model.RankId)").parent().removeClass("hide");
+                    }
+                    else {
+                        $("#@Html.IdFor(model => model.TitleId)").parent().removeClass("hide");
+                    }
+                }
+            });
+
+            $("#@Html.IdFor(model => model.SubStatus)").change(function (e) {
+                $("#@Html.IdFor(model => model.RankId)").parent().addClass("hide");
+                $("#@Html.IdFor(model => model.TitleId)").parent().addClass("hide");
+
+                var selectedValue = $(this).val();
+
+                if (selectedValue == Enum.SubStatuses.Military) {
+                    $("#@Html.IdFor(model => model.RankId)").parent().removeClass("hide");
+                }
+                else {
+                    $("#@Html.IdFor(model => model.TitleId)").parent().removeClass("hide");
                 }
             });
         });
