@@ -2896,15 +2896,15 @@ BEGIN
 		SET @EndDate=(SELECT m.StartDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = @MeetingId+1)
 
 		INSERT INTO @TempVotingPeriod ("StartDate","EndDate","MeetingId","docId","periodId","DLCPVotingPeriodID")
-		SELECT vp.StartDate, vp.EndDate, (@MeetingId+1),(SELECT rh.ThisDocumentId FROM [cms].[dbo].[RevisionHistory] rh WHERE rh.Revision=r.RevisionNumber AND rh.OriginalDocumentId=r.DLCPID),
-		@PeriodID,vp.DLCPVotingPeriodID
+		SELECT vp.StartDate, vp.EndDate, (@MeetingId+1),rh.ThisDocumentId,@PeriodID,vp.DLCPVotingPeriodID
 		FROM [DLWGCMDB].[dbo].[VotingPeriod] vp
 		JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
 		ON vp.DLCPRevisionID = r.DLCPRevisionID
+		join [cms].[dbo].[RevisionHistory] rh on (rh.Revision=r.RevisionNumber AND rh.OriginalDocumentId=r.DLCPID)
 		WHERE vp.StartDate >= @BeginDate
 		AND vp.EndDate <= @EndDate
 		AND vp.DLCPVotingPeriodID IN (SELECT ov.VotingPeriodID FROM [DLWGVoting].[dbo].[OnlineVoting] ov)
-
+		
 		IF EXISTS (SELECT * FROM @TempVotingPeriod)
 		BEGIN
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
@@ -2928,9 +2928,7 @@ BEGIN
 	END
 
 	INSERT INTO @TempVotingHistory ("movementId","nationId","voteDate","DocVotingId","archived")
-	SELECT ov.SectionID, tnm.newNationId,ov.VoteTime,(SELECT dl.Id FROM [cms].[dbo].[DocumentVotingLink] dl
-		JOIN [cms].[dbo].[RevisionHistory] rh ON DL.DocumentId = RH.ThisDocumentId JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
-		 WHERE rh.Revision=r.RevisionNumber  AND rh.OriginalDocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId),0
+	SELECT ov.SectionID, tnm.newNationId,ov.VoteTime, dl.Id,0
 	FROM [DLWGVoting].[dbo].[OnlineVoting] ov
 	JOIN @TempNationMatching tnm
 	ON ov.NationID = tnm.oldNationId
@@ -2940,9 +2938,13 @@ BEGIN
 	ON vp.DLCPRevisionID = r.DLCPRevisionID
 	JOIN @VotingHistoryLink vhl 
 	ON vhl.DLCPVotingPeriodID=ov.DLCPVotingID
+	jOIN [cms].[dbo].[RevisionHistory] rh ON r.DLCPID = RH.OriginalDocumentId
+	join [cms].[dbo].[DocumentVotingLink] dl
+	on rh.ThisDocumentId=dl.documentId
+	JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
+	WHERE rh.Revision=r.RevisionNumber  AND rh.OriginalDocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId
 
-	--INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
+	INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
 	SELECT * FROM @TempVotingHistory
-	WHERE DocVotingId is not null
 END
 --------------------------------------------------------------------------------------------------------------------------
