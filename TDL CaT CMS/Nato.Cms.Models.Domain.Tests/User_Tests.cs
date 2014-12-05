@@ -17,10 +17,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "Bob Bill",
                 "%",
                 "Ph1l",
-                "A N Other",
                 "<Smith>"
             };
 
@@ -79,10 +77,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "Fred d",
                 "John!",
                 "Ge0rge",
-                "A f",
                 "<Geoff>"
             };
 
@@ -520,8 +516,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "The house which is painted in blue.",
-                "Some extra contact information for post."
+                "NATO HQ",
+                "Unit 32"
             };
 
             var user = new User();
@@ -535,13 +531,13 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void TrimWhiteSpaceOnAdditionalAddressInfo_Test()
         {
-            const string expectedValue = "Some additional address information text.";
+            const string expectedValue = "NATO HQ";
             var untrimmedValues = new[]
             {
-                " Some additional address information text.",
-                "Some additional address information text. ",
-                " Some additional address information text. ",
-                "   Some additional address information text.  "
+                " NATO HQ",
+                "NATO HQ ",
+                " NATO HQ ",
+                "   NATO HQ  "
             };
 
             foreach (var untrimmedValue in untrimmedValues)
