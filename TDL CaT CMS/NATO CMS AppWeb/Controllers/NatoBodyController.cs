@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
@@ -13,6 +14,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller used for managing partcipating entities
     /// </summary>
+    [RequireSuperUser]
     public class NatoBodyController : Controller
     {
         /// <summary>
@@ -35,11 +37,56 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Returns view with all </returns>
         public ActionResult Index()
-        {          
-            var natoBodies = m_participatingEntityRepository.Get<NatoBody>().Select(m=>new NatoBodyViewModel(){Id = m.Id,Name = m.Name,Abbreviation = m.Abbreviation} );
+        {
+            var natoBodies = m_participatingEntityRepository.Get<NatoBody>().Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
             return View(natoBodies);
         }
 
+        /// <summary>
+        /// Returns a view for setting 
+        /// </summary>
+        /// <returns>View for creating new </returns>
+        [HttpGet]
+        public ActionResult New()
+        {
+            var model = new NatoBodyViewModel();
+            return View(model);
+        }
 
-	}
+        /// <summary>
+        /// Creates a new NATO body based on the view model supplied
+        /// </summary>
+        /// <param name="model">NATO body to create</param>
+        /// <returns>View depending on action result</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New([Bind(Exclude = "Id")]NatoBodyViewModel model)
+        {
+            ActionResult view;
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var natoBody = new NatoBody(model.Name, model.Id)
+                    {Abbreviation = model.Abbreviation};
+                    m_participatingEntityRepository.Save(natoBody);
+                    view = RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    view = View(model);
+                    ModelState.AddModelError("",ex.Message);
+                }
+                
+            }
+            else
+            {
+                view = View(model);
+            }
+            return view;
+
+        }
+
+
+    }
 }

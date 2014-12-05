@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -64,8 +65,102 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(expectedId, item.Id);
             Assert.AreEqual(expectedName, item.Name);
             Assert.AreEqual(expectedAbbreviation, item.Abbreviation);
+        }
 
+        /// <summary>
+        /// Ensure that the default new action of controller returns a view with an empty model for editing
+        /// </summary>
+        [TestMethod]
+        public void NewActionDefaultActionReturnsEmptyModel()
+        {
+            var controller = new NatoBodyController(null);
+            var view = controller.New() as ViewResult;
+            var model = view.Model as NatoBodyViewModel;
+            Assert.AreEqual(default(int),model.Id);
+        }
+        
+        /// <summary>
+        /// Ensure that when the controller fails to save the new NATO body that it returns the new view with model still intact
+        /// </summary>
+        [TestMethod]
+        public void NewActionThrowsExceptionReturnsNewViewWithModel()
+        {
+            var repository = new Mock<IParticipatingEntityRepository>();
+            repository.Setup(r => r.Save(It.IsAny<NatoBody>()))
+                .Throws<Exception>();
+            var controller = new NatoBodyController(repository.Object);
+
+            var model = new NatoBodyViewModel() {Id = 1, Abbreviation = "ACO",Name = "Allied Command Operation"};
+
+            var view = controller.New(model) as ViewResult;
+            var returnedModel = view.Model as NatoBodyViewModel;
+
+            Assert.AreEqual(model, returnedModel);
 
         }
+
+        /// <summary>
+        /// Enures that the new action will convert the view model into the domain model correctly
+        /// </summary>
+        [TestMethod]
+        public void NewActionConvertsModelForRepositoryCorrectly()
+        {
+            var natoBodies = new List<ParticipatingEntity>();
+
+            var repository = new Mock<IParticipatingEntityRepository>();
+            repository.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()))
+                .Callback<ParticipatingEntity>(natoBodies.Add);
+
+            var controller = new NatoBodyController(repository.Object);
+            var viewModel = new NatoBodyViewModel() {Id = 0, Abbreviation = "ACO", Name = "Allied Command Operation"};
+            controller.New(viewModel);
+            var newBody = natoBodies.First();
+            Assert.AreEqual(viewModel.Name, newBody.Name);
+            Assert.AreEqual(viewModel.Abbreviation,newBody.Abbreviation);
+
+        }
+
+        /// <summary>
+        /// Ensure that the action redirects to the index when save is successful
+        /// </summary>
+        [TestMethod]
+        public void NewActionSuccessRedirectsToIndex()
+        {
+
+            var repository = new Mock<IParticipatingEntityRepository>();
+            repository.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()));
+
+            var controller = new NatoBodyController(repository.Object);
+            var viewModel = new NatoBodyViewModel() { Id = 0, Abbreviation = "ACO", Name = "Allied Command Operation" };
+            var redirectResult =  controller.New(viewModel) as RedirectToRouteResult;
+
+            Assert.IsNotNull(redirectResult);
+            Assert.AreEqual(redirectResult.RouteValues["action"], "Index");
+            
+        }
+
+        /// <summary>
+        /// Ensure that if a model fails validation the controller returns the new view with model still intact
+        /// </summary>
+        [TestMethod]
+        public void NewActionModelStateErrorReturnsViewWithModel()
+        {
+            var expectedAcronym  = "ACO";
+            var expectedName = "Allied Command Operations";
+
+            var model = new NatoBodyViewModel() {Name = expectedName, Abbreviation = expectedAcronym};
+
+            var repository = new Mock<IParticipatingEntityRepository>();
+            repository.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()));
+
+            var controller = new NatoBodyController(repository.Object);
+            controller.ModelState.AddModelError("test", "test");
+
+            var actionResult = controller.New(model) as ViewResult;
+
+            Assert.AreEqual(model, actionResult.Model);
+
+        }
+
     }
 }
