@@ -19,12 +19,12 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Name)
+                    @Html.ActionLink(item.Name,"Update",new{id=item.Id})                
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Abbreviation)
                 </td>
-                <th></th>
+                <td></td>
             </tr>
         }
 

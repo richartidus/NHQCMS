@@ -7,8 +7,10 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using System.Net;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -159,6 +161,52 @@ namespace Nato.Cms.App.Web.Tests
             var actionResult = controller.New(model) as ViewResult;
 
             Assert.AreEqual(model, actionResult.Model);
+
+        }
+
+        /// <summary>
+        /// Test ensures that requesting carrying out the update action with an id returns the correct details for editing
+        /// </summary>
+        [TestMethod]
+        public void UpdateActionWithIdReturnsCorrectViewModel_Test()
+        {
+            int expectedId = 3;
+            string expectedName = "Allied Command Operations", expectedAbbreviation = "ACO";
+
+            var natoBodies = new List<NatoBody>
+            {
+                new NatoBody(expectedName, expectedId) {Abbreviation = expectedAbbreviation},
+                new NatoBody("Allied Command Transformations", 1) {Abbreviation = "ACT"},
+            };
+
+            var repository = new Mock<IParticipatingEntityRepository>();
+            repository.Setup(r => r.Get<NatoBody>(It.IsAny<int>()))
+                .Returns<int>(i=>natoBodies.FirstOrDefault(b=>b.Id==i));
+
+            var controller = new NatoBodyController(repository.Object);
+
+            var view = controller.Update(expectedId) as ViewResult;
+            var model = view.Model as NatoBodyViewModel;
+            Assert.AreEqual(expectedId,model.Id);
+            Assert.AreEqual(expectedName,model.Name);
+            Assert.AreEqual(expectedAbbreviation,model.Abbreviation);
+        }
+
+        /// <summary>
+        /// Ensure that if the controller cannot find the nato body that it returns correct status code
+        /// </summary>
+        [TestMethod]
+        public void UpdateActionNoNatoBodyFoundOnGet_Test()
+        {
+
+            var repository = new Mock<IParticipatingEntityRepository>();
+
+            repository.Setup(r => r.Get<NatoBody>(It.IsAny<int>()))
+                .Throws<EntityNotFoundException>();
+
+            var controller = new NatoBodyController(repository.Object);
+            var httpStatusErrorResult = controller.Update(2) as HttpStatusCodeResult;
+            Assert.AreEqual(HttpStatusCode.NotFound,(HttpStatusCode)httpStatusErrorResult.StatusCode);
 
         }
 

@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
@@ -86,6 +88,37 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
 
         }
+
+        /// <summary>
+        /// Returns a view for editing a NATO body matching the specified id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            ActionResult view = default(ActionResult);
+
+            try
+            {
+                var natoBody = m_participatingEntityRepository.Get<NatoBody>(id);
+                var viewModel = new NatoBodyViewModel()
+                {
+                    Id = natoBody.Id,
+                    Name = natoBody.Name,
+                    Abbreviation = natoBody.Abbreviation,
+                };
+                view = View(viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+            }
+            return view;
+
+        }
+
+       
 
 
     }
