@@ -1,31 +1,27 @@
+using Nato.Cms.Common;
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
 {
+    /// <summary>
+    /// Attribute for Statuses that require a SubStatus.
+    /// </summary>
     [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresSubStatusAttribute : Attribute
-    {
-        public RequiresSubStatusAttribute() { }
-    }
+    public class RequiresSubStatusAttribute : Attribute { }
 
+    /// <summary>
+    /// Attribute for Statuses that require a Title.
+    /// </summary>
     [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    sealed class DefaultSubStatusAttribute : Attribute
-    {
-        readonly User.SubStatuses m_subStatus;
+    public class RequiresTitleAttribute : Attribute { }
 
-        // This is a positional argument
-        public DefaultSubStatusAttribute(User.SubStatuses subStatus)
-        {
-            m_subStatus = subStatus;
-        }
-
-        public User.SubStatuses SubStatus
-        {
-            get { return m_subStatus; }
-        }
-    }
+    /// <summary>
+    /// Attribute for Statuses that require a Rank and NSN/DSN number.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresRankAttribute : Attribute { }
 
     /// <summary>
     /// Represents a user in the system
@@ -37,13 +33,13 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Statuses
         {
-            [DefaultSubStatus(SubStatuses.Military)]
+            [RequiresRank]
             Military = 0,
             [RequiresSubStatus]
             Government = 1,
             [RequiresSubStatus]
             NATO = 2,
-            [DefaultSubStatus(SubStatuses.Civilian)]
+            [RequiresTitle]
             Industry = 3
         }
 
@@ -52,7 +48,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum SubStatuses
         {
+            [RequiresRank]
             Military = 0,
+            [RequiresTitle]
             Civilian = 1
         }
 
@@ -65,11 +63,6 @@ namespace Nato.Cms.Models.Domain
         /// Regular expression to validate for Alpha-Space
         /// </summary>
         private const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
-
-        /// <summary>
-        /// Regular expression to validate for Alpha-Spec
-        /// </summary>
-        private const string VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s\-]+$";
 
         /// <summary>
         /// Regular expression to validate for Num-Spec
@@ -85,7 +78,7 @@ namespace Nato.Cms.Models.Domain
         /// Regular expression for international phone numbers, using format from:
         /// https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9781449327453/ch04s03.html
         /// </summary>
-        private const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
+        public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
 
         /// <summary>
         /// Regular expression for removing whitespace.
@@ -599,7 +592,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("State cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION);
+                var regex = new Regex(CommonRegex.ALPHA_SPACE_HYPHEN_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("State contains invalid characters.");

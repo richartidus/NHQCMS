@@ -23,9 +23,9 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.RequestedRole)
-                @Html.DropDownListFor(model => model.RequestedRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.RequestedRole)
+                @Html.LabelFor(model => model.UserType)
+                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.UserType)
             </div>
 
             <div class="form-group">
@@ -200,8 +200,10 @@
         var nsnInput;
 
         $(document).ready(function () {
+            /// <summary>Runs initialisation functions once the DOM is ready.</summary>
+
             assignInputsToVars();
-            initFormatterOnNsn();
+            showInputsWithValues();
             bindEventHandlers();
         });
 
@@ -215,12 +217,20 @@
             nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
         }
 
-        function initFormatterOnNsn() {
-            /// <summary>Initialises the formatter.js plugin on the NSN/DSN field.</summary>
+        function showInputsWithValues() {
+            /// <summary>Shows hidden status inputs that have data in them. For use on page load (e.g. when server returns form with model errors).</summary>
 
-            nsnInput.formatter({
-                'pattern': '{{999}} {{9999}}',
-                'persistent': true
+            var inputsToCheck = [
+                subStatusInput,
+                rankInput,
+                titleInput,
+                nsnInput
+            ];
+
+            inputsToCheck.forEach(function (input) {
+                if (input.val() != "") {
+                    showAndRequireInput(input);
+                }
             });
         }
 
