@@ -346,7 +346,7 @@ END
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Movement])
 BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Movement] ON;
-	INSERT INTO [cms].[dbo].[Movement] ("Id","Name","MovementOrder","Active","Archived","AllowVote","AllowRevisions")
+	INSERT INTO [cms].[dbo].[Movement] ("Id","Name","MovementOrder","Archived","Active","AllowVote","AllowRevisions")
 	VALUES (2,'B',1,0,1,1,1),(3,'C',2,0,1,1,1),(4,'D',3,0,1,1,1),(5,'E',4,0,1,1,1),(6,'F',6,0,1,1,0),
 		   (7,'G',8,0,1,0,0),(8,'H',5,0,1,1,1),(9,'I',7,0,1,0,0),(10,'U',0,0,1,0,0),(11,'W',9,0,1,1,0)
 	SET IDENTITY_INSERT [cms].[dbo].[Movement] OFF;

@@ -474,6 +474,7 @@
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
     <Content Include="Views\Voting\EditPeriod.cshtml" />
     <Content Include="Views\Voting\ActiveVotingPeriodIndex.cshtml" />
+    <Content Include="Views\Voting\ConfirmVotes.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,5 +1,4 @@
 @using Nato.Cms.App.Web.Models
-@using Nato.Cms.Models.Domain
 @model ActiveVotingPeriodViewModel
 
 @{
@@ -8,45 +7,92 @@
 
 <h3>@ViewBag.Title</h3>
 <div class="row-fluid">
-    <table class="table">
-        <tr>
-            <th>DLCP Number</th>
-            <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
-            <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
-            @for (int i = 0; i < Model.Movements.Count; i++)
-            {
-                <td class="middle">@Html.DisplayFor(m => m.Movements[i].Name)</td>
-            }
-        </tr>
-        @{
-            if (Model.Documents != null)
-            {
-                foreach (KeyValuePair<int, VotingDocumentData> kvp in Model.Documents)
-                {
-                    <tr>
-                        <td>@kvp.Key</td>
-                        <td>@kvp.Value.Title</td>
-                        <td class="middle">@kvp.Value.Section</td>
-                        @foreach (Movement move in Model.Movements)
-                        {
-                            if (move.AllowVote)
-                            {
-                                <td class="middle">@Html.RadioButtonFor(m => m.VotedMovementIds[kvp.Value.DocId], move.Id)</td>
-                            }
-                            else
-                            {
-                                <td><span></span></td>
-                            }
-                        }
-                    </tr>
-                }
-            }
-        }
-    </table>
-</div>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
 
+        <div class="form-horizontal">
+            <table class="table table-bordered">
+                <tr>
+                    <th>DLCP Number</th>
+                    <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
+                    <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
+                    @for (int i = 0; i < Model.Movements.Count; i++)
+                    {
+                        <th class="middle">@Html.DisplayFor(m => m.Movements[i].Name)</th>
+                    }
+                </tr>
+                @{
+                    if (Model.Documents != null)
+                    {
+                        for (int i=0;i<Model.Documents.Count;i++)
+                        {
+                            <tr id="@Model.Documents.ElementAt(i).Key">
+                                <td>
+                                    @Model.Documents.ElementAt(i).Key
+                                    <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key"/>
+                                </td>
+                                <td>
+                                    @Model.Documents.ElementAt(i).Value.Title
+                                    <input class="hidden" name="Documents[@i].Value.Title" value="@Model.Documents.ElementAt(i).Value.Title" />
+                                    <input class="hidden" name="Documents[@i].Value.DocId" value="@Model.Documents.ElementAt(i).Value.DocId" />
+                                </td>
+                                <td class="middle">
+                                    @Model.Documents.ElementAt(i).Value.Section
+                                    <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
+                                    <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.MovementId" />
+                                </td>
+                                @foreach (MovementData move in Model.Movements)
+                                {
+                                    if (move.AllowVote)
+                                    {
+                                        <td class="middle">
+                                            @Html.RadioButtonFor(m => Model.VotedMovementIds[Model.Documents.ElementAt(i).Key], move.Id)
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        <td><span></span></td>
+                                    }
+                                }
+                                
+                            </tr>
+                        }
+                    }
+                }
+            </table>
+            <div class="form-group">
+                @for (int i = 0; i < Model.Movements.Count; i++)
+                {
+                    <input class="hidden" name="Movements[@i].Id" value="@Model.Movements[i].Id"/>
+                    <input class="hidden" name="Movements[@i].Name" value="@Model.Movements[i].Name" />
+                    <input class="hidden" name="Movements[@i].AllowVote" value="@Model.Movements[i].AllowVote.ToString()" />
+                }
+                <input class="hidden" name="GroupId" value="@Model.GroupId"/>
+                
+            </div>
+            <div class="form-group">
+                @for (int i = 0; i < Model.VotedMovementIds.Count; i++)
+                {
+                    <input class="hidden" name="VotedMovementIds[@i].Key" value="@Model.VotedMovementIds.ElementAt(i).Key" />
+                    <input id="moveKey_@Model.VotedMovementIds.ElementAt(i).Key" class="hidden" name="VotedMovementIds[@i].Value" value="@Model.VotedMovementIds.ElementAt(i).Value" />
+                }
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Cast Vote(s)" class="btn btn-default" />
+            </div>
+        </div>
+    }
+</div>
 <script type="text/javascript">
     $(document).ready(function () {
         $('td span').parent().addClass('grey');
+
+        $('td input').change(function() {
+            var val = this.value;
+            var id = $(this).parents('tr').attr("id");
+
+            $('#moveKey_' + id).attr('value',val);
+        });
     });
 </script>

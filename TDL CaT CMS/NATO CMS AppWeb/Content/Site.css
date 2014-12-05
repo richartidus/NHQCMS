@@ -26,6 +26,7 @@ textarea {
     list-style-type: none;
     padding: 0;
 }
+
 .login-form .alert {
     font-weight: bold;
 }
@@ -36,17 +37,21 @@ textarea {
 .request-access-form input, .request-access-form select {
     max-width: 100%;
 }
+
 .request-access-form .optional-tag {
     color: #999;
     font-style: italic;
 }
+
 .request-access-form .intl-tel-input {
     display: block;
 }
+
 .request-access-form ul {
     list-style-type: none;
     padding: 0;
 }
+
 .request-access-form .alert {
     font-weight: bold;
 }
@@ -117,4 +122,16 @@ input[type="checkbox"].input-validation-error {
 
 .middle {
     text-align: center;
+}
+
+    .middle.move {
+        width: 50px;
+    }
+
+.img-circle {
+    background-color: black;
+    height: 10px;
+    margin-left: 11px;
+    margin-top: 5px;
+    width: 10px;
 }

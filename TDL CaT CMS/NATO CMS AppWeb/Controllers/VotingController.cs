@@ -73,38 +73,6 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
-        public ActionResult ActiveVotingPeriodIndex(int groupId)
-        {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
-
-            ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
-            {
-                GroupId = groupId,
-                GroupName = _repositoryFacade.GroupRepository.Get(groupId).Name,
-                NationName = nation.Name
-            };
-            
-            List<VotingPeriod> activePeriod = _repositoryFacade.VotingRepository.Get().Where(v => v.Active && v.Meeting.GroupId.Equals(groupId)).ToList();
-            if (activePeriod.Any())
-            {
-                int activePeriodId = activePeriod.First().Id;
-
-                List<int> dlcps = _repositoryFacade.VotingHistoryRepository.Get().Where(vh =>vh.DocumentVoting.VotingPeriodId.Equals(activePeriodId) && !vh.NationId.Equals(nation.Id))
-                        .Select(vh => vh.DocumentVoting.DocumentId).ToList();
-
-                model.Documents = _repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => k.DLCPNumber, ConvertToDocumentData);
-                model.Movements = _repositoryFacade.MovementRepository.Get().ToList();
-
-            }
-            return View(model);
-        }
-
         #region Getters
         /// <summary>
         /// New Voting Period View
@@ -112,7 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireSuperUser]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         public ActionResult NewVotingPeriod(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -129,13 +97,61 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="periodId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireSuperUser]
+        [RequireUserInGroupWithRole("groupId",Account.Roles.Manager)]
         public ActionResult EditPeriod(int periodId)
         {
             VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(_repositoryFacade.VotingRepository.Get(periodId));
 
             return View(model);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
+        public ActionResult ActiveVotingPeriodIndex(int groupId)
+        {
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
+
+            ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
+            {
+                GroupId = groupId,
+                GroupName = _repositoryFacade.GroupRepository.Get(groupId).Name,
+                NationName = nation.Name
+            };
+
+            List<VotingPeriod> activePeriod = _repositoryFacade.VotingRepository.Get().Where(v => v.Active && v.Meeting.GroupId.Equals(groupId)).ToList();
+            if (activePeriod.Any())
+            {
+                int activePeriodId = activePeriod.First().Id;
+
+                List<int> dlcps = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.DocumentVoting.VotingPeriodId.Equals(activePeriodId) && !vh.NationId.Equals(nation.Id))
+                        .Select(vh => vh.DocumentVoting.DocumentId).ToList();
+
+                model.Documents = _repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => k.DLCPNumber, ConvertToDocumentData);
+                model.Movements = _repositoryFacade.MovementRepository.Get().Select(convertToMovementData).ToList();
+                model.VotedMovementIds = model.Documents.Keys.ToDictionary(k=>k,v=>0);
+            }
+            return View(model);
+        }
+
+        [HttpGet]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
+        public ActionResult ConfirmVotes(int groupId)
+        {
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
+
+            model.NationName = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Name;
+            model.GroupId = _repositoryFacade.DocFileRepository.Get(model.Documents.First().Value.DocId).Meeting.GroupId;
+            model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
+            return View(model);
+        }
+
         #endregion
 
         #region PostBacks
@@ -145,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireSuperUser]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
         public ActionResult NewVotingPeriod([Bind(Exclude = "Id")]VotingPeriodViewModel model)
         {
@@ -170,7 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireSuperUser]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
@@ -192,6 +208,31 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        [HttpPost]
+        public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel model)
+        {
+            Session.Add("confirmvote", model);
+            return RedirectToAction("ConfirmVotes",new{groupId=model.GroupId});
+        }
+
+        [HttpPost]
+        public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
+        {
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
+            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
+
+            foreach (int dlcp in confirmedDLCPs)
+            {
+                int docVoteLink = _repositoryFacade.DocumentVotingLinkRepository.Get().Last(x => x.Document.Id.Equals(model.Documents[dlcp].DocId)).Id;
+                VotingHistory record = new VotingHistory(docVoteLink,nation.Id,model.VotedMovementIds[dlcp]);
+
+                _repositoryFacade.VotingHistoryRepository.Save(record);
+            }
+
+            return RedirectToAction("Index", new {groupId = model.GroupId});
+        }
+
         /// <summary>
         /// Activate or Deactivate the Voting period
         /// </summary>
@@ -199,7 +240,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="docs"></param>
         /// <returns>Returns the appropriate Partial View, depending on which page the Request came from</returns>
         [HttpPost]
-        [RequireSuperUser]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         public ActionResult ChangeStatus(int periodId, bool docs)
         {
             VotingPeriod period = _repositoryFacade.VotingRepository.Get(periodId);
@@ -321,6 +362,16 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return data;
+        }
+
+        private MovementData convertToMovementData(Movement move)
+        {
+            return new MovementData
+            {
+                Id = move.Id,
+                Name = move.Name,
+                AllowVote = move.AllowVote,
+            };
         }
         #endregion
 
