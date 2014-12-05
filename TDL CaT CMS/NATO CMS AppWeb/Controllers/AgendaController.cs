@@ -41,28 +41,23 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Manage(int id)
         {
             var meetingForGroup = _repositoryFacade.MeetingRepository.Get(id);
+            var sectionHeaders = new List<SectionHeaderItems>
+            {
+                new SectionHeaderItems { Id = 1, Repeating = false, Section_Title = "Meeting Introduction", Section_Order = 5 },
+                new SectionHeaderItems { Id = 2, Repeating = true, Section_Title = "Reports", Section_Order = 4 },
+                new SectionHeaderItems { Id = 3, Repeating = true, Section_Title = "DECISIONS AND TASKING BY THE C3 BOARD AND CAP 1", Section_Order = 3 },
+                new SectionHeaderItems { Id = 4, Repeating = false, Section_Title = "MAINTENANCE AND DEVELOPMENT OF BIT-ORIENTED NPIS FOR TDLs", Section_Order = 2 },
+                new SectionHeaderItems { Id = 5, Repeating = false, Section_Title = "NATO BALLISTIC MISSILE DEFENCE(BMD) (NATO ONLY SESSION)  ", Section_Order = 1 },                
+            };
+
             var viewModel = new AgendaViewModel
             {
-               Meeting_Number = meetingForGroup.Number
+               Meeting_Number = meetingForGroup.Number,
+               Section_Header_Items = sectionHeaders,
             };
 
             return View(viewModel);
         }
 
-        /// <summary>
-        /// Returns a list of Agenda Section Header items for displaying on the view.
-        /// </summary>
-        /// <returns> ### Currently just returns some test items ### </returns>
-        public JsonResult PopulateSectionHeaders()
-        {
-            return Json(
-                    new List<SectionHeaderItems> 
-                    { 
-                        new SectionHeaderItems { Id = 1, Repeating = false, Section_Order = 5, Section_Title = "Section Header Test 1" },
-                        new SectionHeaderItems { Id = 2, Repeating = false, Section_Order = 10, Section_Title = "Section Header Test 2" },
-                        new SectionHeaderItems { Id = 3, Repeating = true, Section_Order = 15, Section_Title = "Section Header Test 3" },
-                    }, JsonRequestBehavior.AllowGet
-            );
-        }
 	}
 }

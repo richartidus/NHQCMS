@@ -1,8 +1,120 @@
-<div class="panel panel-primary">
+@model Nato.Cms.App.Web.Models.AgendaViewModel
+
+<!--This region contains the code for the add a section panel.-->
+<div class="panel panel-default">
     <div class="panel-heading">
-        <h3 class="panel-title">Add Section Header</h3>
+        <h3 class="panel-title">add a section header</h3>
     </div>
     <div class="panel-body">
+        @Html.LabelFor(x => x.Section_Header_Items)
+        @Html.ValidationMessageFor(m => m.Section_Header_Items)
+        @Html.DropDownListFor(
+            x => x.Section_Header_Items,
+                     new SelectList(Model.Section_Header_Items.OrderBy(x => x.Section_Order), "Id", "Section_Title"),
+                     new { @class = "btn btn-default" }
+                 )
+        
+        <div class="pull-right">
+            <span id="EditSectionHeaderArea">
+                <!--
+                This section is populated when the Section Header Items dropdown is changed.
+                A JavaScript Template is used to update the ID of the button which, when clicked
+                will be used as the reference to which Header Item requires updating.
+            -->
+            </span>
+
+            <span id="AddSectionHeaderArea">
+                <a class="btn btn-success" id="Add-Section-Header">Add Section Header</a>
+            </span>
+        </div>
+
+        </div>
+
+        <ul class="list-group">
+            <li class="list-group-item" id="EditSection">
+                <!--This section will be populated when the edit section button is pressed.-->
+            </li>
+            <li class="list-group-item" id="AddSectionHeader">
+                <!--This section will be populated when the add section header is pressed-->
+            </li>
+        </ul>
 
     </div>
-</div>
+
+    <!--Edit Section button template-->
+    <script id="EditSectionHeaderButton" type="application/html-template">
+        <a class="btn btn-warning" id="{{current-selected-header-item-id}}">Edit Section</a>
+    </script>
+
+    <!--Edit Section template-->
+    <script id="EditSectionHeader" type="application/html-template">
+        <section>
+            <button type="button" class="close" id="EditSectionHeaderCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
+            Some stuff here.<br />
+            Some more stuff here.
+            <p>
+                yeah this is some more stuff too.
+            </p>
+        </section>
+    </script>
+
+    <!--Edit Section template-->
+    <script id="AddNewSectionHeader" type="application/html-template">
+        <section>
+            <button type="button" class="close" id="AddNewSectionHeaderCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
+            Add new stuff.<br />
+        </section>
+    </script>
+
+    <script>
+        // Anything that needs loading at page load goes here.
+        $(document).ready(function () {
+            UpdateEditHeaderButton();
+
+            $('#EditSection').hide();       // Hides the <li> element in the list group with id='EditSection'.
+            $('#AddSectionHeader').hide();  // Hides the <li> element in the list group with id='AddSectionHeader'.
+
+            $('select[name="Section_Header_Items"]').change(function () {
+                UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
+            });
+            $('#EditSectionHeaderArea').click(function () {
+                $('#EditSection').show();   // Shows the <li> element pertaining to the list-group.
+                DisplayEditSectionElement();
+            });
+            $('#AddSectionHeaderArea').click(function () {
+                $('#AddSectionHeader').show();
+                DisplayEditSectionElement();
+            });
+
+            $('#EditSection').on("click", "#EditSectionHeaderCloseButton", function () {
+                $('#EditSection').hide();
+            })
+
+            $('#AddSectionHeader').on("click", "#AddNewSectionHeaderCloseButton", function () {
+                $('#AddSectionHeader').hide();
+            })
+        });
+
+        // Updates the Header edit button Id with the Id of the header element in the selected dropdown box.
+        function UpdateEditHeaderButton() {
+            $('#EditSectionHeaderArea').empty();
+            var templateCopy = $('#EditSectionHeaderButton').clone().html();
+            var html = templateCopy.replace('{{current-selected-header-item-id}}', $('select[name = "Section_Header_Items"]').val());
+            $('#EditSectionHeaderArea').append(html);
+        };
+
+        // Displays the edit field for the section header (within the list group).
+        function DisplayEditSectionElement() {
+            $('#EditSection').empty();
+            var templateCopy = $('#EditSectionHeader').clone().html();
+            $('#EditSection').append(templateCopy);
+        }
+
+        // Displays the add new section header (within the list group).
+        function DisplayAddSectionElement() {
+            $('#AddSectionHeader').empty();
+            var templateCopy = $('#EditSectionHeader').clone().html();
+            $('#AddSectionHeader').append(templateCopy);
+        }
+
+    </script>

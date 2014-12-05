@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 
@@ -16,7 +17,7 @@ namespace Nato.Cms.App.Web.Models
         /// The number of the meeting relating to the Agenda being edited.
         /// </summary>
         public int Meeting_Number { get; set; }
-
-        public List<SectionHeaderItems> Section_Header_Items { get; set; }
+        [Display(Name = "Section")]
+        public IList<SectionHeaderItems> Section_Header_Items { get; set; }
     }
 }

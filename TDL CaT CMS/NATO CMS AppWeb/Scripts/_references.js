@@ -36,3 +36,4 @@
 /// <reference path="firstopinion-formatter.js-51c068b/docs/javascripts/formatter.js" />
 /// <reference path="firstopinion-formatter.js-51c068b/docs/javascripts/jquery.formatter.js" />
 /// <reference path="firstopinion-formatter.js-51c068b/docs/javascripts/scale.fix.js" />
+/// <reference path="agenda/agenda.js" />
