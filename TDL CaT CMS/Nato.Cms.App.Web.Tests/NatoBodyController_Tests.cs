@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Tests
         /// Ensure that the default new action of controller returns a view with an empty model for editing
         /// </summary>
         [TestMethod]
-        public void NewActionDefaultActionReturnsEmptyModel()
+        public void NewActionDefaultActionReturnsEmptyModel_Test()
         {
             var controller = new NatoBodyController(null);
             var view = controller.New() as ViewResult;
@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Tests
         /// Ensure that when the controller fails to save the new NATO body that it returns the new view with model still intact
         /// </summary>
         [TestMethod]
-        public void NewActionThrowsExceptionReturnsNewViewWithModel()
+        public void NewActionThrowsExceptionReturnsNewViewWithModel_Test()
         {
             var repository = new Mock<IParticipatingEntityRepository>();
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()))
@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Tests
         /// Enures that the new action will convert the view model into the domain model correctly
         /// </summary>
         [TestMethod]
-        public void NewActionConvertsModelForRepositoryCorrectly()
+        public void NewActionConvertsModelForRepositoryCorrectly_Test()
         {
             var natoBodies = new List<ParticipatingEntity>();
 
@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.Tests
         /// Ensure that the action redirects to the index when save is successful
         /// </summary>
         [TestMethod]
-        public void NewActionSuccessRedirectsToIndex()
+        public void NewActionSuccessRedirectsToIndex_Test()
         {
 
             var repository = new Mock<IParticipatingEntityRepository>();
@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Tests
         /// Ensure that if a model fails validation the controller returns the new view with model still intact
         /// </summary>
         [TestMethod]
-        public void NewActionModelStateErrorReturnsViewWithModel()
+        public void NewActionModelStateErrorReturnsViewWithModel_Test()
         {
             var expectedAcronym  = "ACO";
             var expectedName = "Allied Command Operations";
