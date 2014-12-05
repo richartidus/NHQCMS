@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the Nation
         /// </summary>
         [Required]
-        [RegularExpression(ParticipatingEntity.VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Nation name can only contain characters from the Latin alphabet and spaces")]
+        [RegularExpression(ParticipatingEntity.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Nation name can only contain characters from the Latin alphabet and spaces")]
         public string Name { get; set; }
 
         /// <summary>

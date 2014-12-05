@@ -20,7 +20,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regular expression to validate Nation name
         /// </summary>
-        public const string VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
+        public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
               
         /// <summary>
         /// Member variable for <see cref="Name"/> property
@@ -106,7 +106,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Result of test</returns>
         private bool NameContainsIlegalCharacters(string name)
         {
-            var regEx = new Regex(ParticipatingEntity.VALID_NATION_NAME_CHARACTERS_REGULAR_EXPRESSION);
+            var regEx = new Regex(ParticipatingEntity.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION);
             var result = !regEx.IsMatch(name);
             return result;
         }
