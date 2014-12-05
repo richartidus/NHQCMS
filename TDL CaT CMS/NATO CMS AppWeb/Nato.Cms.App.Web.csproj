@@ -421,7 +421,6 @@
     <Content Include="Views\NatoRankTitle\New.cshtml" />
     <Content Include="Views\NatoRankTitle\Update.cshtml" />
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
-    <Content Include="Views\User\RequestAccess.cshtml" />
     <Content Include="Views\User\Index.cshtml" />
     <Content Include="Views\Movements\Index.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
