@@ -206,15 +206,6 @@ BEGIN
 	(1, 30),
 	(4, 30);
 
-	SET IDENTITY_INSERT [cms].[dbo].[Service] ON;
-	INSERT INTO [cms].[dbo].[Service] ("Id", "Name") VALUES
-	(2, 'Air Force'),
-	(1, 'Army'),
-	(6, 'Civilian'),
-	(5, 'Coast Guard'),
-	(4, 'Marines'),
-	(3, 'Navy');
-	SET IDENTITY_INSERT [cms].[dbo].[Service] OFF;
 
 	INSERT INTO [cms].[dbo].[FileTypes] ("FileExtension", "TemplateExtension", "TypeName") VALUES
 	('.docx','.dotx','WordDoc'),
@@ -235,11 +226,11 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
 	
 	SET IDENTITY_INSERT [cms].[dbo].[User] ON;
-	INSERT INTO [cms].[dbo].[User] ("Id", "LastName", "FirstName", "Organisation", "Position", "Email", "Phone", "AdditionalAddressInfo", "HouseNo", "Street", "City", "State", "ZipCode", "Country", "Nationality_Id", "NatoRankTitle_Id", "Service_Id", "AspNetMembershipId") VALUES
-		(1, 'Newman', 'Ben', 'borwell Ltd.', 'Software Engineer', 'ben.newman@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 'United Kingdom', 28, 1, 6, '747c121d-5ef1-4d70-ad45-4c81be80080c'),
-		(2, 'Green', 'Simon', 'borwell Ltd.', 'Software Engineer', 'simon@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 'United Kingdom', 28, 1, 6, 'ed04451d-0b1a-4e58-98cc-d7ac0ff631dc'),
-		(3, 'Madderson', 'Jack', 'borwell Ltd.', 'Software Engineer', 'jack.madderson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 'United Kingdom', 28, 1, 6, '46842bbb-8e6a-4ffd-92fc-618d2c1678f7'),
-		(4, 'Mathieson', 'George', 'borwell Ltd.', 'Software Engineer', 'george.mathieson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 'United Kingdom', 28, 1, 6, '90f44761-51b1-4176-8a75-2e52fb837205');
+	INSERT INTO [cms].[dbo].[User] ("Id", "LastName", "FirstName", "Organisation", "Position", "Email", "Phone", "AdditionalAddressInfo", "HouseNo", "Street", "City", "State", "ZipCode", "Country_Id", "Nationality_Id", "NatoRankTitle_Id", "Status", "AspNetMembershipId") VALUES
+		(1, 'Newman', 'Ben', 'borwell Ltd.', 'Software Engineer', 'ben.newman@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 28, 28, 1, 3, '747c121d-5ef1-4d70-ad45-4c81be80080c'),
+		(2, 'Green', 'Simon', 'borwell Ltd.', 'Software Engineer', 'simon@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 27, 28, 1, 6, 'ed04451d-0b1a-4e58-98cc-d7ac0ff631dc'),
+		(3, 'Madderson', 'Jack', 'borwell Ltd.', 'Software Engineer', 'jack.madderson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 28, 28, 1, 3, '46842bbb-8e6a-4ffd-92fc-618d2c1678f7'),
+		(4, 'Mathieson', 'George', 'borwell Ltd.', 'Software Engineer', 'george.mathieson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ',28, 28, 1, 3, '90f44761-51b1-4176-8a75-2e52fb837205');
 	SET IDENTITY_INSERT [cms].[dbo].[User] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Account] ON;
