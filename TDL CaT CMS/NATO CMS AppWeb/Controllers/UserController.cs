@@ -149,105 +149,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the registration form for a new user.
-        /// </summary>
-        /// <returns>View containing registration form.</returns>
-        [AllowAnonymous]
-        [RequireAnonymous]
-        [HttpGet]
-        public ActionResult RequestAccess()
-        {
-            var model = GetModelWithPopulatedSelectLists(new UserViewModel());
-
-            return View(model);
-        }
-
-        /// <summary>
-        /// Processes a request access form.
-        /// </summary>
-        /// <param name="model">View model to process.</param>
-        /// <returns>Redirect to index on success with TempData. Reload RequestAccess view on failure.</returns>
-        [AllowAnonymous]
-        [RequireAnonymous]
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult RequestAccess(UserViewModel model)
-        {
-            ActionResult view;
-
-            if (ModelState.IsValid)
-            {
-                using (var transaction = m_repositoryFacade.UserRepository.BeginTransaction())
-                {
-                    try
-                    {
-                        var requestingUserEntity = ConvertToDomainModel(model);
-                        m_repositoryFacade.UserRepository.Save(requestingUserEntity);
-
-                        var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
-
-                        var usersToNotify = GetGroupNationHoD(requestedGroup, requestingUserEntity.Nationality);
-                        var requestedAccountStatus = Account.AccountStatus.AwaitingHoDApproval;
-
-                        if (!usersToNotify.Any())
-                        {
-                            //The selected nation doesn't have a HoD in this group. Bypass and go straight to managers.
-                            usersToNotify = GetGroupManagers(requestedGroup);
-                            requestedAccountStatus = Account.AccountStatus.AwaitingManagerApproval;
-
-                            if (!usersToNotify.Any())
-                            {
-                                //No HoDs or Managers were found
-                                throw new Exception("No Head of Delegate or Managers were found for the selected group and nationality.");
-                            }
-                        }
-
-                        if (!EnumHelper.CheckIfAttributeExistsOnValue<Account.Roles>(model.UserType, typeof(ShowOnRequestAccessPageAttribute)))
-                        {
-                            throw new Exception("Selected user type is not available when requesting access.");
-                        }
-
-                        var requestedAccount = new Account
-                        {
-                            User = requestingUserEntity,
-                            Group = requestedGroup,
-                            Status = requestedAccountStatus,
-                            Role = model.UserType
-                        };
-                        m_repositoryFacade.AccountRepository.Save(requestedAccount);
-
-                        foreach (var userToNotify in usersToNotify)
-                        {
-                            NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                                userToNotify.CmsUser,
-                                String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
-                                    requestedGroup.Name, model.FirstName, model.LastName),
-                                "User", "Pending");
-                        }
-
-                        transaction.Commit();
-                        TempData["requestAccessSuccess"] = true;
-
-                        view = PrepareNewActionSuccessRedirect(model);
-                    }
-                    catch (Exception ex)
-                    {
-                        transaction.Rollback();
-
-                        view = PrepareNewView(model);
-                        ModelState.AddModelError("", ex.Message);
-                    }
-                }
-            }
-            else
-            {
-                view = PrepareNewView(model);
-            }
-
-            return view;
-        }
-
-        /// <summary>
         /// Gets a list of pending group accounts that the currently logged in user can accept/deny.
         /// </summary>
         /// <returns>View containing list of pending accounts.</returns>
@@ -676,9 +577,6 @@ namespace Nato.Cms.App.Web.Controllers
             var nation = m_repositoryFacade.NationRepository.Get(viewModel.NationId);
             user.Nationality = nation;
 
-            //var service = m_repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
-            //user.Service = service;
-
             var country = m_repositoryFacade.NationRepository.Get(viewModel.CountryId);
             user.Country = country;
 
@@ -753,7 +651,6 @@ namespace Nato.Cms.App.Web.Controllers
             model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            //model.Services = new SelectList(m_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
             model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
 
             return model;
