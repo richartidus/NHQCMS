@@ -2253,7 +2253,7 @@ BEGIN
 		ON od.DLCPID = olr.DLCPID
 		JOIN [cms].[dbo].RevisionHistory rh
 		ON olr.DLCPID = rh.OriginalDocumentId
-		where om.DLCPID IN (select id from [cms].[dbo].[DocumentFile])
+		where rh.ThisDocumentId IN (select id from [cms].[dbo].[DocumentFile])
 		AND om.MeetingID IN (select id from [cms].[dbo].[Meeting])
 		AND olr.RevisionNumber=@i
 		AND rh.Revision=@i

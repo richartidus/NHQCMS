@@ -110,3 +110,11 @@ input[type="checkbox"].input-validation-error {
 .span6 {
     width: 50%;
 }
+
+.grey {
+    background-color: grey;
+}
+
+.middle {
+    text-align: center;
+}

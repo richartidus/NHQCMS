@@ -1,3 +1,4 @@
+using System.Net;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -6,6 +7,7 @@ using System.Web.Mvc;
 using System.Linq;
 using Nato.Cms.App.Web.Filters;
 using System;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -71,10 +73,36 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         public ActionResult ActiveVotingPeriodIndex(int groupId)
         {
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
+
+            ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
+            {
+                GroupId = groupId,
+                GroupName = _repositoryFacade.GroupRepository.Get(groupId).Name,
+                NationName = nation.Name
+            };
             
-            return View();
+            List<VotingPeriod> activePeriod = _repositoryFacade.VotingRepository.Get().Where(v => v.Active && v.Meeting.GroupId.Equals(groupId)).ToList();
+            if (activePeriod.Any())
+            {
+                int activePeriodId = activePeriod.First().Id;
+
+                List<int> dlcps = _repositoryFacade.VotingHistoryRepository.Get().Where(vh =>vh.DocumentVoting.VotingPeriodId.Equals(activePeriodId) && !vh.NationId.Equals(nation.Id))
+                        .Select(vh => vh.DocumentVoting.DocumentId).ToList();
+
+                model.Documents = _repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => k.DLCPNumber, ConvertToDocumentData);
+                model.Movements = _repositoryFacade.MovementRepository.Get().ToList();
+
+            }
+            return View(model);
         }
 
         #region Getters
@@ -260,7 +288,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private MeetingViewModel ConvertToMeetingViewModel(Meeting meeting)
         {
-            var viewModel = new MeetingViewModel
+            MeetingViewModel viewModel = new MeetingViewModel
             {
                 Id = meeting.Id,
                 Number = meeting.Number,
@@ -274,6 +302,25 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return viewModel;
+        }
+
+        /// <summary>
+        /// Convert to the data model required for voting against a document
+        /// </summary>
+        /// <param name="doc"></param>
+        /// <returns></returns>
+        private VotingDocumentData ConvertToDocumentData(DocumentFile doc)
+        {
+            MovementHistory movement = _repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangeProp.DocFileId.Equals(doc.Id));
+            VotingDocumentData data = new VotingDocumentData
+            {
+                DocId = doc.Id,
+                MovementId = movement.MovementId,
+                Section = movement.Movemnt.Name,
+                Title = doc.Title,
+            };
+
+            return data;
         }
         #endregion
 

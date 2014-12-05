@@ -5,7 +5,19 @@ namespace Nato.Cms.App.Web.Models
 {
     public class ActiveVotingPeriodViewModel
     {
-        public Dictionary<int,DocumentFile> Documents { get; set; }
+        public Dictionary<int,VotingDocumentData> Documents { get; set; }
         public List<Movement> Movements { get; set; }
+        public string GroupName { get; set; }
+        public int GroupId { get; set; }
+        public string NationName { get; set; }
+        public Dictionary<int,int> VotedMovementIds { get; set; }
+    }
+
+    public class VotingDocumentData
+    {
+        public int DocId { get; set; }
+        public string Title { get; set; }
+        public string Section { get; set; }
+        public int MovementId { get; set; }
     }
 }
