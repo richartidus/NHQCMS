@@ -71,17 +71,25 @@
             this.select();
         });
 
-        var actionResponse = function() {
+        var uploadCheck = function() {
             var actionReply = window.location.search;
             var act = "upload=";
-            if (actionReply.indexOf(""+act+"")>-1) {
+
+            return actionReply.indexOf("" + act + "") > -1;
+        };
+
+        var actionResponse = function() {
+            
+            if (uploadCheck) {
                 $('#modalTrigger').click();
                 $('#commitMessage').focus();
             }
         };
 
-        var autoOpenDocument = function(){
-            window.location.href= $('a#open').attr('href');
+        var autoOpenDocument = function() {
+            if (!uploadCheck) {
+                window.location.href = $('a#open').attr('href');
+            }
         };
 
         actionResponse();
