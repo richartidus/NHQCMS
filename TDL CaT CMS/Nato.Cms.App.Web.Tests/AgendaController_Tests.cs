@@ -51,5 +51,42 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsInstanceOfType(result, typeof(JsonResult));
             Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeaderItems>));
         }
+
+        /// <summary>
+        /// Check that we are returned the Json "yep! everything is okay!" response 
+        /// as we mock the storage procedure.
+        /// </summary>
+        [TestMethod]
+        public void Save_Updated_Section_Header()
+        {
+            var updated = new SectionHeaderItems {
+                // blah....
+            };
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result = controller.UpdateListOfSectionHeaders(updated);
+
+            Assert.AreSame(result, "success"); // Or whatever it is in json.. will update this when I implement the controller.
+        }
+
+        /// <summary>
+        /// Check that we are returned the Json "yep! everything is okay!" response 
+        /// as we mock the storage procedure.
+        /// </summary>
+        [TestMethod]
+        public void Save_New_Section_Header()
+        {
+            var updated = new SectionHeaderItems
+            {
+                // blah....
+            };
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result = controller.AddNewSectionHeader(updated);
+
+            Assert.AreSame(result, "success"); // Or whatever it is in json.. will update this when I implement the controller.
+        }
     }
 }

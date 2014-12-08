@@ -84,5 +84,16 @@ namespace Nato.Cms.App.Web.Controllers
             throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// When we want to create a new section header, we check if it is valid and then save it!
+        /// </summary>
+        /// <param name="newSectionHeader"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult AddNewSectionHeader(SectionHeaderItems newSectionHeader)
+        {
+            throw new NotImplementedException();
+        }
+
 	}
 }
