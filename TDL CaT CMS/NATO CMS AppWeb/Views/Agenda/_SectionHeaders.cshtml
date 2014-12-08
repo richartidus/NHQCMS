@@ -83,7 +83,7 @@
             });
             $('#AddSectionHeaderArea').click(function () {
                 $('#AddSectionHeader').show();
-                DisplayEditSectionElement();
+                DisplayAddSectionElement();
             });
 
             $('#EditSection').on("click", "#EditSectionHeaderCloseButton", function () {
@@ -113,7 +113,7 @@
         // Displays the add new section header (within the list group).
         function DisplayAddSectionElement() {
             $('#AddSectionHeader').empty();
-            var templateCopy = $('#EditSectionHeader').clone().html();
+            var templateCopy = $('#AddNewSectionHeader').clone().html();
             $('#AddSectionHeader').append(templateCopy);
         }
 
