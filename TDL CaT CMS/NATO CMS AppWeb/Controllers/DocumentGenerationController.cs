@@ -199,7 +199,7 @@ namespace Nato.Cms.App.Web.Controllers
                     view = null;
                     ModelState.AddModelError("",ex.Message);
                 }
-                view = Json(Url.Action("CheckedOutDocument", "Documents", new { docId = id }));
+                view = Json(Url.Action("CheckedOutDocument", "Documents", new { documentId = id }));
             }
 
             if (!result.Equals(LocalAndSharePointFileManager.Success) && id!=0)
