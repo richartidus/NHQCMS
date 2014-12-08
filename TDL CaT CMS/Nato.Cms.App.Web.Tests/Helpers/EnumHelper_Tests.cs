@@ -87,5 +87,29 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             var attributeCheckResult = EnumHelper.CheckIfAttributeExistsOnValue<TestEnum>(TestEnum.Value2, typeof(TestInclusionAttribute));
             Assert.IsTrue(attributeCheckResult);
         }
+
+        /// <summary>
+        /// Makes sure the GetValueDisplayName returns correct values when the field has a Display attribute on it.
+        /// </summary>
+        [TestMethod]
+        public void GetValueDisplayName_WithAttribute_Test()
+        {
+            var expected = "This Value Should Have Spaces In It When Displayed";
+            var result = EnumHelper.GetValueDisplayName<TestEnum>(TestEnum.ThisValueShouldHaveSpacesInItWhenDisplayed);
+
+            Assert.AreEqual(expected, result);
+        }
+
+        /// <summary>
+        /// Makes sure the GetValueDisplayName returns correct values when the field does not have a Display attribute on it.
+        /// </summary>
+        [TestMethod]
+        public void GetValueDisplayName_WithoutAttribute_Test()
+        {
+            var expected = "Value1";
+            var result = EnumHelper.GetValueDisplayName<TestEnum>(TestEnum.Value1);
+
+            Assert.AreEqual(expected, result);
+        }
     }
 }

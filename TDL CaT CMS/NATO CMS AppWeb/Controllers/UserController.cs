@@ -163,6 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
 
             var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts);
+            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
 
@@ -191,6 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
+                            targetAccount.Role = model.ActualRole;
                             targetAccount.ApprovedByHoD = true;
                             targetAccount.Status = Account.AccountStatus.AwaitingManagerApproval;
                             m_repositoryFacade.AccountRepository.Save(targetAccount);
@@ -210,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                         catch (Exception ex)
                         {
-                            TempData["ApprovalErrorMessage"] = ex.Message;
+                            TempData["ApprovalError"] = ex.Message;
                             transaction.Rollback();
                         }
                     }
@@ -223,6 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
+                            targetAccount.Role = model.ActualRole;
                             targetAccount.ApprovedByManager = true;
 
                             var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
@@ -255,15 +258,18 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                         catch (Exception ex)
                         {
-                            TempData["ApprovalErrorMessage"] = ex.Message;
+                            TempData["ApprovalError"] = ex.Message;
                             transaction.Rollback();
                         }
                     }
                 }
-
-                result = RedirectToAction("Pending", "User");
+            }
+            else
+            {
+                TempData["ApprovalError"] = "Actual User Type is required.";
             }
 
+            result = RedirectToAction("Pending", "User");
             return result;
         }
 

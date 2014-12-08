@@ -55,6 +55,18 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
+        /// Gets the display name of the passed value.
+        /// </summary>
+        /// <typeparam name="enumeratingEnum">The type of the enum the enum value belongs to.</typeparam>
+        /// <param name="enumValue">The value to get the display name for.</param>
+        /// <returns>String with the display name of the enum value.</returns>
+        public static string GetValueDisplayName<enumeratingEnum>(Enum enumValue)
+        {
+            var fieldInfo = typeof(enumeratingEnum).GetField(enumValue.ToString());
+            return GetFieldDisplayName(fieldInfo);
+        }
+
+        /// <summary>
         /// Checks to see if the passed attribute exists on the field.
         /// </summary>
         /// <param name="fieldInfo">The field to check for the attribute on.</param>
