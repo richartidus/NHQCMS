@@ -3,10 +3,6 @@ using System.IO;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
-using PdfSharp.Pdf;
-using PdfSharp.Drawing;
-using System.Text;
-using System;
 using OpenXmlPowerTools;
 using System.Xml.Linq;
 
@@ -37,7 +33,7 @@ namespace Nato.Cms.Models.Domain
 
                 using (WordprocessingDocument doc = WordprocessingDocument.Open(stream, true))
                 {
-                    string pages = doc.ExtendedFilePropertiesPart.Properties.Pages.InnerText.ToString();
+                    string pages = doc.ExtendedFilePropertiesPart.Properties.Pages.InnerText;
                     metaTags.Add("Pages", pages);
 
                     doc.ChangeDocumentType(WordprocessingDocumentType.Document);

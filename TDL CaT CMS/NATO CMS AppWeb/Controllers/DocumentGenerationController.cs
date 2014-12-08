@@ -376,6 +376,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = model.DocNumber + model.DocType.FileType.FileExtension,
                 RevisionNumber = model.Document.RevisionNumber,
                 Status = FileStatus.Draft,
+                Title = model.Title,
             };
             
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
@@ -502,6 +503,9 @@ namespace Nato.Cms.App.Web.Controllers
                         builder = new StringBuilder();
                         model.DocumentLink.ForEach(dl=> builder.AppendLine(dl.Name.Replace(model.DocType.FileType.FileExtension,"")));
                         value = builder.ToString();
+                        break;
+                    case "Date":
+                        value = DateTime.UtcNow.ToShortDateString();
                         break;
                 }
                 metaTags.Add(tag, value);
