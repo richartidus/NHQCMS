@@ -18,10 +18,16 @@ namespace Nato.Cms.Models.Domain
     public class RequiresTitleAttribute : Attribute { }
 
     /// <summary>
-    /// Attribute for Statuses that require a Rank and NSN/DSN number.
+    /// Attribute for Statuses that require a Rank.
     /// </summary>
     [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
     public class RequiresRankAttribute : Attribute { }
+
+    /// <summary>
+    /// Attribute for Statuses that require a NSN/DSN number.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresNsnAttribute : Attribute { }
 
     /// <summary>
     /// Represents a user in the system
@@ -34,10 +40,13 @@ namespace Nato.Cms.Models.Domain
         public enum Statuses
         {
             [RequiresRank]
+            [RequiresNsn]
             Military = 0,
             [RequiresSubStatus]
+            [RequiresNsn]
             Government = 1,
             [RequiresSubStatus]
+            [RequiresNsn]
             NATO = 2,
             [RequiresTitle]
             Industry = 3

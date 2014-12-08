@@ -332,12 +332,19 @@ namespace Nato.Cms.App.Web.Controllers
                 return false;
             }
 
-            var rankAndNsnRequired = IsFieldRequired(model, typeof(RequiresRankAttribute), subStatusRequired);
+            var nsnRequired = EnumHelper.CheckIfAttributeExistsOnValue<CmsUser.Statuses>(model.Status, typeof(RequiresNsnAttribute));
+            if (nsnRequired && model.NsnDsn == null)
+            {
+                ModelState.AddModelError(string.Empty, "NATO / National Communications Network is required.");
+                return false;
+            }
+
+            var rankRequired = IsFieldRequired(model, typeof(RequiresRankAttribute), subStatusRequired);
             var titleRequired = IsFieldRequired(model, typeof(RequiresTitleAttribute), subStatusRequired);
 
-            if (rankAndNsnRequired && (model.RankId == null || string.IsNullOrWhiteSpace(model.NsnDsn)))
+            if (rankRequired && model.RankId == null)
             {
-                ModelState.AddModelError(string.Empty, "Rank and NATO / National Communications Network are both required.");
+                ModelState.AddModelError(string.Empty, "Rank is required.");
                 return false;
             }
             else if (titleRequired && model.TitleId == null)
