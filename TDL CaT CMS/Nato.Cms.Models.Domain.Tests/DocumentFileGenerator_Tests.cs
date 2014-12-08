@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -10,22 +13,35 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void NewDocumentGenerated_Test()
         {
-            const string location = @"C:\Development";
+
+            var location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId","MlDocs","Pages" };
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1);
             DocumentFile file = new DocumentFile(1,1,1,1,1,1,1,1,1){RevisionNumber = 1,Name="testDoc.docx",DocType = docType};
             
-
-            
+                  
             Dictionary<string, string> metaTags = tagList.Where(t=>!t.Equals("Pages")).ToDictionary(tag => tag, tag => "test");
 
             Assert.IsTrue(DocumentFileGenerator.CreateNewDocument(file,metaTags,docType,location),"File was not created");
         }
 
+        /// <summary>
+        /// Determines where on the machine exectuing the test the test asses are located
+        /// </summary>
+        /// <returns></returns>
+        private string GetTestAssetLocation()
+        {
+            var assemblyLocation = Assembly.GetExecutingAssembly().GetName().CodeBase;
+            var assemblyExecutingDirectoryAsUri = Path.GetDirectoryName(assemblyLocation);
+            var assemblyExecutingDirectoryAsFilePath = new Uri(assemblyExecutingDirectoryAsUri).LocalPath;
+            string location = assemblyExecutingDirectoryAsFilePath + @"\ProjectAssets\";
+            return location;
+        }
+
         [TestMethod]
         public void ConvertToPdf_Test()
         {
-            const string location = @"C:\Development";
+            string location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" };
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1) { FileType = new FileType("WordDoc", ".docx", ".dotx") };
             DocumentFile file = new DocumentFile(1, 1, 1, 1, 1, 1, 1, 1, 1) { RevisionNumber = 1, Name = "testDoc.docx", DocType = docType };
