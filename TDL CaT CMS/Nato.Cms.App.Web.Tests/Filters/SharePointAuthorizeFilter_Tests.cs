@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
         }
 
         /// <summary>
-        /// Test to make sure UserHasSharePointCookie calls SignOut when the user has a SharePoint cookie.
+        /// Test to make sure UserHasSharePointCookie calls SignOut when the user does not have a SharePoint cookie.
         /// </summary>
         [TestMethod]
         public void UserHasSharePointCookie_WithoutCookie_Test()
