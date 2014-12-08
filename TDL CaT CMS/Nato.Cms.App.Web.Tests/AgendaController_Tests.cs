@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
-            var result = controller.PopulateSectionHeaders();
+            var result = controller.GetListOfSectionHeadersAsJson();
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
             Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeaderItems>));

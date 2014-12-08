@@ -110,3 +110,8 @@ input[type="checkbox"].input-validation-error {
 .span6 {
     width: 50%;
 }
+
+/* George /Agenda/Manage/ */
+#dropDownHeader {
+        max-width: 100%;
+}

@@ -1,30 +1,30 @@
-@model Nato.Cms.App.Web.Models.AgendaViewModel
-
 <!--This region contains the code for the add a section panel.-->
 <div class="panel panel-default">
     <div class="panel-heading">
-        <h3 class="panel-title">add a section header</h3>
+        <h3 class="panel-title">Section Header</h3>
     </div>
     <div class="panel-body">
-        @Html.LabelFor(x => x.Section_Header_Items)
-        @Html.ValidationMessageFor(m => m.Section_Header_Items)
-        @Html.DropDownListFor(
-            x => x.Section_Header_Items,
-                     new SelectList(Model.Section_Header_Items.OrderBy(x => x.Section_Order), "Id", "Section_Title"),
-                     new { @class = "btn btn-default" }
-                 )
         
+        <!--Header dropdown -->
+
+        <div id="headerDropdown" class="pull-left">
+            <select id="dropDownHeader" class="form-control " name="Section_Header_Items">
+                <!--Populated via the GetListOfSectionHeaders() JS method.-->
+            </select>
+        </div>
+
         <div class="pull-right">
             <span id="EditSectionHeaderArea">
+                <button class="btn btn-warning" disabled><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Section</button>
                 <!--
                 This section is populated when the Section Header Items dropdown is changed.
                 A JavaScript Template is used to update the ID of the button which, when clicked
                 will be used as the reference to which Header Item requires updating.
-            -->
+                -->
             </span>
 
             <span id="AddSectionHeaderArea">
-                <a class="btn btn-success" id="Add-Section-Header">Add Section Header</a>
+                <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add New Section Header</button>
             </span>
         </div>
 
@@ -43,22 +43,64 @@
 
     <!--Edit Section button template-->
     <script id="EditSectionHeaderButton" type="application/html-template">
-        <a class="btn btn-warning" id="{{current-selected-header-item-id}}">Edit Section</a>
+        <button class="btn btn-warning" id="{{current-selected-header-item-id}}"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Section</button>
     </script>
+
+
+
+
+
+
+
+
+
 
     <!--Edit Section template-->
     <script id="EditSectionHeader" type="application/html-template">
-        <section>
-            <button type="button" class="close" id="EditSectionHeaderCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
-            Some stuff here.<br />
-            Some more stuff here.
-            <p>
-                yeah this is some more stuff too.
-            </p>
-        </section>
-    </script>
+    <section>
+        <button type="button" class="close" id="EditSectionHeaderCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
+    </section>
+    <h4><u>Edit {{Heading-Name}}:</u></h4>
 
-    <!--Edit Section template-->
+    <form class="form-horizontal" role="form">
+        <div class="form-group">
+            <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
+            <div class="col-sm-10">
+                <input class="form-control" id="sectionTitle" placeholder="{{Old-Heading-Name}}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
+            <div class="col-sm-10">
+                <input class="form-control" id="positionInAgenda" placeholder="{{Old-Agenda-Position}}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Use Agenda Item Next Meeting?:</label>
+            <div class="col-sm-10">
+                <input type="checkbox" id="useAgendaItemNextMeeting" {{Old-Repeating-Value}}>
+            </div>
+        </div>
+    </form>
+
+        <button class="btn btn-success"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
+        <button class="btn btn-danger"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!--Add New Section template-->
     <script id="AddNewSectionHeader" type="application/html-template">
         <section>
             <button type="button" class="close" id="AddNewSectionHeaderCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
@@ -69,18 +111,24 @@
     <script>
         // Anything that needs loading at page load goes here.
         $(document).ready(function () {
-            UpdateEditHeaderButton();
+
+            GetListOfSectionHeaders();
 
             $('#EditSection').hide();       // Hides the <li> element in the list group with id='EditSection'.
+
             $('#AddSectionHeader').hide();  // Hides the <li> element in the list group with id='AddSectionHeader'.
 
             $('select[name="Section_Header_Items"]').change(function () {
                 UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
+                DisplayEditSectionElement();
             });
+
             $('#EditSectionHeaderArea').click(function () {
+                //$('#dropDownHeader').prop("disabled", true);
                 $('#EditSection').show();   // Shows the <li> element pertaining to the list-group.
                 DisplayEditSectionElement();
             });
+
             $('#AddSectionHeaderArea').click(function () {
                 $('#AddSectionHeader').show();
                 DisplayAddSectionElement();
@@ -88,11 +136,13 @@
 
             $('#EditSection').on("click", "#EditSectionHeaderCloseButton", function () {
                 $('#EditSection').hide();
+                //$('#dropDownHeader').prop("disabled", false);
             })
 
             $('#AddSectionHeader').on("click", "#AddNewSectionHeaderCloseButton", function () {
                 $('#AddSectionHeader').hide();
             })
+            
         });
 
         // Updates the Header edit button Id with the Id of the header element in the selected dropdown box.
@@ -106,8 +156,22 @@
         // Displays the edit field for the section header (within the list group).
         function DisplayEditSectionElement() {
             $('#EditSection').empty();
+            var sectionHeaderName = $("#dropDownHeader option:selected").text();
+            var agendaPosition = $("#dropDownHeader option:selected").data('order');
+            var oldRepeatingValue = $("#dropDownHeader option:selected").data('useInNextMeeting');
+            var ischecked = "";
+            if (oldRepeatingValue === true) {
+                ischecked = "checked = 'checked'";
+            }
+
+            console.log(sectionHeaderName);
             var templateCopy = $('#EditSectionHeader').clone().html();
-            $('#EditSection').append(templateCopy);
+            var html = templateCopy
+                .replace('{{Heading-Name}}', sectionHeaderName)
+                .replace('{{Old-Heading-Name}}', sectionHeaderName)
+                .replace('{{Old-Agenda-Position}}', agendaPosition)
+                .replace('{{Old-Repeating-Value}}', ischecked)
+            $('#EditSection').append(html);
         }
 
         // Displays the add new section header (within the list group).
@@ -115,6 +179,22 @@
             $('#AddSectionHeader').empty();
             var templateCopy = $('#AddNewSectionHeader').clone().html();
             $('#AddSectionHeader').append(templateCopy);
-        }
+        };
 
+        // A cool nifty way of getting Json from the controller to populate the dropdown list!
+        function GetListOfSectionHeaders() {
+            $("#dropDownHeader").empty(); // Clear it first, then populate it.
+            $.getJSON(
+                "@Url.Action("GetListOfSectionHeadersAsJson", "Agenda")",
+                function (dataElements) {
+                    console.log(dataElements);
+                    var defaultOption = $('<option selected="true" style="display:none;">Select Section Header...</option>')
+                    $("#dropDownHeader").append(defaultOption);
+
+                    $.each(dataElements, function (key, value) {
+                        var option = $('<option />').val(value.Id).text(value.Section_Title).data('order', value.Section_Order).data('useInNextMeeting', value.Repeating);
+                        $("#dropDownHeader").append(option);
+                    })
+                });
+        };
     </script>
