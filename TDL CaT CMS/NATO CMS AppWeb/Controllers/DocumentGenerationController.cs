@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             List<Meeting> meetings = _repositoryFacade.MeetingRepository.Get(group).ToList();
 
-            if (!meetings.Any() || !meetings.Where(m=>(DateTime.Compare(m.End,DateTime.UtcNow)>=0)).Any())
+            if (!meetings.Any() || !meetings.Any(m => (DateTime.Compare(m.End,DateTime.UtcNow)>=0)))
             {
                 string error = string.Format("No Meetings Available for group {0}", group.Name);
                 if (Session["error"] != null)
@@ -145,7 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (objectType)
             {
                 case "ConfigItem":
-                    int id = returnModel.Items.Where(ci => ci.Abbreviation.Equals(newSelection)).First().Id;
+                    int id = returnModel.Items.First(ci => ci.Abbreviation.Equals(newSelection)).Id;
                     returnModel.ConfigNumber = returnModel.ConfigNumbers[id];
                     returnModel.Item = returnModel.Items.First(i=>i.Id.Equals(id));
                     break;
@@ -193,17 +193,17 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     result=GenerateDocument(model,out id);
+                    view = Json(Url.Action("CheckedOutDocument", "Documents", new { documentId = id }));
                 }
                 catch (Exception ex)
                 {
                     view = null;
                     ModelState.AddModelError("",ex.Message);
                 }
-                view = Json(Url.Action("CheckedOutDocument", "Documents", new { documentId = id }));
             }
 
             if (!result.Equals(LocalAndSharePointFileManager.Success) && id!=0)
-                view = Json(result);
+                view = Json(result.Equals(LocalAndSharePointFileManager.Success) ? "Could not create Document" : result);
 
             return view;
         }
@@ -330,6 +330,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// generate the document
         /// </summary>
         /// <param name="model"></param>
+        /// <param name="id"></param>
         /// <returns></returns>
         private string GenerateDocument(DocumentGenerationViewModel model, out int id)
         {
@@ -341,7 +342,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Status = FileStatus.Draft,
                 Title = model.Title,
             };
-            if (!model.Dnco.Contains("ConfigItem"))
+            if (!model.Dnco.Contains("ConfigurationItem"))
             {
                 file.SetConfigItemIdToDummyId();
             }

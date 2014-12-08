@@ -80,14 +80,14 @@
 
         var actionResponse = function() {
             
-            if (uploadCheck) {
+            if (uploadCheck()) {
                 $('#modalTrigger').click();
                 $('#commitMessage').focus();
             }
         };
 
         var autoOpenDocument = function() {
-            if (!uploadCheck) {
+            if (!uploadCheck()) {
                 window.location.href = $('a#open').attr('href');
             }
         };

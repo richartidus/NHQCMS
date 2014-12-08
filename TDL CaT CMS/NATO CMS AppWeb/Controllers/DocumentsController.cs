@@ -147,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.DocFileRepository.Get(documentId));
             string fileLocation;
-            string result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
+            string result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
 
             ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
 
@@ -178,7 +178,7 @@ namespace Nato.Cms.App.Web.Controllers
             doc.Status = FileStatus.Pending;
             _repositoryFacade.DocFileRepository.Save(doc);
 
-            return RedirectToAction("Document", new { docId = docId });
+            return RedirectToAction("Document", new { docId });
         }
 
         /// <summary>
@@ -418,6 +418,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// convert revision object to RevisionViewModel
         /// </summary>
         /// <param name="revision"></param>
+        /// <param name="user"></param>
         /// <returns></returns>
         private RevisionHistoryViewModel ConvertToRevisionViewModel(RevisionHistory revision, User user)
         {
