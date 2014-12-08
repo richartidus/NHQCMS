@@ -225,7 +225,6 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
-                            targetAccount.Role = model.ActualRole;
                             targetAccount.ApprovedByManager = true;
 
                             var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,

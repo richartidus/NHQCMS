@@ -85,8 +85,8 @@ namespace Nato.Cms.App.Web.Controllers
                         var requestingUser = CreateAndStoreUser(model);
                         var pendingAccount = CreateAndStorePendingAccount(model, requestingUser);
 
-                        transaction.Commit();
                         NotifyApprovalUsers(pendingAccount);
+                        transaction.Commit();
 
                         view = RedirectToLoginWithPendingSuccessMessage();
                     }

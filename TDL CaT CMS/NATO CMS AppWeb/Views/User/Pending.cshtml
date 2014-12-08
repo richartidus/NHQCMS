@@ -54,7 +54,7 @@ else
             </p>
             @foreach (var account in Model.PendingHoDApprovals)
             {
-                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(Nato.Cms.Models.Domain.Account.Roles.HeadOfDelegation);
+                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -192,7 +192,7 @@ else
             </p>
             @foreach (var account in Model.PendingManagerApprovals)
             {
-                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(Nato.Cms.Models.Domain.Account.Roles.HeadOfDelegation);
+                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -294,18 +294,28 @@ else
 
                         <div class="panel-footer">
                             <div class="btn-toolbar pull-right">
-                                <div class="input-group" style="max-width: 350px;">
-                                    <span class="input-group-addon">Requested User Type</span>
-                                    <input type="text" value="@requestedRole" class="form-control" readonly />
-                                </div>
-
-                                <div class="input-group" style="max-width: 450px;">
-                                    <span class="input-group-addon">Actual User Type</span>
-                                    @Html.DropDownListFor(model => model.ActualRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
-                                    <span class="input-group-btn">
+                                
+                                @if (account.ApprovedByHoD)
+                                {
+                                    <div class="input-group" style="max-width: 450px;">
                                         <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
-                                    </span>
-                                </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="input-group" style="max-width: 350px;">
+                                        <span class="input-group-addon">Requested User Type</span>
+                                        <input type="text" value="@requestedRole" class="form-control" readonly />
+                                    </div>
+                                    
+                                    <div class="input-group" style="max-width: 450px;">
+                                        <span class="input-group-addon">Actual User Type</span>
+                                        @Html.DropDownListFor(model => model.ActualRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                                        <span class="input-group-btn">
+                                            <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                        </span>
+                                    </div>
+                                }
 
                                 <div class="btn-group">
                                     <a href="@Url.Action("PendingReject", new { id = @account.Id })" class="btn btn-danger"><span class="glyphicon glyphicon-remove"></span> Reject</a>
