@@ -144,43 +144,53 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Nation] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
-	INSERT INTO [cms].[dbo].[NatoRankTitle] ("Id", "Name") VALUES
-	(32, 'A1'),
-	(33, 'A2'),
-	(34, 'A3'),
-	(35, 'A4'),
-	(36, 'A5'),
-	(37, 'A6'),
-	(38, 'A7'),
-	(26, 'B1'),
-	(27, 'B2'),
-	(28, 'B3'),
-	(29, 'B4'),
-	(30, 'B5'),
-	(31, 'B6'),
-	(24, 'Dr'),
-	(1, 'Mr'),
-	(2, 'Mrs'),
-	(13, 'OF-1'),
-	(14, 'OF-2'),
-	(15, 'OF-3'),
-	(16, 'OF-4'),
-	(17, 'OF-5'),
-	(18, 'OF-6'),
-	(19, 'OF-7'),
-	(20, 'OF-8'),
-	(21, 'OF-9'),
-	(3, 'OR-1'),
-	(4, 'OR-2'),
-	(5, 'OR-3'),
-	(6, 'OR-4'),
-	(7, 'OR-5'),
-	(8, 'OR-6'),
-	(9, 'OR-7'),
-	(10, 'OR-8'),
-	(11, 'OR-9'),
-	(25, 'Prof'),
-	(12, 'WO');
+	INSERT INTO [cms].[dbo].[NatoRankTitle] ("Id", "Name", "RankOrTitle") VALUES
+	(32, 'A1',    0),
+	(33, 'A2',    0),
+	(34, 'A3',    0),
+	(35, 'A4',    0),
+	(36, 'A5',    0),
+	(37, 'A6',    0),
+	(38, 'A7',    0),
+	(26, 'B1',    0),
+	(27, 'B2',    0),
+	(28, 'B3',    0),
+	(29, 'B4',    0),
+	(30, 'B5',    0),
+	(31, 'B6',    0),
+	(24, 'Dr',    1),
+	(1,  'Mr',    1),
+	(2,  'Mrs',   1),
+	(13, 'OF-1',  0),
+	(14, 'OF-2',  0),
+	(15, 'OF-3',  0),
+	(16, 'OF-4',  0),
+	(17, 'OF-5',  0),
+	(18, 'OF-6',  0),
+	(19, 'OF-7',  0),
+	(20, 'OF-8',  0),
+	(21, 'OF-9',  0),
+	(3,  'OR-1',  0),
+	(4,  'OR-2',  0),
+	(5,  'OR-3',  0),
+	(6,  'OR-4',  0),
+	(7,  'OR-5',  0),
+	(8,  'OR-6',  0),
+	(9,  'OR-7',  0),
+	(10, 'OR-8',  0),
+	(11, 'OR-9',  0),
+	(25, 'Prof',  1),
+	(12, 'WO',    0),
+	(39, 'Sgt',   0),
+	(40, 'MSgt',  0),
+	(41, 'Cdr',   0),
+	(42, 'LtCdr', 0),
+	(43, 'Lt',    0),
+	(44, 'Ens',   0),
+	(45, 'Capt',  0),
+	(46, 'SSgt',  0),
+	(47, 'FltLt', 0),
+	(48, 'WgCdr', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
@@ -224,22 +234,6 @@ BEGIN
 	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2),
 	(3,'CPNumber|-|Nation|-|DocType|-|Meeting',3)
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
-	
-	SET IDENTITY_INSERT [cms].[dbo].[User] ON;
-	INSERT INTO [cms].[dbo].[User] ("Id", "LastName", "FirstName", "Organisation", "Position", "Email", "Phone", "AdditionalAddressInfo", "HouseNo", "Street", "City", "State", "ZipCode", "Country_Id", "Nationality_Id", "NatoRankTitle_Id", "Status", "AspNetMembershipId") VALUES
-		(1, 'Newman', 'Ben', 'borwell Ltd.', 'Software Engineer', 'ben.newman@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 28, 28, 1, 3, '747c121d-5ef1-4d70-ad45-4c81be80080c'),
-		(2, 'Green', 'Simon', 'borwell Ltd.', 'Software Engineer', 'simon@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 27, 28, 1, 6, 'ed04451d-0b1a-4e58-98cc-d7ac0ff631dc'),
-		(3, 'Madderson', 'Jack', 'borwell Ltd.', 'Software Engineer', 'jack.madderson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ', 28, 28, 1, 3, '46842bbb-8e6a-4ffd-92fc-618d2c1678f7'),
-		(4, 'Mathieson', 'George', 'borwell Ltd.', 'Software Engineer', 'george.mathieson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ',28, 28, 1, 3, '90f44761-51b1-4176-8a75-2e52fb837205');
-	SET IDENTITY_INSERT [cms].[dbo].[User] OFF;
-
-	SET IDENTITY_INSERT [cms].[dbo].[Account] ON;
-	INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "Group_Id", "User_Id", "Status", "ApprovedByHoD", "ApprovedByManager") VALUES
-	                                  (   1,      1,          3,         1,        3,               1,                   1),
-	                                  (   2,      1,          3,         2,        3,               1,                   1),
-	                                  (   3,      1,          3,         3,        3,               1,                   1),
-	                                  (   4,      1,          3,         4,        3,               1,                   1);
-	SET IDENTITY_INSERT [cms].[dbo].[Account] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -571,7 +565,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=1
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R1',docRev.RevisionNumber,
@@ -588,9 +582,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=1
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -704,7 +698,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=2
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
@@ -818,9 +812,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=3
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -916,7 +910,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=4
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R4',docRev.RevisionNumber,
@@ -933,9 +927,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=4
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1031,7 +1025,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=5
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R5',docRev.RevisionNumber,
@@ -1048,9 +1042,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=5
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1146,7 +1140,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=6
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R6',docRev.RevisionNumber,
@@ -1163,9 +1157,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=6
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1261,7 +1255,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=7
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R7',docRev.RevisionNumber,
@@ -1278,9 +1272,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=7
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1376,7 +1370,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=8
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R8',docRev.RevisionNumber,
@@ -1393,9 +1387,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=8
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1491,7 +1485,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=9
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R9',docRev.RevisionNumber,
@@ -1508,9 +1502,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=9
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1606,7 +1600,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=10
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R10',docRev.RevisionNumber,
@@ -1623,9 +1617,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=10
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1721,7 +1715,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=11
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R11',docRev.RevisionNumber,
@@ -1738,9 +1732,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=11
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1836,7 +1830,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=12
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R12',docRev.RevisionNumber,
@@ -1853,9 +1847,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=12
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -1951,7 +1945,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=13
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R13',docRev.RevisionNumber,
@@ -1968,9 +1962,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=13
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -2066,7 +2060,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=14
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R14',docRev.RevisionNumber,
@@ -2083,9 +2077,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=14
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -2181,7 +2175,7 @@ BEGIN
 	WHERE docRev.RevisionNumber=15
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R15',docRev.RevisionNumber,
@@ -2198,9 +2192,9 @@ BEGIN
 	WHERE docRev.RevisionNumber=15
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
-	
+
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
-	
+
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
 	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
@@ -2255,7 +2249,7 @@ BEGIN
 	JOIN [cms].[dbo].[ChangeProposal] cp
 	ON mh.DocId=cp.DocFileId
 	where mh.DocId in (select id from [cms].[dbo].[DocumentFile])
-	
+
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -2309,7 +2303,7 @@ BEGIN
 	WHERE cs.AcceptedDate IS NULL
 	AND cs.DateCreated IS NOT NULL
 	AND cs.DLCPCommentSheetID not in (20851,20843,20847,20845,20846,20849,20842,20844,20848,20850,21016,20654,20507,20391,20840)
-	
+
 	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId","Active","DlcpNumber")
 	SELECT cs.ElectronicDocument,@DefaultDate,cs.AcceptedDate,fm.NewStatusId,rm.NewReleasabilityId,d.ConfigurationItemID,cs.MeetingID,cm.NewClassificationId,3,cs.DLCPID,cs.OriginatingNationID,cs.Active,d.DLCPNumber
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
@@ -2323,7 +2317,7 @@ BEGIN
 	ON fm.OldStatusId = cs.SubmissionStatusID
 	WHERE cs.AcceptedDate IS NOT NULL
 	AND cs.DateCreated IS NULL
-	
+
 
 
 	INSERT INTO @TempCommentSheetData ("Name","subDate","approvedDate","statusid","releasabilityId","configItemId","MeetingId","classificationid","DocTypeId","Id","NationId","Active","DlcpNumber")
@@ -2341,7 +2335,7 @@ BEGIN
 	AND cs.DateCreated IS NULL
 
 	update @TempCommentSheetData
-	set revNumber=0 
+	set revNumber=0
 	where Name not like '%-R[0-9].doc'
 	AND Name not like '%-R[0-9].docx'
 
