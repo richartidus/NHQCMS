@@ -73,5 +73,16 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(orderedSectionHeaders, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// When the data is posted back into here, we check it (is it valid data) and if so - we save it!
+        /// </summary>
+        /// <param name="updatedSectionheader"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult UpdateListOfSectionHeaders(SectionHeaderItems updatedSectionheader)
+        {
+            throw new NotImplementedException();
+        }
+
 	}
 }

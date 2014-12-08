@@ -46,15 +46,6 @@
         <button class="btn btn-warning" id="{{current-selected-header-item-id}}"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Section</button>
     </script>
 
-
-
-
-
-
-
-
-
-
     <!--Edit Section template-->
     <script id="EditSectionHeader" type="application/html-template">
     <section>
@@ -80,13 +71,14 @@
         <div class="form-group">
             <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Use Agenda Item Next Meeting?:</label>
             <div class="col-sm-10">
-                <input type="checkbox" id="useAgendaItemNextMeeting" {{Old-Repeating-Value}}>
+                <input type="checkbox" id="useAgendaItemNextMeeting" {{old-repeating-value}}>
             </div>
         </div>
     </form>
-
         <button class="btn btn-success"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
         <button class="btn btn-danger"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
+        <br />
+        <br />
 </script>
 
 
@@ -102,11 +94,52 @@
 
     <!--Add New Section template-->
     <script id="AddNewSectionHeader" type="application/html-template">
-        <section>
-            <button type="button" class="close" id="AddNewSectionHeaderCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
-            Add new stuff.<br />
-        </section>
-    </script>
+
+
+    <section>
+        <button type="button" class="close" id="AddNewSectionHeaderCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
+    </section>
+
+    <h4><u>Add New Section Header:</u></h4>
+
+    <form class="form-horizontal" role="form">
+        <div class="form-group">
+            <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
+            <div class="col-sm-10">
+                <input class="form-control" id="sectionTitle" placeholder="Enter Heading Name Here">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
+            <div class="col-sm-10">
+                <input class="form-control" id="positionInAgenda" placeholder="Enter Agenda Position Here">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Use Agenda Item Next Meeting?:</label>
+            <div class="col-sm-10">
+                <input type="checkbox" id="useAgendaItemNextMeeting">
+            </div>
+        </div>
+    </form>
+
+    <button class="btn btn-success"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Save</button>
+
+    <br />
+    <br />
+</script>
+
+
+
+
+
+
+
+
+
+
 
     <script>
         // Anything that needs loading at page load goes here.
@@ -163,8 +196,6 @@
             if (oldRepeatingValue === true) {
                 ischecked = "checked = 'checked'";
             }
-
-            console.log(sectionHeaderName);
             var templateCopy = $('#EditSectionHeader').clone().html();
             var html = templateCopy
                 .replace('{{Heading-Name}}', sectionHeaderName)
