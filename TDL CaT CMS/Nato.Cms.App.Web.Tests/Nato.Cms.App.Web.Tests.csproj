@@ -90,6 +90,7 @@
     <Compile Include="ConfigurationItemEditionController_Tests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
+    <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="NationController_Tests.cs" />
     <Compile Include="CommunityController_Tests.cs" />
