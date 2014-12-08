@@ -43,7 +43,8 @@
             $('#waitingModalTrigger').click();
             var postData = {
                 periodId: $(this).attr('id'),
-                docs:$('#docs').text(),
+                docs: $('#docs').text(),
+                groupId: window.location.search.split('=')[1],
             };
 
             $.ajax({

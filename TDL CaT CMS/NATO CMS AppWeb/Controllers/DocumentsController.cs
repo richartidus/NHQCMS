@@ -174,7 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
             doc.Status = FileStatus.Pending;
             _repositoryFacade.DocFileRepository.Save(doc);
 
-            return RedirectToAction("Document", new { docId = docId });
+            return RedirectToAction("Document", new { docId });
         }
 
         /// <summary>
@@ -206,6 +206,20 @@ namespace Nato.Cms.App.Web.Controllers
 
             _repositoryFacade.DocFileRepository.Save(doc);
 
+            if (doc.RevisionNumber > 0)
+            {
+                int origDocId = _repositoryFacade.RevisionHistoryRepository.Get().Where(rh => rh.ThisDocumentId.Equals(doc.Id))
+                        .Select(rh => rh.OriginalDocumentId).First();
+
+                DocumentFile lastRevision = _repositoryFacade.RevisionHistoryRepository.Get().Where(rh=>rh.OriginalDocumentId.Equals(origDocId) && rh.Revision.Equals(doc.RevisionNumber-1))
+                    .Select(rh=>rh.DocFile).First();
+
+                DocumentVotingLink lastLink =_repositoryFacade.DocumentVotingLinkRepository.Get().First(dv => dv.DocumentId.Equals(lastRevision.Id));
+                lastLink.EndVoting();
+                _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
+            }
+
+            
             VotingPeriod vote = _repositoryFacade.VotingRepository.Get().First(v => v.Meeting.GroupId.Equals(doc.Meeting.GroupId) && v.Active);
             DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id,vote.PeriodEnd);
             _repositoryFacade.DocumentVotingLinkRepository.Save(link);

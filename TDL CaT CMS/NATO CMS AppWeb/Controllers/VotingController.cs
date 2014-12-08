@@ -129,8 +129,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 int activePeriodId = activePeriod.First().Id;
 
-                List<int> dlcps = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.DocumentVoting.VotingPeriodId.Equals(activePeriodId) && !vh.NationId.Equals(nation.Id))
+                List<int> dlcps = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(activePeriodId) && dv.VotingEnded>DateTime.UtcNow)
+                        .Select(dv => dv.DocumentId).ToList();
+
+                List<int> alreadyVoted = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.DocumentId))
                         .Select(vh => vh.DocumentVoting.DocumentId).ToList();
+
+                dlcps.RemoveAll(alreadyVoted.Contains);
 
                 model.Documents = _repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => k.DLCPNumber, ConvertToDocumentData);
                 model.Movements = _repositoryFacade.MovementRepository.Get().Select(convertToMovementData).ToList();
@@ -238,10 +243,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="periodId"></param>
         /// <param name="docs"></param>
+        /// <param name="groupId"></param>
         /// <returns>Returns the appropriate Partial View, depending on which page the Request came from</returns>
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
-        public ActionResult ChangeStatus(int periodId, bool docs)
+        public ActionResult ChangeStatus(int periodId, bool docs, int groupId)
         {
             VotingPeriod period = _repositoryFacade.VotingRepository.Get(periodId);
 
