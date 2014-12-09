@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
@@ -18,6 +19,12 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public int AccountId { get; set; }
+
+        /// <summary>
+        /// The role selected by the HoD or group manager for the pending account to have.
+        /// </summary>
+        [Required]
+        public Account.Roles ActualRole { get; set; }
 
         /// <summary>
         /// The action to perform on the account.
