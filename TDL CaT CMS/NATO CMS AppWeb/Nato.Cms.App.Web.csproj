@@ -181,7 +181,6 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CommunityController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
-    <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Controllers\MultiLinkDocumentSelectionController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
@@ -214,7 +213,6 @@
     <Compile Include="Models\MeetingIndexViewModel.cs" />
     <Compile Include="Models\MeetingViewModel.cs" />
     <Compile Include="Models\MovementHistoryViewModel.cs" />
-    <Compile Include="Models\MovementsViewModel.cs" />
     <Compile Include="Models\MultiLinkDocumentsViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Models\PendingAccountsViewModel.cs" />
@@ -432,9 +430,7 @@
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
     <Content Include="Views\User\RequestAccess.cshtml" />
     <Content Include="Views\User\Index.cshtml" />
-    <Content Include="Views\Movements\Index.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
-    <Content Include="Views\Movements\New.cshtml" />
     <Content Include="Views\Documents\Document.cshtml" />
     <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
@@ -457,8 +453,6 @@
     </Content>
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
-    <Content Include="Views\Movements\Update.cshtml" />
-    <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Community\Delete.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\User\PendingReject.cshtml" />
