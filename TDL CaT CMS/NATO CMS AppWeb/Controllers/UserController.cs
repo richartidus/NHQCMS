@@ -1,11 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens;
-using System.Linq;
-using System.Net;
-using System.Web.Mvc;
-using System.Web.Security;
-using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -15,10 +8,14 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using Ninject.Planning.Targets;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web.Mvc;
+using System.Web.Security;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
-using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -128,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     return Redirect(returnUrl);
                 }
-                
+
                 return RedirectToAction("Index", "Home");
             }
 
@@ -152,100 +149,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the registration form for a new user.
-        /// </summary>
-        /// <returns>View containing registration form.</returns>
-        [AllowAnonymous]
-        [RequireAnonymous]
-        [HttpGet]
-        public ActionResult RequestAccess()
-        {
-            var model = GetModelWithPopulatedSelectLists(new UserViewModel());
-
-            return View(model);
-        }
-
-        /// <summary>
-        /// Processes a request access form.
-        /// </summary>
-        /// <param name="model">View model to process.</param>
-        /// <returns>Redirect to index on success with TempData. Reload RequestAccess view on failure.</returns>
-        [AllowAnonymous]
-        [RequireAnonymous]
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult RequestAccess(UserViewModel model)
-        {
-            ActionResult view;
-
-            if (ModelState.IsValid)
-            {
-                using (var transaction = m_repositoryFacade.UserRepository.BeginTransaction())
-                {
-                    try
-                    {
-                        var requestingUserEntity = ConvertToDomainModel(model);
-                        m_repositoryFacade.UserRepository.Save(requestingUserEntity);
-
-                        var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
-
-                        var usersToNotify = GetGroupNationHoD(requestedGroup, requestingUserEntity.Nationality);
-                        var requestedAccountStatus = Account.AccountStatus.AwaitingHoDApproval;
-
-                        if (!usersToNotify.Any())
-                        {
-                            //The selected nation doesn't have a HoD in this group. Bypass and go straight to managers.
-                            usersToNotify = GetGroupManagers(requestedGroup);
-                            requestedAccountStatus = Account.AccountStatus.AwaitingManagerApproval;
-
-                            if (!usersToNotify.Any())
-                            {
-                                //No HoDs or Managers were found
-                                throw new Exception("No Head of Delegate or Managers were found for the selected group and nationality.");
-                            }
-                        }
-
-                        var requestedAccount = new Account
-                        {
-                            User = requestingUserEntity,
-                            Group = requestedGroup,
-                            Status = requestedAccountStatus,
-                            Role = Account.Roles.User
-                        };
-                        m_repositoryFacade.AccountRepository.Save(requestedAccount);
-
-                        foreach (var userToNotify in usersToNotify)
-                        {
-                            NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                                userToNotify.CmsUser,
-                                String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
-                                    requestedGroup.Name, model.FirstName, model.LastName),
-                                "User", "Pending");
-                        }
-
-                        transaction.Commit();
-                        TempData["requestAccessSuccess"] = true;
-
-                        view = PrepareNewActionSuccessRedirect(model);
-                    }
-                    catch (Exception ex)
-                    {
-                        transaction.Rollback();
-
-                        view = PrepareNewView(model);
-                        ModelState.AddModelError("", ex.Message);
-                    }
-                }
-            }
-            else
-            {
-                view = PrepareNewView(model);
-            }
-
-            return view;
-        }
-
-        /// <summary>
         /// Gets a list of pending group accounts that the currently logged in user can accept/deny.
         /// </summary>
         /// <returns>View containing list of pending accounts.</returns>
@@ -260,6 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
 
             var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts);
+            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
 
@@ -288,6 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
+                            targetAccount.Role = model.ActualRole;
                             targetAccount.ApprovedByHoD = true;
                             targetAccount.Status = Account.AccountStatus.AwaitingManagerApproval;
                             m_repositoryFacade.AccountRepository.Save(targetAccount);
@@ -307,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                         catch (Exception ex)
                         {
-                            TempData["ApprovalErrorMessage"] = ex.Message;
+                            TempData["ApprovalError"] = ex.Message;
                             transaction.Rollback();
                         }
                     }
@@ -322,13 +227,18 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             targetAccount.ApprovedByManager = true;
 
+                            if (targetAccount.ApprovedByHoD == false)
+                            {
+                                targetAccount.Role = model.ActualRole;
+                            }
+
                             var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
                                 m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
                             if (!systemUser.HasLoginCredentials())
                             {
                                 var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-                                
+
                                 systemUser.CmsUser.CreationToken = creationToken;
                                 systemUser.SaveChanges();
 
@@ -343,7 +253,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 );
                                 EmailHelper.SendMessage(email);
 
-                                targetAccount.Status = Account.AccountStatus.Activated;
+                                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
                                 m_repositoryFacade.AccountRepository.Save(targetAccount);
                             }
 
@@ -352,15 +262,18 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                         catch (Exception ex)
                         {
-                            TempData["ApprovalErrorMessage"] = ex.Message;
+                            TempData["ApprovalError"] = ex.Message;
                             transaction.Rollback();
                         }
                     }
                 }
-
-                result = RedirectToAction("Pending", "User");
+            }
+            else
+            {
+                TempData["ApprovalError"] = "Actual User Type is required.";
             }
 
+            result = RedirectToAction("Pending", "User");
             return result;
         }
 
@@ -522,7 +435,7 @@ namespace Nato.Cms.App.Web.Controllers
                             throw new UnauthorizedAccessException("Current user cannot reject this account.");
                         }
 
-                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository,m_repositoryFacade.AccountRepository);
+                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
                         var accountRejection = new AccountRejection
                         {
@@ -578,7 +491,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 canApproveRejectAccount = true;
             }
-            else if(account.Status == Account.AccountStatus.AwaitingManagerApproval
+            else if (account.Status == Account.AccountStatus.AwaitingManagerApproval
                 && currentUser.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
             {
                 canApproveRejectAccount = true;
@@ -643,14 +556,13 @@ namespace Nato.Cms.App.Web.Controllers
                 Phone = entity.Phone,
                 Fax = entity.Fax,
                 Nationality = entity.Nationality.Name,
-                Service = entity.Service.Name,
                 AdditionalAddressInfo = entity.AdditionalAddressInfo,
                 HouseNo = entity.HouseNo,
                 Street = entity.Street,
                 City = entity.City,
                 State = entity.State,
                 ZipCode = entity.ZipCode,
-                Country = entity.Country,
+                CountryId = entity.Country.Id,
                 GroupAccounts = groupAccounts
             };
 
@@ -675,8 +587,8 @@ namespace Nato.Cms.App.Web.Controllers
             var nation = m_repositoryFacade.NationRepository.Get(viewModel.NationId);
             user.Nationality = nation;
 
-            var service = m_repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
-            user.Service = service;
+            var country = m_repositoryFacade.NationRepository.Get(viewModel.CountryId);
+            user.Country = country;
 
             user.NsnDsn = viewModel.NsnDsn;
 
@@ -694,7 +606,6 @@ namespace Nato.Cms.App.Web.Controllers
             user.City = viewModel.City;
             user.State = viewModel.State;
             user.ZipCode = viewModel.ZipCode;
-            user.Country = viewModel.Country;
             user.AdditionalAddressInfo = viewModel.AdditionalAddressInfo;
 
             return user;
@@ -717,7 +628,6 @@ namespace Nato.Cms.App.Web.Controllers
                 LastName = entity.LastName,
 
                 NationId = entity.Nationality.Id,
-                ServiceId = entity.Service.Id,
 
                 NsnDsn = entity.NsnDsn,
 
@@ -736,7 +646,7 @@ namespace Nato.Cms.App.Web.Controllers
                 City = entity.City,
                 State = entity.State,
                 ZipCode = entity.ZipCode,
-                Country = entity.Country
+                CountryId = entity.Country.Id
             };
 
             return viewModel;
@@ -749,8 +659,8 @@ namespace Nato.Cms.App.Web.Controllers
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
             model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
+            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            model.Services = new SelectList(m_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
             model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
 
             return model;
