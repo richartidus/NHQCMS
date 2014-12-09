@@ -3,6 +3,7 @@ using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Data;
+using Nato.Cms.App.Web.Users;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -68,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
                     action = RedirectToAction("Index", "Notification");
                 }
             }
-
+            
             return action;
         }
 

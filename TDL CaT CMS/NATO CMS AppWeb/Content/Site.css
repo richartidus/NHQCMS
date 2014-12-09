@@ -53,6 +53,19 @@ textarea {
 /* /// End request access styles /// */
 
 /* /// Notification styles /// */
+.navbar-badge {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+.navbar-badge > span {
+    border-radius: 20px;
+    padding: 3px 15px;
+    font-size: 20px;
+}
+.navbar-badge .glyphicon {
+    font-size: 28px;
+}
+
 .badge-action-notification {
     background-color: #c9302c;
 }
