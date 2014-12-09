@@ -22,6 +22,11 @@ namespace Nato.Cms.Common
         public const string ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION = @"^[A-Za-z0-9\s]+$";
 
         /// <summary>
+        /// Regular expression to validate for alphabetical, numerical and special
+        /// </summary>
+        public const string ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
+
+        /// <summary>
         /// Regular expression to validate for alphabetical, numerical, hyphens and spaces.
         /// </summary>
         public const string ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION = @"^[A-Za-z0-9\s\-]+$";

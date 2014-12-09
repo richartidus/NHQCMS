@@ -295,7 +295,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Organisation cannot be empty.");
                 }
 
-                var regex = new Regex(CommonRegex.ALPHA_SPACE_HYPHEN_PERIOD_REGULAR_EXPRESSION);
+                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Organisation contains invalid characters.");
@@ -323,7 +323,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Position cannot be empty.");
                 }
 
-                var regex = new Regex(CommonRegex.ALPHA_SPACE_REGULAR_EXPRESSION);
+                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Position contains invalid characters.");
@@ -484,7 +484,7 @@ namespace Nato.Cms.Models.Domain
                 if (!string.IsNullOrEmpty(value))
                 {
                     value = value.Trim();
-                    var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION);
+                    var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("Additional Address Info contains invalid characters.");
@@ -509,7 +509,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Street cannot be empty.");
                 }
 
-                var regex = new Regex(CommonRegex.ALPHA_SPACE_REGULAR_EXPRESSION);
+                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Street contains invalid characters.");
@@ -557,7 +557,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("City cannot be empty.");
                 }
 
-                var regex = new Regex(CommonRegex.ALPHA_SPACE_REGULAR_EXPRESSION);
+                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("City contains invalid characters.");
@@ -582,7 +582,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("ZIP Code cannot be empty.");
                 }
 
-                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION);
+                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("ZIP Code contains invalid characters.");
