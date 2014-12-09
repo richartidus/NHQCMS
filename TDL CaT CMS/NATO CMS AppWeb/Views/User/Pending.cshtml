@@ -294,7 +294,11 @@ else
 
                         <div class="panel-footer">
                             <div class="btn-toolbar pull-right">
-                                
+                                <div class="input-group" style="max-width: 350px;">
+                                    <span class="input-group-addon">Requested User Type</span>
+                                    <input type="text" value="@requestedRole" class="form-control" readonly />
+                                </div>
+
                                 @if (account.ApprovedByHoD)
                                 {
                                     <div class="input-group" style="max-width: 450px;">
@@ -303,11 +307,6 @@ else
                                 }
                                 else
                                 {
-                                    <div class="input-group" style="max-width: 350px;">
-                                        <span class="input-group-addon">Requested User Type</span>
-                                        <input type="text" value="@requestedRole" class="form-control" readonly />
-                                    </div>
-                                    
                                     <div class="input-group" style="max-width: 450px;">
                                         <span class="input-group-addon">Actual User Type</span>
                                         @Html.DropDownListFor(model => model.ActualRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
