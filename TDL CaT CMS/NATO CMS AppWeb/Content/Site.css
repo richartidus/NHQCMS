@@ -52,6 +52,14 @@ textarea {
 }
 /* /// End request access styles /// */
 
+/* /// Notification styles /// */
+.badge-action-notification {
+    background-color: #c9302c;
+}
+.badge-info-notification {
+    background-color: #5bc0de;
+}
+
 .notification-table a {
     height: 100%;
     width: 100%;
