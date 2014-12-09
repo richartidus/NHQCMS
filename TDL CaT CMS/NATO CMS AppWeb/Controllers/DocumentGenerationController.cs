@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// private vars for connecting to the repositories
         /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
+        private readonly RepositoryFacade _repositoryFacade;
 
         /// <summary>
         /// private vars for Revision history storage
@@ -84,14 +84,15 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
-            string nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Abbreviation;
+            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
 
             if (docType.Tags.Contains("ConfigItem"))
             {
                 foreach (ConfigurationItem configItem in configItems)
                 {
-                    var lastDoc = _repositoryFacade.DocFileRepository.Get().Where(df => df.RevisionNumber == 0 && df.ConfigItemId.Equals(configItem.Id)).OrderBy(df=>df.DLCPNumber);
-                    int dlcpNumber = lastDoc.Count()>0 ? lastDoc.Last().DLCPNumber : 0;
+                    var item = configItem;
+                    var lastDoc = _repositoryFacade.DocFileRepository.Get().Where(df => df.RevisionNumber == 0 && df.ConfigItemId.Equals(item.Id)).OrderBy(df=>df.DLCPNumber);
+                    int dlcpNumber = lastDoc.Any() ? lastDoc.Last().DLCPNumber : 0;
                     configNumbers.Add(configItem.Id, dlcpNumber + 1);
                 }
             }
@@ -111,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Classification =classifications.First(),
                 Releasability = releasabilities.First(),
                 Releasabilities = releasabilities,
-                Nation = nation
+                Nation = nation.Abbreviation
             };
 
             if (docType.Tags.Contains("ConfigItem"))
@@ -121,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                docGenerator.ConfigNumber = _repositoryFacade.DocFileRepository.Get().Where(df => df.MeetingId.Equals(meeting.Id) && df.DocTypeId.Equals(docTypeId)).Count() + 1;
+                docGenerator.ConfigNumber = _repositoryFacade.DocFileRepository.Get().Count(df => df.MeetingId.Equals(meeting.Id) && df.NationId.Equals(nation.Id) && df.DocTypeId.Equals(docTypeId)) + 1;
             }
 
             if (Session["model"] != null)
@@ -396,7 +397,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
-            if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id)
+            if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id && documentLink!=null)
             {
                 SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
                 int changePropId =_repositoryFacade.ChangeProposalRepository.Get().First(cp => cp.DocFileId.Equals(documentLink.First().Id)).Id;
