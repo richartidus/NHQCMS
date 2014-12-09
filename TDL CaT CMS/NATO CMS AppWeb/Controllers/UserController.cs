@@ -227,6 +227,11 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             targetAccount.ApprovedByManager = true;
 
+                            if (targetAccount.ApprovedByHoD == false)
+                            {
+                                targetAccount.Role = model.ActualRole;
+                            }
+
                             var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
                                 m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
