@@ -365,6 +365,7 @@ BEGIN
 	AND m.EndDate IS NOT NULL
 	AND m.StartDate IS NOT NULL
 	AND M.HostNationID != 8
+	AND M.Active=1
 
 	INSERT INTO @TempMeeting
 	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
@@ -372,6 +373,7 @@ BEGIN
 	WHERE m.HostNationID IS NULL
 	AND m.StartDate IS NOT NULL
 	AND m.StartDate IS NOT NULL
+	AND M.Active=1
 
 	INSERT INTO @TempMeeting
 	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
@@ -379,7 +381,7 @@ BEGIN
 	WHERE m.HostNationID =8
 	AND m.StartDate IS NOT NULL
 	AND m.StartDate IS NOT NULL
-
+	AND M.Active=1
 
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
 	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId")
