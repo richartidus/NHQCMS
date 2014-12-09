@@ -175,7 +175,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(30)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "State can only contain letters and spaces.")]
+        [RegularExpression(CommonRegex.ALPHA_SPACE_REGULAR_EXPRESSION, ErrorMessage = "State can only contain letters and spaces.")]
         public string State { get; set; }
 
         /// <summary>

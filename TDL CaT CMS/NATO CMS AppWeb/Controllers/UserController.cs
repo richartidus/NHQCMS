@@ -201,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
                             foreach (var userToNotify in usersToNotify)
                             {
                                 NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                                userToNotify.CmsUser,
+                                userToNotify.CmsUser, Notification.Categories.Action,
                                 String.Format("A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now approve or reject the access request.",
                                     targetAccount.User.FirstName, targetAccount.User.LastName, targetAccount.Group.Name),
                                 "User", "Pending");

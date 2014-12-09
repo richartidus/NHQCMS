@@ -252,6 +252,10 @@
     <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412091013128_AddCategoryToNotification.cs" />
+    <Compile Include="Migrations\201412091013128_AddCategoryToNotification.Designer.cs">
+      <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.cs" />
     <Compile Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.Designer.cs">
       <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
@@ -519,14 +523,14 @@
     <EmbeddedResource Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.resx">
       <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
-      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412031049520_ReplaceServiceWithStatus.resx">
       <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412031113258_UserMarkSubStatusNullable.resx">
       <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412091013128_AddCategoryToNotification.resx">
+      <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
