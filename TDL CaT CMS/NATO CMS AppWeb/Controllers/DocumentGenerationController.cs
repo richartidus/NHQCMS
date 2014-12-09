@@ -107,12 +107,13 @@ namespace Nato.Cms.App.Web.Controllers
             }
             Meeting meeting = meetings.First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
 
-            List<string> docOrdering = _repositoryFacade.DncoRepository.Get().Where(x => x.DocTypeId==docTypeId).Select(x => x.OrderList).First();
+            DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
+            List<string> docOrdering = docType.DocNumberOrder.OrderList;
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
             documentRelevancies.ForEach(r =>docRelevancies.Add(r,DocumentRelevancyAbbreviations
                 .GetDocumentRelevancyAbbreviations((DocumentRelevancy) Enum.Parse(typeof (DocumentRelevancy), r))));
-            DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
+            
             int nationality = _user.Nationality.Id;
             DocumentFile document = new DocumentFile(meeting.Id, 0, 0, docTypeId, 0, nationality, docType.FileTypeId, 1, _user.Id) { RevisionNumber = revision };
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
@@ -263,18 +264,19 @@ namespace Nato.Cms.App.Web.Controllers
                 Status = FileStatus.Draft,
                 Name = oldRevision.Name.Substring(0,oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal))+"-R"+newRevision+oldRevision.DocType.FileType.FileExtension
             };
-            
+
+            DocumentType docType = _repositoryFacade.DocTypeRepository.Get(oldRevision.DocTypeId);
+
             DocumentGenerationViewModel model = new DocumentGenerationViewModel
             {
                 Classification = _repositoryFacade.ClassificationRepository.Get(oldRevision.ClassificationId),
                 Releasability = _repositoryFacade.ReleasabilityRepository.Get(oldRevision.ReleasabilityId),
                 Group = group,
                 Document = newFile,
-                DocType = _repositoryFacade.DocTypeRepository.Get(oldRevision.DocTypeId),
+                DocType = docType,
                 Title = oldRevision.Title,
                 Item = _repositoryFacade.ConfigItemRepository.Get(oldRevision.ConfigItemId),
-                Dnco =_repositoryFacade.DncoRepository.Get().Where(dnco => dnco.DocTypeId == oldRevision.DocTypeId)
-                        .Select(dnco => dnco.OrderList).First(),
+                Dnco =docType.DocNumberOrder.OrderList,
                 Meeting = oldRevision.Meeting,
                 ConfigNumber =oldRevision.ConfigItemId,
                 DocRelevancy = DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.SingleDocument)
@@ -342,7 +344,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Nation = nation,
                 Meeting = meeting,
                 DocumentLink = new List<DocumentFile> { mainDoc },
-                Dnco = _repositoryFacade.DncoRepository.Get().Where(dnco => dnco.DocTypeId == docType.Id).Select(dnco => dnco.OrderList).First(),
+                Dnco = docType.DocNumberOrder.OrderList,
                 Releasabilities = releasabilities,
                 Releasability = releasabilities.First(),
                 Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _user.Nationality.Id, docType.Id, mainDoc.DLCPNumber, _user.Id),

@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId","MlDocs","Pages" };
-            DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1);
+            DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1);
             DocumentFile file = new DocumentFile(1,1,1,1,1,1,1,1,1){RevisionNumber = 1,Name="testDoc.docx",DocType = docType};
             
                   
@@ -43,7 +43,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             string location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" };
-            DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1) { FileType = new FileType("WordDoc", ".docx", ".dotx") };
+            DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1) { FileType = new FileType("WordDoc", ".docx", ".dotx") };
             DocumentFile file = new DocumentFile(1, 1, 1, 1, 1, 1, 1, 1, 1) { RevisionNumber = 1, Name = "testDoc.docx", DocType = docType };
 
             Assert.IsTrue(DocumentFileGenerator.ConvertToPdf(location, file));

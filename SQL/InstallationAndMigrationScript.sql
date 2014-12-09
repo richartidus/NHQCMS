@@ -220,19 +220,21 @@ BEGIN
 	('.docx','.dotx','WordDoc'),
 	('.pdf','.pdf','PDF');
 
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
+	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order")
+	VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title'),
+	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision'),
+	(3,'CPNumber|-|Nation|-|DocType|-|Meeting')
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
+
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON;
-	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags","FileTypeId")
-	VALUES (1,'WorkingPaper','WP','Working Paper','Title|DocNumber|Revisions|Group|Classification|Releasability|GroupId|Classification2|Date',1),
-		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1),
-		(3,'CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs|Classification2',1)
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags","FileTypeId","DocNumberOrderId")
+	VALUES (1,'WorkingPaper','WP','Working Paper','Title|DocNumber|Revisions|Group|Classification|Releasability|GroupId|Classification2|Date',1,1),
+		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1,2),
+		(3,'CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs|Classification2',1,3),
+		(4,'InformationPaper','IP','Information Paper','Title|DocNumber|Revisions|Group|Classification|Releasability|GroupId|Classification2|Date',1,1)
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
-	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order","DocTypeId")
-	VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title',1),
-	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2),
-	(3,'CPNumber|-|Nation|-|DocType|-|Meeting',3)
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
 	
 	SET IDENTITY_INSERT [cms].[dbo].[User] ON;
 	INSERT INTO [cms].[dbo].[User] ("Id", "LastName", "FirstName", "Organisation", "Position", "Email", "Phone", "AdditionalAddressInfo", "HouseNo", "Street", "City", "State", "ZipCode", "Country", "Nationality_Id", "NatoRankTitle_Id", "Service_Id", "AspNetMembershipId") VALUES
