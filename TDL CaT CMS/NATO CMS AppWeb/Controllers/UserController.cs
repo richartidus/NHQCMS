@@ -253,7 +253,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 );
                                 EmailHelper.SendMessage(email);
 
-                                targetAccount.Status = Account.AccountStatus.Activated;
+                                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
                                 m_repositoryFacade.AccountRepository.Save(targetAccount);
                             }
 
