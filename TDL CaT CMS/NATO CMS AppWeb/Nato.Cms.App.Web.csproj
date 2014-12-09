@@ -151,6 +151,9 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\RequestAccessController.cs" />
+    <Compile Include="Helpers\EnumHelper.cs" />
+    <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
@@ -164,11 +167,12 @@
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
-    <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
+    <Compile Include="Models\PendingDocumentsViewModel.cs" />
+    <Compile Include="Models\RequestAccessViewModel.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
-    <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
     <Compile Include="Controllers\AdministratorController.cs" />
@@ -184,7 +188,6 @@
     <Compile Include="Controllers\MultiLinkDocumentSelectionController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
-    <Compile Include="Controllers\ServiceController.cs" />
     <Compile Include="Controllers\NatoRankTitleController.cs" />
     <Compile Include="Controllers\NavBarController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
@@ -218,7 +221,6 @@
     <Compile Include="Models\PendingAccountsViewModel.cs" />
     <Compile Include="Models\PendingAccountActionViewModel.cs" />
     <Compile Include="Models\RevisionHistoryViewModel.cs" />
-    <Compile Include="Models\ServiceViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
@@ -244,7 +246,6 @@
     <Compile Include="Ninject\MultiLinkDocumentsRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\RevisionHistoryDependancyResolver.cs" />
-    <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\AccountRepositoryDependancyResolver.cs" />
@@ -261,8 +262,7 @@
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
-    <Content Include="Content\img\flags.png" />
-    <Content Include="Content\intlTelInput.css" />
+    <Content Include="Content\img\loader.GIF" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -305,9 +305,9 @@
     <Content Include="fonts\glyphicons-halflings-regular.eot" />
     <Content Include="Content\bootstrap-theme.css.map" />
     <Content Include="Content\bootstrap.css.map" />
+    <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
-    <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.gitignore" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.jshintrc" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.travis.yml" />
@@ -352,8 +352,6 @@
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
-    <Content Include="Scripts\intlTelInput.js" />
-    <Content Include="Scripts\intlTelInput.min.js" />
     <Content Include="Scripts\jquery-1.11.1.js" />
     <Content Include="Scripts\jquery-1.11.1.min.js" />
     <Content Include="Scripts\jquery-ui-1.11.1.js" />
@@ -363,8 +361,8 @@
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
-    <Content Include="Scripts\libphonenumber\utils.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\npm.js" />
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.min.js" />
@@ -424,11 +422,7 @@
     <Content Include="Views\NatoRankTitle\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\New.cshtml" />
     <Content Include="Views\NatoRankTitle\Update.cshtml" />
-    <Content Include="Views\Service\Index.cshtml" />
-    <Content Include="Views\Service\New.cshtml" />
-    <Content Include="Views\Service\Update.cshtml" />
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
-    <Content Include="Views\User\RequestAccess.cshtml" />
     <Content Include="Views\User\Index.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
     <Content Include="Views\Documents\Document.cshtml" />
@@ -458,6 +452,7 @@
     <Content Include="Views\User\PendingReject.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
+    <Content Include="Views\RequestAccess\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

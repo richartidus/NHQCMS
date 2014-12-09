@@ -37,9 +37,6 @@ namespace Nato.Cms.App.Web
             bundles.Add(new StyleBundle("~/Content/jquery-ui").Include(
                        "~/Content/themes/base/datepicker.css",
                        "~/Content/themes/base/all.css"));
-            
-            bundles.Add(new ScriptBundle("~/bundles/intltelinput").Include(
-                       "~/Scripts/intlTelInput.js"));
 
             bundles.Add(new ScriptBundle("~/bundles/formatter").Include(
                 "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));

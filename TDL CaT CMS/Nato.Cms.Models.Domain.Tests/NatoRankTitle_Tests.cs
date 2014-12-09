@@ -81,5 +81,18 @@ namespace Nato.Cms.Models.Domain.Tests
                 Assert.AreEqual(expectedValue, natoRankTitle.Name);
             }
         }
+
+        /// <summary>
+        /// Makes sure the RankOrTitle property can be correctly set.
+        /// </summary>
+        [TestMethod]
+        public void SetRankOrTitle_Test()
+        {
+            var expectedValue = NatoRankTitle.RankTitle.Title;
+
+            var natoRankTitle = new NatoRankTitle { RankOrTitle = expectedValue };
+
+            Assert.AreEqual(expectedValue, natoRankTitle.RankOrTitle);
+        }
     }
 }
