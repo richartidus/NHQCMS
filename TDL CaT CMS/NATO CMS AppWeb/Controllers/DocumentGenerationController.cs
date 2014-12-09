@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     ConfigurationItem item = configItem;
                     var lastDoc = _repositoryFacade.DocFileRepository.Get().Where(df => df.RevisionNumber == 0 && df.ConfigItemId.Equals(item.Id)).OrderBy(df=>df.DLCPNumber);
-                    int dlcpNumber = lastDoc.Any() ? lastDoc.Last().DLCPNumber : 0;
+                    int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().DLCPNumber ?? 0) : 0;
                     configNumbers.Add(configItem.Id, dlcpNumber + 1);
                 }
             }

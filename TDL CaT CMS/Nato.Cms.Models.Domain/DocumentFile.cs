@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -49,7 +48,7 @@ namespace Nato.Cms.Models.Domain
 
         public int ConfigItemId { get; private set; }
 
-        public int DLCPNumber { get; private set; }
+        public int? DLCPNumber { get; private set; }
 
         /// <summary>
         /// Type of the document
@@ -95,8 +94,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="releasabiliyId"></param>
         /// <param name="docTypeId"></param>
         /// <param name="configItemId"></param>
+        /// <param name="authorId"></param>
         /// <param name="id">Datastore id of the file</param>
-        public DocumentFile(int meetingId, int classificationId, int releasabiliyId, int docTypeId, int configItemId, int nationId, int fileTypeId, int DLCPNumb, int authorId, int id = default(int)): base(id)
+        /// <param name="nationId"></param>
+        /// <param name="fileTypeId"></param>
+        /// <param name="DLCPNumb">nullable as some document types do not have a DLCP attached to them</param>
+        public DocumentFile(int meetingId, int classificationId, int releasabiliyId, int docTypeId, int configItemId, int nationId, int fileTypeId, int? DLCPNumb, int authorId, int id = default(int)): base(id)
         {
             MeetingId = meetingId;
             UploadedTime = DateTime.UtcNow;

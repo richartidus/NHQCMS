@@ -445,7 +445,7 @@ BEGIN
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -465,7 +465,7 @@ BEGIN
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R0',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -484,7 +484,7 @@ BEGIN
 	AND docRev.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R0',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -546,7 +546,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -566,7 +566,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -586,7 +586,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R1',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -605,7 +605,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R1',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -672,7 +672,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -692,7 +692,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -712,7 +712,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R2',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -730,7 +730,7 @@ BEGIN
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R2',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -795,7 +795,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -815,7 +815,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -835,7 +835,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R3',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -853,7 +853,7 @@ BEGIN
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R3',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -918,7 +918,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -938,7 +938,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -958,7 +958,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R4',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -977,7 +977,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R4',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1042,7 +1042,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1062,7 +1062,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1082,7 +1082,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R5',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1101,7 +1101,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R5',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1166,7 +1166,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1186,7 +1186,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1206,7 +1206,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R6',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1225,7 +1225,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R6',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1290,7 +1290,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1310,7 +1310,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1330,7 +1330,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R7',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1349,7 +1349,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R7',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1414,7 +1414,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1434,7 +1434,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1454,7 +1454,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R8',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1473,7 +1473,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R8',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1538,7 +1538,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1558,7 +1558,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1578,7 +1578,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R9',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1597,7 +1597,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R9',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1661,7 +1661,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1681,7 +1681,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1701,7 +1701,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R10',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1720,7 +1720,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R10',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1784,7 +1784,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1804,7 +1804,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1824,7 +1824,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R11',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1843,7 +1843,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R11',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1907,7 +1907,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1927,7 +1927,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1947,7 +1947,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R12',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -1966,7 +1966,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R12',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2030,7 +2030,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2050,7 +2050,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2070,7 +2070,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R13',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2089,7 +2089,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R13',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2153,7 +2153,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2173,7 +2173,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2193,7 +2193,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R14',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2212,7 +2212,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R14',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2276,7 +2276,7 @@ BEGIN
 
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2296,7 +2296,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2316,7 +2316,7 @@ BEGIN
 	AND docRev.AcceptedDate IS NOT NULL
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R15',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -2335,7 +2335,7 @@ BEGIN
 	
 
 	INSERT INTO @TempDocument
-	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
+	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R15',docRev.RevisionNumber,
 	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
@@ -3033,7 +3033,7 @@ BEGIN
 	WHERE d.DocumentType != 'Working Paper'
 
 	INSERT INTO @TempDocument ("MeetingId","classificationid","releasabilityId","nationId","Name","title","subDate","DocTypeId","statusid","configItemId","revNumber","approvedDate")
-	SELECT d.MeetingID, cm.NewClassificationId,rm.NewReleasabilityId,nm.newNationId,SUBSTRING(d.[Filename],CHARINDEX('(\',d.[Filename]),LEN(d.[Filename])),
+	SELECT d.MeetingID, cm.NewClassificationId,rm.NewReleasabilityId,nm.newNationId,SUBSTRING(d.[Filename],CHARINDEX('(\',d.[Filename]),400),
 	d.DocumentTitle,d.DateCreated,1,fm.NewStatusId,0,0,@DefaultDate
 	FROM [DLWGCMDB].[dbo].[Document] d
 	JOIN @ClassificationMatcher cm
@@ -3050,7 +3050,7 @@ BEGIN
 	AND d.SecurityClassificationID IS NOT NULL
 
 	INSERT INTO @TempDocument ("MeetingId","classificationid","releasabilityId","nationId","Name","title","subDate","DocTypeId","statusid","configItemId","revNumber","approvedDate")
-	SELECT d.MeetingID, 1,1,nm.newNationId,SUBSTRING(d.[Filename],CHARINDEX('(\',d.[Filename]),LEN(d.[Filename])),
+	SELECT d.MeetingID, 1,1,nm.newNationId,SUBSTRING(d.[Filename],CHARINDEX('(\',d.[Filename]),400),
 	d.DocumentTitle,d.DateCreated,1,fm.NewStatusId,0,0,@DefaultDate
 	FROM [DLWGCMDB].[dbo].[Document] d
 	JOIN @TempNationMatching nm
