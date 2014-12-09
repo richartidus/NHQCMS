@@ -176,5 +176,21 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.AreEqual(true, notification.Read);
         }
+
+        /// <summary>
+        /// Makes sure that notifications can be correctly assigned a category.
+        /// </summary>
+        [TestMethod]
+        public void SetCategory_Test()
+        {
+            var expectedCategory = Notification.Categories.Information;
+
+            var notification = new Notification
+            {
+                Category = expectedCategory
+            };
+
+            Assert.AreEqual(expectedCategory, notification.Category);
+        }
     }
 }
