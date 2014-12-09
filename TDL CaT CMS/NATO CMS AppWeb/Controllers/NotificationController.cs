@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Creates a new NotificationController and sets the repository facade to use.
         /// </summary>
-        /// <param name="repositoryFacade"></param>
+        /// <param name="repositoryFacade">The repository facade to use for data access.</param>
         public NotificationController(RepositoryFacade repositoryFacade)
         {
             m_repositoryFacade = repositoryFacade;
@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the home page of the controller.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View containing a list of notifications.</returns>
         public ActionResult Index()
         {
             var userEmail = Membership.GetUser().Email;
