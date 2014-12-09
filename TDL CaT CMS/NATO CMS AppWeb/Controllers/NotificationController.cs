@@ -58,8 +58,8 @@ namespace Nato.Cms.App.Web.Controllers
                 notification.Read = true;
                 m_repositoryFacade.NotificationRepository.Save(notification);
 
-                if (notification.Action != string.Empty
-                    && notification.Controller != string.Empty)
+                if (!string.IsNullOrWhiteSpace(notification.Action)
+                    && !string.IsNullOrWhiteSpace(notification.Controller))
                 {
                     action = RedirectToAction(notification.Action, notification.Controller);
                 }
