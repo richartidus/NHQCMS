@@ -38,14 +38,17 @@
                 }
             </select>
         }
-        <span>Configuration Item:</span>
-        <select class="ConfigItem">
-            @foreach (var item in Model.Items)
-            {
-                <option>@item.Name</option>
-                <option class="hidden">@item.Abbreviation</option>
-            }
-        </select>
+        @if (Model.Dnco.Contains("ConfigurationItem"))
+        {
+            <span>Configuration Item:</span>
+            <select class="ConfigItem">
+                @foreach (var item in Model.Items)
+        {
+        <option>@item.Name</option>
+        <option class="hidden">@item.Abbreviation</option>
+        }
+            </select>
+        }
         @{
             if (Model.Dnco.Contains("Title"))
             {

@@ -59,7 +59,8 @@ BEGIN
 	(44, 'NCPAC Workshop', 37,'NCPACWS',3),
 	(45, 'SC (CISS)', 37,'SC (CISS)',3),
 	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3),
-	(48, 'WECDIS CaT', 37,'WECDIS',3);
+	(48, 'WECDIS CaT', 37,'WECDIS',3),
+	(0,'DUMMY',0,'DUMMY',1);
 	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Nation] ON;
@@ -320,6 +321,9 @@ BEGIN
 	INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
 	SELECT *
 	FROM @TempConfigurationItem
+	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] ON;
+	INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
+	VALUES (0,'DUMMY','DUMMY',0,0,0,666,0)
 	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
