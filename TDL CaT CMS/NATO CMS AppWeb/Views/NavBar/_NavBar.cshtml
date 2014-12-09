@@ -57,8 +57,6 @@
                 {
                     <li class="dropdown">
                         <a title="Notifications" href="#" class="dropdown-toggle" data-toggle="dropdown">
-                            <span class="glyphicon glyphicon-bell"></span>
-
                             @if (Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action).Any())
                             {
                                 <span class="badge badge-action-notification"><span class="glyphicon glyphicon-flag"></span> @Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action).Count()</span>
