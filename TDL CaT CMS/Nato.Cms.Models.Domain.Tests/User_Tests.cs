@@ -17,10 +17,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "Bob Bill",
                 "%",
                 "Ph1l",
-                "A N Other",
                 "<Smith>"
             };
 
@@ -79,10 +77,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "Fred d",
                 "John!",
                 "Ge0rge",
-                "A f",
                 "<Geoff>"
             };
 
@@ -520,8 +516,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var validValues = new[]
             {
-                "The house which is painted in blue.",
-                "Some extra contact information for post."
+                "NATO HQ",
+                "Unit 32"
             };
 
             var user = new User();
@@ -535,13 +531,13 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void TrimWhiteSpaceOnAdditionalAddressInfo_Test()
         {
-            const string expectedValue = "Some additional address information text.";
+            const string expectedValue = "NATO HQ";
             var untrimmedValues = new[]
             {
-                " Some additional address information text.",
-                "Some additional address information text. ",
-                " Some additional address information text. ",
-                "   Some additional address information text.  "
+                " NATO HQ",
+                "NATO HQ ",
+                " NATO HQ ",
+                "   NATO HQ  "
             };
 
             foreach (var untrimmedValue in untrimmedValues)
@@ -757,63 +753,6 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 var user = new User { State = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.State);
-            }
-        }
-
-        /// <summary>
-        /// Make sure invalid country cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidCountry_Test()
-        {
-            var invalidValues = new[]
-            {
-                "United_Kingdom",
-                "G3rmany"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Country);
-        }
-
-        /// <summary>
-        /// Makes sure valid countries can be correctly set
-        /// </summary>
-        [TestMethod]
-        public void ValidCountry_Test()
-        {
-            var validValues = new[]
-            {
-                "United Kingdom",
-                "France",
-                "Germany"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Country);
-        }
-
-        /// <summary>
-        /// Make sure whitespace is correctly trimmed from the country property
-        /// </summary>
-        [TestMethod]
-        public void TrimWhiteSpaceOnCountry_Test()
-        {
-            const string expectedValue = "United Kingdom";
-            var untrimmedValues = new[]
-            {
-                " United Kingdom",
-                "United Kingdom ",
-                " United Kingdom ",
-                "   United Kingdom  "
-            };
-
-            foreach (var untrimmedValue in untrimmedValues)
-            {
-                var user = new User { Country = untrimmedValue };
-                Assert.AreEqual(expectedValue, user.Country);
             }
         }
 

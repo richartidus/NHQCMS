@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
@@ -29,6 +30,13 @@ namespace Nato.Cms.App.Web.Models
         public int NatoRankTitleId { get; set; }
 
         /// <summary>
+        /// The type of user the user want to be in the group.
+        /// </summary>
+        [Required]
+        [DisplayName("User Type")]
+        public Account.Roles UserType { get; set; }
+
+        /// <summary>
         /// The last name of the user.
         /// </summary>
         [Required]
@@ -54,9 +62,9 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The ID of the service the user belongs to.
         /// </summary>
-        [Required]
-        [DisplayName("Service")]
-        public int ServiceId { get; set; }
+        //[Required]
+        //[DisplayName("Service")]
+        //public int ServiceId { get; set; }
 
         /// <summary>
         /// The organisation / company the user belongs to.
@@ -156,14 +164,18 @@ namespace Nato.Cms.App.Web.Models
         /// The country of the users address.
         /// </summary>
         [Required]
-        [MaxLength(50)]
-        public string Country { get; set; }
+        public int CountryId { get; set; }
 
 
         /// <summary>
         /// List of groups for group dropdown.
         /// </summary>
         public SelectList Groups { get; set; }
+
+        /// <summary>
+        /// List of user types that the user can request to be in the group.
+        /// </summary>
+        public SelectList UserTypes { get; set; }
 
         /// <summary>
         /// List of nations for nationality dropdown.
