@@ -4,10 +4,6 @@
 
 @foreach (var model in Model)
 {
-    <div class="row-fluid">
-        <button id="newVote">New Voting Period</button>
-    </div>
-    
     Html.RenderPartial("DisplayTemplates/_VotingPeriodDetailsPartialView", new List<VotingPeriodViewModel>{model.VotingPeriod});
 
 
@@ -23,7 +19,7 @@
         {
             <tr>
                 <td>@Html.DisplayFor(m=>docLink.Document.DLCPNumber)</td>
-                <td>@Html.ActionLink(docLink.Document.Name, "Document", "Documents", new {docId = docLink.DocumentId })</td>
+                <td>@Html.ActionLink(docLink.Document.Name, "Document", "Documents", new {docId = docLink.DocumentId },null)</td>
                 <td>@Html.DisplayFor(m=>docLink.Document.RevisionNumber)</td>
                 <td>@Html.DisplayFor(m => docLink.VotingStarted)</td>
                 <td>@Html.DisplayFor(m=>docLink.VotingEnded)</td>

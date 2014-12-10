@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class VotingController : Controller
     {
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+        private readonly RepositoryFacade _repositoryFacade;
 
         public VotingController(RepositoryFacade repositoryFacade)
         {
@@ -27,11 +27,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index(int groupId)
         {
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
+            Account account = _repositoryFacade.AccountRepository.Get().First(a => a.User.Email.Equals(sharePointHelper.GetUserEmail()));
             VotingIndexViewModel model = new VotingIndexViewModel
             {
                 GroupId = group.Id,
                 GroupName = group.Name,
+                Role = account.Role,
             };
 
             return View(model);
@@ -95,10 +98,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// create the View for Editing a Voting Period
         /// </summary>
         /// <param name="periodId"></param>
+        /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("groupId",Account.Roles.Manager)]
-        public ActionResult EditPeriod(int periodId)
+        public ActionResult EditPeriod(int periodId,int groupId)
         {
             VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(_repositoryFacade.VotingRepository.Get(periodId));
 

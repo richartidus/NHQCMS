@@ -2,12 +2,6 @@
 
 @model IEnumerable<VotingPeriodViewModel>
 
-@if (Model.Count() > 1)
-{
-    <div class="row-fluid">
-        <button id="newVote">New Voting Period</button>
-    </div>
-}
 <table class="table">
     <tr>
         <th>@Html.DisplayNameFor(model => model.First().StartDate)</th>
@@ -25,7 +19,7 @@
             <td>@Html.DisplayFor(m => model.StartDate)</td>
             <td>@Html.DisplayFor(m => model.EndDate)</td>
             <td>@Html.DisplayFor(m => model.Status)</td>
-            <td>@Html.ActionLink("Edit Voting Period", "EditPeriod", new { periodId = model.Id })</td>
+            <td>@Html.ActionLink("Edit Voting Period", "EditPeriod","Voting", new { periodId = model.Id },null)</td>
             <td><button class="btn btn-primary changeStatus" id="@(model.Id)">@text</button> </td>
         </tr>
     }
@@ -33,18 +27,12 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
-        $('#newVote').click(function () {
-            
-            var groupId = window.location.search.split('=')[1];
-            window.location.href = "/Voting/NewVotingPeriod?groupId=" + groupId;
-        });
-
         $('.changeStatus').click(function () {
             $('#waitingModalTrigger').click();
             var postData = {
                 periodId: $(this).attr('id'),
                 docs: $('#docs').text(),
-                groupId: window.location.search.split('=')[1],
+                groupId: window.location.search.split('=')[1]
             };
 
             $.ajax({
@@ -55,7 +43,7 @@
                 success: function (returnData) {
                     $('#VotingPeriodsList').html(returnData);
                     $('#waitingModalTrigger').click();
-                },
+                }
             });
         });
     });
