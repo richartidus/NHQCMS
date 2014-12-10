@@ -540,6 +540,9 @@
     <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
       <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.resx">
       <DependentUpon>201412031518145_AddVotingHistoryAndMovementRestrictions.cs</DependentUpon>
     </EmbeddedResource>
