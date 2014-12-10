@@ -198,10 +198,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidValues = new[]
             {
-                "Super amazing job!",
-                "A.b.c.d",
-                "Invalid_Job.Title",
-                "Cpl.",
+                "Super amazing job!",              
+                "Invalid_Job.Title",             
                 "E$££R4$£Tet"
             };
 
