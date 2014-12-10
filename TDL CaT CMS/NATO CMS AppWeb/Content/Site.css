@@ -112,6 +112,6 @@ input[type="checkbox"].input-validation-error {
 }
 
 /* George /Agenda/Manage/ */
-#dropDownHeader, #sectionTitle {
+#dropDownHeader, #dropDownAgenda, #sectionTitle {
     max-width: 100%;
 }

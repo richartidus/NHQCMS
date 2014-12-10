@@ -95,5 +95,19 @@ namespace Nato.Cms.App.Web.Controllers
             throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// Based on the Section Header Id, we return the pertaining Agenda Items.
+        /// </summary>
+        /// <param name="Id"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult GetAgendaItems(int Id)
+        {
+            var something = new List<SectionHeaderItems>{
+                new SectionHeaderItems { Id = Id, Repeating = false, Section_Title = "Meeting Introduction MAINTENANCE AND DEVELOPMENT OF BIT-ORIENTED NPIS FOR TDLs", Section_Order = 5 },
+            };
+            return Json(something, JsonRequestBehavior.AllowGet);
+        }
+
 	}
 }

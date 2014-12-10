@@ -69,7 +69,7 @@
         </div>
 
         <div class="form-group">
-            <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Use Agenda Item Next Meeting?:</label>
+            <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Add to next Agenda?:</label>
             <div class="col-sm-10">
                 <input type="checkbox" id="useAgendaItemNextMeeting" {{old-repeating-value}}>
             </div>
@@ -79,18 +79,7 @@
         <button class="btn btn-danger"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
         <br />
         <br />
-</script>
-
-
-
-
-
-
-
-
-
-
-
+    </script>
 
     <!--Add New Section template-->
     <script id="AddNewSectionHeader" type="application/html-template">
@@ -118,7 +107,7 @@
         </div>
 
         <div class="form-group">
-            <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Use Agenda Item Next Meeting?:</label>
+            <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Add to next Agenda?:</label>
             <div class="col-sm-10">
                 <input type="checkbox" id="useAgendaItemNextMeeting">
             </div>
@@ -154,6 +143,8 @@
             $('select[name="Section_Header_Items"]').change(function () {
                 UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
                 DisplayEditSectionElement();
+                $('#AgendaItems').show();   // This is found in the other partial view.
+                GetListOfAgendas();
             });
 
             $('#EditSectionHeaderArea').click(function () {

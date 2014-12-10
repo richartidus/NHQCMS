@@ -451,6 +451,7 @@
     <Content Include="Views\Agenda\Manage.cshtml" />
     <Content Include="Views\Agenda\_SectionHeaders.cshtml" />
     <Content Include="Views\Agenda\_QuickReports.cshtml" />
+    <Content Include="Views\Agenda\_AgendaItems.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,0 +1,46 @@
+<div id="AgendaItems" style="display:none;">
+
+    <div class="panel panel-success">
+        <div class="panel-heading">
+            <h3 class="panel-title">Agenda Item</h3>
+        </div>
+        <div class="panel-body">
+
+            <div id="agendaDropdown" class="pull-left">
+                <select id="dropDownAgenda" class="form-control " name="Agenda_Items">
+                    <!--Populated via the GetListOfAgendas() JS method.-->
+                </select>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function GetListOfAgendas() {
+        var postData = {
+            Id: $('#dropDownHeader').val() // We take the id of the Section Header
+        };
+        $("#dropDownAgenda").empty(); // Clear it first, then populate it.
+        $.ajax({
+            url: '@Url.Action("GetAgendaItems", "Agenda")',
+            type: "POST",
+            datatype: 'json',
+            data: postData,
+            success: function (data) {
+                console.log("Something below?");
+                console.log(data);
+                var defaultOptionAgenda = $('<option selected="true" style="display:none;">Select An Agenda...</option>')
+                $("#dropDownAgenda").append(defaultOptionAgenda);
+                $.each(data, function (key, value) {
+                    console.log(value.Id);
+                    var option = $('<option />').val(value.Id).text(value.Section_Title);
+                    console.log(option);
+                    $("#dropDownAgenda").append(option);
+                })
+            }
+        })
+    };
+</script>
