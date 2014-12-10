@@ -34,16 +34,34 @@ namespace Nato.Cms.Data
         public IAccountRejectionRepository AccountRejectionRepository = default(IAccountRejectionRepository);
         public IVotingHistoryRepository VotingHistoryRepository = default (IVotingHistoryRepository);
 
-        public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
-            IClassificationRepository classificationRepository, IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
-            IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository, IUserRepository userRepository,
-            IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
-            IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, INationRepository nationRepository,
-            INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
-            IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
-            IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
-            IAccountRepository accountRepository, INotificationRepository notificationRepository,IVotingPeriodRepository votingRepository,
-            IDocumentVotingLinkRepository docVotingLinkRepository, IAccountRejectionRepository accountRejectionRepository,IVotingHistoryRepository votingHistoryRepository)
+        public RepositoryFacade(
+            IGroupRepository grpRepo,
+            IMeetingRepository meetRepo,
+            IDocumentFileRepository docFileRepository,
+            IClassificationRepository classificationRepository,
+            IDocumentNumberComponentOrderingRepository dncoRepo,
+            IConfigurationItemRepository configRepo,
+            IDocumentTypeRepository docTypeRepository,
+            IReleasabilityRepository releasabilityRepository,
+            IUserRepository userRepository,
+            IChangeProposalRepository changeProposalRepository,
+            IMovementHistoryRepository movementHistoryRepository,
+            IMovementRepository movementRepository,
+            IRevisionHistoryRepository revisionHistoryRepository,
+            ICommentSheetRepository commentSheetRepository,
+            INationRepository nationRepository,
+            INatoRankTitleRepository natoRankTitleRepository,
+            ICommunityRepository communityRepository,
+            IConfigurationItemEditionRepository configurationItemEditionRepository,
+            IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
+            IFileTypeRepository fileTypeRepository,
+            IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
+            IAccountRepository accountRepository,
+            INotificationRepository notificationRepository,
+            IVotingPeriodRepository votingRepository,
+            IDocumentVotingLinkRepository docVotingLinkRepository,
+            IAccountRejectionRepository accountRejectionRepository,
+            IVotingHistoryRepository votingHistoryRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
