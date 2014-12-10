@@ -64,6 +64,26 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Maximum length for fields that store names.
+        /// </summary>
+        public const int NAME_MAX_LENGTH = 50;
+
+        /// <summary>
+        /// Maximum length for fields that store phone numbers.
+        /// </summary>
+        public const int PHONE_MAX_LENGTH = 14;
+
+        /// <summary>
+        /// Maximum length for fields that store NSN/DSN numbers.
+        /// </summary>
+        public const int NSN_MAX_LENGTH = 8;
+
+        /// <summary>
+        /// Maximum length for fields that store address information.
+        /// </summary>
+        public const int ADDRESS_MAX_LENGTH = 200;
+
+        /// <summary>
         /// Regular expression to validate for Alpha-Num-Spec
         /// </summary>
         private const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
@@ -221,6 +241,11 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Last Name cannot be empty.");
                 }
 
+                if (value.Length > NAME_MAX_LENGTH)
+                {
+                    throw new ArgumentException("Last name cannot exceed " + NAME_MAX_LENGTH + " characters.");
+                }
+
                 var regex = new Regex(CommonRegex.ALPHA_SPACE_HYPHEN_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
@@ -247,6 +272,11 @@ namespace Nato.Cms.Models.Domain
                 if (value == string.Empty)
                 {
                     throw new ArgumentException("First Name cannot be empty.");
+                }
+
+                if (value.Length > NAME_MAX_LENGTH)
+                {
+                    throw new ArgumentException("First name cannot exceed " + NAME_MAX_LENGTH + " characters.");
                 }
 
                 var regex = new Regex(CommonRegex.ALPHA_SPACE_HYPHEN_REGULAR_EXPRESSION);
@@ -295,6 +325,11 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Organisation cannot be empty.");
                 }
 
+                if (value.Length > NAME_MAX_LENGTH)
+                {
+                    throw new ArgumentException("Organisation cannot exceed " + NAME_MAX_LENGTH + " characters.");
+                }
+
                 var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
@@ -321,6 +356,11 @@ namespace Nato.Cms.Models.Domain
                 if (value == string.Empty)
                 {
                     throw new ArgumentException("Position cannot be empty.");
+                }
+
+                if (value.Length > NAME_MAX_LENGTH)
+                {
+                    throw new ArgumentException("Position cannot exceed " + NAME_MAX_LENGTH + " characters.");
                 }
 
                 var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
@@ -381,6 +421,11 @@ namespace Nato.Cms.Models.Domain
                         throw new ArgumentException("Additional Email contains invalid characters.");
                     }
                 }
+                else
+                {
+                    value = null;
+                }
+
                 m_AdditionalEmail = value;
             }
         }
@@ -401,6 +446,11 @@ namespace Nato.Cms.Models.Domain
                 if (value == string.Empty)
                 {
                     throw new ArgumentException("Phone cannot be empty.");
+                }
+
+                if (value.Length > PHONE_MAX_LENGTH)
+                {
+                    throw new ArgumentException("Phone cannot exceed " + PHONE_MAX_LENGTH + " characters.");
                 }
 
                 value = value.Replace(" ", "").Replace("+", "");
@@ -430,6 +480,11 @@ namespace Nato.Cms.Models.Domain
                 {
                     var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
                     whitespaceRegex.Replace(value, "");
+
+                    if (value.Length > NSN_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("NSN / DSN cannot exceed " + NSN_MAX_LENGTH + " characters.");
+                    }
 
                     var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
@@ -463,12 +518,22 @@ namespace Nato.Cms.Models.Domain
 
                     value = value.Replace(" ", "").Replace("+", "");
 
+                    if (value.Length > PHONE_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("Fax cannot exceed " + PHONE_MAX_LENGTH + " characters.");
+                    }
+
                     var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("Fax contains invalid characters.");
                     }
                 }
+                else
+                {
+                    value = null;
+                }
+
                 m_Fax = value;
             }
         }
@@ -484,12 +549,23 @@ namespace Nato.Cms.Models.Domain
                 if (!string.IsNullOrEmpty(value))
                 {
                     value = value.Trim();
+
+                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("Additional Address Info cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    }
+
                     var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("Additional Address Info contains invalid characters.");
                     }
                 }
+                else
+                {
+                    value = null;
+                }
+
                 m_AdditionalAddressInfo = value;
             }
         }
@@ -507,6 +583,11 @@ namespace Nato.Cms.Models.Domain
                 if (value == string.Empty)
                 {
                     throw new ArgumentException("Street cannot be empty.");
+                }
+
+                if (value.Length > ADDRESS_MAX_LENGTH)
+                {
+                    throw new ArgumentException("Street cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                 }
 
                 var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
@@ -530,6 +611,11 @@ namespace Nato.Cms.Models.Domain
                 if (!string.IsNullOrEmpty(value))
                 {
                     value = value.Trim();
+
+                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("House Number cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    }
 
                     var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
@@ -557,6 +643,11 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("City cannot be empty.");
                 }
 
+                if (value.Length > ADDRESS_MAX_LENGTH)
+                {
+                    throw new ArgumentException("City cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                }
+
                 var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
@@ -582,6 +673,11 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("ZIP Code cannot be empty.");
                 }
 
+                if (value.Length > ADDRESS_MAX_LENGTH)
+                {
+                    throw new ArgumentException("ZIP Code cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                }
+
                 var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
@@ -605,6 +701,11 @@ namespace Nato.Cms.Models.Domain
                 if (value == string.Empty)
                 {
                     throw new ArgumentException("State cannot be empty.");
+                }
+
+                if (value.Length > ADDRESS_MAX_LENGTH)
+                {
+                    throw new ArgumentException("State cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                 }
 
                 var regex = new Regex(CommonRegex.ALPHA_SPACE_REGULAR_EXPRESSION);
