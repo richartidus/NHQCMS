@@ -62,7 +62,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.NAME_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_SPACE_HYPHEN_REGULAR_EXPRESSION, ErrorMessage = "Last name can only have alphabetical characters, hyphens and spaces.")]
         [DisplayName("Last Name")]
         public string LastName { get; set; }
 
@@ -170,7 +169,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_SPACE_REGULAR_EXPRESSION, ErrorMessage = "State can only contain letters and spaces.")]
         public string State { get; set; }
 
         /// <summary>
