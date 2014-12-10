@@ -1,6 +1,5 @@
 using Nato.Cms.Common;
 using System;
-using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
@@ -330,12 +329,6 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Organisation cannot exceed " + NAME_MAX_LENGTH + " characters.");
                 }
 
-                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Organisation contains invalid characters.");
-                }
-
                 m_Organisation = value;
             }
         }
@@ -361,12 +354,6 @@ namespace Nato.Cms.Models.Domain
                 if (value.Length > NAME_MAX_LENGTH)
                 {
                     throw new ArgumentException("Position cannot exceed " + NAME_MAX_LENGTH + " characters.");
-                }
-
-                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Position contains invalid characters.");
                 }
 
                 m_Position = value;
@@ -554,12 +541,6 @@ namespace Nato.Cms.Models.Domain
                     {
                         throw new ArgumentException("Additional Address Info cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                     }
-
-                    var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
-                    if (!regex.IsMatch(value))
-                    {
-                        throw new ArgumentException("Additional Address Info contains invalid characters.");
-                    }
                 }
                 else
                 {
@@ -588,12 +569,6 @@ namespace Nato.Cms.Models.Domain
                 if (value.Length > ADDRESS_MAX_LENGTH)
                 {
                     throw new ArgumentException("Street cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
-                }
-
-                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Street contains invalid characters.");
                 }
 
                 m_Street = value;
@@ -648,12 +623,6 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("City cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                 }
 
-                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("City contains invalid characters.");
-                }
-
                 m_City = value;
             }
         }
@@ -676,12 +645,6 @@ namespace Nato.Cms.Models.Domain
                 if (value.Length > ADDRESS_MAX_LENGTH)
                 {
                     throw new ArgumentException("ZIP Code cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
-                }
-
-                var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("ZIP Code contains invalid characters.");
                 }
 
                 m_ZipCode = value;

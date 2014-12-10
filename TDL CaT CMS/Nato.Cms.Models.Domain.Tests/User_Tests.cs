@@ -129,26 +129,6 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid organisations cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidOrganisation_Test()
-        {
-            var invalidValues = new[]
-            {
-                "Super Amazing Company Inc!",
-                "Aéééééééééé",
-                "Micro$oft",
-                "__Some_Company_With_Underscores__",
-                "<Angle Brackets Co.>"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Organisation);
-        }
-
-        /// <summary>
         /// Makes sure valid organisations can be correctly set
         /// </summary>
         [TestMethod]
@@ -188,26 +168,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { Organisation = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Organisation);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid positions cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidPosition_Test()
-        {
-            var invalidValues = new[]
-            {
-                "Super amazing job!",
-                "A.b.c.d",
-                "Invalid_Job.Title",
-                "Cpl.",
-                "E$££R4$£Tet"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Position);
         }
 
         /// <summary>
@@ -492,23 +452,6 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid addtional address information cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidAdditionalAddressInfo_Test()
-        {
-            var invalidValues = new[]
-            {
-                "%this)Isn't!!valid",
-                "G _ GR _G $G RA_ GRA£"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.AdditionalAddressInfo);
-        }
-
-        /// <summary>
         /// Makes sure valid additional address info can be correctly set
         /// </summary>
         [TestMethod]
@@ -545,23 +488,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { AdditionalAddressInfo = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.AdditionalAddressInfo);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid streets cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidStreet_Test()
-        {
-            var invalidValues = new[]
-            {
-                "%this)Isn't!!valid",
-                "G _ GR _G $G RA_ GRA£"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Street);
         }
 
         /// <summary>
@@ -640,23 +566,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { HouseNo = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.HouseNo);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid zip codes cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidZip_Test()
-        {
-            var invalidValues = new[]
-            {
-                "%this)Isn't!!valid",
-                "G _ GR"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.ZipCode);
         }
 
         /// <summary>

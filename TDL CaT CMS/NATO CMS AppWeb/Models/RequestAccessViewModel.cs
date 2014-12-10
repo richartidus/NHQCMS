@@ -71,7 +71,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.NAME_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_SPACE_HYPHEN_REGULAR_EXPRESSION, ErrorMessage = "First name can only have alphabetical characters, hyphens and spaces.")]
         [DisplayName("First Name")]
         public string FirstName { get; set; }
 
@@ -87,7 +86,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.NAME_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Organisation / Company can only have alphabetical characters, numbers, hyphens, spaces and periods.")]
         [DisplayName("Organisation / Company")]
         public string Organisation { get; set; }
 
@@ -96,7 +94,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.NAME_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Position / Job Title can only have alphabetical characters, numbers, hyphens and spaces.")]
         [DisplayName("Position / Job Title")]
         public string Position { get; set; }
 
@@ -143,7 +140,6 @@ namespace Nato.Cms.App.Web.Models
         /// Any additional information about the users address.
         /// </summary>
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Addtional Address Information can only contain letters, numbers and spaces.")]
         [DisplayName("Additional Address Information")]
         public string AdditionalAddressInfo { get; set; }
 
@@ -160,7 +156,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Street can only contain numbers, letters, hyphens and spaces.")]
         public string Street { get; set; }
 
         /// <summary>
@@ -168,7 +163,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "City can only contain letters and spaces.")]
         public string City { get; set; }
 
         /// <summary>
@@ -185,7 +179,6 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DataType(DataType.PostalCode)]
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPECIAL_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "ZIP Code can only contain letters, numbers, hyphens and spaces.")]
         [DisplayName("ZIP Code")]
         public string ZipCode { get; set; }
 
