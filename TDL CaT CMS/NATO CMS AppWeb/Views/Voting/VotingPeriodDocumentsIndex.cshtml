@@ -29,7 +29,7 @@
         $('#meetings').change(function () {
             $('#waitingModalTrigger').click();
             var postData = {
-                meetingId: $('#meetings option:selected').attr('id'),
+                meetingId: $('#meetings option:selected').attr('id')
             };
             $.ajax({
                 url: '@Url.Action("DocumentsByVotingPeriodByMeeting")',
@@ -39,7 +39,7 @@
                 success: function (returnData) {
                     $('#VotingPeriodsList').html(returnData);
                     $('#waitingModalTrigger').click();
-                },
+                }
             });
         });
     });
