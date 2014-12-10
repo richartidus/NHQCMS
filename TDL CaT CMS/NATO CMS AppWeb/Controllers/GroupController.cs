@@ -280,7 +280,9 @@ namespace Nato.Cms.App.Web.Controllers
             var accounts = _repositoryFacade.AccountRepository.Get()
                 .Where(account =>
                     account.Group.Id == groupId
-                    && account.Status == Account.AccountStatus.Activated);
+                    && account.Status == Account.AccountStatus.Activated)
+                .OrderBy(account =>
+                    account.User.LastName);
 
             foreach (var account in accounts)
             {
@@ -288,6 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
                 participantsList.Add(participantViewModel);
             }
 
+            ViewBag.GroupName = _repositoryFacade.GroupRepository.Get(groupId).Name;
             return participantsList;
         }
 
@@ -311,13 +314,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participantViewModel = new ParticipantsViewModel
             {
-                LastName = user.LastName,
-                FirstName = user.FirstName,
-                Nationality = user.Nationality.Name,
+                UserId             = user.Id,
+                LastName           = user.LastName,
+                FirstName          = user.FirstName,
+                Nationality        = user.Nationality.Name,
                 IsHeadOfDelegation = isHeadOfDelegation,
-                Status = user.Status.ToString(),
-                SubStatus = user.SubStatus.ToString(),
-                Organisation = user.Organisation
+                Status             = user.Status.ToString(),
+                SubStatus          = user.SubStatus.ToString(),
+                Organisation       = user.Organisation
             };
 
             return participantViewModel;

@@ -4,9 +4,10 @@
     ViewBag.Title = "Participants";
 }
 
-<h2>@ViewBag.Title</h2>
+<h2>@ViewBag.GroupName <small>@ViewBag.Title</small></h2>
+
 <div class="row-fluid">
-    <table class="table table-middle">
+    <table class="table table-middle table-hover">
         <tr>
             <th>@Html.DisplayNameFor(model => model.LastName)</th>
             <th>@Html.DisplayNameFor(model => model.FirstName)</th>
@@ -36,7 +37,7 @@
                     }
                 </td>
                 <td>@Html.DisplayName(item.Organisation)</td>
-                <td></td>
+                <td><a href="@Url.Action("Details", "User", new { id = item.UserId })" class="btn btn-primary btn-sm" role="button"><span class="glyphicon glyphicon-info-sign"></span> More Details</a></td>
             </tr>
         }
     </table>

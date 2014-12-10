@@ -10,24 +10,6 @@ namespace Nato.Cms.Models.Domain.Tests
     public class User_Tests
     {
         /// <summary>
-        /// Make sure invalid Last Names cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidLastName_Test()
-        {
-            var invalidValues = new[]
-            {
-                "%",
-                "Ph1l",
-                "<Smith>"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.LastName);
-        }
-
-        /// <summary>
         /// Makes sure valid Last Names can be correctly set
         /// </summary>
         [TestMethod]
@@ -67,24 +49,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { LastName = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.LastName);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid First Names cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidFirstName_Test()
-        {
-            var invalidValues = new[]
-            {
-                "John!",
-                "Ge0rge",
-                "<Geoff>"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.FirstName);
         }
 
         /// <summary>
@@ -606,23 +570,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { ZipCode = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.ZipCode);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid states codes cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidState_Test()
-        {
-            var invalidValues = new[]
-            {
-                "Worces_tershire",
-                "New.York"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.State);
         }
 
         /// <summary>

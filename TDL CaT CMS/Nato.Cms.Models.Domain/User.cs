@@ -245,12 +245,6 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Last name cannot exceed " + NAME_MAX_LENGTH + " characters.");
                 }
 
-                var regex = new Regex(CommonRegex.ALPHA_SPACE_HYPHEN_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("Last Name contains invalid characters.");
-                }
-
                 m_LastName = value;
             }
         }
@@ -276,12 +270,6 @@ namespace Nato.Cms.Models.Domain
                 if (value.Length > NAME_MAX_LENGTH)
                 {
                     throw new ArgumentException("First name cannot exceed " + NAME_MAX_LENGTH + " characters.");
-                }
-
-                var regex = new Regex(CommonRegex.ALPHA_SPACE_HYPHEN_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("First Name contains invalid characters.");
                 }
 
                 m_FirstName = value;
@@ -669,12 +657,6 @@ namespace Nato.Cms.Models.Domain
                 if (value.Length > ADDRESS_MAX_LENGTH)
                 {
                     throw new ArgumentException("State cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
-                }
-
-                var regex = new Regex(CommonRegex.ALPHA_SPACE_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("State contains invalid characters.");
                 }
 
                 m_State = value;
