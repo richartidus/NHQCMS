@@ -8,9 +8,23 @@ namespace Nato.Cms.Models.Domain
     public class Notification : DataStoreEntityBase<Notification, int>
     {
         /// <summary>
+        /// The categories that can be assigned to a notification.
+        /// </summary>
+        public enum Categories
+        {
+            Action = 0,
+            Information = 1
+        }
+
+        /// <summary>
         /// Member variable for <see cref="Time"/> property
         /// </summary>
         private DateTime m_Time = default(DateTime);
+
+        /// <summary>
+        /// Member variable for <see cref="Category"/> property
+        /// </summary>
+        private Categories m_Category = default(Categories);
 
         /// <summary>
         /// Member variable for <see cref="Message"/> property
@@ -49,6 +63,21 @@ namespace Nato.Cms.Models.Domain
             set
             {
                 m_Time = value;
+            }
+        }
+
+        /// <summary>
+        /// The category this notification is in.
+        /// </summary>
+        public Categories Category
+        {
+            get
+            {
+                return m_Category;
+            }
+            set
+            {
+                m_Category = value;
             }
         }
 
