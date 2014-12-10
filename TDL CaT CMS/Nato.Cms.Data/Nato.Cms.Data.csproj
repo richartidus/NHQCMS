@@ -531,6 +531,9 @@
     <EmbeddedResource Include="Migrations\201412020946545_CreateAuthorProperty.resx">
       <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.resx">
       <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
     </EmbeddedResource>

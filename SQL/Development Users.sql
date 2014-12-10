@@ -6,10 +6,10 @@ INSERT INTO [cms].[dbo].[User] ("Id", "LastName",  "FirstName", "Organisation", 
                                (   4, 'Mathieson', 'George',    'borwell Ltd.', 'Software Engineer', 'george.mathieson@borwell.com', '441684377980', 'Malvern Hills Science Park', 'Unit 32', 'Geraldine Road', 'Malvern', 'Worcestershire', 'WR14 3SZ',           28,               28,                  1,        3,        NULL, '90f44761-51b1-4176-8a75-2e52fb837205',           1);
 SET IDENTITY_INSERT [cms].[dbo].[User] OFF;
 
-SET IDENTITY_INSERT [dbo].[Account] ON;
-INSERT INTO "Account" ("Id", "Role", "Group_Id", "User_Id", "Status", "ApprovedByHoD", "ApprovedByManager") VALUES
+SET IDENTITY_INSERT [cms].[dbo].[Account] ON;
+INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "Group_Id", "User_Id", "Status", "ApprovedByHoD", "ApprovedByManager") VALUES
                       (   1,      1,          3,         1,        3,               1,                   1),
                       (   2,      1,          3,         2,        3,               1,                   1),
                       (   3,      1,          3,         3,        3,               1,                   1),
                       (   4,      1,          3,         4,        3,               1,                   1);
-SET IDENTITY_INSERT [dbo].[Account] OFF;
+SET IDENTITY_INSERT [cms].[dbo].[Account] OFF;
