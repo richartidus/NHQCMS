@@ -92,7 +92,11 @@ namespace Nato.Cms.App.Web.Controllers
             User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(helper.GetUserEmail()));
             docView.Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,user.Email,cookie);
             docView.Revisable = docFile.NationId.Equals(user.Nationality.Id) && docFile.Status.Equals(FileStatus.Accepted);
+
             docView.ConfigurationItem = _repositoryFacade.ConfigItemRepository.Get(docFile.ConfigItemId).Name;
+            if (docFile.ConfigItemId.Equals(0))
+                docView.ConfigurationItem = "";
+
             docView.Classification = _repositoryFacade.ClassificationRepository.Get(docFile.ClassificationId).Name;
             docView.Releasability = _repositoryFacade.ReleasabilityRepository.Get(docFile.ReleasabilityId).Name;
             docView.Title = docFile.Title;
@@ -143,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.DocFileRepository.Get(documentId));
             string fileLocation;
-            string result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
+            string result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
 
             ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
 
@@ -432,6 +436,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// convert revision object to RevisionViewModel
         /// </summary>
         /// <param name="revision"></param>
+        /// <param name="user"></param>
         /// <returns></returns>
         private RevisionHistoryViewModel ConvertToRevisionViewModel(RevisionHistory revision, User user)
         {

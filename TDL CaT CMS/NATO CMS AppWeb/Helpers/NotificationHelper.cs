@@ -15,16 +15,16 @@ namespace Nato.Cms.App.Web.Helpers
     public static class NotificationHelper
     {
         /// <summary>
-        /// Creates a new notification.
+        /// Creates a new notification. Also sends an email if the category is Action.
         /// </summary>
         /// <param name="repository">The repository to store the notification in.</param>
         /// <param name="user">The user the notification will appear for.</param>
+        /// <param name="category">The category the notification belongs to.</param>
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
-        /// <param name="sendEmail">Whether to email the user the notification is for.</param>
-        public static void CreateNotification(INotificationRepository repository, User user, string message, string controller = null, string action = null,
-            bool sendEmail = true)
+        public static void CreateNotification(INotificationRepository repository, User user, Notification.Categories category,
+            string message, string controller = null, string action = null)
         {
             var notification = new Notification
             {
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Helpers
 
             repository.Save(notification);
 
-            if (sendEmail)
+            if (category == Notification.Categories.Action)
             {
                 SendNotificationEmail(notification);
             }

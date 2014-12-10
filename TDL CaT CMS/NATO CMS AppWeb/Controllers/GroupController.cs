@@ -96,8 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     _repositoryFacade.GroupRepository.Save(group);
 
-                    var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-                    sharePointHelper.AddSite(model.Name);
+                    SharePointAdmin.CreateWeb(model.Name, string.Empty);
 
                     returnResult = RedirectToAction("Index");
                 }

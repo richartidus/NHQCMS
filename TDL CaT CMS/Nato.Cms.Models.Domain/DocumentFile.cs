@@ -78,6 +78,11 @@ namespace Nato.Cms.Models.Domain
             CurrentFileTypeId = newTypeId;
         }
 
+        public void SetConfigItemIdToDummyId()
+        {
+            ConfigItemId = 0;
+        }
+
         /// <summary>
         /// EF constructor
         /// </summary>
