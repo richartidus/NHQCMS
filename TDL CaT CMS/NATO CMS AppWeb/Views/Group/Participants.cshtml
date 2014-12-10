@@ -1,0 +1,43 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.ParticipantsViewModel>
+
+@{
+    ViewBag.Title = "Participants";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <table class="table table-middle">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.LastName)</th>
+            <th>@Html.DisplayNameFor(model => model.FirstName)</th>
+            <th>@Html.DisplayNameFor(model => model.Nationality)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>@Html.DisplayNameFor(model => model.Organisation)</th>
+            <th style="width: 125px;"></th>
+        </tr>
+        
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayName(item.LastName)</td>
+                <td>@Html.DisplayName(item.FirstName)</td>
+                <td>
+                    @Html.DisplayName(item.Nationality)
+                    @if (item.IsHeadOfDelegation)
+                    {
+                        <br /><small>Head of Delegation</small>
+                    }
+                </td>
+                <td>
+                    @Html.DisplayName(item.Status)
+                    @if (!string.IsNullOrWhiteSpace(item.SubStatus))
+                    {
+                        <br /><small>@Html.DisplayName(item.SubStatus)</small>
+                    }
+                </td>
+                <td>@Html.DisplayName(item.Organisation)</td>
+                <td></td>
+            </tr>
+        }
+    </table>
+</div>
