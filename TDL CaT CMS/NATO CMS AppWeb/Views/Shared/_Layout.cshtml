@@ -9,6 +9,7 @@
 
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
+    @RenderSection("styles", required: false)
 </head>
 <body>
     @{Html.RenderAction("NavBar", "NavBar", null);}
