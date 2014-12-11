@@ -20,23 +20,23 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>@Html.DisplayName(item.LastName)</td>
-                <td>@Html.DisplayName(item.FirstName)</td>
+                <td>@item.LastName</td>
+                <td>@item.FirstName</td>
                 <td>
-                    @Html.DisplayName(item.Nationality)
+                    @item.Nationality
                     @if (item.IsHeadOfDelegation)
                     {
                         <br /><small>Head of Delegation</small>
                     }
                 </td>
                 <td>
-                    @Html.DisplayName(item.Status)
+                    @item.Status
                     @if (!string.IsNullOrWhiteSpace(item.SubStatus))
                     {
-                        <br /><small>@Html.DisplayName(item.SubStatus)</small>
+                        <br /><small>@item.SubStatus</small>
                     }
                 </td>
-                <td>@Html.DisplayName(item.Organisation)</td>
+                <td>@item.Organisation</td>
                 <td><a href="@Url.Action("Details", "User", new { id = item.UserId })" class="btn btn-primary btn-sm" role="button"><span class="glyphicon glyphicon-info-sign"></span> More Details</a></td>
             </tr>
         }
