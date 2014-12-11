@@ -39,6 +39,11 @@ namespace Nato.Cms.App.Web.Models
         public bool IsHeadOfDelegation { get; set; }
 
         /// <summary>
+        /// Whether the participant is a Manager or not.
+        /// </summary>
+        public bool IsManager { get; set; }
+
+        /// <summary>
         /// The status the participant belongs to.
         /// </summary>
         public string Status { get; set; }

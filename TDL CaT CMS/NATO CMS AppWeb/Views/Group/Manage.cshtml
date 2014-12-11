@@ -17,14 +17,5 @@
         
         <li>@Html.ActionLink("Existing Documents", "Index", "Documents", new { groupId = Model.Id }, null)</li>
         <li>@Html.ActionLink("Pending documents", "PendingDocuments", "Documents", new {groupId = Model.Id },null)</li>
-        @{
-            foreach (DocumentType docType in Model.DocumentTypes)
-            {
-                if (!docType.Abbreviation.Equals("C"))
-                {
-                    <li>@Html.ActionLink(string.Format("New {0}", docType.Title), "NewDocument", "DocumentGeneration", new {docTypeId = docType.Id, groupId = Model.Id, revision = 0}, null)</li>
-                }
-            }
-        }
     </ul>
 </div>
