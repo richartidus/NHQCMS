@@ -11,6 +11,7 @@ namespace Nato.Cms.Models.Domain.Tests
     public class DocumentFileGenerator_Tests
     {
         [TestMethod]
+        [DeploymentItem(@"ProjectAssets\ChangeProposal_template.dotx", @"templates\")]
         public void NewDocumentGenerated_Test()
         {
 
@@ -34,7 +35,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var assemblyLocation = Assembly.GetExecutingAssembly().GetName().CodeBase;
             var assemblyExecutingDirectoryAsUri = Path.GetDirectoryName(assemblyLocation);
             var assemblyExecutingDirectoryAsFilePath = new Uri(assemblyExecutingDirectoryAsUri).LocalPath;
-            string location = assemblyExecutingDirectoryAsFilePath + @"\ProjectAssets\";
+            string location = assemblyExecutingDirectoryAsFilePath + @"";
             return location;
         }
 
