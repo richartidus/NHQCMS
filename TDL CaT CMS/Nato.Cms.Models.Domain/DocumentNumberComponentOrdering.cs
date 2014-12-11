@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 
@@ -26,18 +25,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         public string Order { get; private set; }
-
-        [ForeignKey("DocumentType")]
-        public int DocTypeId { get; private set; }
-
+        
         protected DocumentNumberComponentOrdering() {}
 
-        public DocumentNumberComponentOrdering(List<string> order,int docType, int id = default(int)) : base(id)
+        public DocumentNumberComponentOrdering(List<string> order, int id = default(int)) : base(id)
         {
             OrderList = order;
-            DocTypeId = docType;
         }
 
-        public virtual DocumentType DocumentType { get; set; }
+        
     }
 }
