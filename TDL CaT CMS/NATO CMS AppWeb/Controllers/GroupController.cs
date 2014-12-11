@@ -285,7 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var participantViewModel = GetParticipantViewModelFromUser(account.User, IsAccountHeadOfDelegation(account));
+                var participantViewModel = GetParticipantViewModelFromUser(account.User, IsAccountHeadOfDelegation(account), IsAccountManager(account));
                 participantsList.Add(participantViewModel);
             }
 
@@ -304,12 +304,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets whether the passed account is a Manager or not.
+        /// </summary>
+        /// <param name="account">The account to check for manager role.</param>
+        /// <returns>True if account is a manager, false otherwise.</returns>
+        private bool IsAccountManager(Account account)
+        {
+            return account.Role == Account.Roles.Manager;
+        }
+
+        /// <summary>
         /// Converts a User domain model to a Participant view model.
         /// </summary>
         /// <param name="user">The user domain model to convert from.</param>
         /// <param name="isHeadOfDelegation">Whether the participant should be marked as a Head of Delegation or not.</param>
+        /// <param name="isManager">Whether the participant should be marked as a Manager or not.</param>
         /// <returns>Participant view model with passed users data in it.</returns>
-        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, bool isHeadOfDelegation)
+        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, bool isHeadOfDelegation, bool isManager)
         {
             var participantViewModel = new ParticipantsViewModel
             {
@@ -318,6 +329,7 @@ namespace Nato.Cms.App.Web.Controllers
                 FirstName          = user.FirstName,
                 Nationality        = user.Nationality.Name,
                 IsHeadOfDelegation = isHeadOfDelegation,
+                IsManager          = isManager,
                 Status             = user.Status.ToString(),
                 SubStatus          = user.SubStatus.ToString(),
                 Organisation       = user.Organisation
