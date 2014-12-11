@@ -6,6 +6,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
@@ -96,8 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     _repositoryFacade.GroupRepository.Save(group);
 
-                    var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-                    sharePointHelper.AddSite(model.Name);
+                    SharePointAdmin.CreateWeb(model.Name, string.Empty);
 
                     returnResult = RedirectToAction("Index");
                 }
@@ -251,6 +251,79 @@ namespace Nato.Cms.App.Web.Controllers
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
 
             return View("Manage", groupView);
+        }
+
+        /// <summary>
+        /// Gets a list of the participants for the passed group.
+        /// </summary>
+        /// <param name="id">The ID of the group to get the participants for.</param>
+        /// <returns>List of participants.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        public ActionResult Participants(int id)
+        {
+            var participants = GetParticipantsForGroup(id);
+
+            return View("Participants", participants);
+        }
+
+        /// <summary>
+        /// Gets a list of active participants for the passed group.
+        /// </summary>
+        /// <param name="groupId">The ID of the group to get the participants for.</param>
+        /// <returns>List of ParticipantViewModel.</returns>
+        private IEnumerable<ParticipantsViewModel> GetParticipantsForGroup(int groupId)
+        {
+            var participantsList = new List<ParticipantsViewModel>();
+
+            var accounts = _repositoryFacade.AccountRepository.Get()
+                .Where(account =>
+                    account.Group.Id == groupId
+                    && account.Status == Account.AccountStatus.Activated)
+                .OrderBy(account =>
+                    account.User.LastName);
+
+            foreach (var account in accounts)
+            {
+                var participantViewModel = GetParticipantViewModelFromUser(account.User, IsAccountHeadOfDelegation(account));
+                participantsList.Add(participantViewModel);
+            }
+
+            ViewBag.GroupName = _repositoryFacade.GroupRepository.Get(groupId).Name;
+            return participantsList;
+        }
+
+        /// <summary>
+        /// Gets whether the passed account is a Head of Delegation or not.
+        /// </summary>
+        /// <param name="account">The account to check for HoD role.</param>
+        /// <returns>True if account is a HoD, false otherwise.</returns>
+        private bool IsAccountHeadOfDelegation(Account account)
+        {
+            return account.Role == Account.Roles.HeadOfDelegation;
+        }
+
+        /// <summary>
+        /// Converts a User domain model to a Participant view model.
+        /// </summary>
+        /// <param name="user">The user domain model to convert from.</param>
+        /// <param name="isHeadOfDelegation">Whether the participant should be marked as a Head of Delegation or not.</param>
+        /// <returns>Participant view model with passed users data in it.</returns>
+        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, bool isHeadOfDelegation)
+        {
+            var participantViewModel = new ParticipantsViewModel
+            {
+                UserId             = user.Id,
+                LastName           = user.LastName,
+                FirstName          = user.FirstName,
+                Nationality        = user.Nationality.Name,
+                IsHeadOfDelegation = isHeadOfDelegation,
+                Status             = user.Status.ToString(),
+                SubStatus          = user.SubStatus.ToString(),
+                Organisation       = user.Organisation
+            };
+
+            return participantViewModel;
         }
     }
 }

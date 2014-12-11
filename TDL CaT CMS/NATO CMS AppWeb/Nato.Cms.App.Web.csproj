@@ -168,6 +168,7 @@
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\GenerateDocumentViewModel.cs" />
+    <Compile Include="Models\ParticipantsViewModel.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Models\RequestAccessViewModel.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
@@ -425,7 +426,9 @@
     <Content Include="Views\NatoRankTitle\Update.cshtml" />
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
     <Content Include="Views\User\Index.cshtml" />
+    <Content Include="Views\Movements\Index.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
+    <Content Include="Views\Movements\New.cshtml" />
     <Content Include="Views\Documents\Document.cshtml" />
     <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
@@ -448,6 +451,8 @@
     </Content>
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
+    <Content Include="Views\Movements\Update.cshtml" />
+    <Content Include="Views\Movements\ChangeMovement.cshtml" />
     <Content Include="Views\Community\Delete.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\User\PendingReject.cshtml" />
@@ -456,6 +461,7 @@
     <Content Include="Views\DocumentGeneration\Index.cshtml" />
     <Content Include="Views\DocumentGeneration\DocumentTypeChooser.cshtml" />
     <Content Include="Views\RequestAccess\Index.cshtml" />
+    <Content Include="Views\Group\Participants.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

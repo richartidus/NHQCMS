@@ -10,24 +10,6 @@ namespace Nato.Cms.Models.Domain.Tests
     public class User_Tests
     {
         /// <summary>
-        /// Make sure invalid Last Names cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidLastName_Test()
-        {
-            var invalidValues = new[]
-            {
-                "%",
-                "Ph1l",
-                "<Smith>"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.LastName);
-        }
-
-        /// <summary>
         /// Makes sure valid Last Names can be correctly set
         /// </summary>
         [TestMethod]
@@ -67,24 +49,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { LastName = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.LastName);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid First Names cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidFirstName_Test()
-        {
-            var invalidValues = new[]
-            {
-                "John!",
-                "Ge0rge",
-                "<Geoff>"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.FirstName);
         }
 
         /// <summary>
@@ -129,26 +93,6 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid organisations cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidOrganisation_Test()
-        {
-            var invalidValues = new[]
-            {
-                "Super Amazing Company Inc!",
-                "Aéééééééééé",
-                "Micro$oft",
-                "__Some_Company_With_Underscores__",
-                "<Angle Brackets Co.>"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Organisation);
-        }
-
-        /// <summary>
         /// Makes sure valid organisations can be correctly set
         /// </summary>
         [TestMethod]
@@ -188,26 +132,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { Organisation = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.Organisation);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid positions cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidPosition_Test()
-        {
-            var invalidValues = new[]
-            {
-                "Super amazing job!",
-                "A.b.c.d",
-                "Invalid_Job.Title",
-                "Cpl.",
-                "E$££R4$£Tet"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Position);
         }
 
         /// <summary>
@@ -492,23 +416,6 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid addtional address information cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidAdditionalAddressInfo_Test()
-        {
-            var invalidValues = new[]
-            {
-                "%this)Isn't!!valid",
-                "G _ GR _G $G RA_ GRA£"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.AdditionalAddressInfo);
-        }
-
-        /// <summary>
         /// Makes sure valid additional address info can be correctly set
         /// </summary>
         [TestMethod]
@@ -545,23 +452,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { AdditionalAddressInfo = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.AdditionalAddressInfo);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid streets cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidStreet_Test()
-        {
-            var invalidValues = new[]
-            {
-                "%this)Isn't!!valid",
-                "G _ GR _G $G RA_ GRA£"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Street);
         }
 
         /// <summary>
@@ -643,23 +533,6 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid zip codes cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidZip_Test()
-        {
-            var invalidValues = new[]
-            {
-                "%this)Isn't!!valid",
-                "G _ GR"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.ZipCode);
-        }
-
-        /// <summary>
         /// Makes sure valid zip codes can be correctly set
         /// </summary>
         [TestMethod]
@@ -697,23 +570,6 @@ namespace Nato.Cms.Models.Domain.Tests
                 var user = new User { ZipCode = untrimmedValue };
                 Assert.AreEqual(expectedValue, user.ZipCode);
             }
-        }
-
-        /// <summary>
-        /// Make sure invalid states codes cannot be set
-        /// </summary>
-        [TestMethod]
-        public void InvalidState_Test()
-        {
-            var invalidValues = new[]
-            {
-                "Worces_tershire",
-                "New.York"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.State);
         }
 
         /// <summary>
