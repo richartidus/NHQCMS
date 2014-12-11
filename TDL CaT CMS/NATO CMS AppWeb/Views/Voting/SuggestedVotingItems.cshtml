@@ -1,0 +1,39 @@
+@using Nato.Cms.App.Web.Models
+@model IEnumerable<SuggestedVotingItemsViewModel>
+
+@{
+    ViewBag.Title = "Suggested Documents for Entry into current Voting Period";
+}
+
+<h3>@ViewBag.Title</h3>
+<div class="row-fluid">
+    @{
+
+        if (Model.Count() > 1)
+        {
+            <table class="table">
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.First().Name)</th>
+                    <th>@Html.DisplayNameFor(m => m.First().AddToVotes)</th>
+                </tr>
+                @foreach (SuggestedVotingItemsViewModel model in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(m => model.Name)
+                        </td>
+                        <td>
+                            @Html.CheckBoxFor(m => model.AddToVotes)
+                        </td>
+                    </tr>
+                }
+            </table>
+        }
+        else
+        {
+            <p><strong>@Model.First().Name</strong>
+            </p>
+        }
+    }
+
+</div>

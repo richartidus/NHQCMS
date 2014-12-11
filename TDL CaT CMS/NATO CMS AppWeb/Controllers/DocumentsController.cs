@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class DocumentsController : Controller
     {
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+        private readonly RepositoryFacade _repositoryFacade;
 
         /// <summary>
         /// 
@@ -223,11 +223,14 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
             }
 
-            
-            VotingPeriod vote = _repositoryFacade.VotingRepository.Get().First(v => v.Meeting.GroupId.Equals(doc.Meeting.GroupId) && v.Active);
-            DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id,vote.PeriodEnd);
-            _repositoryFacade.DocumentVotingLinkRepository.Save(link);
+            List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get().Where(v => v.Meeting.GroupId.Equals(doc.Meeting.GroupId) && v.Active).ToList();
 
+            if (activeVotes.Any())
+            {
+                VotingPeriod vote = activeVotes.First();
+                DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
+                _repositoryFacade.DocumentVotingLinkRepository.Save(link);
+            }
             return RedirectToAction("PendingDocuments", new { groupId = doc.Meeting.GroupId });
         }
         #endregion
@@ -331,9 +334,11 @@ namespace Nato.Cms.App.Web.Controllers
                 return RedirectToAction("CheckedOutDocument", new { documentId = docId, upload = "upload Complete" });
 
             string fileName = Path.GetFileName(file.FileName);
-            string path = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
-            file.SaveAs(path);
-
+            if (fileName != null)
+            {
+                string path = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
+                file.SaveAs(path);
+            }
             LocalAndSharePointFileManager.CommitChanges(
                 _repositoryFacade.DocFileRepository.Get(docId).Meeting.Group.Name, file.FileName, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
 

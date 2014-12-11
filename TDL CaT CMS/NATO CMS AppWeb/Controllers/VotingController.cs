@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using System.Linq;
 using Nato.Cms.App.Web.Filters;
 using System;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -142,12 +143,17 @@ namespace Nato.Cms.App.Web.Controllers
                 dlcps.RemoveAll(alreadyVoted.Contains);
 
                 model.Documents = _repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => k.DLCPNumber, ConvertToDocumentData);
-                model.Movements = _repositoryFacade.MovementRepository.Get().Select(convertToMovementData).ToList();
+                model.Movements = _repositoryFacade.MovementRepository.Get().Select(ConvertToMovementData).ToList();
                 model.VotedMovementIds = model.Documents.Keys.ToDictionary(k=>k,v=>0);
             }
             return View(model);
         }
 
+        /// <summary>
+        /// Confirm Votes
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
         public ActionResult ConfirmVotes(int groupId)
@@ -158,6 +164,42 @@ namespace Nato.Cms.App.Web.Controllers
             model.NationName = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Name;
             model.GroupId = _repositoryFacade.DocFileRepository.Get(model.Documents.First().Value.DocId).Meeting.GroupId;
             model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
+            return View(model);
+        }
+
+        /// <summary>
+        /// Display all documents that can be voted on that arent in the current active voting period
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        public ActionResult SuggestedVotingItems(int groupId)
+        {
+            List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get().Where(v => v.Meeting.GroupId.Equals(groupId) && v.Active).ToList();
+            List<SuggestedVotingItemsViewModel> model = new List<SuggestedVotingItemsViewModel>();
+            
+            if (activeVotes.Any())
+            {
+                VotingPeriod vote = activeVotes.First();
+                List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv=>dv.DocumentId).ToList();
+
+                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => !mh.Movemnt.AllowVote).DistinctBy(mh=>mh.ChangeProp.DocFileId)
+                    .Select(mh => mh.ChangeProp.DocFileId).ToList();
+
+                List<int> votableDlcps = _repositoryFacade.DocFileRepository.Get().Where(df => !docList.Contains(df.Id) && !nonVotableDocs.Contains(df.Id))
+                    .DistinctBy(df=>df.DLCPNumber).Select(df=>df.DLCPNumber).ToList();
+
+                List<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => votableDlcps.Contains(df.DLCPNumber)).OrderByDescending(df => df.Id)
+                        .DistinctBy(df => df.DLCPNumber).ToList();
+
+                model = docs.Select(ConvertToSuggestedViewModel).ToList();
+            }
+            else
+            {
+                model.Add(new SuggestedVotingItemsViewModel{Name = "No Suggestions Available"});
+            }
+
             return View(model);
         }
 
@@ -369,18 +411,33 @@ namespace Nato.Cms.App.Web.Controllers
                 MovementId = movement.MovementId,
                 Section = movement.Movemnt.Name,
                 Title = doc.Title,
+                Name = doc.Name
             };
 
             return data;
         }
 
-        private MovementData convertToMovementData(Movement move)
+        private static MovementData ConvertToMovementData(Movement move)
         {
             return new MovementData
             {
                 Id = move.Id,
                 Name = move.Name,
                 AllowVote = move.AllowVote,
+            };
+        }
+
+        private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(DocumentFile doc)
+        {
+            string fileType="";
+            if(doc.CurrentFileTypeId>0)
+                fileType=_repositoryFacade.FileTypeRepository.Get(doc.CurrentFileTypeId).FileExtension;
+
+            return new SuggestedVotingItemsViewModel
+            {
+                Name = string.IsNullOrEmpty(fileType) ? doc.Name : doc.Name.Replace(fileType, ""),
+                DocId = doc.Id,
+                AddToVotes = false
             };
         }
         #endregion
