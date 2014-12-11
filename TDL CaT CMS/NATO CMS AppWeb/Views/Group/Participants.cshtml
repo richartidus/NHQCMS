@@ -28,6 +28,10 @@
                     {
                         <br /><small>Head of Delegation</small>
                     }
+                    @if (item.IsManager)
+                    {
+                        <br /><small>Group Manager</small>
+                    }
                 </td>
                 <td>
                     @item.Status
