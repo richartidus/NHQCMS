@@ -544,9 +544,6 @@
     <EmbeddedResource Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.resx">
       <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
-      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412031049520_ReplaceServiceWithStatus.resx">
       <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
     </EmbeddedResource>
