@@ -7,12 +7,24 @@ BEGIN
 	(2, 'NATO/EAPC Unclassified', 'True');
 	SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
-	INSERT INTO [cms].[dbo].[Community] ("Id", "Name") VALUES
-	(3, 'EAPC'),
-	(1, 'NATO Full'),
-	(4, 'PfP');
-	SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[Community] ON
+	GO
+	INSERT [dbo].[Community] ([Id], [Name], [Archived]) VALUES (1, N'North Atlantic Treaty Organisation (NATO)', 0)
+	GO
+	INSERT [dbo].[Community] ([Id], [Name], [Archived]) VALUES (3, N'European Atlantic Parntership Council (EAPC)', 0)
+	GO
+	INSERT [dbo].[Community] ([Id], [Name], [Archived]) VALUES (4, N'Partnership for Peace (PfP)', 0)
+	GO
+	INSERT [dbo].[Community] ([Id], [Name], [Archived]) VALUES (5, N'Partners Across the Globe (PatG)', 0)
+	GO
+	INSERT [dbo].[Community] ([Id], [Name], [Archived]) VALUES (6, N'Mediterranean Dialouge (Med D)', 0)
+	GO
+	INSERT [dbo].[Community] ([Id], [Name], [Archived]) VALUES (7, N'Contact Countries (CC)', 0)
+	GO
+	INSERT [dbo].[Community] ([Id], [Name], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative (ICI)', 0)
+	GO
+	SET IDENTITY_INSERT [dbo].[Community] OFF
+	GO
 
 	SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
 	INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType") VALUES
@@ -63,159 +75,322 @@ BEGIN
 	(0,'DUMMY',0,'DUMMY',1);
 	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[Nation] ON;
-	INSERT INTO [cms].[dbo].[Nation] ("Id", "Name", "Abbreviation", "ShortAbbreviation", "CommunityId") VALUES
-	(2, 'Albania', 'ALB', 'AL', 4),
-	(3, 'Belgium', 'BEL', 'BE', 3),
-	(4, 'Bulgaria', 'BGR', 'BU', 3),
-	(5, 'Canada', 'CAN', 'CA', 4),
-	(6, 'Czech Republic', 'CZE', 'CZ', 3),
-	(7, 'Denmark', 'DNK', 'DA', 1),
-	(8, 'Estonia', 'EST', 'ES', 3),
-	(9, 'France', 'FRA', 'FR', 1),
-	(10, 'Germany', 'DEU', 'GE', 1),
-	(11, 'Greece', 'GRC', 'GR', 1),
-	(12, 'Croatia', 'HRV', 'HR', 3),
-	(13, 'Hungary', 'HUN', 'HU', 4),
-	(14, 'Iceland', 'ISL', 'IS', 1),
-	(15, 'Italy', 'ITA', 'IT', 1),
-	(16, 'Latvia', 'LVA', 'LA', 3),
-	(17, 'Lithuania', 'LTU', 'LI', 3),
-	(18, 'Luxembourg', 'LUX', 'LU', 1),
-	(19, 'Netherlands', 'NLD', 'NL', 1),
-	(20, 'Norway', 'NOR', 'NO', 1),
-	(21, 'Poland', 'POL', 'PL', 1),
-	(22, 'Portugal', 'PRT', 'PO', 3),
-	(23, 'Romania', 'ROU', 'RO', 1),
-	(24, 'Slovakia', 'SVK', 'SK', 1),
-	(25, 'Slovenia', 'SVN', 'SN', 3),
-	(26, 'Spain', 'ESP', 'SP', 1),
-	(27, 'Turkey', 'TUR', 'TU', 4),
-	(28, 'United Kingdom', 'GBR', 'UK', 1),
-	(29, 'United States', 'USA', 'US', 4),
-	(30, 'Australia', 'AUS', 'AU', 4),
-	(31, 'Ireland', 'IRE', 'IR', 1),
-	(32, 'Armenia', 'ARM', 'AR', 3),
-	(33, 'Austria', 'AST', 'AS', 3),
-	(34, 'Azerbaijan', 'AZE', 'AZ', 3),
-	(38, 'Belarus', 'BLA', 'BA', 3),
-	(39, 'Bosnia Herzigoniwa', 'BOS', 'BO', 3),
-	(40, 'The Former Yugoslav Republic of Macedonia', 'YUG', 'YU', 3),
-	(41, 'Finland', 'FIN', 'FI', 3),
-	(43, 'Georgia', 'GEO', 'GO', 3),
-	(44, 'Kazakhstan', 'KAZ', 'KA', 3),
-	(45, 'Kyrgizstan', 'KYR', 'KY', 3),
-	(46, 'Malta', 'MAL', 'MA', 3),
-	(47, 'Moldova', 'MOL', 'MO', 3),
-	(49, 'Montenegro', 'MON', 'MN', 3),
-	(50, 'Serbia', 'SER', 'SE', 4),
-	(51, 'Sweden', 'SWE', 'SW', 4),
-	(53, 'Switzerland', 'SWI', 'SI', 3),
-	(54, 'Tajikistan', 'TAJ', 'TA', 4),
-	(57, 'Turkmenistan', 'TRK', 'TR', 4),
-	(58, 'Ukraine', 'UKR', 'UR', 3),
-	(60, 'Usbekistan', 'USB', 'UB', 3),
-	(62, 'Algeria', 'ALG', 'AG', 4),
-	(63, 'Egypt', 'EGY', 'EG', 4),
-	(66, 'Israel', 'ISR', 'IA', 4),
-	(67, 'Jordan', 'JOR', 'JO', 3),
-	(69, 'Mauritania', 'MAU', 'MR', 4),
-	(72, 'Morocco', 'MOR', 'MC', 4),
-	(74, 'Tunesia', 'TUN', 'TN', 4),
-	(76, 'Bahrain', 'BAH', 'BH', 4),
-	(77, 'Kuwait', 'KUW', 'KU', 3),
-	(82, 'Quatar', 'QUA', 'QU', 4),
-	(83, 'United Arab Emirates', 'UAE', 'UA', 4),
-	(84, 'Afghanistan', 'AFG', 'AF', 4),
-	(85, 'Japan', 'JAP', 'JA', 4),
-	(86, 'New Zealand', 'NEW', 'NE', 3),
-	(87, 'South Korea', 'SOU', 'SO', 4),
-	(90, 'Itrak', 'IRK', 'RK', 3),
-	(91, 'Pakistan', 'PAK', 'PA', 3),
-	(94, 'Mongolia', 'MNG', 'MG', 3),
-	(95, 'South Africa', 'SFR', 'SA', 4),
-	(96, 'Tonga', 'TON', 'TO', 3),
-	(97, 'El Salvadore', 'ELS', 'EL', 4),
-	(98, 'India', 'IND', 'IN', 3),
-	(99, 'Brazil', 'BRA', 'BR', 3),
-	(101, 'Taiwan', 'TAI', 'TI', 4),
-	(104, 'Singapore', 'SIN', 'SG', 3),
-	(105, 'China', 'CHI', 'CH', 3),
-	(666,'DLSS','DLS','DL',1);
-	SET IDENTITY_INSERT [cms].[dbo].[Nation] OFF;
+	SET IDENTITY_INSERT [dbo].[Nation] ON
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (2, N'Albania', N'ALB', N'AL', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (3, N'Belgium', N'BEL', N'BE', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (4, N'Bulgaria', N'BGR', N'BG', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (5, N'Canada', N'CAN', N'CA', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (6, N'Czech Republic', N'CZE', N'CZ', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (7, N'Denmark', N'DNK', N'DA', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (8, N'Estonia', N'EST', N'EN', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (9, N'France', N'FRA', N'FR', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (10, N'Germany', N'DEU', N'GE', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (11, N'Greece', N'GRC', N'GR', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (12, N'Croatia', N'HRV', N'HR', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (13, N'Hungary', N'HUN', N'HU', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (14, N'Iceland', N'ISL', N'IC', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (15, N'Italy', N'ITA', N'IT', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (16, N'Latvia', N'LVA', N'LG', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (17, N'Lithuania', N'LTU', N'LH', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (18, N'Luxembourg', N'LUX', N'LU', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (19, N'Netherlands', N'NLD', N'NL', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (20, N'Norway', N'NOR', N'NO', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (21, N'Poland', N'POL', N'PL', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (22, N'Portugal', N'PRT', N'PO', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (23, N'Romania', N'ROU', N'RO', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (24, N'Slovakia', N'SVK', N'LO', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (25, N'Slovenia', N'SVN', N'SI', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (26, N'Spain', N'ESP', N'SP', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (27, N'Turkey', N'TUR', N'TU', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (28, N'United Kingdom', N'GBR', N'UK', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (29, N'United States', N'USA', N'US', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (30, N'Australia', N'AUS', N'AS', 5, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (31, N'Ireland', N'IRL', N'EI', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (32, N'Armenia', N'ARM', N'AM', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (33, N'Austria', N'AUT', N'AU', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (34, N'Azerbaijan', N'AZE', N'AJ', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (38, N'Belarus', N'BLR', N'BY', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (40, N'the former Yugoslav Republic of Macedonia', N'FYR', N'FY', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (41, N'Finland', N'FIN', N'FI', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (43, N'Georgia', N'GEO', N'GO', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (44, N'Kazakhstan', N'KAZ', N'KZ', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (45, N'Kyrgizstan', N'KGZ', N'KG', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (46, N'Malta', N'MLT', N'MT', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (47, N'Moldova', N'MDA', N'MD', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (49, N'Montenegro', N'MNE', N'ME', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (50, N'Serbia', N'SRB', N'RS', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (51, N'Sweden', N'SWE', N'SW', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (53, N'Switzerland', N'CHE', N'SZ', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (54, N'Tajikistan', N'TJK', N'TI', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (57, N'Turkmenistan', N'TKM', N'TX', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (58, N'Ukraine', N'UKR', N'UP', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (60, N'Uzbekistan', N'UZB', N'UZ', 4, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (62, N'Algeria', N'DZA', N'AG', 6, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (63, N'Egypt', N'EGY', N'EG', 6, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (66, N'Israel', N'ISR', N'IS', 6, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (67, N'Jordan', N'JOR', N'JO', 6, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (69, N'Mauritania', N'MRT', N'MR', 6, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (72, N'Morocco', N'MAR', N'MO', 6, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (74, N'Tunesia', N'TUN', N'TS', 6, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (76, N'Bahrain', N'BHR', N'BA', 8, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (77, N'Kuwait', N'KWT', N'KU', 8, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (82, N'Qatar', N'OAT', N'QA', 8, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (83, N'United Arab Emirates', N'ARE', N'TC', 8, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (84, N'Afghanistan', N'AFG', N'AF', 5, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (85, N'Japan', N'JPN', N'JA', 5, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (86, N'New Zealand', N'NZL', N'NZ', 5, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (87, N'South Korea', N'KOR', N'KS', 5, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (90, N'Irak', N'IRQ', N'IZ', 5, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (91, N'Pakistan', N'PAK', N'PK', 5, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (94, N'Mongolia', N'MNG', N'MG', 5, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (95, N'South Africa', N'ZAF', N'SF', 7, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (96, N'Tonga', N'TON', N'TN', 7, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (97, N'El Salvadore', N'SLV', N'ES', 7, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (98, N'India', N'IND', N'IN', 7, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (99, N'Brazil', N'BRA', N'BR', 7, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (101, N'Taiwan', N'TWN', N'TW', 7, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (104, N'Singapore', N'SGP', N'SN', 7, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (105, N'China', N'CHN', N'CH', 7, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (666, N'DLSS', N'DLS', N'DL', 1, 0)
+	GO
+	INSERT [dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (671, N'Bosnia Herzigovina', N'BIH', N'BK', 4, 0)
+	GO
+	SET IDENTITY_INSERT [dbo].[Nation] OFF
+	GO
 
-	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
-	INSERT INTO [cms].[dbo].[NatoRankTitle] ("Id", "Name", "RankOrTitle") VALUES
-	(32, 'A1',    0),
-	(33, 'A2',    0),
-	(34, 'A3',    0),
-	(35, 'A4',    0),
-	(36, 'A5',    0),
-	(37, 'A6',    0),
-	(38, 'A7',    0),
-	(26, 'B1',    0),
-	(27, 'B2',    0),
-	(28, 'B3',    0),
-	(29, 'B4',    0),
-	(30, 'B5',    0),
-	(31, 'B6',    0),
-	(24, 'Dr',    1),
-	(1,  'Mr',    1),
-	(2,  'Mrs',   1),
-	(13, 'OF-1',  0),
-	(14, 'OF-2',  0),
-	(15, 'OF-3',  0),
-	(16, 'OF-4',  0),
-	(17, 'OF-5',  0),
-	(18, 'OF-6',  0),
-	(19, 'OF-7',  0),
-	(20, 'OF-8',  0),
-	(21, 'OF-9',  0),
-	(3,  'OR-1',  0),
-	(4,  'OR-2',  0),
-	(5,  'OR-3',  0),
-	(6,  'OR-4',  0),
-	(7,  'OR-5',  0),
-	(8,  'OR-6',  0),
-	(9,  'OR-7',  0),
-	(10, 'OR-8',  0),
-	(11, 'OR-9',  0),
-	(25, 'Prof',  1),
-	(12, 'WO',    0),
-	(39, 'Sgt',   0),
-	(40, 'MSgt',  0),
-	(41, 'Cdr',   0),
-	(42, 'LtCdr', 0),
-	(43, 'Lt',    0),
-	(44, 'Ens',   0),
-	(45, 'Capt',  0),
-	(46, 'SSgt',  0),
-	(47, 'FltLt', 0),
-	(48, 'WgCdr', 0);
-	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
+	SET IDENTITY_INSERT [dbo].[NatoRankTitle] ON
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (1, N'Mr', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (2, N'Mrs', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (3, N'OR-1', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (4, N'OR-2', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (5, N'OR-3', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (6, N'OR-4', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (7, N'OR-5', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (8, N'OR-6', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (9, N'OR-7', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (10, N'OR-8', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (11, N'OR-9', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (12, N'WO', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (13, N'OF-1', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (14, N'OF-2', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (15, N'OF-3', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (16, N'OF-4', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (17, N'OF-5', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (18, N'OF-6', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (19, N'OF-7', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (20, N'OF-8', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (21, N'OF-9', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (24, N'Dr', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (25, N'Prof', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (26, N'B1', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (27, N'B2', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (28, N'B3', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (29, N'B4', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (30, N'B5', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (31, N'B6', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (32, N'A1', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (33, N'A2', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (34, N'A3', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (35, N'A4', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (36, N'A5', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (37, N'A6', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (38, N'A7', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (39, N'Sgt', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (40, N'MSgt', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (41, N'Cdr', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (42, N'LtCdr', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (43, N'Lt', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (44, N'Ens', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (45, N'Capt', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (46, N'SSgt', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (47, N'FltLt', 0)
+	GO
+	INSERT [dbo].[NatoRankTitle] ([Id], [Name], [Archived]) VALUES (48, N'WgCdr', 0)
+	GO
+	SET IDENTITY_INSERT [dbo].[NatoRankTitle] OFF
+	GO
 
-	SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
-	INSERT INTO [cms].[dbo].[Releasability] ("Id", "Name") VALUES
-	(4, 'Australia'),
-	(2, 'EAPC'),
-	(1, 'EAPC AND Australia'),
-	(3, 'PfP'),
-	(5,'Default');
-	SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
-
-	INSERT INTO [cms].[dbo].[ReleasabilityCommunities] ("Releasability_Id", "Community_Id") VALUES
-	(1, 1),
-	(2, 1),
-	(3, 1),
-	(4, 1),
-	(1, 3),
-	(2, 3),
-	(3, 4),
-	(5,1);
-
-	INSERT INTO [cms].[dbo].[ReleasabilityNations] ("Releasability_Id", "Nation_Id") VALUES
-	(1, 30),
-	(4, 30);
+	SET IDENTITY_INSERT [dbo].[Releasability] ON
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (1, N'EAPC AND Australia', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (2, N'EAPC', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (3, N'PfP', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (4, N'Australia', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (5, N'None', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (6, N'Contact Countries', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (7, N'ICI', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0)
+	GO
+	INSERT [dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Orignators Choice', 0)
+	GO
+	SET IDENTITY_INSERT [dbo].[Releasability] OFF
+	GO
+	INSERT [dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30)
+	GO
+	INSERT [dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (1, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (2, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (3, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (4, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (5, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (9, 1)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (1, 3)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (2, 3)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (3, 4)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (9, 5)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (8, 6)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7)
+	GO
+	INSERT [dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8)
+	GO
 
 
 	INSERT INTO [cms].[dbo].[FileTypes] ("FileExtension", "TemplateExtension", "TypeName") VALUES
