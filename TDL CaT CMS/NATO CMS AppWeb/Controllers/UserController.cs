@@ -540,7 +540,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>UserDetailsViewModel from passed entity.</returns>
         private UserDetailsViewModel ConvertToDetailsViewModel(User entity)
         {
-            var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity)).ToList();
+            var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity))
+                .Select(account => new AccountViewModel
+                {
+                    Id = account.Id,
+                    Group = account.Group.Name,
+                    Status = account.Status,
+                    Role = account.Role,
+                    ApprovedByHeadOfDelegation = account.ApprovedByHoD,
+                    ApprovedByManager = account.ApprovedByManager
+                });
 
             var detailsViewModel = new UserDetailsViewModel
             {

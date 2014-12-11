@@ -166,6 +166,7 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\ParticipantsViewModel.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
@@ -459,6 +460,7 @@
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
     <Content Include="Views\RequestAccess\Index.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
+    <Content Include="Views\User\_AccountCard.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
