@@ -12,13 +12,111 @@
                 </select>
             </div>
 
+            <div class="pull-right">
+                <span id="EditAgendaArea">
+                    <button class="btn btn-warning"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Agenda</button>
+                </span>
+
+                <span id="AddAgendaArea">
+                    <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add New Agenda</button>
+                </span>
+            </div>
 
         </div>
+
+
+        <ul class="list-group">
+            <li class="list-group-item" id="EditAgenda">
+                <!--This section will be populated when the edit section button is pressed.-->
+            </li>
+            <li class="list-group-item" id="AddAgenda">
+                <!--This section will be populated when the add section header is pressed.-->
+            </li>
+        </ul>
+
     </div>
 
 </div>
 
+<!--JS Templates start-->
+<script id="EditAgendaTemplate" type="application/html-template">
+    <section>
+        <button type="button" class="close" id="EditAgendaCloseButton" data-dismiss="alert"><span aria-hidden="true">x</span></button>
+    </section>
+    <h4><u>Edit: {{Agenda-Name}}</u></h4>
+    <form class="form-horizontal" role="form">
+        <div class="form-group">
+            <label for="agendaTitle" class="col-sm-2 control-label">Agenda Title:</label>
+            <div class="col-sm-10">
+                <input class="form-control" id="agendaTitle" placeholder="{{Old-Agenda-Name}}" />
+            </div>
+        </div>
+
+        <div class="form-horizontal" role="form">
+            <div class="form-group">
+                <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
+                <div class="col-sm-10">
+                    <input class="form-control" id="agendaPosition" placeholder="{{Old-Position}}" />
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="useAgendaInNextMeeting" class="col-sm-2 control-label">Add to next Meeting?:</label>
+            <div class="col-sm-10">
+                <input type="checkbox" id="useAgendaItemNextMeeting" {{Old-Agenda-Repeating-Value}} />
+            </div>
+        </div>
+    </form>
+    <button class="btn btn-success"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
+    <button class="btn btn-danger"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
+    <br />
+    <br />
+</script>
+
+<script id="AddNewAgenda" type="application/html-template">
+
+    <section>
+        <button type="button" class="close" id="AddNewAgendaCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
+    </section>
+
+    <h4><u>Add New Agenda:</u></h4>
+
+    <form class="form-horizontal" role="form">
+        <div class="form-group">
+            <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
+            <div class="col-sm-10">
+                <input class="form-control" id="agendaTitle" placeholder="Enter Agenda Name Here">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
+            <div class="col-sm-10">
+                <input class="form-control" id="agendaPosition" placeholder="Enter Agenda Position Here">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="useAgendaNextMeeting" class="col-sm-2 control-label">Add to next Meeting?:</label>
+            <div class="col-sm-10">
+                <input type="checkbox" id="nextMeetingAgendaPresent">
+            </div>
+        </div>
+    </form>
+
+    <button class="btn btn-success"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Save</button>
+
+    <br />
+    <br />
+</script>
+<!--JS Templates end-->
 <script>
+    $(document).ready(function () {
+        $('#EditAgenda').hide(); // Automatically hide the edit dropdown on the Agenda item panel.
+        $('#AddAgenda').hide();  // Automatically hide the add new Agenda dropdown on the Agenda item panel.
+    })
+
     function GetListOfAgendas() {
         var postData = {
             Id: $('#dropDownHeader').val() // We take the id of the Section Header
@@ -30,17 +128,61 @@
             datatype: 'json',
             data: postData,
             success: function (data) {
-                console.log("Something below?");
-                console.log(data);
-                var defaultOptionAgenda = $('<option selected="true" style="display:none;">Select An Agenda...</option>')
-                $("#dropDownAgenda").append(defaultOptionAgenda);
+
                 $.each(data, function (key, value) {
-                    console.log(value.Id);
-                    var option = $('<option />').val(value.Id).text(value.Section_Title);
-                    console.log(option);
+                    var option = $('<option />').val(value.Id).text(value.Section_Title).data('order', value.Section_Order).data('useInNextMeeting', value.Repeating);
                     $("#dropDownAgenda").append(option);
                 })
             }
         })
     };
+
+    // Used for displaying the edit agenda popdown element in those <ul> <li> tags.
+    $('#EditAgendaArea').click(function () {
+        $('#EditAgenda').show();
+        ShowEditAgendaDropdownWindow();
+    });
+
+    $('#AddAgendaArea').click(function () {
+        $('#AddAgenda').show();
+        ShowAddAgendaDropdownWindow();
+    });
+
+    // Shows the edit dropdown.
+    // Uses the template file "EditAgenda" to populate the dropdown.
+    function ShowEditAgendaDropdownWindow() {
+        $('#EditAgenda').empty();
+        var agendaName = $("#dropDownAgenda option:selected").text();
+        var agendaPosition = $("#dropDownAgenda option:selected").data('order');
+        var oldRepeatingValue = $("#dropDownAgenda option:selected").data('useInNextMeeting');
+        var isChecked = "";
+        if (oldRepeatingValue === true) {
+            isChecked = "checked = 'checked'";
+        }
+        var templateCopy = $('#EditAgendaTemplate').clone().html();
+        var html = templateCopy
+            .replace('{{Agenda-Name}}', agendaName)
+            .replace('{{Old-Agenda-Name}}', agendaName)
+            .replace('{{Old-Position}}', agendaPosition)
+            .replace('{{Old-Agenda-Repeating-Value}}', isChecked)
+        console.log(agendaName);
+        $('#EditAgenda').append(html);
+    }
+
+    function ShowAddAgendaDropdownWindow() {
+        $('#AddAgenda').empty();
+        var template = $('#AddNewAgenda').clone().html();
+        $('#AddAgenda').append(template);
+    }
+
+    // For the close button on the edit Agenda item.
+    $('#EditAgenda').on("click", "#EditAgendaCloseButton", function () {
+        $('#EditAgenda').hide();
+    })
+
+    //For the close button on the new Agenda item.
+    $('#AddAgenda').on("click", "#AddNewAgendaCloseButton", function () {
+        $('#AddAgenda').hide();
+    })
+
 </script>

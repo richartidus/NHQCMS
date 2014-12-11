@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetAgendaItems(int Id)
         {
             var something = new List<SectionHeaderItems>{
-                new SectionHeaderItems { Id = Id, Repeating = false, Section_Title = "Meeting Introduction MAINTENANCE AND DEVELOPMENT OF BIT-ORIENTED NPIS FOR TDLs", Section_Order = 5 },
+                new SectionHeaderItems { Id = Id, Repeating = true, Section_Title = "Meeting Introduction MAINTENANCE AND DEVELOPMENT OF BIT-ORIENTED NPIS FOR TDLs", Section_Order = 5 },
             };
             return Json(something, JsonRequestBehavior.AllowGet);
         }
