@@ -252,6 +252,14 @@
     <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412020946545_CreateAuthorProperty.cs" />
+    <Compile Include="Migrations\201412020946545_CreateAuthorProperty.Designer.cs">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs" />
+    <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.Designer.cs">
+      <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201412091013128_AddCategoryToNotification.cs" />
     <Compile Include="Migrations\201412091013128_AddCategoryToNotification.Designer.cs">
       <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
@@ -271,6 +279,10 @@
     <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.cs" />
     <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.Designer.cs">
       <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.cs" />
+    <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
+      <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
@@ -520,6 +532,15 @@
     <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
       <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412020946545_CreateAuthorProperty.resx">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.resx">
+      <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.resx">
       <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
     </EmbeddedResource>
@@ -534,6 +555,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412091013128_AddCategoryToNotification.resx">
       <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
+      <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -43,10 +43,10 @@
             <span>Configuration Item:</span>
             <select class="ConfigItem">
                 @foreach (var item in Model.Items)
-                {
-                    <option>@item.Name</option>
-                    <option class="hidden">@item.Abbreviation</option>
-                }
+        {
+        <option>@item.Name</option>
+        <option class="hidden">@item.Abbreviation</option>
+        }
             </select>
         }
         @{
@@ -98,7 +98,7 @@
                             <span>@Model.Nation</span>
                                 break;
                             case "Meeting":
-                            <span>@string.Format("M{0}", Model.Meeting.Number)</span>
+                            <span>M@(Model.Meeting.Number<10? Model.Meeting.Number.ToString("D2"):Model.Meeting.Number.ToString())</span>
                                 break;
                             case "Title":
                             <span class="Title">@Model.Title</span>
@@ -117,7 +117,7 @@
     </div>
 
     <div class="row-fluid">
-        <input class="btn btn-danger" id="submit" value="Create Document" />
+        <button class="btn btn-danger" id="submit">Create Document</button> 
     </div>
 </div>
 <div class="span6" id="MultiLinksPartial" style="display: none">

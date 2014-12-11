@@ -230,19 +230,21 @@ BEGIN
 	('.docx','.dotx','WordDoc'),
 	('.pdf','.pdf','PDF');
 
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
+	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order")
+	VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title'),
+	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision'),
+	(3,'CPNumber|-|Nation|-|DocType|-|Meeting')
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
+
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON;
-	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags","FileTypeId")
-	VALUES (1,'WorkingPaper','WP','Working Paper','Title|DocNumber|Revisions|Group|Classification|Releasability|GroupId',1),
-		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1),
-		(3,'CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs',1)
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","Abbreviation","Title","Tags","FileTypeId","DocNumberOrderId")
+	VALUES (1,'WorkingPaper','WP','Working Paper','Title|DocNumber|Revisions|Group|Classification|Releasability|GroupId|Classification2|Date',1,1),
+		(2,'ChangeProposal','CP','Change Proposal','Title|DocNumber|ConfigItem|Revisions|Group|Classification|Releasability|GroupId',1,2),
+		(3,'CommentSheet','C','Comment Sheet','Title|DocNumber|Releasability|Classification|RelatedDocs|Classification2',1,3),
+		(4,'InformationPaper','IP','Information Paper','Title|DocNumber|Revisions|Group|Classification|Releasability|GroupId|Classification2|Date',1,1)
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
-	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order","DocTypeId")
-	VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|Number|-|Title',1),
-	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision',2),
-	(3,'CPNumber|-|Nation|-|DocType|-|Meeting',3)
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -253,7 +255,7 @@ DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarc
 DECLARE @TempMovement TABLE (Id int,Name nvarchar(1),Active bit,[Order] int,vote bit)
 DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location nvarchar(max),hostId int,groupId int)
 DECLARE @TempDocument Table (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
-	subDate datetime,approvedDate datetime,DlcpNumber int)
+	subDate datetime,approvedDate datetime,DlcpNumber int,nationId int)
 DECLARE @TempCommentSheetData TABLE (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
 	subDate datetime,approvedDate datetime,NationId int,Active bit,DlcpNumber int)
 DECLARE @TempMultiLinkData TABLE (MlNumber int,cpId int)
@@ -362,6 +364,7 @@ BEGIN
 	AND m.EndDate IS NOT NULL
 	AND m.StartDate IS NOT NULL
 	AND M.HostNationID != 8
+	AND M.Active=1
 
 	INSERT INTO @TempMeeting
 	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
@@ -369,6 +372,7 @@ BEGIN
 	WHERE m.HostNationID IS NULL
 	AND m.StartDate IS NOT NULL
 	AND m.StartDate IS NOT NULL
+	AND M.Active=1
 
 	INSERT INTO @TempMeeting
 	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
@@ -376,7 +380,7 @@ BEGIN
 	WHERE m.HostNationID =8
 	AND m.StartDate IS NOT NULL
 	AND m.StartDate IS NOT NULL
-
+	AND M.Active=1
 
 	SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
 	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId")
@@ -415,7 +419,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -425,6 +429,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=0
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -433,7 +439,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -443,6 +449,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=0
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -451,7 +459,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R0',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -461,6 +469,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=0
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -468,7 +478,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R0',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -478,6 +488,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=0
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -485,7 +497,7 @@ BEGIN
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentFile] ON;
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("Id","ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
+	INSERT INTO [cms].[dbo].[DocumentFile] ("Id","ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
 	SELECT * FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentFile] OFF;
@@ -528,7 +540,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -538,6 +550,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=1
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -546,7 +560,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -556,15 +570,17 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=1
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
 	AND docRev.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	AND docRev.AcceptedDate IS NOT NULL
 
-		INSERT INTO @TempDocument
+	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R1',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -574,6 +590,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=1
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -581,7 +599,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R1',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -591,6 +609,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=1
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -598,8 +618,9 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime",
+	"DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -645,7 +666,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -655,6 +676,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=2
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -663,7 +686,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -673,6 +696,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=2
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -681,7 +706,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R2',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -691,13 +716,15 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=2
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R2',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -707,6 +734,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=2
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -714,8 +743,9 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime",
+	"AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -759,7 +789,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -769,6 +799,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=3
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -777,7 +809,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -787,6 +819,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=3
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -795,7 +829,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R3',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -805,13 +839,15 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=3
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R3',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -821,6 +857,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=3
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -828,8 +866,9 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime",
+	"AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -873,7 +912,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -883,6 +922,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=4
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -891,7 +932,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -901,6 +942,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=4
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -909,7 +952,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R4',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -919,6 +962,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=4
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -926,7 +971,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R4',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -936,6 +981,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=4
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -943,8 +990,9 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime",
+	"AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -988,7 +1036,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -998,6 +1046,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=5
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1006,7 +1056,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1016,6 +1066,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=5
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1024,7 +1076,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R5',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1034,6 +1086,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=5
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1041,7 +1095,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R5',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1051,6 +1105,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=5
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1058,8 +1114,9 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime",
+	"AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -1103,7 +1160,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1113,6 +1170,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=6
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1121,7 +1180,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1131,6 +1190,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=6
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1139,7 +1200,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R6',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1149,6 +1210,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=6
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1156,7 +1219,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R6',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1166,6 +1229,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=6
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1173,8 +1238,9 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime",
+	"AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -1218,7 +1284,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1228,6 +1294,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=7
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1236,7 +1304,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1246,6 +1314,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=7
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1254,7 +1324,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R7',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1264,6 +1334,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=7
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1271,7 +1343,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R7',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1281,6 +1353,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=7
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1288,8 +1362,9 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime",
+	"AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -1333,7 +1408,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1343,6 +1418,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=8
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1351,7 +1428,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1361,6 +1438,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=8
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1369,7 +1448,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R8',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1379,6 +1458,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=8
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1386,7 +1467,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R8',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1396,6 +1477,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=8
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1403,8 +1486,9 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime",
+	"AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -1448,7 +1532,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1458,6 +1542,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=9
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1466,7 +1552,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1476,6 +1562,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=9
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1484,7 +1572,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R9',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1494,6 +1582,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=9
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1501,7 +1591,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R9',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1511,6 +1601,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=9
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1518,8 +1610,8 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -1563,7 +1655,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1573,6 +1665,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=10
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1581,7 +1675,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1591,6 +1685,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=10
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1599,7 +1695,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R10',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1609,6 +1705,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=10
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1616,7 +1714,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R10',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1626,6 +1724,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=10
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1633,8 +1733,8 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -1678,7 +1778,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1688,6 +1788,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=11
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1696,7 +1798,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1706,6 +1808,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=11
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1714,7 +1818,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R11',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1724,6 +1828,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=11
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1731,7 +1837,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R11',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1741,6 +1847,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=11
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1748,8 +1856,8 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -1793,7 +1901,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1803,6 +1911,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=12
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1811,7 +1921,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1821,6 +1931,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=12
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1829,7 +1941,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R12',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1839,6 +1951,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=12
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1846,7 +1960,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R12',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1856,6 +1970,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=12
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1863,8 +1979,8 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -1908,7 +2024,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1918,6 +2034,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=13
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1926,7 +2044,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1936,6 +2054,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=13
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -1944,7 +2064,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R13',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1954,6 +2074,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=13
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1961,7 +2083,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R13',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -1971,6 +2093,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=13
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -1978,8 +2102,8 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -2023,7 +2147,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -2033,6 +2157,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=14
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -2041,7 +2167,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -2051,6 +2177,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=14
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -2059,7 +2187,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R14',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -2069,6 +2197,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=14
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -2076,7 +2206,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R14',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -2086,6 +2216,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=14
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -2093,8 +2225,8 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -2138,7 +2270,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,doc.SecurityClassification,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -2148,6 +2280,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=15
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -2156,7 +2290,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,docRev.SubmissionMeetingID,CM.NewClassificationId,doc.Title,docRev.ElectronicDocument,docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -2166,6 +2300,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=15
 	AND docRev.ElectronicDocument!= 'null'
 	AND docRev.ElectronicDocument!=''
@@ -2174,7 +2310,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R15',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -2184,6 +2320,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=15
 	AND docRev.AcceptedDate IS NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -2191,7 +2329,7 @@ BEGIN
 
 	INSERT INTO @TempDocument
 	SELECT doc.DLCPID,doc.ConfigurationItemID,2,doc.SubmissionMeeting,CM.NewClassificationId,doc.Title,doc.DLCPLongNumber+'-R15',docRev.RevisionNumber,
-	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,docRev.AcceptedDate,doc.DLCPNumber
+	fsm.NewStatusId,rm.NewReleasabilityId,docRev.SubmissionDate,@DefaultDate,doc.DLCPNumber,tnm.newNationId
 	FROM [DLWGCMDB].[dbo].[DLCP] doc
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] docRev
 	ON doc.DLCPID = docRev.DLCPID
@@ -2201,6 +2339,8 @@ BEGIN
 	ON docRev.DistributionCaveatID = rm.OldReleasabilityId
 	JOIN @ClassificationMatcher cm
 	ON docRev.SecurityClassificationID=CM.OldClassificationId
+	JOIN @TempNationMatching tnm
+	ON doc.SponsoringNation = tnm.oldNationId
 	WHERE docRev.RevisionNumber=15
 	AND docRev.AcceptedDate IS NOT NULL
 	AND (docRev.ElectronicDocument = 'null' OR docRev.ElectronicDocument ='')
@@ -2208,8 +2348,8 @@ BEGIN
 	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
 
 	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
-	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber")
-	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name","RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
 	FROM @TempDocument
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
@@ -2220,7 +2360,6 @@ BEGIN
 	ON TD.Name = DF.Name
 END
 --------------------------------------------------------------------------------------------------------------------------
-
 -- populate the ChangeProposal table from DocumentFile -------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
@@ -2228,7 +2367,6 @@ BEGIN
 	SELECT Id FROM [cms].[dbo].[DocumentFile] df
 END
 --------------------------------------------------------------------------------------------------------------------------
-
 -- populate the Movement history AND pass INTO the new DB  ---------------------------------------------------------------
 IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[MovementHistory])
 BEGIN
@@ -2264,7 +2402,6 @@ BEGIN
 
 END
 --------------------------------------------------------------------------------------------------------------------------
-
 -- populate the CommentSheet table with comment sheet documents ----------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
@@ -2872,5 +3009,60 @@ BEGIN
 	on ml.MultilinkID = mlm.MultilinkID
 	join [cms].[dbo].[ChangeProposal] cp
 	on mlm.DLCPID = cp.DocFileId
+END
+--------------------------------------------------------------------------------------------------------------------------
+-- migrate working papers and information papers -------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE DocTypeId=1)
+BEGIN
+	IF EXISTS (SELECT * FROM @TempDocument)
+	BEGIN
+		DELETE FROM @TempDocument
+		DELETE FROM @IgnoreList
+	END
+
+	INSERT INTO @IgnoreList
+	SELECT d.DocumentID
+	FROM [DLWGCMDB].[dbo].[Document] d
+	WHERE d.DocumentType != 'Working Paper'
+
+	INSERT INTO @TempDocument ("MeetingId","classificationid","releasabilityId","nationId","Name","title","subDate","DocTypeId","statusid","configItemId","revNumber","approvedDate")
+	SELECT d.MeetingID, cm.NewClassificationId,rm.NewReleasabilityId,nm.newNationId,SUBSTRING(d.[Filename],CHARINDEX('(\',d.[Filename]),400),
+	d.DocumentTitle,d.DateCreated,1,fm.NewStatusId,0,0,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[Document] d
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
+	JOIN @ReleasabilityMatcher rm
+	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @TempNationMatching nm
+	ON d.SubmittingNation = nm.oldNationId
+	JOIN @FileStatusMatcher fm
+	ON d.SubmissionStatusID = fm.OldStatusId
+	WHERE d.DocumentType = 'Working Paper'
+	AND d.Active=1
+	AND d.ReleasabilityID IS NOT NULL
+	AND d.SecurityClassificationID IS NOT NULL
+
+	INSERT INTO @TempDocument ("MeetingId","classificationid","releasabilityId","nationId","Name","title","subDate","DocTypeId","statusid","configItemId","revNumber","approvedDate")
+	SELECT d.MeetingID, 1,1,nm.newNationId,SUBSTRING(d.[Filename],CHARINDEX('(\',d.[Filename]),400),
+	d.DocumentTitle,d.DateCreated,1,fm.NewStatusId,0,0,@DefaultDate
+	FROM [DLWGCMDB].[dbo].[Document] d
+	JOIN @TempNationMatching nm
+	ON d.SubmittingNation = nm.oldNationId
+	JOIN @FileStatusMatcher fm
+	ON d.SubmissionStatusID = fm.OldStatusId
+	WHERE d.DocumentType = 'Working Paper'
+	AND d.Active=1
+	AND d.ReleasabilityID IS NULL
+	AND d.SecurityClassificationID IS NULL
+
+	DELETE FROM @TempDocument WHERE MeetingId IN (SELECT * FROM @badMeetings)
+	
+	ALTER TABLE [cms].[dbo].[DocumentFile] NOCHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
+	INSERT INTO [cms].[dbo].[DocumentFile] ("ConfigItemId","DocTypeId","MeetingId","ClassificationId","Title","Name",
+	"RevisionNumber","Status","ReleasabilityId","UploadedTime","AcceptedTime","DLCPNumber","NationId")
+	SELECT configItemId,DocTypeId,MeetingId,classificationid,title,Name,revNumber,statusid,releasabilityId,subDate,approvedDate,DlcpNumber,nationId
+	FROM @TempDocument
+	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
+
 END
 --------------------------------------------------------------------------------------------------------------------------
