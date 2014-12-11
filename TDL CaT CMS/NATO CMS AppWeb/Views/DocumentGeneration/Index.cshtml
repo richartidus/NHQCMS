@@ -14,6 +14,7 @@
     </p>
     @foreach (Group group in Model.Groups)
     {
-        @Html.ActionLink(group.Name, "DocumentTypeChooser", new { groupId = group.Id })
+        @Html.ActionLink(group.Name, "DocumentTypeChooser", new {groupId = group.Id})
+        <br/>
     }
 </div>
