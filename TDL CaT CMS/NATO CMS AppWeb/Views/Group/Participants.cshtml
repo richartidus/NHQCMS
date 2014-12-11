@@ -1,0 +1,44 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.ParticipantsViewModel>
+
+@{
+    ViewBag.Title = "Participants";
+}
+
+<h2>@ViewBag.GroupName <small>@ViewBag.Title</small></h2>
+
+<div class="row-fluid">
+    <table class="table table-middle table-hover">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.LastName)</th>
+            <th>@Html.DisplayNameFor(model => model.FirstName)</th>
+            <th>@Html.DisplayNameFor(model => model.Nationality)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>@Html.DisplayNameFor(model => model.Organisation)</th>
+            <th style="width: 125px;"></th>
+        </tr>
+        
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.LastName</td>
+                <td>@item.FirstName</td>
+                <td>
+                    @item.Nationality
+                    @if (item.IsHeadOfDelegation)
+                    {
+                        <br /><small>Head of Delegation</small>
+                    }
+                </td>
+                <td>
+                    @item.Status
+                    @if (!string.IsNullOrWhiteSpace(item.SubStatus))
+                    {
+                        <br /><small>@item.SubStatus</small>
+                    }
+                </td>
+                <td>@item.Organisation</td>
+                <td><a href="@Url.Action("Details", "User", new { id = item.UserId })" class="btn btn-primary btn-sm" role="button"><span class="glyphicon glyphicon-info-sign"></span> More Details</a></td>
+            </tr>
+        }
+    </table>
+</div>
