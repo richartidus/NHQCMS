@@ -16,15 +16,8 @@
                     <i class="glyphicon glyphicon-home"></i></a>
 
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Group Management<span class="caret"></span></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Groups <span class="caret"></span></a>
                     <ul class="dropdown-menu scrollable-menu" role="menu">
-
-                        @if (Model.CurrentUserIsSuperUser)
-                        {
-                            <li>@Html.ActionLink("Manage All", "Index", "Group")</li>
-                            <li class="divider"></li>
-                        }
-
                         @foreach(var group in Model.Groups)
                         {
                             <li>@Html.ActionLink(group.Name, "Manage", "Group", new { id = group.Id }, null)</li>
@@ -36,45 +29,85 @@
                     <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Administration <span class="caret"></span></a>
                         <ul class="dropdown-menu" role="menu">
-                            <li>@Html.ActionLink("CMS Settings", "Index", "Administrator")</li>
-                            <li class="divider"></li>
+                            @*<li>@Html.ActionLink("CMS Settings", "Index", "Administrator")</li>
+                            <li class="divider"></li>*@
+                            <li>@Html.ActionLink("Groups", "Index", "Group")</li>
                             <li>@Html.ActionLink("Communities", "Index", "Community")</li>
-
                             <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
                             <li>@Html.ActionLink("Classifications", "Index", "Classification")</li>
                             <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
                             <li>@Html.ActionLink("NATO Ranks & Titles", "Index", "NatoRankTitle")</li>
-                            <li>@Html.ActionLink("Services", "Index", "Service")</li>
                             <li>@Html.ActionLink("Users", "Index", "User")</li>
-                            <li>@Html.ActionLink("Movements","Index","Movements")</li>
                         </ul>
                     </li>
                 }
             </ul>
         </div>
         <ul class="nav navbar-nav navbar-right">
-                @if (Model.UnreadNotifications.Any())
-                {
-                    <li class="dropdown">
-                        <a title="Notifications" href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="badge"><span class="glyphicon glyphicon-bell"></span> @Model.UnreadNotifications.Count()</span></a>
-                        <ul class="dropdown-menu" role="menu">
-                            <li role="presentation" class="dropdown-header">New Notifications</li>
-                            @foreach (var notification in Model.UnreadNotifications)
-                            {
-                                <li>@Html.ActionLink(notification.Message, "Open", "Notification", new { id = notification.Id } , null)</li>
-                            }
-                            <li class="divider"></li>
-                            <li>@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
-                        </ul>
-                    </li>
-                }
-                else
-                {
-                    <li><a title="Notifications" href="@Url.Action("Index", "Notification")"><span class="glyphicon glyphicon-bell"></span></a></li>
-                }
+            <li class="dropdown">
+                <a title="Notifications" href="#" class="dropdown-toggle navbar-badge" data-toggle="dropdown">
+                    @{
+                        var actionBadgeClass = string.Empty;
+                        if (Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action).Any())
+                        {
+                            actionBadgeClass = "badge-action-notification";
+                        }
+                    }
+                    <span class="badge @actionBadgeClass">
+                        <span class="glyphicon glyphicon-flag"></span>
+                        @Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action).Count()
+                    </span>
+                </a>
+                <ul class="dropdown-menu" role="menu">
+                    <li role="presentation" class="dropdown-header">New Action Notifications</li>
+
+                    @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action))
+                    {
+                        <li><a href="@Url.Action("Open", "Notification", new { id = notification.Id })">
+                            <span class="glyphicon glyphicon-flag"></span> @notification.Message
+                        </a></li>
+                    }
+
+                    <li class="divider"></li>
+                    <li>@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a title="Notifications" href="#" class="dropdown-toggle navbar-badge" data-toggle="dropdown">
+                    @{
+                        var infoBadgeClass = string.Empty;
+                        if (Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Information).Any())
+                        {
+                            infoBadgeClass = "badge-info-notification";
+                        }
+                    }
+                    <span class="badge @infoBadgeClass">
+                        <span class="glyphicon glyphicon-info-sign"></span>
+                        @Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Information).Count()
+                    </span>
+                </a>
+                <ul class="dropdown-menu" role="menu">
+                    <li role="presentation" class="dropdown-header">New Information Notifications</li>
+
+                    @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Information))
+                    {
+                        <li>
+                            <a href="@Url.Action("Open", "Notification", new { id = notification.Id })">
+                                <span class="glyphicon glyphicon-info-sign"></span> @notification.Message
+                            </a>
+                        </li>
+                    }
+
+                    <li class="divider"></li>
+                    <li>@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
+                </ul>
+            </li>
+                
             <li class="dropdown">
                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">@User.Identity.Name <span class="caret"></span></a>
                 <ul class="dropdown-menu" role="menu">
+                    <li>@Html.ActionLink("My Notifications", "Index", "Notification")</li>
+                    <li class="divider"></li>
                     @using (Html.BeginForm("LogOut", "User", FormMethod.Post, new { id = "logOutForm" }))
                     {
                         @Html.AntiForgeryToken()

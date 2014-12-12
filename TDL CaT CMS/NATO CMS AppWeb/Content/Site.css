@@ -40,9 +40,6 @@ textarea {
     color: #999;
     font-style: italic;
 }
-.request-access-form .intl-tel-input {
-    display: block;
-}
 .request-access-form ul {
     list-style-type: none;
     padding: 0;
@@ -51,6 +48,27 @@ textarea {
     font-weight: bold;
 }
 /* /// End request access styles /// */
+
+/* /// Notification styles /// */
+.navbar-badge {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+.navbar-badge > span {
+    border-radius: 20px;
+    padding: 3px 15px;
+    font-size: 20px;
+}
+.navbar-badge .glyphicon {
+    font-size: 28px;
+}
+
+.badge-action-notification {
+    background-color: #c9302c;
+}
+.badge-info-notification {
+    background-color: #5bc0de;
+}
 
 .notification-table a {
     height: 100%;

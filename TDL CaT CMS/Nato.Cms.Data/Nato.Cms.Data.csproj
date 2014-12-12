@@ -265,6 +265,39 @@
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
     <Compile Include="Migrations\Operation\MigrationExtensions.cs" />
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
+    <Compile Include="Migrations\201412020946545_CreateAuthorProperty.cs" />
+    <Compile Include="Migrations\201412020946545_CreateAuthorProperty.Designer.cs">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs" />
+    <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.Designer.cs">
+      <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412091013128_AddCategoryToNotification.cs" />
+    <Compile Include="Migrations\201412091013128_AddCategoryToNotification.Designer.cs">
+      <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.cs" />
+    <Compile Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.Designer.cs">
+      <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.cs" />
+    <Compile Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.Designer.cs">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031049520_ReplaceServiceWithStatus.cs" />
+    <Compile Include="Migrations\201412031049520_ReplaceServiceWithStatus.Designer.cs">
+      <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.cs" />
+    <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.Designer.cs">
+      <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.cs" />
+    <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
+      <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
@@ -291,7 +324,6 @@
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
-    <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CommunityMap.cs" />
@@ -335,7 +367,6 @@
     <Compile Include="Repositories\IAccountRepository.cs" />
     <Compile Include="Repositories\INotificationRepository.cs" />
     <Compile Include="Repositories\IUserRepository.cs" />
-    <Compile Include="Repositories\IServiceRepository.cs" />
     <Compile Include="Repositories\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\IReleasabilityRepository.cs" />
     <Compile Include="Repositories\MeetingRepository.cs" />
@@ -348,7 +379,6 @@
     <Compile Include="Repositories\AccountRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
-    <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
@@ -522,6 +552,30 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412031136012_AddNatoBody.resx">
       <DependentUpon>201412031136012_AddNatoBody.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412020946545_CreateAuthorProperty.resx">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.resx">
+      <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.resx">
+      <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031049520_ReplaceServiceWithStatus.resx">
+      <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031113258_UserMarkSubStatusNullable.resx">
+      <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412091013128_AddCategoryToNotification.resx">
+      <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
+      <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

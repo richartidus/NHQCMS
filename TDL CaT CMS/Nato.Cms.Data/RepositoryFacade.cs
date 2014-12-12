@@ -21,7 +21,6 @@ namespace Nato.Cms.Data
         public ICommentSheetRepository CommentSheetRepository = default(ICommentSheetRepository);
         public IParticipatingEntityRepository ParticipatingEntityRepository = default(IParticipatingEntityRepository);
         public INatoRankTitleRepository NatoRankTitleRepository = default(INatoRankTitleRepository);
-        public IServiceRepository ServiceRepository = default(IServiceRepository);
         public ICommunityRepository CommunityRepository = default(ICommunityRepository);
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
         public IFileTypeRepository FileTypeRepository = default(IFileTypeRepository);
@@ -36,7 +35,7 @@ namespace Nato.Cms.Data
             IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository, IUserRepository userRepository,
             IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
             IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
+            INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
             IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
             IAccountRepository accountRepository, INotificationRepository notificationRepository, IAccountRejectionRepository accountRejectionRepository)
@@ -57,7 +56,6 @@ namespace Nato.Cms.Data
             CommentSheetRepository = commentSheetRepository;
             ParticipatingEntityRepository = participatingEntityRepository;
             NatoRankTitleRepository = natoRankTitleRepository;
-            ServiceRepository = serviceRepository;
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
             FileTypeRepository = fileTypeRepository;

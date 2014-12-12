@@ -37,12 +37,17 @@ namespace Nato.Cms.App.Web
             bundles.Add(new StyleBundle("~/Content/jquery-ui").Include(
                        "~/Content/themes/base/datepicker.css",
                        "~/Content/themes/base/all.css"));
-            
-            bundles.Add(new ScriptBundle("~/bundles/intltelinput").Include(
-                       "~/Scripts/intlTelInput.js"));
 
             bundles.Add(new ScriptBundle("~/bundles/formatter").Include(
                 "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
+
+            bundles.Add(new StyleBundle("~/Content/DataTables").Include(
+                "~/Content/DataTables-1.10.4/css/dataTables.bootstrap.css"));
+
+            bundles.Add(new ScriptBundle("~/bundles/DataTables-Generic").Include(
+                "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
+                "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                "~/Scripts/DataTable-GenericInit.js"));
         }
     }
 }

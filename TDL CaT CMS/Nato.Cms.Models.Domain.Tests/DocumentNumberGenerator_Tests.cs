@@ -247,7 +247,7 @@ namespace Nato.Cms.Models.Domain.Tests
             
             const string title = "Testing";
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
-            DocumentType docType = new DocumentType(tagList, "WorkingPaper","Working Paper","WP",1);
+            DocumentType docType = new DocumentType(tagList, "WorkingPaper","Working Paper","WP",1,1);
 
             string docNumber = GeneratePaperDocumentNumber(docOrder, group, us, meeting, title, docType, Number, null);
             string expectedString = group.DocumentPrefix + "-" + us.Abbreviation + "-M" + meeting.Number + "-"+ docType.Abbreviation + Number + "-" + title;
@@ -263,7 +263,7 @@ namespace Nato.Cms.Models.Domain.Tests
             Group group = MakeGroup();
             List<string> docOrder = new List<string> {"Title","DocType", "Year","Number"};
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
-            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1);
+            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1,1);
 
 
             string docNumber = GenerateGenericDocumentNumber(docOrder, group, docType, Number);
@@ -278,7 +278,7 @@ namespace Nato.Cms.Models.Domain.Tests
             Group group = MakeGroup();
             List<string> docOrder = new List<string> { "Group","DocType", "Year","Number","Meeting" };
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
-            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1);
+            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1,1);
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             
 
@@ -294,7 +294,7 @@ namespace Nato.Cms.Models.Domain.Tests
             Group group = MakeGroup();
             List<string> docOrder = new List<string>{"Group","DocType","Year","Number","Meeting","Corrigendum"};
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
-            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1);
+            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1,1);
             const int corrigendum = 22;
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             
@@ -330,8 +330,8 @@ namespace Nato.Cms.Models.Domain.Tests
             Meeting meeting = new Meeting(1, DateTime.UtcNow.Date, DateTime.UtcNow.Date.AddDays(5), group, 1);
             List<string> docOrder= new List<string>{"Group","DocType","Year","Number","Meeting","Revision"};
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
-            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1);
-            DocumentFile docFile = new DocumentFile(meeting.Id,1,1,1,1,1,1,1) {RevisionNumber = 10};
+            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1,1);
+            DocumentFile docFile = new DocumentFile(meeting.Id, 1, 1, 1, 1, 1, 1, 1,1) { RevisionNumber = 10 };
             
             string docNumber = GenerateAgendaDocumentNumber(docOrder, group, docType,Number,meeting,docFile.RevisionNumber);
             string expectedString = group.DocumentPrefix + docType.Abbreviation + "(" +DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number + "-REV" + docFile.RevisionNumber;
@@ -344,7 +344,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             Group group = MakeGroup();
             List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
-            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1);
+            DocumentType docType = new DocumentType(tagList, "WorkingPaper", "Working Paper", "WP",1,1);
             List<string> docOrder = new List<string>{"Kind","(","Group",")","DocType","(","Year",")","Number"};
             
 

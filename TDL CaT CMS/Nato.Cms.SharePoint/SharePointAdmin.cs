@@ -90,19 +90,22 @@ namespace Nato.Cms.SharePoint
         //TODO: Finish this for groups/roles integration in SharePoint.
         public static Web CreateWeb(string title, string description)
         {
-            var context = GetAdministrativeContext();
+            var web = default(Web);
 
-            var url = SharePointHelper.SHAREPOINT_URL + SharePointHelper.GetSiteUrl(title);
-            var webCreationInformation = new WebCreationInformation
+            using (var context = GetAdministrativeContext())
             {
-                Title = title,
-                Description = description,
-                Url = url,
-                UseSamePermissionsAsParentSite = false
-            };
-            var web = context.Web.Webs.Add(webCreationInformation);
+                var url = SharePointHelper.GetUrlOfString(title);
+                var webCreationInformation = new WebCreationInformation
+                {
+                    Title = title,
+                    Description = description,
+                    Url = url,
+                    UseSamePermissionsAsParentSite = true
+                };
+                web = context.Web.Webs.Add(webCreationInformation);
 
-            var groups = web.SiteGroups;
+                context.ExecuteQuery();
+            }
 
             return web;
         }
