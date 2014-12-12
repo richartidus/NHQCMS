@@ -542,6 +542,8 @@
     <Content Include="Views\RequestAccess\Index.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
     <Content Include="Views\User\_AccountCard.cshtml" />
+    <Content Include="Views\User\_DetailsEdit.cshtml" />
+    <Content Include="Views\User\_DetailsDisplay.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

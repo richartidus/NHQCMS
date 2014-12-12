@@ -278,6 +278,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the RequestAccess view model with the SelectLists filled with database data.
+        /// </summary>
+        /// <param name="model">The view model containing SelectLists to populate.</param>
+        /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
+        private UserViewModel GetModelWithPopulatedSelectLists2(UserViewModel model)
+        {
+            model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
+                .OrderBy(title => title.Name), "Id", "Name");
+            model.Ranks = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+                .OrderBy(title => title.Name), "Id", "Name");
+
+            model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
+
+            return model;
+        }
+
+        /// <summary>
         /// Shows the details of the passed user.
         /// </summary>
         /// <param name="id">Database ID of the user to get the details for.</param>
@@ -296,7 +315,34 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("Details", ConvertToDetailsViewModel(user));
+                var test = new UserViewModel
+                {
+                    AdditionalAddressInfo = user.AdditionalAddressInfo,
+                    AdditionalEmail = user.AdditionalEmail,
+                    City = user.City,
+                    CountryId = user.Country.Id,
+                    Email = user.Email,
+                    Fax = user.Fax,
+                    FirstName = user.FirstName,
+                    HouseNo = user.HouseNo,
+                    Id = user.Id,
+                    LastName = user.LastName,
+                    NationId = user.Nationality.Id,
+                    NsnDsn = user.NsnDsn,
+                    Organisation = user.Organisation,
+                    Phone = user.Phone,
+                    Position = user.Position,
+                    RankId = user.NatoRankTitle.Id,
+                    RankTitleId = user.NatoRankTitle.Id,
+                    State = user.State,
+                    Status = user.Status,
+                    Street = user.Street,
+                    SubStatus = user.SubStatus,
+                    TitleId = user.NatoRankTitle.Id,
+                    ZipCode = user.ZipCode
+                };
+                test = GetModelWithPopulatedSelectLists2(test);
+                result = View("Details", test);
             }
 
             return result;
@@ -587,8 +633,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var user = new User(viewModel.Id);
 
-            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(viewModel.NatoRankTitleId);
-            user.NatoRankTitle = rankOrTitle;
+            //var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(viewModel.NatoRankTitleId);
+            //user.NatoRankTitle = rankOrTitle;
 
             user.FirstName = viewModel.FirstName;
             user.LastName = viewModel.LastName;
@@ -631,7 +677,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = entity.Id,
 
-                NatoRankTitleId = entity.NatoRankTitle.Id,
+                //NatoRankTitleId = entity.NatoRankTitle.Id,
 
                 FirstName = entity.FirstName,
                 LastName = entity.LastName,
@@ -667,10 +713,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>User view model with populated select lists</returns>
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
-            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
-            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
-            model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
+            //model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
+            //model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+            //model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
+            //model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
 
             return model;
         }
