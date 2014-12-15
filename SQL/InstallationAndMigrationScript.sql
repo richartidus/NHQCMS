@@ -3040,7 +3040,7 @@ BEGIN
 		BEGIN
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
 			INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active","Archived")
-			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId,0,0
+			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId+1,0,0
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
 
 			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("DocumentId","VotingPeriodId","VotingStarted","VotingEnded","Archived")

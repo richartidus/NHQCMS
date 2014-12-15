@@ -77,6 +77,29 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        public ActionResult VotingResults(int groupId)
+        {
+            Group group = _repositoryFacade.GroupRepository.Get(groupId);
+            List<VotingPeriod> periods = _repositoryFacade.VotingRepository.Get(group).ToList();
+            int active = periods.First(p => p.Active).Id;
+            VotingResultsViewModel model = new VotingResultsViewModel
+            {
+                GroupName = group.Name,
+                GroupId = group.Id,
+                Periods = periods.Select(ConvertToVotingPeriodViewModel).ToList()
+            };
+
+            model.Results = new List<VoteResultsViewModel>
+            {
+                new VoteResultsViewModel
+                {
+                    Nations = _repositoryFacade.NationRepository.Get().Where(n=>n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation)
+                }
+            };
+
+            return View(model);
+        }
+
         #region Getters
         /// <summary>
         /// New Voting Period View
@@ -121,30 +144,33 @@ namespace Nato.Cms.App.Web.Controllers
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
+            Group group = _repositoryFacade.GroupRepository.Get(groupId);
 
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
             {
                 GroupId = groupId,
-                GroupName = _repositoryFacade.GroupRepository.Get(groupId).Name,
+                GroupName = group.Name,
                 NationName = nation.Name
             };
-
-            List<VotingPeriod> activePeriod = _repositoryFacade.VotingRepository.Get().Where(v => v.Active && v.Meeting.GroupId.Equals(groupId)).ToList();
-            if (activePeriod.Any())
+            if (nation.Community.CanVote())
             {
-                int activePeriodId = activePeriod.First().Id;
+                List<VotingPeriod> activePeriod = _repositoryFacade.VotingRepository.Get(group).Where(v => v.Active).ToList();
+                if (activePeriod.Any())
+                {
+                    int activePeriodId = activePeriod.First().Id;
 
-                List<int> dlcps = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(activePeriodId) && dv.VotingEnded>DateTime.UtcNow)
-                        .Select(dv => dv.DocumentId).ToList();
+                    List<int> dlcps =_repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(activePeriodId) && dv.VotingEnded > DateTime.UtcNow)
+                            .Select(dv => dv.DocumentId).ToList();
 
-                List<int> alreadyVoted = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.DocumentId))
-                        .Select(vh => vh.DocumentVoting.DocumentId).ToList();
+                    List<int> alreadyVoted =_repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.DocumentId))
+                            .Select(vh => vh.DocumentVoting.DocumentId).ToList();
 
-                dlcps.RemoveAll(alreadyVoted.Contains);
+                    dlcps.RemoveAll(alreadyVoted.Contains);
 
-                model.Documents = _repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => (int)k.DLCPNumber, ConvertToDocumentData);
-                model.Movements = _repositoryFacade.MovementRepository.Get().Select(ConvertToMovementData).ToList();
-                model.VotedMovementIds = model.Documents.Keys.ToDictionary(k=>k,v=>0);
+                    model.Documents =_repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => (int) k.DLCPNumber, ConvertToDocumentData);
+                    model.Movements = _repositoryFacade.MovementRepository.Get().Select(ConvertToMovementData).ToList();
+                    model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
+                }
             }
             return View(model);
         }
@@ -191,7 +217,8 @@ namespace Nato.Cms.App.Web.Controllers
                     .DistinctBy(df=>df.DLCPNumber).Select(df=>(int)df.DLCPNumber).ToList();
 
                 List<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.DLCPNumber != null)
-                    .Where(df => votableDlcps.Contains((int)df.DLCPNumber) && df.DocType.Abbreviation.Equals("CP")).OrderByDescending(df => df.Id).DistinctBy(df => df.DLCPNumber).ToList();
+                    .Where(df => votableDlcps.Contains((int)df.DLCPNumber) && df.DocType.Abbreviation.Equals("CP")).OrderByDescending(df => df.Id).DistinctBy(df => df.DLCPNumber)
+                    .OrderBy(df=>df.DLCPNumber).ToList();
 
                 model = docs.Select(ConvertToSuggestedViewModel).ToList();
             }
@@ -259,6 +286,11 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel model)
         {
@@ -266,6 +298,11 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("ConfirmVotes",new{groupId=model.GroupId});
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
@@ -340,6 +377,12 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
@@ -360,6 +403,17 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        [HttpPost]
+        public PartialViewResult VotingResultsCollector(int periodId)
+        {
+            List<VoteResultsViewModel> model=new List<VoteResultsViewModel>();
+            List<int> docs = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(periodId)).Select(dv => dv.Id).ToList();
+
+            docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, periodId)));
+
+            return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
         }
         #endregion
         #region Converters
@@ -439,6 +493,11 @@ namespace Nato.Cms.App.Web.Controllers
             return data;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="move"></param>
+        /// <returns></returns>
         private static MovementData ConvertToMovementData(Movement move)
         {
             return new MovementData
@@ -449,6 +508,11 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="doc"></param>
+        /// <returns></returns>
         private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(DocumentFile doc)
         {
             string fileType="";
@@ -461,6 +525,27 @@ namespace Nato.Cms.App.Web.Controllers
                 DocId = doc.Id,
                 AddToVotes = false
             };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="doc"></param>
+        /// <param name="period"></param>
+        /// <returns></returns>
+        private VoteResultsViewModel ConvertToVoteResultsViewModel(int doc, int period)
+        {
+            VoteResultsViewModel result = new VoteResultsViewModel();
+
+            var docDetails = _repositoryFacade.DocumentVotingLinkRepository.Get().Select(dv => new {dv.DocumentId, dv.Document.DLCPNumber,dv.Id}).First(dv=>dv.Id.Equals(doc));
+            int meetingId = _repositoryFacade.VotingRepository.Get(period).MeetingId;
+            result.DlcpNumber = (int)docDetails.DLCPNumber;
+            result.DocId = docDetails.DocumentId;
+            result.Nations = _repositoryFacade.NationRepository.Get().Where(n=>n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
+            result.Votes = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.DocumentVotingId.Equals(doc)).ToDictionary(k => k.NationId, v => v.Movement);
+            result.SectionName = _repositoryFacade.MovementHistoryRepository.Get().Last(m => m.ChangeProp.DocFileId.Equals(docDetails.DocumentId) && m.MeetingId <= meetingId).Movemnt.Name;
+
+            return result;
         }
         #endregion
 

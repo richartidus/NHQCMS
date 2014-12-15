@@ -1,0 +1,40 @@
+@using Nato.Cms.App.Web.Models
+@model IEnumerable<VoteResultsViewModel>
+
+@if (Model.Any())
+{
+    <table class="table table-bordered text-center">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.DlcpNumber)</th>
+            <th>@Html.DisplayNameFor(m => m.SectionName)</th>
+
+            @foreach (KeyValuePair<int, string> nation in Model.First().Nations)
+            {
+                <th>@nation.Value</th>
+            }
+        </tr>
+        @{
+            if (Model.First().DlcpNumber != 0)
+            {
+                foreach (VoteResultsViewModel model in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => model.DlcpNumber)</td>
+                        <td>@Html.DisplayFor(m => model.SectionName)</td>
+                        @foreach (KeyValuePair<int, string> nation in model.Nations)
+                        {
+                            if (model.Votes.ContainsKey(nation.Key))
+                            {
+                                <td>@Html.DisplayFor(m => model.Votes[nation.Key].Name)</td>
+                            }
+                            else
+                            {
+                                <td>-</td>
+                            }
+                        }
+                    </tr>
+                }
+            }
+        }
+    </table>
+}

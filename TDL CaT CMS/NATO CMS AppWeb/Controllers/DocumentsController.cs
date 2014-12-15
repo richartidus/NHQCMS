@@ -223,7 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
             }
 
-            List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get().Where(v => v.Meeting.GroupId.Equals(doc.Meeting.GroupId) && v.Active).ToList();
+            List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v=> v.Active).ToList();
 
             if (activeVotes.Any())
             {

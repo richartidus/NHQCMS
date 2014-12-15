@@ -171,12 +171,14 @@
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
+    <Compile Include="Models\VoteResultsViewModel.cs" />
     <Compile Include="Models\VotingIndexViewModel.cs" />
     <Compile Include="Models\VotingPeriodDocumentsViewModel.cs" />
     <Compile Include="Models\GenerateDocumentViewModel.cs" />
     <Compile Include="Models\VotingPeriodIndexViewModel.cs" />
     <Compile Include="Models\VotingPeriodViewModel.cs" />
     <Compile Include="Models\ParticipantsViewModel.cs" />
+    <Compile Include="Models\VotingResultsViewModel.cs" />
     <Compile Include="Ninject\DocumentVotingLinkRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingHistoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingPeriodRepositoryDependancyResolver.cs" />
@@ -557,6 +559,8 @@
     <Content Include="Views\RequestAccess\Index.cshtml" />
     <Content Include="Views\Voting\SuggestedVotingItems.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
+    <Content Include="Views\Voting\VotingResults.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_VotingResultsTablePartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
