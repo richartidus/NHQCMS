@@ -369,8 +369,11 @@ namespace Nato.Cms.App.Web.Controllers
             return rankTitleId;
         }
 
+        
+
         [HttpPost]
-        public ActionResult Details(UserViewModel model)
+        [RequireUserIsCurrent("id")]
+        public override ActionResult Update(UserViewModel model)
         {
             var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
@@ -408,7 +411,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             user.SaveChanges();
 
-            return null;
+            TempData["UpdateSuccess"] = true;
+            return RedirectToAction("Details", "User", new { id = model.Id });
         }
 
         /// <summary>
@@ -479,6 +483,13 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        [HttpGet]
+        [RequireUserIsCurrent("id")]
+        public override ActionResult Update(int id)
+        {
+            return base.Update(id);
         }
 
         /// <summary>
@@ -864,8 +875,47 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View of the update page.</returns>
         protected override ActionResult PrepareUpdateView(UserViewModel model)
         {
-            model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
+            ActionResult result;
+
+            var user = m_repositoryFacade.UserRepository.Get(model.Id);
+
+            if (user == null)
+            {
+                result = HttpNotFound();
+            }
+            else
+            {
+                var test = new UserViewModel
+                {
+                    AdditionalAddressInfo = user.AdditionalAddressInfo,
+                    AdditionalEmail = user.AdditionalEmail,
+                    City = user.City,
+                    CountryId = user.Country.Id,
+                    Email = user.Email,
+                    Fax = user.Fax,
+                    FirstName = user.FirstName,
+                    HouseNo = user.HouseNo,
+                    Id = user.Id,
+                    LastName = user.LastName,
+                    NationId = user.Nationality.Id,
+                    NsnDsn = user.NsnDsn,
+                    Organisation = user.Organisation,
+                    Phone = user.Phone,
+                    Position = user.Position,
+                    RankId = user.NatoRankTitle.Id,
+                    RankTitleId = user.NatoRankTitle.Id,
+                    State = user.State,
+                    Status = user.Status,
+                    Street = user.Street,
+                    SubStatus = user.SubStatus,
+                    TitleId = user.NatoRankTitle.Id,
+                    ZipCode = user.ZipCode
+                };
+                test = GetModelWithPopulatedSelectLists2(test);
+                result = View("Update", test);
+            }
+
+            return result;
         }
 
         /// <summary>
