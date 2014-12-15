@@ -297,7 +297,6 @@
     <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">

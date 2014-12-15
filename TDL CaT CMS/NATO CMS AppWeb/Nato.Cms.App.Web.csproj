@@ -175,9 +175,7 @@
     <Compile Include="Ninject\ParticipatingEntityRepositoryDependancyResolver.cs" />
     <Compile Include="Models\GenerateDocumentViewModel.cs" />
     <Compile Include="Models\ParticipantsViewModel.cs" />
-    <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Models\RequestAccessViewModel.cs" />
-    <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
@@ -193,7 +191,6 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CommunityController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
-    <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Controllers\MultiLinkDocumentSelectionController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
