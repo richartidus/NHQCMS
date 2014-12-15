@@ -156,7 +156,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="AdditionalEmail"/> property
         /// </summary>
-        private string m_AdditionalEmail = string.Empty;
+        private string m_AdditionalEmail;
 
         /// <summary>
         /// Member variable for <see cref="Phone"/> property
@@ -166,17 +166,17 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="NsnDsn"/> property
         /// </summary>
-        private string m_NsnDsn = string.Empty;
+        private string m_NsnDsn;
 
         /// <summary>
         /// Member variable for <see cref="Fax"/> property
         /// </summary>
-        private string m_Fax = string.Empty;
+        private string m_Fax;
 
         /// <summary>
         /// Member variable for <see cref="AdditionalAddressInfo"/> property
         /// </summary>
-        private string m_AdditionalAddressInfo = string.Empty;
+        private string m_AdditionalAddressInfo;
 
         /// <summary>
         /// Member variable for <see cref="Street"/> property
@@ -186,7 +186,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="HouseNo"/> property
         /// </summary>
-        private string m_HouseNo = string.Empty;
+        private string m_HouseNo;
 
         /// <summary>
         /// Member variable for <see cref="City"/> property
@@ -211,7 +211,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="CreationToken"/> property
         /// </summary>
-        private string m_CreationToken = string.Empty;
+        private string m_CreationToken;
 
         /// <summary>
         /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
