@@ -201,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
                             foreach (var userToNotify in usersToNotify)
                             {
                                 NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                                userToNotify.CmsUser, Notification.Categories.Action,
+                                userToNotify, Notification.Categories.Action,
                                 String.Format("A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now approve or reject the access request.",
                                     targetAccount.User.FirstName, targetAccount.User.LastName, targetAccount.Group.Name),
                                 "User", "Pending");
@@ -349,6 +349,69 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the RankTitleId from RankId or TitleId, depending on which was selected.
+        /// </summary>
+        /// <param name="model">Request Access data to get the ID from.</param>
+        /// <returns>The RankTitleId from the passed view model.</returns>
+        private int GetRankTitleId(UserViewModel model)
+        {
+            var rankTitleId = default(int);
+
+            if (model.RankId != null)
+            {
+                rankTitleId = model.RankId.Value;
+            }
+            else
+            {
+                rankTitleId = model.TitleId.Value;
+            }
+
+            return rankTitleId;
+        }
+
+        [HttpPost]
+        public ActionResult Details(UserViewModel model)
+        {
+            var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+
+            var rankTitleId = GetRankTitleId(model);
+            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
+
+            var nationality = m_repositoryFacade.NationRepository.Get(model.NationId);
+            var country = m_repositoryFacade.NationRepository.Get(model.CountryId);
+
+            user.Status = model.Status.Value;
+            user.SubStatus = model.SubStatus;
+
+            user.NatoRankTitle = rankOrTitle;
+            user.LastName = model.LastName;
+            user.FirstName = model.FirstName;
+            user.Nationality = nationality;
+
+            user.Organisation = model.Organisation;
+            user.Position = model.Position;
+
+            user.Email = model.Email;
+            user.AdditionalEmail = model.AdditionalEmail;
+
+            user.NsnDsn = model.NsnDsn;
+            user.Phone = model.Phone;
+            user.Fax = model.Fax;
+
+            user.AdditionalAddressInfo = model.AdditionalAddressInfo;
+            user.HouseNo = model.HouseNo;
+            user.Street = model.Street;
+            user.City = model.City;
+            user.State = model.State;
+            user.ZipCode = model.ZipCode;
+            user.Country = country;
+
+            user.SaveChanges();
+
+            return null;
+        }
+
+        /// <summary>
         /// Gets a view to create an account using an emailed creation token.
         /// </summary>
         /// <param name="token">The creation token from the email sent to the user.</param>
@@ -399,7 +462,7 @@ namespace Nato.Cms.App.Web.Controllers
                     systemUser.CreateMembershipUser(model.NewPassword, m_membershipService, m_profileService);
 
                     //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
-                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.MembershipUser.UserName);
+                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.UserName);
 
                     TempData["CreateAccountSuccess"] = true;
                     result = RedirectToAction("LogIn", "User");
@@ -631,39 +694,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Domain model of the passed UserViewModel.</returns>
         protected override User ConvertToDomainModel(UserViewModel viewModel)
         {
-            var user = new User(viewModel.Id);
-
-            //var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(viewModel.NatoRankTitleId);
-            //user.NatoRankTitle = rankOrTitle;
-
-            user.FirstName = viewModel.FirstName;
-            user.LastName = viewModel.LastName;
-
-            var nation = m_repositoryFacade.NationRepository.Get(viewModel.NationId);
-            user.Nationality = nation;
-
-            var country = m_repositoryFacade.NationRepository.Get(viewModel.CountryId);
-            user.Country = country;
-
-            user.NsnDsn = viewModel.NsnDsn;
-
-            user.Organisation = viewModel.Organisation;
-            user.Position = viewModel.Position;
-
-            user.Email = viewModel.Email;
-            user.AdditionalEmail = viewModel.AdditionalEmail;
-
-            user.Phone = viewModel.Phone;
-            user.Fax = viewModel.Fax;
-
-            user.HouseNo = viewModel.HouseNo;
-            user.Street = viewModel.Street;
-            user.City = viewModel.City;
-            user.State = viewModel.State;
-            user.ZipCode = viewModel.ZipCode;
-            user.AdditionalAddressInfo = viewModel.AdditionalAddressInfo;
-
-            return user;
+            throw new NotImplementedException();
         }
 
         /// <summary>
