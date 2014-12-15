@@ -587,7 +587,7 @@ namespace Nato.Cms.App.Web.Controllers
             var nation = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(viewModel.NationId);
             user.Nationality = nation;
 
-            var country = m_repositoryFacade.NationRepository.Get(viewModel.CountryId);
+            var country = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(viewModel.CountryId);
             user.Country = country;
 
             user.NsnDsn = viewModel.NsnDsn;
