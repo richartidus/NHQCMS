@@ -1,9 +1,11 @@
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.UI.WebControls;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
@@ -116,6 +118,40 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return view;
 
+        }
+
+        /// <summary>
+        /// Carries out an update action with the supplied model
+        /// </summary>
+        /// <param name="model">Model to update</param>
+        /// <returns>Depending on success a different action result</returns>
+        [HttpPost]
+        public ActionResult Update(NatoBodyViewModel model)
+        {
+            ActionResult returnResult;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var natoBody = new NatoBody(model.Name, model.Id) { Abbreviation = model.Abbreviation };
+                    m_participatingEntityRepository.Save(natoBody);
+                    returnResult = RedirectToAction("Index");
+                }
+                catch (Exception)
+                {
+
+                    returnResult = View(model);
+                }
+                
+            }
+            else
+            {
+                returnResult = View(model);
+            }
+
+
+            return returnResult;
         }
 
        

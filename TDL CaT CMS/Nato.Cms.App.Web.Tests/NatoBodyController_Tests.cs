@@ -207,7 +207,105 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new NatoBodyController(repository.Object);
             var httpStatusErrorResult = controller.Update(2) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound,(HttpStatusCode)httpStatusErrorResult.StatusCode);
+        }
 
+        /// <summary>
+        /// Ensure that once the controller updates the NATO body that it redirects to the index view
+        /// </summary>
+        [TestMethod]
+        public void UpdateActionSucessRedirects_Test()
+        {
+            var viewModel = new NatoBodyViewModel()
+            {
+                Id = 1,
+                Abbreviation = "BOP",
+                Name = "Borwell Operations"
+            };
+
+            var repo = new Mock<IParticipatingEntityRepository>();
+            repo.Setup(r => r.Save(It.IsAny<NatoBody>()));
+
+           
+            var controller = new NatoBodyController(repo.Object);
+            var redirectResult   = controller.Update(viewModel) as RedirectToRouteResult;
+
+            Assert.AreEqual("Index",redirectResult.RouteValues["action"]);
+
+        }
+
+        /// <summary>
+        /// Test to ensure that if the model fails validation it returns the update view with model intact
+        /// </summary>
+        [TestMethod]
+        public void UpdateActionValidationFailsReturnsUpdateViewWithModel_Test()
+        {
+            var viewModel = new NatoBodyViewModel()
+            {
+                Id = 1,
+                Abbreviation = "BOP",
+                Name = "Borwell Operation"
+            };
+
+            var controller = new NatoBodyController(null);
+            controller.ModelState.AddModelError("Test","Error");
+            var result = controller.Update(viewModel) as ViewResult;
+
+            Assert.AreEqual(viewModel, result.Model);
+        }
+
+        /// <summary>
+        /// Ensures the controller convert the view model correctly an stores it in the repository
+        /// </summary>
+        [TestMethod]
+        public void UpdateActionAddsViewModelToRepository_Test()
+        {
+            var expectedId = 1;
+            var expectedName = "Borwell Operation";
+            var expectedAbbreviation = "BOP";
+
+            var viewModel = new NatoBodyViewModel()
+            {
+                Id = expectedId,
+                Name = expectedName,
+                Abbreviation = expectedAbbreviation
+            };
+
+            ParticipatingEntity savedDomainModel = null;
+
+            var repo = new Mock<IParticipatingEntityRepository>();
+
+            repo.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()))
+                .Callback<ParticipatingEntity>(nb=>savedDomainModel =  nb);
+
+            var controller = new NatoBodyController(repo.Object);
+            controller.Update(viewModel);  
+          
+            Assert.AreEqual(expectedId,savedDomainModel.Id);
+            Assert.AreEqual(expectedName, savedDomainModel.Name);
+            Assert.AreEqual(expectedAbbreviation,savedDomainModel.Abbreviation);
+        }
+
+
+        /// <summary>
+        /// Ensures that if an exception is throw by the repository that controller handles the problem gracefully
+        /// </summary>
+        [TestMethod]
+        public void UpdateActionRepositoryThrowsExceptionReturnsUpdateViewWithModel_Test()
+        {
+            var viewModel = new NatoBodyViewModel()
+            {
+                Id= 1,
+                Name="Borwell Operations",
+                Abbreviation = "BOP"
+            };
+
+            var repo = new Mock<IParticipatingEntityRepository>();
+            repo.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()))
+                .Throws<Exception>();
+
+            var controller = new NatoBodyController(repo.Object);
+            var result = controller.Update(viewModel) as ViewResult;
+            Assert.AreEqual(viewModel, result.Model);
         }
 
     }
