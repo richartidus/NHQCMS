@@ -187,11 +187,11 @@ namespace Nato.Cms.App.Web.Controllers
                 List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => !mh.Movemnt.AllowVote).DistinctBy(mh=>mh.ChangeProp.DocFileId)
                     .Select(mh => mh.ChangeProp.DocFileId).ToList();
 
-                List<int> votableDlcps = _repositoryFacade.DocFileRepository.Get().Where(df => !docList.Contains(df.Id) && !nonVotableDocs.Contains(df.Id))
+                List<int> votableDlcps = _repositoryFacade.DocFileRepository.Get().Where(df => !docList.Contains(df.Id)  && !nonVotableDocs.Contains(df.Id) && df.DLCPNumber!=null)
                     .DistinctBy(df=>df.DLCPNumber).Select(df=>(int)df.DLCPNumber).ToList();
 
-                List<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => votableDlcps.Contains((int) df.DLCPNumber)).OrderByDescending(df => df.Id)
-                        .DistinctBy(df => df.DLCPNumber).ToList();
+                List<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.DLCPNumber != null)
+                    .Where(df => votableDlcps.Contains((int)df.DLCPNumber) && df.DocType.Abbreviation.Equals("CP")).OrderByDescending(df => df.Id).DistinctBy(df => df.DLCPNumber).ToList();
 
                 model = docs.Select(ConvertToSuggestedViewModel).ToList();
             }
@@ -338,6 +338,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
+        }
+
+        [HttpPost]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [ValidateAntiForgeryToken]
+        public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> model,int groupId)
+        {
+            ActionResult view = View(model);
+
+            if (ModelState.IsValid)
+            {
+                List<int> addToVotePeriod = model.Where(m => m.AddToVotes).Select(m => m.DocId).ToList();
+                VotingPeriod activePeriod = _repositoryFacade.VotingRepository.Get().First(v => v.Active && v.Meeting.GroupId.Equals(groupId));
+
+                List<DocumentVotingLink> docLinks = addToVotePeriod.Select(docId => new DocumentVotingLink(docId, activePeriod.Id, activePeriod.PeriodEnd)).ToList();
+
+                _repositoryFacade.DocumentVotingLinkRepository.Save(docLinks);
+
+                view = RedirectToAction("Index", new {groupId});
+            }
+
+            return view;
         }
         #endregion
         #region Converters
