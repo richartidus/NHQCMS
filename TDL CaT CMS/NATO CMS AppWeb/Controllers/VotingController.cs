@@ -142,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 dlcps.RemoveAll(alreadyVoted.Contains);
 
-                model.Documents = _repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => k.DLCPNumber, ConvertToDocumentData);
+                model.Documents = _repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => (int)k.DLCPNumber, ConvertToDocumentData);
                 model.Movements = _repositoryFacade.MovementRepository.Get().Select(ConvertToMovementData).ToList();
                 model.VotedMovementIds = model.Documents.Keys.ToDictionary(k=>k,v=>0);
             }
@@ -188,9 +188,9 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(mh => mh.ChangeProp.DocFileId).ToList();
 
                 List<int> votableDlcps = _repositoryFacade.DocFileRepository.Get().Where(df => !docList.Contains(df.Id) && !nonVotableDocs.Contains(df.Id))
-                    .DistinctBy(df=>df.DLCPNumber).Select(df=>df.DLCPNumber).ToList();
+                    .DistinctBy(df=>df.DLCPNumber).Select(df=>(int)df.DLCPNumber).ToList();
 
-                List<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => votableDlcps.Contains(df.DLCPNumber)).OrderByDescending(df => df.Id)
+                List<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => votableDlcps.Contains((int) df.DLCPNumber)).OrderByDescending(df => df.Id)
                         .DistinctBy(df => df.DLCPNumber).ToList();
 
                 model = docs.Select(ConvertToSuggestedViewModel).ToList();
