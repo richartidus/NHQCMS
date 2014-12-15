@@ -8,9 +8,9 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a file
     /// </summary>
-    public class DocumentFile:DataStoreEntityBase<DocumentFile,int>
+    public class DocumentFile : DataStoreEntityBase<DocumentFile, int>
     {
-        private static readonly DateTime MinDateTime = new DateTime(1910,01,01,00,00,00);
+        private static readonly DateTime MinDateTime = new DateTime(1910, 01, 01, 00, 00, 00);
         /// <summary>
         /// Name of the file
         /// </summary>
@@ -52,7 +52,7 @@ namespace Nato.Cms.Models.Domain
         public int ConfigItemId { get; private set; }
 
         [DisplayName("DLCP Number")]
-        public int DLCPNumber { get; private set; }
+        public int? DLCPNumber { get; private set; }
 
         /// <summary>
         /// Type of the document
@@ -72,6 +72,9 @@ namespace Nato.Cms.Models.Domain
         public int NationId { get; private set; }
 
         public int CurrentFileTypeId { get; private set; }
+
+        [ForeignKey("Author")]
+        public int? AuthorId { get; private set; }
 
         public void SetFileType(int newTypeId)
         {
@@ -96,8 +99,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="releasabiliyId"></param>
         /// <param name="docTypeId"></param>
         /// <param name="configItemId"></param>
+        /// <param name="authorId"></param>
         /// <param name="id">Datastore id of the file</param>
-        public DocumentFile(int meetingId,int classificationId,int releasabiliyId,int docTypeId,int configItemId,int nationId,int fileTypeId,int DLCPNumb, int id = default(int)) : base(id)
+        /// <param name="nationId"></param>
+        /// <param name="fileTypeId"></param>
+        /// <param name="DLCPNumb">nullable as some document types do not have a DLCP attached to them</param>
+        public DocumentFile(int meetingId, int classificationId, int releasabiliyId, int docTypeId, int configItemId, int nationId, int fileTypeId, int? DLCPNumb, int authorId, int id = default(int)): base(id)
         {
             MeetingId = meetingId;
             UploadedTime = DateTime.UtcNow;
@@ -109,6 +116,7 @@ namespace Nato.Cms.Models.Domain
             NationId = nationId;
             CurrentFileTypeId = fileTypeId;
             DLCPNumber = DLCPNumb;
+            AuthorId = authorId;
         }
 
         public virtual Meeting Meeting { get; set; }
@@ -118,5 +126,7 @@ namespace Nato.Cms.Models.Domain
         public virtual Releasability Releasability { get; set; }
 
         public virtual DocumentType DocType { get; set; }
+
+        public virtual User Author { get; set; }
     }
 }

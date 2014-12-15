@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (documents.Any())
             {
-                documents.First().Group = _repositoryFacade.DocFileRepository.Get().First(df => df.Meeting.GroupId == groupId).Name;
+                documents.First().Group = _repositoryFacade.DocFileRepository.Get().First(df => df.Meeting.GroupId == groupId).Meeting.Group.Name;
                 documents.First().GroupId = groupId;
                 documents.First().StartIndex = 0;
                 documents.First().MaxCount = fullDocList.Count();

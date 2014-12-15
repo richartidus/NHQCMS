@@ -10,7 +10,9 @@
             <option></option>
             @foreach (var meeting in Model.Meetings)
             {
-                <option id="@meeting.Id">@meeting.Number</option>
+                <option id="@meeting.Id">
+                    @(meeting.Number < 10 ? meeting.Number.ToString("D2") : meeting.Number.ToString())
+                </option>
             }
         </select>
     </div>

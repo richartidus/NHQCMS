@@ -8,19 +8,29 @@
 <div class="row-fluid">
     @Html.ActionLink("New...", "New")
 
-    <table class="table">
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-        </tr>
-
-        @foreach (var rank in Model)
-        {
+    <table class="table sortable-table">
+        <thead>
             <tr>
-                <td>@Html.ActionLink(rank.Name, "Update", "NatoRankTitle", new { rank.Id }, null)</td>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
             </tr>
-        }
+        </thead>
 
+        <tbody>
+            @foreach (var rank in Model)
+            {
+                <tr>
+                    <td>@Html.ActionLink(rank.Name, "Update", "NatoRankTitle", new { rank.Id }, null)</td>
+                </tr>
+            }
+        </tbody>
     </table>
 </div>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
