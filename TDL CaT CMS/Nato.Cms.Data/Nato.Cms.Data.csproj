@@ -245,6 +245,8 @@
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\AgendaItemMap.cs" />
+    <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
@@ -259,6 +261,7 @@
     <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
+    <Compile Include="ModelMapping\SectionHeaderMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />

@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain.Tests
 {
     /// <summary>
     /// Unit tests for the plain data object pertaining to AgendaItems.
-    /// There are some glue logic in the properties which is tested within this class.
+    /// There is some glue logic in the properties which is tested within this class.
     /// </summary>
     [TestClass]
     public class AgendaItemTests
@@ -59,7 +59,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var agendaItem = new AgendaItem();
             var expected = "Some Agenda Name";
 
-            agendaItem.Name = "  Some Agenda Name  ";
+            agendaItem.Name = "  Some Agenda Name  "; // This is trimmed in the property when set.
 
             Assert.AreEqual(expected, agendaItem.Name);
         }
