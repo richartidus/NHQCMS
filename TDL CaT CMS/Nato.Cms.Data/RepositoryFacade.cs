@@ -29,7 +29,7 @@ namespace Nato.Cms.Data
         public IAccountRepository AccountRepository = default(IAccountRepository);
         public INotificationRepository NotificationRepository = default(INotificationRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
-
+        public IAgendaRepository AgendaRepository = default(IAgendaRepository);
 
         public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
             IClassificationRepository classificationRepository, IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,

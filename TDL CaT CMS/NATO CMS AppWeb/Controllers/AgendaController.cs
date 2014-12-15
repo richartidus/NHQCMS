@@ -56,6 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfSectionHeadersAsJson()
         {
+
             // This shoud be replaced with the database call.
             var sectionHeaders = new List<SectionHeaderItems>
             {

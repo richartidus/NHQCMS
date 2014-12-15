@@ -12,5 +12,6 @@ namespace Nato.Cms.Data.Repositories
     /// </summary>
     public interface IGroupRepository:IBasicRepository<Group,int>
     {
+
     }
 }
