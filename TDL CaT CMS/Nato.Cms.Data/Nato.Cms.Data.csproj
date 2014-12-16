@@ -292,6 +292,10 @@
     <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412161623014_AddVoteFromParameterToMovement.cs" />
+    <Compile Include="Migrations\201412161623014_AddVoteFromParameterToMovement.Designer.cs">
+      <DependentUpon>201412161623014_AddVoteFromParameterToMovement.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -578,6 +582,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412161623014_AddVoteFromParameterToMovement.resx">
+      <DependentUpon>201412161623014_AddVoteFromParameterToMovement.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

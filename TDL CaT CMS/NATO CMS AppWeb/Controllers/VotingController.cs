@@ -211,11 +211,11 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingPeriod vote = activeVotes.First();
                 List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv=>dv.DocumentId).ToList();
 
-                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => !mh.Movemnt.AllowVote).DistinctBy(mh=>mh.ChangeProp.DocFileId)
-                    .Select(mh => mh.ChangeProp.DocFileId).ToList();
+                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => !mh.Movemnt.VoteFrom).OrderByDescending(mh=>mh.MovedTime)
+                    .DistinctBy(mh=>mh.ChangeProp.DocFile.DLCPNumber).Select(mh => (int)mh.ChangeProp.DocFile.DLCPNumber).ToList();
 
-                List<int> votableDlcps = _repositoryFacade.DocFileRepository.Get().Where(df => !docList.Contains(df.Id)  && !nonVotableDocs.Contains(df.Id) && df.DLCPNumber!=null)
-                    .DistinctBy(df=>df.DLCPNumber).Select(df=>(int)df.DLCPNumber).ToList();
+                List<int> votableDlcps = _repositoryFacade.DocFileRepository.Get().Where(df => !docList.Contains(df.Id) && df.DLCPNumber != null)
+                    .Where(df=>!nonVotableDocs.Contains((int)df.DLCPNumber)).DistinctBy(df=>df.DLCPNumber).Select(df=>(int)df.DLCPNumber).ToList();
 
                 List<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.DLCPNumber != null)
                     .Where(df => votableDlcps.Contains((int)df.DLCPNumber) && df.DocType.Abbreviation.Equals("CP")).OrderByDescending(df => df.Id).DistinctBy(df => df.DLCPNumber)
