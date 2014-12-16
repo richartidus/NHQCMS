@@ -6,6 +6,8 @@ using System.Net;
 using System.Text;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -19,21 +21,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// private vars for connecting to the repositories
         /// </summary>
         private readonly RepositoryFacade _repositoryFacade;
+        private readonly MembershipService _membershipService;
+        private readonly ProfileService _profileService;
 
         /// <summary>
         /// private vars for Revision history storage
         /// </summary>
         private int _originalDocumentId;
-       
+
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public DocumentGenerationController(RepositoryFacade repositoryFacade)
+        /// <param name="membershipService"></param>
+        /// <param name="profileService"></param>
+        public DocumentGenerationController(RepositoryFacade repositoryFacade,MembershipService membershipService,ProfileService profileService)
         {
             _repositoryFacade = repositoryFacade;
-
+            _membershipService = membershipService;
+            _profileService = profileService;
         }
 
 
@@ -43,8 +50,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
+            User user = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
             var userAccount = _repositoryFacade.AccountRepository.Get().Where(ua => ua.User.Equals(user));
 
             GenerateDocumentViewModel model = new GenerateDocumentViewModel
@@ -77,8 +84,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult NewDocument(int docTypeId,int groupId, int revision)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            User _user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
+            User user = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
             List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c=> !c.Id.Equals(0) && c.GroupId.Equals(groupId)).ToList();
 
@@ -114,12 +121,13 @@ namespace Nato.Cms.App.Web.Controllers
             documentRelevancies.ForEach(r =>docRelevancies.Add(r,DocumentRelevancyAbbreviations
                 .GetDocumentRelevancyAbbreviations((DocumentRelevancy) Enum.Parse(typeof (DocumentRelevancy), r))));
             
-            int nationality = _user.Nationality.Id;
-            DocumentFile document = new DocumentFile(meeting.Id, 0, 0, docTypeId, 0, nationality, docType.FileTypeId, 1, _user.Id) { RevisionNumber = revision };
+            int nationality = user.Nationality.Id;
+            DocumentFile document = new DocumentFile(meeting.Id, 0, 0, docTypeId, 0, nationality, docType.FileTypeId, 1, user.Id) { RevisionNumber = revision };
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
-            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
+            Nation nation = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality;
 
             if (docType.Tags.Contains("ConfigItem"))
             {
@@ -253,8 +261,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult CreateNewRevision(string docName, int docId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            User _user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
+            User user = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
             DocumentFile oldRevision = _repositoryFacade.DocFileRepository.Get(docId);
             Group group = _repositoryFacade.MeetingRepository.Get(oldRevision.MeetingId).Group;
@@ -264,7 +272,7 @@ namespace Nato.Cms.App.Web.Controllers
             int? mlId = null;
             
             DocumentFile newFile = new DocumentFile(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId,oldRevision.NationId,
-                    oldRevision.DocType.FileTypeId, oldRevision.DLCPNumber, _user.Id)
+                    oldRevision.DocType.FileTypeId, oldRevision.DLCPNumber, user.Id)
             {
                 RevisionNumber = newRevision,
                 Status = FileStatus.Draft,
@@ -333,13 +341,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult NewCommentSheet(int docId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            User _user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
+            User user = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
             DocumentFile mainDoc = _repositoryFacade.DocFileRepository.Get(docId);
             DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
             Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
-            string nation = _user.Nationality.Abbreviation;
+            string nation = user.Nationality.Abbreviation;
             List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
@@ -356,7 +364,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Dnco = docType.DocNumberOrder.OrderList,
                 Releasabilities = releasabilities,
                 Releasability = releasabilities.First(),
-                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, _user.Nationality.Id, docType.Id, mainDoc.DLCPNumber, _user.Id),
+                Document = new DocumentFile(meeting.Id, 0, 0, docType.Id, 0, user.Nationality.Id, docType.Id, mainDoc.DLCPNumber, user.Id),
                 DocType = docType,
                 Group = mainDoc.Meeting.Group,
                 Title = mainDoc.Title,
@@ -378,11 +386,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private string GenerateDocument(DocumentGenerationViewModel model, out int id)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            User _user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
+            User user = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
             DocumentFile file = new DocumentFile(model.Meeting.Id, model.Classification.Id, model.Releasability.Id, model.DocType.Id, model.Item.Id, model.Document.NationId,
-                model.DocType.FileTypeId, model.ConfigNumber, _user.Id)
+                model.DocType.FileTypeId, model.ConfigNumber, user.Id)
             {
                 Meeting = _repositoryFacade.MeetingRepository.Get(model.Meeting.Id),
                 Name = model.DocNumber + model.DocType.FileType.FileExtension,
@@ -446,8 +454,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id && documentLink!=null)
             {
-                SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-                User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
+                User user = _repositoryFacade.UserRepository.Get()
+                    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
                 int changePropId =_repositoryFacade.ChangeProposalRepository.Get().First(cp => cp.DocFileId.Equals(documentLink.First().Id)).Id;
                 CommentSheet cs = new CommentSheet(file.MeetingId, user.Nationality.Id, file.Id, changePropId, true);

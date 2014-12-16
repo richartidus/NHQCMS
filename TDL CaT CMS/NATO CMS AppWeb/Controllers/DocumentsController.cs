@@ -6,6 +6,8 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -16,14 +18,20 @@ namespace Nato.Cms.App.Web.Controllers
     public class DocumentsController : Controller
     {
         private readonly RepositoryFacade _repositoryFacade;
+        private readonly MembershipService _membershipService;
+        private readonly ProfileService _profileService;
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public DocumentsController(RepositoryFacade repositoryFacade)
+        /// <param name="membershipService"></param>
+        /// <param name="profileService"></param>
+        public DocumentsController(RepositoryFacade repositoryFacade, MembershipService membershipService, ProfileService profileService)
         {
             _repositoryFacade = repositoryFacade;
+            _membershipService = membershipService;
+            _profileService = profileService;
         }
 
         #region View Actions
@@ -34,10 +42,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index(int groupId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             var fullDocList = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
                     .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
-                    .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id)).OrderBy(df => df.Id);
+                    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService,_profileService,_repositoryFacade.UserRepository,_repositoryFacade.AccountRepository).CmsUser))
+                    .Nationality.Id)).OrderBy(df => df.Id);
             List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
 
             if (documents.Any())
@@ -61,8 +69,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult PendingDocuments(int groupId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
+            User user = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
             List<PendingDocumentsViewModel> pendingDocuments = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId.Equals(groupId))
                 .Where(df => df.Status.Equals(FileStatus.Pending) && df.NationId.Equals(user.Nationality.Id)).OrderBy(df => df.Id).Select(ConvertToPendingDocsViewModel).ToList();
 
@@ -86,10 +94,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Document(int docId)
         {
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
-            SharePointHelper helper = new SharePointHelper(cookie);
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
-            User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(helper.GetUserEmail()));
+            User user = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
             docView.Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,user.Email,cookie);
             docView.Revisable = docFile.NationId.Equals(user.Nationality.Id) && docFile.Status.Equals(FileStatus.Accepted);
 
@@ -291,7 +299,6 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             ActionResult view = null;
             string result;
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
 
             switch (action)
             {
@@ -304,7 +311,9 @@ namespace Nato.Cms.App.Web.Controllers
                     result =
                         LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name,
                             docFile.Name, message,
-                            _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                            _repositoryFacade.UserRepository.Get()
+                            .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
+                            .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
 
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                             ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
@@ -358,10 +367,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId,int startIndex)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             IEnumerable<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
                     .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
-                    .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id)).OrderBy(df => df.Id);
+                    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
+                    .Nationality.Id)).OrderBy(df => df.Id);
             int maxCount;
             docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs, out maxCount).Skip(startIndex).Take(20);
             List<DocumentsViewModel> documents=docs.Select(ConvertToViewModel).ToList();

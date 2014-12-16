@@ -1,24 +1,28 @@
-using System.Net;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
-using System.Collections.Generic;
-using System.Web.Mvc;
-using System.Linq;
-using Nato.Cms.App.Web.Filters;
-using System;
-using Microsoft.Ajax.Utilities;
-using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class VotingController : Controller
     {
         private readonly RepositoryFacade _repositoryFacade;
+        private readonly MembershipService _membershipService;
+        private readonly ProfileService _profileService;
 
-        public VotingController(RepositoryFacade repositoryFacade)
+        public VotingController(RepositoryFacade repositoryFacade,MembershipService membershipService,ProfileService profileService)
         {
             _repositoryFacade = repositoryFacade;
+            _membershipService = membershipService;
+            _profileService = profileService;
         }
 
         /// <summary>
@@ -28,9 +32,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index(int groupId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            Account account = _repositoryFacade.AccountRepository.Get().First(a => a.User.Email.Equals(sharePointHelper.GetUserEmail()));
+            Account account = _repositoryFacade.AccountRepository.Get()
+                .First(a => a.User.Equals(SystemUser.GetCurrentUser(_membershipService,_profileService,_repositoryFacade.UserRepository,_repositoryFacade.AccountRepository).CmsUser));
             VotingIndexViewModel model = new VotingIndexViewModel
             {
                 GroupId = group.Id,
@@ -81,7 +85,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
             List<VotingPeriod> periods = _repositoryFacade.VotingRepository.Get(group).ToList();
-            int active = periods.First(p => p.Active).Id;
             VotingResultsViewModel model = new VotingResultsViewModel
             {
                 GroupName = group.Name,
@@ -142,8 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
         public ActionResult ActiveVotingPeriodIndex(int groupId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
-            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
+            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality;
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
 
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
@@ -184,10 +186,9 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
         public ActionResult ConfirmVotes(int groupId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
 
-            model.NationName = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Name;
+            model.NationName = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality.Name;
             model.GroupId = _repositoryFacade.DocFileRepository.Get(model.Documents.First().Value.DocId).Meeting.GroupId;
             model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
             return View(model);
@@ -306,9 +307,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
-            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality;
+            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality;
 
             foreach (int dlcp in confirmedDLCPs)
             {
