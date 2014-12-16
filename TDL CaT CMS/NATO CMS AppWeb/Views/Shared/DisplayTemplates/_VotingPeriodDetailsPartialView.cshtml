@@ -19,7 +19,7 @@
             <td>@Html.DisplayFor(m => model.StartDate)</td>
             <td>@Html.DisplayFor(m => model.EndDate)</td>
             <td>@Html.DisplayFor(m => model.Status)</td>
-            <td>@Html.ActionLink("Edit Voting Period", "EditPeriod","Voting", new { periodId = model.Id,groupId = model.Meetings.First().GroupId },null)</td>
+            <td>@Html.ActionLink("Edit Voting Period", "EditPeriod","Voting", new { periodId = model.Id,groupId = Model.First().Meetings.First().GroupId },null)</td>
             <td><button class="btn btn-primary changeStatus" id="@(model.Id)">@text</button> </td>
         </tr>
     }

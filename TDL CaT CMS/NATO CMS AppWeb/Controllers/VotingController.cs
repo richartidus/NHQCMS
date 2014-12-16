@@ -433,7 +433,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
             };
-
+            model.Meetings=new List<MeetingViewModel>{new MeetingViewModel{GroupId = votePeriod.Meeting.GroupId}};
             return model;
         }
 
