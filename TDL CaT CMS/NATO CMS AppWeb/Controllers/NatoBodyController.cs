@@ -126,6 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to update</param>
         /// <returns>Depending on success a different action result</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Update(NatoBodyViewModel model)
         {
             ActionResult returnResult;
