@@ -32,12 +32,16 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(result.ViewName, UPDATE_VIEW_NAME);
         }
 
+        /// <summary>
+        /// Gets a new User controller using mocked repos and services.
+        /// </summary>
+        /// <returns>User controller with mocked repos/servicess.</returns>
         private UserController GetControllerWithMockRepos()
         {
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
-            var controller = new UserController(RepositoryFacadeMocker.MockFacade().Object, mockMembershipService.Object, mockProfileService.Object);
 
+            var controller = new UserController(RepositoryFacadeMocker.MockFacade().Object, mockMembershipService.Object, mockProfileService.Object);
             return controller;
         }
     }
