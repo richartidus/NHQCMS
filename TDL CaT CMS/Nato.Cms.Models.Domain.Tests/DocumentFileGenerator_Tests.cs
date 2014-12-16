@@ -40,12 +40,13 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         [TestMethod]
+        [DeploymentItem(@"ProjectAssets\MockCPDocument.docx")]
         public void ConvertToPdf_Test()
         {
             string location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" };
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1) { FileType = new FileType("WordDoc", ".docx", ".dotx") };
-            DocumentFile file = new DocumentFile(1, 1, 1, 1, 1, 1, 1, 1, 1) { RevisionNumber = 1, Name = "testDoc.docx", DocType = docType };
+            DocumentFile file = new DocumentFile(1, 1, 1, 1, 1, 1, 1, 1, 1) { RevisionNumber = 1, Name = "MockCPDocument.docx", DocType = docType };
 
             Assert.IsTrue(DocumentFileGenerator.ConvertToPdf(location, file));
         }
