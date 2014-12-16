@@ -282,7 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model containing SelectLists to populate.</param>
         /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
-        private UserViewModel GetModelWithPopulatedSelectLists2(UserViewModel model)
+        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
             model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
@@ -315,7 +315,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var test = new UserViewModel
+                var viewModel = new UserViewModel
                 {
                     AdditionalAddressInfo = user.AdditionalAddressInfo,
                     AdditionalEmail = user.AdditionalEmail,
@@ -341,8 +341,8 @@ namespace Nato.Cms.App.Web.Controllers
                     TitleId = user.NatoRankTitle.Id,
                     ZipCode = user.ZipCode
                 };
-                test = GetModelWithPopulatedSelectLists2(test);
-                result = View("Details", test);
+                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+                result = View("Details", viewModel);
             }
 
             return result;
@@ -369,14 +369,49 @@ namespace Nato.Cms.App.Web.Controllers
             return rankTitleId;
         }
 
-        
-
+        /// <summary>
+        /// Processes the update form to change a users details.
+        /// </summary>
+        /// <param name="model">View model containg the data from the form.</param>
+        /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
         [HttpPost]
         [RequireUserIsCurrent("id")]
         public override ActionResult Update(UserViewModel model)
         {
-            var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+            var result = default(ActionResult);
 
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                    user = UpdateUser(user, model);
+                    user.SaveChanges();
+
+                    TempData["UpdateSuccess"] = true;
+                    result = RedirectToAction("Details", "User", new { id = model.Id });
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    result = View("Update", model);
+                }
+            }
+            else
+            {
+                result = View("Update", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Updates the variables in the passed SystemUser using data within the passed User view model.
+        /// </summary>
+        /// <param name="user">The SystemUser to update.</param>
+        /// <param name="model">The view model containing the new data for the user.</param>
+        private SystemUser UpdateUser(SystemUser user, UserViewModel model)
+        {
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
 
@@ -409,10 +444,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.ZipCode = model.ZipCode;
             user.Country = country;
 
-            user.SaveChanges();
-
-            TempData["UpdateSuccess"] = true;
-            return RedirectToAction("Details", "User", new { id = model.Id });
+            return user;
         }
 
         /// <summary>
@@ -750,20 +782,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the User view model with the SelectLists filled with database data
-        /// </summary>
-        /// <returns>User view model with populated select lists</returns>
-        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
-        {
-            //model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
-            //model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
-            //model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            //model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
-
-            return model;
-        }
-
-        /// <summary>
         /// Gets a list of accounts in a group with the passed status.
         /// </summary>
         /// <param name="group">The groups the accounts should match.</param>
@@ -885,7 +903,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var test = new UserViewModel
+                var viewModel = new UserViewModel
                 {
                     AdditionalAddressInfo = user.AdditionalAddressInfo,
                     AdditionalEmail = user.AdditionalEmail,
@@ -911,8 +929,8 @@ namespace Nato.Cms.App.Web.Controllers
                     TitleId = user.NatoRankTitle.Id,
                     ZipCode = user.ZipCode
                 };
-                test = GetModelWithPopulatedSelectLists2(test);
-                result = View("Update", test);
+                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+                result = View("Update", viewModel);
             }
 
             return result;
