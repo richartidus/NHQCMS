@@ -6,6 +6,10 @@ namespace Nato.Cms.App.Web.Tests
 {
     class RepositoryFacadeMocker
     {
+        /// <summary>
+        /// You must ensure that the returned objects params are in the correct order as per the <see cref="RepositoryFacade"/> constructor.
+        /// i.e. they should match up.
+        /// </summary>
         public static Mock<RepositoryFacade> MockFacade()
         {
             var mockClassification = new Mock<IClassificationRepository>() { DefaultValue = DefaultValue.Mock };
@@ -32,7 +36,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockMultiDocDocFileLink = new Mock<IMultiDocumentsDocumentFileLinkRepository>();
             var mockAccount = new Mock<IAccountRepository>();
             var mockNotification = new Mock<INotificationRepository>();
-
+            var mockSectionHeader = new Mock<ISectionHeaderRepository>();
+            var mockAgenda = new Mock<IAgendaRepository>();
+            var mockAgendaItems = new Mock<IAgendaItemRepository>();
+            
+            
             return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object,
                 mockClassification.Object, mockDnco.Object, mockConfig.Object,
                 mockDocType.Object, mockRelease.Object, mockUser.Object,
@@ -41,7 +49,8 @@ namespace Nato.Cms.App.Web.Tests
                 mockService.Object, mockNato.Object, mockCommunity.Object,
                 mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
                 mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,
-                mockAccount.Object, mockNotification.Object);
+                mockAccount.Object, mockNotification.Object, mockSectionHeader.Object,
+                mockAgenda.Object, mockAgendaItems.Object);
         }
     }
 }

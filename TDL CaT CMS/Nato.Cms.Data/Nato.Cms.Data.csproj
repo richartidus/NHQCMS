@@ -285,6 +285,7 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
+    <Compile Include="Repositories\IAgendaItemRepository.cs" />
     <Compile Include="Repositories\IAgendaRepository.cs" />
     <Compile Include="Repositories\IChangeProposalRepository.cs" />
     <Compile Include="Repositories\ICommentSheetRepository.cs" />
@@ -309,6 +310,7 @@
     <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
     <Compile Include="Repositories\IAccountRepository.cs" />
     <Compile Include="Repositories\INotificationRepository.cs" />
+    <Compile Include="Repositories\ISectionHeaderRepository.cs" />
     <Compile Include="Repositories\IUserRepository.cs" />
     <Compile Include="Repositories\IServiceRepository.cs" />
     <Compile Include="Repositories\INatoRankTitleRepository.cs" />
@@ -322,6 +324,9 @@
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
+    <Compile Include="Repositories\SectionHeaderRepository.cs" />
+    <Compile Include="Repositories\AgendaItemRepository.cs" />
+    <Compile Include="Repositories\AgendaRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />

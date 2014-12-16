@@ -1,8 +1,6 @@
-using System;
+using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -18,6 +16,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public int Meeting_Number { get; set; }
         [Display(Name = "Section")]
-        public IList<SectionHeaderItems> Section_Header_Items { get; set; }
+        public IList<SectionHeader> Section_Header_Items { get; set; }
     }
 }

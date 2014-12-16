@@ -30,6 +30,8 @@ namespace Nato.Cms.Data
         public INotificationRepository NotificationRepository = default(INotificationRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
         public IAgendaRepository AgendaRepository = default(IAgendaRepository);
+        public ISectionHeaderRepository SectionHeaderRepository = default(ISectionHeaderRepository);
+        public IAgendaItemRepository AgendaItemRepository = default(IAgendaItemRepository);
 
         public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
             IClassificationRepository classificationRepository, IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
@@ -39,7 +41,8 @@ namespace Nato.Cms.Data
             IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
             IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
-            IAccountRepository accountRepository, INotificationRepository notificationRepository)
+            IAccountRepository accountRepository, INotificationRepository notificationRepository, ISectionHeaderRepository sectionHeaderRepository,
+            IAgendaRepository agendaRepository, IAgendaItemRepository agendaItemRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -65,6 +68,9 @@ namespace Nato.Cms.Data
             AccountRepository = accountRepository;
             NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
+            SectionHeaderRepository = sectionHeaderRepository;
+            AgendaItemRepository = agendaItemRepository;
+            AgendaRepository = agendaRepository;
         }
     }
 }

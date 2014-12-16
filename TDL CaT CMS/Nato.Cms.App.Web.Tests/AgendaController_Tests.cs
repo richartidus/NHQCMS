@@ -44,12 +44,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Get_Json_Result_From_Controller_For_Agenda_Section_Headers()
         {
-            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var controller = new AgendaController(mockFacade);
+            var mockFacade = RepositoryFacadeMocker.MockFacade();
+            var controller = new AgendaController(mockFacade.Object);
             var result = controller.GetListOfSectionHeadersAsJson();
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
-            Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeaderItems>));
+            Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeader>));
         }
 
         /// <summary>
@@ -59,7 +59,8 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Save_Updated_Section_Header()
         {
-            var updated = new SectionHeaderItems {
+            var updated = new SectionHeader
+            {
                 // blah....
             };
 
@@ -77,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Save_New_Section_Header()
         {
-            var updated = new SectionHeaderItems
+            var updated = new SectionHeader
             {
                 // blah....
             };

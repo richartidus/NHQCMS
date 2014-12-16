@@ -1,11 +1,12 @@
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
 using System;
+using System.Collections;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using System.Linq;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -56,20 +57,15 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfSectionHeadersAsJson()
         {
+            var sectionHeaders = _repositoryFacade.SectionHeaderRepository.Get();
+            var orderedSectionHeaders = default(IEnumerable<SectionHeader>);
 
-            // This shoud be replaced with the database call.
-            var sectionHeaders = new List<SectionHeaderItems>
+            if (sectionHeaders != null)
             {
-                new SectionHeaderItems { Id = 1, Repeating = false, Section_Title = "Meeting Introduction", Section_Order = 5 },
-                new SectionHeaderItems { Id = 2, Repeating = true, Section_Title = "Reports", Section_Order = 20 },
-                new SectionHeaderItems { Id = 8, Repeating = true, Section_Title = "DECISIONS AND TASKING BY THE C3 BOARD AND CAP 1", Section_Order = 3 },
-                new SectionHeaderItems { Id = 4, Repeating = false, Section_Title = "MAINTENANCE AND DEVELOPMENT OF BIT-ORIENTED NPIS FOR TDLs", Section_Order = 2 },
-                new SectionHeaderItems { Id = 5, Repeating = false, Section_Title = "NATO BALLISTIC MISSILE DEFENCE(BMD) (NATO ONLY SESSION)  ", Section_Order = 1 },                
-            };
-
-            var orderedSectionHeaders = sectionHeaders
-                .OrderByDescending(x => x.Section_Order)
-                .ToList();
+                orderedSectionHeaders = sectionHeaders
+                    .OrderByDescending(x => x.Position)
+                    .ToList();
+            }
 
             return Json(orderedSectionHeaders, JsonRequestBehavior.AllowGet);
         }
@@ -80,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="updatedSectionheader"></param>
         /// <returns></returns>
         [HttpPost]
-        public JsonResult UpdateListOfSectionHeaders(SectionHeaderItems updatedSectionheader)
+        public JsonResult UpdateListOfSectionHeaders(SectionHeader updatedSectionheader)
         {
             throw new NotImplementedException();
         }
@@ -91,7 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="newSectionHeader"></param>
         /// <returns></returns>
         [HttpPost]
-        public JsonResult AddNewSectionHeader(SectionHeaderItems newSectionHeader)
+        public JsonResult AddNewSectionHeader(SectionHeader newSectionHeader)
         {
             throw new NotImplementedException();
         }
@@ -104,10 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult GetAgendaItems(int Id)
         {
-            var something = new List<SectionHeaderItems>{
-                new SectionHeaderItems { Id = Id, Repeating = true, Section_Title = "Meeting Introduction MAINTENANCE AND DEVELOPMENT OF BIT-ORIENTED NPIS FOR TDLs", Section_Order = 5 },
-            };
-            return Json(something, JsonRequestBehavior.AllowGet);
+            throw new NotImplementedException();
         }
 
 	}
