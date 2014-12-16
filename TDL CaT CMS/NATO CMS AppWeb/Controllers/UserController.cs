@@ -342,6 +342,13 @@ namespace Nato.Cms.App.Web.Controllers
                     ZipCode = user.ZipCode
                 };
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
+
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                if (currentUser.CmsUser.Id == viewModel.Id)
+                {
+                    ViewBag.ShowEditButton = true;
+                }
+
                 result = View("Details", viewModel);
             }
 
