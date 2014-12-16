@@ -1,12 +1,11 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Controllers;
 using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
-using System.Web.Mvc;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -20,6 +19,18 @@ namespace Nato.Cms.App.Web.Tests
         /// The name of the Update view.
         /// </summary>
         const string UPDATE_VIEW_NAME = "Update";
+
+        /// <summary>
+        /// Make sure the Update get action returns the correct view.
+        /// </summary>
+        [TestMethod]
+        public void UpdateGetAction_Test()
+        {
+            var controller = GetControllerWithMockRepos();
+            var result = controller.Update(2) as ViewResult;
+
+            Assert.AreEqual(UPDATE_VIEW_NAME, result.ViewName);
+        }
 
         /// <summary>
         /// Makes sure the Update method returns the Update form if the ModelState contains errors.
@@ -94,7 +105,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockProfileService = new Mock<IProfileService>();
 
             var userRepository = new Mock<IUserRepository>();
-            userRepository.Setup(a => a.Get(It.IsAny<int>())).Returns(new User());
+            userRepository.Setup(a => a.Get(It.IsAny<int>())).Returns(new Mock<User> { DefaultValue = DefaultValue.Mock }.Object);
             var mock = RepositoryFacadeMocker.MockFacade();
             mock.Object.UserRepository = userRepository.Object;
 

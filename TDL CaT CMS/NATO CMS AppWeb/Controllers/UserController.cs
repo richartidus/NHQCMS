@@ -747,14 +747,27 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model of the User entity.</returns>
         protected override UserViewModel ConvertToViewModel(User entity)
         {
+            var rankId = default(int);
+            var titleId = default(int);
+
+            if (entity.NatoRankTitle.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+            {
+                rankId = entity.NatoRankTitle.Id;
+            }
+            else
+            {
+                titleId = entity.NatoRankTitle.Id;
+            }
+
             var viewModel = new UserViewModel
             {
                 Id = entity.Id,
 
-                //NatoRankTitleId = entity.NatoRankTitle.Id,
-
                 FirstName = entity.FirstName,
                 LastName = entity.LastName,
+
+                RankId = rankId,
+                TitleId = titleId,
 
                 NationId = entity.Nationality.Id,
 
