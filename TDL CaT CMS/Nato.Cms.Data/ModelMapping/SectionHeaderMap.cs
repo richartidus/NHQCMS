@@ -1,7 +1,7 @@
 using Nato.Cms.Models.Domain;
 using System.Data.Entity.ModelConfiguration;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Data.ModelMapping
 {
     public class SectionHeaderMap : EntityTypeConfiguration<SectionHeader>
     {

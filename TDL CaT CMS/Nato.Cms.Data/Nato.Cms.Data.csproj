@@ -244,6 +244,10 @@
     <Compile Include="Migrations\201411251113516_DataMigrationSeup.Designer.cs">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412160903112_agenda.cs" />
+    <Compile Include="Migrations\201412160903112_agenda.Designer.cs">
+      <DependentUpon>201412160903112_agenda.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AgendaItemMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
@@ -475,6 +479,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411251113516_DataMigrationSeup.resx">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412160903112_agenda.resx">
+      <DependentUpon>201412160903112_agenda.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

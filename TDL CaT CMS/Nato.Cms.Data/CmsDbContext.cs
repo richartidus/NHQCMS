@@ -54,6 +54,9 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new MultiDocumentsDocumentFileLinkMap());
             modelBuilder.Configurations.Add(new AccountMap());
             modelBuilder.Configurations.Add(new NotificationMap());
+            modelBuilder.Configurations.Add(new AgendaMap());
+            modelBuilder.Configurations.Add(new AgendaItemMap());
+            modelBuilder.Configurations.Add(new SectionHeaderMap());
         }
 
         /// <summary>
