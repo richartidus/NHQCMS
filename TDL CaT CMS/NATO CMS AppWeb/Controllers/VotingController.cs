@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Meetings = _repositoryFacade.MeetingRepository.Get(group).OrderByDescending(m => m.Id).ToList(),
             };
 
-            return View(model);
+            return View("VotingPeriodDocumentsIndex", model);
         }
 
         public ActionResult VotingResults(int groupId)
@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             };
 
-            return View(model);
+            return View("VotingResults", model);
         }
 
         #region Getters
@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             VotingPeriodViewModel model = new VotingPeriodViewModel { Meetings = meetings,StartDate=DateTime.UtcNow,EndDate=DateTime.UtcNow.AddDays(1) };
 
-            return View(model);
+            return View("NewVotingPeriod", model);
         }
 
         /// <summary>
@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(_repositoryFacade.VotingRepository.Get(periodId));
 
-            return View(model);
+            return View("EditPeriod", model);
         }
 
         /// <summary>
@@ -174,7 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
-            return View(model);
+            return View("ActiveVotingPeriodIndex", model);
         }
 
         /// <summary>
@@ -191,7 +191,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.NationName = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality.Name;
             model.GroupId = _repositoryFacade.DocFileRepository.Get(model.Documents.First().Value.DocId).Meeting.GroupId;
             model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
-            return View(model);
+            return View("ConfirmVotes", model);
         }
 
         /// <summary>
@@ -228,7 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Add(new SuggestedVotingItemsViewModel{Name = "No Suggestions Available"});
             }
 
-            return View(model);
+            return View("SuggestedVotingItems", model);
         }
 
         #endregion
@@ -244,7 +244,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult NewVotingPeriod([Bind(Exclude = "Id")]VotingPeriodViewModel model)
         {
-            ActionResult result = View(model);
+            ActionResult result = View("NewVotingPeriod", model);
 
             VerifyRestraints(model);
 
@@ -269,7 +269,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
-            ActionResult view = View(model);
+            ActionResult view = View("EditPeriod", model);
 
             VerifyRestraints(model);
 
@@ -388,7 +388,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> model,int groupId)
         {
-            ActionResult view = View(model);
+            ActionResult view = View("SuggestedVotingItems", model);
 
             if (ModelState.IsValid)
             {
