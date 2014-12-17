@@ -345,16 +345,28 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Join()
         {
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce,
+                _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
 
             var groupViewModels = _repositoryFacade.GroupRepository.Get().Select(group => new JoinGroupViewModel
             {
                 Id = group.Id,
                 Name = group.Name,
                 UserStatusInGroup = GetAccountStatus(group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
-            }).ToList();
+            });
 
-            return View("Join", groupViewModels);
+            return View("JoinList", groupViewModels);
+        }
+
+        /// <summary>
+        /// Shows a 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Join(int groupId)
+        {
+            return View("JoinRequest");
         }
 
         /// <summary>

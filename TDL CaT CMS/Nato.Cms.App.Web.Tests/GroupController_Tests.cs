@@ -28,8 +28,22 @@ namespace Nato.Cms.App.Web.Tests
 
             var result = controller.Join() as ViewResult;
 
-            Assert.AreEqual("Join", result.ViewName);
+            Assert.AreEqual("JoinList", result.ViewName);
             Assert.IsInstanceOfType(result.Model, typeof(IEnumerable<JoinGroupViewModel>));
+        }
+
+        /// <summary>
+        /// Makes sure the Join action returns the correct view and model when a group ID is passed to it.
+        /// </summary>
+        [TestMethod]
+        public void GetJoinView_WithId_Test()
+        {
+            var controller = GetGroupController();
+
+            var result = controller.Join(1) as ViewResult;
+
+            Assert.AreEqual("JoinRequest", result.ViewName);
+            Assert.IsInstanceOfType(result.Model, typeof(JoinGroupViewModel));
         }
 
         /// <summary>
@@ -50,7 +64,6 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockAccount = new Mock<Account> { DefaultValue = DefaultValue.Mock };
             mockAccount.Object.Group = mockGroup.Object;
-
 
             var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
             return controller;
