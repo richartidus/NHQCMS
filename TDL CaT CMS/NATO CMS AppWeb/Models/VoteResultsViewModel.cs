@@ -7,7 +7,7 @@ namespace Nato.Cms.App.Web.Models
     public class VoteResultsViewModel
     {
         [DisplayName("DLCP Number")]
-        public int DlcpNumber { get; set; }
+        public string DlcpNumber { get; set; }
 
         public int DocId { get; set; }
 

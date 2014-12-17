@@ -14,7 +14,7 @@
             }
         </tr>
         @{
-            if (Model.First().DlcpNumber != 0)
+            if (Model.First().DlcpNumber != null)
             {
                 foreach (VoteResultsViewModel model in Model)
                 {

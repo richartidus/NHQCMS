@@ -21,6 +21,7 @@ namespace Nato.Cms.App.Web.Models
         public string Section { get; set; }
         public int MovementId { get; set; }
         public string Name { get; set; }
+        public int MoveOrder { get; set; }
     }
 
     public class MovementData
@@ -28,5 +29,6 @@ namespace Nato.Cms.App.Web.Models
         public int Id { get; set; }
         public string Name { get; set; }
         public bool AllowVote { get; set; }
+        public int MoveOrder { get; set; }
     }
 }

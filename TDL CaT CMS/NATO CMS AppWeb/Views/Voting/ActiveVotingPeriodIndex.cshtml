@@ -31,7 +31,7 @@
                             {
                                 <tr id="@Model.Documents.ElementAt(i).Key">
                                     <td>
-                                        @Model.Documents.ElementAt(i).Key
+                                        @Model.Documents.ElementAt(i).Value.Name
                                         <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key"/>
                                     </td>
                                     <td>
@@ -46,7 +46,7 @@
                                     </td>
                                     @foreach (MovementData move in Model.Movements)
                                     {
-                                        if (move.AllowVote)
+                                        if (move.AllowVote && move.MoveOrder >= Model.Documents.ElementAt(i).Value.MoveOrder)
                                         {
                                             <td class="middle">
                                                 @Html.RadioButtonFor(m => Model.VotedMovementIds[Model.Documents.ElementAt(i).Key], move.Id)

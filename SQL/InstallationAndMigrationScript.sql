@@ -3134,3 +3134,9 @@ BEGIN
 
 END
 --------------------------------------------------------------------------------------------------------------------------
+--update doc file types---------------------------------------------------------------------------------------------------
+UPDATE [cms].[dbo].[DocumentFile] SET CurrentFileTypeId =2 WHERE Name LIKE '%.pdf'
+UPDATE [cms].[dbo].[DocumentFile] SET Name=CONCAT(Name,'x') WHERE Name LIKE '%.doc'
+UPDATE [cms].[dbo].[DocumentFile] SET CurrentFileTypeId =1 WHERE Name LIKE '%.docx'
+
+--------------------------------------------------------------------------------------------------------------------------
