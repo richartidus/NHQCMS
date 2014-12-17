@@ -15,10 +15,10 @@ namespace Nato.Cms.App.Web.Controllers
     public class VotingController : Controller
     {
         private readonly RepositoryFacade _repositoryFacade;
-        private readonly MembershipService _membershipService;
-        private readonly ProfileService _profileService;
+        private readonly IMembershipService _membershipService;
+        private readonly IProfileService _profileService;
 
-        public VotingController(RepositoryFacade repositoryFacade,MembershipService membershipService,ProfileService profileService)
+        public VotingController(RepositoryFacade repositoryFacade,IMembershipService membershipService,IProfileService profileService)
         {
             _repositoryFacade = repositoryFacade;
             _membershipService = membershipService;
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Role = account.Role,
             };
 
-            return View(model);
+            return View("Index",model);
         }
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Meetings = _repositoryFacade.MeetingRepository.Get(group).OrderByDescending(m => m.Id).ToList(),
             };
 
-            return View(model);
+            return View("VotingPeriodsIndex", model);
         }
 
         /// <summary>
@@ -432,8 +432,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Status = votePeriod.Active ? "Active" : "Closed",
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
+                Meetings = new List<MeetingViewModel> {new MeetingViewModel {GroupId = votePeriod.Meeting.GroupId}},
             };
-            model.Meetings=new List<MeetingViewModel>{new MeetingViewModel{GroupId = votePeriod.Meeting.GroupId}};
             return model;
         }
 

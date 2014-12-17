@@ -1,16 +1,16 @@
 using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Controllers;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
-using Moq;
-using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Data;
 using System.Net;
+using System.Web.Mvc;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Tests
         public void InitialiseTests()
         {
             MockRepositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
-            PrepareSampleCommunityRepository();
+            MockRepositoryFacade.CommunityRepository = RepositoryFacadeMocker.MockCommunitySetup().Object;
             PrepareSampleNationRepository();
         }
 
@@ -46,28 +46,10 @@ namespace Nato.Cms.App.Web.Tests
         private void PrepareSampleNationRepository()
         {
             m_SampleNationRepositoryCallCount = 0;
-            var mockNationRepo = new Mock<INationRepository>();
+            var mockNationRepo = RepositoryFacadeMocker.MockNationSetup();
             mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>
                 (n => m_SampleNationRepositoryCallCount++);
             MockRepositoryFacade.NationRepository = mockNationRepo.Object;
-        }
-
-        /// <summary>
-        /// Prepares the sample community repository for use in a tests
-        /// </summary>
-        private void PrepareSampleCommunityRepository()
-        {
-            var mockCommunityRepo = new Mock<ICommunityRepository>();
-            mockCommunityRepo.Setup(m => m.Get(false)).Returns
-                (
-                    new List<Community>()
-                    {
-                        new Community("NATO"),
-                        new Community("EAPC"),
-                        new Community("PfP")
-                    }
-                );
-            MockRepositoryFacade.CommunityRepository = mockCommunityRepo.Object;
         }
 
         /// <summary>
@@ -79,6 +61,8 @@ namespace Nato.Cms.App.Web.Tests
             //TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
             var controller = new NationController(MockRepositoryFacade);
             var view = controller.New() as ViewResult;
+
+            Assert.IsNotNull(view);
             Assert.AreEqual("New", view.ViewName);
         }
 
@@ -91,8 +75,12 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new NationController(MockRepositoryFacade);
             var view = controller.New() as ViewResult;
 
+            Assert.IsNotNull(view);
             var model = view.Model as NationViewModel;
+
+            Assert.IsNotNull(model);
             var isEmpty = model.Id == default(int) && model.Name == default(string) && model.Abbreviation == default(string) && model.ShortAbbreviation == default(string);
+
             Assert.AreEqual(3, model.Communities.Count());
             Assert.IsTrue(isEmpty);
         }
@@ -119,11 +107,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionFailValidation_Test()
         {
-            var viewModel = new NationViewModel() { };
+            var viewModel = new NationViewModel();
             var controller = new NationController(MockRepositoryFacade);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
+            Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
             Assert.AreEqual(0, m_SampleNationRepositoryCallCount);
 
@@ -157,8 +146,10 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade.NationRepository = mockNationRepo.Object;
             var controller = new NationController(MockRepositoryFacade);
             var view = controller.Index() as ViewResult;
-            var model = view.Model as IEnumerable<NationViewModel>;
 
+            Assert.IsNotNull(view);
+            var model = view.Model as IEnumerable<NationViewModel>;
+            Assert.IsNotNull(model);
             Assert.AreEqual(7, model.Count());
         }
 
@@ -174,6 +165,8 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade.NationRepository = mockNationRepo.Object;
             var controller = new NationController(MockRepositoryFacade);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
+
+            Assert.IsNotNull(httpStatusErrorResult);
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
 
@@ -207,6 +200,7 @@ namespace Nato.Cms.App.Web.Tests
             var actionResult = controller.Update(viewModel) as ViewResult;
 
             Assert.AreEqual(0, m_SampleNationRepositoryCallCount);
+            Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
 
         }
@@ -227,6 +221,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 
+            Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
 
 

@@ -12,6 +12,7 @@ using Nato.Cms.Models.Domain;
 using System.Linq;
 using Nato.Cms.Data;
 using System.Net;
+using Nato.Cms.App.Web.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests
 {

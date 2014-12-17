@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void NewDocumentVotingLink_Test()
         {
             DocumentVotingLink docVoting = new DocumentVotingLink(1, 1, DateTime.UtcNow.AddDays(10));
-            
+
             Assert.IsTrue(docVoting.VotingStarted.Equals(DateTime.UtcNow));
         }
 
@@ -36,5 +36,6 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.IsTrue(docVoting.VotingStarted.Equals(newDate));
         }
+
     }
 }

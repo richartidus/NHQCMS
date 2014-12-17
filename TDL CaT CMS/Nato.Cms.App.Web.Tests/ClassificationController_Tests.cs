@@ -6,6 +6,7 @@ using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests
 {

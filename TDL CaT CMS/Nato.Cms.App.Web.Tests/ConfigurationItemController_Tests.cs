@@ -1,16 +1,16 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
-using Moq;
-using Nato.Cms.Models.Domain;
-using System.Collections.Generic;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
-using System.Net;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private Nation m_SampleCustodian { get; set; }
 
-        private RepositoryFacade mockRepositoryFacade { get; set; }
+        private RepositoryFacade MockRepositoryFacade { get; set; }
 
 
         /// <summary>
@@ -45,51 +45,35 @@ namespace Nato.Cms.App.Web.Tests
         [TestInitialize]
         public void InitialiseTests()
         {
-            m_SampleGroup = new Group(1, "TDL CaT");
-            m_SampleCustodian = new Nation("Germany", 9) { Abbreviation = "DEU", ShortAbbreviation = "DE" };
-
-
-            m_SampleGroup.AddConfigurationItem(new ConfigurationItem(0, "STANAG 5516", "5516", m_SampleCustodian));
-            m_SampleGroup.AddConfigurationItem(new ConfigurationItem(1, "STANAG 5511", "5511", m_SampleCustodian));
-            m_SampleGroup.AddConfigurationItem(new ConfigurationItem(2, "STANAG 5522", "5522", m_SampleCustodian));
-
-            mockRepositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
+            m_SampleGroup = RepositoryFacadeMocker.MockGroupSetup().Object.Get(1);
+            m_SampleCustodian = RepositoryFacadeMocker.MockNationSetup().Object.Get(1);
+            
+            MockRepositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
             PrepareSampleConfigurationItemRepository();
             PrepareSampleNationRepository();
-            PrepareSampleGroupRepository();
+            MockRepositoryFacade.GroupRepository = RepositoryFacadeMocker.MockGroupSetup().Object;
         }
-
-        private void PrepareSampleGroupRepository()
-        {
-            var groupRepo = new Mock<IGroupRepository>();
-            groupRepo.Setup(r => r.Get(m_SampleGroup.Id))
-                .Returns(m_SampleGroup);
-            mockRepositoryFacade.GroupRepository = groupRepo.Object;
-        }
-
 
         /// <summary>
         /// Prepares the sample nations repository for use
         /// </summary>
         private void PrepareSampleNationRepository()
         {
-            var mockNationRepo = new Mock<INationRepository>();
-            mockNationRepo.Setup(r => r.Get(false))
-                .Returns
-                (
-                    new List<Nation>()
+            var mockNationRepo = RepositoryFacadeMocker.MockNationSetup();
+            mockNationRepo.Setup(r => r.Get(false)).Returns(
+                    new List<Nation>
                     {
-                        new Nation("United States",0){Abbreviation = "USA",ShortAbbreviation = "US"},
-                        new Nation("United Kingdom",1){Abbreviation = "GBR",ShortAbbreviation = "GB"},
-                        new Nation("France",2){Abbreviation = "FRA",ShortAbbreviation = "FR"}
+                        new Nation("United States", 0) {Abbreviation = "USA", ShortAbbreviation = "US"},
+                        new Nation("United Kingdom", 1) {Abbreviation = "GBR", ShortAbbreviation = "GB"},
+                        new Nation("France", 2) {Abbreviation = "FRA", ShortAbbreviation = "FR"}
                     }
                 );
 
-            mockNationRepo.Setup(r => r.Get(m_SampleCustodian.Id))
-                .Returns(m_SampleCustodian);
+            mockNationRepo.Setup(r => r.Get(m_SampleCustodian.Id)).Returns(m_SampleCustodian);
 
-            mockRepositoryFacade.NationRepository = mockNationRepo.Object;
+            MockRepositoryFacade.NationRepository = mockNationRepo.Object;
         }
+
 
         /// <summary>
         /// Prepares the sample nation repository for use in a test
@@ -98,11 +82,11 @@ namespace Nato.Cms.App.Web.Tests
         {
             m_SampleConfiugrationItemRepositoryCallCount = 0;
 
-            var mockConfigurationItemEdition = new Mock<IConfigurationItemRepository>();
+            var mockConfigurationItemEdition = RepositoryFacadeMocker.MockConfigItemSetup();
             mockConfigurationItemEdition.Setup(repo => repo.Save(It.IsAny<ConfigurationItem>())).Callback<ConfigurationItem>
                 (n => m_SampleConfiugrationItemRepositoryCallCount++);
 
-            mockRepositoryFacade.ConfigItemRepository = mockConfigurationItemEdition.Object;
+            MockRepositoryFacade.ConfigItemRepository = mockConfigurationItemEdition.Object;
         }
 
         /// <summary>
@@ -112,8 +96,10 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionReturnsNewView_Test()
         {
             //TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
             var view = controller.New(1) as ViewResult;
+
+            Assert.IsNotNull(view);
             Assert.AreEqual("New", view.ViewName);
             Assert.AreEqual(3, ((IEnumerable<Nation>)controller.ViewBag.Custodians).Count());
         }
@@ -124,10 +110,13 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
             var view = controller.New(m_SampleGroup.Id) as ViewResult;
 
+            Assert.IsNotNull(view);
             var model = view.Model as ConfigurationItemViewModel;
+
+            Assert.IsNotNull(model);
             var isEmpty = model.Id == default(int) && model.Name == default(string) && model.Abbreviation == default(string) && model.GroupId == m_SampleGroup.Id && model.CustodianId == default(int);
 
             Assert.IsTrue(isEmpty);
@@ -141,7 +130,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var viewModel = new ConfigurationItemViewModel { Abbreviation = "5516", CustodianId = m_SampleCustodian.Id, GroupId = m_SampleGroup.Id, Name = "STANAG 5516" };
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
 
             var returnedAction = controller.New(viewModel);
 
@@ -155,11 +144,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionFailValidation_Test()
         {
-            var viewModel = new ConfigurationItemViewModel { };
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            var viewModel = new ConfigurationItemViewModel();
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
+            Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
             Assert.AreEqual(0, m_SampleConfiugrationItemRepositoryCallCount);
 
@@ -172,7 +162,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexAction_Test()
         {
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
             var view = controller.Index(m_SampleGroup.Id) as ViewResult;
 
             Assert.AreEqual(m_SampleGroup.Id, (int)controller.ViewBag.GroupId);
@@ -188,9 +178,11 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockConfigurationItemRepository = new Mock<IConfigurationItemRepository>();
             mockConfigurationItemRepository.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
-            mockRepositoryFacade.ConfigItemRepository = mockConfigurationItemRepository.Object;
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            MockRepositoryFacade.ConfigItemRepository = mockConfigurationItemRepository.Object;
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
             var httpStatusErrorResult = controller.Update(m_SampleGroup.Id) as HttpStatusCodeResult;
+
+            Assert.IsNotNull(httpStatusErrorResult);
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
 
@@ -202,7 +194,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var viewModel = new ConfigurationItemViewModel() { Abbreviation = "5516", CustodianId = m_SampleCustodian.Id, GroupId = m_SampleGroup.Id, Name = "STANAG 5516" };
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
@@ -218,12 +210,13 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateConfigurationItemModelFailsValidation_Test()
         {
             var viewModel = new ConfigurationItemViewModel();
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 
             Assert.AreEqual(0, m_SampleConfiugrationItemRepositoryCallCount);
+            Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
 
         }
@@ -238,12 +231,13 @@ namespace Nato.Cms.App.Web.Tests
 
             mockConfigurationItemRepository.Setup(r => r.Save(It.IsAny<ConfigurationItem>()))
                 .Throws<Exception>();
-            mockRepositoryFacade.ConfigItemRepository = mockConfigurationItemRepository.Object;
+            MockRepositoryFacade.ConfigItemRepository = mockConfigurationItemRepository.Object;
             var viewModel = new ConfigurationItemViewModel() { Abbreviation = "5516", CustodianId = m_SampleCustodian.Id, GroupId = m_SampleGroup.Id, Name = "STANAG 5516" };
-            var controller = new ConfigurationItemController(mockRepositoryFacade);
+            var controller = new ConfigurationItemController(MockRepositoryFacade);
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 
+            Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
         }
     }

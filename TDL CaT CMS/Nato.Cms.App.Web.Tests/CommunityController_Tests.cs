@@ -1,11 +1,10 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Controllers;
 using System.Web.Mvc;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -26,6 +25,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new CommunityController(mockContext.Object);
             var view = controller.Index() as ViewResult;
 
+            Assert.IsNotNull(view);
             Assert.AreEqual("Index", view.ViewName);
         }
 
@@ -40,6 +40,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new CommunityController(mockContext.Object);
             var view = controller.New() as ViewResult;
 
+            Assert.IsNotNull(view);
             Assert.AreEqual("New", view.ViewName);
         }
 
@@ -54,14 +55,17 @@ namespace Nato.Cms.App.Web.Tests
                 new CommunityViewModel { Name = "PfP" }
             };
 
-            var mockContext = new Mock<ICommunityRepository>();
+            var mockContext = RepositoryFacadeMocker.MockCommunitySetup();
             var passedObject = new Community("TemporaryName"); //Will hold the object passed to repository.Save()
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+
             //When m_repository.Save is called using a Community object, run the callback.
             //Callback captures paramater passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Community>()))
                 .Callback<Community>(passedToMethod => passedObject = passedToMethod);
+
             mockFacade.CommunityRepository = mockContext.Object;
+
             var controller = new CommunityController(mockFacade);
             foreach (var model in testViewModels)
             {
@@ -83,7 +87,7 @@ namespace Nato.Cms.App.Web.Tests
                 new CommunityViewModel { Id = 2, Name = "PfP" }
             };
 
-            var mockContext = new Mock<ICommunityRepository>();
+            var mockContext = RepositoryFacadeMocker.MockCommunitySetup();
                 var mockFacade=RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Community("TemporaryName"); //Will hold the object passed to repository.Save()
 

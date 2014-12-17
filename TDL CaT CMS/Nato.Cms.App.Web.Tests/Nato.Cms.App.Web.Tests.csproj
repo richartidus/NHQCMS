@@ -100,8 +100,9 @@
     <Compile Include="ConfigurationItemEditionModelConverter_Tests.cs" />
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
-    <Compile Include="RepositoryFacadeMocker.cs" />
+    <Compile Include="Mocks\RepositoryFacadeMocker.cs" />
     <Compile Include="SystemUser_Tests.cs" />
+    <Compile Include="VotingControllerTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
