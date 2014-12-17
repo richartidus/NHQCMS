@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>SectionHeaderItems in Json format.</returns>
         [HttpGet]
-        public JsonResult GetListOfSectionHeadersAsJson()
+        public JsonResult GetSectionHeaders()
         {
             var sectionHeaders = _repositoryFacade.SectionHeaderRepository.Get();
             var orderedSectionHeaders = default(IEnumerable<SectionHeader>);
@@ -71,18 +71,8 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// When the data is posted back into here, we check it (is it valid data) and if so - we save it!
-        /// </summary>
-        /// <param name="updatedSectionheader"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public JsonResult UpdateListOfSectionHeaders(SectionHeader updatedSectionheader)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// When we want to save a new Section Header in the database, we pass the Section Header object into this method call.
+        /// When we want to save a new Section Header in the database, we pass the Section Header object 
+        /// into this method call. Use this method to both save a new section header and update an existing element.
         /// </summary>
         /// <param name="newSectionHeader">The new Section Header we want to save in the database.</param>
         /// <returns>
@@ -91,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
         /// </returns>
         [HttpPost]
-        public JsonResult AddNewSectionHeader(SectionHeader newSectionHeader)
+        public JsonResult SaveSectionHeader(SectionHeader newSectionHeader)
         {
             var success   = default(Boolean);
             var exception = default(String);

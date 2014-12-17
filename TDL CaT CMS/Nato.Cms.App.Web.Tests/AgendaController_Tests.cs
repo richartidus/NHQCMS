@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 using System.Web.Script.Serialization;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -15,6 +16,19 @@ namespace Nato.Cms.App.Web.Tests
     public class AgendaController_Tests
     {
         #region Displaying Data On The View
+        /// <summary>
+        /// Ensures that we are returning an Action Result.
+        /// </summary>
+        [TestMethod]
+        public void Index_Page_Exists()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade();
+            var controller = new AgendaController(mockFacade.Object);
+            var result = controller.Index();
+
+            Assert.IsInstanceOfType(result, typeof(ActionResult));
+        }
+
         /// <summary>
         /// We expect the Agenda to display the number of the meeting. This is not 
         /// to be confused with the Id of the meeting (which is passed in to the URL).
@@ -49,14 +63,60 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockFacade = RepositoryFacadeMocker.MockFacade();
             var controller = new AgendaController(mockFacade.Object);
-            var result     = controller.GetListOfSectionHeadersAsJson();
+            var result     = controller.GetSectionHeaders();
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
             Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeader>));
         }
+
+        /// <summary>
+        /// Checks that we are returning a descending list of section headers based on their relative order.
+        /// </summary>
+        [TestMethod]
+        public void Getting_Section_Headers_Returned_In_Descending_Order()
+        {
+            var json = new JavaScriptSerializer();
+            // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
+            var testData = new List<SectionHeader>
+            {
+                new SectionHeader{Position = 1},
+                new SectionHeader{Position = 3},
+                new SectionHeader{Position = 2}
+            };
+
+            var expected = json.Serialize(testData.OrderByDescending(x => x.Position).ToList());
+
+            var nonOrdered = json.Serialize(testData);
+
+            var mockContext = new Mock<ISectionHeaderRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockContext.Setup(context => context.Get()).Returns(() => testData);
+
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+            var result = json.Serialize(controller.GetSectionHeaders().Data);
+
+            Assert.AreEqual(expected, result);
+            Assert.AreNotEqual(nonOrdered, result); // Because this won't be ordered - checks the test data is not in order.
+        }
+
+        /// <summary>
+        /// We need to be sure that given an Id of a Section Header, that we are returned 
+        /// all the Agenda Items that pertain to that Section Header.
+        /// </summary>
+        [TestMethod]
+        public void Get_Json_Result_From_Controller_For_Agenda_Items()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade();
+            var controller = new AgendaController(mockFacade.Object);
+            var result = controller.GetAgendaItems(8);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+            Assert.IsInstanceOfType(result.Data, typeof(List<AgendaItem>));
+        }
         #endregion
 
-        #region Saving A New Section Header
+        #region Saving A Section Header
         /// <summary>
         /// Check that we are returned the Json "yep! everything is okay!" response (true)
         /// as we mock the storage procedure with valid data.
@@ -70,7 +130,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
-            var result     = controller.AddNewSectionHeader(newSectionHeader).Data;
+            var result     = controller.SaveSectionHeader(newSectionHeader).Data;
             var actual     = json.Serialize(result);
 
             Assert.AreEqual(expected, actual);
@@ -94,7 +154,7 @@ namespace Nato.Cms.App.Web.Tests
 
             try
             {
-                controller.AddNewSectionHeader(newSectionHeader);
+                controller.SaveSectionHeader(newSectionHeader);
                 Assert.Fail();
             }
             catch (Exception)
@@ -127,7 +187,7 @@ namespace Nato.Cms.App.Web.Tests
 
             try
             {
-                result = controller.AddNewSectionHeader(newSectionHeader);
+                result = controller.SaveSectionHeader(newSectionHeader);
                 Assert.Fail();
             }
             catch (Exception)
@@ -139,23 +199,6 @@ namespace Nato.Cms.App.Web.Tests
                 var actual = json.Serialize(result.Data);
                 Assert.AreEqual(expected, actual);
             }
-        }
-        #endregion
-
-        #region Updating A Section Header
-        [TestMethod]
-        public void Update_Section_Header()
-        {
-            var json     = new JavaScriptSerializer();
-            var expected = "{\"Success\":true,\"Exception\":null}";
-            var updated  = new SectionHeader();
-
-            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var controller = new AgendaController(mockFacade);
-            var result     = controller.UpdateListOfSectionHeaders(updated);
-            var actual     = json.Serialize(result);
-
-            Assert.AreEqual(expected, actual);
         }
         #endregion
     }
