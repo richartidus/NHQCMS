@@ -1,5 +1,4 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OpenQA.Selenium.Firefox;
 using TechTalk.SpecFlow;
 
 namespace Nato.Cms.App.Web.Tests.SeleniumTests.StepDefinitions
@@ -7,19 +6,6 @@ namespace Nato.Cms.App.Web.Tests.SeleniumTests.StepDefinitions
     [Binding]
     public class VotingViewIndexSteps :BaseStepDefinitions
     {
-
-        [BeforeScenario()]
-        public void Setup()
-        {
-            Driver=new FirefoxDriver();
-        }
-
-        [AfterScenario()]
-        public void TearDown()
-        {
-            Driver.Quit();
-        }
-
         [Given(@"I am at the CMS Homepage")]
         public void GivenIAmAtTheCMSHomepage()
         {

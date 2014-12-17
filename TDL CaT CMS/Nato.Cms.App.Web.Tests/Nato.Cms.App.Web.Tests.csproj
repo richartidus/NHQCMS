@@ -111,6 +111,12 @@
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
     <Compile Include="Mocks\RepositoryFacadeMocker.cs" />
+    <Compile Include="SeleniumTests\Events.cs" />
+    <Compile Include="SeleniumTests\Features\VotingResults.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>VotingResults.feature</DependentUpon>
+    </Compile>
     <Compile Include="SeleniumTests\StepDefinitions\BaseStepDefinitions.cs" />
     <Compile Include="SeleniumTests\Features\VotingViewIndex.feature.cs">
       <AutoGen>True</AutoGen>
@@ -118,6 +124,7 @@
       <DependentUpon>VotingViewIndex.feature</DependentUpon>
     </Compile>
     <Compile Include="SeleniumTests\StepDefinitions\VotingViewIndexSteps.cs" />
+    <Compile Include="SeleniumTests\StepDefinitions\VotingViewResultsSteps.cs" />
     <Compile Include="SystemUser_Tests.cs" />
     <Compile Include="VotingControllerTests.cs" />
   </ItemGroup>
@@ -142,6 +149,10 @@
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
+    <None Include="SeleniumTests\Features\VotingResults.feature">
+      <Generator>SpecFlowSingleFileGenerator</Generator>
+      <LastGenOutput>VotingResults.feature.cs</LastGenOutput>
+    </None>
     <None Include="SeleniumTests\Features\VotingViewIndex.feature">
       <Generator>SpecFlowSingleFileGenerator</Generator>
       <LastGenOutput>VotingViewIndex.feature.cs</LastGenOutput>
