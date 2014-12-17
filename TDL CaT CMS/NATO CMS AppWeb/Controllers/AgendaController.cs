@@ -107,7 +107,28 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult GetAgendaItems(int Id)
         {
-            throw new NotImplementedException();
+            var agendaItems       = default(SectionHeader);
+            var listOfAgendaItems = default(List<AgendaItem>);
+            var returnable        = default(JsonResult);
+            agendaItems           = _repositoryFacade.SectionHeaderRepository.Get(Id);
+
+            if (agendaItems != null)
+            {
+                var agendaItemIds = agendaItems.Agenda_Item_Ids;
+                foreach (var item in agendaItemIds)
+                {
+                    var agendaItemRelatedToSectionHeader = _repositoryFacade.AgendaItemRepository.Get(item);
+                    listOfAgendaItems.Add(agendaItemRelatedToSectionHeader);
+                }
+                returnable = Json(new { Success = true, listOfAgendaItems });
+            }
+            else
+            {
+                returnable = Json(new { Success = false });
+            }
+
+            returnable.JsonRequestBehavior = JsonRequestBehavior.AllowGet;
+            return returnable;
         }
 
 	}

@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Tests
             var result = json.Serialize(controller.GetSectionHeaders().Data);
 
             Assert.AreEqual(expected, result);
-            Assert.AreNotEqual(nonOrdered, result); // Because this won't be ordered - checks the test data is not in order.
+            Assert.AreNotEqual(nonOrdered, result); // Because this shouldn't be ordered - checks the test data is not in order.
         }
 
         /// <summary>
@@ -112,7 +112,6 @@ namespace Nato.Cms.App.Web.Tests
             var result = controller.GetAgendaItems(8);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
-            Assert.IsInstanceOfType(result.Data, typeof(List<AgendaItem>));
         }
         #endregion
 
