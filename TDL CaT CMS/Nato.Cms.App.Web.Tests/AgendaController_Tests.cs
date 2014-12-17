@@ -64,13 +64,13 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Save_New_Section_Header()
         {
-            var json     = new JavaScriptSerializer();
-            var expected = "{\"Success\":true,\"Exception\":null}";
-            var updated  = new SectionHeader();
+            var json              = new JavaScriptSerializer();
+            var expected          = "{\"Success\":true,\"Exception\":null}";
+            var newSectionHeader  = new SectionHeader();
 
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
-            var result     = controller.AddNewSectionHeader(updated).Data;
+            var result     = controller.AddNewSectionHeader(newSectionHeader).Data;
             var actual     = json.Serialize(result);
 
             Assert.AreEqual(expected, actual);
@@ -82,11 +82,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Saving_New_Invalid_Section_Throws_Exception()
         {
-            var updated     = new SectionHeader();
-            var mockContext = new Mock<ISectionHeaderRepository>();
-            var mockFacade  = RepositoryFacadeMocker.MockFacade().Object;
+            var newSectionHeader = new SectionHeader();
+            var mockContext      = new Mock<ISectionHeaderRepository>();
+            var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
 
-            mockContext.Setup(context => context.Save(updated))
+            mockContext.Setup(context => context.Save(newSectionHeader))
                 .Throws<Exception>();
             // Now pass our new mockd up and setup repository to the facade.
             mockFacade.SectionHeaderRepository = mockContext.Object;
@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Tests
 
             try
             {
-                controller.AddNewSectionHeader(updated);
+                controller.AddNewSectionHeader(newSectionHeader);
                 Assert.Fail();
             }
             catch (Exception)
@@ -113,21 +113,21 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Saving_New_Invalid_Section_Returns_Correct_Json()
         {
-            var json        = new JavaScriptSerializer();
-            var updated     = new SectionHeader();
-            var mockContext = new Mock<ISectionHeaderRepository>();
-            var mockFacade  = RepositoryFacadeMocker.MockFacade().Object;
-            var expected    = "{\"Success\":false,\"Exception\":\"Test Exception Message\"}";
-            var result      = default(JsonResult);
+            var json             = new JavaScriptSerializer();
+            var newSectionHeader = new SectionHeader();
+            var mockContext      = new Mock<ISectionHeaderRepository>();
+            var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
+            var expected         = "{\"Success\":false,\"Exception\":\"Test Exception Message\"}";
+            var result           = default(JsonResult);
 
-            mockContext.Setup(context => context.Save(updated))
+            mockContext.Setup(context => context.Save(newSectionHeader))
                 .Throws(new Exception("Test Exception Message"));
             mockFacade.SectionHeaderRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
 
             try
             {
-                result = controller.AddNewSectionHeader(updated);
+                result = controller.AddNewSectionHeader(newSectionHeader);
                 Assert.Fail();
             }
             catch (Exception)
@@ -142,6 +142,13 @@ namespace Nato.Cms.App.Web.Tests
         }
         #endregion
 
-
+        #region Updating A Section Header
+        [TestMethod]
+        public void Update_Section_Header()
+        {
+            var json = new JavaScriptSerializer();
+            var expected = "{\"Success\":true,\"Exception\":null}";
+        }
+        #endregion
     }
 }
