@@ -6,6 +6,7 @@ using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Web.Mvc;
+using System.Web.Script.Serialization;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -19,7 +20,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Manage_Agenda_Displays_Argument_Meeting_Id()
         {
-            const int expectedMeetingNumber = 5;
+            const int expectedMeetingNumber = 5; 
             var mockContext = new Mock<IMeetingRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             mockContext.Setup(g => g.Get(It.IsAny<int>()))
@@ -46,48 +47,60 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockFacade = RepositoryFacadeMocker.MockFacade();
             var controller = new AgendaController(mockFacade.Object);
-            var result = controller.GetListOfSectionHeadersAsJson();
+            var result     = controller.GetListOfSectionHeadersAsJson();
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
             Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeader>));
         }
 
         /// <summary>
-        /// Check that we are returned the Json "yep! everything is okay!" response 
-        /// as we mock the storage procedure.
+        /// Check that we are returned the Json "nope! nothing is okay!" response (false)
+        /// as we mock the storage procedure and throw DbEntityValidationException.
         /// </summary>
         [TestMethod]
         public void Save_Updated_Section_Header()
         {
-            var updated = new SectionHeader
-            {
-                // blah....
-            };
+            var json = new JavaScriptSerializer();
+            var expected = "{\"Success\":true,\"Exception\":null}";
+            var updated = new SectionHeader { };
 
-            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var controller = new AgendaController(mockFacade);
-            var result = controller.UpdateListOfSectionHeaders(updated);
+            var mockFacade = RepositoryFacadeMocker.MockFacade();
 
-            Assert.AreSame(result, "success"); // Or whatever it is in json.. will update this when I implement the controller.
+            mockFacade
+                .Setup(s => s.SectionHeaderRepository.Save(updated))
+                .Throws<DbEntityValidationException>();
+
+
+            var controller = new AgendaController(mockFacade.Object);
+            var result = controller.AddNewSectionHeader(updated).Data;
+            var actual = json.Serialize(result);
+
+            Assert.AreEqual(expected, actual);
         }
 
         /// <summary>
-        /// Check that we are returned the Json "yep! everything is okay!" response 
-        /// as we mock the storage procedure.
+        /// Check that we are returned the Json "yep! everything is okay!" response (true)
+        /// as we mock the storage procedure with valid data.
         /// </summary>
         [TestMethod]
         public void Save_New_Section_Header()
         {
-            var updated = new SectionHeader
-            {
-                // blah....
-            };
+            var json     = new JavaScriptSerializer();
+            var expected = "{\"Success\":true,\"Exception\":null}";
+            var updated  = new SectionHeader {  };
 
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
-            var result = controller.AddNewSectionHeader(updated);
+            var result     = controller.AddNewSectionHeader(updated).Data;
+            var actual     = json.Serialize(result);
 
-            Assert.AreSame(result, "success"); // Or whatever it is in json.. will update this when I implement the controller.
+            Assert.AreEqual(expected, actual);
+        }
+
+        [TestMethod]
+        public void Saving_New_Invalid_Section_Throws_Exception()
+        {
+            
         }
     }
 }

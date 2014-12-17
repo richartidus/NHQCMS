@@ -3,8 +3,8 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Data.Entity.Validation;
 using System.Linq;
 using System.Web.Mvc;
 
@@ -82,14 +82,43 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// When we want to create a new section header, we check if it is valid and then save it!
+        /// When we want to save a new Section Header in the database, we pass the Section Header object into this method call.
         /// </summary>
-        /// <param name="newSectionHeader"></param>
-        /// <returns></returns>
+        /// <param name="newSectionHeader">The new Section Header we want to save in the database.</param>
+        /// <returns>
+        /// In a Json representation:
+        /// Success = true if the new Section Header was saved without incident in the database (else false).
+        /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
+        /// </returns>
         [HttpPost]
         public JsonResult AddNewSectionHeader(SectionHeader newSectionHeader)
         {
-            throw new NotImplementedException();
+            var success   = default(Boolean);
+            var exception = default(String);
+
+            try
+            {
+                _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
+                success = true; // We were able to save, thus we were successful.
+            }
+            catch (DbEntityValidationException ex)
+            {
+                // Retrieve the error messages as a list of strings.
+                var errorMessages = ex.EntityValidationErrors
+                    .SelectMany(exp => exp.ValidationErrors)
+                    .Select(ve => ve.ErrorMessage);
+
+                // Join the list to a single string.
+                var fullErrorMessage = String.Join("; ", errorMessages);
+
+                // Combine the original exception message with the new one.
+                var exceptionMessage = String.Concat(ex.Message, "The validation errors are: ", fullErrorMessage);
+
+                success   = false;            // Set the flag for a failing save.
+                exception = exceptionMessage; // Add the error message to the json result.
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
