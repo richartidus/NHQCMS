@@ -14,6 +14,7 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class AgendaController_Tests
     {
+        #region Displaying Data On The View
         /// <summary>
         /// We expect the Agenda to display the number of the meeting. This is not 
         /// to be confused with the Id of the meeting (which is passed in to the URL).
@@ -53,7 +54,9 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsInstanceOfType(result, typeof(JsonResult));
             Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeader>));
         }
+        #endregion
 
+        #region Saving A New Section Header
         /// <summary>
         /// Check that we are returned the Json "yep! everything is okay!" response (true)
         /// as we mock the storage procedure with valid data.
@@ -137,5 +140,8 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.AreEqual(expected, actual);
             }
         }
+        #endregion
+
+
     }
 }
