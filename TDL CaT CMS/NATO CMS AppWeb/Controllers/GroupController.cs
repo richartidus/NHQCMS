@@ -337,5 +337,41 @@ namespace Nato.Cms.App.Web.Controllers
 
             return participantViewModel;
         }
+
+        /// <summary>
+        /// Shows a list of groups that the user can request to join.
+        /// </summary>
+        /// <returns>View containing all groups the user can join.</returns>
+        [HttpGet]
+        public ActionResult Join()
+        {
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+            var groupViewModels = _repositoryFacade.GroupRepository.Get().Select(group => new JoinGroupViewModel
+            {
+                Id = group.Id,
+                Name = group.Name,
+                UserStatusInGroup = GetAccountStatus(group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
+            }).ToList();
+
+            return View("Join", groupViewModels);
+        }
+
+        /// <summary>
+        /// Gets the users account status.
+        /// </summary>
+        /// <param name="account">The account to get the status from.</param>
+        /// <returns>Account status if the user has an account, null otherwise.</returns>
+        private Account.AccountStatus? GetAccountStatus(Account account)
+        {
+            Account.AccountStatus? status = null;
+
+            if (account != null)
+            {
+                status = account.Status;
+            }
+
+            return status;
+        }
     }
 }
