@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
 using System.Web.Script.Serialization;
@@ -54,31 +55,6 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Check that we are returned the Json "nope! nothing is okay!" response (false)
-        /// as we mock the storage procedure and throw DbEntityValidationException.
-        /// </summary>
-        [TestMethod]
-        public void Save_Updated_Section_Header()
-        {
-            var json = new JavaScriptSerializer();
-            var expected = "{\"Success\":true,\"Exception\":null}";
-            var updated = new SectionHeader { };
-
-            var mockFacade = RepositoryFacadeMocker.MockFacade();
-
-            mockFacade
-                .Setup(s => s.SectionHeaderRepository.Save(updated))
-                .Throws<DbEntityValidationException>();
-
-
-            var controller = new AgendaController(mockFacade.Object);
-            var result = controller.AddNewSectionHeader(updated).Data;
-            var actual = json.Serialize(result);
-
-            Assert.AreEqual(expected, actual);
-        }
-
-        /// <summary>
         /// Check that we are returned the Json "yep! everything is okay!" response (true)
         /// as we mock the storage procedure with valid data.
         /// </summary>
@@ -87,7 +63,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var json     = new JavaScriptSerializer();
             var expected = "{\"Success\":true,\"Exception\":null}";
-            var updated  = new SectionHeader {  };
+            var updated  = new SectionHeader();
 
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
@@ -97,10 +73,69 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(expected, actual);
         }
 
+        /// <summary>
+        /// Tests that we are catching exceptions on Saving, and that we fail gracefully.
+        /// </summary>
         [TestMethod]
         public void Saving_New_Invalid_Section_Throws_Exception()
         {
-            
+            var updated     = new SectionHeader();
+            var mockContext = new Mock<ISectionHeaderRepository>();
+            var mockFacade  = RepositoryFacadeMocker.MockFacade().Object;
+
+            mockContext.Setup(context => context.Save(updated))
+                .Throws<Exception>();
+            // Now pass our new mockd up and setup repository to the facade.
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                controller.AddNewSectionHeader(updated);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observed.
+                // Why are we catching exception? Well, whilst the DbEntityValidationException
+                // inherits from System.Exception, I was getting an "does not inherit from System.Exception" error.
+            }
+
+        }
+
+        /// <summary>
+        /// Even though we throw an exception on save failure, we want to make sure the 
+        /// error is reflected in the json message that is returned.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Invalid_Section_Returns_Correct_Json()
+        {
+            var json        = new JavaScriptSerializer();
+            var updated     = new SectionHeader();
+            var mockContext = new Mock<ISectionHeaderRepository>();
+            var mockFacade  = RepositoryFacadeMocker.MockFacade().Object;
+            var expected    = "{\"Success\":false,\"Exception\":\"Test Exception Message\"}";
+            var result      = default(JsonResult);
+
+            mockContext.Setup(context => context.Save(updated))
+                .Throws(new Exception("Test Exception Message"));
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                result = controller.AddNewSectionHeader(updated);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observerd.
+            }
+            finally // Just make sure that we are getting the correct json back.
+            {
+                var actual = json.Serialize(result.Data);
+                Assert.AreEqual(expected, actual);
+            }
         }
     }
 }

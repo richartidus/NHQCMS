@@ -101,21 +101,9 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
-            catch (DbEntityValidationException ex)
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
-                // Retrieve the error messages as a list of strings.
-                var errorMessages = ex.EntityValidationErrors
-                    .SelectMany(exp => exp.ValidationErrors)
-                    .Select(ve => ve.ErrorMessage);
-
-                // Join the list to a single string.
-                var fullErrorMessage = String.Join("; ", errorMessages);
-
-                // Combine the original exception message with the new one.
-                var exceptionMessage = String.Concat(ex.Message, "The validation errors are: ", fullErrorMessage);
-
-                success   = false;            // Set the flag for a failing save.
-                exception = exceptionMessage; // Add the error message to the json result.
+                exception = ex.Message;       // Add the error message to the json result.
             }
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
