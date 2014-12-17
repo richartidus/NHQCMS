@@ -146,8 +146,16 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Update_Section_Header()
         {
-            var json = new JavaScriptSerializer();
+            var json     = new JavaScriptSerializer();
             var expected = "{\"Success\":true,\"Exception\":null}";
+            var updated  = new SectionHeader();
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result     = controller.UpdateListOfSectionHeaders(updated);
+            var actual     = json.Serialize(result);
+
+            Assert.AreEqual(expected, actual);
         }
         #endregion
     }
