@@ -394,7 +394,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new JoinGroupViewModel
                 {
                     Id = group.Id,
-                    Name = group.Name
+                    Name = group.Name,
+                    UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
                 };
 
                 result = View("JoinRequest", viewModel);

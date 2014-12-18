@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models
         /// The role the user has requested in the group.
         /// </summary>
         [Required]
-        [DisplayName("User Type")]
+        [DisplayName("Required User Type")]
         public Account.Roles? UserType { get; set; }
 
         /// <summary>
