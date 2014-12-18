@@ -382,7 +382,6 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var group = _repositoryFacade.GroupRepository.Get(id);
-
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
 
                 if (group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser)))
@@ -402,26 +401,33 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                var error = new ErrorAlertView
-                {
-                    Title = "Group Not Found",
-                    Message = "The requested group could not be found.",
-                    Description = ex.Message
-                };
-                result = error.ErrorViewResult;
+                result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
             }
             catch (GroupAccountExistsException ex)
             {
-                var error = new ErrorAlertView
-                {
-                    Title = "Group Account Exists",
-                    Message = "You already have an account for this group.",
-                    Description = ex.Message
-                };
-                result = error.ErrorViewResult;
+                result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets a view result containing an error with the passed details.
+        /// </summary>
+        /// <param name="title">The title to display on the error view.</param>
+        /// <param name="message">The message to display on the error view.</param>
+        /// <param name="description">The description to display on the error view.</param>
+        /// <returns>ViewResult containing the error page.</returns>
+        private ViewResult GetErrorAlertView(string title, string message, string description)
+        {
+            var error = new ErrorAlertView
+            {
+                Title = title,
+                Message = message,
+                Description = description
+            };
+
+            return error.ErrorViewResult;
         }
 
         /// <summary>
