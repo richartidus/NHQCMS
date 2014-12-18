@@ -164,24 +164,49 @@ namespace Nato.Cms.App.Web.Controllers
         /// Calling this method with a Section Header Id will cause that Section
         /// Header to be deleted.
         /// </summary>
-        /// <param name="Id"></param>
-        /// <returns></returns>
+        /// <param name="Id">The Id of the Section Header that you want to delete.</param>
+        /// <returns>A json result containing whether the action was successful or not.</returns>
         [HttpPost]
         public JsonResult DeleteSectionHeader(Int32 Id)
         {
-            throw new NotImplementedException();
+            var success   = default(Boolean);
+            var exception = default(String);
+
+            try
+            {
+                _repositoryFacade.SectionHeaderRepository.Delete(Id);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                exception = ex.Message;
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
-        /// 
+        /// Calling this method with an Agenda Id will cause that Agenda to be deleted.
         /// </summary>
-        /// <param name="Id"></param>
-        /// <returns></returns>
+        /// <param name="Id">The Id of the Agenda that we want to delete.</param>
+        /// <returns>A json result containing whether the action was successful or not.</returns>
         [HttpPost]
-        public JsonResult DeleteAgendaItems(Int32 Id)
+        public JsonResult DeleteAgendaItem(Int32 Id)
         {
-            throw new NotImplementedException();
-        }
+            var success = default(Boolean);
+            var exception = default(String);
 
+            try
+            {
+                _repositoryFacade.AgendaItemRepository.Delete(Id);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                exception = ex.Message;
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
 	}
 }
