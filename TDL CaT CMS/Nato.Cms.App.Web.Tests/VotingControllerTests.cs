@@ -45,6 +45,8 @@ namespace Nato.Cms.App.Web.Tests
             _dbContext.GroupRepository = RepositoryFacadeMocker.MockGroupSetup().Object;
             _dbContext.AccountRepository = RepositoryFacadeMocker.MockAccountSetup().Object;
             _dbContext.UserRepository = RepositoryFacadeMocker.MockUserSetup().Object;
+            _dbContext.MeetingRepository = RepositoryFacadeMocker.MockMeetingSetup().Object;
+            _dbContext.VotingRepository = RepositoryFacadeMocker.MockVotingPeriodSetup().Object;
             _membershipService = RepositoryFacadeMocker.MockMembershipService().Object;
             _profileService = new Mock<IProfileService>().Object;
 
