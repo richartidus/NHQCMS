@@ -4,7 +4,10 @@ Feature: VotingResults
 
 @VotingResults
 Scenario Outline: Voting Results
-	Given I am at the CMS Homepage
+	Given I am at the Login Screen
+	Then I Should see the <button> Button
+	When I Enter my <username> and <password>
+	Then I should see the Homepage <username>
 	When I click on the TDL CaT Link
 	Then I should see the Management Options
 	When I click on the Voting Periods Link
@@ -15,8 +18,8 @@ Scenario Outline: Voting Results
 	Then I should see the results for that period
 
 	Examples: 
-	| period |
-	| 1      |
-	| 2      |
-	| 3      |
-	| 4      |
+	| period | username     | password | button |
+	| 5      | MaddersonJ01 | B0rw3ll! | Log In |
+	| 2      | MaddersonJ01 | B0rw3ll! | Log In |
+	| 3      | MaddersonJ01 | B0rw3ll! | Log In |
+	| 4      | MaddersonJ01 | B0rw3ll! | Log In |

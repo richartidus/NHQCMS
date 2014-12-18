@@ -7,28 +7,27 @@ namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
     {
         internal static IWebDriver Driver;
         private const string Homepage = "http://localhost:50869";
-        private const string UserName = "MaddersonJ01";
-        private const string PassWord = "B0rw3ll!";
 
         public static void NavigateTo()
         {
             Driver.Navigate().GoToUrl(Homepage);
         }
 
-        public static void LogIn()
+        public static void LogIn(string user, string pass)
         {
             var userName = Driver.FindElement(By.Id("UserName"));
             var passWord = Driver.FindElement(By.Id("Password"));
 
-            userName.SendKeys(UserName);
-            passWord.SendKeys(PassWord);
+            userName.SendKeys(user);
+            passWord.SendKeys(pass);
 
             passWord.Submit();
         }
 
         public static void LogOut()
         {
-            Click("MaddersonJ01");
+            string text = Driver.FindElement(By.Id("logOutMenu")).Text;
+            Click(text);
             Click("Log Out");
         }
 

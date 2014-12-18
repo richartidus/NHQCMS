@@ -62,6 +62,16 @@
     </CodeAnalysisDependentAssemblyPaths>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Features\Login.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Login.feature</DependentUpon>
+    </Compile>
+    <Compile Include="Features\OpenVotingPeriod.feature.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OpenVotingPeriod.feature</DependentUpon>
+    </Compile>
     <Compile Include="StepDefinitions\Events.cs" />
     <Compile Include="Features\VotingResults.feature.cs">
       <DependentUpon>VotingResults.feature</DependentUpon>
@@ -75,11 +85,20 @@
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StepDefinitions\BaseStepDefinitions.cs" />
+    <Compile Include="StepDefinitions\Login.cs" />
     <Compile Include="StepDefinitions\VotingViewIndexSteps.cs" />
     <Compile Include="StepDefinitions\VotingViewResultsSteps.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="Features\Login.feature">
+      <Generator>SpecFlowSingleFileGenerator</Generator>
+      <LastGenOutput>Login.feature.cs</LastGenOutput>
+    </None>
+    <None Include="Features\OpenVotingPeriod.feature">
+      <Generator>SpecFlowSingleFileGenerator</Generator>
+      <LastGenOutput>OpenVotingPeriod.feature.cs</LastGenOutput>
+    </None>
     <None Include="Features\VotingResults.feature">
       <Generator>SpecFlowSingleFileGenerator</Generator>
       <LastGenOutput>VotingResults.feature.cs</LastGenOutput>

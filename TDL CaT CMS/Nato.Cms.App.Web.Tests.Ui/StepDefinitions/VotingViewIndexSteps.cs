@@ -6,17 +6,6 @@ namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
     [Binding]
     public class VotingViewIndexSteps :BaseStepDefinitions
     {
-        [Given(@"I am at the CMS Homepage")]
-        public void GivenIAmAtTheCMSHomepage()
-        {
-            NavigateTo();
-            var title = Driver.Title;
-            Assert.IsTrue(title.Equals("Log In"));
-            LogIn();
-            title = Driver.Title;
-            Assert.IsTrue(title.Equals("Home Page"));
-        }
-
         [When(@"I click on the TDL CaT Link")]
         public void WhenIClickOnTheTDLCaTLink()
         {
