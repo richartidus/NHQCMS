@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var userToNotify in usersToNotify)
             {
                 NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                    userToNotify.CmsUser,Notification.Categories.Action,
+                    userToNotify, Notification.Categories.Action,
                     String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
                         pendingAccount.Group.Name, pendingAccount.User.FirstName, pendingAccount.User.LastName),
                     "User", "Pending");
@@ -469,7 +469,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Position = model.Position,
 
                 Email = model.Email,
-                AdditionalEmail = model.Email,
+                AdditionalEmail = model.AdditionalEmail,
 
                 NsnDsn = model.NsnDsn,
                 Phone = model.Phone,

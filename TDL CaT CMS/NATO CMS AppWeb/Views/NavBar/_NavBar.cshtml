@@ -107,6 +107,7 @@
                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">@User.Identity.Name <span class="caret"></span></a>
                 <ul class="dropdown-menu" role="menu">
                     <li>@Html.ActionLink("My Notifications", "Index", "Notification")</li>
+                    <li>@Html.ActionLink("My Account", "Details", "User", new { id = Model.CurrentUserId }, null)</li>
                     <li class="divider"></li>
                     @using (Html.BeginForm("LogOut", "User", FormMethod.Post, new { id = "logOutForm" }))
                     {

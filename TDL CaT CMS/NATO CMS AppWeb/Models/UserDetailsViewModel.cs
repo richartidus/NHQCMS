@@ -157,6 +157,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The group accounts this user has.
         /// </summary>
-        public List<Account> GroupAccounts { get; set; }
+        public IEnumerable<AccountViewModel> GroupAccounts { get; set; }
     }
 }

@@ -153,6 +153,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
+    <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
@@ -167,6 +168,7 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\GenerateDocumentViewModel.cs" />
     <Compile Include="Models\ParticipantsViewModel.cs" />
@@ -540,6 +542,9 @@
     <Content Include="Views\DocumentGeneration\DocumentTypeChooser.cshtml" />
     <Content Include="Views\RequestAccess\Index.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
+    <Content Include="Views\User\_AccountCard.cshtml" />
+    <Content Include="Views\User\_DetailsEdit.cshtml" />
+    <Content Include="Views\User\_DetailsDisplay.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
