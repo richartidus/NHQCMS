@@ -307,14 +307,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult result;
 
-            var user = m_repositoryFacade.UserRepository.Get(id);
+            try
+            {
+                var user = m_repositoryFacade.UserRepository.Get(id);
 
-            if (user == null)
-            {
-                result = HttpNotFound();
-            }
-            else
-            {
                 var viewModel = new UserViewModel
                 {
                     AdditionalAddressInfo = user.AdditionalAddressInfo,
@@ -339,7 +335,9 @@ namespace Nato.Cms.App.Web.Controllers
                     Street = user.Street,
                     SubStatus = user.SubStatus,
                     TitleId = user.NatoRankTitle.Id,
-                    ZipCode = user.ZipCode
+                    ZipCode = user.ZipCode,
+                    RankTitle = user.NatoRankTitle.Name,
+                    Nationality = user.Nationality.Name
                 };
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
 
@@ -350,6 +348,17 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 result = View("Details", viewModel);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "User not found",
+                    Message = "The requested user could not be found.",
+                    Description = ex.Message
+                };
+
+                result = error.ErrorViewResult;
             }
 
             return result;

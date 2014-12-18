@@ -48,6 +48,17 @@ namespace Nato.Cms.App.Web.Models
         public int RankTitleId { get; set; }
 
         /// <summary>
+        /// The rank/title of the user as a string. Used for views.
+        /// </summary>
+        [DisplayName("Rank / Title")]
+        public string RankTitle { get; set; }
+
+        /// <summary>
+        /// The nationality of the user as a string. Used for views.
+        /// </summary>
+        public string Nationality { get; set; }
+
+        /// <summary>
         /// The last name of the user.
         /// </summary>
         [Required]
