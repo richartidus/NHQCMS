@@ -208,6 +208,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
 
             mockMeeting.Setup(m=>m.Get(false)).Returns(meetings);
             mockMeeting.Setup(m => m.Get(1)).Returns(meetings[1]);
+            mockMeeting.Setup(m => m.Get(2)).Returns(meetings[2]);
             mockMeeting.Setup(r => r.Get(group)).Returns(meetings);
 
             return mockMeeting;
@@ -275,17 +276,19 @@ namespace Nato.Cms.App.Web.Tests.Mocks
 
         public static Mock<IVotingPeriodRepository> MockVotingPeriodSetup()
         {
-            Meeting meeting = MockMeetingSetup().Object.Get(1);
+            Meeting meeting1 = MockMeetingSetup().Object.Get(1);
+            Meeting meeting2 = MockMeetingSetup().Object.Get(1);
             List<VotingPeriod> periods = new List<VotingPeriod>
             {
-                new VotingPeriod(DateTime.UtcNow, DateTime.UtcNow.AddDays(5), 1, 1) {Meeting = meeting},
-                new VotingPeriod(DateTime.UtcNow.AddDays(5), DateTime.UtcNow.AddDays(10), 1, 2) {Meeting = meeting},
-                new VotingPeriod(DateTime.UtcNow.AddDays(10), DateTime.UtcNow.AddDays(15), 1, 3) {Meeting = meeting}
+                new VotingPeriod(DateTime.UtcNow, DateTime.UtcNow.AddDays(5), 1, 1) {Meeting = meeting1},
+                new VotingPeriod(DateTime.UtcNow.AddDays(5), DateTime.UtcNow.AddDays(10), 1, 2) {Meeting = meeting2},
+                new VotingPeriod(DateTime.UtcNow.AddDays(10), DateTime.UtcNow.AddDays(15), 1, 3) {Meeting = meeting2}
             };
 
             var mockVotingPeriodRepo = new Mock<IVotingPeriodRepository>();
             mockVotingPeriodRepo.Setup(v => v.Get(false)).Returns(periods);
             mockVotingPeriodRepo.Setup(v => v.Get(1)).Returns(periods[1]);
+            mockVotingPeriodRepo.Setup(v => v.Get(2)).Returns(periods[2]);
             return mockVotingPeriodRepo;
         }
     }

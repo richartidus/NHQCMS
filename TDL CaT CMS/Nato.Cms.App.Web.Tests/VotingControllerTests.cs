@@ -1,3 +1,4 @@
+using System;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
@@ -5,6 +6,7 @@ using System.Web.Routing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
@@ -105,10 +107,23 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EditPeriodGetTest()
         {
-            var view = _controller.EditPeriod(1,1) as ViewResult;
-
+            var view = _controller.EditPeriod(2,1) as ViewResult;
+            var endDate = DateTime.UtcNow.AddMonths(2);
             Assert.IsNotNull(view);
             Assert.AreEqual("EditPeriod",view.ViewName);
+
+            var model = new VotingPeriodViewModel
+            {
+                EndDate = endDate,
+                Id = 2,
+                MeetingId = 2,
+                StartDate = DateTime.UtcNow
+            };
+
+            view = _controller.EditPeriod(model) as ViewResult;
+
+            Assert.IsNotNull(view);
+            Assert.AreEqual("EditPeriod", view.ViewName);
         }
 
     }
