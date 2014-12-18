@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
@@ -13,6 +14,16 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Exception thrown when the user already has an account in a group.
+    /// </summary>
+    [Serializable]
+    public class GroupAccountExistsException : Exception
+    {
+        public GroupAccountExistsException() { }
+        public GroupAccountExistsException(string message) : base(message) { }
+    }
+
     /// <summary>
     /// Controller for the group entity
     /// </summary>
@@ -343,7 +354,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing all groups the user can join.</returns>
         [HttpGet]
-        public ActionResult Join()
+        public ActionResult JoinList()
         {
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce,
                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
@@ -359,14 +370,58 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Shows a 
+        /// Shows the join form for the passed group.
         /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
+        /// <param name="id">The database ID of the group the user is requesting to join.</param>
+        /// <returns>View containing form to request access to a group.</returns>
         [HttpGet]
-        public ActionResult Join(int groupId)
+        public ActionResult Join(int id)
         {
-            return View("JoinRequest");
+            var result = default(ActionResult);
+
+            try
+            {
+                var group = _repositoryFacade.GroupRepository.Get(id);
+
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+                if (group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser)))
+                {
+                    throw new GroupAccountExistsException(String.Format(
+                        "Group {0} already contains an account for user {1}.",
+                        group.Name, currentUser.MembershipUser.UserName));
+                }
+
+                var viewModel = new JoinGroupViewModel
+                {
+                    Id = group.Id,
+                    Name = group.Name
+                };
+
+                result = View("JoinRequest", viewModel);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Group Not Found",
+                    Message = "The requested group could not be found.",
+                    Description = ex.Message
+                };
+                result = error.ErrorViewResult;
+            }
+            catch (GroupAccountExistsException ex)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Group Account Exists",
+                    Message = "You already have an account for this group.",
+                    Description = ex.Message
+                };
+                result = error.ErrorViewResult;
+            }
+
+            return result;
         }
 
         /// <summary>

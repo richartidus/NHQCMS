@@ -23,7 +23,7 @@
                             <li>@Html.ActionLink(group.Name, "Manage", "Group", new { id = group.Id }, null)</li>
                         }
                         <li class="divider"></li>
-                        <li>@Html.ActionLink("Join Group", "Join", "Group")</li>
+                        <li>@Html.ActionLink("Join Group", "JoinList", "Group")</li>
                     </ul>
                 </li>
                 @if (Model.CurrentUserIsSuperUser)
