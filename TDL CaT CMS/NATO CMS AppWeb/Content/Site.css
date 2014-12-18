@@ -153,7 +153,7 @@ input[type="checkbox"].input-validation-error {
 }
 
 #results table {
-    height: 700px;
+    height: 687px;
     margin-left: -90px;
     width: 1589px;
     max-width: 1589px;
@@ -165,7 +165,7 @@ input[type="checkbox"].input-validation-error {
 
 #results>table>tbody {
     margin-top: 57px;
-    max-height: 638px;
+    max-height: 630px;
     overflow: scroll;
     position: fixed;
 }
