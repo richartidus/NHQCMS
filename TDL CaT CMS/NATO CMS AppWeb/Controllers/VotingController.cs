@@ -335,9 +335,14 @@ namespace Nato.Cms.App.Web.Controllers
             VotingPeriod period = _repositoryFacade.VotingRepository.Get(periodId);
 
             if (period.Active)
+            {
                 period.CloseVotingPeriod();
-            else 
+            }
+            else if(period.PeriodEnd>DateTime.UtcNow)
+            {
                 period.ActivatePeriod();
+            }
+
             _repositoryFacade.VotingRepository.Save(period);
 
             var result = docs ? DocumentsByVotingPeriodByMeeting(period.MeetingId) : VotingPeriodByMeeting(period.MeetingId);
