@@ -4,6 +4,7 @@
 @if (Model.Any())
 {
     <table class="table table-bordered text-center">
+        <thead>
         <tr>
             <th>@Html.DisplayNameFor(m => m.DlcpNumber)</th>
             <th>@Html.DisplayNameFor(m => m.SectionName)</th>
@@ -13,28 +14,31 @@
                 <th>@nation.Value</th>
             }
         </tr>
-        @{
-            if (Model.First().DlcpNumber != null)
-            {
-                foreach (VoteResultsViewModel model in Model)
+        </thead>
+        <tbody>
+            @{
+                if (Model.First().DlcpNumber != null)
                 {
-                    <tr>
-                        <td>@Html.DisplayFor(m => model.DlcpNumber)</td>
-                        <td>@Html.DisplayFor(m => model.SectionName)</td>
-                        @foreach (KeyValuePair<int, string> nation in model.Nations)
-                        {
-                            if (model.Votes.ContainsKey(nation.Key))
+                    foreach (VoteResultsViewModel model in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(m => model.DlcpNumber)</td>
+                            <td>@Html.DisplayFor(m => model.SectionName)</td>
+                            @foreach (KeyValuePair<int, string> nation in model.Nations)
                             {
-                                <td>@Html.DisplayFor(m => model.Votes[nation.Key].Name)</td>
+                                if (model.Votes.ContainsKey(nation.Key))
+                                {
+                                    <td>@Html.DisplayFor(m => model.Votes[nation.Key].Name)</td>
+                                }
+                                else
+                                {
+                                    <td>-</td>
+                                }
                             }
-                            else
-                            {
-                                <td>-</td>
-                            }
-                        }
-                    </tr>
+                        </tr>
+                    }
                 }
             }
-        }
+        </tbody>
     </table>
 }

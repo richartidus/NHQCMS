@@ -151,3 +151,40 @@ input[type="checkbox"].input-validation-error {
     margin-top: 5px;
     width: 10px;
 }
+
+#results table {
+    height: 700px;
+    margin-left: -90px;
+    width: 1589px;
+    max-width: 1589px;
+}
+
+#results thead, #results tbody {
+    float: left;
+}
+
+#results>table>tbody {
+    margin-top: 57px;
+    max-height: 638px;
+    overflow: scroll;
+    position: fixed;
+}
+
+#results td, #results th {
+    float: left;
+    height: 110px;
+    width: 49px;
+    word-wrap: break-word;
+}
+
+#results th {
+    height: 58px;
+}
+
+#results td:nth-child(2),#results th:nth-child(2) {
+    width: 76px;
+}
+
+#results td:first-child,#results th:first-child {
+    width: 90px;
+}
