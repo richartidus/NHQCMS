@@ -272,5 +272,20 @@ namespace Nato.Cms.App.Web.Tests.Mocks
 
             return mockMembershipService;
         }
+
+        public static Mock<IVotingPeriodRepository> MockVotingPeriodSetup()
+        {
+            List<VotingPeriod> periods = new List<VotingPeriod>
+            {
+                new VotingPeriod(DateTime.UtcNow,DateTime.UtcNow.AddDays(5),1,1),
+                new VotingPeriod(DateTime.UtcNow.AddDays(5),DateTime.UtcNow.AddDays(10),1,2),
+                new VotingPeriod(DateTime.UtcNow.AddDays(10),DateTime.UtcNow.AddDays(15),1,3)
+            };
+
+            var mockVotingPeriodRepo = new Mock<IVotingPeriodRepository>();
+            mockVotingPeriodRepo.Setup(v => v.Get(false)).Returns(periods);
+
+            return mockVotingPeriodRepo;
+        }
     }
 }

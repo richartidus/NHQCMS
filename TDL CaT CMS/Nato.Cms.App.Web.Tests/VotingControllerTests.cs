@@ -81,5 +81,33 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsNotNull(view);
             Assert.AreEqual("VotingPeriodDocumentsIndex",view.ViewName);
         }
+
+        [TestMethod]
+        public void VotingResultsTest()
+        {
+            var view = _controller.VotingResults(1) as ViewResult;
+
+            Assert.IsNotNull(view);
+            Assert.AreEqual("VotingResults",view.ViewName);
+        }
+
+        [TestMethod]
+        public void NewVotingPeriodGetTest()
+        {
+            var view = _controller.NewVotingPeriod(1) as ViewResult;
+
+            Assert.IsNotNull(view);
+            Assert.AreEqual("NewVotingPeriod",view.ViewName);
+        }
+
+        [TestMethod]
+        public void EditPeriodGetTest()
+        {
+            var view = _controller.EditPeriod(1,1) as ViewResult;
+
+            Assert.IsNotNull(view);
+            Assert.AreEqual("EditPeriod",view.ViewName);
+        }
+
     }
 }
