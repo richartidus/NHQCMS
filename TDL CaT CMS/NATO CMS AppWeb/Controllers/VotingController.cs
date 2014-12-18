@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
@@ -415,8 +416,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             List<VoteResultsViewModel> model=new List<VoteResultsViewModel>();
             List<int> docs = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(periodId)).Select(dv => dv.Id).ToList();
-
-            docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, periodId)));
+            Dictionary<int, string> nations = _repositoryFacade.NationRepository.Get().Where(n => n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
+            Dictionary<int, string> fileTypes = _repositoryFacade.FileTypeRepository.Get().ToDictionary(k => k.Id, v => v.FileExtension);
+            docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, periodId,nations,fileTypes)));
 
             return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
         }
@@ -540,19 +542,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="doc"></param>
         /// <param name="period"></param>
+        /// <param name="nations"></param>
+        /// <param name="fileTypes"></param>
         /// <returns></returns>
-        private VoteResultsViewModel ConvertToVoteResultsViewModel(int doc, int period)
+        private VoteResultsViewModel ConvertToVoteResultsViewModel(int doc, int period,Dictionary<int,string> nations,IReadOnlyDictionary<int, string> fileTypes)
         {
             VoteResultsViewModel result = new VoteResultsViewModel();
 
             var docDetails = _repositoryFacade.DocumentVotingLinkRepository.Get().Select(dv => new {dv.DocumentId, dv.Document.Name,dv.Document.CurrentFileTypeId,dv.Id})
                 .First(dv=>dv.Id.Equals(doc));
             int meetingId = _repositoryFacade.VotingRepository.Get(period).MeetingId;
-            string extension = !docDetails.CurrentFileTypeId.Equals(0) ? _repositoryFacade.FileTypeRepository.Get(docDetails.CurrentFileTypeId).FileExtension : string.Empty;
+            string extension = !docDetails.CurrentFileTypeId.Equals(0) ? fileTypes[docDetails.CurrentFileTypeId] : string.Empty;
 
             result.DlcpNumber = docDetails.Name.Replace(extension,string.Empty);
             result.DocId = docDetails.DocumentId;
-            result.Nations = _repositoryFacade.NationRepository.Get().Where(n=>n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
+            result.Nations = nations;
             result.Votes = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.DocumentVotingId.Equals(doc)).ToDictionary(k => k.NationId, v => v.Movement);
             result.SectionName = _repositoryFacade.MovementHistoryRepository.Get().Last(m => m.ChangeProp.DocFileId.Equals(docDetails.DocumentId) && m.MeetingId <= meetingId).Movemnt.Name;
 
