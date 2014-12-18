@@ -11,7 +11,7 @@
 // ------------------------------------------------------------------------------
 #region Designer generated code
 #pragma warning disable
-namespace Nato.Cms.App.Web.Tests.SeleniumTests.Features
+namespace Nato.Cms.App.Web.Tests.Ui.Features
 {
     using TechTalk.SpecFlow;
     
@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Tests.SeleniumTests.Features
         public static void FeatureSetup(Microsoft.VisualStudio.TestTools.UnitTesting.TestContext testContext)
         {
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
-            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "VotingResults", "As a user\nI want to be able to view the Results of Voting Periods", ProgrammingLanguage.CSharp, ((string[])(null)));
+            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "VotingResults", "As a user\r\nI want to be able to view the Results of Voting Periods", ProgrammingLanguage.CSharp, ((string[])(null)));
             testRunner.OnFeatureStart(featureInfo);
         }
         
@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Tests.SeleniumTests.Features
             if (((TechTalk.SpecFlow.FeatureContext.Current != null) 
                         && (TechTalk.SpecFlow.FeatureContext.Current.FeatureInfo.Title != "VotingResults")))
             {
-                Nato.Cms.App.Web.Tests.SeleniumTests.Features.VotingResultsFeature.FeatureSetup(null);
+                Nato.Cms.App.Web.Tests.Ui.Features.VotingResultsFeature.FeatureSetup(null);
             }
         }
         

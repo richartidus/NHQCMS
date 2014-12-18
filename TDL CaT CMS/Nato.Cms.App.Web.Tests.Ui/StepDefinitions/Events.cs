@@ -1,10 +1,9 @@
 using System;
 using System.Threading;
-using Nato.Cms.App.Web.Tests.SeleniumTests.StepDefinitions;
 using OpenQA.Selenium.Firefox;
 using TechTalk.SpecFlow;
 
-namespace Nato.Cms.App.Web.Tests.SeleniumTests
+namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
 {
     [Binding]
     public class Events :BaseStepDefinitions

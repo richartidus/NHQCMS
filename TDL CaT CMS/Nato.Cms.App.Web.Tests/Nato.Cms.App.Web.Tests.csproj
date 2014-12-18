@@ -74,15 +74,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
     </Reference>
-    <Reference Include="TechTalk.SpecFlow">
-      <HintPath>..\packages\SpecFlow.1.9.0\lib\net35\TechTalk.SpecFlow.dll</HintPath>
-    </Reference>
-    <Reference Include="WebDriver">
-      <HintPath>..\packages\Selenium.WebDriver.2.44.0\lib\net40\WebDriver.dll</HintPath>
-    </Reference>
-    <Reference Include="WebDriver.Support">
-      <HintPath>..\packages\Selenium.Support.2.44.0\lib\net40\WebDriver.Support.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <Choose>
     <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
@@ -111,20 +102,6 @@
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
     <Compile Include="Mocks\RepositoryFacadeMocker.cs" />
-    <Compile Include="SeleniumTests\Events.cs" />
-    <Compile Include="SeleniumTests\Features\VotingResults.feature.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>VotingResults.feature</DependentUpon>
-    </Compile>
-    <Compile Include="SeleniumTests\StepDefinitions\BaseStepDefinitions.cs" />
-    <Compile Include="SeleniumTests\Features\VotingViewIndex.feature.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>VotingViewIndex.feature</DependentUpon>
-    </Compile>
-    <Compile Include="SeleniumTests\StepDefinitions\VotingViewIndexSteps.cs" />
-    <Compile Include="SeleniumTests\StepDefinitions\VotingViewResultsSteps.cs" />
     <Compile Include="SystemUser_Tests.cs" />
     <Compile Include="VotingControllerTests.cs" />
   </ItemGroup>
@@ -147,16 +124,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="packages.config" />
-    <None Include="SeleniumTests\Features\VotingResults.feature">
-      <Generator>SpecFlowSingleFileGenerator</Generator>
-      <LastGenOutput>VotingResults.feature.cs</LastGenOutput>
-    </None>
-    <None Include="SeleniumTests\Features\VotingViewIndex.feature">
-      <Generator>SpecFlowSingleFileGenerator</Generator>
-      <LastGenOutput>VotingViewIndex.feature.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <ItemGroup />
   <Choose>

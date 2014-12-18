@@ -11,7 +11,7 @@
 // ------------------------------------------------------------------------------
 #region Designer generated code
 #pragma warning disable
-namespace Nato.Cms.App.Web.Tests.SeleniumTests.Features
+namespace Nato.Cms.App.Web.Tests.Ui.Features
 {
     using TechTalk.SpecFlow;
     
@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Tests.SeleniumTests.Features
             if (((TechTalk.SpecFlow.FeatureContext.Current != null) 
                         && (TechTalk.SpecFlow.FeatureContext.Current.FeatureInfo.Title != "VotingViewIndex")))
             {
-                Nato.Cms.App.Web.Tests.SeleniumTests.Features.VotingViewIndexFeature.FeatureSetup(null);
+                Nato.Cms.App.Web.Tests.Ui.Features.VotingViewIndexFeature.FeatureSetup(null);
             }
         }
         

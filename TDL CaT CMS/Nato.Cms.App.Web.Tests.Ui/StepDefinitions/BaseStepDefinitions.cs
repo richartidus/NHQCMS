@@ -1,7 +1,7 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
-namespace Nato.Cms.App.Web.Tests.SeleniumTests.StepDefinitions
+namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
 {
     public class BaseStepDefinitions
     {

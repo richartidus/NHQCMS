@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using TechTalk.SpecFlow;
 
-namespace Nato.Cms.App.Web.Tests.SeleniumTests.StepDefinitions
+namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
 {
     [Binding]
     public class VotingViewResultsSteps : BaseStepDefinitions
