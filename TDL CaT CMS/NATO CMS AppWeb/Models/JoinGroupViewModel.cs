@@ -1,8 +1,11 @@
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -16,5 +19,17 @@ namespace Nato.Cms.App.Web.Models
         /// The users status in the group. Null for no account in group.
         /// </summary>
         public Account.AccountStatus? UserStatusInGroup { get; set; }
+
+        /// <summary>
+        /// The role the user has requested in the group.
+        /// </summary>
+        [Required]
+        [DisplayName("User Type")]
+        public Account.Roles? UserType { get; set; }
+
+        /// <summary>
+        /// List of user types that the user can request to be in the group.
+        /// </summary>
+        public SelectList UserTypes { get; set; }
     }
 }

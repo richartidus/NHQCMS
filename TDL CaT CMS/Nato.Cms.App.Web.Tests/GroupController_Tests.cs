@@ -39,12 +39,19 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void GetJoinView_Test()
         {
+            var testGroupId = 1;
+
             var controller = GetGroupController();
 
-            var result = controller.Join(1) as ViewResult;
+            var result = controller.Join(testGroupId) as ViewResult;
 
             Assert.AreEqual("JoinRequest", result.ViewName);
             Assert.IsInstanceOfType(result.Model, typeof(JoinGroupViewModel));
+
+            var model = result.Model as JoinGroupViewModel;
+            Assert.AreEqual(testGroupId, model.Id);
+            Assert.IsNotNull(model.Name);
+            Assert.IsNotNull(model.UserTypes);
         }
 
         /// <summary>
@@ -121,83 +128,6 @@ namespace Nato.Cms.App.Web.Tests
             return controller;
         }
 
-        private NatoRankTitle GetMockNatoRankTitle()
-        {
-            var mockNatoRankTitle = new NatoRankTitle("Mr", 1)
-            {
-                RankOrTitle = NatoRankTitle.RankTitle.Title
-            };
-
-            return mockNatoRankTitle;
-        }
-
-        private Community GetMockCommunity()
-        {
-            var mockCommunity = new Community("NATO Full", 1);
-            
-            return mockCommunity;
-        }
-
-        private Nation GetMockNation()
-        {
-            var mockNation = new Nation("United Kingdom", 1)
-            {
-                Abbreviation = "GBR",
-                ShortAbbreviation = "UK",
-                Community = GetMockCommunity()
-            };
-
-            return mockNation;
-        }
-
-        private User GetMockUser()
-        {
-            var mockUser = new User(1)
-            {
-                LastName = "Smith",
-                FirstName = "John",
-                NatoRankTitle = GetMockNatoRankTitle(),
-                Nationality = GetMockNation(),
-                Status = User.Statuses.Industry,
-                Email = "john@smith.com",
-                AspNetMembershipId = new Guid("12341234-1234-1234-1234-123412341234"),
-                HouseNo = "1A",
-                Street = "Main Street",
-                City = "Johnsville",
-                State = "Johnshire",
-                ZipCode = "AB12 3CD",
-                Country = GetMockNation()
-            };
-
-            return mockUser;
-        }
-
-        private Account GetMockAccount()
-        {
-            var mockAccount = new Account(1)
-            {
-                User = GetMockUser(),
-                ApprovedByHoD = true,
-                ApprovedByManager = true
-            };
-
-            var mockGroup = GetMockGroup();
-            mockGroup.Accounts.Add(mockAccount);
-            mockAccount.Group = mockGroup;
-
-            return mockAccount;
-        }
-
-        private Group GetMockGroup()
-        {
-            var mockGroup = new Group(1, "TDL CaT")
-            {
-                Accounts = new List<Account>()
-            };
-
-            return mockGroup;
-        }
-
         /// <summary>
         /// Gets a group controller using mocked repositories/services.
         /// </summary>
@@ -222,16 +152,131 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Gets a mock membership service with a mock user.
+        /// GUID to use for the mock users.
         /// </summary>
-        /// <returns></returns>
-        private Mock<IMembershipService> GetMockMembershipService()
+        private const string MOCK_USER_GUID = "12341234-1234-1234-1234-123412341234";
+
+        /// <summary>
+        /// Gets a mock NATO rank or title.
+        /// </summary>
+        /// <returns>Mock title for Mr.</returns>
+        private NatoRankTitle GetMockNatoRankTitle()
+        {
+            var mockNatoRankTitle = new NatoRankTitle("Mr", 1)
+            {
+                RankOrTitle = NatoRankTitle.RankTitle.Title
+            };
+
+            return mockNatoRankTitle;
+        }
+
+        /// <summary>
+        /// Gets a mock community.
+        /// </summary>
+        /// <returns>Mock community for NATO Full.</returns>
+        private Community GetMockCommunity()
+        {
+            var mockCommunity = new Community("NATO Full", 1);
+            
+            return mockCommunity;
+        }
+
+        /// <summary>
+        /// Gets a mock nation.
+        /// </summary>
+        /// <returns>Mock nation for the United Kingdom.</returns>
+        private Nation GetMockNation()
+        {
+            var mockNation = new Nation("United Kingdom", 1)
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "UK",
+                Community = GetMockCommunity()
+            };
+
+            return mockNation;
+        }
+
+        /// <summary>
+        /// Gets a mock user.
+        /// </summary>
+        /// <returns>Mock user with same ASP GUID as the mock membership user.</returns>
+        private User GetMockUser()
+        {
+            var mockUser = new User(1)
+            {
+                LastName = "Smith",
+                FirstName = "John",
+                NatoRankTitle = GetMockNatoRankTitle(),
+                Nationality = GetMockNation(),
+                Status = User.Statuses.Industry,
+                Email = "john@smith.com",
+                AspNetMembershipId = new Guid(MOCK_USER_GUID),
+                HouseNo = "1A",
+                Street = "Main Street",
+                City = "Johnsville",
+                State = "Johnshire",
+                ZipCode = "AB12 3CD",
+                Country = GetMockNation()
+            };
+
+            return mockUser;
+        }
+
+        /// <summary>
+        /// Gets a mock account.
+        /// </summary>
+        /// <returns>Mock account for a mock user.</returns>
+        private Account GetMockAccount()
+        {
+            var mockAccount = new Account(1)
+            {
+                User = GetMockUser(),
+                ApprovedByHoD = true,
+                ApprovedByManager = true
+            };
+
+            var mockGroup = GetMockGroup();
+            mockGroup.Accounts.Add(mockAccount);
+            mockAccount.Group = mockGroup;
+
+            return mockAccount;
+        }
+
+        /// <summary>
+        /// Gets a mock group.
+        /// </summary>
+        /// <returns>Mocked group for TDL CaT.</returns>
+        private Group GetMockGroup()
+        {
+            var mockGroup = new Group(1, "TDL CaT")
+            {
+                Accounts = new List<Account>()
+            };
+
+            return mockGroup;
+        }
+
+        /// <summary>
+        /// Gets a mocked membership user.
+        /// </summary>
+        /// <returns>Mock membership user.</returns>
+        private MembershipUser GetMockMembershipUser()
         {
             var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
-            mockMembershipUser.Setup(user => user.ProviderUserKey).Returns("12341234-1234-1234-1234-123412341234");
+            mockMembershipUser.Setup(user => user.ProviderUserKey).Returns(MOCK_USER_GUID);
 
+            return mockMembershipUser.Object;
+        }
+
+        /// <summary>
+        /// Gets a mock membership service with a mock user.
+        /// </summary>
+        /// <returns>Gets a mock membership service with a mock current user in it.</returns>
+        private Mock<IMembershipService> GetMockMembershipService()
+        {
             var mockMembershipService = new Mock<IMembershipService>();
-            mockMembershipService.Setup(membership => membership.GetUser()).Returns(mockMembershipUser.Object);
+            mockMembershipService.Setup(membership => membership.GetUser()).Returns(GetMockMembershipUser());
 
             return mockMembershipService;
         }

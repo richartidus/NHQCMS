@@ -7,5 +7,10 @@
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-
+    @using (Html.BeginForm())
+    {
+        @Html.LabelFor(model => model.UserType)
+        @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.UserType)
+    }
 </div>
