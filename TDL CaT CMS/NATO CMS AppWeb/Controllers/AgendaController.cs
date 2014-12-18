@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// When we want to save a new Section Header in the database, we pass the Section Header object 
-        /// into this method call. Use this method to both save a new section header and update an existing element.
+        /// into this method call.
         /// </summary>
         /// <param name="newSectionHeader">The new Section Header we want to save in the database.</param>
         /// <returns>
@@ -129,6 +129,58 @@ namespace Nato.Cms.App.Web.Controllers
 
             returnable.JsonRequestBehavior = JsonRequestBehavior.AllowGet;
             return returnable;
+        }
+
+        /// <summary>
+        /// When we want to save a new Agenda Item within the database, we pass the correct values in the Agenda Item
+        /// object and then attempt to save it within the database.
+        /// </summary>
+        /// <param name="agendaItem">The new Agenda Item that we want to save in the database.</param>
+        /// <returns>
+        /// In a Json representation:
+        /// Success = true if the new Agenda Item was saved without incident in the database (else false).
+        /// Excepton = null if Success = true. Else, the exception message and validation message.
+        /// </returns>
+        [HttpPost]
+        public JsonResult SaveAgendaItem(AgendaItem newAgendaItem)
+        {
+            var success   = default(Boolean);
+            var exception = default(String);
+
+            try
+            {
+                _repositoryFacade.AgendaItemRepository.Save(newAgendaItem);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                exception = ex.Message; // We don't need to set success to false as this is defaulted to false.
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Calling this method with a Section Header Id will cause that Section
+        /// Header to be deleted.
+        /// </summary>
+        /// <param name="Id"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult DeleteSectionHeader(Int32 Id)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Id"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult DeleteAgendaItems(Int32 Id)
+        {
+            throw new NotImplementedException();
         }
 
 	}

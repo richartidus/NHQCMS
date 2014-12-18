@@ -200,5 +200,100 @@ namespace Nato.Cms.App.Web.Tests
             }
         }
         #endregion
+
+        #region Saving An Agenda Item
+        /// <summary>
+        /// Check that we are returned the Json "yep! everything is okay!" response (true)
+        /// as we mock the storage procedure with valid data.
+        /// </summary>
+        [TestMethod]
+        public void Save_New_Agenda_Item()
+        {
+            var json     = new JavaScriptSerializer();
+            var expected = "{\"Success\":true,\"Exception\":null}";
+
+            var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
+            var controller    = new AgendaController(mockFacade);
+            var newAgendaItem = new AgendaItem();
+
+            var result = controller.SaveAgendaItem(newAgendaItem).Data;
+            var actual = json.Serialize(result);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// Tests that we are catching exceptions on Saving, and that we fail gracefully.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Invalid_Agenda_Item_Throws_Exception()
+        {
+            var newAgendaItem = new AgendaItem();
+            var mockContext   = new Mock<IAgendaItemRepository>();
+            var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
+
+            mockContext.Setup(context => context.Save(newAgendaItem))
+                .Throws<Exception>();
+            // Now pass our new mockd up and setup repository to the facade.
+            mockFacade.AgendaItemRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                controller.SaveAgendaItem(newAgendaItem);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observed.
+                // Why are we catching exception? Well, whilst the DbEntityValidationException
+                // inherits from System.Exception, I was getting an "does not inherit from System.Exception" error.
+            }
+
+        }
+
+        /// <summary>
+        /// Even though we throw an exception on save failure, we want to make sure the 
+        /// error is reflected in the json message that is returned.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Invalid_Agenda_Returns_Correct_Json()
+        {
+            var json             = new JavaScriptSerializer();
+            var newAgendaItem    = new AgendaItem();
+            var mockContext      = new Mock<IAgendaItemRepository>();
+            var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
+            var expected         = "{\"Success\":false,\"Exception\":\"Test Exception Message\"}";
+            var result           = default(JsonResult);
+
+            mockContext.Setup(context => context.Save(newAgendaItem))
+                .Throws(new Exception("Test Exception Message"));
+            mockFacade.AgendaItemRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                result = controller.SaveAgendaItem(newAgendaItem);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observerd.
+            }
+            finally // Just make sure that we are getting the correct json back.
+            {
+                var actual = json.Serialize(result.Data);
+                Assert.AreEqual(expected, actual);
+            }
+        }
+        #endregion
+
+        #region Deleting A Section Header
+
+        #endregion
+
+        #region Deleting An Agenda Item
+
+        #endregion
     }
 }
