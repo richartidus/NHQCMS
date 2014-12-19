@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
         /// </returns>
         [HttpPost]
-        public JsonResult SaveSectionHeader(SectionHeaderViewModel saveSectionHeader)
+        public JsonResult SaveSectionHeader(AgendaViewModel saveSectionHeader)
         {
             var success = default(Boolean);
             var exception = default(String);
@@ -91,9 +91,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 newSectionHeader = new SectionHeader
                 {
-                    Name = saveSectionHeader.Name,
-                    Position = saveSectionHeader.Position,
-                    Use_Next_Agenda = saveSectionHeader.Next_Agenda
+                    Name = saveSectionHeader.Section_Header_Name,
+                    Position = saveSectionHeader.Section_Header_Position,
+                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda
                 };
                 _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.

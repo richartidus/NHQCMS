@@ -36,10 +36,10 @@ namespace Nato.Cms.Models.Domain
             set
             {
                 if (value == null)         // Make sure that we are actually being passed a value.
-                    throw new ArgumentNullException("Section Header");
+                    throw new ArgumentNullException("Section Header Null");
 
                 if (String.IsNullOrWhiteSpace(value)) // Check If the string is being accessed without first being set.
-                    throw new ArgumentException("Section Header");
+                    throw new ArgumentException("Section Header Blank");
 
                 value = value.Trim();      // Get rid of the white space from the start and end of the input data.
 

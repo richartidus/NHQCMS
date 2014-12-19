@@ -129,7 +129,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var json              = new JavaScriptSerializer();
             var expected          = "{\"Success\":true,\"Exception\":null}";
-            var newSectionHeader  = new SectionHeader();
+            var newSectionHeader = new AgendaViewModel { Section_Header_Name = "Example Name" };
 
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
@@ -146,6 +146,7 @@ namespace Nato.Cms.App.Web.Tests
         public void Saving_New_Invalid_Section_Throws_Exception()
         {
             var newSectionHeader = new SectionHeader();
+            var viewModel        = new AgendaViewModel();
             var mockContext      = new Mock<ISectionHeaderRepository>();
             var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
 
@@ -157,7 +158,7 @@ namespace Nato.Cms.App.Web.Tests
 
             try
             {
-                controller.SaveSectionHeader(newSectionHeader);
+                controller.SaveSectionHeader(viewModel);
                 Assert.Fail();
             }
             catch (Exception)
@@ -174,23 +175,58 @@ namespace Nato.Cms.App.Web.Tests
         /// error is reflected in the json message that is returned.
         /// </summary>
         [TestMethod]
-        public void Saving_New_Invalid_Section_Returns_Correct_Json()
+        public void Saving_New_Null_Section_Returns_Correct_Json()
         {
             var newSectionHeader = new SectionHeader();
             var mockContext      = new Mock<ISectionHeaderRepository>();
             var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
-            var expected         = "{\"Success\":false,\"Exception\":\"Test Exception Message\"}";
+            var viewModel        = new AgendaViewModel { };
+            var expected         = "{\"Success\":false,\"Exception\":\"Value cannot be null.\\r\\nParameter name: Section Header Null\"}";
             var result           = default(JsonResult);
             var json             = new JavaScriptSerializer();
 
-            mockContext.Setup(context => context.Save(newSectionHeader))
-                .Throws(new Exception("Test Exception Message"));
+
             mockFacade.SectionHeaderRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
 
             try
             {
-                result = controller.SaveSectionHeader(newSectionHeader);
+                result = controller.SaveSectionHeader(viewModel);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observerd.
+            }
+            finally // Just make sure that we are getting the correct json back.
+            {
+                var actual = json.Serialize(result.Data);
+                Assert.AreEqual(expected, actual);
+            }
+        }
+
+        /// <summary>
+        /// Even though we throw an exception on save failure, we want to make sure the 
+        /// error is reflected in the json message that is returned.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Empty_Section_Returns_Correct_Json()
+        {
+            var newSectionHeader = new SectionHeader();
+            var mockContext      = new Mock<ISectionHeaderRepository>();
+            var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
+            var viewModel        = new AgendaViewModel { Section_Header_Name = "" };
+            var expected         = "{\"Success\":false,\"Exception\":\"Section Header Blank\"}";
+            var result           = default(JsonResult);
+            var json             = new JavaScriptSerializer();
+
+
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                result = controller.SaveSectionHeader(viewModel);
                 Assert.Fail();
             }
             catch (Exception)

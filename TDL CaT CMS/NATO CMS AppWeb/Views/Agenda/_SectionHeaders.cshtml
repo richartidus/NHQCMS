@@ -233,9 +233,9 @@
             $('#SectionHeaderButtonSave').attr("disabled", true);
 
             var query = {
-                Name: $('#sectionTitle').val(),
-                Position: $('#positionInAgenda').val(),
-                Use_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked'),
+                Section_Header_Name: $('#sectionTitle').val(),
+                Section_Header_Position: $('#positionInAgenda').val(),
+                Section_Header_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked'),
             };
 
             $.ajax({
