@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models
     /// View model used for the list on the Join group page.
     /// Adds extra properties to the Group view model.
     /// </summary>
-    public class JoinGroupViewModel : GroupViewModel
+    public class JoinGroupListViewModel : GroupViewModel
     {
         /// <summary>
         /// The users status in the group. Null for no account in group.

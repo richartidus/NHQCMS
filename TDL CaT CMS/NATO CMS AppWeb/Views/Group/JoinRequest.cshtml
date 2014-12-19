@@ -1,26 +1,33 @@
-@model Nato.Cms.App.Web.Models.JoinGroupViewModel
+@model Nato.Cms.App.Web.Models.RequestAccountViewModel
 
 @{
     ViewBag.Title = "Join Group";
 }
 
-<h2>@ViewBag.Title <small>@Model.Name</small></h2>
+<h2>@ViewBag.Title <small>@Model.GroupName</small></h2>
 
 <div class="row-fluid">
     <div class="col-md-8 col-md-offset-2">
         <div class="panel panel-default">
-            <div class="panel-heading">Requesting access to group <strong>@Model.Name</strong></div>
-            <div class="panel-body">
-                @using (Html.BeginForm())
-                {
+            <div class="panel-heading">Requesting access to group <strong>@Model.GroupName</strong></div>
+            @using (Html.BeginForm())
+            {
+                <div class="panel-body">
+                    @Html.HiddenFor(model => model.GroupId)
+                    @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
+
                     @Html.LabelFor(model => model.UserType)
                     @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.UserType)
-                }
-            </div>
-            <div class="panel-footer text-right">
-                <button class="btn btn-primary"><span class="glyphicon glyphicon-send"></span> Send Request</button>
-            </div>
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-primary" type="submit"><span class="glyphicon glyphicon-send"></span> Send Request</button>
+                </div>
+            }
         </div>
     </div>
 </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -20,7 +20,6 @@ namespace Nato.Cms.App.Web.Controllers
     [Serializable]
     public class GroupAccountExistsException : Exception
     {
-        public GroupAccountExistsException() { }
         public GroupAccountExistsException(string message) : base(message) { }
     }
 
@@ -42,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use to work with ASP.NET profiles.
         /// </summary>
-        private readonly IProfileService m_profileSerivce = default(IProfileService);
+        private readonly IProfileService m_profileService = default(IProfileService);
 
         /// <summary>
         /// Group controller constructor
@@ -52,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
-            m_profileSerivce = profileService;
+            m_profileService = profileService;
         }
 
         /// <summary>
@@ -258,7 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
             var groupView = ConvertToViewModel(group);
             groupView.DocumentTypes= _repositoryFacade.DocTypeRepository.Get().Select(dt => dt).ToList();
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
 
             return View("Manage", groupView);
@@ -356,10 +355,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult JoinList()
         {
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce,
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
 
-            var groupViewModels = _repositoryFacade.GroupRepository.Get().Select(group => new JoinGroupViewModel
+            var groupViewModels = _repositoryFacade.GroupRepository.Get().Select(group => new JoinGroupListViewModel
             {
                 Id = group.Id,
                 Name = group.Name,
@@ -379,34 +378,35 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            try
+            using(var transaction = _repositoryFacade.AccountRepository.BeginTransaction())
             {
-                var group = _repositoryFacade.GroupRepository.Get(id);
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
-
-                if (group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser)))
+                try
                 {
-                    throw new GroupAccountExistsException(String.Format(
-                        "Group {0} already contains an account for user {1}.",
-                        group.Name, currentUser.MembershipUser.UserName));
+                    var group = _repositoryFacade.GroupRepository.Get(id);
+
+                    if (CurrentUserHasGroupAccount(group))
+                    {
+                        throw new GroupAccountExistsException(String.Format(
+                            "Group {0} already contains an account for the current user.", group.Name));
+                    }
+
+                    var viewModel = new RequestAccountViewModel
+                    {
+                        GroupId = group.Id,
+                        GroupName = group.Name,
+                        UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
+                    };
+
+                    result = View("JoinRequest", viewModel);
                 }
-
-                var viewModel = new JoinGroupViewModel
+                catch (EntityNotFoundException ex)
                 {
-                    Id = group.Id,
-                    Name = group.Name,
-                    UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
-                };
-
-                result = View("JoinRequest", viewModel);
-            }
-            catch (EntityNotFoundException ex)
-            {
-                result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
-            }
-            catch (GroupAccountExistsException ex)
-            {
-                result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                }
+                catch (GroupAccountExistsException ex)
+                {
+                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                }
             }
 
             return result;
@@ -418,9 +418,61 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult Join(JoinGroupViewModel model)
+        public ActionResult Join(RequestAccountViewModel model)
         {
-            return null;
+            var result = default(ActionResult);
+
+            if (!ModelState.IsValid)
+            {
+                model = PopulateJoinGroupRequestViewModel(model);
+                result = View("JoinRequest", model);
+            }
+            else
+            {
+                try
+                {
+                    var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
+
+                    if (CurrentUserHasGroupAccount(group))
+                    {
+                        throw new GroupAccountExistsException(String.Format(
+                            "Group {0} already contains an account for the current user.", group.Name));
+                    }
+
+                    var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, _repositoryFacade);
+                    AccountHelper.NotifyApprovalUsers(newAccount, m_membershipService, m_profileService, _repositoryFacade);
+
+                    result = RedirectToAction("JoinList");
+                }
+                catch (EntityNotFoundException ex)
+                {
+                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                }
+                catch (GroupAccountExistsException ex)
+                {
+                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                }
+            }
+            
+            return result;
+        }
+
+        private bool CurrentUserHasGroupAccount(Group group)
+        {
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+            return group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser));
+        }
+
+        private RequestAccountViewModel PopulateJoinGroupRequestViewModel(RequestAccountViewModel model)
+        {
+            var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
+
+            model.GroupName = group.Name;
+            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+
+            return model;
         }
 
         /// <summary>

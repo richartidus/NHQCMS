@@ -1,4 +1,4 @@
-@model IEnumerable<Nato.Cms.App.Web.Models.JoinGroupViewModel>
+@model IEnumerable<Nato.Cms.App.Web.Models.JoinGroupListViewModel>
 
 @{
     ViewBag.Title = "Join Group";
@@ -10,6 +10,14 @@
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
+    @if (ViewBag.RequestSuccessGroup != null)
+    {
+        <div class="alert alert-success" role="alert">
+            <strong>Your request has been received.</strong><br />
+            Your request to access the @TempData["RequestSuccessGroup"] group has been recieved. You will recieve an email once your request has been processed.
+        </div>
+    }
+
     <table class="table sortable-table table-middle">
         <thead>
             <tr>
