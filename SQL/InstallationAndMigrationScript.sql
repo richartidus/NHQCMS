@@ -3056,7 +3056,7 @@ BEGIN
 			FROM @TempVotingPeriod tvp
 		END
 		
-		SET @MeetingId = @MeetingId + 1
+		SET @MeetingId = @MeetingId + 1 
 		SET @PeriodID = @PeriodID + 1
 		DELETE FROM @TempVotingPeriod
 	END
@@ -3078,10 +3078,10 @@ BEGIN
 	JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
 	WHERE rh.Revision=r.RevisionNumber  AND rh.OriginalDocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId
 
-	ALTER TABLE [cms].[dbo].[VotingHistory] NOCHECK CONSTRAINT [FK_dbo.VotingHistory_dbo.Meeting_MeetingId]
+	
 	INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
 	SELECT * FROM @TempVotingHistory
-	ALTER TABLE [cms].[dbo].[VotingHistory] CHECK CONSTRAINT [FK_dbo.VotingHistory_dbo.Meeting_MeetingId]
+	
 END
 --------------------------------------------------------------------------------------------------------------------------
 -- migrate working papers and information papers -------------------------------------------------------------------------
