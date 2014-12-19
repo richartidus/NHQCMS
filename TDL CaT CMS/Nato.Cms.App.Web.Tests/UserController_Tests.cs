@@ -1,11 +1,12 @@
+using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
-using Nato.Cms.Data.Repositories;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
-using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
 {
