@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockRevisionHist = new Mock<IRevisionHistoryRepository>();
             var mockComment = new Mock<ICommentSheetRepository>();
             var mockNation = new Mock<INationRepository>();
-            var mockService = new Mock<IServiceRepository>();
+            //var mockService = new Mock<IServiceRepository>();
             var mockNato = new Mock<INatoRankTitleRepository>();
             var mockCommunity = new Mock<ICommunityRepository>();
             var mockConfigItemEdition = new Mock<IConfigurationItemEditionRepository>();
@@ -37,6 +37,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockAccount = new Mock<IAccountRepository>();
             var mockNotification = new Mock<INotificationRepository>();
             var mockSectionHeader = new Mock<ISectionHeaderRepository>();
+            var mockAccountRejection = new Mock<IAccountRejectionRepository>();
             var mockAgenda = new Mock<IAgendaRepository>();
             var mockAgendaItems = new Mock<IAgendaItemRepository>();
             
@@ -46,10 +47,12 @@ namespace Nato.Cms.App.Web.Tests
                 mockDocType.Object, mockRelease.Object, mockUser.Object,
                 mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object,
                 mockRevisionHist.Object, mockComment.Object, mockNation.Object,
+                mockNato.Object, mockCommunity.Object,
                 mockService.Object, mockNato.Object, mockCommunity.Object,
                 mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
                 mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,
                 mockAccount.Object, mockNotification.Object, mockSectionHeader.Object,
+                mockAccount.Object, mockNotification.Object, mockAccountRejection.Object);
                 mockAgenda.Object, mockAgendaItems.Object);
         }
     }

@@ -3,6 +3,7 @@ using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Data;
+using Nato.Cms.App.Web.Users;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -19,7 +20,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Creates a new NotificationController and sets the repository facade to use.
         /// </summary>
-        /// <param name="repositoryFacade"></param>
+        /// <param name="repositoryFacade">The repository facade to use for data access.</param>
         public NotificationController(RepositoryFacade repositoryFacade)
         {
             m_repositoryFacade = repositoryFacade;
@@ -28,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the home page of the controller.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View containing a list of notifications.</returns>
         public ActionResult Index()
         {
             var userEmail = Membership.GetUser().Email;
@@ -58,8 +59,8 @@ namespace Nato.Cms.App.Web.Controllers
                 notification.Read = true;
                 m_repositoryFacade.NotificationRepository.Save(notification);
 
-                if (notification.Action != string.Empty
-                    && notification.Controller != string.Empty)
+                if (!string.IsNullOrWhiteSpace(notification.Action)
+                    && !string.IsNullOrWhiteSpace(notification.Controller))
                 {
                     action = RedirectToAction(notification.Action, notification.Controller);
                 }
@@ -68,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
                     action = RedirectToAction("Index", "Notification");
                 }
             }
-
+            
             return action;
         }
 

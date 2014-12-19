@@ -249,5 +249,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return RedirectToAction("Index", new {id = model.GroupId});        
         }
+
+        protected override ActionResult PrepareDeleteView(MeetingViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(MeetingViewModel model)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

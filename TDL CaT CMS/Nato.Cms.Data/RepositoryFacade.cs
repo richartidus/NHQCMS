@@ -21,7 +21,6 @@ namespace Nato.Cms.Data
         public ICommentSheetRepository CommentSheetRepository = default(ICommentSheetRepository);
         public INationRepository NationRepository = default(INationRepository);
         public INatoRankTitleRepository NatoRankTitleRepository = default(INatoRankTitleRepository);
-        public IServiceRepository ServiceRepository = default(IServiceRepository);
         public ICommunityRepository CommunityRepository = default(ICommunityRepository);
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
         public IFileTypeRepository FileTypeRepository = default(IFileTypeRepository);
@@ -30,6 +29,7 @@ namespace Nato.Cms.Data
         public INotificationRepository NotificationRepository = default(INotificationRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
         public IAgendaRepository AgendaRepository = default(IAgendaRepository);
+        public IAccountRejectionRepository AccountRejectionRepository = default(IAccountRejectionRepository);
         public ISectionHeaderRepository SectionHeaderRepository = default(ISectionHeaderRepository);
         public IAgendaItemRepository AgendaItemRepository = default(IAgendaItemRepository);
 
@@ -38,10 +38,12 @@ namespace Nato.Cms.Data
             IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository, IUserRepository userRepository,
             IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
             IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, INationRepository nationRepository,
+            INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
             IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
             IAccountRepository accountRepository, INotificationRepository notificationRepository, ISectionHeaderRepository sectionHeaderRepository,
+            IAccountRepository accountRepository, INotificationRepository notificationRepository, IAccountRejectionRepository accountRejectionRepository)
             IAgendaRepository agendaRepository, IAgendaItemRepository agendaItemRepository)
         {
             ConfigItemRepository = configRepo;
@@ -69,6 +71,7 @@ namespace Nato.Cms.Data
             NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
             SectionHeaderRepository = sectionHeaderRepository;
+            AccountRejectionRepository = accountRejectionRepository;
             AgendaItemRepository = agendaItemRepository;
             AgendaRepository = agendaRepository;
         }

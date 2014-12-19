@@ -1,11 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens;
-using System.Linq;
-using System.Net;
-using System.Web.Mvc;
-using System.Web.Security;
-using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -15,10 +8,14 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using Ninject.Planning.Targets;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web.Mvc;
+using System.Web.Security;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
-using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -128,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     return Redirect(returnUrl);
                 }
-                
+
                 return RedirectToAction("Index", "Home");
             }
 
@@ -152,100 +149,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the registration form for a new user.
-        /// </summary>
-        /// <returns>View containing registration form.</returns>
-        [AllowAnonymous]
-        [RequireAnonymous]
-        [HttpGet]
-        public ActionResult RequestAccess()
-        {
-            var model = GetModelWithPopulatedSelectLists(new UserViewModel());
-
-            return View(model);
-        }
-
-        /// <summary>
-        /// Processes a request access form.
-        /// </summary>
-        /// <param name="model">View model to process.</param>
-        /// <returns>Redirect to index on success with TempData. Reload RequestAccess view on failure.</returns>
-        [AllowAnonymous]
-        [RequireAnonymous]
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult RequestAccess(UserViewModel model)
-        {
-            ActionResult view;
-
-            if (ModelState.IsValid)
-            {
-                using (var transaction = m_repositoryFacade.UserRepository.BeginTransaction())
-                {
-                    try
-                    {
-                        var requestingUserEntity = ConvertToDomainModel(model);
-                        m_repositoryFacade.UserRepository.Save(requestingUserEntity);
-
-                        var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
-
-                        var usersToNotify = GetGroupNationHoD(requestedGroup, requestingUserEntity.Nationality);
-                        var requestedAccountStatus = Account.AccountStatus.AwaitingHoDApproval;
-
-                        if (!usersToNotify.Any())
-                        {
-                            //The selected nation doesn't have a HoD in this group. Bypass and go straight to managers.
-                            usersToNotify = GetGroupManagers(requestedGroup);
-                            requestedAccountStatus = Account.AccountStatus.AwaitingManagerApproval;
-
-                            if (!usersToNotify.Any())
-                            {
-                                //No HoDs or Managers were found
-                                throw new Exception("No Head of Delegate or Managers were found for the selected group and nationality.");
-                            }
-                        }
-
-                        var requestedAccount = new Account
-                        {
-                            User = requestingUserEntity,
-                            Group = requestedGroup,
-                            Status = requestedAccountStatus,
-                            Role = Account.Roles.User
-                        };
-                        m_repositoryFacade.AccountRepository.Save(requestedAccount);
-
-                        foreach (var userToNotify in usersToNotify)
-                        {
-                            NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                                userToNotify.CmsUser,
-                                String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
-                                    requestedGroup.Name, model.FirstName, model.LastName),
-                                "User", "Pending");
-                        }
-
-                        transaction.Commit();
-                        TempData["requestAccessSuccess"] = true;
-
-                        view = PrepareNewActionSuccessRedirect(model);
-                    }
-                    catch (Exception ex)
-                    {
-                        transaction.Rollback();
-
-                        view = PrepareNewView(model);
-                        ModelState.AddModelError("", ex.Message);
-                    }
-                }
-            }
-            else
-            {
-                view = PrepareNewView(model);
-            }
-
-            return view;
-        }
-
-        /// <summary>
         /// Gets a list of pending group accounts that the currently logged in user can accept/deny.
         /// </summary>
         /// <returns>View containing list of pending accounts.</returns>
@@ -260,6 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
 
             var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts);
+            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
 
@@ -288,6 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
+                            targetAccount.Role = model.ActualRole;
                             targetAccount.ApprovedByHoD = true;
                             targetAccount.Status = Account.AccountStatus.AwaitingManagerApproval;
                             m_repositoryFacade.AccountRepository.Save(targetAccount);
@@ -296,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
                             foreach (var userToNotify in usersToNotify)
                             {
                                 NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                                userToNotify.CmsUser,
+                                userToNotify, Notification.Categories.Action,
                                 String.Format("A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now approve or reject the access request.",
                                     targetAccount.User.FirstName, targetAccount.User.LastName, targetAccount.Group.Name),
                                 "User", "Pending");
@@ -307,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                         catch (Exception ex)
                         {
-                            TempData["ApprovalErrorMessage"] = ex.Message;
+                            TempData["ApprovalError"] = ex.Message;
                             transaction.Rollback();
                         }
                     }
@@ -322,20 +227,25 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             targetAccount.ApprovedByManager = true;
 
+                            if (targetAccount.ApprovedByHoD == false)
+                            {
+                                targetAccount.Role = model.ActualRole;
+                            }
+
                             var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
                                 m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
                             if (!systemUser.HasLoginCredentials())
                             {
                                 var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-                                
+
                                 systemUser.CmsUser.CreationToken = creationToken;
                                 systemUser.SaveChanges();
 
                                 var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
                                 var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
 
-                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email);
+                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
                                 email.Subject = "Activate CMS Account";
                                 email.Body = String.Format(
                                     "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
@@ -343,7 +253,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 );
                                 EmailHelper.SendMessage(email);
 
-                                targetAccount.Status = Account.AccountStatus.Activated;
+                                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
                                 m_repositoryFacade.AccountRepository.Save(targetAccount);
                             }
 
@@ -352,16 +262,38 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                         catch (Exception ex)
                         {
-                            TempData["ApprovalErrorMessage"] = ex.Message;
+                            TempData["ApprovalError"] = ex.Message;
                             transaction.Rollback();
                         }
                     }
                 }
-
-                result = RedirectToAction("Pending", "User");
+            }
+            else
+            {
+                TempData["ApprovalError"] = "Actual User Type is required.";
             }
 
+            result = RedirectToAction("Pending", "User");
             return result;
+        }
+
+        /// <summary>
+        /// Gets the RequestAccess view model with the SelectLists filled with database data.
+        /// </summary>
+        /// <param name="model">The view model containing SelectLists to populate.</param>
+        /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
+        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
+        {
+            model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
+                .OrderBy(title => title.Name), "Id", "Name");
+            model.Ranks = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+                .OrderBy(title => title.Name), "Id", "Name");
+
+            model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
+
+            return model;
         }
 
         /// <summary>
@@ -375,18 +307,160 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult result;
 
-            var user = m_repositoryFacade.UserRepository.Get(id);
+            try
+            {
+                var user = m_repositoryFacade.UserRepository.Get(id);
 
-            if (user == null)
-            {
-                result = HttpNotFound();
+                var viewModel = new UserViewModel
+                {
+                    AdditionalAddressInfo = user.AdditionalAddressInfo,
+                    AdditionalEmail = user.AdditionalEmail,
+                    City = user.City,
+                    CountryId = user.Country.Id,
+                    Email = user.Email,
+                    Fax = user.Fax,
+                    FirstName = user.FirstName,
+                    HouseNo = user.HouseNo,
+                    Id = user.Id,
+                    LastName = user.LastName,
+                    NationId = user.Nationality.Id,
+                    NsnDsn = user.NsnDsn,
+                    Organisation = user.Organisation,
+                    Phone = user.Phone,
+                    Position = user.Position,
+                    RankId = user.NatoRankTitle.Id,
+                    RankTitleId = user.NatoRankTitle.Id,
+                    State = user.State,
+                    Status = user.Status,
+                    Street = user.Street,
+                    SubStatus = user.SubStatus,
+                    TitleId = user.NatoRankTitle.Id,
+                    ZipCode = user.ZipCode,
+                    RankTitle = user.NatoRankTitle.Name,
+                    Nationality = user.Nationality.Name
+                };
+                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                if (currentUser.CmsUser.Id == viewModel.Id)
+                {
+                    ViewBag.ShowEditButton = true;
+                }
+
+                result = View("Details", viewModel);
             }
-            else
+            catch (EntityNotFoundException ex)
             {
-                result = View("Details", ConvertToDetailsViewModel(user));
+                var error = new ErrorAlertView
+                {
+                    Title = "User not found",
+                    Message = "The requested user could not be found.",
+                    Description = ex.Message
+                };
+
+                result = error.ErrorViewResult;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets the RankTitleId from RankId or TitleId, depending on which was selected.
+        /// </summary>
+        /// <param name="model">Request Access data to get the ID from.</param>
+        /// <returns>The RankTitleId from the passed view model.</returns>
+        private int GetRankTitleId(UserViewModel model)
+        {
+            var rankTitleId = default(int);
+
+            if (model.RankId != null)
+            {
+                rankTitleId = model.RankId.Value;
+            }
+            else
+            {
+                rankTitleId = model.TitleId.Value;
+            }
+
+            return rankTitleId;
+        }
+
+        /// <summary>
+        /// Processes the update form to change a users details.
+        /// </summary>
+        /// <param name="model">View model containg the data from the form.</param>
+        /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
+        [HttpPost]
+        [RequireUserIsCurrent("id")]
+        public override ActionResult Update(UserViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                    user = UpdateUser(user, model);
+                    user.SaveChanges();
+
+                    TempData["UpdateSuccess"] = true;
+                    result = RedirectToAction("Details", "User", new { id = model.Id });
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    result = View("Update", model);
+                }
+            }
+            else
+            {
+                result = View("Update", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Updates the variables in the passed SystemUser using data within the passed User view model.
+        /// </summary>
+        /// <param name="user">The SystemUser to update.</param>
+        /// <param name="model">The view model containing the new data for the user.</param>
+        private SystemUser UpdateUser(SystemUser user, UserViewModel model)
+        {
+            var rankTitleId = GetRankTitleId(model);
+            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
+
+            var nationality = m_repositoryFacade.NationRepository.Get(model.NationId);
+            var country = m_repositoryFacade.NationRepository.Get(model.CountryId);
+
+            user.Status = model.Status.Value;
+            user.SubStatus = model.SubStatus;
+
+            user.NatoRankTitle = rankOrTitle;
+            user.LastName = model.LastName;
+            user.FirstName = model.FirstName;
+            user.Nationality = nationality;
+
+            user.Organisation = model.Organisation;
+            user.Position = model.Position;
+
+            user.Email = model.Email;
+            user.AdditionalEmail = model.AdditionalEmail;
+
+            user.NsnDsn = model.NsnDsn;
+            user.Phone = model.Phone;
+            user.Fax = model.Fax;
+
+            user.AdditionalAddressInfo = model.AdditionalAddressInfo;
+            user.HouseNo = model.HouseNo;
+            user.Street = model.Street;
+            user.City = model.City;
+            user.State = model.State;
+            user.ZipCode = model.ZipCode;
+            user.Country = country;
+
+            return user;
         }
 
         /// <summary>
@@ -440,7 +514,7 @@ namespace Nato.Cms.App.Web.Controllers
                     systemUser.CreateMembershipUser(model.NewPassword, m_membershipService, m_profileService);
 
                     //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
-                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.MembershipUser.UserName);
+                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.UserName);
 
                     TempData["CreateAccountSuccess"] = true;
                     result = RedirectToAction("LogIn", "User");
@@ -457,6 +531,164 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        [HttpGet]
+        [RequireUserIsCurrent("id")]
+        public override ActionResult Update(int id)
+        {
+            return base.Update(id);
+        }
+
+        /// <summary>
+        /// Gets a form to reject a pending account.
+        /// </summary>
+        /// <param name="id">The ID of the account to reject.</param>
+        /// <returns>View with a reject form.</returns>
+        [HttpGet]
+        public ActionResult PendingReject(int id)
+        {
+            var result = default(ActionResult);
+
+            var account = m_repositoryFacade.AccountRepository.Get(id);
+
+            if (account == null)
+            {
+                result = HttpNotFound();
+            }
+            else if (!CurrentUserCanApproveOrRejectAccount(account) || !AccountIsAwaitingApproval(account))
+            {
+                result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            else
+            {
+                var model = new AccountRejectionViewModel
+                {
+                    Account = account,
+                    AccountId = account.Id
+                };
+
+                result = View("PendingReject", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Processes a request to reject a pending account.
+        /// </summary>
+        /// <param name="model">Form data to be processed.</param>
+        /// <returns>Redirect to Pending if OK, view with error otherwise.</returns>
+        [HttpPost]
+        public ActionResult PendingReject(AccountRejectionViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                {
+                    try
+                    {
+                        var account = m_repositoryFacade.AccountRepository.Get(model.AccountId);
+                        model.Account = account;
+
+                        if (account == null)
+                        {
+                            throw new EntityNotFoundException();
+                        }
+
+                        if (!CurrentUserCanApproveOrRejectAccount(account) || !AccountIsAwaitingApproval(account))
+                        {
+                            throw new UnauthorizedAccessException("Current user cannot reject this account.");
+                        }
+
+                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+
+                        var accountRejection = new AccountRejection
+                        {
+                            Account = account,
+                            Reason = model.Reason,
+                            Rejector = currentUser.CmsUser,
+                            RejectorRole = currentUser.GetRoleInGroup(account.Group)
+                        };
+                        m_repositoryFacade.AccountRejectionRepository.Save(accountRejection);
+
+                        account.Status = Account.AccountStatus.Rejected;
+                        account.AccountRejection = accountRejection;
+                        m_repositoryFacade.AccountRepository.Save(account);
+
+                        var email = EmailHelper.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
+                        email.Subject = "CMS Account Rejected";
+                        email.Body = String.Format(
+                            "Your request for access to the {0} group has been rejected by a group {1}. The reason was:" + Environment.NewLine + "{2}",
+                            account.Group.Name, accountRejection.RejectorRole, accountRejection.Reason
+                        );
+                        EmailHelper.SendMessage(email);
+
+                        transaction.Commit();
+
+                        TempData["RejectionSuccess"] = true;
+                        result = RedirectToAction("Pending");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        ModelState.AddModelError("", ex.Message);
+                        result = View("PendingReject", model);
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
+        /// </summary>
+        /// <param name="account">The account to check.</param>
+        /// <returns>True if user can approve/reject account, false otherwise.</returns>
+        private bool CurrentUserCanApproveOrRejectAccount(Account account)
+        {
+            var canApproveRejectAccount = false;
+
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+
+            if (account.Status == Account.AccountStatus.AwaitingHoDApproval
+                && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
+            {
+                canApproveRejectAccount = true;
+            }
+            else if (account.Status == Account.AccountStatus.AwaitingManagerApproval
+                && currentUser.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
+            {
+                canApproveRejectAccount = true;
+            }
+
+            return canApproveRejectAccount;
+        }
+
+        /// <summary>
+        /// Checks to see if the passed account is awaiting approval from a HoD or Manager.
+        /// </summary>
+        /// <param name="account">The account to check.</param>
+        /// <returns>True if the account is awaiting approval, false otherwise.</returns>
+        private bool AccountIsAwaitingApproval(Account account)
+        {
+            var awaitingApproval = default(bool);
+
+            switch (account.Status)
+            {
+                case Account.AccountStatus.AwaitingHoDApproval:
+                case Account.AccountStatus.AwaitingManagerApproval:
+                    awaitingApproval = true;
+                    break;
+                default:
+                    awaitingApproval = false;
+                    break;
+            }
+
+            return awaitingApproval;
         }
 
         /// <summary>
@@ -476,7 +708,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>UserDetailsViewModel from passed entity.</returns>
         private UserDetailsViewModel ConvertToDetailsViewModel(User entity)
         {
-            var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity)).ToList();
+            var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity))
+                .Select(account => new AccountViewModel
+                {
+                    Id = account.Id,
+                    Group = account.Group.Name,
+                    Status = account.Status,
+                    Role = account.Role,
+                    ApprovedByHeadOfDelegation = account.ApprovedByHoD,
+                    ApprovedByManager = account.ApprovedByManager
+                });
 
             var detailsViewModel = new UserDetailsViewModel
             {
@@ -492,14 +733,13 @@ namespace Nato.Cms.App.Web.Controllers
                 Phone = entity.Phone,
                 Fax = entity.Fax,
                 Nationality = entity.Nationality.Name,
-                Service = entity.Service.Name,
                 AdditionalAddressInfo = entity.AdditionalAddressInfo,
                 HouseNo = entity.HouseNo,
                 Street = entity.Street,
                 City = entity.City,
                 State = entity.State,
                 ZipCode = entity.ZipCode,
-                Country = entity.Country,
+                CountryId = entity.Country.Id,
                 GroupAccounts = groupAccounts
             };
 
@@ -513,40 +753,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Domain model of the passed UserViewModel.</returns>
         protected override User ConvertToDomainModel(UserViewModel viewModel)
         {
-            var user = new User(viewModel.Id);
-
-            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(viewModel.NatoRankTitleId);
-            user.NatoRankTitle = rankOrTitle;
-
-            user.FirstName = viewModel.FirstName;
-            user.LastName = viewModel.LastName;
-
-            var nation = m_repositoryFacade.NationRepository.Get(viewModel.NationId);
-            user.Nationality = nation;
-
-            var service = m_repositoryFacade.ServiceRepository.Get(viewModel.ServiceId);
-            user.Service = service;
-
-            user.NsnDsn = viewModel.NsnDsn;
-
-            user.Organisation = viewModel.Organisation;
-            user.Position = viewModel.Position;
-
-            user.Email = viewModel.Email;
-            user.AdditionalEmail = viewModel.AdditionalEmail;
-
-            user.Phone = viewModel.Phone;
-            user.Fax = viewModel.Fax;
-
-            user.HouseNo = viewModel.HouseNo;
-            user.Street = viewModel.Street;
-            user.City = viewModel.City;
-            user.State = viewModel.State;
-            user.ZipCode = viewModel.ZipCode;
-            user.Country = viewModel.Country;
-            user.AdditionalAddressInfo = viewModel.AdditionalAddressInfo;
-
-            return user;
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -556,17 +763,29 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model of the User entity.</returns>
         protected override UserViewModel ConvertToViewModel(User entity)
         {
+            var rankId = default(int);
+            var titleId = default(int);
+
+            if (entity.NatoRankTitle.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+            {
+                rankId = entity.NatoRankTitle.Id;
+            }
+            else
+            {
+                titleId = entity.NatoRankTitle.Id;
+            }
+
             var viewModel = new UserViewModel
             {
                 Id = entity.Id,
 
-                NatoRankTitleId = entity.NatoRankTitle.Id,
-
                 FirstName = entity.FirstName,
                 LastName = entity.LastName,
 
+                RankId = rankId,
+                TitleId = titleId,
+
                 NationId = entity.Nationality.Id,
-                ServiceId = entity.Service.Id,
 
                 NsnDsn = entity.NsnDsn,
 
@@ -585,24 +804,10 @@ namespace Nato.Cms.App.Web.Controllers
                 City = entity.City,
                 State = entity.State,
                 ZipCode = entity.ZipCode,
-                Country = entity.Country
+                CountryId = entity.Country.Id
             };
 
             return viewModel;
-        }
-
-        /// <summary>
-        /// Gets the User view model with the SelectLists filled with database data
-        /// </summary>
-        /// <returns>User view model with populated select lists</returns>
-        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
-        {
-            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
-            model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            model.Services = new SelectList(m_repositoryFacade.ServiceRepository.Get().OrderBy(service => service.Name), "Id", "Name");
-            model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
-
-            return model;
         }
 
         /// <summary>
@@ -686,7 +891,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index.</returns>
         protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
         {
-            return RedirectToAction("Index");
+            return RedirectToAction("Login");
         }
 
         /// <summary>
@@ -717,8 +922,47 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View of the update page.</returns>
         protected override ActionResult PrepareUpdateView(UserViewModel model)
         {
-            model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
+            ActionResult result;
+
+            var user = m_repositoryFacade.UserRepository.Get(model.Id);
+
+            if (user == null)
+            {
+                result = HttpNotFound();
+            }
+            else
+            {
+                var viewModel = new UserViewModel
+                {
+                    AdditionalAddressInfo = user.AdditionalAddressInfo,
+                    AdditionalEmail = user.AdditionalEmail,
+                    City = user.City,
+                    CountryId = user.Country.Id,
+                    Email = user.Email,
+                    Fax = user.Fax,
+                    FirstName = user.FirstName,
+                    HouseNo = user.HouseNo,
+                    Id = user.Id,
+                    LastName = user.LastName,
+                    NationId = user.Nationality.Id,
+                    NsnDsn = user.NsnDsn,
+                    Organisation = user.Organisation,
+                    Phone = user.Phone,
+                    Position = user.Position,
+                    RankId = user.NatoRankTitle.Id,
+                    RankTitleId = user.NatoRankTitle.Id,
+                    State = user.State,
+                    Status = user.Status,
+                    Street = user.Street,
+                    SubStatus = user.SubStatus,
+                    TitleId = user.NatoRankTitle.Id,
+                    ZipCode = user.ZipCode
+                };
+                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+                result = View("Update", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -746,6 +990,16 @@ namespace Nato.Cms.App.Web.Controllers
                     .Count(account => account.Status == Account.AccountStatus.Activated && Equals(account.User, targetUser));
 
             return userAccountCount >= ONE_ACCOUNT;
+        }
+
+        protected override ActionResult PrepareDeleteView(UserViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserViewModel model)
+        {
+            throw new NotImplementedException();
         }
     }
 }

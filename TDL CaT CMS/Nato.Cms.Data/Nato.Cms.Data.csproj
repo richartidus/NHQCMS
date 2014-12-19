@@ -232,6 +232,10 @@
     <Compile Include="Migrations\201411131452539_AddCreationTokenToUser.Designer.cs">
       <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411251000223_AddArchived.cs" />
+    <Compile Include="Migrations\201411251000223_AddArchived.Designer.cs">
+      <DependentUpon>201411251000223_AddArchived.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201411191415007_AddSuperUserToUserTable.cs" />
     <Compile Include="Migrations\201411191415007_AddSuperUserToUserTable.Designer.cs">
       <DependentUpon>201411191415007_AddSuperUserToUserTable.cs</DependentUpon>
@@ -247,18 +251,60 @@
     <Compile Include="Migrations\201412160903112_agenda.cs" />
     <Compile Include="Migrations\201412160903112_agenda.Designer.cs">
       <DependentUpon>201412160903112_agenda.cs</DependentUpon>
+    <Compile Include="Migrations\201411251615594_AddAccountRejection.cs" />
+    <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
+      <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412020946545_CreateAuthorProperty.cs" />
+    <Compile Include="Migrations\201412020946545_CreateAuthorProperty.Designer.cs">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
     <Compile Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs" />
     <Compile Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.Designer.cs">
       <DependentUpon>201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs" />
+    <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.Designer.cs">
+      <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
     <Compile Include="Migrations\201412191158363_agenda-updated-section-header.cs" />
     <Compile Include="Migrations\201412191158363_agenda-updated-section-header.Designer.cs">
       <DependentUpon>201412191158363_agenda-updated-section-header.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412091013128_AddCategoryToNotification.cs" />
+    <Compile Include="Migrations\201412091013128_AddCategoryToNotification.Designer.cs">
+      <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.cs" />
+    <Compile Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.Designer.cs">
+      <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.cs" />
+    <Compile Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.Designer.cs">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031049520_ReplaceServiceWithStatus.cs" />
+    <Compile Include="Migrations\201412031049520_ReplaceServiceWithStatus.Designer.cs">
+      <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.cs" />
+    <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.Designer.cs">
+      <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.cs" />
+    <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
+      <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\AccountRejectionMap.cs" />
+    <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="ModelMapping\AgendaItemMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
+    <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
+      <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411261008448_FixDocNumberingIssues.cs" />
+    <Compile Include="Migrations\201411261008448_FixDocNumberingIssues.Designer.cs">
+      <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
+    </Compile>
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
@@ -285,6 +331,7 @@
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\ChangeProposalRepository.cs" />
     <Compile Include="Repositories\CommentSheetRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
@@ -310,6 +357,7 @@
     <Compile Include="Repositories\IGroupRepository.cs" />
     <Compile Include="Repositories\IMeetingRepository.cs" />
     <Compile Include="Repositories\IMovementHistoryRepository.cs" />
+    <Compile Include="Repositories\IAccountRejectionRepository.cs" />
     <Compile Include="Repositories\IMovementRepository.cs" />
     <Compile Include="Repositories\IMultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\IMultiLinkDocumentsRepository.cs" />
@@ -484,9 +532,14 @@
     <EmbeddedResource Include="Migrations\201411131452539_AddCreationTokenToUser.resx">
       <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411251000223_AddArchived.resx">
+      <DependentUpon>201411251000223_AddArchived.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411201150278_AddMovementOrderToMovementTable.resx">
       <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>
+      <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411191415007_AddSuperUserToUserTable.resx">
     <EmbeddedResource Include="Migrations\201411191415007_AddSuperUserToUserTable.resx">
       <DependentUpon>201411191415007_AddSuperUserToUserTable.cs</DependentUpon>
     </EmbeddedResource>
@@ -495,12 +548,42 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412160903112_agenda.resx">
       <DependentUpon>201412160903112_agenda.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201411251615594_AddAccountRejection.resx">
+      <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.resx">
       <DependentUpon>201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201411251611222_SetupApprovalProcess.resx">
+      <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412191158363_agenda-updated-section-header.resx">
       <DependentUpon>201412191158363_agenda-updated-section-header.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
+      <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412020946545_CreateAuthorProperty.resx">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.resx">
+      <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.resx">
+      <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031049520_ReplaceServiceWithStatus.resx">
+      <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031113258_UserMarkSubStatusNullable.resx">
+      <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412091013128_AddCategoryToNotification.resx">
+      <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
+      <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

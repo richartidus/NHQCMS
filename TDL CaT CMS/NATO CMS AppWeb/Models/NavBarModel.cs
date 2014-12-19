@@ -24,6 +24,11 @@ namespace Nato.Cms.App.Web.Models
         public bool CurrentUserIsSuperUser { get; set; }
 
         /// <summary>
+        /// The ID of the current user in the CMS database.
+        /// </summary>
+        public int CurrentUserId { get; set; }
+
+        /// <summary>
         /// Constructors
         /// </summary>
         public NavBarModel()

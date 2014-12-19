@@ -50,9 +50,9 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The ID of the service the user belongs to.
         /// </summary>
-        [Required]
-        [DisplayName("Service")]
-        public string Service { get; set; }
+        //[Required]
+        //[DisplayName("Service")]
+        //public string Service { get; set; }
 
         /// <summary>
         /// The organisation / company the user belongs to.
@@ -152,12 +152,11 @@ namespace Nato.Cms.App.Web.Models
         /// The country of the users address.
         /// </summary>
         [Required]
-        [MaxLength(50)]
-        public string Country { get; set; }
+        public int CountryId { get; set; }
 
         /// <summary>
         /// The group accounts this user has.
         /// </summary>
-        public List<Account> GroupAccounts { get; set; }
+        public IEnumerable<AccountViewModel> GroupAccounts { get; set; }
     }
 }

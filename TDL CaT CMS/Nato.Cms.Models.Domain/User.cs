@@ -1,14 +1,87 @@
+using Nato.Cms.Common;
 using System;
-using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
+    /// Attribute for Statuses that require a SubStatus.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresSubStatusAttribute : Attribute { }
+
+    /// <summary>
+    /// Attribute for Statuses that require a Title.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresTitleAttribute : Attribute { }
+
+    /// <summary>
+    /// Attribute for Statuses that require a Rank.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresRankAttribute : Attribute { }
+
+    /// <summary>
+    /// Attribute for Statuses that require a NSN/DSN number.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresNsnAttribute : Attribute { }
+
+    /// <summary>
     /// Represents a user in the system
     /// </summary>
     public class User : DataStoreEntityBase<User, int>
     {
+        /// <summary>
+        /// The sector the person belongs to.
+        /// </summary>
+        public enum Statuses
+        {
+            [RequiresRank]
+            [RequiresNsn]
+            Military = 0,
+            [RequiresSubStatus]
+            [RequiresNsn]
+            Government = 1,
+            [RequiresSubStatus]
+            [RequiresNsn]
+            NATO = 2,
+            [RequiresTitle]
+            Industry = 3
+        }
+
+        /// <summary>
+        /// The sub sector the person belongs to. Used when sector is set to Government or NATO.
+        /// </summary>
+        public enum SubStatuses
+        {
+            [RequiresRank]
+            Military = 0,
+            [RequiresTitle]
+            Civilian = 1
+        }
+
+        /// <summary>
+        /// Maximum length for fields that store names.
+        /// </summary>
+        public const int NAME_MAX_LENGTH = 50;
+
+        /// <summary>
+        /// Maximum length for fields that store phone numbers.
+        /// </summary>
+        public const int PHONE_MAX_LENGTH = 14;
+
+        /// <summary>
+        /// Maximum length for fields that store NSN/DSN numbers.
+        /// </summary>
+        public const int NSN_MAX_LENGTH = 8;
+
+        /// <summary>
+        /// Maximum length for fields that store address information.
+        /// </summary>
+        public const int ADDRESS_MAX_LENGTH = 200;
+
         /// <summary>
         /// Regular expression to validate for Alpha-Num-Spec
         /// </summary>
@@ -18,11 +91,6 @@ namespace Nato.Cms.Models.Domain
         /// Regular expression to validate for Alpha-Space
         /// </summary>
         private const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
-
-        /// <summary>
-        /// Regular expression to validate for Alpha-Spec
-        /// </summary>
-        private const string VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s\-]+$";
 
         /// <summary>
         /// Regular expression to validate for Num-Spec
@@ -38,7 +106,7 @@ namespace Nato.Cms.Models.Domain
         /// Regular expression for international phone numbers, using format from:
         /// https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9781449327453/ch04s03.html
         /// </summary>
-        private const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
+        public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
 
         /// <summary>
         /// Regular expression for removing whitespace.
@@ -61,6 +129,16 @@ namespace Nato.Cms.Models.Domain
         private string m_FirstName = string.Empty;
 
         /// <summary>
+        /// Member variable for <see cref="Status"/> property
+        /// </summary>
+        private Statuses m_Status;
+
+        /// <summary>
+        /// Member variable for <see cref="SubStatus"/> property
+        /// </summary>
+        private SubStatuses? m_SubStatus;
+
+        /// <summary>
         /// Member variable for <see cref="Organisation"/> property
         /// </summary>
         private string m_Organisation = string.Empty;
@@ -78,7 +156,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="AdditionalEmail"/> property
         /// </summary>
-        private string m_AdditionalEmail = string.Empty;
+        private string m_AdditionalEmail;
 
         /// <summary>
         /// Member variable for <see cref="Phone"/> property
@@ -88,17 +166,17 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="NsnDsn"/> property
         /// </summary>
-        private string m_NsnDsn = string.Empty;
+        private string m_NsnDsn;
 
         /// <summary>
         /// Member variable for <see cref="Fax"/> property
         /// </summary>
-        private string m_Fax = string.Empty;
+        private string m_Fax;
 
         /// <summary>
         /// Member variable for <see cref="AdditionalAddressInfo"/> property
         /// </summary>
-        private string m_AdditionalAddressInfo = string.Empty;
+        private string m_AdditionalAddressInfo;
 
         /// <summary>
         /// Member variable for <see cref="Street"/> property
@@ -108,7 +186,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="HouseNo"/> property
         /// </summary>
-        private string m_HouseNo = string.Empty;
+        private string m_HouseNo;
 
         /// <summary>
         /// Member variable for <see cref="City"/> property
@@ -126,11 +204,6 @@ namespace Nato.Cms.Models.Domain
         private string m_State = string.Empty;
 
         /// <summary>
-        /// Member variable for <see cref="Country"/> property
-        /// </summary>
-        private string m_Country = string.Empty;
-
-        /// <summary>
         /// Member variable for <see cref="SuperUser"/> property
         /// </summary>
         private bool m_SuperUser = false;
@@ -138,7 +211,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="CreationToken"/> property
         /// </summary>
-        private string m_CreationToken = string.Empty;
+        private string m_CreationToken;
 
         /// <summary>
         /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
@@ -150,7 +223,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The last name of the user
+        /// The last name of the user.
         /// </summary>
         public string LastName
         {
@@ -167,9 +240,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Last Name cannot be empty.");
                 }
 
-                if (!value.All(Char.IsLetter))
+                if (value.Length > NAME_MAX_LENGTH)
                 {
-                    throw new ArgumentException("Last Name contains invalid characters.");
+                    throw new ArgumentException("Last name cannot exceed " + NAME_MAX_LENGTH + " characters.");
                 }
 
                 m_LastName = value;
@@ -177,7 +250,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The first name of the user
+        /// The first name of the user.
         /// </summary>
         public string FirstName
         {
@@ -194,9 +267,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("First Name cannot be empty.");
                 }
 
-                if (!value.All(Char.IsLetter))
+                if (value.Length > NAME_MAX_LENGTH)
                 {
-                    throw new ArgumentException("First Name contains invalid characters.");
+                    throw new ArgumentException("First name cannot exceed " + NAME_MAX_LENGTH + " characters.");
                 }
 
                 m_FirstName = value;
@@ -204,7 +277,25 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The organisation the user belongs to
+        /// The status the user belongs to.
+        /// </summary>
+        public Statuses Status
+        {
+            get { return m_Status; }
+            set { m_Status = value; }
+        }
+
+        /// <summary>
+        /// The sub status the user has within their main status (e.g. Military or Civilian).
+        /// </summary>
+        public SubStatuses? SubStatus
+        {
+            get { return m_SubStatus; }
+            set { m_SubStatus = value; }
+        }
+
+        /// <summary>
+        /// The organisation the user belongs to.
         /// </summary>
         public string Organisation
         {
@@ -221,10 +312,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Organisation cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
+                if (value.Length > NAME_MAX_LENGTH)
                 {
-                    throw new ArgumentException("Organisation contains invalid characters.");
+                    throw new ArgumentException("Organisation cannot exceed " + NAME_MAX_LENGTH + " characters.");
                 }
 
                 m_Organisation = value;
@@ -232,7 +322,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users position or job within their organisation
+        /// The users position within their company.
         /// </summary>
         public string Position
         {
@@ -249,10 +339,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Position cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
+                if (value.Length > NAME_MAX_LENGTH)
                 {
-                    throw new ArgumentException("Position contains invalid characters.");
+                    throw new ArgumentException("Position cannot exceed " + NAME_MAX_LENGTH + " characters.");
                 }
 
                 m_Position = value;
@@ -260,7 +349,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users email address
+        /// The email address of the user.
         /// </summary>
         public string Email
         {
@@ -288,7 +377,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users additional email address
+        /// The additional email address of the user.
         /// </summary>
         public string AdditionalEmail
         {
@@ -307,12 +396,17 @@ namespace Nato.Cms.Models.Domain
                         throw new ArgumentException("Additional Email contains invalid characters.");
                     }
                 }
+                else
+                {
+                    value = null;
+                }
+
                 m_AdditionalEmail = value;
             }
         }
 
         /// <summary>
-        /// The users phone number in international format
+        /// The users phone number in international format.
         /// </summary>
         public string Phone
         {
@@ -329,6 +423,11 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Phone cannot be empty.");
                 }
 
+                if (value.Length > PHONE_MAX_LENGTH)
+                {
+                    throw new ArgumentException("Phone cannot exceed " + PHONE_MAX_LENGTH + " characters.");
+                }
+
                 value = value.Replace(" ", "").Replace("+", "");
 
                 var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
@@ -342,7 +441,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users NSN/DSN number
+        /// The users NSN/DSN number.
         /// </summary>
         public string NsnDsn
         {
@@ -352,16 +451,25 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
-                whitespaceRegex.Replace(value, "");
-
                 if (!string.IsNullOrEmpty(value))
                 {
-                    var regex = new Regex(VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
+                    var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
+                    whitespaceRegex.Replace(value, "");
+
+                    if (value.Length > NSN_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("NSN / DSN cannot exceed " + NSN_MAX_LENGTH + " characters.");
+                    }
+
+                    var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("NSN / DSN contains invalid characters.");
                     }
+                }
+                else
+                {
+                    value = null;
                 }
 
                 m_NsnDsn = value;
@@ -369,7 +477,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users fax number, in international format
+        /// The users fax number, in international format.
         /// </summary>
         public string Fax
         {
@@ -385,18 +493,28 @@ namespace Nato.Cms.Models.Domain
 
                     value = value.Replace(" ", "").Replace("+", "");
 
+                    if (value.Length > PHONE_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("Fax cannot exceed " + PHONE_MAX_LENGTH + " characters.");
+                    }
+
                     var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("Fax contains invalid characters.");
                     }
                 }
+                else
+                {
+                    value = null;
+                }
+
                 m_Fax = value;
             }
         }
 
         /// <summary>
-        /// Additional information about the users address
+        /// Additional information about the users address.
         /// </summary>
         public string AdditionalAddressInfo
         {
@@ -406,18 +524,51 @@ namespace Nato.Cms.Models.Domain
                 if (!string.IsNullOrEmpty(value))
                 {
                     value = value.Trim();
-                    var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                    if (!regex.IsMatch(value))
+
+                    if (value.Length > ADDRESS_MAX_LENGTH)
                     {
-                        throw new ArgumentException("Additional Address Info contains invalid characters.");
+                        throw new ArgumentException("Additional Address Info cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                     }
                 }
+                else
+                {
+                    value = null;
+                }
+
                 m_AdditionalAddressInfo = value;
             }
         }
 
         /// <summary>
-        /// The users street address
+        /// The users house number.
+        /// </summary>
+        public string HouseNo
+        {
+            get { return m_HouseNo; }
+            set
+            {
+                if (!string.IsNullOrEmpty(value))
+                {
+                    value = value.Trim();
+
+                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("House Number cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    }
+
+                    var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION);
+                    if (!regex.IsMatch(value))
+                    {
+                        throw new ArgumentException("House Number contains invalid characters.");
+                    }
+                }
+
+                m_HouseNo = value;
+            }
+        }
+
+        /// <summary>
+        /// The users street address.
         /// </summary>
         public string Street
         {
@@ -431,36 +582,12 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Street cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
+                if (value.Length > ADDRESS_MAX_LENGTH)
                 {
-                    throw new ArgumentException("Street contains invalid characters.");
+                    throw new ArgumentException("Street cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                 }
 
                 m_Street = value;
-            }
-        }
-
-        /// <summary>
-        /// The users house number
-        /// </summary>
-        public string HouseNo
-        {
-            get { return m_HouseNo; }
-            set
-            {
-                if (!string.IsNullOrEmpty(value))
-                {
-                    value = value.Trim();
-
-                    var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                    if (!regex.IsMatch(value))
-                    {
-                        throw new ArgumentException("House Number contains invalid characters.");
-                    }
-                }
-
-                m_HouseNo = value;
             }
         }
 
@@ -479,10 +606,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("City cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
+                if (value.Length > ADDRESS_MAX_LENGTH)
                 {
-                    throw new ArgumentException("City contains invalid characters.");
+                    throw new ArgumentException("City cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                 }
 
                 m_City = value;
@@ -490,32 +616,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The zip code of the users address
-        /// </summary>
-        public string ZipCode
-        {
-            get { return m_ZipCode; }
-            set
-            {
-                value = value.Trim();
-
-                if (value == string.Empty)
-                {
-                    throw new ArgumentException("ZIP Code cannot be empty.");
-                }
-
-                var regex = new Regex(VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
-                {
-                    throw new ArgumentException("ZIP Code contains invalid characters.");
-                }
-
-                m_ZipCode = value;
-            }
-        }
-
-        /// <summary>
-        /// The state of the users address
+        /// The state of the users address.
         /// </summary>
         public string State
         {
@@ -529,10 +630,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("State cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHASPEC_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
+                if (value.Length > ADDRESS_MAX_LENGTH)
                 {
-                    throw new ArgumentException("State contains invalid characters.");
+                    throw new ArgumentException("State cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                 }
 
                 m_State = value;
@@ -540,27 +640,26 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The country the users address is in
+        /// The zip code of the users address.
         /// </summary>
-        public string Country
+        public string ZipCode
         {
-            get { return m_Country; }
+            get { return m_ZipCode; }
             set
             {
                 value = value.Trim();
 
                 if (value == string.Empty)
                 {
-                    throw new ArgumentException("Country cannot be empty.");
+                    throw new ArgumentException("ZIP Code cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION);
-                if (!regex.IsMatch(value))
+                if (value.Length > ADDRESS_MAX_LENGTH)
                 {
-                    throw new ArgumentException("Country contains invalid characters.");
+                    throw new ArgumentException("ZIP Code cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                 }
 
-                m_Country = value;
+                m_ZipCode = value;
             }
         }
 
@@ -569,7 +668,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public bool SuperUser
         {
-            get { return m_SuperUser;  }
+            get { return m_SuperUser; }
             set { m_SuperUser = value; }
         }
 
@@ -582,6 +681,21 @@ namespace Nato.Cms.Models.Domain
             set { m_CreationToken = value; }
         }
 
+        /// <summary>
+        /// The NATO rank (or title) the user has.
+        /// </summary>
+        public virtual NatoRankTitle NatoRankTitle { get; set; }
+
+        /// <summary>
+        /// The users nationality.
+        /// </summary>
+        public virtual Nation Nationality { get; set; }
+
+        /// <summary>
+        /// The users country for their address.
+        /// </summary>
+        public virtual Nation Country { get; set; }
+
         //constructor for EF
         public User() { }
 
@@ -590,20 +704,5 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="id"></param>
         public User(int id) : base(id) { }
-
-        /// <summary>
-        /// The NATO rank (or title) the user has
-        /// </summary>
-        public virtual NatoRankTitle NatoRankTitle { get; set; }
-
-        /// <summary>
-        /// The users nationality
-        /// </summary>
-        public virtual Nation Nationality { get; set; }
-
-        /// <summary>
-        /// The service the user belongs to
-        /// </summary>
-        public virtual Service Service { get; set; }
     }
 }

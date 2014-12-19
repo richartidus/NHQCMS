@@ -9,7 +9,8 @@
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     <p>
-        once you have finished editing the document, close the document and select on of the below options:
+        Your document should have automatically started downloading. <a id="open" href="@ViewBag.DocLocation">Click to download manually</a>. <br/>
+        Once you've finished editing your document, close the document and upload the document using the controls below.      
     </p>
     <ul class="list-unstyled">
         <li>
@@ -17,9 +18,8 @@
             {
                 <input type="file" name="file" />
                 @Html.HiddenFor(m => m.DocId)
-                <input type="submit" class="btn-default"  value="Upload Changes" />
+                <input type="submit" class="btn btn-default"  value="Upload Changes" />
             }
-            <span class="pull-right"><a class="btn btn-primary" href="@ViewBag.DocLocation">Open Document</a></span>
         </li>
         <li><span style="min-height:20px;display:block;"></span></li>
         <li><button class="btn btn-danger">Discard Changes</button><span class="hidden">@Convert.ChangeType(SharepointActionEnum.Discard, SharepointActionEnum.Discard.GetTypeCode())</span></li>
@@ -71,17 +71,28 @@
             this.select();
         });
 
-        var actionResponse = function() {
+        var uploadCheck = function() {
             var actionReply = window.location.search;
             var act = "upload=";
-            if (actionReply.contains(""+act+"")) {
-                alert(actionReply.substring((actionReply.indexOf(""+act+"") + act.length), actionReply.length));
+
+            return actionReply.indexOf("" + act + "") > -1;
+        };
+
+        var actionResponse = function() {
+            
+            if (uploadCheck()) {
                 $('#modalTrigger').click();
                 $('#commitMessage').focus();
             }
         };
 
+        var autoOpenDocument = function() {
+            if (!uploadCheck()) {
+                window.location.href = $('a#open').attr('href');
+            }
+        };
 
         actionResponse();
+        autoOpenDocument();
     });
 </script>

@@ -40,9 +40,6 @@ textarea {
     color: #999;
     font-style: italic;
 }
-.request-access-form .intl-tel-input {
-    display: block;
-}
 .request-access-form ul {
     list-style-type: none;
     padding: 0;
@@ -53,8 +50,24 @@ textarea {
 /* /// End request access styles /// */
 
 /* /// Notification styles /// */
-.notification-table td {
-    vertical-align: middle !important;
+.navbar-badge {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+.navbar-badge > span {
+    border-radius: 20px;
+    padding: 3px 15px;
+    font-size: 20px;
+}
+.navbar-badge .glyphicon {
+    font-size: 28px;
+}
+
+.badge-action-notification {
+    background-color: #c9302c;
+}
+.badge-info-notification {
+    background-color: #5bc0de;
 }
 
 .notification-table a {
@@ -64,6 +77,11 @@ textarea {
     text-decoration: none;
 }
 /* /// End notification styles /// */
+
+/* Helper class to vertical-align table cells in the middle. */
+.table-middle td {
+    vertical-align: middle !important;
+}
 
 /* Scrollable drop-down menu for long menus */
 /* See: http://stackoverflow.com/questions/19227496/scrollable-menu-with-bootstrap-3-menu-expanding-its-container-when-it-should-n */

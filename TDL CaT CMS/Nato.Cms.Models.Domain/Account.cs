@@ -1,5 +1,13 @@
+using System;
+using System.ComponentModel.DataAnnotations;
 namespace Nato.Cms.Models.Domain
 {
+    [AttributeUsage(System.AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class ShowOnRequestAccessPageAttribute : System.Attribute
+    {
+        public ShowOnRequestAccessPageAttribute() { }
+    }
+
     /// <summary>
     /// Represents a users account for a specific group.
     /// </summary>
@@ -10,11 +18,15 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum AccountStatus
         {
-            AwaitingHoDApproval,
-            AwaitingManagerApproval,
-            AwaitingUserCreation, //Used when user needs to create/verify their account via email link
-            Activated,
-            Deactivated
+            [Display(Name="Awaiting Head of Delegation Approval")]
+            AwaitingHoDApproval = 0,
+            [Display(Name="Awaiting Manager Activation")]
+            AwaitingManagerApproval = 1,
+            [Display(Name="Awaiting User Registration")]
+            AwaitingUserCreation = 2, //Used when user needs to create/verify their account via email link
+            Activated = 3,
+            Deactivated = 4,
+            Rejected = 5
         };
 
         /// <summary>
@@ -22,12 +34,17 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Roles
         {
-            Administrator,
- 	        Manager,
- 	        HeadOfDelegation,
- 	        User,
-	        LimitedUser,
- 	        ApprovedPartner
+            Administrator = 0,
+ 	        Manager = 1,
+            [ShowOnRequestAccessPage]
+            [Display(Name="Head of Delegation")]
+ 	        HeadOfDelegation = 2,
+            [ShowOnRequestAccessPage]
+ 	        User = 3,
+            [Display(Name="Limited User")]
+	        LimitedUser = 4,
+            [Display(Name="Approved Partner")]
+ 	        ApprovedPartner = 5
         };
 
         /// <summary>
@@ -49,6 +66,11 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="ApprovedByManager"/> property.
         /// </summary>
         private bool m_ApprovedByManager = false;
+
+        /// <summary>
+        /// Reason for the accounts rejection (if rejected).
+        /// </summary>
+        public virtual AccountRejection AccountRejection { get; set; }
 
         /// <summary>
         /// The user this account belongs to.

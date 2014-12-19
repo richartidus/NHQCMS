@@ -17,19 +17,22 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(user => user.LastName)
                 .IsRequired()
-                .HasMaxLength(30);
+                .HasMaxLength(User.NAME_MAX_LENGTH);
 
             Property(user => user.FirstName)
                 .IsRequired()
-                .HasMaxLength(30);
+                .HasMaxLength(User.NAME_MAX_LENGTH);
+
+            Property(user => user.Status)
+                .IsRequired();
 
             Property(user => user.Organisation)
                 .IsRequired()
-                .HasMaxLength(30);
+                .HasMaxLength(User.NAME_MAX_LENGTH);
 
             Property(user => user.Position)
                 .IsRequired()
-                .HasMaxLength(50);
+                .HasMaxLength(User.NAME_MAX_LENGTH);
 
             Property(user => user.Email)
                 .IsRequired()
@@ -41,36 +44,35 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(user => user.Phone)
                 .IsRequired()
-                .HasMaxLength(25);
+                .HasMaxLength(User.PHONE_MAX_LENGTH);
 
             Property(user => user.NsnDsn)
-                .HasMaxLength(8);
+                .HasMaxLength(User.NSN_MAX_LENGTH);
 
             Property(user => user.Fax)
-                .HasMaxLength(25);
+                .HasMaxLength(User.PHONE_MAX_LENGTH);
+
+            Property(user => user.AdditionalAddressInfo)
+                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.Street)
                 .IsRequired()
-                .HasMaxLength(50);
+                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.HouseNo)
-                .HasMaxLength(30);
+                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.City)
                 .IsRequired()
-                .HasMaxLength(30);
+                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.ZipCode)
                 .IsRequired()
-                .HasMaxLength(10);
+                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.State)
                 .IsRequired()
-                .HasMaxLength(30);
-
-            Property(user => user.Country)
-                .IsRequired()
-                .HasMaxLength(50);
+                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.AspNetMembershipId)
                 .IsRequired();

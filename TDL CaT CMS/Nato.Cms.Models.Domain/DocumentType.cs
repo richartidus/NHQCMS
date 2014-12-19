@@ -30,16 +30,22 @@ namespace Nato.Cms.Models.Domain
 
         public string Tags { get; private set; }
 
+        [ForeignKey("DocNumberOrder")]
+        public int DocNumberOrderId { get; private set; }
+
         protected DocumentType() { }
 
-        public DocumentType(List<string> tags, string name, string title,string abbreviation,int fileTypeId, int id = default(int)) : base(id)
+        public DocumentType(List<string> tags, string name, string title,string abbreviation,int fileTypeId,int dncoId, int id = default(int)) : base(id)
         {
             ParagraphTags = tags;
             Name = name;
             Title = title;
             Abbreviation = abbreviation;
             FileTypeId = fileTypeId;
+            DocNumberOrderId = dncoId;
         }
+
+        public virtual DocumentNumberComponentOrdering DocNumberOrder { get; set; }
 
         public virtual FileType FileType { get; set; }
     }

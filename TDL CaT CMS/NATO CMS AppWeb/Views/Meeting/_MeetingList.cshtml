@@ -27,7 +27,7 @@
     {
         <tr>
             <td>
-                @Html.ActionLink(item.Number.ToString(), "Update", new { id = item.Id })
+                @Html.ActionLink(item.Number < 10 ? item.Number.ToString("00") : item.Number.ToString(), "Update", new { id = item.Id })
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Start)

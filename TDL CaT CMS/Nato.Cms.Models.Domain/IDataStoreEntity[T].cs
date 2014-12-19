@@ -15,6 +15,11 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Unique identifer used to distingish between objects in the datastore
         /// </summary>
-        TIdentifier Id { get; }        
+        TIdentifier Id { get; }
+
+        /// <summary>
+        /// Whether the current entity has been archived (soft deleted)
+        /// </summary>
+        bool Archived { get; set; }
     }
 }

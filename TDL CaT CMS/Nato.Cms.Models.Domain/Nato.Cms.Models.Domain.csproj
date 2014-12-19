@@ -60,6 +60,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Agenda.cs" />
+    <Compile Include="AccountRejection.cs" />
     <Compile Include="AgendaItem.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CommentSheet.cs" />
@@ -88,6 +89,7 @@
     <Compile Include="MultiDocumentsDocumentFileLink.cs" />
     <Compile Include="MultiLinkDocuments.cs" />
     <Compile Include="Nation.cs" />
+    <Compile Include="CommonRegex.cs" />
     <Compile Include="RevisionHistory.cs" />
     <Compile Include="SectionHeader.cs" />
     <Compile Include="Service.cs" />

@@ -3,10 +3,6 @@ using System.IO;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
-using PdfSharp.Pdf;
-using PdfSharp.Drawing;
-using System.Text;
-using System;
 using OpenXmlPowerTools;
 using System.Xml.Linq;
 
@@ -14,8 +10,19 @@ namespace Nato.Cms.Models.Domain
 {
     public class DocumentFileGenerator
     {
+        /// <summary>
+        /// constant position of the templates for documents
+        /// </summary>
         private const string TemplatesPath = "{0}/templates/{1}_template.dotx";
 
+        /// <summary>
+        /// create new document
+        /// </summary>
+        /// <param name="docFile"></param>
+        /// <param name="metaTags"></param>
+        /// <param name="docType"></param>
+        /// <param name="location"></param>
+        /// <returns></returns>
         public static bool CreateNewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
         {
             byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
@@ -26,6 +33,9 @@ namespace Nato.Cms.Models.Domain
 
                 using (WordprocessingDocument doc = WordprocessingDocument.Open(stream, true))
                 {
+                    string pages = doc.ExtendedFilePropertiesPart.Properties.Pages.InnerText;
+                    metaTags.Add("Pages", pages);
+
                     doc.ChangeDocumentType(WordprocessingDocumentType.Document);
                     foreach (string tag in docType.ParagraphTags)
                     {
@@ -45,6 +55,7 @@ namespace Nato.Cms.Models.Domain
                         }
                         //main document body section
                         IEnumerable<BookmarkStart> bookmarks = doc.MainDocumentPart.Document.Body.Descendants<BookmarkStart>();
+
                         foreach (BookmarkStart bookmark in bookmarks)
                         {
                             if (bookmark.Name.ToString().Equals(tag))
@@ -52,6 +63,20 @@ namespace Nato.Cms.Models.Domain
                                 bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
                             }
                         }
+
+                        var footer = doc.MainDocumentPart.FooterParts;
+                        foreach (FooterPart footerPart in footer)
+                        {
+                            var headerText = footerPart.Footer.Descendants<BookmarkStart>();
+                            foreach (BookmarkStart bookmark in headerText)
+                            {
+                                if (bookmark.Name.ToString().Equals(tag))
+                                {
+                                    bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
+                                }
+                            }
+                        }
+
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
@@ -61,6 +86,12 @@ namespace Nato.Cms.Models.Domain
             return File.Exists(string.Format("{0}/{1}", location, docFile.Name));
         }
 
+        /// <summary>
+        /// converts a document to pdf
+        /// </summary>
+        /// <param name="location"></param>
+        /// <param name="docFile"></param>
+        /// <returns></returns>
         public static bool ConvertToPdf(string location, DocumentFile docFile)
         {
             string path = string.Format("{0}/{1}", location, docFile.Name);

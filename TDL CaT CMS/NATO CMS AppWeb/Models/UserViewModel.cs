@@ -1,3 +1,5 @@
+using Nato.Cms.Common;
+using Nato.Cms.Models.Domain;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
@@ -5,34 +7,62 @@ using System.Web.Mvc;
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// View model representing a users registration.
+    /// View model representing a user.
     /// </summary>
     public class UserViewModel
     {
         /// <summary>
-        /// The ID of the user in the database.
+        /// The ID of the user within the CMS database.
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// The ID of the users group.
+        /// The status the user belongs to.
         /// </summary>
         [Required]
-        [DisplayName("Group")]
-        public int GroupId { get; set; }
+        public User.Statuses? Status { get; set; }
 
         /// <summary>
-        /// The users NATO Rank or Title.
+        /// The users substatus within their status (e.g. Military, Civilian).
+        /// </summary>
+        public User.SubStatuses? SubStatus { get; set; }
+
+        /// <summary>
+        /// The users NATO Rank.
+        /// Only used for views; controllers need to bind this to the RankTitleId property.
+        /// </summary>
+        [DisplayName("Rank")]
+        public int? RankId { get; set; }
+
+        /// <summary>
+        /// The users title.
+        /// Only used for views; controllers need to bind this to the RankTitleId property.
+        /// </summary>
+        [DisplayName("Title")]
+        public int? TitleId { get; set; }
+
+        /// <summary>
+        /// The Id of the users rank or title.
         /// </summary>
         [Required]
-        [DisplayName("NATO Rank / Title")]
-        public int NatoRankTitleId { get; set; }
+        public int RankTitleId { get; set; }
+
+        /// <summary>
+        /// The rank/title of the user as a string. Used for views.
+        /// </summary>
+        [DisplayName("Rank / Title")]
+        public string RankTitle { get; set; }
+
+        /// <summary>
+        /// The nationality of the user as a string. Used for views.
+        /// </summary>
+        public string Nationality { get; set; }
 
         /// <summary>
         /// The last name of the user.
         /// </summary>
         [Required]
-        [MaxLength(30)]
+        [MaxLength(User.NAME_MAX_LENGTH)]
         [DisplayName("Last Name")]
         public string LastName { get; set; }
 
@@ -40,7 +70,7 @@ namespace Nato.Cms.App.Web.Models
         /// The first name of the user.
         /// </summary>
         [Required]
-        [MaxLength(30)]
+        [MaxLength(User.NAME_MAX_LENGTH)]
         [DisplayName("First Name")]
         public string FirstName { get; set; }
 
@@ -52,24 +82,18 @@ namespace Nato.Cms.App.Web.Models
         public int NationId { get; set; }
 
         /// <summary>
-        /// The ID of the service the user belongs to.
-        /// </summary>
-        [Required]
-        [DisplayName("Service")]
-        public int ServiceId { get; set; }
-
-        /// <summary>
         /// The organisation / company the user belongs to.
         /// </summary>
         [Required]
-        [MaxLength(30)]
+        [MaxLength(User.NAME_MAX_LENGTH)]
+        [DisplayName("Organisation / Company")]
         public string Organisation { get; set; }
 
         /// <summary>
         /// The users job or position within their organisation.
         /// </summary>
         [Required]
-        [MaxLength(50)]
+        [MaxLength(User.NAME_MAX_LENGTH)]
         [DisplayName("Position / Job Title")]
         public string Position { get; set; }
 
@@ -90,94 +114,94 @@ namespace Nato.Cms.App.Web.Models
         public string AdditionalEmail { get; set; }
 
         /// <summary>
+        /// The users NSN or DSN number.
+        /// </summary>
+        [MaxLength(User.NSN_MAX_LENGTH)]
+        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "NATO / National Communications Network can only contain numbers and spaces.")]
+        [DisplayName("NATO / National Communications Network")]
+        public string NsnDsn { get; set; }
+
+        /// <summary>
         /// The users phone number.
         /// </summary>
         [Required]
-        [MaxLength(25)]
+        [MaxLength(User.PHONE_MAX_LENGTH)]
+        [RegularExpression(User.VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Phone numbers should be in an international format, excluding the + symbol.")]
         public string Phone { get; set; }
-
-        /// <summary>
-        /// The users NSN or DSN number.
-        /// </summary>
-        [MaxLength(8)]
-        [DisplayName("NSN / DSN")]
-        public string NsnDsn { get; set; }
 
         /// <summary>
         /// The users Fax number.
         /// </summary>
-        [MaxLength(25)]
+        [MaxLength(User.PHONE_MAX_LENGTH)]
+        [RegularExpression(User.VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Fax numbers should be in an international format, excluding the + symbol.")]
         public string Fax { get; set; }
 
         /// <summary>
         /// Any additional information about the users address.
         /// </summary>
+        [MaxLength(User.ADDRESS_MAX_LENGTH)]
         [DisplayName("Additional Address Information")]
         public string AdditionalAddressInfo { get; set; }
+
+        /// <summary>
+        /// The users house number.
+        /// </summary>
+        [MaxLength(User.ADDRESS_MAX_LENGTH)]
+        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "House Number can only contain numbers, letters and spaces.")]
+        [DisplayName("House Number")]
+        public string HouseNo { get; set; }
 
         /// <summary>
         /// The street address of the user.
         /// </summary>
         [Required]
-        [MaxLength(50)]
+        [MaxLength(User.ADDRESS_MAX_LENGTH)]
         public string Street { get; set; }
-
-        /// <summary>
-        /// The users house number.
-        /// </summary>
-        [MaxLength(30)]
-        [DisplayName("House Number")]
-        public string HouseNo { get; set; }
 
         /// <summary>
         /// The city the users address is in.
         /// </summary>
         [Required]
-        [MaxLength(30)]
+        [MaxLength(User.ADDRESS_MAX_LENGTH)]
         public string City { get; set; }
+
+        /// <summary>
+        /// The state/county of the users address.
+        /// </summary>
+        [Required]
+        [MaxLength(User.ADDRESS_MAX_LENGTH)]
+        public string State { get; set; }
 
         /// <summary>
         /// The ZIP/Post code of the users address.
         /// </summary>
         [Required]
         [DataType(DataType.PostalCode)]
-        [MaxLength(10)]
+        [MaxLength(User.ADDRESS_MAX_LENGTH)]
         [DisplayName("ZIP Code")]
         public string ZipCode { get; set; }
-
-        /// <summary>
-        /// The state/county of the users address.
-        /// </summary>
-        [Required]
-        [MaxLength(30)]
-        public string State { get; set; }
 
         /// <summary>
         /// The country of the users address.
         /// </summary>
         [Required]
-        [MaxLength(50)]
-        public string Country { get; set; }
+        [DisplayName("Country")]
+        public int CountryId { get; set; }
 
 
         /// <summary>
-        /// List of groups for group dropdown.
+        /// List of NATO ranks for the rank dropdown.
         /// </summary>
-        public SelectList Groups { get; set; }
+        public SelectList Ranks { get; set; }
+
+        /// <summary>
+        /// List of titles for the title dropdown.
+        /// </summary>
+        public SelectList Titles { get; set; }
 
         /// <summary>
         /// List of nations for nationality dropdown.
         /// </summary>
         public SelectList Nations { get; set; }
-
-        /// <summary>
-        /// List of services for service dropdown.
-        /// </summary>
-        public SelectList Services { get; set; }
-
-        /// <summary>
-        /// List of NATO ranks and titles for Rank/Title dropdown.
-        /// </summary>
-        public SelectList NatoRankTitles { get; set; }
     }
 }

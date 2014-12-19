@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMeeting = new Mock<IMeetingRepository>();
             mockMeeting.Setup(r => r.Save(It.IsAny<Meeting>()))
                 .Callback<Meeting>(m => m_SampleMeetingRepositorySaveCallCount++);
-            mockMeeting.Setup(r => r.Get())
+            mockMeeting.Setup(r => r.Get(false))
                 .Returns(
                    meetings
                 );
@@ -109,7 +109,7 @@ namespace Nato.Cms.App.Web.Tests
         private void PrepareNationRepository()
         {
             var nationRepository = new Mock<INationRepository>();
-            nationRepository.Setup(r => r.Get())
+            nationRepository.Setup(r => r.Get(false))
                 .Returns
                 (
                     new List<Nation>()

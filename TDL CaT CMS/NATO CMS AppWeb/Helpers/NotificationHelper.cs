@@ -5,6 +5,7 @@ using System.Web.Routing;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
+using Nato.Cms.App.Web.Users;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -14,21 +15,21 @@ namespace Nato.Cms.App.Web.Helpers
     public static class NotificationHelper
     {
         /// <summary>
-        /// Creates a new notification.
+        /// Creates a new notification. Also sends an email if the category is Action.
         /// </summary>
         /// <param name="repository">The repository to store the notification in.</param>
         /// <param name="user">The user the notification will appear for.</param>
+        /// <param name="category">The category the notification belongs to.</param>
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
-        /// <param name="sendEmail">Whether to email the user the notification is for.</param>
-        public static void CreateNotification(INotificationRepository repository, User user, string message, string controller = null, string action = null,
-            bool sendEmail = true)
+        public static void CreateNotification(INotificationRepository repository, SystemUser user, Notification.Categories category,
+            string message, string controller = null, string action = null)
         {
             var notification = new Notification
             {
                 Time = DateTime.Now,
-                User = user,
+                User = user.CmsUser,
                 Message = message,
                 Action = action,
                 Controller = controller
@@ -36,7 +37,7 @@ namespace Nato.Cms.App.Web.Helpers
 
             repository.Save(notification);
 
-            if (sendEmail)
+            if (category == Notification.Categories.Action)
             {
                 SendNotificationEmail(notification);
             }
@@ -51,7 +52,7 @@ namespace Nato.Cms.App.Web.Helpers
             var urlHelper = new UrlHelper(HttpContext.Current.Request.RequestContext);
             var absoluteUrl = urlHelper.Action("Open", "Notification", new { id = notification.Id }, "https");
 
-            var email = EmailHelper.NewMailMessageFromSystem(notification.User.Email);
+            var email = EmailHelper.NewMailMessageFromSystem(notification.User.Email, notification.User.AdditionalEmail);
             email.Subject = "New CMS Notification";
             email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine
