@@ -251,6 +251,7 @@
     <Compile Include="Migrations\201412160903112_agenda.cs" />
     <Compile Include="Migrations\201412160903112_agenda.Designer.cs">
       <DependentUpon>201412160903112_agenda.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201411251615594_AddAccountRejection.cs" />
     <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
@@ -258,6 +259,7 @@
     <Compile Include="Migrations\201412020946545_CreateAuthorProperty.cs" />
     <Compile Include="Migrations\201412020946545_CreateAuthorProperty.Designer.cs">
       <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs" />
     <Compile Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.Designer.cs">
       <DependentUpon>201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs</DependentUpon>
@@ -265,6 +267,7 @@
     <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs" />
     <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.Designer.cs">
       <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201412191158363_agenda-updated-section-header.cs" />
     <Compile Include="Migrations\201412191158363_agenda-updated-section-header.Designer.cs">
       <DependentUpon>201412191158363_agenda-updated-section-header.cs</DependentUpon>
@@ -321,7 +324,6 @@
     <Compile Include="ModelMapping\NotificationMap.cs" />
     <Compile Include="ModelMapping\SectionHeaderMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
-    <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
     <Compile Include="ModelMapping\CommunityMap.cs" />
@@ -368,7 +370,6 @@
     <Compile Include="Repositories\INotificationRepository.cs" />
     <Compile Include="Repositories\ISectionHeaderRepository.cs" />
     <Compile Include="Repositories\IUserRepository.cs" />
-    <Compile Include="Repositories\IServiceRepository.cs" />
     <Compile Include="Repositories\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\IReleasabilityRepository.cs" />
     <Compile Include="Repositories\MeetingRepository.cs" />
@@ -384,7 +385,6 @@
     <Compile Include="Repositories\AgendaItemRepository.cs" />
     <Compile Include="Repositories\AgendaRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
-    <Compile Include="Repositories\ServiceRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
@@ -537,9 +537,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411201150278_AddMovementOrderToMovementTable.resx">
       <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>
-      <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201411191415007_AddSuperUserToUserTable.resx">
     <EmbeddedResource Include="Migrations\201411191415007_AddSuperUserToUserTable.resx">
       <DependentUpon>201411191415007_AddSuperUserToUserTable.cs</DependentUpon>
     </EmbeddedResource>
@@ -548,16 +546,19 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412160903112_agenda.resx">
       <DependentUpon>201412160903112_agenda.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411251615594_AddAccountRejection.resx">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.resx">
       <DependentUpon>201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411251611222_SetupApprovalProcess.resx">
       <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412191158363_agenda-updated-section-header.resx">
       <DependentUpon>201412191158363_agenda-updated-section-header.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
       <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
     </EmbeddedResource>

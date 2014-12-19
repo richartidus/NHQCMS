@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockContext = new Mock<ISectionHeaderRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            mockContext.Setup(context => context.Get()).Returns(() => testData);
+            mockContext.Setup(context => context.Get(false)).Returns(() => testData);
 
             mockFacade.SectionHeaderRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);

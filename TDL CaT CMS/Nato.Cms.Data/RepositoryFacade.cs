@@ -39,12 +39,10 @@ namespace Nato.Cms.Data
             IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
             IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, INationRepository nationRepository,
             INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
-            IServiceRepository serviceRepository, INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
             IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
             IAccountRepository accountRepository, INotificationRepository notificationRepository, ISectionHeaderRepository sectionHeaderRepository,
-            IAccountRepository accountRepository, INotificationRepository notificationRepository, IAccountRejectionRepository accountRejectionRepository)
-            IAgendaRepository agendaRepository, IAgendaItemRepository agendaItemRepository)
+            IAccountRejectionRepository accountRejectionRepository, IAgendaRepository agendaRepository, IAgendaItemRepository agendaItemRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -62,7 +60,6 @@ namespace Nato.Cms.Data
             CommentSheetRepository = commentSheetRepository;
             NationRepository = nationRepository;
             NatoRankTitleRepository = natoRankTitleRepository;
-            ServiceRepository = serviceRepository;
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
             FileTypeRepository = fileTypeRepository;

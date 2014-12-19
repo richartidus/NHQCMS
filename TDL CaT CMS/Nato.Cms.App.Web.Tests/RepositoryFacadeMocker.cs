@@ -48,12 +48,10 @@ namespace Nato.Cms.App.Web.Tests
                 mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object,
                 mockRevisionHist.Object, mockComment.Object, mockNation.Object,
                 mockNato.Object, mockCommunity.Object,
-                mockService.Object, mockNato.Object, mockCommunity.Object,
                 mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
                 mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,
                 mockAccount.Object, mockNotification.Object, mockSectionHeader.Object,
-                mockAccount.Object, mockNotification.Object, mockAccountRejection.Object);
-                mockAgenda.Object, mockAgendaItems.Object);
+                mockAccountRejection.Object, mockAgenda.Object, mockAgendaItems.Object);
         }
     }
 }

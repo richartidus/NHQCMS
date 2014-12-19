@@ -151,7 +151,6 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
@@ -199,7 +198,6 @@
     <Compile Include="Controllers\MultiLinkDocumentSelectionController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
-    <Compile Include="Controllers\ServiceController.cs" />
     <Compile Include="Controllers\NatoRankTitleController.cs" />
     <Compile Include="Controllers\NavBarController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
@@ -228,13 +226,11 @@
     <Compile Include="Models\MeetingIndexViewModel.cs" />
     <Compile Include="Models\MeetingViewModel.cs" />
     <Compile Include="Models\MovementHistoryViewModel.cs" />
-    <Compile Include="Models\MovementsViewModel.cs" />
     <Compile Include="Models\MultiLinkDocumentsViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Models\PendingAccountsViewModel.cs" />
     <Compile Include="Models\PendingAccountActionViewModel.cs" />
     <Compile Include="Models\RevisionHistoryViewModel.cs" />
-    <Compile Include="Models\ServiceViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
@@ -260,7 +256,6 @@
     <Compile Include="Ninject\MultiLinkDocumentsRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\RevisionHistoryDependancyResolver.cs" />
-    <Compile Include="Ninject\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\AccountRepositoryDependancyResolver.cs" />
