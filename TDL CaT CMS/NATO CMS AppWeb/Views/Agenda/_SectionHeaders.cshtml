@@ -1,3 +1,5 @@
+@model Nato.Cms.App.Web.Models.AgendaViewModel
+
 <!--This region contains the code for the add a section panel.-->
 <div class="panel panel-default">
     <div class="panel-heading">
@@ -232,10 +234,12 @@
             $('#SectionHeaderButtonSave').text("Saving...");
             $('#SectionHeaderButtonSave').attr("disabled", true);
 
+
             var query = {
                 Section_Header_Name: $('#sectionTitle').val(),
                 Section_Header_Position: $('#positionInAgenda').val(),
                 Section_Header_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked'),
+                Section_Header_Meeting_Id: @Model.Meeting_Number
             };
 
             $.ajax({

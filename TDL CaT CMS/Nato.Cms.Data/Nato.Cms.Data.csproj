@@ -252,6 +252,10 @@
     <Compile Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.Designer.cs">
       <DependentUpon>201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412191158363_agenda-updated-section-header.cs" />
+    <Compile Include="Migrations\201412191158363_agenda-updated-section-header.Designer.cs">
+      <DependentUpon>201412191158363_agenda-updated-section-header.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AgendaItemMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
@@ -494,6 +498,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.resx">
       <DependentUpon>201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412191158363_agenda-updated-section-header.resx">
+      <DependentUpon>201412191158363_agenda-updated-section-header.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

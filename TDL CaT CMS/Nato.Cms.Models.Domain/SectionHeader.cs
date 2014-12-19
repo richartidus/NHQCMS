@@ -15,11 +15,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         private String m_Name = String.Empty;
 
-        /// <summary>
-        /// The Section Header will hold a list of Agenda Items (as foreign keys).
-        /// </summary>
-        [ForeignKey("AgendaItemIds")]
-        public IEnumerable<Int32> Agenda_Item_Ids { get; private set; }
+        [ForeignKey("Meeting")]
+        public Int32 Meeting_Id { get; set; }
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the dropdown menu on the view.
@@ -58,7 +55,11 @@ namespace Nato.Cms.Models.Domain
         public Boolean Use_Next_Agenda { get; set; }
 
         #region object links
-        public virtual AgendaItem AgendaItemIds { get; set; }
+        /// <summary>
+        /// A Meeting can have many section headers.
+        /// A Section Header belongs to one Meeting.
+        /// </summary>
+        public virtual Meeting Meeting { get; set; }
         #endregion
     }
 }

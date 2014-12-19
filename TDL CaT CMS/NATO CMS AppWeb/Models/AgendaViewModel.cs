@@ -26,6 +26,9 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         public Int32 Section_Header_Position { get; set; }
 
+        [Required]
+        public Int32 Section_Header_Meeting_Id { get; set; }
+
         public Boolean Section_Header_Next_Agenda { get; set; }
     }
 }

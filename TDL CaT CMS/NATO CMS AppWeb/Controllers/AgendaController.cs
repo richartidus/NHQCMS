@@ -93,7 +93,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
-                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda
+                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
+                    Meeting_Id = saveSectionHeader.Section_Header_Meeting_Id
                 };
                 _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
@@ -115,28 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult GetAgendaItems(int Id)
         {
-            var agendaItems       = default(SectionHeader);
-            var listOfAgendaItems = default(List<AgendaItem>);
-            var returnable        = default(JsonResult);
-            agendaItems           = _repositoryFacade.SectionHeaderRepository.Get(Id);
-
-            if (agendaItems != null)
-            {
-                var agendaItemIds = agendaItems.Agenda_Item_Ids;
-                foreach (var item in agendaItemIds)
-                {
-                    var agendaItemRelatedToSectionHeader = _repositoryFacade.AgendaItemRepository.Get(item);
-                    listOfAgendaItems.Add(agendaItemRelatedToSectionHeader);
-                }
-                returnable = Json(new { Success = true, listOfAgendaItems });
-            }
-            else
-            {
-                returnable = Json(new { Success = false });
-            }
-
-            returnable.JsonRequestBehavior = JsonRequestBehavior.AllowGet;
-            return returnable;
+            throw new NotImplementedException();
         }
 
         /// <summary>
