@@ -413,6 +413,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to join a group.
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult Join(JoinGroupViewModel model)
+        {
+            return null;
+        }
+
+        /// <summary>
         /// Gets a view result containing an error with the passed details.
         /// </summary>
         /// <param name="title">The title to display on the error view.</param>

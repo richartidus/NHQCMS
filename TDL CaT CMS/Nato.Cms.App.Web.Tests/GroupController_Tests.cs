@@ -80,6 +80,17 @@ namespace Nato.Cms.App.Web.Tests
             AssertErrorView("Group Account Exists", "You already have an account for this group.", result);
         }
 
+        [TestMethod]
+        public void JoinGroup_Test()
+        {
+            var controller = GetGroupControllerWithExistingAccountForCurrentUser();
+
+            var viewModel = new JoinGroupViewModel
+            {
+                Id = 1
+            };
+        }
+
         /// <summary>
         /// Asserts that a ViewResult is an ErrorAlert view with the passed paramaters.
         /// </summary>
