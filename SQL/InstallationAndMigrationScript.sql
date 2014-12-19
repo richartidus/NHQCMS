@@ -3040,8 +3040,10 @@ BEGIN
 		IF EXISTS (SELECT * FROM @TempVotingPeriod)
 		BEGIN
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
+			ALTER TABLE [cms].[dbo].[VotingPeriod] NOCHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
 			INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active","Archived")
 			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId+1,0,0
+			ALTER TABLE [cms].[dbo].[VotingPeriod] CHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
 
 			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("DocumentId","VotingPeriodId","VotingStarted","VotingEnded","Archived")
