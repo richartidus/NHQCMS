@@ -57,7 +57,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Groups = groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name }).OrderBy(x => x.Name),
                     UnreadNotifications = _repositoryFacade.NotificationRepository.Get().Where(x => x.User.Email == userEmail && x.Read == false).OrderByDescending(x => x.Time),
-                    CurrentUserIsSuperUser = currentUser.SuperUser
+                    CurrentUserIsSuperUser = currentUser.SuperUser,
+                    CurrentUserId = currentUser.CmsUser.Id
                 };
 
                 view = PartialView("_NavBar", navBarModel);
