@@ -6,6 +6,7 @@ using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System;
+using Nato.Cms.App.Web.Users;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -23,13 +24,13 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
-        public static void CreateNotification(INotificationRepository repository, User user, Notification.Categories category,
+        public static void CreateNotification(INotificationRepository repository, SystemUser user, Notification.Categories category,
             string message, string controller = null, string action = null)
         {
             var notification = new Notification
             {
                 Time = DateTime.Now,
-                User = user,
+                User = user.CmsUser,
                 Message = message,
                 Action = action,
                 Controller = controller

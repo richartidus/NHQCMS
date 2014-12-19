@@ -103,6 +103,7 @@
     <Compile Include="MeetingController_Tests.cs" />
     <Compile Include="Mocks\RepositoryFacadeMocker.cs" />
     <Compile Include="SystemUser_Tests.cs" />
+    <Compile Include="UserController_Tests.cs" />
     <Compile Include="VotingControllerTests.cs" />
   </ItemGroup>
   <ItemGroup>

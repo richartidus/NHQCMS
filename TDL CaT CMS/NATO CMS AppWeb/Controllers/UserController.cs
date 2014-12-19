@@ -202,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
                             foreach (var userToNotify in usersToNotify)
                             {
                                 NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                                userToNotify.CmsUser, Notification.Categories.Action,
+                                userToNotify, Notification.Categories.Action,
                                 String.Format("A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now approve or reject the access request.",
                                     targetAccount.User.FirstName, targetAccount.User.LastName, targetAccount.Group.Name),
                                 "User", "Pending");
@@ -279,6 +279,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the RequestAccess view model with the SelectLists filled with database data.
+        /// </summary>
+        /// <param name="model">The view model containing SelectLists to populate.</param>
+        /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
+        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
+        {
+            model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
+                .OrderBy(title => title.Name), "Id", "Name");
+            model.Ranks = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+                .OrderBy(title => title.Name), "Id", "Name");
+
+            model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
+
+            return model;
+        }
+
+        /// <summary>
         /// Shows the details of the passed user.
         /// </summary>
         /// <param name="id">Database ID of the user to get the details for.</param>
@@ -289,18 +308,160 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult result;
 
-            var user = m_repositoryFacade.UserRepository.Get(id);
+            try
+            {
+                var user = m_repositoryFacade.UserRepository.Get(id);
 
-            if (user == null)
-            {
-                result = HttpNotFound();
+                var viewModel = new UserViewModel
+                {
+                    AdditionalAddressInfo = user.AdditionalAddressInfo,
+                    AdditionalEmail = user.AdditionalEmail,
+                    City = user.City,
+                    CountryId = user.Country.Id,
+                    Email = user.Email,
+                    Fax = user.Fax,
+                    FirstName = user.FirstName,
+                    HouseNo = user.HouseNo,
+                    Id = user.Id,
+                    LastName = user.LastName,
+                    NationId = user.Nationality.Id,
+                    NsnDsn = user.NsnDsn,
+                    Organisation = user.Organisation,
+                    Phone = user.Phone,
+                    Position = user.Position,
+                    RankId = user.NatoRankTitle.Id,
+                    RankTitleId = user.NatoRankTitle.Id,
+                    State = user.State,
+                    Status = user.Status,
+                    Street = user.Street,
+                    SubStatus = user.SubStatus,
+                    TitleId = user.NatoRankTitle.Id,
+                    ZipCode = user.ZipCode,
+                    RankTitle = user.NatoRankTitle.Name,
+                    Nationality = user.Nationality.Name
+                };
+                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                if (currentUser.CmsUser.Id == viewModel.Id)
+                {
+                    ViewBag.ShowEditButton = true;
+                }
+
+                result = View("Details", viewModel);
             }
-            else
+            catch (EntityNotFoundException ex)
             {
-                result = View("Details", ConvertToDetailsViewModel(user));
+                var error = new ErrorAlertView
+                {
+                    Title = "User not found",
+                    Message = "The requested user could not be found.",
+                    Description = ex.Message
+                };
+
+                result = error.ErrorViewResult;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets the RankTitleId from RankId or TitleId, depending on which was selected.
+        /// </summary>
+        /// <param name="model">Request Access data to get the ID from.</param>
+        /// <returns>The RankTitleId from the passed view model.</returns>
+        private int GetRankTitleId(UserViewModel model)
+        {
+            var rankTitleId = default(int);
+
+            if (model.RankId != null)
+            {
+                rankTitleId = model.RankId.Value;
+            }
+            else
+            {
+                rankTitleId = model.TitleId.Value;
+            }
+
+            return rankTitleId;
+        }
+
+        /// <summary>
+        /// Processes the update form to change a users details.
+        /// </summary>
+        /// <param name="model">View model containg the data from the form.</param>
+        /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
+        [HttpPost]
+        [RequireUserIsCurrent("id")]
+        public override ActionResult Update(UserViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                    user = UpdateUser(user, model);
+                    user.SaveChanges();
+
+                    TempData["UpdateSuccess"] = true;
+                    result = RedirectToAction("Details", "User", new { id = model.Id });
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    result = View("Update", model);
+                }
+            }
+            else
+            {
+                result = View("Update", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Updates the variables in the passed SystemUser using data within the passed User view model.
+        /// </summary>
+        /// <param name="user">The SystemUser to update.</param>
+        /// <param name="model">The view model containing the new data for the user.</param>
+        private SystemUser UpdateUser(SystemUser user, UserViewModel model)
+        {
+            var rankTitleId = GetRankTitleId(model);
+            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
+
+            var nationality = m_repositoryFacade.NationRepository.Get(model.NationId);
+            var country = m_repositoryFacade.NationRepository.Get(model.CountryId);
+
+            user.Status = model.Status.Value;
+            user.SubStatus = model.SubStatus;
+
+            user.NatoRankTitle = rankOrTitle;
+            user.LastName = model.LastName;
+            user.FirstName = model.FirstName;
+            user.Nationality = nationality;
+
+            user.Organisation = model.Organisation;
+            user.Position = model.Position;
+
+            user.Email = model.Email;
+            user.AdditionalEmail = model.AdditionalEmail;
+
+            user.NsnDsn = model.NsnDsn;
+            user.Phone = model.Phone;
+            user.Fax = model.Fax;
+
+            user.AdditionalAddressInfo = model.AdditionalAddressInfo;
+            user.HouseNo = model.HouseNo;
+            user.Street = model.Street;
+            user.City = model.City;
+            user.State = model.State;
+            user.ZipCode = model.ZipCode;
+            user.Country = country;
+
+            return user;
         }
 
         /// <summary>
@@ -354,7 +515,7 @@ namespace Nato.Cms.App.Web.Controllers
                     systemUser.CreateMembershipUser(model.NewPassword, m_membershipService, m_profileService);
 
                     //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
-                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.MembershipUser.UserName);
+                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.UserName);
 
                     TempData["CreateAccountSuccess"] = true;
                     result = RedirectToAction("LogIn", "User");
@@ -371,6 +532,13 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        [HttpGet]
+        [RequireUserIsCurrent("id")]
+        public override ActionResult Update(int id)
+        {
+            return base.Update(id);
         }
 
         /// <summary>
@@ -541,7 +709,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>UserDetailsViewModel from passed entity.</returns>
         private UserDetailsViewModel ConvertToDetailsViewModel(User entity)
         {
-            var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity)).ToList();
+            var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity))
+                .Select(account => new AccountViewModel
+                {
+                    Id = account.Id,
+                    Group = account.Group.Name,
+                    Status = account.Status,
+                    Role = account.Role,
+                    ApprovedByHeadOfDelegation = account.ApprovedByHoD,
+                    ApprovedByManager = account.ApprovedByManager
+                });
 
             var detailsViewModel = new UserDetailsViewModel
             {
@@ -577,39 +754,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Domain model of the passed UserViewModel.</returns>
         protected override User ConvertToDomainModel(UserViewModel viewModel)
         {
-            var user = new User(viewModel.Id);
-
-            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(viewModel.NatoRankTitleId);
-            user.NatoRankTitle = rankOrTitle;
-
-            user.FirstName = viewModel.FirstName;
-            user.LastName = viewModel.LastName;
-
-            var nation = m_repositoryFacade.NationRepository.Get(viewModel.NationId);
-            user.Nationality = nation;
-
-            var country = m_repositoryFacade.NationRepository.Get(viewModel.CountryId);
-            user.Country = country;
-
-            user.NsnDsn = viewModel.NsnDsn;
-
-            user.Organisation = viewModel.Organisation;
-            user.Position = viewModel.Position;
-
-            user.Email = viewModel.Email;
-            user.AdditionalEmail = viewModel.AdditionalEmail;
-
-            user.Phone = viewModel.Phone;
-            user.Fax = viewModel.Fax;
-
-            user.HouseNo = viewModel.HouseNo;
-            user.Street = viewModel.Street;
-            user.City = viewModel.City;
-            user.State = viewModel.State;
-            user.ZipCode = viewModel.ZipCode;
-            user.AdditionalAddressInfo = viewModel.AdditionalAddressInfo;
-
-            return user;
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -619,14 +764,27 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model of the User entity.</returns>
         protected override UserViewModel ConvertToViewModel(User entity)
         {
+            var rankId = default(int);
+            var titleId = default(int);
+
+            if (entity.NatoRankTitle.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+            {
+                rankId = entity.NatoRankTitle.Id;
+            }
+            else
+            {
+                titleId = entity.NatoRankTitle.Id;
+            }
+
             var viewModel = new UserViewModel
             {
                 Id = entity.Id,
 
-                NatoRankTitleId = entity.NatoRankTitle.Id,
-
                 FirstName = entity.FirstName,
                 LastName = entity.LastName,
+
+                RankId = rankId,
+                TitleId = titleId,
 
                 NationId = entity.Nationality.Id,
 
@@ -651,20 +809,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return viewModel;
-        }
-
-        /// <summary>
-        /// Gets the User view model with the SelectLists filled with database data
-        /// </summary>
-        /// <returns>User view model with populated select lists</returns>
-        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
-        {
-            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
-            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
-            model.Nations = new SelectList(m_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name), "Id", "Name");
-            model.NatoRankTitles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get().OrderBy(rank => rank.Name), "Id", "Name");
-
-            return model;
         }
 
         /// <summary>
@@ -779,8 +923,47 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View of the update page.</returns>
         protected override ActionResult PrepareUpdateView(UserViewModel model)
         {
-            model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
+            ActionResult result;
+
+            var user = m_repositoryFacade.UserRepository.Get(model.Id);
+
+            if (user == null)
+            {
+                result = HttpNotFound();
+            }
+            else
+            {
+                var viewModel = new UserViewModel
+                {
+                    AdditionalAddressInfo = user.AdditionalAddressInfo,
+                    AdditionalEmail = user.AdditionalEmail,
+                    City = user.City,
+                    CountryId = user.Country.Id,
+                    Email = user.Email,
+                    Fax = user.Fax,
+                    FirstName = user.FirstName,
+                    HouseNo = user.HouseNo,
+                    Id = user.Id,
+                    LastName = user.LastName,
+                    NationId = user.Nationality.Id,
+                    NsnDsn = user.NsnDsn,
+                    Organisation = user.Organisation,
+                    Phone = user.Phone,
+                    Position = user.Position,
+                    RankId = user.NatoRankTitle.Id,
+                    RankTitleId = user.NatoRankTitle.Id,
+                    State = user.State,
+                    Status = user.Status,
+                    Street = user.Street,
+                    SubStatus = user.SubStatus,
+                    TitleId = user.NatoRankTitle.Id,
+                    ZipCode = user.ZipCode
+                };
+                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+                result = View("Update", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>
