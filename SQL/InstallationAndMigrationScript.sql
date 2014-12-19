@@ -3082,6 +3082,8 @@ BEGIN
 	INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
 	SELECT * FROM @TempVotingHistory
 	
+	UPDATE [cms].[dbo].[VotingPeriod] SET MeetingId=7126 WHERE MeetingId=7123
+
 END
 --------------------------------------------------------------------------------------------------------------------------
 -- migrate working papers and information papers -------------------------------------------------------------------------
