@@ -20,7 +20,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(agenda => agenda.Use_Next_Agenda)
                 .IsRequired();
 
-            HasRequired(agenda => agenda.AgendaItemIds);
+            //HasRequired(agenda => agenda.AgendaItemIds);
         }
     }
 }

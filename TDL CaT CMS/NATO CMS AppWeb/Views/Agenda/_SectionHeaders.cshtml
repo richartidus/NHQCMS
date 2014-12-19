@@ -114,8 +114,7 @@
         </div>
     </form>
 
-    <button class="btn btn-success"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Save</button>
-
+        <button class="btn btn-primary" id="SectionHeaderButtonSave"><span id="SectionHeaderButtonSaveIcon" class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Save</button>
     <br />
     <br />
     </script>
@@ -166,6 +165,10 @@
             $('#AddSectionHeader').on("click", "#AddNewSectionHeaderCloseButton", function () {
                 $('#AddSectionHeader').hide();
             })
+
+            $('#AddSectionHeader').on("click", "#SectionHeaderButtonSave", function () {
+                SaveNewSectionHeader();
+            });
             
         });
 
@@ -218,5 +221,65 @@
                         $("#dropDownHeader").append(option);
                     })
                 });
+            
         };
+
+
+        /// Saving new section header.
+
+        function SaveNewSectionHeader() {
+            $('#SectionHeaderButtonSaveIcon').removeClass('.glyphicon-floppy-disk');
+            $('#SectionHeaderButtonSave').text("Saving...");
+            $('#SectionHeaderButtonSave').attr("disabled", true);
+
+            var query = {
+                Name: $('#sectionTitle').val(),
+                Position: $('#positionInAgenda').val(),
+                Use_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked'),
+            };
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("SaveSectionHeader", "Agenda")",
+                data: query,
+                success: function (data) {
+                    $("#SectionHeaderButtonSave").attr("disabled", false);
+                    console.log(data.Success);
+                    if (data.Success === true) {
+                        $("#SectionHeaderButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
+                        setTimeout(function () {
+                            $("#SectionHeaderButtonSave")
+                                .removeClass("btn-success")
+                                .addClass("btn-primary")
+                                .removeAttr("disabled")
+                                .html('<i class="glyphicon glyphicon-save"></i> Save');
+                        }, 1750);
+                    }
+                    else {
+                        $("#SectionHeaderButtonSave").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                        $("#ErrorMessage").html("Warning!" + data.Exception);
+                        setTimeout(function () {
+                            $("#SectionHeaderButtonSave")
+                                .removeClass("btn-danger")
+                                .addClass("btn-primary")
+                                .removeAttr("disabled")
+                                .html('<span class="glyphicon glyphicon-floppy-disk"></span> Save')
+                        }, 1750);
+                        $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
+                    }
+
+                    console.log(data);
+                },
+                fail: function (data) {
+                    $('#SectionHeaderButtonSave').attr("disabled", false);
+                    $('#SectionHeaderButtonSave').removeClass(".btn-success");
+                    $('#SectionHeaderButtonSave').addClass(".btn-danger");
+                    $('#SectionHeaderButtonSave').text("Save Failed!");
+                    $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
+                    console.log(data);
+                }
+            });
+        }
+
+        /// End Saving new section header.
     </script>

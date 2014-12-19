@@ -81,18 +81,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
         /// </returns>
         [HttpPost]
-        public JsonResult SaveSectionHeader(SectionHeader newSectionHeader)
+        public JsonResult SaveSectionHeader(SectionHeaderViewModel saveSectionHeader)
         {
-            var success   = default(Boolean);
+            var success = default(Boolean);
             var exception = default(String);
+            var newSectionHeader = default(SectionHeader);
 
             try
             {
+                newSectionHeader = new SectionHeader
+                {
+                    Name = saveSectionHeader.Name,
+                    Position = saveSectionHeader.Position,
+                    Use_Next_Agenda = saveSectionHeader.Next_Agenda
+                };
                 _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
+                success = false;
                 exception = ex.Message;       // Add the error message to the json result.
             }
 

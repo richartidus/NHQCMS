@@ -54,7 +54,7 @@ namespace Nato.Cms.Models.Domain
 
         /// <summary>
         /// Full name of the nation
-        /// </summary>
+        /// </summary>        
         public string Name
         {
             get
