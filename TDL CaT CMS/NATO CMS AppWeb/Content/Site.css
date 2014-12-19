@@ -168,7 +168,7 @@ input[type="checkbox"].input-validation-error {
     margin-top: 55px;
     max-height: 630px;
     overflow: scroll;
-    position: fixed;
+    position: absolute;
 }
 
 #results td, #results th {
