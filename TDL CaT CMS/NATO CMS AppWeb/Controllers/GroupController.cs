@@ -358,12 +358,14 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
 
-            var groupViewModels = _repositoryFacade.GroupRepository.Get().Select(group => new JoinGroupListViewModel
-            {
-                Id = group.Id,
-                Name = group.Name,
-                UserStatusInGroup = GetAccountStatus(group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
-            });
+            var groupViewModels = _repositoryFacade.GroupRepository.Get()
+                .Where(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager))
+                .Select(group => new JoinGroupListViewModel
+                {
+                    Id = group.Id,
+                    Name = group.Name,
+                    UserStatusInGroup = GetAccountStatus(group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
+                });
 
             return View("JoinList", groupViewModels);
         }
