@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,11 +25,19 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Context to be used by the repository
         /// </summary>
-        /// <param name="connectionStringName">Name of the connection the config file</param>
-        protected EntityFrameworkRepositoryBase(string connectionStringName)
+        /// <param name="dbContext">Context that this repository will use to access the database</param>
+        protected EntityFrameworkRepositoryBase(CmsDbContext dbContext)
         {
-            var factory = new CmsDbContextFactory();
-            m_DbContext = factory.Create(connectionStringName);
+            this.m_DbContext = dbContext;
+        }
+
+        /// <summary>
+        /// Begins a new transaction on the database and returns the transactions context.
+        /// </summary>
+        /// <returns>Context for working with the transaction.</returns>
+        public DbContextTransaction BeginTransaction()
+        {
+            return m_DbContext.Database.BeginTransaction();
         }
 
         /// <summary>

@@ -6,7 +6,7 @@
 
 <h2>@ViewBag.Title</h2>
 
-<div>
+<div class="row-fluid">
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
@@ -26,6 +26,11 @@
                 @Html.LabelFor(nation => nation.ShortAbbreviation)
                 @Html.TextBoxFor(nation => nation.ShortAbbreviation)
                 @Html.ValidationMessageFor(nation => nation.ShortAbbreviation)
+            </li>
+            <li>
+                @Html.LabelFor(nation => nation.CommunityId)
+                @Html.DropDownListFor(nation => nation.CommunityId, Model.Communities)
+                @Html.ValidationMessageFor(nation => nation.CommunityId)
             </li>
             <li>
                 <input type="submit" value="Create" formaction="new" />

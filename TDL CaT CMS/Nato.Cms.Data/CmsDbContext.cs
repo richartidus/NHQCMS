@@ -1,12 +1,6 @@
+using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Data.Common;
 using System.Data.Entity;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Data
 {
@@ -27,7 +21,49 @@ namespace Nato.Cms.Data
         /// <param name="modelBuilder">Model Builder</param>
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
-            modelBuilder.Configurations.Add(new NationMap());                        
+            SetUpDatabaseEntityMaps(modelBuilder);
+            SetUpDatabaseConventions(modelBuilder);
         }
+
+        /// <summary>
+        /// Sets up the database entity mappings.
+        /// </summary>
+        /// <param name="modelBuilder"></param>
+        private void SetUpDatabaseEntityMaps(DbModelBuilder modelBuilder)
+        {
+            modelBuilder.Configurations.Add(new NationMap());
+            modelBuilder.Configurations.Add(new CommunityMap());
+            modelBuilder.Configurations.Add(new ClassificationMap());
+            modelBuilder.Configurations.Add(new GroupMapping());
+            modelBuilder.Configurations.Add(new ReleasabilityMap());
+            modelBuilder.Configurations.Add(new ConfigurationItemMap());
+            modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
+            modelBuilder.Configurations.Add(new MeetingModelMap());
+            modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
+            modelBuilder.Configurations.Add(new DocumentTypeMap());
+            modelBuilder.Configurations.Add(new DocumentFileMap());
+            modelBuilder.Configurations.Add(new NatoRankTitleMap());
+            modelBuilder.Configurations.Add(new UserMap());
+            modelBuilder.Configurations.Add(new MovementMap());
+            modelBuilder.Configurations.Add(new ChangeProposalMap());
+            modelBuilder.Configurations.Add(new MovementHistoryMap());
+            modelBuilder.Configurations.Add(new RevisionHistoryMap());
+            modelBuilder.Configurations.Add(new CommentSheetMap());
+            modelBuilder.Configurations.Add(new MultiLinkDocumentsMap());
+            modelBuilder.Configurations.Add(new MultiDocumentsDocumentFileLinkMap());
+            modelBuilder.Configurations.Add(new AccountMap());
+            modelBuilder.Configurations.Add(new NotificationMap());
+            modelBuilder.Configurations.Add(new AccountRejectionMap());
+        }
+
+        /// <summary>
+        /// Setup the conventions this database will use
+        /// </summary>
+        /// <param name="modelBuilder">Model builder to modify the conventions for</param>
+        private void SetUpDatabaseConventions(DbModelBuilder modelBuilder)
+        {
+            modelBuilder.Conventions.Add(new DateConvention());
+        }
+
     }
 }

@@ -11,6 +11,12 @@ namespace Nato.Cms.App.Web
             bundles.Add(new ScriptBundle("~/bundles/jquery").Include(
                         "~/Scripts/jquery-{version}.js"));
 
+            bundles.Add(new ScriptBundle("~/bundles/jquery-ui").Include(
+                "~/Scripts/jquery-ui-{version}.js"));
+
+            bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
+                    "~/Scripts/jquery.validate*"));
+
             // Use the development version of Modernizr to develop with and learn from. Then, when you're
             // ready for production, use the build tool at http://modernizr.com to pick only the tests you need.
             bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
@@ -25,7 +31,23 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new StyleBundle("~/Content/css").Include(
                       "~/Content/bootstrap.css",
-                      "~/Content/site.css"));
+                      "~/Content/site.css",
+                      "~/Content/intlTelInput.css"));
+
+            bundles.Add(new StyleBundle("~/Content/jquery-ui").Include(
+                       "~/Content/themes/base/datepicker.css",
+                       "~/Content/themes/base/all.css"));
+
+            bundles.Add(new ScriptBundle("~/bundles/formatter").Include(
+                "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
+
+            bundles.Add(new StyleBundle("~/Content/DataTables").Include(
+                "~/Content/DataTables-1.10.4/css/dataTables.bootstrap.css"));
+
+            bundles.Add(new ScriptBundle("~/bundles/DataTables-Generic").Include(
+                "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
+                "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                "~/Scripts/DataTable-GenericInit.js"));
         }
     }
 }

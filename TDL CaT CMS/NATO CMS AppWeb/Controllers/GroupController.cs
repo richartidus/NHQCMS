@@ -1,0 +1,341 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
+using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Web.Mvc;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for the group entity
+    /// </summary>
+    public class GroupController : Controller
+    {
+        /// <summary>
+        /// Repository for the controller
+        /// </summary>
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+
+        /// <summary>
+        /// Service to use to work with ASP.NET membership.
+        /// </summary>
+        private readonly IMembershipService m_membershipService = default(IMembershipService);
+
+        /// <summary>
+        /// Service to use to work with ASP.NET profiles.
+        /// </summary>
+        private readonly IProfileService m_profileSerivce = default(IProfileService);
+
+        /// <summary>
+        /// Group controller constructor
+        /// </summary>
+        /// <param name="repositoryFacade"></param>
+        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
+        {
+            _repositoryFacade = repositoryFacade;
+            m_membershipService = membershipService;
+            m_profileSerivce = profileService;
+        }
+
+        /// <summary>
+        /// Returns the index view for the groups
+        /// </summary>
+        /// <returns>View with list of all groups.</returns>
+        [RequireSuperUser]
+        public ActionResult Index()
+        {
+            var groups = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
+            return View("Index", groups);
+        }
+
+        /// <summary>
+        /// Returns a view for creating a new Group
+        /// </summary>
+        /// <returns>Blank view</returns>
+        [HttpGet]
+        [RequireSuperUser]
+        public ActionResult New()
+        {
+            AddAvailableParentsToViewBag();
+            return View("New", new GroupViewModel());
+        }
+
+        /// <summary>
+        /// Adds parents available for selection to the view bag 
+        /// </summary>
+        private void AddAvailableParentsToViewBag()
+        {
+            var availableParents = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
+            ViewBag.ParentSelection = availableParents;
+        }
+
+        /// <summary>
+        /// Creates a new group based on model. If database insert is successful also creates SharePoint site.
+        /// </summary>
+        /// <param name="model">Model to create</param>
+        /// <returns>View</returns>
+        [HttpPost]
+        [RequireSuperUser]
+        [ValidateAntiForgeryToken]
+        public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
+        {
+            ActionResult returnResult = View(model);
+            ValidateAlgorithmAndPrefixChoice(model);
+
+            if (ModelState.IsValid)
+            {
+                var group = ConvertToDomainModel(model);
+
+                try
+                {
+                    _repositoryFacade.GroupRepository.Save(group);
+
+                    SharePointAdmin.CreateWeb(model.Name, string.Empty);
+
+                    returnResult = RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    AddAvailableParentsToViewBag();
+                }
+            }
+            else
+            {
+                AddAvailableParentsToViewBag();
+            }
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Returns a view for updating the model
+        /// </summary>
+        /// <param name="id">Id of entity to update</param>
+        /// <returns>View to update the model with</returns>
+        [HttpGet]
+        [RequireSuperUser]
+        public ActionResult Update(int id)
+        {
+            ActionResult view;
+
+            try
+            {
+                var group = _repositoryFacade.GroupRepository.Get(id);
+                var viewModel = ConvertToViewModel(group);
+                AddAvailableParentsToViewBag();
+                view = View("Update", viewModel);
+            }
+            catch (Exception)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            return view;
+        }
+
+        /// <summary>
+        /// Updates the model in the database
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns>View depends on success</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireSuperUser]
+        public ActionResult Update(GroupViewModel model)
+        {
+            ActionResult view = View(model);
+
+            ValidateAlgorithmAndPrefixChoice(model);
+
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var group = ConvertToDomainModel(model);
+
+                    var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                    sharePointHelper.RenameSite(model.ExistingName, group.Name);
+
+                    _repositoryFacade.GroupRepository.Save(group);
+
+                    view = RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    AddAvailableParentsToViewBag();
+                }
+            }
+            else
+            {
+                AddAvailableParentsToViewBag();
+            }
+            return view;
+        }
+
+        /// <summary>
+        /// Validates the users choice of algorithm for document number generation. Adds error to the model state
+        /// </summary>
+        /// <param name="model"></param>
+        /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
+        private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
+        {
+            if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
+            {
+                ModelState.AddModelError("", "Only groups with no group type can have no document prefix");
+            }
+        }
+
+        /// <summary>
+        /// Converts a group domain object into a group view model
+        /// </summary>
+        /// <param name="group">Group to change</param>
+        /// <returns></returns>
+        private static GroupViewModel ConvertToViewModel(Group group)
+        {
+
+            var viewGroup = new GroupViewModel
+            {
+                Id = group.Id,
+                Name = group.Name,
+                ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
+                ParentName = group.Parent!=null ? group.Parent.Name:string.Empty,
+                DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
+                GroupType = group.GroupType,
+                SharePointUrl = SharePointHelper.GetSiteUrl(group.Name),
+                ExistingName = group.Name
+            };
+            return viewGroup;
+        }
+
+        /// <summary>
+        /// Converts from the group view model to the domain model
+        /// </summary>
+        /// <param name="viewModel">View model to convert</param>
+        /// <returns>Convert domain object</returns>
+        private Group ConvertToDomainModel(GroupViewModel viewModel)
+        {
+            var group = new Group(viewModel.Id, viewModel.Name)
+                        {
+                            GroupType = viewModel.GroupType,
+                            DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+                        };
+
+            if (viewModel.ParentId != null)
+            {
+                group.ChangeParent(_repositoryFacade.GroupRepository.Get(viewModel.ParentId.Value));
+            }
+            return group;
+        }
+
+        /// <summary>
+        /// Returns a view to manage a specifice group
+        /// </summary>
+        /// <param name="id">Id of the group</param>
+        /// <returns>View for managing a group</returns>
+        [RequireUserInGroup("id")]
+        public ActionResult Manage(int id)
+        {
+            var group = _repositoryFacade.GroupRepository.Get(id);
+            var groupView = ConvertToViewModel(group);
+            groupView.DocumentTypes= _repositoryFacade.DocTypeRepository.Get().Select(dt => dt).ToList();
+
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
+
+            return View("Manage", groupView);
+        }
+
+        /// <summary>
+        /// Gets a list of the participants for the passed group.
+        /// </summary>
+        /// <param name="id">The ID of the group to get the participants for.</param>
+        /// <returns>List of participants.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        public ActionResult Participants(int id)
+        {
+            var participants = GetParticipantsForGroup(id);
+
+            return View("Participants", participants);
+        }
+
+        /// <summary>
+        /// Gets a list of active participants for the passed group.
+        /// </summary>
+        /// <param name="groupId">The ID of the group to get the participants for.</param>
+        /// <returns>List of ParticipantViewModel.</returns>
+        private IEnumerable<ParticipantsViewModel> GetParticipantsForGroup(int groupId)
+        {
+            var participantsList = new List<ParticipantsViewModel>();
+
+            var accounts = _repositoryFacade.AccountRepository.Get()
+                .Where(account =>
+                    account.Group.Id == groupId
+                    && account.Status == Account.AccountStatus.Activated)
+                .OrderBy(account =>
+                    account.User.LastName);
+
+            foreach (var account in accounts)
+            {
+                var participantViewModel = GetParticipantViewModelFromUser(account.User, IsAccountHeadOfDelegation(account), IsAccountManager(account));
+                participantsList.Add(participantViewModel);
+            }
+
+            ViewBag.GroupName = _repositoryFacade.GroupRepository.Get(groupId).Name;
+            return participantsList;
+        }
+
+        /// <summary>
+        /// Gets whether the passed account is a Head of Delegation or not.
+        /// </summary>
+        /// <param name="account">The account to check for HoD role.</param>
+        /// <returns>True if account is a HoD, false otherwise.</returns>
+        private bool IsAccountHeadOfDelegation(Account account)
+        {
+            return account.Role == Account.Roles.HeadOfDelegation;
+        }
+
+        /// <summary>
+        /// Gets whether the passed account is a Manager or not.
+        /// </summary>
+        /// <param name="account">The account to check for manager role.</param>
+        /// <returns>True if account is a manager, false otherwise.</returns>
+        private bool IsAccountManager(Account account)
+        {
+            return account.Role == Account.Roles.Manager;
+        }
+
+        /// <summary>
+        /// Converts a User domain model to a Participant view model.
+        /// </summary>
+        /// <param name="user">The user domain model to convert from.</param>
+        /// <param name="isHeadOfDelegation">Whether the participant should be marked as a Head of Delegation or not.</param>
+        /// <param name="isManager">Whether the participant should be marked as a Manager or not.</param>
+        /// <returns>Participant view model with passed users data in it.</returns>
+        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, bool isHeadOfDelegation, bool isManager)
+        {
+            var participantViewModel = new ParticipantsViewModel
+            {
+                UserId             = user.Id,
+                LastName           = user.LastName,
+                FirstName          = user.FirstName,
+                Nationality        = user.Nationality.Name,
+                IsHeadOfDelegation = isHeadOfDelegation,
+                IsManager          = isManager,
+                Status             = user.Status.ToString(),
+                SubStatus          = user.SubStatus.ToString(),
+                Organisation       = user.Organisation
+            };
+
+            return participantViewModel;
+        }
+    }
+}

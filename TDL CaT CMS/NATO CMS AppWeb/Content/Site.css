@@ -16,6 +16,81 @@ textarea {
     max-width: 280px;
 }
 
+/* /// Login styles /// */
+/* Allow 100% wide text boxes on login page. */
+.login-form input {
+    max-width: 100%;
+}
+/* Make login form errors bold. */
+.login-form ul {
+    list-style-type: none;
+    padding: 0;
+}
+.login-form .alert {
+    font-weight: bold;
+}
+/* /// End login styles /// */
+
+/* /// Request access styles /// */
+/* Override intl-tel-input to display as block */
+.request-access-form input, .request-access-form select {
+    max-width: 100%;
+}
+.request-access-form .optional-tag {
+    color: #999;
+    font-style: italic;
+}
+.request-access-form ul {
+    list-style-type: none;
+    padding: 0;
+}
+.request-access-form .alert {
+    font-weight: bold;
+}
+/* /// End request access styles /// */
+
+/* /// Notification styles /// */
+.navbar-badge {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+.navbar-badge > span {
+    border-radius: 20px;
+    padding: 3px 15px;
+    font-size: 20px;
+}
+.navbar-badge .glyphicon {
+    font-size: 28px;
+}
+
+.badge-action-notification {
+    background-color: #c9302c;
+}
+.badge-info-notification {
+    background-color: #5bc0de;
+}
+
+.notification-table a {
+    height: 100%;
+    width: 100%;
+    display: block;
+    text-decoration: none;
+}
+/* /// End notification styles /// */
+
+/* Helper class to vertical-align table cells in the middle. */
+.table-middle td {
+    vertical-align: middle !important;
+}
+
+/* Scrollable drop-down menu for long menus */
+/* See: http://stackoverflow.com/questions/19227496/scrollable-menu-with-bootstrap-3-menu-expanding-its-container-when-it-should-n */
+.scrollable-menu {
+    height: auto;
+    max-height: 600px;
+    overflow-x: hidden;
+}
+
 /* styles for validation helpers */
 .field-validation-error {
     color: #b94a48;
@@ -39,4 +114,17 @@ input[type="checkbox"].input-validation-error {
 
 .validation-summary-valid {
     display: none;
+}
+
+.row-fluid {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.container > * {
+    float: left;
+}
+
+.span6 {
+    width: 50%;
 }

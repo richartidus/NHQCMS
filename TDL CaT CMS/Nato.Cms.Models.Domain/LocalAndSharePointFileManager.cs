@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Net;
+using Nato.Cms.SharePoint;
+
+namespace Nato.Cms.Models.Domain
+{
+    public class LocalAndSharePointFileManager
+    {
+        public const string LocalPath = "/docs";
+        public const string Success = "true";
+        private const string TemplatesPath = "templates/{0}_template";
+
+        /// <summary>
+        /// create new document with the DocumentFileGenerator, then upload to sharepoint with the SharePointFileHandler
+        /// </summary>
+        /// <param name="docFile"></param>
+        /// <param name="metaTags"></param>
+        /// <param name="groupName"></param>
+        /// <param name="docType"></param>
+        /// <param name="cookie"></param>
+        /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
+        public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie)
+        {
+            string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+
+            string localTemplateName = String.Format(TemplatesPath+docType.FileType.TemplateExtension, docType.Name);
+            string file;
+            string result = CheckoutDocument(groupName, localTemplateName, false,cookie, out file);
+
+            if (!result.Equals(Success))
+                return result;
+
+            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
+                return "Document File Creation Failed";
+
+            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, location,cookie))
+                return "Uploading File to SharePoint failed";
+
+            return Success;
+        }
+
+        /// <summary>
+        /// commit changes to sharepoint but maintain checkout for further editing
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <param name="cookie"></param>
+        /// <returns></returns>
+        public static string CommitChanges(string groupName, string fileName,Cookie cookie)
+        {
+            if (!SharePointFileHandler.UpdateExistingFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory + LocalPath,cookie))
+                return "Uploading File to SharePoint failed";
+
+            return Success;
+        }
+
+        /// <summary>
+        /// checks out and opens a file from sharepoint
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <param name="checkout"></param>
+        /// <param name="cookie"></param>
+        /// <param name="file"></param>
+        /// <returns></returns>
+        public static string CheckoutDocument(string groupName, string fileName, bool checkout,Cookie cookie, out string file)
+        {
+            byte[] byteArray = SharePointFileHandler.GetExistingFile(fileName, groupName, AppDomain.CurrentDomain.BaseDirectory+LocalPath,checkout,cookie);
+
+            if (byteArray == null)
+            {
+                file = null;
+                return "Could Not read from SharePoint";
+            }
+            string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory+ LocalPath, fileName);
+            string directory = Path.GetDirectoryName(filePath);
+            
+            if (directory != null && !Directory.Exists(directory))
+                Directory.CreateDirectory(directory);
+
+            File.WriteAllBytes(filePath, byteArray);
+
+            if (!File.Exists(filePath))
+            {
+                file = null;
+                return "Could Not Write File to disk";
+            }
+
+            file = string.Format("{0}/{1}", LocalPath, fileName);
+            return Success;
+        }
+
+        /// <summary>
+        /// discards the checkout and deletes the local copy
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <param name="cookie"></param>
+        /// <returns></returns>
+        public static string DiscardCheckoutAndDeleteLocalFile(string groupName, string fileName,Cookie cookie)
+        {
+
+            string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
+
+            if (!SharePointFileHandler.DiscardCheckout(fileName, groupName,cookie))
+                return "Could Not Check in file";
+
+            if (!File.Exists(filePath))
+                return Success;
+
+            try
+            {
+                File.Delete(filePath);
+            }
+            catch (Exception)
+            {
+                return "Could Not Delete File";
+            }
+
+            return Success;
+        }
+
+        /// <summary>
+        /// checkin document changes
+        /// </summary>
+        /// <param name="groupName"></param>
+        /// <param name="fileName"></param>
+        /// <param name="description"></param>
+        /// <param name="email"></param>
+        /// <param name="cookie"></param>
+        /// <returns></returns>
+        public static string CheckInDocumentChangesWithDescription(string groupName, string fileName, string description,string email,Cookie cookie)
+        {
+            string filePath = string.Format("{0}/{1}", AppDomain.CurrentDomain.BaseDirectory + LocalPath, fileName);
+
+            if (!SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description, AppDomain.CurrentDomain.BaseDirectory + LocalPath, email,cookie))
+                return "Could Not Check File In";
+
+            if (!File.Exists(filePath))
+                return Success;
+
+            try
+            {
+                File.Delete(filePath);
+            }
+            catch (Exception)
+            {
+                return "Could Not Delete File";
+            }
+
+            return Success;
+        }
+
+        public static string PublishDocumentAsPdf(DocumentFile inDoc,FileType pdf,FileType existing,Cookie cookie,out DocumentFile doc)
+        {
+            doc = inDoc;
+            string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+            string file = doc.Name;
+            string result=CheckoutDocument(doc.Meeting.Group.Name,doc.Name,false,cookie,out file);
+            if (!result.Equals(Success))
+                return result;
+
+            if (!DocumentFileGenerator.ConvertToPdf(location, doc))
+                return "could not convert file";
+
+            doc.Status = FileStatus.Accepted;
+            doc.SetFileType(pdf.Id);
+            doc.Name = doc.Name.Replace(existing.FileExtension, pdf.FileExtension);
+
+            if (!SharePointFileHandler.CreateNewFile(doc.Name, doc.Meeting.Group.Name, location, cookie))
+                return "Uploading File to SharePoint failed";
+
+            return Success;
+        }
+    }
+}

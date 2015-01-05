@@ -1,0 +1,40 @@
+@model Nato.Cms.App.Web.Models.ConfigurationItemViewModel
+
+@{
+    ViewBag.Title = string.Format("{0} Editions",Model.Name);
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <p>
+        @Html.ActionLink("New...", "New", new { id = Model.Id })
+    </p>
+
+    <table class="table table-hover table-middle">
+        <tr>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+
+            </th>
+        </tr>
+
+        @foreach (var item in Model.Editions)
+        {
+            <tr>
+                <td>
+                    @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+                </td>
+                <td class="text-right">
+                    @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+                </td>
+            </tr>
+        }
+    </table>
+
+    <div>
+        @Html.ActionLink("Back to Configuration Items", "Index", "ConfigurationItem", new { id = Model.GroupId }, null)
+    </div>
+</div>

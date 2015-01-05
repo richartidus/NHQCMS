@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Responsible for representing a Nation within the Domain model 
     /// </summary>
-    public class Nation:DataStoreEntityBase<int>
+    public class Nation:DataStoreEntityBase<Nation,int>
     {
         /// <summary>
         /// Regualar expression that validates Nations abbreviations   
@@ -46,7 +46,12 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="ShortAbbreviation"/> property
         /// </summary>
         private string m_ShortAbbreviation = string.Empty;
- 
+
+        /// <summary>
+        /// Member variable for <see cref="CommunityId"/> property
+        /// </summary>
+        private int m_CommunityId;
+
         /// <summary>
         /// Full name of the nation
         /// </summary>
@@ -118,6 +123,25 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// ID of the community this nation belongs to
+        /// </summary>
+        public int CommunityId {
+            get
+            {
+                return m_CommunityId;
+            }
+            set
+            {
+                m_CommunityId = value;
+            }
+        }
+
+        /// <summary>
+        /// Navigation property to community this nation belongs to
+        /// </summary>
+        public virtual Community Community { get; set; }
+
+        /// <summary>
         /// Validate abbreviation
         /// </summary>
         /// <param name="abbreviation">Abbreviation to validate</param>
@@ -141,9 +165,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Hidden private constructor used for loading from EF
+        /// Required for EF to solve the many to many between Nation and Releasability
         /// </summary>
-        private Nation()
+        public virtual ICollection<Releasability> Releasabilities { get; set; }
+
+        /// <summary>
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        /// </summary>
+        protected Nation()
         {
 
         }

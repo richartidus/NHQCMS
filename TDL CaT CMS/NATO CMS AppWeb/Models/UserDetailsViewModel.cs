@@ -1,0 +1,162 @@
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.SharePoint.Client;
+using Nato.Cms.Models.Domain;
+using Group = Nato.Cms.Models.Domain.Group;
+
+namespace Nato.Cms.App.Web.Models
+{
+    /// <summary>
+    /// View model representing a users details.
+    /// </summary>
+    public class UserDetailsViewModel
+    {
+        /// <summary>
+        /// The ID of the user in the database.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
+        /// The users NATO Rank or Title.
+        /// </summary>
+        [Required]
+        [DisplayName("NATO Rank / Title")]
+        public string NatoRankTitle { get; set; }
+
+        /// <summary>
+        /// The last name of the user.
+        /// </summary>
+        [Required]
+        [MaxLength(30)]
+        [DisplayName("Last Name")]
+        public string LastName { get; set; }
+
+        /// <summary>
+        /// The first name of the user.
+        /// </summary>
+        [Required]
+        [MaxLength(30)]
+        [DisplayName("First Name")]
+        public string FirstName { get; set; }
+
+        /// <summary>
+        /// The ID of the users nationality.
+        /// </summary>
+        [Required]
+        [DisplayName("Nationality")]
+        public string Nationality { get; set; }
+
+        /// <summary>
+        /// The ID of the service the user belongs to.
+        /// </summary>
+        //[Required]
+        //[DisplayName("Service")]
+        //public string Service { get; set; }
+
+        /// <summary>
+        /// The organisation / company the user belongs to.
+        /// </summary>
+        [Required]
+        [MaxLength(30)]
+        public string Organisation { get; set; }
+
+        /// <summary>
+        /// The users job or position within their organisation.
+        /// </summary>
+        [Required]
+        [MaxLength(50)]
+        [DisplayName("Position / Job Title")]
+        public string Position { get; set; }
+
+        /// <summary>
+        /// The users email address.
+        /// </summary>
+        [Required]
+        [EmailAddress]
+        [MaxLength(255)]
+        public string Email { get; set; }
+
+        /// <summary>
+        /// An additional email address for the user.
+        /// </summary>
+        [EmailAddress]
+        [MaxLength(255)]
+        [DisplayName("Additional Email")]
+        public string AdditionalEmail { get; set; }
+
+        /// <summary>
+        /// The users phone number.
+        /// </summary>
+        [Required]
+        [MaxLength(25)]
+        public string Phone { get; set; }
+
+        /// <summary>
+        /// The users NSN or DSN number.
+        /// </summary>
+        [MaxLength(8)]
+        [DisplayName("NSN / DSN")]
+        public string NsnDsn { get; set; }
+
+        /// <summary>
+        /// The users Fax number.
+        /// </summary>
+        [MaxLength(25)]
+        public string Fax { get; set; }
+
+        /// <summary>
+        /// Any additional information about the users address.
+        /// </summary>
+        [DisplayName("Additional Address Information")]
+        public string AdditionalAddressInfo { get; set; }
+
+        /// <summary>
+        /// The street address of the user.
+        /// </summary>
+        [Required]
+        [MaxLength(50)]
+        public string Street { get; set; }
+
+        /// <summary>
+        /// The users house number.
+        /// </summary>
+        [MaxLength(30)]
+        [DisplayName("House Number")]
+        public string HouseNo { get; set; }
+
+        /// <summary>
+        /// The city the users address is in.
+        /// </summary>
+        [Required]
+        [MaxLength(30)]
+        public string City { get; set; }
+
+        /// <summary>
+        /// The ZIP/Post code of the users address.
+        /// </summary>
+        [Required]
+        [DataType(DataType.PostalCode)]
+        [MaxLength(10)]
+        [DisplayName("ZIP Code")]
+        public string ZipCode { get; set; }
+
+        /// <summary>
+        /// The state/county of the users address.
+        /// </summary>
+        [Required]
+        [MaxLength(30)]
+        public string State { get; set; }
+
+        /// <summary>
+        /// The country of the users address.
+        /// </summary>
+        [Required]
+        public int CountryId { get; set; }
+
+        /// <summary>
+        /// The group accounts this user has.
+        /// </summary>
+        public IEnumerable<AccountViewModel> GroupAccounts { get; set; }
+    }
+}

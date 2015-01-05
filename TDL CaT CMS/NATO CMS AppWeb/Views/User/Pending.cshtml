@@ -1,0 +1,330 @@
+@model Nato.Cms.App.Web.Models.PendingAccountsViewModel
+@{
+    ViewBag.Title = "Pending";
+}
+
+<h2>Pending</h2>
+
+@if (TempData["ApprovalSuccess"] != null)
+{
+    <div class="row-fluid">
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-check"></span> User has been approved.
+        </div>
+    </div>
+}
+
+@if (TempData["RejectionSuccess"] != null)
+{
+    <div class="row-fluid">
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-check"></span> User has been rejected.
+        </div>
+    </div>
+}
+
+@if (TempData["ApprovalError"] != null)
+{
+    <div class="row-fluid">
+        <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-exclamation-sign"></span> @TempData["ApprovalError"]
+        </div>
+    </div>
+}
+
+@Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
+
+@if (!Model.PendingHoDApprovals.Any() && !Model.PendingManagerApprovals.Any())
+{
+    <div class="row-fluid">
+        <div class="alert alert-info" role="alert">
+            <span class="glyphicon glyphicon-info-sign"></span> There are no pending accounts that you can verify.
+        </div>
+    </div>
+}
+else
+{
+    if (Model.PendingHoDApprovals.Any())
+    {
+        <div class="row-fluid">
+            <h3>Awaiting Head of Delegation Approval</h3>
+            <p>
+                The following accounts are awaiting your approval as the head of delegation of a nation within a group.
+                Approving these accounts will send a request to the group managers for approval.
+            </p>
+            @foreach (var account in Model.PendingHoDApprovals)
+            {
+                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
+                using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("AccountId", account.Id)
+                    <div class="panel panel-default">
+                        <div class="panel-heading" style="font-size: 24px;">
+                            @account.User.FirstName @account.User.LastName
+                        </div>
+
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td>Group</td>
+                                    <td>@account.Group.Name</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Last Name</td>
+                                    <td>@account.User.LastName</td>
+                                </tr>
+                                <tr>
+                                    <td>First Name</td>
+                                    <td>@account.User.FirstName</td>
+                                </tr>
+                                <tr>
+                                    <td>Nationality</td>
+                                    <td>@account.User.Nationality.Name</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Organisation / Company</td>
+                                    <td>@account.User.Organisation</td>
+                                </tr>
+                                <tr>
+                                    <td>Position / Job Title</td>
+                                    <td>@account.User.Position</td>
+                                </tr>
+
+                                @if (account.User.AdditionalAddressInfo != null)
+                                {
+                                    <tr>
+                                        <td>Additional Address Information</td>
+                                        <td>@account.User.AdditionalAddressInfo</td>
+                                    </tr>
+                                }
+                                @if (account.User.HouseNo != null)
+                                {
+                                    <tr>
+                                        <td>House Number</td>
+                                        <td>@account.User.HouseNo</td>
+                                    </tr>
+                                }
+                                <tr>
+                                    <td>Street</td>
+                                    <td>@account.User.Street</td>
+                                </tr>
+                                <tr>
+                                    <td>City</td>
+                                    <td>@account.User.City</td>
+                                </tr>
+                                <tr>
+                                    <td>State</td>
+                                    <td>@account.User.State</td>
+                                </tr>
+                                <tr>
+                                    <td>Zip Code</td>
+                                    <td>@account.User.ZipCode</td>
+                                </tr>
+                                <tr>
+                                    <td>Country</td>
+                                    <td>@account.User.Country.Name</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Phone</td>
+                                    <td>@account.User.Phone</td>
+                                </tr>
+                                @if (account.User.Fax != null)
+                                {
+                                    <tr>
+                                        <td>Fax</td>
+                                        <td>@account.User.Fax</td>
+                                    </tr>
+                                }
+                                
+                                <tr>
+                                    <td>Email</td>
+                                    <td>@account.User.Email</td>
+                                </tr>
+                                @if (account.User.AdditionalEmail != null)
+                                {
+                                    <tr>
+                                        <td>Additional Email</td>
+                                        <td>@account.User.AdditionalEmail</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="panel-footer">
+                            <div class="btn-toolbar pull-right" >
+                                <div class="input-group" style="max-width: 350px;">
+                                    <span class="input-group-addon">Requested User Type</span>
+                                    <input type="text" value="@requestedRole" class="form-control" readonly />
+                                </div>
+
+                                <div class="input-group" style="max-width: 450px;">
+                                    <span class="input-group-addon">Actual User Type</span>
+                                    @Html.DropDownListFor(model => model.ActualRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                                    <span class="input-group-btn">
+                                        <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Approve</button>
+                                    </span>
+                                </div>
+
+                                <div class="btn-group">
+                                    <a href="@Url.Action("PendingReject", new { id = @account.Id })" class="btn btn-danger"><span class="glyphicon glyphicon-remove"></span> Reject</a>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    }
+
+    if (Model.PendingManagerApprovals.Any())
+    {
+        <div class="row-fluid">
+            <h3>Awaiting Manager Approval</h3>
+            <p>
+                The following accounts are awaiting your approval as a group manager.
+                Approving these accounts will grant the user access with the displayed role.
+                If the user does not have login credentials yet they will be created.
+            </p>
+            @foreach (var account in Model.PendingManagerApprovals)
+            {
+                var requestedRole = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Account.Roles>(account.Role);
+                using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("AccountId", account.Id)
+                    <div class="panel panel-default">
+                        <div class="panel-heading" style="font-size: 24px;">
+                            @account.User.FirstName @account.User.LastName
+                        </div>
+
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td>Group</td>
+                                    <td>@account.Group.Name</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Last Name</td>
+                                    <td>@account.User.LastName</td>
+                                </tr>
+                                <tr>
+                                    <td>First Name</td>
+                                    <td>@account.User.FirstName</td>
+                                </tr>
+                                <tr>
+                                    <td>Nationality</td>
+                                    <td>@account.User.Nationality.Name</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Organisation / Company</td>
+                                    <td>@account.User.Organisation</td>
+                                </tr>
+                                <tr>
+                                    <td>Position / Job Title</td>
+                                    <td>@account.User.Position</td>
+                                </tr>
+
+                                @if (account.User.AdditionalAddressInfo != null)
+                                {
+                                    <tr>
+                                        <td>Additional Address Information</td>
+                                        <td>@account.User.AdditionalAddressInfo</td>
+                                    </tr>
+                                }
+                                @if (account.User.HouseNo != null)
+                                {
+                                    <tr>
+                                        <td>House Number</td>
+                                        <td>@account.User.HouseNo</td>
+                                    </tr>
+                                }
+                                <tr>
+                                    <td>Street</td>
+                                    <td>@account.User.Street</td>
+                                </tr>
+                                <tr>
+                                    <td>City</td>
+                                    <td>@account.User.City</td>
+                                </tr>
+                                <tr>
+                                    <td>State</td>
+                                    <td>@account.User.State</td>
+                                </tr>
+                                <tr>
+                                    <td>Zip Code</td>
+                                    <td>@account.User.ZipCode</td>
+                                </tr>
+                                <tr>
+                                    <td>Country</td>
+                                    <td>@account.User.Country.Name</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Phone</td>
+                                    <td>@account.User.Phone</td>
+                                </tr>
+                                @if (account.User.Fax != null)
+                                {
+                                    <tr>
+                                        <td>Fax</td>
+                                        <td>@account.User.Fax</td>
+                                    </tr>
+                                }
+
+                                <tr>
+                                    <td>Email</td>
+                                    <td>@account.User.Email</td>
+                                </tr>
+                                @if (account.User.AdditionalEmail != null)
+                                {
+                                    <tr>
+                                        <td>Additional Email</td>
+                                        <td>@account.User.AdditionalEmail</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="panel-footer">
+                            <div class="btn-toolbar pull-right">
+                                <div class="input-group" style="max-width: 350px;">
+                                    <span class="input-group-addon">Requested User Type</span>
+                                    <input type="text" value="@requestedRole" class="form-control" readonly />
+                                </div>
+
+                                @if (account.ApprovedByHoD)
+                                {
+                                    <div class="input-group" style="max-width: 450px;">
+                                        <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="input-group" style="max-width: 450px;">
+                                        <span class="input-group-addon">Actual User Type</span>
+                                        @Html.DropDownListFor(model => model.ActualRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                                        <span class="input-group-btn">
+                                            <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                        </span>
+                                    </div>
+                                }
+
+                                <div class="btn-group">
+                                    <a href="@Url.Action("PendingReject", new { id = @account.Id })" class="btn btn-danger"><span class="glyphicon glyphicon-remove"></span> Reject</a>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    }
+}

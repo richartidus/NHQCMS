@@ -1,0 +1,21 @@
+@using Nato.Cms.Models.Domain
+@model Nato.Cms.App.Web.Models.GroupViewModel
+
+@{
+    ViewBag.Title = string.Format("{0} Management",Model.Name);
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <ul>
+        <li>@Html.ActionLink("Participants", "Participants", new { id = Model.Id })</li>
+        @if (Model.CurrentUserIsManager)
+        {
+            <li>@Html.ActionLink("Configuration Items", "Index", "ConfigurationItem", new { id = Model.Id }, null)</li>
+            <li>@Html.ActionLink("Meetings", "Index", "Meeting", new { id = Model.Id }, null)</li>
+        }
+        
+        <li>@Html.ActionLink("Existing Documents", "Index", "Documents", new { groupId = Model.Id }, null)</li>
+        <li>@Html.ActionLink("Pending documents", "PendingDocuments", "Documents", new {groupId = Model.Id },null)</li>
+    </ul>
+</div>

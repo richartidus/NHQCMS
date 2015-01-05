@@ -1,0 +1,263 @@
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
+using System;
+using System.Linq;
+using System.Net;
+using System.Web.Mvc;
+using Nato.Cms.Common;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Filters;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for meeting views
+    /// </summary>
+    public class MeetingController : StandardMvcControllerBase<IMeetingRepository,MeetingViewModel,Meeting,int>
+    {
+
+        /// <summary>
+        /// Group Repository
+        /// </summary>
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="repositoryFacade"></param>
+        public MeetingController(RepositoryFacade repositoryFacade):base(repositoryFacade.MeetingRepository)
+        {
+            _repositoryFacade = repositoryFacade;
+        }
+
+        /// <summary>
+        /// Returns meetings for specified group
+        /// </summary>
+        /// <param name="id">Id of the group to manage meetings for</param>
+        /// <returns>Index view </returns>
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        public ActionResult Index(int id)
+        {
+            ActionResult view;
+
+            try
+            {
+                var group = _repositoryFacade.GroupRepository.Get(id);
+
+                var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
+                view = View("Index", viewModel);
+
+                var meetingsForGroup = _repositoryFacade.MeetingRepository.Get(group);
+                var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
+                viewModel.Meetings = viewMeetingViewModels;
+            }
+            catch(EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            return view;
+        }
+
+        /// <summary>
+        /// Conversion from meeting entity to view model.
+        /// </summary>
+        /// <returns>Meeting view model</returns>
+        protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
+        {
+            var viewModel = new MeetingViewModel
+            {
+                Id= meeting.Id,
+                Number = meeting.Number,
+                HostId = meeting.HostId,
+                HostName = meeting.Host.Name,
+                Start = meeting.Start,
+                End= meeting.End,
+                GroupId = meeting.Group.Id,
+                Location = meeting.Location
+            };
+
+            return viewModel;
+
+        }
+
+        /// <summary>
+        /// Returns a view for creating new meetings
+        /// </summary>
+        /// <returns></returns>
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [HttpGet]
+        public ActionResult New(int id)
+        {
+            var suggestedNumber = GetSuggestedNextMeetingNumber(id);
+            var model = new MeetingViewModel { Number=suggestedNumber, GroupId = id, Start = DateTime.Now, End = DateTime.Now };     
+            var view = PrepareNewView(model);            
+            return view;
+        }
+
+        /// <summary>
+        /// Ovveride the New method so we can use attributes on it.
+        /// </summary>
+        /// <param name="model">The view model to pass to the base New method.</param>
+        /// <returns>Result of inherited classes New method.</returns>
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [HttpPost]
+        public override ActionResult New(MeetingViewModel model)
+        {
+            return base.New(model);
+        }
+
+        /// <summary>
+        /// Suggests the next meeting number based on the number of the latest scheduled meeting
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        private int GetSuggestedNextMeetingNumber(int groupId)
+        {
+            int suggestedNumber = 1;
+            var group = _repositoryFacade.GroupRepository.Get(groupId);
+            var meetingsForGroup = _repositoryFacade.MeetingRepository.Get(group);
+            var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m=>m.End).FirstOrDefault();
+
+            if(latestScheduledMeeting != null && !(latestScheduledMeeting.Equals(default(Meeting))))
+                suggestedNumber = latestScheduledMeeting.Number+1;
+
+            return suggestedNumber;
+
+        }
+
+        /// <summary>
+        /// Converts the model into an entity
+        /// </summary>
+        /// <param name="model">Model to convert</param>
+        /// <returns>converted entity</returns>
+        protected override Meeting ConvertToDomainModel(MeetingViewModel model)
+        {
+            model.Start = model.Start.ChangeKindToUTC();
+            model.End = model.End.ChangeKindToUTC();
+            var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
+            var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
+            {
+                Host = _repositoryFacade.NationRepository.Get(model.HostId),
+                Location = model.Location
+            };
+            return newMeeting;
+        }
+
+
+        /// <summary>
+        /// Prepares the update view for the update actions
+        /// </summary>
+        /// <param name="model">Model to attached to view</param>
+        /// <returns>Prepared update view</returns>
+        protected override ActionResult PrepareUpdateView(MeetingViewModel model)
+        {
+            model.AvailableHosts = BuildAvailableHostsSelectList();
+            var view = View("Update", model);
+            return view;
+        }
+
+        /// <summary>
+        /// Overrides the base Update method so we can use attributes on it.
+        /// </summary>
+        /// <param name="id">ID of the meeting to update.</param>
+        /// <returns>Base classes Update method result.</returns>
+        [HttpGet]
+        [RequireUserInGroupWithRoleFromMeeting("id", Account.Roles.Manager)]
+        public override ActionResult Update(int id)
+        {
+            return base.Update(id);
+        }
+
+        /// <summary>
+        /// Updates the meeting in the database
+        /// </summary>
+        /// <param name="model">Model to update meeting with</param>
+        /// <returns>Appropriate view depending on result</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroupWithRoleFromMeeting("id", Account.Roles.Manager)]
+        public override ActionResult Update(MeetingViewModel model)
+        {
+            ActionResult view;
+
+            if(ModelState.IsValid)
+            {
+                try
+                {
+                    var meetingToUpdate = _repositoryFacade.MeetingRepository.Get(model.Id);
+                    meetingToUpdate.ChangesDates(model.Start, model.End);
+                    meetingToUpdate.Host = _repositoryFacade.NationRepository.Get(model.HostId);
+                    meetingToUpdate.Location = model.Location;
+                    meetingToUpdate.Number = model.Number;
+
+                    _repositoryFacade.MeetingRepository.Save(meetingToUpdate);
+                    view = PrepareUpdateActionSuccessRedirect(model);
+                }
+                catch(Exception ex)
+                {
+                    view = PrepareUpdateView(model);
+                    ModelState.AddModelError("", ex.Message);
+                }
+            }
+            else
+            {
+                view = PrepareUpdateView(model);
+            }
+
+            return view;
+        }
+
+
+        /// <summary>
+        /// Prepares a view for creating a new entity using the supplied view model
+        /// </summary>
+        /// <param name="model">The model to  use in the view</param>
+        /// <returns>The prepared view</returns>
+        protected override ActionResult PrepareNewView(MeetingViewModel model)
+        {
+            var view = View("New", model);
+            model.AvailableHosts = BuildAvailableHostsSelectList();
+            return view;
+        }
+
+        /// <summary>
+        /// Creates a select list of available nations
+        /// </summary>
+        /// <returns>Select list</returns>
+        private SelectList BuildAvailableHostsSelectList()
+        {
+            return new SelectList(_repositoryFacade.NationRepository.Get(), "Id", "Name");
+        }
+
+        /// <summary>
+        /// Prepares a redirect action following successful creation of new entity in datastore
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect</param>
+        /// <returns>Redirect to route action</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(MeetingViewModel model)
+        {
+            return RedirectToAction("Index", new {id = model.GroupId});
+        }
+
+        /// <summary>
+        /// Prepares the redirect following successful update of an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(MeetingViewModel model)
+        {
+            return RedirectToAction("Index", new {id = model.GroupId});        
+        }
+
+        protected override ActionResult PrepareDeleteView(MeetingViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(MeetingViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

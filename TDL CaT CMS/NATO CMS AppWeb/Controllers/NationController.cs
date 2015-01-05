@@ -1,13 +1,9 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Data.SqlClient;
 using System.Linq;
-using System.Net;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -15,20 +11,21 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for Nation views
     /// </summary>
-    public class NationController : Controller
+    [RequireSuperUser]
+    public class NationController : StandardMvcControllerBase<INationRepository, NationViewModel, Nation, int>
     {
         /// <summary>
-        /// Repository this controller will use
+        /// Repository this controller will use to get community information
         /// </summary>
-        private readonly INationRepository m_repository = default(INationRepository);
+        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="repository">Repository to use </param>
-        public NationController(INationRepository repository)
+        /// <param name="repositoryFacade"></param>
+        public NationController(RepositoryFacade repositoryFacade):base(repositoryFacade.NationRepository)
         {
-            m_repository = repository;
+            _repositoryFacade = repositoryFacade;
         }
 
         /// <summary>
@@ -37,105 +34,132 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            
-            var nations = m_repository.Get().Select(nation => new NationViewModel() { Id = nation.Id, Name = nation.Name, Abbreviation = nation.Abbreviation, ShortAbbreviation = nation.ShortAbbreviation }).OrderBy(nation => nation.Name);
+            var nations = _repositoryFacade.NationRepository.Get().Select(nation => new NationViewModel
+            {
+                Id = nation.Id,
+                Name = nation.Name,
+                Abbreviation = nation.Abbreviation,
+                ShortAbbreviation = nation.ShortAbbreviation,
+                CommunityName = nation.Community.Name
+            }).OrderBy(nation => nation.Name);
             return View("Index", nations);
         }
 
+        /// <summary>
+        /// Returns view with a form to create a new nation.
+        /// </summary>
+        /// <returns>View with a new nation form.</returns>
         [HttpGet]
         public ActionResult New()
         {
-            return View("New", new NationViewModel());
+            var model = new NationViewModel();
+
+            model.Communities = GetCommunitiesList(model.CommunityId);
+
+            return View("New", model);
         }
 
         /// <summary>
-        /// Creates a new Nation
+        /// convert to NationViewModel
         /// </summary>
-        /// <param name="model">Nation model</param>
+        /// <param name="nation"></param>
         /// <returns></returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
+        protected override NationViewModel ConvertToViewModel(Nation nation)
         {
-            ActionResult returnResult = View(model);
-            
-            if (ModelState.IsValid)
+            var model = new NationViewModel
             {
-                var nation = ConvertToEntity(model);
+                Id = nation.Id,
+                Name = nation.Name,
+                Abbreviation = nation.Abbreviation,
+                ShortAbbreviation = nation.ShortAbbreviation,
+                CommunityId = nation.CommunityId
+            };
 
-                try
-                {
-                    m_repository.Save(nation);
-                    returnResult = RedirectToAction("index");
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-            return returnResult;
+            model.Communities = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", model.CommunityId);
+            return model;
         }
-
-        private static Nation ConvertToEntity(NationViewModel model)
+ 
+        /// <summary>
+        /// Converts a NationViewModel to a Nation model.
+        /// </summary>
+        /// <param name="model">The ViewModel to convert from.</param>
+        /// <returns>The resulting Nation model.</returns>
+        protected override Nation ConvertToDomainModel(NationViewModel model)
         {
-            var nation = new Nation(model.Name, model.Id);
-            nation.Abbreviation = model.Abbreviation;
-            nation.ShortAbbreviation = model.ShortAbbreviation;
+            var nation = new Nation(model.Name, model.Id)
+            {
+                Abbreviation = model.Abbreviation,
+                ShortAbbreviation = model.ShortAbbreviation,
+                CommunityId = model.CommunityId
+            };
+
             return nation;
         }
 
         /// <summary>
-        /// Returns edit view for Nation matching supplied Id
+        /// Get a SelectList of communities
         /// </summary>
-        /// <param name="id"></param>
+        /// <param name="initialSelection">The option to be selected by default</param>
+        /// <returns>A SelectList of communities</returns>
+        private SelectList GetCommunitiesList(int initialSelection = 0)
+        {
+            var communityList = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", initialSelection);
+            return communityList;
+        }
+
+        /// <summary>
+        /// Prepares a redirect action following successful creation of new entity in datastore
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect</param>
+        /// <returns>Redirect to route action</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
+        {
+            return RedirectToAction("index");
+        }
+
+        /// <summary>
+        /// Prepares a view for creating a new entity using the supplied view model
+        /// </summary>
+        /// <param name="model">The model to  use in the view</param>
+        /// <returns>The prepared view</returns>
+        protected override ActionResult PrepareNewView(NationViewModel model)
+        {
+            model.Communities = GetCommunitiesList(model.CommunityId);
+            return View(model);
+        }
+
+        /// <summary>
+        /// Prepares the redirect following successful update of an entity
+        /// </summary>
+        /// <param name="model"></param>
         /// <returns></returns>
-        [HttpGet]
-        public ActionResult Update(int id)
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
         {
-            var view = default(ActionResult);           
-            try
-            {
-                var nation = m_repository.Get(id);
-
-                var model = new NationViewModel()
-                {
-                    Id=nation.Id,
-                    Name = nation.Name,
-                    Abbreviation = nation.Abbreviation,
-                    ShortAbbreviation=nation.ShortAbbreviation                  
-                };
-                view = View(model);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-               return view;
+            return RedirectToAction("Index");
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Update(NationViewModel model)
+        /// <summary>
+        /// Prepares a view for updating an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override ActionResult PrepareUpdateView(NationViewModel model)
         {
-            ActionResult returnView = View(model);
-
-            if(ModelState.IsValid)
-            {
-                var nation = ConvertToEntity(model);
-
-                try
-                {
-
-                    m_repository.Save(nation);
-                    returnView = RedirectToAction("index");
-                }
-                catch(Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-            return returnView;
+            model.Communities = GetCommunitiesList(model.CommunityId);
+            return View(model);
         }
-  
+
+        protected override ActionResult PrepareDeleteView(NationViewModel model)
+        {
+            var nation = PrimaryRepository.Get(model.Id);
+            model.CommunityName = nation.Community.Name;
+
+            return View(model);
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
+        {
+            return RedirectToAction("Index");
+        }
     }
 }

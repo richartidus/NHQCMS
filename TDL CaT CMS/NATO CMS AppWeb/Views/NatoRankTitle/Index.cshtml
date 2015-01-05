@@ -1,0 +1,36 @@
+@model System.Collections.Generic.IEnumerable<Nato.Cms.Models.Domain.NatoRankTitle>
+
+@{
+    ViewBag.Title = "NATO Rank / Title Management";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @Html.ActionLink("New...", "New")
+
+    <table class="table sortable-table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var rank in Model)
+            {
+                <tr>
+                    <td>@Html.ActionLink(rank.Name, "Update", "NatoRankTitle", new { rank.Id }, null)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}

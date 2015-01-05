@@ -1,0 +1,77 @@
+@model Nato.Cms.App.Web.Models.GroupViewModel
+
+@{
+    ViewBag.Title = "New Group";
+}
+
+@{
+    Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <hr />
+            @Html.ValidationSummary(true)
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+
+                    @Html.EditorFor(model => model.Name)
+                    @Html.ValidationMessageFor(model => model.Name)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ParentId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+
+                    @Html.DropDownListFor(model => model.ParentId, new SelectList(ViewBag.ParentSelection, "Id", "Name"), string.Empty)
+                    @Html.ValidationMessageFor(model => model.ParentId)
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.GroupType, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+
+                    @Html.EnumDropDownListFor(model => model.GroupType)
+                    @Html.ValidationMessageFor(model => model.GroupType)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.DocumentPrefix, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+
+                    @Html.EditorFor(model => model.DocumentPrefix)
+                    @Html.ValidationMessageFor(model => model.DocumentPrefix)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" id="submit" value="Create" class="btn btn-default" />
+                </div>
+            </div>
+
+
+        </div>
+    }
+
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+</div>
+
+<script type="text/javascript">
+    $("#submit").click(function () {
+        $("#waitingModalTrigger").click();
+    });
+</script>

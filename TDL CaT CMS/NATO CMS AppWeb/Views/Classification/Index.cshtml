@@ -1,0 +1,38 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.ClassificationViewModel>
+
+@{
+    ViewBag.Title = "Classification Management";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <p>@Html.ActionLink("New...", "New")</p>
+
+    <table class="table table-hover table-middle sortable-table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th>@Html.DisplayNameFor(model => model.InternetTransmissible)</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                    <td>@Html.DisplayFor(modelItem => item.InternetTransmissible)</td>
+                    <td class="text-right">@Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}

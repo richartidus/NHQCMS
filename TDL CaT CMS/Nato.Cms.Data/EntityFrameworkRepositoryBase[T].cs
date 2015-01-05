@@ -33,9 +33,9 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="connectionStringName">Name of the connection string in the config file</param>
-        protected EntityFrameworkRepositoryBase(string connectionStringName)
-            : base(connectionStringName)
+        /// <param name="dbContext">Context this repository will use to access the database</param>
+        protected EntityFrameworkRepositoryBase(CmsDbContext dbContext)
+            : base(dbContext)
         {
             m_entities = m_DbContext.Set<TEntity>();
         }
@@ -44,7 +44,7 @@ namespace Nato.Cms.Data
         /// Inserts the supplied entity into the database.
         /// </summary>
         /// <param name="entity">Entity to insert</param>
-        public void Save(TEntity entity)
+        public virtual void Save(TEntity entity)
         {
             if (entity.IsFromDataStore())
             {
@@ -82,12 +82,13 @@ namespace Nato.Cms.Data
 
 
         /// <summary>
-        /// Returns all entities of type from the database
+        /// Returns all entities of type from the database.
         /// </summary>
-        /// <returns></returns>
-        public virtual IEnumerable<TEntity> Get()
+        /// <param name="includeArchive">Whether results should include archived entities.</param>
+        /// <returns>IEnumerable of entities.</returns>
+        public virtual IEnumerable<TEntity> Get(bool includeArchive = false)
         {
-            return Entities.ToList();
+            return Entities.Where(entity => entity.Archived == includeArchive).ToList();
         }
 
         /// <summary>
@@ -111,5 +112,45 @@ namespace Nato.Cms.Data
             }
         }
 
+        /// <summary>
+        /// Deletes the entity that matches the supplied ID
+        /// </summary>
+        /// <param name="id">ID of the entity to delete</param>
+        /// <exception cref="EntityNotFoundException">Throw when an entity matching the ID is not found</exception>
+        public void Delete(TId id)
+        {
+            var entity = Entities.Find(id);
+
+            if (entity == default(TEntity))
+            {
+                var errorMessage = string.Format("Entity of type {0} with id of {1} not found", typeof(TEntity), id);
+                throw new EntityNotFoundException(errorMessage);
+            }
+            else
+            {
+                Entities.Remove(entity);
+                m_DbContext.SaveChanges();
+            }
+        }
+
+        public void Archive(TId id)
+        {
+            var entity = Entities.Find(id);
+
+            if (entity == default(TEntity))
+            {
+                var errorMessage = string.Format("Entity of type {0} with id of {1} not found", typeof(TEntity), id);
+                throw new EntityNotFoundException(errorMessage);
+            }
+            else
+            {
+                entity.Archived = true;
+
+                var entry = m_DbContext.Entry(entity);
+                entry.State = EntityState.Modified;
+
+                m_DbContext.SaveChanges();
+            }
+        }
     }
 }

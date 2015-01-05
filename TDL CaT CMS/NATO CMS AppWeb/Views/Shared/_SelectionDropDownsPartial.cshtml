@@ -1,0 +1,58 @@
+@using Nato.Cms.App.Web.Models
+@model MultiLinkDocumentsViewModel
+
+<span><strong>Refine by:</strong></span><br />
+@if (Model.Meetings != null)
+{
+    <div>
+        <span>Meeting:</span>
+        <select class="meeting">
+            <option></option>
+            @foreach (var meeting in Model.Meetings)
+            {
+                <option id="@meeting.Id">
+                    @(meeting.Number < 10 ? meeting.Number.ToString("D2") : meeting.Number.ToString())
+                </option>
+            }
+        </select>
+    </div>
+}
+@if (Model.Classifications != null)
+{
+    <div>
+        <span>Classification:</span>
+        <select class="classification">
+            <option></option>
+            @foreach (var classification in Model.Classifications)
+            {
+                <option id="@classification.Id">@classification.Name</option>
+            }
+        </select>
+    </div>
+}
+@if (Model.DocTypes != null)
+{
+    <div>
+        <span>Document Type:</span>
+        <select class="docType">
+            <option></option>
+            @foreach (var docType in Model.DocTypes)
+            {
+                <option id="@docType.Id">@docType.Title</option>
+            }
+        </select>
+    </div>
+}
+@if (Model.Items != null)
+{
+    <div>
+        <span>Configuration Item:</span>
+        <select class="configItem">
+            <option></option>
+            @foreach (var item in Model.Items)
+            {
+                <option id="@item.Id">@item.Name</option>
+            }
+        </select>
+    </div>
+}

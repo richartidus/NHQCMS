@@ -1,0 +1,236 @@
+@using System.Text.RegularExpressions
+@using System.Web.Mvc.Html
+@using Nato.Cms.App.Web.Models
+@model DocumentGenerationViewModel
+
+@{
+    ViewBag.Title = string.Format("New {0} Document for {1}", Model.DocType.Title, Model.Group.Name);
+}
+<div class="span6">
+    <h2>@ViewBag.Title</h2>
+    <div class="row-fluid">
+        <span>Classification:</span>
+        <select class="Classification">
+            @foreach (var c in Model.Classifications)
+            {
+                <option>@c.Name</option>
+                <option class="hidden">@c.Name</option>
+            }
+        </select>
+        <span>Releasability:</span>
+        <select class="Releaseability">
+            @foreach (var r in Model.Releasabilities)
+            {
+                <option>@r.Name</option>
+                <option class="hidden">@r.Name</option>
+            }
+        </select>
+    </div>
+    <div class="row-fluid">
+        @if (Model.Dnco.Contains("Relevancy"))
+        {
+            <span>Document Relevancy</span>
+            <select class="DocRelevancy">
+                @foreach (var rel in Model.DocRelevancies)
+                {
+                    <option>@rel.Key</option>
+                    <option class="hidden">@rel.Value</option>
+                }
+            </select>
+        }
+        @if (Model.Dnco.Contains("ConfigurationItem"))
+        {
+            <span>Configuration Item:</span>
+            <select class="ConfigItem">
+                @foreach (var item in Model.Items)
+        {
+        <option>@item.Name</option>
+        <option class="hidden">@item.Abbreviation</option>
+        }
+            </select>
+        }
+        @{
+            if (Model.Dnco.Contains("Title"))
+            {
+                <span>Title:</span>
+                @Html.TextBoxFor(m => m.Title)
+                <style type="text/css">
+                    #Title {
+                        height: 25px;
+                        width: 500px;
+                        vertical-align: middle;
+                    }
+                </style>
+            }
+        }
+    </div>
+
+    <div id="docNumber" class="row-fluid">
+        <p>
+            @{
+                foreach (var orderItem in Model.Dnco)
+                {
+                    const string regex = "[^?a-zA-Z0-9 ]";
+                    if (Regex.IsMatch(orderItem, regex))
+                    {
+                        <span>@orderItem</span>
+                    }
+                    else
+                    {
+                        switch (orderItem)
+                        {
+                            case "Group":
+                                <span>@Model.Group.DocumentPrefix</span>
+                                break;
+                            case "ConfigurationItem":
+                            <span class="ConfigItem">@Model.Item.Abbreviation</span>
+                                break;
+                            case "Revision":
+                            <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
+                                break;
+                            case "Relevancy":
+                            <span class="DocRelevancy">@Model.DocRelevancy</span><span class="mlNumber"></span>
+                                break;
+                            case "DocType":
+                            <span>@Model.DocType.Abbreviation</span>
+                                break;
+                            case "Nation":
+                            <span>@Model.Nation</span>
+                                break;
+                            case "Meeting":
+                            <span>M@(Model.Meeting.Number<10? Model.Meeting.Number.ToString("D2"):Model.Meeting.Number.ToString())</span>
+                                break;
+                            case "Title":
+                            <span class="Title">@Model.Title</span>
+                                break;
+                            case "Number":
+                            <span class="number">@Model.ConfigNumber</span>
+                                break;
+                            case "CPNumber":
+                            <span>@Model.DocumentLink.First().Name.Replace(".docx", "")</span>
+                                break;
+                        }
+                    }
+                }
+            }
+        </p>
+    </div>
+
+    <div class="row-fluid">
+        <button class="btn btn-danger" id="submit">Create Document</button> 
+    </div>
+</div>
+<div class="span6" id="MultiLinksPartial" style="display: none">
+    @{
+        Html.RenderPartial("_MultiLinkDocumentSelectionPartial", new MultiLinkDocumentsViewModel());
+    }
+</div>
+<div id="LinkedDocuments">
+    @{
+        Html.RenderPartial("_LinkedDocumentsListView", new LinkDocumentsListModel());
+    }
+</div>
+@{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var changed = function (selected, id) {
+            $('span.' + id).text(selected);
+            update(selected, id);
+        };
+
+        $('select').change(function () {
+            var id = $(this).attr('class');
+            var val = $(this).find('option:selected').next().text();
+            changed(val, id);
+        });
+
+        $('input[type=text]').keyup(function() {
+            var id = this.id;
+            var val = $(this).val();
+            changed(val, id);
+        });
+
+        $('#submit').click(function () {
+            var postData = {docNumber:$('#docNumber').text()}
+            $('#waitingModalTrigger').click();
+            $.ajax({
+                url: '@Url.Action("CreateDocumentFile","DocumentGeneration")',
+                type: "POST",
+                datatype: 'json',
+                data: postData,
+                success: function (returnData) {
+                    if (returnData != null && !$.isEmptyObject(returnData)) {
+                        window.location.href = returnData;
+                    } else {
+                        $('#waitingModalTrigger').click();
+                        alert("the document was not created successfully");
+                    }
+                },
+                failure: function () {
+                    $('#waitingModalTrigger').click();
+                    alert("the document was not created successfully");
+                }
+            });
+        });
+
+        $('.DocRelevancy').change(function() {
+            var postData = { id: $(this).find('option:selected').next().text() }
+            $.ajax({
+                url: '@Url.Action("IsMultiLinkSelected","MultiLinkDocumentSelection")',
+                type: "POST",
+                datatype: 'json',
+                data: postData,
+                success: function(returnData) {
+                    if (returnData) {
+                        $('#MultiLinksPartial').show();
+                        populate();
+                    } else {
+                        $('#MultiLinksPartial').hide();
+                        update(null, "MlNumber");
+                        $('.mlNumber').text('');
+                    }
+                }
+            });
+        });
+
+        var shown = false;
+        var populate = function() {
+            if (!shown) {
+                var postData = {groupId: @Model.Group.Id}
+                $.ajax({
+                    url: '@Url.Action("PopulateInitialViewModel","MultiLinkDocumentSelection")',
+                    type: 'POST',
+                    datatype: 'json',
+                    data:postData,
+                    success:function(returnData) {
+                        $('#MultiLinksPartial').html(returnData);
+                        shown = true;
+                        $('#MultiLinksPartial #groupId').text(postData.groupId);
+                    }
+                });
+            }
+        }
+
+        var update = function(selectionText, obj) {
+            var postData = { newSelection: selectionText, objectType: obj };
+            if(obj!='Title'){
+                $('#waitingModalTrigger').click();
+            }
+            $.ajax({
+                url: '@Url.Action("UpdateDocumentName","DocumentGeneration")',
+                type: "POST",
+                dataType: 'json',
+                data: postData,
+                success:function(returnData){
+                    if(obj=="ConfigItem"){
+                        $('.number').text(returnData);
+                    }
+                    if(obj!='Title'){
+                        $('#waitingModalTrigger').click();
+                    }
+                }
+            });
+        };
+    });
+</script>
