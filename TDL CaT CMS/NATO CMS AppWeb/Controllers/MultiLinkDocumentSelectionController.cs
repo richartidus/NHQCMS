@@ -32,14 +32,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="configItemId"></param>
         /// <param name="meetingId"></param>
         /// <param name="classificationId"></param>
+        /// <param name="endDate"></param>
         /// <param name="groupId"></param>
+        /// <param name="startDate"></param>
         /// <returns></returns>
         [HttpPost]
-        public PartialViewResult GetDocumentsList(int? docTypeId, int? configItemId, int? meetingId,int? classificationId,int groupId)
+        public PartialViewResult GetDocumentsList(int? docTypeId, int? configItemId, int? meetingId,int? classificationId,DateTime? startDate,DateTime? endDate,int groupId)
         {
             IEnumerable<DocumentFile> files = _repositoryFacade.DocFileRepository.Get().Where(f=>f.Meeting.GroupId.Equals(groupId));
             int count;
-            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files.ToList(),null,null,out count);
+            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files.ToList(),startDate,endDate,out count);
             LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
 
             return PartialView("../DocumentGeneration/_LinkDocumentsListPartial", model);
