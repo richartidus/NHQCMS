@@ -38,7 +38,6 @@ namespace Nato.Cms.App.Web.Tests
             var mockNotification = new Mock<INotificationRepository>();
             var mockSectionHeader = new Mock<ISectionHeaderRepository>();
             var mockAccountRejection = new Mock<IAccountRejectionRepository>();
-            var mockAgenda = new Mock<IAgendaRepository>();
             var mockAgendaItems = new Mock<IAgendaItemRepository>();
             
             
@@ -51,7 +50,7 @@ namespace Nato.Cms.App.Web.Tests
                 mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
                 mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,
                 mockAccount.Object, mockNotification.Object, mockSectionHeader.Object,
-                mockAccountRejection.Object, mockAgenda.Object, mockAgendaItems.Object);
+                mockAccountRejection.Object, mockAgendaItems.Object);
         }
     }
 }

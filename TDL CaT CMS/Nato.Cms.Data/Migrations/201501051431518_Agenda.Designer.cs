@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class agenda : IMigrationMetadata
+    public sealed partial class Agenda : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(agenda));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(Agenda));
         
         string IMigrationMetadata.Id
         {
-            get { return "201412160903112_agenda"; }
+            get { return "201501051431518_Agenda"; }
         }
         
         string IMigrationMetadata.Source

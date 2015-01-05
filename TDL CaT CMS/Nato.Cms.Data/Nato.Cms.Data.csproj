@@ -248,10 +248,6 @@
     <Compile Include="Migrations\201411251113516_DataMigrationSeup.Designer.cs">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201412160903112_agenda.cs" />
-    <Compile Include="Migrations\201412160903112_agenda.Designer.cs">
-      <DependentUpon>201412160903112_agenda.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201411251615594_AddAccountRejection.cs" />
     <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
@@ -260,17 +256,9 @@
     <Compile Include="Migrations\201412020946545_CreateAuthorProperty.Designer.cs">
       <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs" />
-    <Compile Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.Designer.cs">
-      <DependentUpon>201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs" />
     <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.Designer.cs">
       <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201412191158363_agenda-updated-section-header.cs" />
-    <Compile Include="Migrations\201412191158363_agenda-updated-section-header.Designer.cs">
-      <DependentUpon>201412191158363_agenda-updated-section-header.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201412091013128_AddCategoryToNotification.cs" />
     <Compile Include="Migrations\201412091013128_AddCategoryToNotification.Designer.cs">
@@ -296,11 +284,18 @@
     <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501051431518_Agenda.cs" />
+    <Compile Include="Migrations\201501051431518_Agenda.Designer.cs">
+      <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051516352_removed-agenda-model.cs" />
+    <Compile Include="Migrations\201501051516352_removed-agenda-model.Designer.cs">
+      <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="ModelMapping\AgendaItemMap.cs" />
-    <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
       <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
     </Compile>
@@ -343,7 +338,6 @@
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
     <Compile Include="Repositories\IAgendaItemRepository.cs" />
-    <Compile Include="Repositories\IAgendaRepository.cs" />
     <Compile Include="Repositories\IChangeProposalRepository.cs" />
     <Compile Include="Repositories\ICommentSheetRepository.cs" />
     <Compile Include="Repositories\ICommunityRepository.cs" />
@@ -383,7 +377,6 @@
     <Compile Include="Repositories\NotificationRepository.cs" />
     <Compile Include="Repositories\SectionHeaderRepository.cs" />
     <Compile Include="Repositories\AgendaItemRepository.cs" />
-    <Compile Include="Repositories\AgendaRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
@@ -544,20 +537,11 @@
     <EmbeddedResource Include="Migrations\201411251113516_DataMigrationSeup.resx">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201412160903112_agenda.resx">
-      <DependentUpon>201412160903112_agenda.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411251615594_AddAccountRejection.resx">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.resx">
-      <DependentUpon>201412181425352_Agenda-removed-HasRequired-from-SectionHeaderMap.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411251611222_SetupApprovalProcess.resx">
       <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201412191158363_agenda-updated-section-header.resx">
-      <DependentUpon>201412191158363_agenda-updated-section-header.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
       <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
@@ -585,6 +569,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051431518_Agenda.resx">
+      <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051516352_removed-agenda-model.resx">
+      <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
