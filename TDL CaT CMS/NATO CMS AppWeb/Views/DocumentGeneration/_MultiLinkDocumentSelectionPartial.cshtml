@@ -38,65 +38,12 @@
 
 <script type="text/javascript">
     $(function () {
-        if ($('#mlNumber').text() != 0) {
+        if ($('#mlNumber').text() !== 0) {
             var referenceDropDowns = $('#MultiLinksPartial #ReferenceDocs select');
             var linkDropDowns = $('#MultiLinksPartial #MlNumberLink select');
             var referenceSelects = $('#LinkDocumentsList td input.btn');
             var linkSelects = $('#MlNumberLinkList td input.btn');
-            var numb = @Model.NewMlNumber
-            
-
-            referenceDropDowns.change(function () {
-                var postData = {
-                    groupId: $('#groupId').text(),
-                    configItemId: $('#ReferenceDocs .configItem option:selected').attr('id'),
-                    docTypeId: $('#ReferenceDocs .docType option:selected').attr('id'),
-                    meetingId: $('#ReferenceDocs .meeting option:selected').attr('id'),
-                    classificationId: $('#ReferenceDocs .classification option:selected').attr('id')
-                }
-                var action = '@Url.Action("GetDocumentsList","MultiLinkDocumentSelection")';
-                getUpdatedFilterList(postData, action, $('#LinkDocumentsList'));
-            });
-
-
-            var options = $('input[name="NewMl"]');
-            options.change(function () {
-                if ($(this).attr('value') === "True") {
-                    update(numb, "MlNumber")
-                    $('#MlNumberLink').hide();
-                    $('#MlNumberLinkList').hide();
-                    $('.mlNumber').text(numb);
-                } else {
-                    $('#MlNumberLink').show();
-                }
-            });
-
-            linkDropDowns.change(function () {
-                var postData = {
-                    groupId: $('#groupId').text(),
-                    configItemId: $('#MlNumberLink .configItem option:selected').attr('id'),
-                    docTypeId: $('#MlNumberLink .docType option:selected').attr('id'),
-                    meetingId: $('#MlNumberLink .meeting option:selected').attr('id'),
-                    classificationId: $('#MlNumberLink .classification option:selected').attr('id')
-                }
-                var action = '@Url.Action("GetMlNumberList", "MultiLinkDocumentSelection")';
-                getUpdatedFilterList(postData, action, $('#MlNumberLinkList'));
-            });
-
-            var getUpdatedFilterList = function (postData, actionUrl, successObj) {
-                $.ajax({
-                    url: actionUrl,
-                    type: 'POST',
-                    datatype: 'json',
-                    data: postData,
-                    success: function (returnData) {
-                        successObj.html(returnData);
-                        referenceSelects = $('#LinkDocumentsList td input.btn');
-                        linkSelects = $('#MlNumberLinkList td input.btn');
-                        bindSelects();
-                    }
-                });
-            }
+            var numb = '@Model.NewMlNumber';
 
             var update = function (selectionText, obj) {
                 var postData = { newSelection: selectionText, objectType: obj };
@@ -123,13 +70,71 @@
                 });
 
                 linkSelects.click(function () {
-                    var id=$(this).attr('id');
+                    var id = $(this).attr('id');
                     update(id, "MlNumber");
                     $('.mlNumber').text(id);
                 });
             };
+
+            var getUpdatedFilterList = function (postData, actionUrl, successObj) {
+                $.ajax({
+                    url: actionUrl,
+                    type: 'POST',
+                    datatype: 'json',
+                    data: postData,
+                    success: function (returnData) {
+                        successObj.html(returnData);
+                        referenceSelects = $('#LinkDocumentsList td input.btn');
+                        linkSelects = $('#MlNumberLinkList td input.btn');
+                        bindSelects();
+                    }
+                });
+            }
+
+            referenceDropDowns.change(function () {
+                var postData = {
+                    groupId: $('#groupId').text(),
+                    configItemId: $('#ReferenceDocs .configItem option:selected').attr('id'),
+                    docTypeId: $('#ReferenceDocs .docType option:selected').attr('id'),
+                    meetingId: $('#ReferenceDocs .meeting option:selected').attr('id'),
+                    classificationId: $('#ReferenceDocs .classification option:selected').attr('id'),
+                    startDate: $('#ReferenceDocs .startDate.datepicker').val(),
+                    endDate: $('#ReferenceDocs .endDate.datepicker').val()
+                }
+                var action = '@Url.Action("GetDocumentsList","MultiLinkDocumentSelection")';
+                getUpdatedFilterList(postData, action, $('#LinkDocumentsList'));
+            });
+
+
+            var options = $('input[name="NewMl"]');
+            options.change(function () {
+                if ($(this).attr('value') === "True") {
+                    update(numb, "MlNumber");
+                    $('#MlNumberLink').hide();
+                    $('#MlNumberLinkList').hide();
+                    $('.mlNumber').text(numb);
+                } else {
+                    $('#MlNumberLink').show();
+                }
+            });
+
+            linkDropDowns.change(function () {
+                var postData = {
+                    groupId: $('#groupId').text(),
+                    configItemId: $('#MlNumberLink .configItem option:selected').attr('id'),
+                    docTypeId: $('#MlNumberLink .docType option:selected').attr('id'),
+                    meetingId: $('#MlNumberLink .meeting option:selected').attr('id'),
+                    classificationId: $('#MlNumberLink .classification option:selected').attr('id'),
+                    startDate: $('#MlNumberLink .startDate.datepicker').val(),
+                    endDate: $('#MlNumberLink .endDate.datepicker').val()
+                }
+                var action = '@Url.Action("GetMlNumberList", "MultiLinkDocumentSelection")';
+                getUpdatedFilterList(postData, action, $('#MlNumberLinkList'));
+            });
+            
             $('.mlNumber').text(numb);
             update(numb, "MlNumber");
+            $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
         }
     });
 </script>

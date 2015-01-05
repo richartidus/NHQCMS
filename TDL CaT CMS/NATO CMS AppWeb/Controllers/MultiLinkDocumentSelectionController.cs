@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -38,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             IEnumerable<DocumentFile> files = _repositoryFacade.DocFileRepository.Get().Where(f=>f.Meeting.GroupId.Equals(groupId));
             int count;
-            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files,out count);
+            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files.ToList(),null,null,out count);
             LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
 
             return PartialView("../DocumentGeneration/_LinkDocumentsListPartial", model);
@@ -71,6 +72,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
                 NewMl = true,
                 NewMlNumber = _repositoryFacade.MultiLinkDocumentsRepository.Get().Select(ml=>ml.MlNumberId).Distinct().Count()+1,
+                StartDate = new DateTime(),
+                EndDate = new DateTime()
             };
             return PartialView("../DocumentGeneration/_MultiLinkDocumentSelectionPartial",model);
         }
