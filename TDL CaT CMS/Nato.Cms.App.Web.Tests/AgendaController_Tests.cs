@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Tests
             var view = controller.Manage(3) as ViewResult;     // Store our view.
             var returnedModel = (AgendaViewModel)view.Model;   // Must cast as view model type.
 
-            Assert.AreEqual(returnedModel.Meeting_Number, expectedMeetingNumber);
+            Assert.AreEqual(returnedModel.Section_Header_Meeting_Number, expectedMeetingNumber);
         }
 
         /// <summary>

@@ -13,10 +13,6 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class AgendaViewModel
     {
-        /// <summary>
-        /// The number of the meeting relating to the Agenda being edited.
-        /// </summary>
-        public int Meeting_Number { get; set; }
         [Display(Name = "Section")]
         public IList<SectionHeader> Section_Header_Items { get; set; }
 
@@ -29,6 +25,10 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         public Int32 Section_Header_Meeting_Id { get; set; }
 
+        [Required]
+        public Int32 Section_Header_Meeting_Number { get; set; }
+
+        [Required]
         public Boolean Section_Header_Next_Agenda { get; set; }
     }
 }

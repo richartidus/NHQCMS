@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain
         private String m_Name = String.Empty;
 
         [ForeignKey("Meeting")]
-        public Int32 Meeting_Id { get; set; }
+        public Int32 MeetingId { get; set; }
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the dropdown menu on the view.

@@ -44,7 +44,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = new AgendaViewModel
             {
-               Meeting_Number = meetingForGroup.Number,
+               Section_Header_Meeting_Number = meetingForGroup.Number,
+               Section_Header_Meeting_Id = meetingForGroup.Id
             };
 
             return View(viewModel);
@@ -94,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
                     Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
-                    Meeting_Id = saveSectionHeader.Section_Header_Meeting_Id
+                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id
                 };
                 _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.

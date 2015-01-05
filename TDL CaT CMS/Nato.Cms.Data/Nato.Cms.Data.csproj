@@ -292,6 +292,14 @@
     <Compile Include="Migrations\201501051516352_removed-agenda-model.Designer.cs">
       <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501051557544_updated-fk-On-Section-Header.cs" />
+    <Compile Include="Migrations\201501051557544_updated-fk-On-Section-Header.Designer.cs">
+      <DependentUpon>201501051557544_updated-fk-On-Section-Header.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.cs" />
+    <Compile Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.Designer.cs">
+      <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -575,6 +583,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501051516352_removed-agenda-model.resx">
       <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051557544_updated-fk-On-Section-Header.resx">
+      <DependentUpon>201501051557544_updated-fk-On-Section-Header.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.resx">
+      <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
