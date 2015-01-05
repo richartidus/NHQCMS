@@ -359,6 +359,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
 
             var groupViewModels = _repositoryFacade.GroupRepository.Get()
+                //Where groups have an active manager
                 .Where(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager))
                 .Select(group => new JoinGroupListViewModel
                 {

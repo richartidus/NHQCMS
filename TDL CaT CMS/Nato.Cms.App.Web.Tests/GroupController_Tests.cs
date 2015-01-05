@@ -118,6 +118,9 @@ namespace Nato.Cms.App.Web.Tests
             AssertErrorView("Group Account Exists", "You already have an account for this group.", result);
         }
 
+        /// <summary>
+        /// Makes sure the join group action works correctly when the user is requesting to have the user role.
+        /// </summary>
         [TestMethod]
         public void JoinGroupAsUser_Test()
         {
@@ -125,21 +128,10 @@ namespace Nato.Cms.App.Web.Tests
             var mockMembershipService = GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
 
-            var mockGroup = GetMockGroup();
-            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
-            mockGroupRepo.Setup(groupRepo => groupRepo.Get(1)).Returns(mockGroup);
-            mockRepository.Object.GroupRepository = mockGroupRepo.Object;
+            mockRepository.Object.GroupRepository = GetMockGroupRepoWithGroup(false).Object;
+            mockRepository.Object.UserRepository = GetMockUserRepoWithUser().Object;
 
-            var mockUserRepo = new Mock<IUserRepository> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(false)).Returns(new List<User> { GetMockUser() });
-            mockRepository.Object.UserRepository = mockUserRepo.Object;
-
-            var mockAccountRepo = new Mock<IAccountRepository> { DefaultValue = DefaultValue.Mock };
-            mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback((Account a) =>
-            {
-                Assert.AreEqual(mockGroup.Id, a.Group.Id);
-                Assert.AreEqual(GetMockUser().Id, a.User.Id);
-            });
+            var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
             mockRepository.Object.AccountRepository = mockAccountRepo.Object;
 
             var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
@@ -156,6 +148,9 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("JoinList", result.RouteValues["action"]);
         }
 
+        /// <summary>
+        /// Makes sure the join group action works correctly when the user is requesting to have the HoD role.
+        /// </summary>
         [TestMethod]
         public void JoinGroupAsHoD_Test()
         {
@@ -163,21 +158,10 @@ namespace Nato.Cms.App.Web.Tests
             var mockMembershipService = GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
 
-            var mockGroup = GetMockGroup();
-            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
-            mockGroupRepo.Setup(groupRepo => groupRepo.Get(1)).Returns(mockGroup);
-            mockRepository.Object.GroupRepository = mockGroupRepo.Object;
+            mockRepository.Object.GroupRepository = GetMockGroupRepoWithGroup(false).Object;
+            mockRepository.Object.UserRepository = GetMockUserRepoWithUser().Object;
 
-            var mockUserRepo = new Mock<IUserRepository> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(false)).Returns(new List<User> { GetMockUser() });
-            mockRepository.Object.UserRepository = mockUserRepo.Object;
-
-            var mockAccountRepo = new Mock<IAccountRepository> { DefaultValue = DefaultValue.Mock };
-            mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback((Account a) =>
-            {
-                Assert.AreEqual(mockGroup.Id, a.Group.Id);
-                Assert.AreEqual(GetMockUser().Id, a.User.Id);
-            });
+            var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
             mockRepository.Object.AccountRepository = mockAccountRepo.Object;
 
             var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
@@ -194,6 +178,25 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("JoinList", result.RouteValues["action"]);
         }
 
+        /// <summary>
+        /// Gets a mock account repository with a account in it and callbacks set up on save.
+        /// </summary>
+        /// <returns>Mock account repository containing an account and with callbacks set up on it.</returns>
+        private Mock<IAccountRepository> GetMockAccountRepoWithAccountAndCallback()
+        {
+            var mockAccountRepo = new Mock<IAccountRepository> { DefaultValue = DefaultValue.Mock };
+            mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback((Account account) =>
+            {
+                Assert.AreEqual(GetMockGroup().Id, account.Group.Id);
+                Assert.AreEqual(GetMockUser().Id, account.User.Id);
+            });
+
+            return mockAccountRepo;
+        }
+
+        /// <summary>
+        /// Makes sure model errors are correctly handled for the join group action.
+        /// </summary>
         [TestMethod]
         public void JoinGroup_InvalidModel_Test()
         {
@@ -225,35 +228,39 @@ namespace Nato.Cms.App.Web.Tests
             var mockRepository = RepositoryFacadeMocker.MockFacade();
             var mockMembershipService = GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
-
-            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
-            mockGroupRepo.Setup(repo => repo.Get(false)).Returns(new List<Group>());
-            mockGroupRepo.Setup(r => r.Get((int)1)).Throws<EntityNotFoundException>();
-            mockRepository.Object.GroupRepository = mockGroupRepo.Object;
-
-            var mockUserRepo = new Mock<IUserRepository> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(false)).Returns(new List<User> { GetMockUser() });
-            mockRepository.Object.UserRepository = mockUserRepo.Object;
+            
+            mockRepository.Object.GroupRepository = GetGroupRepoWithNoGroup().Object;
+            mockRepository.Object.UserRepository = GetMockUserRepoWithUser().Object;
 
             var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
             return controller;
         }
 
+        /// <summary>
+        /// Gets a group repository with no groups in it.
+        /// </summary>
+        /// <returns></returns>
+        private Mock<IGroupRepository> GetGroupRepoWithNoGroup()
+        {
+            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
+            mockGroupRepo.Setup(repo => repo.Get(false)).Returns(new List<Group>());
+            mockGroupRepo.Setup(r => r.Get((int)1)).Throws<EntityNotFoundException>();
+
+            return mockGroupRepo;
+        }
+
+        /// <summary>
+        /// Gets a group controller with repositories that have a group and user account in them.
+        /// </summary>
+        /// <returns>Controller with a user and group account in it.</returns>
         private GroupController GetGroupControllerWithExistingAccountForCurrentUser()
         {
             var mockRepository = RepositoryFacadeMocker.MockFacade();
             var mockMembershipService = GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
 
-            var mockGroup = GetMockGroup();
-            mockGroup.Accounts.Add(GetMockAccount());
-            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
-            mockGroupRepo.Setup(groupRepo => groupRepo.Get(1)).Returns(mockGroup);
-            mockRepository.Object.GroupRepository = mockGroupRepo.Object;
-
-            var mockUserRepo = new Mock<IUserRepository> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(false)).Returns(new List<User> { GetMockUser() });
-            mockRepository.Object.UserRepository = mockUserRepo.Object;
+            mockRepository.Object.GroupRepository = GetMockGroupRepoWithGroup(true).Object;
+            mockRepository.Object.UserRepository = GetMockUserRepoWithUser().Object;
 
             var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
             return controller;
@@ -269,17 +276,42 @@ namespace Nato.Cms.App.Web.Tests
             var mockMembershipService = GetMockMembershipService();
             var mockProfile = new Mock<IProfileService>();
 
-            var mockGroup = GetMockGroup();
-            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
-            mockGroupRepo.Setup(groupRepo => groupRepo.Get(1)).Returns(mockGroup);
-            mockRepository.Object.GroupRepository = mockGroupRepo.Object;
-
-            var mockUserRepo = new Mock<IUserRepository> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(false)).Returns(new List<User> { GetMockUser() });
-            mockRepository.Object.UserRepository = mockUserRepo.Object;
+            mockRepository.Object.GroupRepository = GetMockGroupRepoWithGroup(false).Object;
+            mockRepository.Object.UserRepository = GetMockUserRepoWithUser().Object;
 
             var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
             return controller;
+        }
+
+        /// <summary>
+        /// Gets a mock group repository with a mocked group in it.
+        /// </summary>
+        /// <param name="includeUserInGroup">Whether the mock group should include a mock account.</param>
+        /// <returns>Mock group repository containing a mocked group.</returns>
+        private Mock<IGroupRepository> GetMockGroupRepoWithGroup(bool includeUserInGroup)
+        {
+            var mockGroup = GetMockGroup();
+            if (includeUserInGroup)
+            {
+                mockGroup.Accounts.Add(GetMockAccount());
+            }
+
+            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
+            mockGroupRepo.Setup(groupRepo => groupRepo.Get(1)).Returns(mockGroup);
+
+            return mockGroupRepo;
+        }
+
+        /// <summary>
+        /// Gets a mock user repository with a mock user in it.
+        /// </summary>
+        /// <returns>Mock of a UserRepository with a user in it.</returns>
+        private Mock<IUserRepository> GetMockUserRepoWithUser()
+        {
+            var mockUserRepo = new Mock<IUserRepository> { DefaultValue = DefaultValue.Mock };
+            mockUserRepo.Setup(userRepo => userRepo.Get(false)).Returns(new List<User> { GetMockUser() });
+
+            return mockUserRepo;
         }
 
         /// <summary>
