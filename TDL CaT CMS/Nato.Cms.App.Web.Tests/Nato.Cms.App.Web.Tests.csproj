@@ -104,6 +104,7 @@
     <Compile Include="RepositoryFacadeMocker.cs" />
     <Compile Include="SystemUser_Tests.cs" />
     <Compile Include="AgendaController_Tests.cs" />
+    <Compile Include="GroupController_Tests.cs" />
     <Compile Include="UserController_Tests.cs" />
   </ItemGroup>
   <ItemGroup>

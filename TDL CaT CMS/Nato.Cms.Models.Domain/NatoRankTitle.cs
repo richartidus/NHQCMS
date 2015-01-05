@@ -65,7 +65,17 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Whether the current item is a Rank or a Title.
         /// </summary>
-        public RankTitle RankOrTitle { get; set; }
+        public RankTitle RankOrTitle
+        {
+            get
+            {
+                return m_RankOrTitle;
+            }
+            set
+            {
+                m_RankOrTitle = value;
+            }
+        }
 
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
