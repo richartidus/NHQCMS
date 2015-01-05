@@ -210,9 +210,25 @@
 
         // A cool nifty way of getting Json from the controller to populate the dropdown list!
         function GetListOfSectionHeaders() {
-            $("#dropDownHeader").empty(); // Clear it first, then populate it.
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("GetSectionHeaders", "Agenda")",
+                data: { meetingId: @Model.Section_Header_Meeting_Id },
+                dataType: "json",
+                error: function(xhr, status, error){
+                    console.log(xhr);
+                    console.log(status);
+                    console.log(error);
+                },
+                success: function(json)
+                {
+                    console.log(json);
+                }
+            })
+
+            @*$("#dropDownHeader").empty(); // Clear it first, then populate it.
             $.getJSON(
-                "@Url.Action("GetListOfSectionHeadersAsJson", "Agenda")",
+                "@Url.Action("GetSectionHeaders", "Agenda")", { meetingId: @Model.Section_Header_Meeting_Id },
                 function (dataElements) {
                     console.log(dataElements);
                     var defaultOption = $('<option selected="true" style="display:none;">Select Section Header...</option>')
@@ -222,7 +238,7 @@
                         var option = $('<option />').val(value.Id).text(value.Section_Title).data('order', value.Section_Order).data('useInNextMeeting', value.Repeating);
                         $("#dropDownHeader").append(option);
                     })
-                });
+                });*@
             
         };
 

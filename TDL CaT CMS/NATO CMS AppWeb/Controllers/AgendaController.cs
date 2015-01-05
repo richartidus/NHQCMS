@@ -1,3 +1,4 @@
+
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
@@ -56,9 +57,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>SectionHeaderItems in Json format.</returns>
         [HttpGet]
-        public JsonResult GetSectionHeaders()
+        public JsonResult GetSectionHeaders(int meetingId)
         {
-            var sectionHeaders = _repositoryFacade.SectionHeaderRepository.Get();
+            var sectionHeaders = _repositoryFacade.SectionHeaderRepository.Get()
+                .Where(headers => headers.MeetingId == meetingId);
             var orderedSectionHeaders = default(IEnumerable<SectionHeader>);
 
             if (sectionHeaders != null)
