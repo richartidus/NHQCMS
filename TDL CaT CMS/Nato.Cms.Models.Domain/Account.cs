@@ -117,5 +117,16 @@ namespace Nato.Cms.Models.Domain
             get { return m_ApprovedByManager; }
             set { m_ApprovedByManager = value; }
         }
+
+        /// <summary>
+        /// Creates a new Account.
+        /// </summary>
+        public Account() { }
+
+        /// <summary>
+        /// Creates a new Account using the passed database id.
+        /// </summary>
+        /// <param name="id">The database ID for the account.</param>
+        public Account(int id) : base(id) { }
     }
 }

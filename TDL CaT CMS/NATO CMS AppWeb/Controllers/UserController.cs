@@ -255,9 +255,21 @@ namespace Nato.Cms.App.Web.Controllers
                                 EmailHelper.SendMessage(email);
 
                                 targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
-                                m_repositoryFacade.AccountRepository.Save(targetAccount);
+                            }
+                            else
+                            {
+                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
+                                email.Subject = "Group Account Activated";
+                                email.Body = String.Format(
+                                    "Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
+                                    targetAccount.Group.Name
+                                );
+                                EmailHelper.SendMessage(email);
+
+                                targetAccount.Status = Account.AccountStatus.Activated;
                             }
 
+                            m_repositoryFacade.AccountRepository.Save(targetAccount);
                             transaction.Commit();
                             TempData["ApprovalSuccess"] = true;
                         }
