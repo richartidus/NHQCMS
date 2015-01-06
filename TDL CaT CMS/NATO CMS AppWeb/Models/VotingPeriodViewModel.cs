@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Models
         public List<MeetingViewModel> Meetings { get; set; }
 
         [Required]
+        [DisplayName("Meeting")]
         public int MeetingId { get; set; }
     }
 }
