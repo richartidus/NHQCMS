@@ -370,12 +370,6 @@
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
-    <Content Include="NLog.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <None Include="NLog.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <Content Include="Scripts\DataTable-GenericInit.js" />
     <Content Include="Scripts\DataTables-1.10.4\dataTables.autoFill.js" />
     <Content Include="Scripts\DataTables-1.10.4\dataTables.autoFill.min.js" />
