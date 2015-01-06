@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class LogEntry : DataStoreEntityBase<LogEntry, int>
     {
-        public enum Levels
+        public enum LogType
         {
             Off   = 0,
             Fatal = 1,
@@ -26,7 +26,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The severity of the event.
         /// </summary>
-        public Levels Level { get; set; }
+        public LogType Level { get; set; }
 
         /// <summary>
         /// The logger that produced the event.
