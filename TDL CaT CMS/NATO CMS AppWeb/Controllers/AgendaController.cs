@@ -1,11 +1,9 @@
-
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity.Validation;
 using System.Linq;
 using System.Web.Mvc;
 
@@ -67,9 +65,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 FormattedSectionHeaders.Add(new GetSectionHeadersViewModel 
                 { 
-                    Section_Header_Id = item.Id,
+                    Section_Header_Id   = item.Id,
                     Section_Header_Name = item.Name,
-                    Position = item.Position,
+                    Position            = item.Position,
                     Use_In_Next_Meeting = item.Use_Next_Agenda
                 });
             }
@@ -100,13 +98,27 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                newSectionHeader = new SectionHeader
+                if (saveSectionHeader.Section_Header_Id != null)
                 {
-                    Name = saveSectionHeader.Section_Header_Name,
-                    Position = saveSectionHeader.Section_Header_Position,
-                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
-                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id
-                };
+                    newSectionHeader = new SectionHeader(saveSectionHeader.Section_Header_Id)
+                    {
+                        Name = saveSectionHeader.Section_Header_Name,
+                        Position = saveSectionHeader.Section_Header_Position,
+                        Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
+                        MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
+                    };
+                }
+                else
+                {
+                    newSectionHeader = new SectionHeader
+                    {
+                        Name = saveSectionHeader.Section_Header_Name,
+                        Position = saveSectionHeader.Section_Header_Position,
+                        Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
+                        MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
+                    };
+                }
+
                 _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }

@@ -10,6 +10,17 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class SectionHeader : DataStoreEntityBase<SectionHeader, int>
     {
+        #region Constructors
+        // Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        protected SectionHeader() { }
+
+        /// <summary>
+        /// Overloaded when we want to update an existing entity in the database.
+        /// </summary>
+        /// <param name="Id">The Id of the entity that we want to update within the database.</param>
+        public SectionHeader(Int32 Id = default(Int32)):base(Id) { }
+        #endregion
+
         /// <summary>
         /// Member variable for <see cref="Name"/>
         /// </summary>

@@ -77,8 +77,8 @@
             </div>
         </div>
     </form>
-        <button class="btn btn-success"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-        <button class="btn btn-danger"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
+        <button class="btn btn-success" id="UpdateSectionHeader"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
+        <button class="btn btn-danger" id="DeleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
         <br />
         <br />
     </script>
@@ -125,12 +125,6 @@
 
 
 
-
-
-
-
-
-
     <script>
         // Anything that needs loading at page load goes here.
         $(document).ready(function () {
@@ -171,6 +165,11 @@
             $('#AddSectionHeader').on("click", "#SectionHeaderButtonSave", function () {
                 SaveNewSectionHeader();
             });
+
+            // When the Update button is clicked.
+            $('#EditSection').on("click", "#UpdateSectionHeader", function () {
+                UpdateSectionHeader();
+            });
             
         });
 
@@ -188,7 +187,6 @@
             var sectionHeaderName = $("#dropDownHeader option:selected").text();
             var agendaPosition = $("#dropDownHeader option:selected").data('order');
             var oldRepeatingValue = $("#dropDownHeader option:selected").data('useInNextMeeting');
-            console.log(oldRepeatingValue);
             var ischecked = "";
             if (oldRepeatingValue === true) {
                 ischecked = "checked='checked'";
@@ -232,8 +230,6 @@
                         var option = $('<option />').val(value.Section_Header_Id).text(value.Section_Header_Name).data('order', value.Position).data('useInNextMeeting', value.Use_In_Next_Meeting);
                         $("#dropDownHeader").append(option);
                     })
-
-                    console.log(json);
                 }
             })
             
@@ -296,6 +292,15 @@
                 }
             });
         }
+
+        function UpdateSectionHeader(){
+            var query = {
+                Id: $("#dropDownHeader option:selected").val(),
+                Updated_Title: $("sectionTitle").val(),
+                Updated_Position: $("positionInAgenda").val(),
+                Updated_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked')
+            }
+        };
 
         /// End Saving new section header.
     </script>

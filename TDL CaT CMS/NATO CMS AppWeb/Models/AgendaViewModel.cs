@@ -16,6 +16,9 @@ namespace Nato.Cms.App.Web.Models
         [Display(Name = "Section")]
         public IList<SectionHeader> Section_Header_Items { get; set; }
 
+        // Only required for updating an entity.
+        public Int32 Section_Header_Id { get; set; }
+
         [Required]
         public String Section_Header_Name { get; set; }
 
