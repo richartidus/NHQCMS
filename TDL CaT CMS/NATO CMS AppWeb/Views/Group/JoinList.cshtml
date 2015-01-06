@@ -1,0 +1,63 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.JoinGroupListViewModel>
+
+@{
+    ViewBag.Title = "Join Group";
+}
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @if (ViewBag.RequestSuccessGroup != null)
+    {
+        <div class="alert alert-success" role="alert">
+            <strong>Your request has been received.</strong><br />
+            Your request to access the @TempData["RequestSuccessGroup"] group has been recieved. You will recieve an email once your request has been processed.
+        </div>
+    }
+
+    <table class="table sortable-table table-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th style="width: 300px;" class="dt-no-sort"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayName(item.Name)</td>
+                    <td style="text-align: right;">
+                        @switch (item.UserStatusInGroup)
+                        {
+                            case Nato.Cms.Models.Domain.Account.AccountStatus.Activated:
+                                <button class="btn btn-success btn-sm" disabled>Joined</button>
+                                break;
+                            case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingHoDApproval:
+                                <button class="btn btn-warning btn-sm" disabled>Awaiting Head of Delegation Approval</button>
+                                break;
+                            case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingManagerApproval:
+                                <button class="btn btn-warning btn-sm" disabled>Awaiting Manager Activation</button>
+                                break;
+                            case Nato.Cms.Models.Domain.Account.AccountStatus.Rejected:
+                                <button class="btn btn-danger btn-sm" disabled><span class="glyphicon glyphicon-exclamation-sign"></span> Rejected</button>
+                                <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
+                                break;
+                            default:
+                                <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
+                                break;
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
