@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using NLog;
 using System;
 using System.Collections.Generic;
@@ -37,19 +38,19 @@ namespace Nato.Cms.Common.Logging
         {
             try
             {
-                switch (logEntry.Type)
+                switch (logEntry.Level)
                 {
-                    case (LogEntryType.Debug):
-                        m_logger.Debug(logEntry.Message, logEntry.Exception);
+                    case (LogEntry.LogType.Debug):
+                        m_logger.Debug(logEntry.Message);
                         break;
-                    case (LogEntryType.Error):
-                        m_logger.Error(logEntry.Message, logEntry.Exception);
+                    case (LogEntry.LogType.Error):
+                        m_logger.Error(logEntry.Message);
                         break;
-                    case (LogEntryType.Information):
-                        m_logger.Info(logEntry.Message, logEntry.Exception);
+                    case (LogEntry.LogType.Info):
+                        m_logger.Info(logEntry.Message);
                         break;
-                    case (LogEntryType.Warning):
-                        m_logger.Warn(logEntry.Message, logEntry.Exception);
+                    case (LogEntry.LogType.Warn):
+                        m_logger.Warn(logEntry.Message);
                         break;
                 }
             }

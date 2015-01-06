@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,7 +22,7 @@ namespace Nato.Cms.Common.Logging
             var entry = new LogEntry()
             {
                 Message = message,
-                Type = LogEntryType.Information
+                Level = LogEntry.LogType.Info
             };
 
             logger.Log(entry);
@@ -33,30 +34,12 @@ namespace Nato.Cms.Common.Logging
         /// <param name="logger">Logger to use</param>
         /// <param name="message">Message</param>
         /// <param name="entryType">Entry type</param>
-        public static void Log(this ILogger logger,string message, LogEntryType entryType)
+        public static void Log(this ILogger logger,string message, LogEntry.LogType entryType)
         {
             var entry = new LogEntry()
             {
                 Message = message,
-                Type = entryType
-            };
-
-            logger.Log(entry);
-        }
-
-        /// <summary>
-        /// Logs an exception as an error
-        /// </summary>
-        /// <param name="logger">Logger to use</param>
-        /// <param name="exception">The exception</param>
-        /// <param name="additionalInformation">Additional information about the error</param>
-        public static void Log(this ILogger logger, Exception exception, string additionalInformation=null)
-        {
-            var entry = new LogEntry()
-            {
-                Message = additionalInformation,
-                Exception = exception,
-                Type = LogEntryType.Error
+                Level = entryType
             };
 
             logger.Log(entry);
