@@ -172,6 +172,7 @@
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\GenerateDocumentViewModel.cs" />

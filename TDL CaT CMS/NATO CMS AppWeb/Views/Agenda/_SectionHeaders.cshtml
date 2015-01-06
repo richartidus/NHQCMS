@@ -73,7 +73,7 @@
         <div class="form-group">
             <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Add to next Agenda?:</label>
             <div class="col-sm-10">
-                <input type="checkbox" id="useAgendaItemNextMeeting" {{old-repeating-value}}>
+                <input type="checkbox" id="useAgendaItemNextMeeting" {{Old-Repeating-Value}}>
             </div>
         </div>
     </form>
@@ -97,21 +97,21 @@
         <div class="form-group">
             <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
             <div class="col-sm-10">
-                <input class="form-control" id="sectionTitle" placeholder="Enter Heading Name Here">
+                <input class="form-control" id="Add_sectionTitle" placeholder="Enter Heading Name Here">
             </div>
         </div>
 
         <div class="form-group">
             <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
             <div class="col-sm-10">
-                <input class="form-control" id="positionInAgenda" placeholder="Enter Agenda Position Here">
+                <input class="form-control" id="Add_positionInAgenda" placeholder="Enter Agenda Position Here">
             </div>
         </div>
 
         <div class="form-group">
             <label for="useAgendaItemNextMeeting" class="col-sm-2 control-label">Add to next Agenda?:</label>
             <div class="col-sm-10">
-                <input type="checkbox" id="useAgendaItemNextMeeting">
+                <input type="checkbox" id="Add_useAgendaItemNextMeeting">
             </div>
         </div>
     </form>
@@ -188,10 +188,12 @@
             var sectionHeaderName = $("#dropDownHeader option:selected").text();
             var agendaPosition = $("#dropDownHeader option:selected").data('order');
             var oldRepeatingValue = $("#dropDownHeader option:selected").data('useInNextMeeting');
+            console.log(oldRepeatingValue);
             var ischecked = "";
             if (oldRepeatingValue === true) {
-                ischecked = "checked = 'checked'";
+                ischecked = "checked='checked'";
             }
+
             var templateCopy = $('#EditSectionHeader').clone().html();
             var html = templateCopy
                 .replace('{{Heading-Name}}', sectionHeaderName)
@@ -220,25 +222,19 @@
                     console.log(status);
                     console.log(error);
                 },
-                success: function(json)
+                success: function(dataElements)
                 {
-                    console.log(json);
-                }
-            })
-
-            @*$("#dropDownHeader").empty(); // Clear it first, then populate it.
-            $.getJSON(
-                "@Url.Action("GetSectionHeaders", "Agenda")", { meetingId: @Model.Section_Header_Meeting_Id },
-                function (dataElements) {
-                    console.log(dataElements);
                     var defaultOption = $('<option selected="true" style="display:none;">Select Section Header...</option>')
                     $("#dropDownHeader").append(defaultOption);
 
                     $.each(dataElements, function (key, value) {
-                        var option = $('<option />').val(value.Id).text(value.Section_Title).data('order', value.Section_Order).data('useInNextMeeting', value.Repeating);
+                        var option = $('<option />').val(value.Section_Header_Id).text(value.Section_Header_Name).data('order', value.Position).data('useInNextMeeting', value.Use_In_Next_Meeting);
                         $("#dropDownHeader").append(option);
                     })
-                });*@
+
+                    console.log(json);
+                }
+            })
             
         };
 
@@ -252,9 +248,9 @@
 
 
             var query = {
-                Section_Header_Name: $('#sectionTitle').val(),
-                Section_Header_Position: $('#positionInAgenda').val(),
-                Section_Header_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked'),
+                Section_Header_Name: $('#Add_sectionTitle').val(),
+                Section_Header_Position: $('#Add_positionInAgenda').val(),
+                Section_Header_Next_Agenda: $('#Add_useAgendaItemNextMeeting').is(':checked'),
                 Section_Header_Meeting_Id: @Model.Section_Header_Meeting_Id
             };
 
@@ -273,7 +269,7 @@
                                 .addClass("btn-primary")
                                 .removeAttr("disabled")
                                 .html('<i class="glyphicon glyphicon-save"></i> Save');
-                        }, 1750);
+                        }, 2750);
                     }
                     else {
                         $("#SectionHeaderButtonSave").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
@@ -284,7 +280,7 @@
                                 .addClass("btn-primary")
                                 .removeAttr("disabled")
                                 .html('<span class="glyphicon glyphicon-floppy-disk"></span> Save')
-                        }, 1750);
+                        }, 2750);
                         $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
                     }
 

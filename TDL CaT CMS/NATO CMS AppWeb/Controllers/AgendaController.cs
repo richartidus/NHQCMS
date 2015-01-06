@@ -61,16 +61,22 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var sectionHeaders = _repositoryFacade.SectionHeaderRepository.Get()
                 .Where(headers => headers.MeetingId == meetingId);
-            var orderedSectionHeaders = default(IEnumerable<SectionHeader>);
+            var FormattedSectionHeaders = new List<GetSectionHeadersViewModel>();
 
-            if (sectionHeaders != null)
+            foreach (var item in sectionHeaders)
             {
-                orderedSectionHeaders = sectionHeaders
-                    .OrderByDescending(x => x.Position)
-                    .ToList();
+                FormattedSectionHeaders.Add(new GetSectionHeadersViewModel 
+                { 
+                    Section_Header_Id = item.Id,
+                    Section_Header_Name = item.Name,
+                    Position = item.Position,
+                    Use_In_Next_Meeting = item.Use_Next_Agenda
+                });
             }
 
-            return Json(orderedSectionHeaders, JsonRequestBehavior.AllowGet);
+            FormattedSectionHeaders.OrderByDescending(x => x.Position);
+
+            return Json(FormattedSectionHeaders, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
