@@ -290,10 +290,6 @@
     <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201501061431427_MakeLevelEnumInLogEntry.cs" />
-    <Compile Include="Migrations\201501061431427_MakeLevelEnumInLogEntry.Designer.cs">
-      <DependentUpon>201501061431427_MakeLevelEnumInLogEntry.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
@@ -571,9 +567,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501061301431_AddLogEntry.resx">
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201501061431427_MakeLevelEnumInLogEntry.resx">
-      <DependentUpon>201501061431427_MakeLevelEnumInLogEntry.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

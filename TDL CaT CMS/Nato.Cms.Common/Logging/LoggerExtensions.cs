@@ -22,7 +22,7 @@ namespace Nato.Cms.Common.Logging
             var entry = new LogEntry()
             {
                 Message = message,
-                Level = LogEntry.LogType.Info
+                Level = LogEntry.LogType.Info.ToString()
             };
 
             logger.Log(entry);
@@ -39,7 +39,7 @@ namespace Nato.Cms.Common.Logging
             var entry = new LogEntry()
             {
                 Message = message,
-                Level = entryType
+                Level = entryType.ToString()
             };
 
             logger.Log(entry);

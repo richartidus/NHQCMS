@@ -24,11 +24,15 @@ namespace Nato.Cms.Common.Logging
         /// Constructor
         /// </summary>
         /// <param name="loggerr"></param>
-        public NLogProxy(Logger logger)
-        {
-            m_logger = logger;
-        }
+        //public NLogProxy(Logger logger)
+        //{
+        //    m_logger = logger;
+        //}
 
+        public NLogProxy(string scope)
+        {
+            m_logger = LogManager.GetLogger(scope);
+        }
 
         /// <summary>
         /// Logs an entry
@@ -38,7 +42,9 @@ namespace Nato.Cms.Common.Logging
         {
             try
             {
-                switch (logEntry.Level)
+                var logType = (LogEntry.LogType)Enum.Parse(typeof(LogEntry.LogType), logEntry.Level);
+
+                switch (logType)
                 {
                     case (LogEntry.LogType.Debug):
                         m_logger.Debug(logEntry.Message);
@@ -51,6 +57,9 @@ namespace Nato.Cms.Common.Logging
                         break;
                     case (LogEntry.LogType.Warn):
                         m_logger.Warn(logEntry.Message);
+                        break;
+                    default:
+                        m_logger.Info(logEntry.Message);
                         break;
                 }
             }

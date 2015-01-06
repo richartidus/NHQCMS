@@ -1,3 +1,4 @@
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Ninject;
 using Ninject.Modules;
@@ -33,7 +34,15 @@ namespace Nato.Cms.App.Web
         {
             var kernal = new StandardKernel();
             kernal.Load(Assembly.GetExecutingAssembly());
+
             kernal.Bind<CmsDbContext>().To<CmsDbContext>().InRequestScope().WithConstructorArgument("CmsContext");
+
+            kernal.Bind<ILogger>().ToMethod(x =>
+            {
+                var scope = x.Request.ParentRequest.Service.FullName;
+                var log = new NLogProxy(scope);
+                return log;
+            });
             
             return kernal;
         }
