@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
                     dlcps.RemoveAll(alreadyVoted.Contains);
 
                     model.Documents =_repositoryFacade.DocFileRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k => (int) k.DLCPNumber, ConvertToDocumentData);
-                    model.Movements = _repositoryFacade.MovementRepository.Get().Select(ConvertToMovementData).ToList();
+                    model.Movements = _repositoryFacade.MovementRepository.Get().Where(m=>m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
