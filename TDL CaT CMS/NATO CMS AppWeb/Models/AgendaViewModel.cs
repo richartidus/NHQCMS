@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models
         // Only required for updating an entity.
         public Int32 Section_Header_Id { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Section Header name is required")]
         public String Section_Header_Name { get; set; }
 
         [Required]
@@ -28,7 +28,6 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         public Int32 Section_Header_Meeting_Id { get; set; }
 
-        [Required]
         public Int32 Section_Header_Meeting_Number { get; set; }
 
         [Required]

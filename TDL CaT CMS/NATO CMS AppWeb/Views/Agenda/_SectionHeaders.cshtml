@@ -56,17 +56,18 @@
     <h4><u>Edit {{Heading-Name}}:</u></h4>
 
     <form class="form-horizontal" role="form">
-        <div class="form-group">
+        <div class="form-group" id="EditSectionTitleFormGroup">
             <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
             <div class="col-sm-10">
-                <input class="form-control" id="sectionTitle" placeholder="{{Old-Heading-Name}}">
+                <div id="sectionTitleErrorMessage"></div>
+                <input class="form-control" id="sectionTitle" value="{{Old-Heading-Name}}">
             </div>
         </div>
 
         <div class="form-group">
             <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
             <div class="col-sm-10">
-                <input class="form-control" id="positionInAgenda" placeholder="{{Old-Agenda-Position}}">
+                <input class="form-control" id="positionInAgenda" value="{{Old-Agenda-Position}}">
             </div>
         </div>
 
@@ -77,7 +78,7 @@
             </div>
         </div>
     </form>
-        <button class="btn btn-success" id="UpdateSectionHeader"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
+        <button class="btn btn-info" id="UpdateSectionHeader"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
         <button class="btn btn-danger" id="DeleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
         <br />
         <br />
@@ -128,7 +129,8 @@
     <script>
         // Anything that needs loading at page load goes here.
         $(document).ready(function () {
-
+            var defaultOption = $('<option selected="true" style="display:none;">Select Section Header...</option>')
+            $("#dropDownHeader").append(defaultOption);
             GetListOfSectionHeaders();
 
             $('#EditSection').hide();       // Hides the <li> element in the list group with id='EditSection'.
@@ -171,6 +173,7 @@
                 UpdateSectionHeader();
             });
             
+
         });
 
         // Updates the Header edit button Id with the Id of the header element in the selected dropdown box.
@@ -210,7 +213,6 @@
 
         // A cool nifty way of getting Json from the controller to populate the dropdown list!
         function GetListOfSectionHeaders() {
-            $("#dropDownHeader").empty();
             $.ajax({
                 type: "GET",
                 url: "@Url.Action("GetSectionHeaders", "Agenda")",
@@ -223,9 +225,6 @@
                 },
                 success: function(dataElements)
                 {
-                    var defaultOption = $('<option selected="true" style="display:none;">Select Section Header...</option>')
-                    $("#dropDownHeader").append(defaultOption);
-
                     $.each(dataElements, function (key, value) {
                         var option = $('<option />').val(value.Section_Header_Id).text(value.Section_Header_Name).data('order', value.Position).data('useInNextMeeting', value.Use_In_Next_Meeting);
                         $("#dropDownHeader").append(option);
@@ -259,7 +258,7 @@
                     $("#SectionHeaderButtonSave").attr("disabled", false);
                     if (data.Success === true) {
                         $("#SectionHeaderButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
-                        GetListOfSectionHeaders(); // Update the list of Section Headers to include the new Section Header.
+                        UpdateSectionHeaderDropDown();
                         setTimeout(function () {
                             $("#SectionHeaderButtonSave")
                                 .removeClass("btn-success")
@@ -294,13 +293,74 @@
         }
 
         function UpdateSectionHeader(){
-            var query = {
-                Id: $("#dropDownHeader option:selected").val(),
-                Updated_Title: $("sectionTitle").val(),
-                Updated_Position: $("positionInAgenda").val(),
-                Updated_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked')
+
+            if ($("#sectionTitle").val() === ""){
+                $("#EditSectionTitleFormGroup").addClass("has-error");
+                $("#sectionTitleErrorMessage").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
+            }
+            else{
+                var query = {
+                    Section_Header_Id: $("#dropDownHeader option:selected").val(),
+                    Section_Header_Name: $("#sectionTitle").val(),
+                    Section_Header_Position: $("#positionInAgenda").val(),
+                    Section_Header_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked'),
+                    Section_Header_Meeting_Id: @Model.Section_Header_Meeting_Id
+                    };
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("UpdateSectionHeader", "Agenda")",
+                    data: query,
+                    success: function (data) {
+                        UpdateSectionHeaderDropDown();                 // Update the dropdown list.
+                        
+                        $("#EditSectionTitleFormGroup").removeClass("has-error");
+                        $("#sectionTitleErrorMessage").empty();
+                        $('#dropDownHeader').val(data.Selected).attr("selected", "selected");
+                        $("#dropDownHeader").trigger("chosen:updated");
+
+                        if (data.Success === true) {
+                            $("#UpdateSectionHeader").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Updated!');
+                            setTimeout(function () {
+                                $("#UpdateSectionHeader")
+                                .removeClass("btn-success")
+                                .addClass("btn-info")
+                                .removeAttr("disabled")
+                                .html('<span class="glyphicon glyphicon-ok"></span> Update');
+                            }, 2750);
+                        }
+                        else{
+                            $("#UpdateSectionHeader").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                            setTimeout(function () {
+                                $("#UpdateSectionHeader")
+                                    .removeClass("btn-danger")
+                                    .addClass("btn-primary")
+                                    .removeAttr("disabled")
+                                    .html('<span class="glyphicon glyphicon-ok"></span> Save')
+                            }, 2750);
+                            $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
+                        }
+
+                    },
+                    fail: function (data) {
+                        $("#UpdateSectionHeader").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
+                        setTimeout(function () {
+                            $("#UpdateSectionHeader")
+                                .removeClass("btn-danger")
+                                .addClass("btn-primary")
+                                .removeAttr("disabled")
+                                .html('<span class="glyphicon glyphicon-ok"></span> Save')
+                        }, 2750);
+                        $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
+                    }
+                });
             }
         };
+
+        function UpdateSectionHeaderDropDown(){
+            $("#dropDownHeader").empty(); // Clear out the old section headers.
+            GetListOfSectionHeaders();    // Update the list of Section Headers to include the new Section Header.
+        }
 
         /// End Saving new section header.
     </script>

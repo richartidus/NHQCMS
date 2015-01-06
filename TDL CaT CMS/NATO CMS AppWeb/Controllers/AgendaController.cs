@@ -98,26 +98,13 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                if (saveSectionHeader.Section_Header_Id != null)
+                newSectionHeader = new SectionHeader()
                 {
-                    newSectionHeader = new SectionHeader(saveSectionHeader.Section_Header_Id)
-                    {
-                        Name = saveSectionHeader.Section_Header_Name,
-                        Position = saveSectionHeader.Section_Header_Position,
-                        Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
-                        MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
-                    };
-                }
-                else
-                {
-                    newSectionHeader = new SectionHeader
-                    {
-                        Name = saveSectionHeader.Section_Header_Name,
-                        Position = saveSectionHeader.Section_Header_Position,
-                        Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
-                        MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
-                    };
-                }
+                    Name = saveSectionHeader.Section_Header_Name,
+                    Position = saveSectionHeader.Section_Header_Position,
+                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
+                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
+                };
 
                 _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
@@ -130,6 +117,36 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
+
+        [HttpPost]
+        public JsonResult UpdateSectionHeader(AgendaViewModel saveSectionHeader)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+            var newSectionHeader = default(SectionHeader);
+
+            try
+            {
+                newSectionHeader = new SectionHeader(saveSectionHeader.Section_Header_Id)
+                {
+                    Name = saveSectionHeader.Section_Header_Name,
+                    Position = saveSectionHeader.Section_Header_Position,
+                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
+                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
+                };
+
+                _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
+                success = true; // We were able to save, thus we were successful.
+            }
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
+            {
+                success = false;
+                exception = ex.Message;       // Add the error message to the json result.
+            }
+
+            return Json(new { Success = success, Exception = exception, Selected = saveSectionHeader.Section_Header_Id }, JsonRequestBehavior.AllowGet);
+        }
+
 
         /// <summary>
         /// Based on the Section Header Id, we return the pertaining Agenda Items.
