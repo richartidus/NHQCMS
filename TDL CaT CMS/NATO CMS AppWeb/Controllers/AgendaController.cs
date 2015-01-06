@@ -74,7 +74,9 @@ namespace Nato.Cms.App.Web.Controllers
                 });
             }
 
-            FormattedSectionHeaders.OrderByDescending(x => x.Position);
+            FormattedSectionHeaders = FormattedSectionHeaders
+                .OrderByDescending(x => x.Position)
+                .ToList();
 
             return Json(FormattedSectionHeaders, JsonRequestBehavior.AllowGet);
         }

@@ -212,6 +212,7 @@
 
         // A cool nifty way of getting Json from the controller to populate the dropdown list!
         function GetListOfSectionHeaders() {
+            $("#dropDownHeader").empty();
             $.ajax({
                 type: "GET",
                 url: "@Url.Action("GetSectionHeaders", "Agenda")",
@@ -260,9 +261,9 @@
                 data: query,
                 success: function (data) {
                     $("#SectionHeaderButtonSave").attr("disabled", false);
-                    console.log(data.Success);
                     if (data.Success === true) {
                         $("#SectionHeaderButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
+                        GetListOfSectionHeaders(); // Update the list of Section Headers to include the new Section Header.
                         setTimeout(function () {
                             $("#SectionHeaderButtonSave")
                                 .removeClass("btn-success")
@@ -284,7 +285,6 @@
                         $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
                     }
 
-                    console.log(data);
                 },
                 fail: function (data) {
                     $('#SectionHeaderButtonSave').attr("disabled", false);
