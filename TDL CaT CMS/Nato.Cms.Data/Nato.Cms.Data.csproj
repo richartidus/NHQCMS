@@ -286,7 +286,16 @@
     <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501061301431_AddLogEntry.cs" />
+    <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
+      <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501061431427_MakeLevelEnumInLogEntry.cs" />
+    <Compile Include="Migrations\201501061431427_MakeLevelEnumInLogEntry.Designer.cs">
+      <DependentUpon>201501061431427_MakeLevelEnumInLogEntry.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
@@ -320,6 +329,7 @@
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\LogEntryRepository.cs" />
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\ChangeProposalRepository.cs" />
     <Compile Include="Repositories\CommentSheetRepository.cs" />
@@ -329,6 +339,7 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
+    <Compile Include="Repositories\ILogEntryRepository.cs" />
     <Compile Include="Repositories\IChangeProposalRepository.cs" />
     <Compile Include="Repositories\ICommentSheetRepository.cs" />
     <Compile Include="Repositories\ICommunityRepository.cs" />
@@ -557,6 +568,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501061301431_AddLogEntry.resx">
+      <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501061431427_MakeLevelEnumInLogEntry.resx">
+      <DependentUpon>201501061431427_MakeLevelEnumInLogEntry.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
