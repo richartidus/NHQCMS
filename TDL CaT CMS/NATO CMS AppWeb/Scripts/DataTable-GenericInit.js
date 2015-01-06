@@ -2,6 +2,9 @@
 $(document).ready(function () {
     $(".sortable-table").dataTable({
         paging: false,
-        searching: false
+        searching: false,
+        columnDefs: [
+            { targets: "dt-no-sort", orderable: false }
+        ]
     });
 });

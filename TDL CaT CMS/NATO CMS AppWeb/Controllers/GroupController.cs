@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
@@ -13,6 +14,15 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Exception thrown when the user already has an account in a group.
+    /// </summary>
+    [Serializable]
+    public class GroupAccountExistsException : Exception
+    {
+        public GroupAccountExistsException(string message) : base(message) { }
+    }
+
     /// <summary>
     /// Controller for the group entity
     /// </summary>
@@ -31,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use to work with ASP.NET profiles.
         /// </summary>
-        private readonly IProfileService m_profileSerivce = default(IProfileService);
+        private readonly IProfileService m_profileService = default(IProfileService);
 
         /// <summary>
         /// Group controller constructor
@@ -41,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
-            m_profileSerivce = profileService;
+            m_profileService = profileService;
         }
 
         /// <summary>
@@ -247,7 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
             var groupView = ConvertToViewModel(group);
             groupView.DocumentTypes= _repositoryFacade.DocTypeRepository.Get().Select(dt => dt).ToList();
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileSerivce, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
 
             return View("Manage", groupView);
@@ -336,6 +346,172 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return participantViewModel;
+        }
+
+        /// <summary>
+        /// Shows a list of groups that the user can request to join.
+        /// </summary>
+        /// <returns>View containing all groups the user can join.</returns>
+        [HttpGet]
+        public ActionResult JoinList()
+        {
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+            var groupViewModels = _repositoryFacade.GroupRepository.Get()
+                //Where groups have an active manager
+                .Where(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager))
+                .Select(group => new JoinGroupListViewModel
+                {
+                    Id = group.Id,
+                    Name = group.Name,
+                    UserStatusInGroup = GetAccountStatus(group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
+                });
+
+            return View("JoinList", groupViewModels);
+        }
+
+        /// <summary>
+        /// Shows the join form for the passed group.
+        /// </summary>
+        /// <param name="id">The database ID of the group the user is requesting to join.</param>
+        /// <returns>View containing form to request access to a group.</returns>
+        [HttpGet]
+        public ActionResult Join(int id)
+        {
+            var result = default(ActionResult);
+
+            using(var transaction = _repositoryFacade.AccountRepository.BeginTransaction())
+            {
+                try
+                {
+                    var group = _repositoryFacade.GroupRepository.Get(id);
+
+                    if (CurrentUserHasGroupAccount(group))
+                    {
+                        throw new GroupAccountExistsException(String.Format(
+                            "Group {0} already contains an account for the current user.", group.Name));
+                    }
+
+                    var viewModel = new RequestAccountViewModel
+                    {
+                        GroupId = group.Id,
+                        GroupName = group.Name,
+                        UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
+                    };
+
+                    result = View("JoinRequest", viewModel);
+                }
+                catch (EntityNotFoundException ex)
+                {
+                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                }
+                catch (GroupAccountExistsException ex)
+                {
+                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Processes a request to join a group.
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult Join(RequestAccountViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (!ModelState.IsValid)
+            {
+                model = PopulateJoinGroupRequestViewModel(model);
+                result = View("JoinRequest", model);
+            }
+            else
+            {
+                try
+                {
+                    var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
+
+                    if (CurrentUserHasGroupAccount(group))
+                    {
+                        throw new GroupAccountExistsException(String.Format(
+                            "Group {0} already contains an account for the current user.", group.Name));
+                    }
+
+                    var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, _repositoryFacade);
+                    AccountHelper.NotifyApprovalUsers(newAccount, m_membershipService, m_profileService, _repositoryFacade);
+
+                    result = RedirectToAction("JoinList");
+                }
+                catch (EntityNotFoundException ex)
+                {
+                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                }
+                catch (GroupAccountExistsException ex)
+                {
+                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+                }
+            }
+            
+            return result;
+        }
+
+        private bool CurrentUserHasGroupAccount(Group group)
+        {
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+            return group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser));
+        }
+
+        private RequestAccountViewModel PopulateJoinGroupRequestViewModel(RequestAccountViewModel model)
+        {
+            var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
+
+            model.GroupName = group.Name;
+            model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
+
+            return model;
+        }
+
+        /// <summary>
+        /// Gets a view result containing an error with the passed details.
+        /// </summary>
+        /// <param name="title">The title to display on the error view.</param>
+        /// <param name="message">The message to display on the error view.</param>
+        /// <param name="description">The description to display on the error view.</param>
+        /// <returns>ViewResult containing the error page.</returns>
+        private ViewResult GetErrorAlertView(string title, string message, string description)
+        {
+            var error = new ErrorAlertView
+            {
+                Title = title,
+                Message = message,
+                Description = description
+            };
+
+            return error.ErrorViewResult;
+        }
+
+        /// <summary>
+        /// Gets the users account status.
+        /// </summary>
+        /// <param name="account">The account to get the status from.</param>
+        /// <returns>Account status if the user has an account, null otherwise.</returns>
+        private Account.AccountStatus? GetAccountStatus(Account account)
+        {
+            Account.AccountStatus? status = null;
+
+            if (account != null)
+            {
+                status = account.Status;
+            }
+
+            return status;
         }
     }
 }
