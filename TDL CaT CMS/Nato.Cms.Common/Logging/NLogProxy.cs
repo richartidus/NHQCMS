@@ -17,23 +17,32 @@ namespace Nato.Cms.Common.Logging
         private const string INTERNAL_LOG_FILE_NAME = "nlog.txt";
 
         /// <summary>
-        /// The absolute path to the NLog internal log file.
-        /// </summary>
-        private static string INTERNAL_LOG_FILE_PATH = AppDomain.CurrentDomain.GetData("DataDirectory").ToString() + @"\" + INTERNAL_LOG_FILE_NAME;
-
-        /// <summary>
         /// Logger to use for logging operations.
         /// </summary>
         private Logger m_logger;
 
         /// <summary>
+        /// Gets a new instance of NLogProxy using the passed logger as the logger.
+        /// </summary>
+        /// <param name="logger">The logger to use for logs.</param>
+        public NLogProxy(Logger logger)
+        {
+            m_logger = logger;
+        }
+
+        /// <summary>
         /// Gets a new instance of an NLog logger using the passed scope as the logger name.
         /// </summary>
+        /// <param name="internalLogFolder">The folder which should contain the NLog internal log file.</param>
         /// <param name="scope">The scope the logger should be named after.</param>
-        public NLogProxy(string scope)
+        public NLogProxy(string internalLogFolder, string scope)
         {
-            InternalLogger.LogFile = INTERNAL_LOG_FILE_PATH;
-            m_logger = LogManager.GetLogger(scope);
+            try
+            {
+                InternalLogger.LogFile = internalLogFolder + @"\" + INTERNAL_LOG_FILE_NAME;
+                m_logger = LogManager.GetLogger(scope);
+            }
+            catch (Exception) { }
         }
 
         /// <summary>

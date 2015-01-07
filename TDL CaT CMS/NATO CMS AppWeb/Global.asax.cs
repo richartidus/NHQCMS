@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web
 
         /// <summary>
         /// Implementation of the <see cref="NinjectHttpApplication"/> abstract method.
-        /// Responsbile for loading all the dependancy resolver objects required to use the application
+        /// Responsible for loading all the dependency resolver objects required to use the application
         /// </summary>
         /// <returns>Ninject Kernal</returns>
         protected override IKernel CreateKernel()
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web
             kernal.Bind<ILogger>().ToMethod(x =>
             {
                 var scope = x.Request.ParentRequest.Service.FullName;
-                var log = new NLogProxy(scope);
+                var log = new NLogProxy(AppDomain.CurrentDomain.GetData("DataDirectory").ToString(), scope);
                 return log;
             });
             
