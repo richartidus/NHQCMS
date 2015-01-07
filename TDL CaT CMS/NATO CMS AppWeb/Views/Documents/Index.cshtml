@@ -1,5 +1,4 @@
 @using Nato.Cms.App.Web.Models
-@using Nato.Cms.Models.Domain
 @model IEnumerable<DocumentsViewModel>
 @{
     ViewBag.Title = string.Format("Documents for Group {0}", Model.First().Group);
@@ -25,28 +24,29 @@
         </span>
 </div>
 @{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
+
+@Scripts.Render("~/bundles/jquery-ui")
+@Styles.Render("~/Content/jquery-ui")
+
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
         var filters = $('#filters select');
         var group = window.location.search.split('=')[1];
         var index = 0;
-        var maxCount=$('#MaxCount').val();
+        var maxCount = $('#MaxCount').val();
 
-        var bindFilters = function () {
-            filters.change(function () {
-                filterTriggered();
-            });
+        var navigation = function () {
+            if (index === 0) {
+                $('#previous').hide();
+            } else {
+                $('#previous').show();
+            }
+            if (index >= (maxCount - 20)) {
+                $('#next').hide();
+            } else {
+                $('#next').show();
+            }
         };
-
-        $('#next').click(function () {
-            index += 20;
-            filterTriggered();
-        });
-
-        $('#previous').click(function () {
-            index -= 20;
-            filterTriggered();
-        });
 
         var filterTriggered = function () {
             $('#waitingModalTrigger').click();
@@ -56,6 +56,8 @@
                 docTypeId: $('#filters .docType option:selected').attr('id'),
                 meetingId: $('#filters .meeting option:selected').attr('id'),
                 classificationId: $('#filters .classification option:selected').attr('id'),
+                startDate: $('#filters .startDate.datepicker').val(),
+                endDate: $('#filters .endDate.datepicker').val(),
                 startIndex: index
             }
             $.ajax({
@@ -69,10 +71,29 @@
                     maxCount = $('#MaxCount').val();
                     navigation();
                 }
-            })
+            });
         };
 
-        var filter = function () {
+        var bindFilters = function() {
+            filters.change(function() {
+                filterTriggered();
+            });
+            $('.datepicker').change(function() {
+                filterTriggered();
+            });
+        };
+
+        $('#next').click(function() {
+            index += 20;
+            filterTriggered();
+        });
+
+        $('#previous').click(function() {
+            index -= 20;
+            filterTriggered();
+        });
+
+        var filter = function() {
             var postData = {
                 groupId: group
             };
@@ -82,28 +103,16 @@
                 type: 'POST',
                 datatype: 'json',
                 data: postData,
-                success: function (returnData) {
+                success: function(returnData) {
                     $('#filters').html(returnData);
                     filters = $('#filters select');
                     bindFilters();
-                },
+                }
             });
-        };
-
-        var navigation = function () {
-            if (index === 0) {
-                $('#previous').hide();
-            } else {
-                $('#previous').show();
-            }
-            if (index >= (maxCount-20)) {
-                $('#next').hide();
-            } else {
-                $('#next').show();
-            }
         };
 
         filter();
         navigation();
+        $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
     });
 </script>
