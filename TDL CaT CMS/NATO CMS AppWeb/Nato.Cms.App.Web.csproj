@@ -545,6 +545,7 @@
     <Content Include="Views\DocumentGeneration\DocumentTypeChooser.cshtml" />
     <Content Include="Views\RequestAccess\Index.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
+    <Content Include="Views\NatoBody\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using System.Web.UI.WebControls;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
@@ -150,12 +151,74 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnResult = View(model);
             }
-
-
             return returnResult;
         }
 
-       
+        /// <summary>
+        /// Returns a view for deleting the specified Nato body
+        /// </summary>
+        /// <param name="id">Id of the NATO body to delete</param>
+        /// <returns>Result of the action.</returns>
+        [HttpGet]
+        public ActionResult Delete(int id)
+        {
+            ActionResult returnView = default(ActionResult);
+
+            try
+            {
+                var natoBody = m_participatingEntityRepository.Get<NatoBody>(id);
+                var viewModel = new NatoBodyViewModel()
+                {
+                    Id = natoBody.Id,
+                    Name = natoBody.Name,
+                    Abbreviation = natoBody.Abbreviation,
+                };
+
+                returnView = View(viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                returnView = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                var errorMessage = new ErrorAlertView()
+                {
+                    Description = "There was an error deleting the NATO body",
+                    Message = ex.Message,
+                    Title = "Delete Error",
+                };
+
+                returnView = errorMessage.ErrorViewResult;
+            }
+            
+            return returnView;
+        }
+
+        /// <summary>
+        /// Deletes the supplied models from the system views
+        /// </summary>
+        /// <param name="model">NATO body to delete</param>
+        /// <returns>Result dependant on the view</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(NatoBodyViewModel model)
+        {
+            var returnView = default(ActionResult);
+
+            try
+            {
+                m_participatingEntityRepository.Archive(model.Id);
+                returnView = RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                returnView = View(model);               
+            }
+            return returnView;
+        }
+
 
 
     }
