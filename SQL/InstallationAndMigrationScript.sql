@@ -2390,6 +2390,7 @@ BEGIN
 		AND om.MeetingID IN (select id from [cms].[dbo].[Meeting])
 		AND olr.RevisionNumber=@i
 		AND rh.Revision=@i
+		and om.Active=1
 		ORDER BY OM.DLCPMovementID
 
 		SET @i=@i+1
