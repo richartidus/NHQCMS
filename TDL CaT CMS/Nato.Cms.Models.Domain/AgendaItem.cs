@@ -4,6 +4,18 @@ namespace Nato.Cms.Models.Domain
 {
     public class AgendaItem : DataStoreEntityBase<AgendaItem, int>
     {
+        #region Constructors
+        // Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        protected AgendaItem() { }
+
+        /// <summary>
+        /// Constructor that allows the setting of the Id. Normally this is private set but we need to set
+        /// it in an object if we want the Save method to update the entity in the database.
+        /// </summary>
+        /// <param name="Id">The Id of the entity that we want to update within the database.</param>
+        public AgendaItem(Int32 Id = default(Int32)) : base(Id) { }
+        #endregion
+
         /// <summary>
         /// Member variable for <see cref="Name"/>
         /// </summary>
@@ -51,6 +63,7 @@ namespace Nato.Cms.Models.Domain
         //      References,
         //      Meeting Actions,
         //      ActionItems.
+        public virtual SectionHeader Section_Header { get; set; }
         #endregion
     }
 }
