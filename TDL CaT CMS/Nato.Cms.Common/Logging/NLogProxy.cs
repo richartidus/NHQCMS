@@ -1,43 +1,45 @@
 using Nato.Cms.Models.Domain;
 using NLog;
+using NLog.Common;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Common.Logging
 {
     /// <summary>
-    /// Proxy between the ILogger interface and Nlog library
+    /// Proxy between the ILogger interface and NLog library.
     /// </summary>
-    /// <remarks>All functionality is designed to silently fail</remarks>
-    public class NLogProxy:ILogger
+    /// <remarks>All functionality is designed to silently fail.</remarks>
+    public class NLogProxy : ILogger
     {
         /// <summary>
-        /// Nloggrt
+        /// The file name to use for NLog's internal log.
+        /// </summary>
+        private const string INTERNAL_LOG_FILE_NAME = "nlog.txt";
+
+        /// <summary>
+        /// The absolute path to the NLog internal log file.
+        /// </summary>
+        private static string INTERNAL_LOG_FILE_PATH = AppDomain.CurrentDomain.GetData("DataDirectory").ToString() + @"\" + INTERNAL_LOG_FILE_NAME;
+
+        /// <summary>
+        /// Logger to use for logging operations.
         /// </summary>
         private Logger m_logger;
 
         /// <summary>
-        /// Constructor
+        /// Gets a new instance of an NLog logger using the passed scope as the logger name.
         /// </summary>
-        /// <param name="loggerr"></param>
-        //public NLogProxy(Logger logger)
-        //{
-        //    m_logger = logger;
-        //}
-
+        /// <param name="scope">The scope the logger should be named after.</param>
         public NLogProxy(string scope)
         {
+            InternalLogger.LogFile = INTERNAL_LOG_FILE_PATH;
             m_logger = LogManager.GetLogger(scope);
         }
 
         /// <summary>
-        /// Logs an entry
+        /// Logs an entry.
         /// </summary>
-        /// <param name="logEntry">Entry to log</param>
+        /// <param name="logEntry">Entry to log.</param>
         public void Log(LogEntry logEntry)
         {
             try
@@ -46,25 +48,27 @@ namespace Nato.Cms.Common.Logging
 
                 switch (logType)
                 {
-                    case (LogEntry.LogType.Debug):
-                        m_logger.Debug(logEntry.Message);
+                    case (LogEntry.LogType.Fatal):
+                        m_logger.Fatal(logEntry.Message);
                         break;
                     case (LogEntry.LogType.Error):
                         m_logger.Error(logEntry.Message);
                         break;
-                    case (LogEntry.LogType.Info):
-                        m_logger.Info(logEntry.Message);
-                        break;
                     case (LogEntry.LogType.Warn):
                         m_logger.Warn(logEntry.Message);
                         break;
-                    default:
+                    case (LogEntry.LogType.Info):
                         m_logger.Info(logEntry.Message);
+                        break;
+                    case (LogEntry.LogType.Debug):
+                        m_logger.Debug(logEntry.Message);
+                        break;
+                    case (LogEntry.LogType.Trace):
+                        m_logger.Trace(logEntry.Message);
                         break;
                 }
             }
-            catch (Exception)
-            {}
+            catch (Exception) { }
         }
     }
 }

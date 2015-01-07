@@ -8,38 +8,82 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Common.Logging
 {
     /// <summary>
-    /// Constains extensions methods for the <see cref="ILogger"/> interface
+    /// Contains extensions methods for the <see cref="ILogger"/> interface.
     /// </summary>
     public static class LoggerExtensions
     {
         /// <summary>
-        /// Log a simple information message
+        /// Logs a message as a fatal level event.
         /// </summary>
-        /// <param name="logger">Logger to use</param>
-        /// <param name="message">Message to write to log</param>
-        public static void Log(this ILogger logger, string message)
+        /// <param name="logger">The logger to use.</param>
+        /// <param name="message">Message to write to the log.</param>
+        public static void Fatal(this ILogger logger, string message)
         {
-            var entry = new LogEntry()
-            {
-                Message = message,
-                Level = LogEntry.LogType.Info.ToString()
-            };
-
-            logger.Log(entry);
+            logger.Log(message, LogEntry.LogType.Fatal);
         }
 
         /// <summary>
-        /// Logs message to the log
+        /// Logs a message as a error level event.
         /// </summary>
-        /// <param name="logger">Logger to use</param>
-        /// <param name="message">Message</param>
-        /// <param name="entryType">Entry type</param>
-        public static void Log(this ILogger logger,string message, LogEntry.LogType entryType)
+        /// <param name="logger">The logger to use.</param>
+        /// <param name="message">Message to write to the log.</param>
+        public static void Error(this ILogger logger, string message)
+        {
+            logger.Log(message, LogEntry.LogType.Error);
+        }
+
+        /// <summary>
+        /// Logs a message as a warn level event.
+        /// </summary>
+        /// <param name="logger">The logger to use.</param>
+        /// <param name="message">Message to write to the log.</param>
+        public static void Warn(this ILogger logger, string message)
+        {
+            logger.Log(message, LogEntry.LogType.Warn);
+        }
+
+        /// <summary>
+        /// Logs a message as a info level event.
+        /// </summary>
+        /// <param name="logger">The logger to use.</param>
+        /// <param name="message">Message to write to the log.</param>
+        public static void Info(this ILogger logger, string message)
+        {
+            logger.Log(message, LogEntry.LogType.Info);
+        }
+
+        /// <summary>
+        /// Logs a message as a debug level event.
+        /// </summary>
+        /// <param name="logger">The logger to use.</param>
+        /// <param name="message">Message to write to the log.</param>
+        public static void Debug(this ILogger logger, string message)
+        {
+            logger.Log(message, LogEntry.LogType.Debug);
+        }
+
+        /// <summary>
+        /// Logs a message as a trace level event.
+        /// </summary>
+        /// <param name="logger">The logger to use.</param>
+        /// <param name="message">Message to write to the log.</param>
+        public static void Trace(this ILogger logger, string message)
+        {
+            logger.Log(message, LogEntry.LogType.Trace);
+        }
+
+        /// <summary>
+        /// Logs message to the log as the provided log level.
+        /// </summary>
+        /// <param name="logger">The logger to use.</param>
+        /// <param name="message">Message to write to the log.</param>
+        /// <param name="level">The severity of the event.</param>
+        public static void Log(this ILogger logger, string message, LogEntry.LogType level)
         {
             var entry = new LogEntry()
             {
                 Message = message,
-                Level = entryType.ToString()
+                Level = level.ToString()
             };
 
             logger.Log(entry);
