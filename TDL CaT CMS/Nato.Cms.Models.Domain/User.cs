@@ -156,7 +156,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="AdditionalEmail"/> property
         /// </summary>
-        private string m_AdditionalEmail = string.Empty;
+        private string m_AdditionalEmail;
 
         /// <summary>
         /// Member variable for <see cref="Phone"/> property
@@ -166,17 +166,17 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="NsnDsn"/> property
         /// </summary>
-        private string m_NsnDsn = string.Empty;
+        private string m_NsnDsn;
 
         /// <summary>
         /// Member variable for <see cref="Fax"/> property
         /// </summary>
-        private string m_Fax = string.Empty;
+        private string m_Fax;
 
         /// <summary>
         /// Member variable for <see cref="AdditionalAddressInfo"/> property
         /// </summary>
-        private string m_AdditionalAddressInfo = string.Empty;
+        private string m_AdditionalAddressInfo;
 
         /// <summary>
         /// Member variable for <see cref="Street"/> property
@@ -186,7 +186,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="HouseNo"/> property
         /// </summary>
-        private string m_HouseNo = string.Empty;
+        private string m_HouseNo;
 
         /// <summary>
         /// Member variable for <see cref="City"/> property
@@ -211,7 +211,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="CreationToken"/> property
         /// </summary>
-        private string m_CreationToken = string.Empty;
+        private string m_CreationToken;
 
         /// <summary>
         /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
@@ -223,7 +223,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The last name of the user
+        /// The last name of the user.
         /// </summary>
         public string LastName
         {
@@ -250,7 +250,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The first name of the user
+        /// The first name of the user.
         /// </summary>
         public string FirstName
         {
@@ -295,7 +295,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The organisation the user belongs to
+        /// The organisation the user belongs to.
         /// </summary>
         public string Organisation
         {
@@ -322,7 +322,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users position or job within their organisation
+        /// The users position within their company.
         /// </summary>
         public string Position
         {
@@ -349,7 +349,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users email address
+        /// The email address of the user.
         /// </summary>
         public string Email
         {
@@ -377,7 +377,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users additional email address
+        /// The additional email address of the user.
         /// </summary>
         public string AdditionalEmail
         {
@@ -406,7 +406,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users phone number in international format
+        /// The users phone number in international format.
         /// </summary>
         public string Phone
         {
@@ -441,7 +441,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users NSN/DSN number
+        /// The users NSN/DSN number.
         /// </summary>
         public string NsnDsn
         {
@@ -477,7 +477,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users fax number, in international format
+        /// The users fax number, in international format.
         /// </summary>
         public string Fax
         {
@@ -514,7 +514,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Additional information about the users address
+        /// Additional information about the users address.
         /// </summary>
         public string AdditionalAddressInfo
         {
@@ -540,31 +540,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users street address
-        /// </summary>
-        public string Street
-        {
-            get { return m_Street; }
-            set
-            {
-                value = value.Trim();
-
-                if (value == string.Empty)
-                {
-                    throw new ArgumentException("Street cannot be empty.");
-                }
-
-                if (value.Length > ADDRESS_MAX_LENGTH)
-                {
-                    throw new ArgumentException("Street cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
-                }
-
-                m_Street = value;
-            }
-        }
-
-        /// <summary>
-        /// The users house number
+        /// The users house number.
         /// </summary>
         public string HouseNo
         {
@@ -588,6 +564,30 @@ namespace Nato.Cms.Models.Domain
                 }
 
                 m_HouseNo = value;
+            }
+        }
+
+        /// <summary>
+        /// The users street address.
+        /// </summary>
+        public string Street
+        {
+            get { return m_Street; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("Street cannot be empty.");
+                }
+
+                if (value.Length > ADDRESS_MAX_LENGTH)
+                {
+                    throw new ArgumentException("Street cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                }
+
+                m_Street = value;
             }
         }
 
@@ -616,31 +616,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The zip code of the users address
-        /// </summary>
-        public string ZipCode
-        {
-            get { return m_ZipCode; }
-            set
-            {
-                value = value.Trim();
-
-                if (value == string.Empty)
-                {
-                    throw new ArgumentException("ZIP Code cannot be empty.");
-                }
-
-                if (value.Length > ADDRESS_MAX_LENGTH)
-                {
-                    throw new ArgumentException("ZIP Code cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
-                }
-
-                m_ZipCode = value;
-            }
-        }
-
-        /// <summary>
-        /// The state of the users address
+        /// The state of the users address.
         /// </summary>
         public string State
         {
@@ -664,6 +640,30 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The zip code of the users address.
+        /// </summary>
+        public string ZipCode
+        {
+            get { return m_ZipCode; }
+            set
+            {
+                value = value.Trim();
+
+                if (value == string.Empty)
+                {
+                    throw new ArgumentException("ZIP Code cannot be empty.");
+                }
+
+                if (value.Length > ADDRESS_MAX_LENGTH)
+                {
+                    throw new ArgumentException("ZIP Code cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                }
+
+                m_ZipCode = value;
+            }
+        }
+
+        /// <summary>
         /// Whether the user has Super User privileges or not.
         /// </summary>
         public bool SuperUser
@@ -682,17 +682,17 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The NATO rank (or title) the user has
+        /// The NATO rank (or title) the user has.
         /// </summary>
         public virtual NatoRankTitle NatoRankTitle { get; set; }
 
         /// <summary>
-        /// The users nationality
+        /// The users nationality.
         /// </summary>
         public virtual Nation Nationality { get; set; }
 
         /// <summary>
-        /// The users country for their address
+        /// The users country for their address.
         /// </summary>
         public virtual Nation Country { get; set; }
 

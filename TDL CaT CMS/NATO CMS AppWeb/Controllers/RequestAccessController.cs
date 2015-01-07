@@ -83,11 +83,12 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         var requestingUser = CreateAndStoreUser(model);
-                        var pendingAccount = CreateAndStorePendingAccount(model, requestingUser);
 
-                        NotifyApprovalUsers(pendingAccount);
+                        var requestAccountViewModel = GetAccountViewModel(model);
+                        var pendingAccount = AccountHelper.CreateAndStorePendingAccount(requestAccountViewModel, requestingUser, m_repositoryFacade);
+                        AccountHelper.NotifyApprovalUsers(pendingAccount, m_membershipService, m_profileService, m_repositoryFacade);
+
                         transaction.Commit();
-
                         view = RedirectToLoginWithPendingSuccessMessage();
                     }
                     catch (Exception ex)
@@ -104,6 +105,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets an account view model.
+        /// </summary>
+        /// <param name="accessViewModel">The access view model to convert from.</param>
+        /// <returns>Model to use to create an account.</returns>
+        private RequestAccountViewModel GetAccountViewModel(RequestAccessViewModel accessViewModel)
+        {
+            var requestAccountViewModel = new RequestAccountViewModel
+            {
+                GroupId = accessViewModel.GroupId,
+                UserType = accessViewModel.UserType
+            };
+
+            return requestAccountViewModel;
+        }
+
+        /// <summary>
         /// Gets an ActionResult which sets a TempData value and redirect
         /// </summary>
         /// <returns></returns>
@@ -111,150 +128,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             TempData["requestAccessSuccess"] = true;
             return RedirectToAction("Login", "User");
-        }
-
-        /// <summary>
-        /// Sends notifications to users who can approve the passed pending account.
-        /// </summary>
-        /// <param name="pendingAccount">The pending account that needs to be approved.</param>
-        private void NotifyApprovalUsers(Account pendingAccount)
-        {
-            var usersToNotify = new List<SystemUser>();
-
-            if (pendingAccount.Status == Account.AccountStatus.AwaitingHoDApproval)
-            {
-                usersToNotify = GetGroupNationHoDs(pendingAccount.Group, pendingAccount.User.Nationality);
-            }
-            else
-            {
-                usersToNotify = GetGroupManagers(pendingAccount.Group);
-            }
-
-            foreach (var userToNotify in usersToNotify)
-            {
-                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
-                    userToNotify.CmsUser,Notification.Categories.Action,
-                    String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
-                        pendingAccount.Group.Name, pendingAccount.User.FirstName, pendingAccount.User.LastName),
-                    "User", "Pending");
-            }
-        }
-
-        /// <summary>
-        /// Gets the managers for the passed group.
-        /// </summary>
-        /// <param name="group">The group to get managers for.</param>
-        /// <returns>List of SystemUsers for group managers.</returns>
-        private List<SystemUser> GetGroupManagers(Group group)
-        {
-            var groupManagerAccounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
-                account.Role == Account.Roles.Manager
-                && Equals(account.Group, group)
-                && account.Status == Account.AccountStatus.Activated);
-
-            var managerList = ConvertAccountEnumToSystemUserList(groupManagerAccounts);
-            return managerList;
-        }
-
-        /// <summary>
-        /// Gets the Heads of Delegations for the passed nation within the passed group.
-        /// </summary>
-        /// <param name="group">The group the nation belongs to.</param>
-        /// <param name="nation">The nation the HoDs belong to.</param>
-        /// <returns>SystemUser containing the HoD accounts or null if HoD is not found.</returns>
-        private List<SystemUser> GetGroupNationHoDs(Group group, Nation nation)
-        {
-            var accountsOfHoD = m_repositoryFacade.AccountRepository.Get().Where(account =>
-                account.Role == Account.Roles.HeadOfDelegation
-                && Equals(account.Group, group)
-                && Equals(account.User.Nationality, nation)
-                && account.Status == Account.AccountStatus.Activated);
-
-            var listOfHoDs = ConvertAccountEnumToSystemUserList(accountsOfHoD);
-            return listOfHoDs;
-        }
-
-        /// <summary>
-        /// Converts an IEnumerable of Account to a List of SystemUser.
-        /// </summary>
-        /// <param name="accounts">The accounts to convert.</param>
-        /// <returns>List of SystemUser accounts.</returns>
-        private List<SystemUser> ConvertAccountEnumToSystemUserList(IEnumerable<Account> accounts)
-        {
-            var userList = new List<SystemUser>();
-
-            foreach (var account in accounts)
-            {
-                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
-                userList.Add(systemUser);
-            }
-
-            return userList;
-        }
-
-        /// <summary>
-        /// Creates a new pending account for the passed user and stores it in the database.
-        /// </summary>
-        /// <param name="model">The model containing the Request Access form data.</param>
-        /// <param name="requestingUser">The User requesting an account.</param>
-        /// <returns>The pending account that is created for the user.</returns>
-        private Account CreateAndStorePendingAccount(RequestAccessViewModel model, CmsUser requestingUser)
-        {
-            var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
-            var usersNationality = requestingUser.Nationality;
-
-            var pendingStatus = GetPendingStatus(requestedGroup, usersNationality);
-
-            var pendingAccount = new Account
-            {
-                User = requestingUser,
-                Group = requestedGroup,
-                Status = pendingStatus,
-                Role = model.UserType
-            };
-
-            m_repositoryFacade.AccountRepository.Save(pendingAccount);
-
-            return pendingAccount;
-        }
-
-        /// <summary>
-        /// Gets the initial status for the requesting users new account.
-        /// </summary>
-        /// <param name="group">The group the user is requesting access to.</param>
-        /// <param name="nation">The users nationality.</param>
-        /// <returns>The users initial account status.</returns>
-        private Account.AccountStatus GetPendingStatus(Group group, Nation nation)
-        {
-            var pendingStatus = default(Account.AccountStatus);
-
-            if (CheckGroupForNationHoD(group, nation))
-            {
-                pendingStatus = Account.AccountStatus.AwaitingHoDApproval;
-            }
-            else
-            {
-                pendingStatus = Account.AccountStatus.AwaitingManagerApproval;
-            }
-
-            return pendingStatus;
-        }
-
-        /// <summary>
-        /// Checks to see if the passed nation has a HoD in the passed group.
-        /// </summary>
-        /// <param name="group">The group to look for a HoD in.</param>
-        /// <param name="nation">The nation to look for a HoD in.</param>
-        /// <returns>True if there is a HoD for the nation in the group, false otherwise.</returns>
-        private bool CheckGroupForNationHoD(Group group, Nation nation)
-        {
-            var nationHasHodInGroup = m_repositoryFacade.AccountRepository.Get().Where(account =>
-                account.Role == Account.Roles.HeadOfDelegation
-                && Equals(account.Group, group)
-                && Equals(account.User.Nationality, nation)
-                && account.Status == Account.AccountStatus.Activated).Any();
-
-            return nationHasHodInGroup;
         }
 
         /// <summary>
@@ -469,7 +342,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Position = model.Position,
 
                 Email = model.Email,
-                AdditionalEmail = model.Email,
+                AdditionalEmail = model.AdditionalEmail,
 
                 NsnDsn = model.NsnDsn,
                 Phone = model.Phone,

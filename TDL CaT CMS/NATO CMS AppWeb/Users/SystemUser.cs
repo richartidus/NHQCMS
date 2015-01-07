@@ -21,17 +21,7 @@ namespace Nato.Cms.App.Web.Users
     [Serializable]
     public class UserNotLoggedInException : Exception
     {
-        public UserNotLoggedInException(string message)
-            : base(message)
-        {
-        }
-
-        protected UserNotLoggedInException(
-            SerializationInfo info,
-            StreamingContext context)
-            : base(info, context)
-        {
-        }
+        public UserNotLoggedInException(string message) : base(message) { }
     }
 
     /// <summary>
@@ -55,14 +45,32 @@ namespace Nato.Cms.App.Web.Users
         private readonly User m_cmsUser;
 
         /// <summary>
-        /// Repository to work user data.
+        /// Repository to work with user data.
         /// </summary>
         private readonly IUserRepository m_userRepository;
 
         /// <summary>
-        /// Repository to work user account data.
+        /// Repository to work with user account data.
         /// </summary>
         private readonly IAccountRepository m_accountRepository;
+
+        /// <summary>
+        /// The users CMS entity.
+        /// Should only be directly accessed when storing in the member variable of a database entity.
+        /// </summary>
+        public User CmsUser
+        {
+            get { return m_cmsUser; }
+        }
+
+        #region UserProperties
+        /// <summary>
+        /// The users login username.
+        /// </summary>
+        public string UserName
+        {
+            get { return m_membershipUser.UserName; }
+        }
 
         /// <summary>
         /// The last name of the user.
@@ -71,12 +79,25 @@ namespace Nato.Cms.App.Web.Users
         {
             get
             {
-                return m_cmsUser.LastName;
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.LastName;
+                }
+                else
+                {
+                    return m_profile.LastName;
+                }
             }
             set
             {
-                m_cmsUser.LastName = value;
-                m_profile.LastName = value;
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.LastName = value;
+                }
+                if (m_profile != null)
+                {
+                    m_profile.LastName = value;
+                }
             }
         }
 
@@ -87,13 +108,44 @@ namespace Nato.Cms.App.Web.Users
         {
             get
             {
-                return m_cmsUser.FirstName;
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.FirstName;
+                }
+                else
+                {
+                    return m_profile.FirstName;
+                }
             }
             set
             {
-                m_cmsUser.FirstName = value;
-                m_profile.FirstName = value;
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.FirstName = value;
+                }
+                if (m_profile != null)
+                {
+                    m_profile.FirstName = value;
+                }
             }
+        }
+
+        /// <summary>
+        /// The status the user belongs to.
+        /// </summary>
+        public User.Statuses Status
+        {
+            get { return m_cmsUser.Status; }
+            set { m_cmsUser.Status = value; }
+        }
+
+        /// <summary>
+        /// The sub status the user has within their main status (e.g. Military or Civilian).
+        /// </summary>
+        public User.SubStatuses? SubStatus
+        {
+            get { return m_cmsUser.SubStatus; }
+            set { m_cmsUser.SubStatus = value; }
         }
 
         /// <summary>
@@ -103,12 +155,25 @@ namespace Nato.Cms.App.Web.Users
         {
             get
             {
-                return m_cmsUser.Organisation;
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.Organisation;
+                }
+                else
+                {
+                    return m_profile.CompanyName;
+                }
             }
             set
             {
-                m_cmsUser.Organisation = value;
-                m_profile.CompanyName = value;
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.Organisation = value;
+                }
+                if (m_profile != null)
+                {
+                    m_profile.CompanyName = value;
+                }
             }
         }
 
@@ -119,28 +184,25 @@ namespace Nato.Cms.App.Web.Users
         {
             get
             {
-                return m_cmsUser.Position;
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.Position;
+                }
+                else
+                {
+                    return m_profile.JobTitle;
+                }
             }
             set
             {
-                m_cmsUser.Position = value;
-                m_profile.JobTitle = value;
-            }
-        }
-
-        /// <summary>
-        /// The phone number of the user.
-        /// </summary>
-        public string Phone
-        {
-            get
-            {
-                return m_cmsUser.Phone;
-            }
-            set
-            {
-                m_cmsUser.Phone = value;
-                m_profile.PhoneNumber = value;
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.Position = value;
+                }
+                if (m_profile != null)
+                {
+                    m_profile.JobTitle = value;
+                }
             }
         }
 
@@ -149,11 +211,27 @@ namespace Nato.Cms.App.Web.Users
         /// </summary>
         public string Email
         {
-            get { return m_cmsUser.Email; }
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.Email;
+                }
+                else
+                {
+                    return m_membershipUser.Email;
+                }
+            }
             set
             {
-                m_cmsUser.Email = value;
-                m_membershipUser.Email = value;
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.Email = value;
+                }
+                if (m_profile != null)
+                {
+                    m_membershipUser.Email = value;
+                }
             }
         }
 
@@ -162,26 +240,318 @@ namespace Nato.Cms.App.Web.Users
         /// </summary>
         public string AdditionalEmail
         {
-            get { return m_cmsUser.AdditionalEmail; }
-            set { m_cmsUser.AdditionalEmail = value; }
+            get 
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.AdditionalEmail;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.AdditionalEmail = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
         }
 
         /// <summary>
-        /// The CreationToken assigned to the CMS user.
+        /// The users phone number in international format.
         /// </summary>
-        public string CreationToken
+        public string Phone
         {
-            get { return m_cmsUser.CreationToken; }
-            set { m_cmsUser.CreationToken = null; }
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.Phone;
+                }
+                else
+                {
+                    return m_profile.PhoneNumber;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.Phone = value;
+                }
+                if (m_profile != null)
+                {
+                    m_profile.PhoneNumber = value;
+                }
+            }
         }
 
         /// <summary>
-        /// The nationality of the user.
+        /// The users NSN/DSN number.
         /// </summary>
-        public Nation Nationality
+        public string NsnDsn
         {
-            get { return m_cmsUser.Nationality; }
-            set { m_cmsUser.Nationality = value; }
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.NsnDsn;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.NsnDsn = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// The users fax number, in international format.
+        /// </summary>
+        public string Fax
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.Fax;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.Fax = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Additional information about the users address.
+        /// </summary>
+        public string AdditionalAddressInfo
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.AdditionalAddressInfo;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.AdditionalAddressInfo = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// The users house number.
+        /// </summary>
+        public string HouseNo
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.HouseNo;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.HouseNo = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// The users street address.
+        /// </summary>
+        public string Street
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.Street;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.Street = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// The city the user lives in.
+        /// </summary>
+        public string City
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.City;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.City = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// The state of the users address.
+        /// </summary>
+        public string State
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.State;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.State = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// The zip code of the users address.
+        /// </summary>
+        public string ZipCode
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.ZipCode;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.ZipCode = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// The users country for their address.
+        /// </summary>
+        public Nation Country
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.Country;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.Country = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
         }
 
         /// <summary>
@@ -189,26 +559,117 @@ namespace Nato.Cms.App.Web.Users
         /// </summary>
         public bool SuperUser
         {
-            get { return m_cmsUser.SuperUser; }
-            set { m_cmsUser.SuperUser = true; }
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.SuperUser;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.SuperUser = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
         }
 
         /// <summary>
-        /// The users associated ASP.NET MembershipUser account.
+        /// Token used when creating a user account.
         /// </summary>
-        public MembershipUser MembershipUser
+        public string CreationToken
         {
-            get { return m_membershipUser; }
-            set { m_membershipUser = value; }
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.CreationToken;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.CreationToken = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
         }
 
         /// <summary>
-        /// The User model for the user within the CMS database.
+        /// The NATO rank (or title) the user has.
         /// </summary>
-        public User CmsUser
+        public NatoRankTitle NatoRankTitle
         {
-            get { return m_cmsUser; }
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.NatoRankTitle;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.NatoRankTitle = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
         }
+
+        /// <summary>
+        /// The nationality of the user.
+        /// </summary>
+        public Nation Nationality
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.Nationality;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.Nationality = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+        #endregion
 
         /// <summary>
         /// Creates a new SystemUser object
@@ -387,7 +848,7 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>True if user has login credentials, false otherwise.</returns>
         public bool HasLoginCredentials()
         {
-            return MembershipUser != null;
+            return m_membershipUser != null;
         }
 
         /// <summary>
@@ -396,9 +857,9 @@ namespace Nato.Cms.App.Web.Users
         /// </summary>
         public void CreateMembershipUser(string password, IMembershipService membershipService, IProfileService profileService)
         {
-            if (MembershipUser == null)
+            if (m_membershipUser == null)
             {
-                MembershipUser = MembershipUserHelper.CreateUser(CmsUser, password, m_userRepository, membershipService, profileService);
+                m_membershipUser = MembershipUserHelper.CreateUser(m_cmsUser, password, m_userRepository, membershipService, profileService);
             }
 
             ClearCreationToken();
@@ -415,11 +876,6 @@ namespace Nato.Cms.App.Web.Users
             var roleInGroup = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
                 && account.Status == Account.AccountStatus.Activated).Select(account => account.Role).FirstOrDefault();
-
-            if (roleInGroup == null)
-            {
-                throw new EntityNotFoundException(String.Format("Cannot get role as user does not have an account in the {0} group.", group.Name));
-            }
 
             return roleInGroup;
         }
@@ -537,6 +993,27 @@ namespace Nato.Cms.App.Web.Users
             
             var currentUser = new SystemUser(currentMembershipUser, currentProfile, currentCmsUser, userRepository, accountRepository);
             return currentUser;
+        }
+
+        /// <summary>
+        /// Gets a SystemUser by using the ID of the user within the CMS database.
+        /// </summary>
+        /// <param name="id">The database ID of the users CMS account.</param>
+        /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
+        /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
+        /// <param name="userRepository">The repoistory to use for accessing CMS user data.</param>
+        /// <param name="accountRepository">The repoistory to use for accessing CMS account data.</param>
+        /// <returns>SystemUser for the passed CMS user id.</returns>
+        public static SystemUser GetUserByCmsId(int id,
+            IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
+        {
+            var user = userRepository.Get(id);
+            if (user == null)
+            {
+                throw new EntityNotFoundException("User ID was not found.");
+            }
+
+            return GetByUser(user, membershipService, profileService, userRepository, accountRepository);
         }
 
         /// <summary>

@@ -29,6 +29,11 @@ namespace Nato.Cms.Models.Domain
         private ICollection<ConfigurationItem> m_ConfigurationItems = new Collection<ConfigurationItem>();
 
         /// <summary>
+        /// Navigation property to accounts that belong to this group.
+        /// </summary>
+        public virtual ICollection<Account> Accounts { get; set; }
+
+        /// <summary>
         /// Memember variable for the <see cref="Name"/> property
         /// </summary>
         private string m_Name = string.Empty;
