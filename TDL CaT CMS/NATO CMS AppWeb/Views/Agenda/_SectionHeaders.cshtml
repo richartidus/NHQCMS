@@ -173,7 +173,9 @@
                 UpdateSectionHeader();
             });
             
-
+            $('#EditSection').on("click", "#DeleteSectionHeader", function () {
+                DeleteSectionHeader();
+            });
         });
 
         // Updates the Header edit button Id with the Id of the header element in the selected dropdown box.
@@ -300,7 +302,7 @@
             }
             else{
                 var query = {
-                    Section_Header_Id: $("#dropDownHeader option:selected").val(),
+                    Section_Header_Id: $("#EditSectionHeaderArea .btn").attr('id'),
                     Section_Header_Name: $("#sectionTitle").val(),
                     Section_Header_Position: $("#positionInAgenda").val(),
                     Section_Header_Next_Agenda: $('#useAgendaItemNextMeeting').is(':checked'),
@@ -316,8 +318,6 @@
                         
                         $("#EditSectionTitleFormGroup").removeClass("has-error");
                         $("#sectionTitleErrorMessage").empty();
-                        $('#dropDownHeader').val(data.Selected).attr("selected", "selected");
-                        $("#dropDownHeader").trigger("chosen:updated");
 
                         if (data.Success === true) {
                             $("#UpdateSectionHeader").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Updated!');
@@ -338,7 +338,6 @@
                                     .removeAttr("disabled")
                                     .html('<span class="glyphicon glyphicon-ok"></span> Save')
                             }, 2750);
-                            $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
                         }
 
                     },
@@ -355,6 +354,38 @@
                     }
                 });
             }
+        };
+
+        function DeleteSectionHeader(){
+            var query = {
+                Id: $("#EditSectionHeaderArea .btn").attr('id'), // Get the ID of the item we want to delete (the Id is stored in the button).
+            };
+
+            console.log(query);
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("DeleteSectionHeader", "Agenda")",
+                data: query,
+                success: function(data) {
+                    UpdateSectionHeaderDropDown(); // Update the list to reflect that this has actually been removed.
+
+                    if (data.Success === true){
+                        $("#DeleteSectionHeader").removeClass("btn-danger");
+                        $("#DeleteSectionHeader").addClass("btn-success").html('<span class="glyphicon glyphicon-flag"></span> Deleted!').attr("disabled", "disabled"); ;
+                        setTimeout(function () {
+                            $("#DeleteSectionHeader")
+                            .removeClass("btn-success")
+                            .addClass("btn-default")
+                            $("#sectionTitle")
+                            .attr("disabled", "disabled"); 
+                            $("#positionInAgenda")
+                            .attr("disabled", "disabled"); 
+                            $("#useAgendaItemNextMeeting")
+                            .attr("disabled", "disabled"); 
+                        }, 2750);
+                    }
+                }
+            });
         };
 
         function UpdateSectionHeaderDropDown(){
