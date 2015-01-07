@@ -300,6 +300,10 @@
     <Compile Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.Designer.cs">
       <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs" />
+    <Compile Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.Designer.cs">
+      <DependentUpon>201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -589,6 +593,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.resx">
       <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.resx">
+      <DependentUpon>201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
