@@ -1,3 +1,4 @@
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.NavBarModel
 <div class="navbar navbar-inverse navbar-fixed-top">
     <div class="container">
@@ -28,15 +29,14 @@
                 {
                     <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">Administration <span class="caret"></span></a>
-                        <ul class="dropdown-menu" role="menu">
-                            @*<li>@Html.ActionLink("CMS Settings", "Index", "Administrator")</li>
-                            <li class="divider"></li>*@
-                            <li>@Html.ActionLink("Groups", "Index", "Group")</li>
-                            <li>@Html.ActionLink("Communities", "Index", "Community")</li>
-                            <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
+                        <ul class="dropdown-menu" role="menu">                         
                             <li>@Html.ActionLink("Classifications", "Index", "Classification")</li>
-                            <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
+                            <li>@Html.ActionLink("Communities", "Index", "Community")</li>
+                            <li>@Html.ActionLink("Groups", "Index", "Group")</li>
+                            <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
+                            <li>@Html.ActionLink("NATO Bodies", "Index", "NatoBody")</li>
                             <li>@Html.ActionLink("NATO Ranks & Titles", "Index", "NatoRankTitle")</li>
+                            <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
                             <li>@Html.ActionLink("Users", "Index", "User")</li>
                         </ul>
                     </li>
