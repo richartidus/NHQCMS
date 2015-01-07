@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
@@ -211,17 +210,18 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 VotingPeriod vote = activeVotes.First();
                 List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv=>dv.DocumentId).ToList();
+                int changePropDocTypeId = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id;
 
-                var nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => !mh.Movemnt.VoteFrom).OrderByDescending(mh=>mh.MovedTime)
-                    .DistinctBy(mh=> new{mh.ChangeProp.DocFile.DLCPNumber, mh.ChangeProp.DocFile.ConfigItemId,mh.ChangeProp.DocFileId})
-                    .Select(mh => new {mh.ChangeProp.DocFile.DLCPNumber,mh.ChangeProp.DocFile.ConfigItemId,mh.ChangeProp.DocFileId}).ToList();
+                List<int> latestRevisions = _repositoryFacade.RevisionHistoryRepository.Get().OrderByDescending(rh => rh.Revision)
+                        .DistinctBy(rh => new {rh.OriginalDocumentId}).Select(rh => rh.ThisDocumentId).ToList();
 
-                List<int> votableDlcps = _repositoryFacade.DocFileRepository.Get().Where(df => !docList.Contains(df.Id) && !nonVotableDocs.Select(d=>d.DocFileId).Contains(df.Id) &&
-                    df.DocType.Abbreviation.Equals("CP")).Select(df => df.Id).ToList();
+                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => latestRevisions.Contains(mh.ChangeProp.DocFileId) && !mh.Movemnt.VoteFrom)
+                        .DistinctBy(mh=>mh.ChangeProp.DocFileId).Select(mh => mh.ChangeProp.DocFileId).ToList();
 
-                List<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => votableDlcps.Contains(df.Id)).ToList();
+                var votableDocs = _repositoryFacade.DocFileRepository.Get().Where(df => latestRevisions.Contains(df.Id) && !docList.Contains(df.Id))
+                        .Where(df => !nonVotableDocs.Contains(df.Id) && df.Status == FileStatus.Accepted && df.DocTypeId.Equals(changePropDocTypeId)).ToList();
 
-                model = docs.Select(ConvertToSuggestedViewModel).ToList();
+                model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
             }
             else
             {
