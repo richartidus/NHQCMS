@@ -363,16 +363,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="classificationId"></param>
         /// <param name="groupId"></param>
         /// <param name="startIndex"></param>
+        /// <param name="startDate"></param>
+        /// <param name="endDate"></param>
         /// <returns></returns>
         [HttpPost]
-        public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId,int startIndex)
+        public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId,int startIndex,DateTime? startDate, DateTime? endDate)
         {
             IEnumerable<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
                     .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
                     .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
                     .Nationality.Id)).OrderBy(df => df.Id);
             int maxCount;
-            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs, out maxCount).Skip(startIndex).Take(20);
+            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs.ToList(),startDate,endDate, out maxCount).Skip(startIndex).Take(20);
             List<DocumentsViewModel> documents=docs.Select(ConvertToViewModel).ToList();
 
             if (documents.Any())
@@ -400,7 +402,9 @@ namespace Nato.Cms.App.Web.Controllers
                 DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
                 Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
                 Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m=>m.Start).ToList(),
-                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList()
+                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
+                StartDate = new DateTime(),
+                EndDate = new DateTime()
             };
             return PartialView("_SelectionDropDownsPartial", model);
         }
