@@ -1,7 +1,33 @@
 @model Nato.Cms.App.Web.Models.AgendaViewModel
 
+
+
+
 <!--This region contains the code for the add a section panel.-->
 <div class="panel panel-default">
+
+    <div class="modal fade" id="confirm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel">Confirm Removal</h4>
+                </div>
+
+                <div class="modal-body">
+                    <p>Are you sure you want to remove this item?<span class="item-to-remove"></span></p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button id="delete" class="btn btn-danger danger">Remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     <div class="panel-heading">
         <h3 class="panel-title">Section Header</h3>
     </div>
@@ -173,8 +199,12 @@
                 UpdateSectionHeader();
             });
             
-            $('#EditSection').on("click", "#DeleteSectionHeader", function () {
-                DeleteSectionHeader();
+            $('#EditSection').on("click", "#DeleteSectionHeader", function (e) {
+                $('#confirm').modal({ backdrop: 'static', keyboard: false })
+                    .one('click', '#delete', function () {
+                        $(".close").click();
+                        DeleteSectionHeader();
+                    });
             });
         });
 
@@ -370,23 +400,32 @@
                     UpdateSectionHeaderDropDown(); // Update the list to reflect that this has actually been removed.
 
                     if (data.Success === true){
-                        $("#DeleteSectionHeader").removeClass("btn-danger");
-                        $("#DeleteSectionHeader").addClass("btn-success").html('<span class="glyphicon glyphicon-flag"></span> Deleted!').attr("disabled", "disabled"); ;
+                        var title = $("#sectionTitle").val();
+                        $("#ErrorMessage").show();
+                        $("#ErrorMessage").html("<div class='alert alert-success' role='alert'> <strong>Removed:</strong> " + title + "</div>");
                         setTimeout(function () {
-                            $("#DeleteSectionHeader")
-                            .removeClass("btn-success")
-                            .addClass("btn-default")
-                            $("#sectionTitle")
-                            .attr("disabled", "disabled"); 
-                            $("#positionInAgenda")
-                            .attr("disabled", "disabled"); 
-                            $("#useAgendaItemNextMeeting")
-                            .attr("disabled", "disabled"); 
-                        }, 2750);
+                            $("#ErrorMessage").hide();
+                        }, 5750);
                     }
+                    else {
+                        var title = $("#sectionTitle").val();
+                        $("#ErrorMessage").show();
+                        $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
+                        setTimeout(function () {
+                            $("#ErrorMessage").hide();
+                        }, 5750);
+                    }
+                },
+                fail: function(data){
+                    var title = $("#sectionTitle").val();
+                    $("#ErrorMessage").show();
+                    $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
+                    setTimeout(function () {
+                        $("#ErrorMessage").hide();
+                    }, 5750);
                 }
             });
-        };
+        }
 
         function UpdateSectionHeaderDropDown(){
             $("#dropDownHeader").empty(); // Clear out the old section headers.
