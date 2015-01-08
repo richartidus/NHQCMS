@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [StringLength(NatoBody.ABBREVIATION_LENGTH)]
-        [RegularExpression(ParticipatingEntity.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage = "Abbrevation can only contain upper characters from the Latin alphabet")]
+        [RegularExpression(ParticipatingEntity.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
         public string Abbreviation { get; set; }
 
     }
