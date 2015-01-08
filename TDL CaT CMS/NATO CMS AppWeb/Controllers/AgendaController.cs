@@ -154,9 +154,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id"></param>
         /// <returns></returns>
         [HttpPost]
-        public JsonResult GetAgendaItems(int Id)
+        public JsonResult GetAgendaItems(Int32 Id)
         {
-            throw new NotImplementedException();
+            var agendaItems = _repositoryFacade.AgendaItemRepository.Get()
+                .Where(agendas => agendas.SectionHeaderId == Id);
+            var FormattedAgendaItems = new List<GetAgendaItemsViewModel>();
+
+            foreach (var item in agendaItems)
+            {
+                FormattedAgendaItems.Add(new GetAgendaItemsViewModel
+                {
+                    Id = item.Id,
+                    Name = item.Name,
+                    Position = item.Position,
+                    Use_Next_Agenda = item.Use_Next_Agenda
+                });
+            }
+
+            FormattedAgendaItems = FormattedAgendaItems
+                .OrderByDescending(x => x.Position)
+                .ToList();
+
+            return Json(FormattedAgendaItems, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -170,14 +189,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// Excepton = null if Success = true. Else, the exception message and validation message.
         /// </returns>
         [HttpPost]
-        public JsonResult SaveAgendaItem(AgendaItem newAgendaItem)
+        public JsonResult SaveAgendaItem(AgendaItemSaveViewModel newAgendaItem)
         {
             var success   = default(Boolean);
             var exception = default(String);
 
+            var agendaItem = new AgendaItem
+            {
+                SectionHeaderId = newAgendaItem.SectionHeaderId,
+                Name            = newAgendaItem.Name,
+                Position        = newAgendaItem.Position,
+                Use_Next_Agenda = newAgendaItem.Use_Next_Agenda
+            };
+
             try
             {
-                _repositoryFacade.AgendaItemRepository.Save(newAgendaItem);
+                _repositoryFacade.AgendaItemRepository.Save(agendaItem);
                 success = true;
             }
             catch (Exception ex)
@@ -186,6 +213,40 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Allows for an existing Agenda Item to be updated.
+        /// </summary>
+        /// <param name="updatedAgendaItem">The values passed in from the view.</param>
+        /// <returns>A Json object representation with information on the success of the update operation.</returns>
+        [HttpPost]
+        public JsonResult UpdateAgendaItems(AgendaItemSaveViewModel updatedAgendaItem)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+            var newSectionHeader = default(AgendaItem);
+
+            try
+            {
+                newSectionHeader = new AgendaItem(updatedAgendaItem.AgendaItemId)
+                {
+                    Name = updatedAgendaItem.Name,
+                    Position = updatedAgendaItem.Position,
+                    Use_Next_Agenda = updatedAgendaItem.Use_Next_Agenda,
+                    SectionHeaderId = updatedAgendaItem.SectionHeaderId
+                };
+
+                _repositoryFacade.AgendaItemRepository.Save(newSectionHeader);
+                success = true; // We were able to save, thus we were successful.
+            }
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
+            {
+                success = false;
+                exception = ex.Message;       // Add the error message to the json result.
+            }
+
+            return Json(new { Success = success, Exception = exception, Selected = updatedAgendaItem.AgendaItemId }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -229,7 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                _repositoryFacade.AgendaItemRepository.Delete(Id);
+                _repositoryFacade.AgendaItemRepository.Archive(Id);
                 success = true;
             }
             catch (Exception ex)

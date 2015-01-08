@@ -304,6 +304,10 @@
     <Compile Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.Designer.cs">
       <DependentUpon>201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs" />
+    <Compile Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.Designer.cs">
+      <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -596,6 +600,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.resx">
       <DependentUpon>201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.resx">
+      <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

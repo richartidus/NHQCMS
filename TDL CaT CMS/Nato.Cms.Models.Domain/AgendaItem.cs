@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -15,6 +16,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="Id">The Id of the entity that we want to update within the database.</param>
         public AgendaItem(Int32 Id = default(Int32)) : base(Id) { }
         #endregion
+
+        /// <summary>
+        /// Allows us to access the Section Headers Foreign Key.
+        /// </summary>
+        [ForeignKey("Section_Header")]
+        public Int32 SectionHeaderId { get; set; }
 
         /// <summary>
         /// Member variable for <see cref="Name"/>

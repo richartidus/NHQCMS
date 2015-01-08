@@ -163,7 +163,10 @@
 
             $('#AddSectionHeader').hide();  // Hides the <li> element in the list group with id='AddSectionHeader'.
 
+            $('#EditAgendaArea').attr("disabled", true); // disables the Edit Agenda button.
+
             $('select[name="Section_Header_Items"]').change(function () {
+                $('#EditAgendaArea .btn').attr( "disabled", "disabled" );
                 UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
                 DisplayEditSectionElement();
                 $('#AgendaItems').show();   // This is found in the other partial view.
