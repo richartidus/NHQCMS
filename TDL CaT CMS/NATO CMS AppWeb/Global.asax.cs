@@ -1,8 +1,10 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Ninject;
 using Ninject.Modules;
 using Ninject.Web.Common;
+using Ninject.Web.Mvc.FilterBindingSyntax;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,6 +45,8 @@ namespace Nato.Cms.App.Web
                 var log = new NLogProxy(AppDomain.CurrentDomain.GetData("DataDirectory").ToString(), scope);
                 return log;
             });
+
+            kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 0);
             
             return kernal;
         }
