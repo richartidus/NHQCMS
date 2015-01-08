@@ -53,8 +53,10 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new MultiDocumentsDocumentFileLinkMap());
             modelBuilder.Configurations.Add(new AccountMap());
             modelBuilder.Configurations.Add(new NotificationMap());
+            modelBuilder.Configurations.Add(new ParticipatingEntityMap());
             modelBuilder.Configurations.Add(new AccountRejectionMap());
             modelBuilder.Configurations.Add(new LogEntryMap());
+            modelBuilder.Configurations.Add(new NatoBodyMap());
         }
 
         /// <summary>
