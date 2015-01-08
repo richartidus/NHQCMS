@@ -88,5 +88,24 @@ namespace Nato.Cms.Common.Logging
 
             logger.Log(entry);
         }
+
+        /// <summary>
+        /// Logs message to the log as the provided log level.
+        /// </summary>
+        /// <param name="logger">The logger to use.</param>
+        /// <param name="message">Message to write to the log.</param>
+        /// <param name="level">The severity of the event.</param>
+        /// <param name="reference">Unique reference id for the log entry.</param>
+        public static void Log(this ILogger logger, string message, LogEntry.LogType level, string reference)
+        {
+            var entry = new LogEntry()
+            {
+                Message = message,
+                Level = level.ToString(),
+                ErrorReference = reference
+            };
+
+            logger.Log(entry);
+        }
     }
 }

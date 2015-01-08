@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain
         };
 
         /// <summary>
-        /// The time the event occured at.
+        /// The time the event occurred at.
         /// </summary>
         public DateTime Time { get; set; }
 
@@ -40,5 +40,10 @@ namespace Nato.Cms.Models.Domain
         /// The message for the event.
         /// </summary>
         public string Message { get; set; }
+
+        /// <summary>
+        /// Optional reference number for the error.
+        /// </summary>
+        public string ErrorReference { get; set; }
     }
 }

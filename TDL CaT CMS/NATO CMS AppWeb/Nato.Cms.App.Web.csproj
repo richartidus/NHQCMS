@@ -155,6 +155,7 @@
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
+    <Compile Include="Filters\UnhandledExceptionLogFilterAttribute.cs" />
     <Compile Include="Helpers\AccountHelper.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />

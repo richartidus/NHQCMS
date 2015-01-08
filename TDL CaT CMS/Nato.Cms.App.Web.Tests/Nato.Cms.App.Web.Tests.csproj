@@ -92,6 +92,7 @@
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
+    <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
     <Compile Include="Helpers\EnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
