@@ -79,8 +79,6 @@ namespace Nato.Cms.Data
             this.m_DbContext.SaveChanges();
         }
 
-
-
         /// <summary>
         /// Returns all entities of type from the database.
         /// </summary>

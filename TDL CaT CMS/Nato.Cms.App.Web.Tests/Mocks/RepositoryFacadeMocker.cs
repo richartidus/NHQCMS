@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockMovement = new Mock<IMovementRepository>();
             var mockRevisionHist = new Mock<IRevisionHistoryRepository>();
             var mockComment = new Mock<ICommentSheetRepository>();
-            var mockNation = new Mock<INationRepository>();
+            var mockParticipatingEntity = new Mock<IParticipatingEntityRepository>();
             var mockNato = new Mock<INatoRankTitleRepository>();
             var mockCommunity = new Mock<ICommunityRepository>();
             var mockConfigItemEdition = new Mock<IConfigurationItemEditionRepository>();
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
         public static Mock<IAccountRepository> MockAccountSetup()
         {
             var accRepo = new Mock<IAccountRepository>();
-
+                mockRevisionHist.Object, mockComment.Object, mockNation.Object,
             Account account = new Account
             {
                 Group = MockGroupSetup().Object.Get(1),
@@ -293,3 +293,4 @@ namespace Nato.Cms.App.Web.Tests.Mocks
         }
     }
 }
+

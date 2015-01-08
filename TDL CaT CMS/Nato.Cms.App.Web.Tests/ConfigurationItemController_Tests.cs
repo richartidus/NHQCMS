@@ -59,19 +59,22 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareSampleNationRepository()
         {
-            var mockNationRepo = RepositoryFacadeMocker.MockNationSetup();
-            mockNationRepo.Setup(r => r.Get(false)).Returns(
-                    new List<Nation>
+            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
+            mockNationRepo.Setup(r => r.Get<Nation>(false))
+                .Returns
+                (
+                    new List<Nation>()
                     {
-                        new Nation("United States", 0) {Abbreviation = "USA", ShortAbbreviation = "US"},
-                        new Nation("United Kingdom", 1) {Abbreviation = "GBR", ShortAbbreviation = "GB"},
-                        new Nation("France", 2) {Abbreviation = "FRA", ShortAbbreviation = "FR"}
+                        new Nation("United States",0){Abbreviation = "USA",ShortAbbreviation = "US"},
+                        new Nation("United Kingdom",1){Abbreviation = "GBR",ShortAbbreviation = "GB"},
+                        new Nation("France",2){Abbreviation = "FRA",ShortAbbreviation = "FR"}
                     }
                 );
 
-            mockNationRepo.Setup(r => r.Get(m_SampleCustodian.Id)).Returns(m_SampleCustodian);
+            mockNationRepo.Setup(r => r.Get<Nation>(m_SampleCustodian.Id))
+                .Returns(m_SampleCustodian);
 
-            MockRepositoryFacade.NationRepository = mockNationRepo.Object;
+            mockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
         }
 
 

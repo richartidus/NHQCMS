@@ -66,85 +66,172 @@ BEGIN
 	(0,'DUMMY',0,'DUMMY',1, 1);
 	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[Nation] ON;
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (2, N'Albania', N'ALB', N'AL', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (3, N'Belgium', N'BEL', N'BE', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (4, N'Bulgaria', N'BGR', N'BG', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (5, N'Canada', N'CAN', N'CA', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (6, N'Czech Republic', N'CZE', N'CZ', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (7, N'Denmark', N'DNK', N'DA', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (8, N'Estonia', N'EST', N'EN', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (9, N'France', N'FRA', N'FR', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (10, N'Germany', N'DEU', N'GE', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (11, N'Greece', N'GRC', N'GR', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (12, N'Croatia', N'HRV', N'HR', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (13, N'Hungary', N'HUN', N'HU', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (14, N'Iceland', N'ISL', N'IC', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (15, N'Italy', N'ITA', N'IT', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (16, N'Latvia', N'LVA', N'LG', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (17, N'Lithuania', N'LTU', N'LH', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (18, N'Luxembourg', N'LUX', N'LU', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (19, N'Netherlands', N'NLD', N'NL', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (20, N'Norway', N'NOR', N'NO', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (21, N'Poland', N'POL', N'PL', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (22, N'Portugal', N'PRT', N'PO', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (23, N'Romania', N'ROU', N'RO', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (24, N'Slovakia', N'SVK', N'LO', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (25, N'Slovenia', N'SVN', N'SI', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (26, N'Spain', N'ESP', N'SP', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (27, N'Turkey', N'TUR', N'TU', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (28, N'United Kingdom', N'GBR', N'UK', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (29, N'United States', N'USA', N'US', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (30, N'Australia', N'AUS', N'AS', 5, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (31, N'Ireland', N'IRL', N'EI', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (32, N'Armenia', N'ARM', N'AM', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (33, N'Austria', N'AUT', N'AU', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (34, N'Azerbaijan', N'AZE', N'AJ', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (38, N'Belarus', N'BLR', N'BY', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (40, N'the former Yugoslav Republic of Macedonia', N'FYR', N'FY', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (41, N'Finland', N'FIN', N'FI', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (43, N'Georgia', N'GEO', N'GO', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (44, N'Kazakhstan', N'KAZ', N'KZ', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (45, N'Kyrgizstan', N'KGZ', N'KG', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (46, N'Malta', N'MLT', N'MT', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (47, N'Moldova', N'MDA', N'MD', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (49, N'Montenegro', N'MNE', N'ME', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (50, N'Serbia', N'SRB', N'RS', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (51, N'Sweden', N'SWE', N'SW', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (53, N'Switzerland', N'CHE', N'SZ', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (54, N'Tajikistan', N'TJK', N'TI', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (57, N'Turkmenistan', N'TKM', N'TX', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (58, N'Ukraine', N'UKR', N'UP', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (60, N'Uzbekistan', N'UZB', N'UZ', 4, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (62, N'Algeria', N'DZA', N'AG', 6, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (63, N'Egypt', N'EGY', N'EG', 6, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (66, N'Israel', N'ISR', N'IS', 6, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (67, N'Jordan', N'JOR', N'JO', 6, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (69, N'Mauritania', N'MRT', N'MR', 6, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (72, N'Morocco', N'MAR', N'MO', 6, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (74, N'Tunesia', N'TUN', N'TS', 6, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (76, N'Bahrain', N'BHR', N'BA', 8, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (77, N'Kuwait', N'KWT', N'KU', 8, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (82, N'Qatar', N'OAT', N'QA', 8, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (83, N'United Arab Emirates', N'ARE', N'TC', 8, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (84, N'Afghanistan', N'AFG', N'AF', 5, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (85, N'Japan', N'JPN', N'JA', 5, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (86, N'New Zealand', N'NZL', N'NZ', 5, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (87, N'South Korea', N'KOR', N'KS', 5, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (90, N'Irak', N'IRQ', N'IZ', 5, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (91, N'Pakistan', N'PAK', N'PK', 5, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (94, N'Mongolia', N'MNG', N'MG', 5, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (95, N'South Africa', N'ZAF', N'SF', 7, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (96, N'Tonga', N'TON', N'TN', 7, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (97, N'El Salvadore', N'SLV', N'ES', 7, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (98, N'India', N'IND', N'IN', 7, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (99, N'Brazil', N'BRA', N'BR', 7, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (101, N'Taiwan', N'TWN', N'TW', 7, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (104, N'Singapore', N'SGP', N'SN', 7, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (105, N'China', N'CHN', N'CH', 7, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (666, N'DLSS', N'DLS', N'DL', 1, 0);
-	INSERT [cms].[dbo].[Nation] ([Id], [Name], [Abbreviation], [ShortAbbreviation], [CommunityId], [Archived]) VALUES (671, N'Bosnia Herzigovina', N'BIH', N'BK', 4, 0);
-	SET IDENTITY_INSERT [cms].[dbo].[Nation] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[ParticipatingEntity] ON;
+
+	INSERT INTO [cms].[dbo].[ParticipatingEntity] ("Id", "Name", "Abbreviation","Type","Archived") VALUES
+	(2, N'Albania', N'ALB',0,0),
+	(3, N'Belgium', N'BEL',0,0),
+	(4, N'Bulgaria', N'BGR',0,0),
+	(5, N'Canada', N'CAN',0,0),
+	(6, N'Czech Republic', N'CZE',0,0),
+	(7, N'Denmark', N'DNK',0,0),
+	(8, N'Estonia', N'EST',0,0),
+	(9, N'France', N'FRA',0,0),
+	(10, N'Germany', N'DEU',0,0),
+	(11, N'Greece', N'GRC',0,0),
+	(12, N'Croatia', N'HRV',0,0),
+	(13, N'Hungary', N'HUN',0,0),
+	(14, N'Iceland', N'ISL',0,0),
+	(15, N'Italy', N'ITA',0,0),
+	(16, N'Latvia', N'LVA',0,0),
+	(17, N'Lithuania', N'LTU',0,0),
+	(18, N'Luxembourg', N'LUX',0,0),
+	(19, N'Netherlands', N'NLD',0,0),
+	(20, N'Norway', N'NOR',0,0),
+	(21, N'Poland', N'POL',0,0),
+	(22, N'Portugal', N'PRT',0,0),
+	(23, N'Romania', N'ROU',0,0),
+	(24, N'Slovakia', N'SVK',0,0),
+	(25, N'Slovenia', N'SVN',0,0),
+	(26, N'Spain', N'ESP',0,0),
+	(27, N'Turkey', N'TUR',0,0),
+	(28, N'United Kingdom', N'GBR',0,0),
+	(29, N'United States', N'USA',0,0),
+	(30, N'Australia', N'AUS',0,0),
+	(31, N'Ireland', N'IRL',0,0),
+	(32, N'Armenia', N'ARM',0,0),
+	(33, N'Austria', N'AUT',0,0),
+	(34, N'Azerbaijan', N'AZE',0,0),
+	(38, N'Belarus', N'BLR',0,0),
+	(40, N'the former Yugoslav Republic of Macedonia', N'FYR',0,0),
+	(41, N'Finland', N'FIN',0,0),
+	(43, N'Georgia', N'GEO',0,0),
+	(44, N'Kazakhstan', N'KAZ',0,0),
+	(45, N'Kyrgizstan', N'KGZ',0,0),
+	(46, N'Malta', N'MLT',0,0),
+	(47, N'Moldova', N'MDA',0,0),
+	(49, N'Montenegro', N'MNE',0,0),
+	(50, N'Serbia', N'SRB',0,0),
+	(51, N'Sweden', N'SWE',0,0),
+	(53, N'Switzerland', N'CHE',0,0),
+	(54, N'Tajikistan', N'TJK',0,0),
+	(57, N'Turkmenistan', N'TKM',0,0),
+	(58, N'Ukraine', N'UKR',0,0),
+	(60, N'Uzbekistan', N'UZB',0,0),
+	(62, N'Algeria', N'DZA',0,0),
+	(63, N'Egypt', N'EGY',0,0),
+	(66, N'Israel', N'ISR',0,0),
+	(67, N'Jordan', N'JOR',0,0),
+	(69, N'Mauritania', N'MRT',0,0),
+	(72, N'Morocco', N'MAR',0,0),
+	(74, N'Tunesia', N'TUN',0,0),
+	(76, N'Bahrain', N'BHR',0,0),
+	(77, N'Kuwait', N'KWT',0,0),
+	(82, N'Qatar', N'OAT',0,0),
+	(83, N'United Arab Emirates', N'ARE',0,0),
+	(84, N'Afghanistan', N'AFG',0,0),
+	(85, N'Japan', N'JPN',0,0),
+	(86, N'New Zealand', N'NZL',0,0),
+	(87, N'South Korea', N'KOR',0,0),
+	(90, N'Irak', N'IRQ',0,0),
+	(91, N'Pakistan', N'PAK',0,0),
+	(94, N'Mongolia', N'MNG',0,0),
+	(95, N'South Africa', N'ZAF',0,0),
+	(96, N'Tonga', N'TON',0,0),
+	(97, N'El Salvadore', N'SLV',0,0),
+	(98, N'India', N'IND',0,0),
+	(99, N'Brazil', N'BRA',0,0),
+	(101, N'Taiwan', N'TWN',0,0),
+	(104, N'Singapore', N'SGP',0,0),
+	(105, N'China', N'CHN',0,0),
+	(106, N'Bosnia Herzigovina', N'BIH',0,0),
+	(107,N'Allied Command Operations',N'ACO',1,0),
+	(108,N'Allied Command Transformation',N'ACT',1,0),
+	(666, N'DLSS', N'DLS',0,0);
+SET IDENTITY_INSERT [cms].[dbo].[ParticipatingEntity] OFF;
+
+INSERT INTO [cms].[dbo].[NatoBody]("Id") VALUES
+(107),
+(108);
+
+INSERT INTO [cms].[dbo].[Nation] ("Id","ShortAbbreviation","CommunityId") VALUES
+	(2, N'AL', 1),
+	(3, N'BE', 1),
+	(4, N'BG', 1),
+	(5, N'CA', 1),
+	(6, N'CZ', 1),
+	(7, N'DA', 1),
+	(8, N'EN', 1),
+	(9, N'FR', 1),
+	(10,N'GE', 1),
+	(11,N'GR', 1),
+	(12,N'HR', 1),
+	(13,N'HU', 1),
+	(14,N'IC', 1),
+	(15,N'IT', 1),
+	(16,N'LG', 1),
+	(17,N'LH', 1),
+	(18,N'LU', 1),
+	(19,N'NL', 1),
+	(20,N'NO', 1),
+	(21,N'PL', 1),
+	(22,N'PO', 1),
+	(23,N'RO', 1),
+	(24,N'LO', 1),
+	(25,N'SI', 1),
+	(26,N'SP', 1),
+	(27,N'TU', 1),
+	(28,N'UK', 1),
+	(29,N'US', 1),
+	(30,N'AS', 5),
+	(31,N'EI', 4),
+	(32,N'AM', 4),
+	(33,N'AU', 4),
+	(34,N'AJ', 4),
+	(38,N'BY', 4),
+	(40,N'FY', 4),
+	(41,N'FI', 4),
+	(43,N'GO', 4),
+	(44,N'KZ', 4),
+	(45,N'KG', 4),
+	(46,N'MT', 4),
+	(47,N'MD', 4),
+	(49,N'ME', 4),
+	(50,N'RS', 4),
+	(51,N'SW', 4),
+	(53,N'SZ', 4),
+	(54,N'TI', 4),
+	(57,N'TX', 4),
+	(58,N'UP', 4),
+	(60,N'UZ', 4),
+	(62,N'AG', 6),
+	(63,N'EG', 6),
+	(66,N'IS', 6),
+	(67,N'JO', 6),
+	(69,N'MR', 6),
+	(72,N'MO', 6),
+	(74,N'TS', 6),
+	(76,N'BA', 8),
+	(77,N'KU', 8),
+	(82,N'QA', 8),
+	(83,N'TC', 8),
+	(84,N'AF', 5),
+	(85,N'JA', 5),
+	(86,N'NZ', 5),
+	(87,N'KS', 5),
+	(90,N'IZ', 5),
+	(91,N'PK', 5),
+	(94,N'MG', 5),
+	(95,N'SF', 7),
+	(96,N'TN', 7),
+	(97,N'ES', 7),
+	(98,N'IN', 7),
+	(99,N'BR', 7),
+	(101,N'TW', 7),
+	(104,N'SN', 7),
+	(105,N'CH', 7),
+	(106,N'BK', 4),
+	(666,N'DL', 1);
 
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);

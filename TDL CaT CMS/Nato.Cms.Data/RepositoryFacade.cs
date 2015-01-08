@@ -20,7 +20,7 @@ namespace Nato.Cms.Data
         public IMovementRepository MovementRepository = default(IMovementRepository);
         public IRevisionHistoryRepository RevisionHistoryRepository = default(IRevisionHistoryRepository);
         public ICommentSheetRepository CommentSheetRepository = default(ICommentSheetRepository);
-        public INationRepository NationRepository = default(INationRepository);
+        public IParticipatingEntityRepository ParticipatingEntityRepository = default(IParticipatingEntityRepository);
         public INatoRankTitleRepository NatoRankTitleRepository = default(INatoRankTitleRepository);
         public ICommunityRepository CommunityRepository = default(ICommunityRepository);
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
@@ -77,7 +77,7 @@ namespace Nato.Cms.Data
             MovementRepository = movementRepository;
             RevisionHistoryRepository = revisionHistoryRepository;
             CommentSheetRepository = commentSheetRepository;
-            NationRepository = nationRepository;
+            ParticipatingEntityRepository = participatingEntityRepository;
             NatoRankTitleRepository = natoRankTitleRepository;
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
