@@ -319,7 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (result.Equals(LocalAndSharePointFileManager.Success))
                 {
                     int id = SaveDocumentToDatabase(newFile, model.DocumentLink, model.DocRelevancy, mlId);
-                    view = Json(Url.Action("CheckedOutDocument", "Documents", new { docId = id }));
+                    view = Json(Url.Action("CheckedOutDocument", "Documents", new { documentId = id }));
                 }
             }
             catch (Exception ex)
