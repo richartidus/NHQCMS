@@ -6,9 +6,9 @@ using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using System.Web.Script.Serialization;
-using System.Linq;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -67,10 +67,10 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockFacade = RepositoryFacadeMocker.MockFacade();
             var controller = new AgendaController(mockFacade.Object);
-            var result     = controller.GetSectionHeaders();
+            var result     = controller.GetSectionHeaders(8);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
-            Assert.IsInstanceOfType(result.Data, typeof(List<SectionHeader>));
+            Assert.IsInstanceOfType(result.Data, typeof(List<GetSectionHeadersViewModel>));
         }
 
         /// <summary>
@@ -81,24 +81,31 @@ namespace Nato.Cms.App.Web.Tests
         {
             var json = new JavaScriptSerializer();
             // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
-            var testData = new List<SectionHeader>
+            var testInputData = new List<SectionHeader>
             {
-                new SectionHeader{Position = 1},
-                new SectionHeader{Position = 3},
-                new SectionHeader{Position = 2}
+                new SectionHeader{Position = 1, MeetingId = 8},
+                new SectionHeader{Position = 3, MeetingId = 8},
+                new SectionHeader{Position = 2, MeetingId = 8}
             };
 
-            var expected = json.Serialize(testData.OrderByDescending(x => x.Position).ToList());
+            var testOutputData = new List<GetSectionHeadersViewModel>
+            {
+                new GetSectionHeadersViewModel{Position = 1, Section_Header_Name = ""},
+                new GetSectionHeadersViewModel{Position = 3, Section_Header_Name = ""},
+                new GetSectionHeadersViewModel{Position = 2, Section_Header_Name = ""}
+            };
 
-            var nonOrdered = json.Serialize(testData);
+            var expected = json.Serialize(testOutputData.OrderByDescending(x => x.Position).ToList());
+
+            var nonOrdered = json.Serialize(testOutputData);
 
             var mockContext = new Mock<ISectionHeaderRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            mockContext.Setup(context => context.Get(false)).Returns(() => testData);
+            mockContext.Setup(context => context.Get(false)).Returns(() => testInputData);
 
             mockFacade.SectionHeaderRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
-            var result = json.Serialize(controller.GetSectionHeaders().Data);
+            var result = json.Serialize(controller.GetSectionHeaders(8).Data);
 
             Assert.AreEqual(expected, result);
             Assert.AreNotEqual(nonOrdered, result); // Because this shouldn't be ordered - checks the test data is not in order.
@@ -254,7 +261,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
             var controller    = new AgendaController(mockFacade);
-            var newAgendaItem = new AgendaItem();
+            var newAgendaItem = new AgendaItemSaveViewModel { Name = "George" };
 
             var result = controller.SaveAgendaItem(newAgendaItem).Data; // Grab the json data result.
             var actual = json.Serialize(result);
@@ -268,11 +275,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Saving_New_Invalid_Agenda_Item_Throws_Exception()
         {
-            var newAgendaItem = new AgendaItem();
+            var newAgendaItem = new AgendaItemSaveViewModel();
+            var agendaItem    = new AgendaItem();
             var mockContext   = new Mock<IAgendaItemRepository>();
             var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
 
-            mockContext.Setup(context => context.Save(newAgendaItem))
+            mockContext.Setup(context => context.Save(agendaItem))
                 .Throws<Exception>();
             // Now pass our new mockd up and setup repository to the facade.
             mockFacade.AgendaItemRepository = mockContext.Object;
@@ -301,20 +309,19 @@ namespace Nato.Cms.App.Web.Tests
         {
             var newAgendaItem = new AgendaItem();
             var mockContext   = new Mock<IAgendaItemRepository>();
+            var agendaItem = new AgendaItemSaveViewModel { Name = "George", Position = 5, SectionHeaderId = 1 };
             var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
-            var expected      = "{\"Success\":false,\"Exception\":\"Test Exception Message\"}";
             var result        = default(JsonResult);
-            var json          = new JavaScriptSerializer();
 
 
             mockContext.Setup(context => context.Save(newAgendaItem))
-                .Throws(new Exception("Test Exception Message")); // Test that we are returning that message too.
+                .Throws(new Exception()); // Test that we are returning that message too.
             mockFacade.AgendaItemRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
 
             try
             {
-                result = controller.SaveAgendaItem(newAgendaItem);
+                result = controller.SaveAgendaItem(agendaItem);
                 Assert.Fail();
             }
             catch (Exception)
@@ -323,8 +330,7 @@ namespace Nato.Cms.App.Web.Tests
             }
             finally // Just make sure that we are getting the correct json back.
             {
-                var actual = json.Serialize(result.Data);
-                Assert.AreEqual(expected, actual);
+                Assert.IsInstanceOfType(result, typeof(JsonResult));
             }
         }
         #endregion
@@ -379,16 +385,14 @@ namespace Nato.Cms.App.Web.Tests
         /// Thus, as a result we want to ensure that we are returned the correct json message.
         /// </summary>
         [TestMethod]
-        public void Deleting_Invalid_Section_Header_Results_In_Correct_Json()
+        public void Deleting_Invalid_Section_Header_Results_In_Json()
         {
-            var mockContext = new Mock<ISectionHeaderRepository>();
-            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var expected      = "{\"Success\":false,\"Exception\":\"Test Exception Message\"}";
+            var mockContext   = new Mock<ISectionHeaderRepository>();
+            var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
             var result        = default(JsonResult);
-            var json          = new JavaScriptSerializer();
 
             mockContext.Setup(context => context.Delete(8))
-                .Throws(new Exception("Test Exception Message"));
+                .Throws(new Exception());
 
             mockFacade.SectionHeaderRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
@@ -404,8 +408,8 @@ namespace Nato.Cms.App.Web.Tests
             }
             finally
             {
-                var actual = json.Serialize(result.Data);
-                Assert.AreEqual(expected, actual);
+                var actual = result;
+                Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
         #endregion
@@ -464,12 +468,10 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockContext = new Mock<IAgendaItemRepository>();
             var mockFacade  = RepositoryFacadeMocker.MockFacade().Object;
-            var expected    = "{\"Success\":false,\"Exception\":\"Test Exception Message\"}";
             var result      = default(JsonResult);
-            var json        = new JavaScriptSerializer();
 
             mockContext.Setup(context => context.Delete(8))
-                .Throws(new Exception("Test Exception Message"));
+                .Throws(new Exception());
 
             mockFacade.AgendaItemRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
@@ -485,8 +487,8 @@ namespace Nato.Cms.App.Web.Tests
             }
             finally
             {
-                var actual = json.Serialize(result.Data);
-                Assert.AreEqual(expected, actual);
+                var actual = result;
+                Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
         #endregion

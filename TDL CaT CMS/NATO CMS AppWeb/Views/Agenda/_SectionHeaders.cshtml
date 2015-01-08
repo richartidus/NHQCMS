@@ -171,6 +171,7 @@
                 DisplayEditSectionElement();
                 $('#AgendaItems').show();   // This is found in the other partial view.
                 GetListOfAgendas();
+                $(".close").click();
             });
 
             $('#EditSectionHeaderArea').click(function () {
@@ -290,6 +291,9 @@
                 url: "@Url.Action("SaveSectionHeader", "Agenda")",
                 data: query,
                 success: function (data) {
+
+                    $('#AgendaItems').show();   // This is found in the other partial view.
+
                     $("#SectionHeaderButtonSave").attr("disabled", false);
                     if (data.Success === true) {
                         $("#SectionHeaderButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
