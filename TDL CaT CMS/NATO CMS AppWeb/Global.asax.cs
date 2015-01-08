@@ -46,8 +46,9 @@ namespace Nato.Cms.App.Web
                 return log;
             });
 
-            kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 0);
-            kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 0);
+            kernal.BindFilter<SharePointAuthorizeFilter>(FilterScope.Global, 0);
+            kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
+            kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 2);
             
             return kernal;
         }
