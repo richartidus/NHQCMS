@@ -3,7 +3,9 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
+using System;
 using System.Linq;
+using System.Net;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -12,18 +14,18 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller responsible for Nation views
     /// </summary>
     [RequireSuperUser]
-    public class NationController : StandardMvcControllerBase<INationRepository, NationViewModel, Nation, int>
+    public class NationController:Controller
     {
         /// <summary>
         /// Repository this controller will use to get community information
         /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public NationController(RepositoryFacade repositoryFacade):base(repositoryFacade.NationRepository)
+        public NationController(RepositoryFacade repositoryFacade)
         {
             _repositoryFacade = repositoryFacade;
         }
@@ -34,7 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = _repositoryFacade.NationRepository.Get().Select(nation => new NationViewModel
+            var nations = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>().Select(nation => new NationViewModel
             {
                 Id = nation.Id,
                 Name = nation.Name,
@@ -59,12 +61,12 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", model);
         }
 
-        /// <summary>
-        /// convert to NationViewModel
-        /// </summary>
-        /// <param name="nation"></param>
-        /// <returns></returns>
-        protected override NationViewModel ConvertToViewModel(Nation nation)
+        ///<summary>
+        ///convert to NationViewModel
+        ///</summary>
+        ///<param name="nation"></param>
+        ///<returns></returns>
+        protected  NationViewModel ConvertToViewModel(Nation nation)
         {
             var model = new NationViewModel
             {
@@ -78,13 +80,13 @@ namespace Nato.Cms.App.Web.Controllers
             model.Communities = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", model.CommunityId);
             return model;
         }
- 
+
         /// <summary>
         /// Converts a NationViewModel to a Nation model.
         /// </summary>
         /// <param name="model">The ViewModel to convert from.</param>
         /// <returns>The resulting Nation model.</returns>
-        protected override Nation ConvertToDomainModel(NationViewModel model)
+        protected  Nation ConvertToDomainModel(NationViewModel model)
         {
             var nation = new Nation(model.Name, model.Id)
             {
@@ -112,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model that can be used in the redirect</param>
         /// <returns>Redirect to route action</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
+        protected  RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("index");
         }
@@ -122,7 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to  use in the view</param>
         /// <returns>The prepared view</returns>
-        protected override ActionResult PrepareNewView(NationViewModel model)
+        protected  ActionResult PrepareNewView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
@@ -133,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
+        protected  RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -143,23 +145,195 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model"></param>
         /// <returns></returns>
-        protected override ActionResult PrepareUpdateView(NationViewModel model)
+        protected  ActionResult PrepareUpdateView(NationViewModel model)
         {
             model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
         }
 
-        protected override ActionResult PrepareDeleteView(NationViewModel model)
+        protected  ActionResult PrepareDeleteView(NationViewModel model)
         {
-            var nation = PrimaryRepository.Get(model.Id);
+            var nation = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.Id);
             model.CommunityName = nation.Community.Name;
 
             return View(model);
         }
 
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
+        protected  RedirectToRouteResult PrepareDeleteActionSuccessRedirect(NationViewModel model)
         {
             return RedirectToAction("Index");
         }
+
+
+        /// <summary>
+        /// Has this been disposed
+        /// </summary>
+        private bool m_disposed = false;
+
+        /// <summary>
+        /// Action for creating a new object of type <see cref="TEntity"/> in the datastore
+        /// </summary>
+        /// <param name="model">Model containing details of new entity</param>
+        /// <returns>Action result</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public virtual ActionResult New([Bind(Exclude="Id")]NationViewModel model)
+        {
+            ActionResult view;
+
+            if (ModelState.IsValid)
+            {
+                                           
+                try
+                {
+                    var entity = ConvertToDomainModel(model);   
+                    _repositoryFacade.ParticipatingEntityRepository.Save(entity);
+                    view = PrepareNewActionSuccessRedirect(model);
+                }
+                catch (Exception ex)
+                {
+                    view = PrepareNewView(model);
+                    ModelState.AddModelError("",ex.Message);
+                }
+            }
+            else
+            {
+                view = PrepareNewView(model);
+            }
+            return view;
+        }
+
+        /// <summary>
+        /// Returns a view for updating an entity
+        /// </summary>
+        /// <param name="id">Id of the entity to update</param>
+        /// <returns></returns>
+        [HttpGet]
+        public virtual ActionResult Update(int id)
+        {
+            ActionResult view;
+            try
+            {
+                var entity = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(id);
+                var model = ConvertToViewModel(entity);
+                view = PrepareUpdateView(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+            }
+            return view;
+        }
+        /// <summary>
+        /// Updates an entity matching the id of the supplied view model with the new values supplied in the model
+        /// </summary>
+        /// <param name="model">Model with updated values</param>
+        /// <returns>Action result appropriate to the result of the action</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public virtual ActionResult Update(NationViewModel model)
+        {
+            ActionResult returnView;
+
+            if(ModelState.IsValid)
+            {             
+                try
+                {
+                    var entity = ConvertToDomainModel(model);
+                    _repositoryFacade.ParticipatingEntityRepository.Save(entity);
+                    returnView = PrepareUpdateActionSuccessRedirect(model);
+                }
+                catch(Exception ex)
+                {
+                    returnView = PrepareUpdateView(model);
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                }
+            }
+            else
+            {
+                returnView =  PrepareUpdateView(model);
+            }
+            return returnView;
+        }
+
+
+
+        [HttpGet]
+        public virtual ActionResult Delete(int id)
+        {
+            var view = default(ActionResult);
+            var model = default(NationViewModel);
+
+            try
+            {
+                var entity = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(id);
+                model = ConvertToViewModel(entity);
+
+                view = PrepareDeleteView(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                view = PrepareDeleteView(model);
+            }
+
+            return view;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public virtual ActionResult Delete(NationViewModel model)
+        {
+            var view = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var entity = ConvertToDomainModel(model);
+                    _repositoryFacade.ParticipatingEntityRepository.Archive(entity.Id);
+
+                    view = PrepareDeleteActionSuccessRedirect(model);
+                }
+                catch (EntityNotFoundException)
+                {
+                    view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    view = PrepareDeleteView(model);
+                }
+            }
+            else
+            {
+                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            return view;
+        }
+
+
+        /// <summary>
+        /// Disposes of the object
+        /// </summary>
+        /// <param name="disposing"></param>
+        protected override void Dispose(bool disposing)
+        {
+            if (m_disposed)
+                return;
+
+            if (disposing)
+            {
+                _repositoryFacade.ParticipatingEntityRepository.Dispose();
+            }
+            m_disposed = true;
+            base.Dispose(disposing);
+        }
+
     }
 }

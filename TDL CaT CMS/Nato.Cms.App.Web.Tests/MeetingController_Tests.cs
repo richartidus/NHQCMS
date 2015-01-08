@@ -108,7 +108,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareNationRepository()
         {
-            var nationRepository = new Mock<INationRepository>();
+            var nationRepository = new Mock<IParticipatingEntityRepository>();
             nationRepository.Setup(r => r.Get(false))
                 .Returns
                 (
@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.Tests
             nationRepository.Setup(repo => repo.Get(1))
                 .Returns(m_sampleHostNation);
 
-            MockRepositoryFacade.NationRepository = nationRepository.Object;
+            MockRepositoryFacade.ParticipatingEntityRepository = nationRepository.Object;
         }
 
         /// <summary>
