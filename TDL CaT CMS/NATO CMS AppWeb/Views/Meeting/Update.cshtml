@@ -27,7 +27,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.Start, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.EditorFor(model => model.Start)
+                    @Html.EditorFor(model => model.Start, new { @class = "datepicker" })
                     @Html.ValidationMessageFor(model => model.Start)
                 </div>
             </div>
@@ -35,7 +35,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.End, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.EditorFor(model => model.End)
+                    @Html.EditorFor(model => model.End, new { @class = "datepicker" })
                     @Html.ValidationMessageFor(model => model.End)
                 </div>
             </div>
@@ -63,7 +63,17 @@
             </div>
         </div>
     }
+    @section Scripts {
 
+        @Scripts.Render("~/bundles/jquery-ui")
+        @Styles.Render("~/Content/jquery-ui");
+        <script>
+            $(document).ready((function () {
+                $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
+            })
+            );
+        </script>
+    }
     <div>
         @Html.ActionLink("Back to List", "Index", new { id = Model.GroupId })
     </div>

@@ -131,15 +131,40 @@
     }
 </div>
 @{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
+
+@Scripts.Render("~/bundles/jquery-ui")
+@Styles.Render("~/Content/jquery-ui")
 <script type="text/javascript">
 
-    $(document).ready(function () {
-        var changed = function (selected, id) {
+    $(document).ready(function() {
+        var shown = false;
+        var update = function(selectionText, obj) {
+            var postData = { newSelection: selectionText, objectType: obj };
+            if (obj !== 'Title') {
+                $('#waitingModalTrigger').click();
+            }
+            $.ajax({
+                url: '@Url.Action("UpdateDocumentName", "DocumentGeneration")',
+                type: "POST",
+                dataType: 'json',
+                data: postData,
+                success: function(returnData) {
+                    if (obj === "ConfigItem") {
+                        $('.number').text(returnData);
+                    }
+                    if (obj !== 'Title') {
+                        $('#waitingModalTrigger').click();
+                    }
+                }
+            });
+        };
+
+        var changed = function(selected, id) {
             $('span.' + id).text(selected);
             update(selected, id);
         };
 
-        $('select').change(function () {
+        $('select').change(function() {
             var id = $(this).attr('class');
             var val = $(this).find('option:selected').next().text();
             changed(val, id);
@@ -151,15 +176,15 @@
             changed(val, id);
         });
 
-        $('#submit').click(function () {
-            var postData = {docNumber:$('#docNumber').text()}
+        $('#submit').click(function() {
+            var postData = { docNumber: $('#docNumber').text() }
             $('#waitingModalTrigger').click();
             $.ajax({
-                url: '@Url.Action("CreateDocumentFile","DocumentGeneration")',
+                url: '@Url.Action("CreateDocumentFile", "DocumentGeneration")',
                 type: "POST",
                 datatype: 'json',
                 data: postData,
-                success: function (returnData) {
+                success: function(returnData) {
                     if (returnData != null && !$.isEmptyObject(returnData)) {
                         window.location.href = returnData;
                     } else {
@@ -167,17 +192,34 @@
                         alert("the document was not created successfully");
                     }
                 },
-                failure: function () {
+                failure: function() {
                     $('#waitingModalTrigger').click();
                     alert("the document was not created successfully");
                 }
             });
         });
+        
+        var populate = function() {
+            if (!shown) {
+                var postData = { groupId: @Model.Group.Id }
+                $.ajax({
+                    url: '@Url.Action("PopulateInitialViewModel", "MultiLinkDocumentSelection")',
+                    type: 'POST',
+                    datatype: 'json',
+                    data: postData,
+                    success: function(returnData) {
+                        $('#MultiLinksPartial').html(returnData);
+                        shown = true;
+                        $('#MultiLinksPartial #groupId').text(postData.groupId);
+                    }
+                });
+            }
+        }
 
         $('.DocRelevancy').change(function() {
             var postData = { id: $(this).find('option:selected').next().text() }
             $.ajax({
-                url: '@Url.Action("IsMultiLinkSelected","MultiLinkDocumentSelection")',
+                url: '@Url.Action("IsMultiLinkSelected", "MultiLinkDocumentSelection")',
                 type: "POST",
                 datatype: 'json',
                 data: postData,
@@ -193,44 +235,5 @@
                 }
             });
         });
-
-        var shown = false;
-        var populate = function() {
-            if (!shown) {
-                var postData = {groupId: @Model.Group.Id}
-                $.ajax({
-                    url: '@Url.Action("PopulateInitialViewModel","MultiLinkDocumentSelection")',
-                    type: 'POST',
-                    datatype: 'json',
-                    data:postData,
-                    success:function(returnData) {
-                        $('#MultiLinksPartial').html(returnData);
-                        shown = true;
-                        $('#MultiLinksPartial #groupId').text(postData.groupId);
-                    }
-                });
-            }
-        }
-
-        var update = function(selectionText, obj) {
-            var postData = { newSelection: selectionText, objectType: obj };
-            if(obj!='Title'){
-                $('#waitingModalTrigger').click();
-            }
-            $.ajax({
-                url: '@Url.Action("UpdateDocumentName","DocumentGeneration")',
-                type: "POST",
-                dataType: 'json',
-                data: postData,
-                success:function(returnData){
-                    if(obj=="ConfigItem"){
-                        $('.number').text(returnData);
-                    }
-                    if(obj!='Title'){
-                        $('#waitingModalTrigger').click();
-                    }
-                }
-            });
-        };
     });
 </script>
