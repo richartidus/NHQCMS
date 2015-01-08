@@ -4,6 +4,7 @@ using System.Web.Security;
 using Moq;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
@@ -56,7 +57,6 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockMovement.Object,
                 mockRevisionHist.Object,
                 mockComment.Object,
-                mockNation.Object,
                 mockNato.Object,
                 mockCommunity.Object,
                 mockConfigItemEdition.Object,
@@ -68,7 +68,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockVotingPeriod.Object,
                 mockDocVotingLink.Object,
                 mockAccountRejection.Object,
-                mockVotingHistory.Object);
+                mockVotingHistory.Object,
+                mockParticipatingEntity.Object);
         }
 
         public static Mock<IGroupRepository> MockGroupSetup()
@@ -89,7 +90,6 @@ namespace Nato.Cms.App.Web.Tests.Mocks
         public static Mock<IAccountRepository> MockAccountSetup()
         {
             var accRepo = new Mock<IAccountRepository>();
-                mockRevisionHist.Object, mockComment.Object, mockNation.Object,
             Account account = new Account
             {
                 Group = MockGroupSetup().Object.Get(1),
@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             return accRepo;
         }
 
-        public static Mock<INationRepository> MockNationSetup()
+        public static Mock<IParticipatingEntityRepository> MockNationSetup()
         {
             Nation nation = new Nation("United Kingdom", 1)
             {
@@ -114,9 +114,9 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 ShortAbbreviation = "GB"
             };
 
-            var nationRepo = new Mock<INationRepository>();
+            var nationRepo = new Mock<IParticipatingEntityRepository>();
 
-            nationRepo.Setup(n => n.Get(nation.Id)).Returns(nation);
+            nationRepo.Setup(n => n.Get<Nation>(nation.Id)).Returns(nation);
 
             return nationRepo;
         }
@@ -151,8 +151,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 City = "Malvern",
                 State = "Worcestershire",
                 ZipCode = "WR14 3SZ",
-                Country = MockNationSetup().Object.Get(1),
-                Nationality = MockNationSetup().Object.Get(1),
+                Country = MockNationSetup().Object.Get<Nation>(1),
+                Nationality = MockNationSetup().Object.Get<Nation>(1),
                 NatoRankTitle = MockRankTitleSetup().Object.Get(1),
                 Status = User.Statuses.Industry,
                 SubStatus = null,
@@ -176,31 +176,31 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             {
                 new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), group, 1)
                 {
-                    Host = MockNationSetup().Object.Get(1)
+                    Host = MockNationSetup().Object.Get<Nation>(1)
                 },
                 new Meeting(2, DateTime.Parse("06/02/2012"), DateTime.Parse("09/02/2012"), group, 2)
                 {
-                    Host = MockNationSetup().Object.Get(1)
+                    Host = MockNationSetup().Object.Get<Nation>(1)
                 },
                 new Meeting(3, DateTime.Parse("11/06/2012"), DateTime.Parse("15/06/2012"), group, 3)
                 {
-                    Host = MockNationSetup().Object.Get(1)
+                    Host = MockNationSetup().Object.Get<Nation>(1)
                 },
                 new Meeting(4, DateTime.Parse("05/11/2012"), DateTime.Parse("09/11/2012"), group, 4)
                 {
-                    Host = MockNationSetup().Object.Get(1)
+                    Host = MockNationSetup().Object.Get<Nation>(1)
                 },
                 new Meeting(5, DateTime.Parse("18/02/2013"), DateTime.Parse("21/02/2013"), group, 5)
                 {
-                    Host = MockNationSetup().Object.Get(1)
+                    Host = MockNationSetup().Object.Get<Nation>(1)
                 },
                 new Meeting(6, DateTime.Parse("03/06/2013"), DateTime.Parse("07/06/2013"), group, 6)
                 {
-                    Host = MockNationSetup().Object.Get(1)
+                    Host = MockNationSetup().Object.Get<Nation>(1)
                 },
                 new Meeting(7, DateTime.Parse("28/10/2014"), DateTime.Parse("31/10/2014"), group, 7)
                 {
-                    Host = MockNationSetup().Object.Get(1)
+                    Host = MockNationSetup().Object.Get<Nation>(1)
                 },
             };
 
@@ -233,9 +233,9 @@ namespace Nato.Cms.App.Web.Tests.Mocks
         {
             List<ConfigurationItem> items = new List<ConfigurationItem>
             {
-                new ConfigurationItem(0, "STANAG 5516", "5516", MockNationSetup().Object.Get(1)),
-                new ConfigurationItem(1, "STANAG 5511", "5511", MockNationSetup().Object.Get(1)),
-                new ConfigurationItem(2, "STANAG 5522", "5522", MockNationSetup().Object.Get(1))
+                new ConfigurationItem(0, "STANAG 5516", "5516", MockNationSetup().Object.Get<Nation>(1)),
+                new ConfigurationItem(1, "STANAG 5511", "5511", MockNationSetup().Object.Get<Nation>(1)),
+                new ConfigurationItem(2, "STANAG 5522", "5522", MockNationSetup().Object.Get<Nation>(1))
             };
 
             var mockConfigItem = new Mock<IConfigurationItemRepository>();

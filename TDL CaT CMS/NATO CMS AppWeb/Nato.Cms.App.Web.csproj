@@ -184,8 +184,6 @@
     <Compile Include="Ninject\VotingHistoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingPeriodRepositoryDependancyResolver.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
-    <Compile Include="Models\AccountViewModel.cs" />
-    <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\NatoBodyViewModel.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
@@ -194,9 +192,7 @@
     <Compile Include="Models\JoinGroupListViewModel.cs" />
     <Compile Include="Models\RequestAccountViewModel.cs" />
     <Compile Include="Models\ParticipantsViewModel.cs" />
-    <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Models\RequestAccessViewModel.cs" />
-    <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />

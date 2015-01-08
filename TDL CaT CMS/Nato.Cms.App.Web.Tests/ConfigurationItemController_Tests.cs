@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Data.Repositories;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -46,7 +47,7 @@ namespace Nato.Cms.App.Web.Tests
         public void InitialiseTests()
         {
             m_SampleGroup = RepositoryFacadeMocker.MockGroupSetup().Object.Get(1);
-            m_SampleCustodian = RepositoryFacadeMocker.MockNationSetup().Object.Get(1);
+            m_SampleCustodian = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1);
             
             MockRepositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
             PrepareSampleConfigurationItemRepository();
@@ -74,7 +75,7 @@ namespace Nato.Cms.App.Web.Tests
             mockNationRepo.Setup(r => r.Get<Nation>(m_SampleCustodian.Id))
                 .Returns(m_SampleCustodian);
 
-            mockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
+            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
         }
 
 

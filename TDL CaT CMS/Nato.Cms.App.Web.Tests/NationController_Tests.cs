@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Data.Repositories;
 
 namespace Nato.Cms.App.Web.Tests
 {

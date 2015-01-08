@@ -49,7 +49,6 @@ namespace Nato.Cms.Data
             IMovementRepository movementRepository,
             IRevisionHistoryRepository revisionHistoryRepository,
             ICommentSheetRepository commentSheetRepository,
-            INationRepository nationRepository,
             INatoRankTitleRepository natoRankTitleRepository,
             ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository,
@@ -61,7 +60,8 @@ namespace Nato.Cms.Data
             IVotingPeriodRepository votingRepository,
             IDocumentVotingLinkRepository docVotingLinkRepository,
             IAccountRejectionRepository accountRejectionRepository,
-            IVotingHistoryRepository votingHistoryRepository)
+            IVotingHistoryRepository votingHistoryRepository,
+            IParticipatingEntityRepository participatingEntityRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
