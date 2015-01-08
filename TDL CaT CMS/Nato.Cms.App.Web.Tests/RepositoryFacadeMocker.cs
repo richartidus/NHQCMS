@@ -27,7 +27,6 @@ namespace Nato.Cms.App.Web.Tests
             var mockRevisionHist = new Mock<IRevisionHistoryRepository>();
             var mockComment = new Mock<ICommentSheetRepository>();
             var mockParticipatingEntity = new Mock<IParticipatingEntityRepository>();
-            //var mockService = new Mock<IServiceRepository>();
             var mockNato = new Mock<INatoRankTitleRepository>();
             var mockCommunity = new Mock<ICommunityRepository>();
             var mockConfigItemEdition = new Mock<IConfigurationItemEditionRepository>();
@@ -41,16 +40,32 @@ namespace Nato.Cms.App.Web.Tests
             var mockAgendaItems = new Mock<IAgendaItemRepository>();
             
             
-            return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object,
-                mockClassification.Object, mockDnco.Object, mockConfig.Object,
-                mockDocType.Object, mockRelease.Object, mockUser.Object,
-                mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object,
-                mockRevisionHist.Object, mockComment.Object, mockParticipatingEntity.Object,
-                mockNato.Object, mockCommunity.Object,
-                mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
-                mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,            
-                mockAccount.Object, mockNotification.Object, mockSectionHeader.Object,
-                mockAccountRejection.Object, mockAgendaItems.Object);
+            return new Mock<RepositoryFacade>(mockGroup.Object,
+                mockMeeting.Object,
+                mockDocFile.Object,
+                mockClassification.Object,
+                mockDnco.Object,
+                mockConfig.Object,
+                mockDocType.Object,
+                mockRelease.Object, 
+                mockUser.Object,
+                mockChangeProp.Object,
+                mockMovementHist.Object,
+                mockMovement.Object,
+                mockRevisionHist.Object,
+                mockComment.Object,
+                mockParticipatingEntity.Object,
+                mockNato.Object, 
+                mockCommunity.Object,
+                mockConfigItemEdition.Object,
+                mockMultiLinkDocs.Object,
+                mockFileTypeRepository.Object,
+                mockMultiDocDocFileLink.Object,            
+                mockAccount.Object, 
+                mockNotification.Object,
+                mockSectionHeader.Object,
+                mockAccountRejection.Object,
+                mockAgendaItems.Object);
         }
     }
 }

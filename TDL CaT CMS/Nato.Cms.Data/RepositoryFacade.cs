@@ -32,16 +32,32 @@ namespace Nato.Cms.Data
         public ISectionHeaderRepository SectionHeaderRepository = default(ISectionHeaderRepository);
         public IAgendaItemRepository AgendaItemRepository = default(IAgendaItemRepository);
 
-        public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
-            IClassificationRepository classificationRepository, IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
-            IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository, IUserRepository userRepository,
-            IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
-            IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, IParticipatingEntityRepository participatingEntityRepository,
-            INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
-            IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
-            IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
-            IAccountRepository accountRepository, INotificationRepository notificationRepository, ISectionHeaderRepository sectionHeaderRepository,
-            IAccountRejectionRepository accountRejectionRepository, IAgendaItemRepository agendaItemRepository)
+        public RepositoryFacade(IGroupRepository grpRepo,
+            IMeetingRepository meetRepo,
+            IDocumentFileRepository docFileRepository,
+            IClassificationRepository classificationRepository,
+            IDocumentNumberComponentOrderingRepository dncoRepo,
+            IConfigurationItemRepository configRepo,
+            IDocumentTypeRepository docTypeRepository,
+            IReleasabilityRepository releasabilityRepository,
+            IUserRepository userRepository,
+            IChangeProposalRepository changeProposalRepository,
+            IMovementHistoryRepository movementHistoryRepository,
+            IMovementRepository movementRepository,
+            IRevisionHistoryRepository revisionHistoryRepository,
+            ICommentSheetRepository commentSheetRepository, 
+            IParticipatingEntityRepository participatingEntityRepository,
+            INatoRankTitleRepository natoRankTitleRepository,
+            ICommunityRepository communityRepository,
+            IConfigurationItemEditionRepository configurationItemEditionRepository,
+            IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
+            IFileTypeRepository fileTypeRepository,
+            IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
+            IAccountRepository accountRepository,
+            INotificationRepository notificationRepository,
+            ISectionHeaderRepository sectionHeaderRepository,
+            IAccountRejectionRepository accountRejectionRepository,
+            IAgendaItemRepository agendaItemRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;

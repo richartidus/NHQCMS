@@ -321,7 +321,6 @@
     <Compile Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.Designer.cs">
       <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="ModelMapping\AgendaItemMap.cs" />
