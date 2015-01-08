@@ -33,6 +33,7 @@
                                     <td>
                                         @Model.Documents.ElementAt(i).Value.Name
                                         <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key"/>
+                                        <input class="hidden" name="Documents[@i].Value.Name" value="@Model.Documents.ElementAt(i).Value.Name" />
                                     </td>
                                     <td>
                                         @Model.Documents.ElementAt(i).Value.Title

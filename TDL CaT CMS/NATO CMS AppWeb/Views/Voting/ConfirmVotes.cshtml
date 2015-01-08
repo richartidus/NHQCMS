@@ -27,7 +27,7 @@
                     {
                         <tr id="@Model.Documents.ElementAt(i).Key">
                             <td>
-                                @Model.Documents.ElementAt(i).Key
+                                @Model.Documents.ElementAt(i).Value.Name
                                 <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
                             </td>
                             <td>
