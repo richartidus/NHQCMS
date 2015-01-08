@@ -72,8 +72,8 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareSampleNationRepository()
         {
-            var mockNationRepo = new Mock<INationRepository>();
-            mockNationRepo.Setup(r => r.Get(false))
+            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
+            mockNationRepo.Setup(r => r.Get<Nation>(false))
                 .Returns
                 (
                     new List<Nation>()
@@ -84,10 +84,10 @@ namespace Nato.Cms.App.Web.Tests
                     }
                 );
 
-            mockNationRepo.Setup(r => r.Get(m_SampleCustodian.Id))
+            mockNationRepo.Setup(r => r.Get<Nation>(m_SampleCustodian.Id))
                 .Returns(m_SampleCustodian);
 
-            mockRepositoryFacade.NationRepository = mockNationRepo.Object;
+            mockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
         }
 
         /// <summary>

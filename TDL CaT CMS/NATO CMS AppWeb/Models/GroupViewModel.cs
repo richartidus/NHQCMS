@@ -35,14 +35,15 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Parent")]
         public string ParentName { get; set; }
- /// <summary>
+        
+        /// <summary>
         /// The group type supported
         /// </summary>
         [DisplayName("Group Type")]
         [Required]
         public GroupType GroupType { get; set; }
         
-      /// <summary>
+        /// <summary>
         /// Contains the URL to the SharePoint site for this group
         /// </summary>
         [DisplayName("SharePoint URL")]

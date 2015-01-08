@@ -1,5 +1,6 @@
 namespace Nato.Cms.Data.Migrations
 {
+    using Nato.Cms.Data.Migrations.Operation;
     using Nato.Cms.Models.Domain;
     using System;
     using System.Collections.Generic;
@@ -13,6 +14,7 @@ namespace Nato.Cms.Data.Migrations
         {
             AutomaticMigrationsEnabled = false;
             ContextKey = "Nato.Cms.Data.CmsDbContext";
+            SetSqlGenerator("System.Data.SqlClient", new IdentityChangeMigrationSqlGenerator());
         }
 
         protected override void Seed(Nato.Cms.Data.CmsDbContext context)

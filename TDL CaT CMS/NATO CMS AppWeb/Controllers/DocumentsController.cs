@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class DocumentsController : Controller
     {
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+        private readonly RepositoryFacade _repositoryFacade;
 
         /// <summary>
         /// 
@@ -331,16 +331,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="classificationId"></param>
         /// <param name="groupId"></param>
         /// <param name="startIndex"></param>
+        /// <param name="startDate"></param>
+        /// <param name="endDate"></param>
         /// <returns></returns>
         [HttpPost]
-        public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId,int startIndex)
+        public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId,int startIndex,DateTime? startDate, DateTime? endDate)
         {
             SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
             IEnumerable<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
                     .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
                     .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id)).OrderBy(df => df.Id);
             int maxCount;
-            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs, out maxCount).Skip(startIndex).Take(20);
+            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs.ToList(),startDate,endDate, out maxCount).Skip(startIndex).Take(20);
             List<DocumentsViewModel> documents=docs.Select(ConvertToViewModel).ToList();
 
             if (documents.Any())
@@ -368,7 +370,9 @@ namespace Nato.Cms.App.Web.Controllers
                 DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
                 Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
                 Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m=>m.Start).ToList(),
-                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList()
+                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
+                StartDate = new DateTime(),
+                EndDate = new DateTime()
             };
             return PartialView("_SelectionDropDownsPartial", model);
         }
@@ -449,7 +453,7 @@ namespace Nato.Cms.App.Web.Controllers
                 AcceptedDate = sheet.AcceptedDate.Equals(CommentSheet.MinDateTime) ? "" : sheet.AcceptedDate.ToShortDateString(),
                 MeetingNumber = _repositoryFacade.MeetingRepository.Get(sheet.MeetingId).Number,
                 Name = _repositoryFacade.DocFileRepository.Get(sheet.DocId).Name,
-                Nation = _repositoryFacade.NationRepository.Get(sheet.NationId).Abbreviation,
+                Nation = _repositoryFacade.ParticipatingEntityRepository.Get(sheet.NationId).Abbreviation,
                 Status = Enum.GetName(typeof(CommentStatus), sheet.Status),
                 SheetId = sheet.DocId
             };

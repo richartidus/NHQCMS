@@ -106,6 +106,7 @@
     <Compile Include="AgendaController_Tests.cs" />
     <Compile Include="GroupController_Tests.cs" />
     <Compile Include="UserController_Tests.cs" />
+    <Compile Include="NatoBodyController_Tests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">

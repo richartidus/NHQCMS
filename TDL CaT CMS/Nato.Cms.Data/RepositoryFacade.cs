@@ -19,7 +19,7 @@ namespace Nato.Cms.Data
         public IMovementRepository MovementRepository = default(IMovementRepository);
         public IRevisionHistoryRepository RevisionHistoryRepository = default(IRevisionHistoryRepository);
         public ICommentSheetRepository CommentSheetRepository = default(ICommentSheetRepository);
-        public INationRepository NationRepository = default(INationRepository);
+        public IParticipatingEntityRepository ParticipatingEntityRepository = default(IParticipatingEntityRepository);
         public INatoRankTitleRepository NatoRankTitleRepository = default(INatoRankTitleRepository);
         public ICommunityRepository CommunityRepository = default(ICommunityRepository);
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository = default(IConfigurationItemEditionRepository);
@@ -36,7 +36,7 @@ namespace Nato.Cms.Data
             IClassificationRepository classificationRepository, IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
             IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository, IUserRepository userRepository,
             IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
-            IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, INationRepository nationRepository,
+            IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, IParticipatingEntityRepository participatingEntityRepository,
             INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
             IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
@@ -57,7 +57,7 @@ namespace Nato.Cms.Data
             MovementRepository = movementRepository;
             RevisionHistoryRepository = revisionHistoryRepository;
             CommentSheetRepository = commentSheetRepository;
-            NationRepository = nationRepository;
+            ParticipatingEntityRepository = participatingEntityRepository;
             NatoRankTitleRepository = natoRankTitleRepository;
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;

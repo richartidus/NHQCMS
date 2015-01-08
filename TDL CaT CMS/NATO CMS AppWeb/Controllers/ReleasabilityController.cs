@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new ReleasabilityViewModel();
 
             viewModel.CommunitiesList = CommunitiesToCheckableList(_repositoryFacade.CommunityRepository.Get().OrderBy(community => community.Name).ToList());
-            viewModel.NationsList = NationsToCheckableList(_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name).ToList());
+            viewModel.NationsList = NationsToCheckableList(_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name).ToList());
 
             return View("New", viewModel);
         }
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         if (nation.Checked)
                         {
-                            var nationObject = _repositoryFacade.NationRepository.Get(nation.Id);
+                            var nationObject = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(nation.Id);
                             releasability.Nations.Add(nationObject);
                         }
                     }
@@ -200,7 +200,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (nation.Checked)
                 {
-                    var nationObject = _repositoryFacade.NationRepository.Get(nation.Id);
+                    var nationObject = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(nation.Id);
                     releasability.Nations.Add(nationObject);
                 }
             }
@@ -220,7 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = entity.Id,
                 Name = entity.Name,
                 CommunitiesList = CommunitiesToCheckableList(_repositoryFacade.CommunityRepository.Get().OrderBy(community => community.Name).ToList()),
-                NationsList = NationsToCheckableList(_repositoryFacade.NationRepository.Get().OrderBy(nation => nation.Name).ToList())
+                NationsList = NationsToCheckableList(_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name).ToList())
             };
 
             foreach (var community in entity.Communities)
