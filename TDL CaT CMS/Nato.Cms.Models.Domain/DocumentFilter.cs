@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Common
+namespace Nato.Cms.Models.Domain
 {
     public static class DocumentFilter
     {

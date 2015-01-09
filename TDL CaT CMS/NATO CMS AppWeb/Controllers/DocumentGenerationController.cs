@@ -10,6 +10,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using WebGrease.Css.Extensions;
+using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -24,16 +25,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// private vars for Revision history storage
         /// </summary>
         private int _originalDocumentId;
-       
+
+        private ILogger m_logger;
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public DocumentGenerationController(RepositoryFacade repositoryFacade)
+        public DocumentGenerationController(RepositoryFacade repositoryFacade, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
-
+            m_logger = logger;
         }
 
 
@@ -43,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
             var userAccount = _repositoryFacade.AccountRepository.Get().Where(ua => ua.User.Equals(user));
 
@@ -77,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult NewDocument(int docTypeId,int groupId, int revision)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             User _user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
             List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c=> !c.Id.Equals(0) && c.GroupId.Equals(groupId)).ToList();
@@ -253,7 +255,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult CreateNewRevision(string docName, int docId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             User _user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
 
             DocumentFile oldRevision = _repositoryFacade.DocFileRepository.Get(docId);
@@ -307,7 +309,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
-                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
                 if (result.Equals(LocalAndSharePointFileManager.Success))
                 {
                     int id = SaveDocumentToDatabase(newFile, model.DocumentLink, model.DocRelevancy, mlId);
@@ -333,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult NewCommentSheet(int docId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             User _user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
 
             DocumentFile mainDoc = _repositoryFacade.DocFileRepository.Get(docId);
@@ -378,7 +380,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private string GenerateDocument(DocumentGenerationViewModel model, out int id)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             User _user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
 
             DocumentFile file = new DocumentFile(model.Meeting.Id, model.Classification.Id, model.Releasability.Id, model.DocType.Id, model.Item.Id, model.Document.NationId,
@@ -396,7 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             id = 0;
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
-            string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             if (result.Equals(LocalAndSharePointFileManager.Success))
                 id=SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy,model.MlNumber);
 
@@ -446,7 +448,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C")).Id && documentLink!=null)
             {
-                SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
                 User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
 
                 int changePropId =_repositoryFacade.ChangeProposalRepository.Get().First(cp => cp.DocFileId.Equals(documentLink.First().Id)).Id;

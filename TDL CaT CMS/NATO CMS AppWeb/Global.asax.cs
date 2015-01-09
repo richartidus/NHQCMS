@@ -1,7 +1,10 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Ninject;
 using Ninject.Modules;
 using Ninject.Web.Common;
+using Ninject.Web.Mvc.FilterBindingSyntax;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,14 +29,26 @@ namespace Nato.Cms.App.Web
 
         /// <summary>
         /// Implementation of the <see cref="NinjectHttpApplication"/> abstract method.
-        /// Responsbile for loading all the dependancy resolver objects required to use the application
+        /// Responsible for loading all the dependency resolver objects required to use the application
         /// </summary>
         /// <returns>Ninject Kernal</returns>
         protected override IKernel CreateKernel()
         {
             var kernal = new StandardKernel();
             kernal.Load(Assembly.GetExecutingAssembly());
+
             kernal.Bind<CmsDbContext>().To<CmsDbContext>().InRequestScope().WithConstructorArgument("CmsContext");
+
+            kernal.Bind<ILogger>().ToMethod(x =>
+            {
+                var scope = x.Request.ParentRequest.Service.FullName;
+                var log = new NLogProxy(AppDomain.CurrentDomain.GetData("DataDirectory").ToString(), scope);
+                return log;
+            });
+
+            kernal.BindFilter<SharePointAuthorizeFilter>(FilterScope.Global, 0);
+            kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
+            kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 2);
             
             return kernal;
         }
