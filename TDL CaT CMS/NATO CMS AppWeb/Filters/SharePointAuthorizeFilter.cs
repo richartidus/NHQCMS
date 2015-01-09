@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Filters
 
             if (UserIsAuthenticated(filterContext) && !UserHasSharePointCookie(filterContext))
             {
-                m_logger.Info("User is authenticated but user does not have SharePoint cookie. Logging user out.");
+                m_logger.Debug("User is authenticated but user does not have SharePoint cookie. Logging user out.");
                 formsAuthenticationService.SignOut();
                 formsAuthenticationService.RedirectToLoginPage();
                 m_logger.Trace("User signed out. Redirecting to Login page.");
@@ -71,11 +71,11 @@ namespace Nato.Cms.App.Web.Filters
 
             if (userIsAuthenticated)
             {
-                m_logger.Info("User is authenticated.");
+                m_logger.Debug("User is authenticated.");
             }
             else
             {
-                m_logger.Info("User is not authenticated.");
+                m_logger.Debug("User is not authenticated.");
             }
 
             return userIsAuthenticated;
@@ -91,11 +91,11 @@ namespace Nato.Cms.App.Web.Filters
 
             if (userHasSharePointCookie)
             {
-                m_logger.Info("User has SharePoint cookie.");
+                m_logger.Debug("User has SharePoint cookie.");
             }
             else
             {
-                m_logger.Info("User does not have SharePoint cookie.");
+                m_logger.Debug("User does not have SharePoint cookie.");
             }
 
             return userHasSharePointCookie;

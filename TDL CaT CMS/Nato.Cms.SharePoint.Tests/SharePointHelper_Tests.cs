@@ -2,6 +2,8 @@ using System;
 using System.Linq;
 using System.Net;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.SharePoint.Tests
 {
@@ -188,8 +190,9 @@ namespace Nato.Cms.SharePoint.Tests
         /// <returns>New SharePointHelper.</returns>
         private SharePointHelper GetInitialisedSharePointHelper()
         {
-            var authCookie = SharePointHelper.GetAuthCookie(SP_TEST_USERNAME, SP_TEST_PASSWORD);
-            var helper = new SharePointHelper(authCookie);
+            var logger = new Mock<ILogger>().Object;
+            var authCookie = SharePointHelper.GetAuthCookie(SP_TEST_USERNAME, SP_TEST_PASSWORD, logger);
+            var helper = new SharePointHelper(authCookie, logger);
 
             return helper;
         }

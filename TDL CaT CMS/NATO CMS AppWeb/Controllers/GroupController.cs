@@ -3,6 +3,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -44,14 +45,20 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IProfileService m_profileService = default(IProfileService);
 
         /// <summary>
+        /// Logger to write messages to.
+        /// </summary>
+        private readonly ILogger m_logger = default(ILogger);
+
+        /// <summary>
         /// Group controller constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
+        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -170,7 +177,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var group = ConvertToDomainModel(model);
 
-                    var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                    var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
                     sharePointHelper.RenameSite(model.ExistingName, group.Name);
 
                     _repositoryFacade.GroupRepository.Save(group);
