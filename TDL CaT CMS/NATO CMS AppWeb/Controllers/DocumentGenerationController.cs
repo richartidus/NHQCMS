@@ -474,7 +474,7 @@ namespace Nato.Cms.App.Web.Controllers
             int origDocId = _originalDocumentId == 0 ? file.Id : _originalDocumentId;
             var originalDocCheck = _repositoryFacade.RevisionHistoryRepository.Get().Where(r => r.OriginalDocumentId.Equals(_originalDocumentId));
 
-            if (!originalDocCheck.Any())
+            if (!originalDocCheck.Any() && _originalDocumentId!=0)
             {
                 origDocId = _repositoryFacade.RevisionHistoryRepository.Get().First(r => r.ThisDocumentId.Equals(_originalDocumentId)).OriginalDocumentId;
             }
