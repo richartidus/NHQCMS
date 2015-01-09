@@ -1,7 +1,9 @@
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.SharePoint;
+using System;
 using System.Web.Mvc;
+using System.Web.Security;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -71,7 +73,7 @@ namespace Nato.Cms.App.Web.Filters
 
             if (userIsAuthenticated)
             {
-                m_logger.Debug("User is authenticated.");
+                m_logger.Debug(String.Format("User is authenticated as {0}.", Membership.GetUser().UserName ?? "Null Username"));
             }
             else
             {
