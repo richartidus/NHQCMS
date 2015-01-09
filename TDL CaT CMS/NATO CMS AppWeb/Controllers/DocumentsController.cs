@@ -142,12 +142,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// display checked out document view
         /// </summary>
         /// <param name="documentId"></param>
+        /// <param name="uploaded"></param>
         /// <returns></returns>
-        public ActionResult CheckedOutDocument(int documentId)
+        public ActionResult CheckedOutDocument(int documentId, bool uploaded)
         {
             DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.DocFileRepository.Get(documentId));
-            string fileLocation;
-            string result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
+            string fileLocation=string.Empty;
+            string result=string.Empty;
+
+            if(!uploaded)
+             result= LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
 
             ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
 
@@ -227,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             string fileLocation;
             string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, docName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
-            ActionResult view = Json(new { view = Url.Action("CheckedOutDocument", "Documents", new { documentId = docId }) });
+            ActionResult view = Json(new { view = Url.Action("CheckedOutDocument", "Documents", new { documentId = docId, uploaded=false }) });
             if (!result.Equals(LocalAndSharePointFileManager.Success))
             {
                 view = Json(result);
@@ -305,21 +309,22 @@ namespace Nato.Cms.App.Web.Controllers
         {
             int docId = model.DocId;
             if (Request.Files.Count <= 0)
-                return RedirectToAction("CheckedOutDocument", new { documentId = docId, upload = "upload Complete" });
+                return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded=true });
 
             HttpPostedFileBase file = Request.Files[0];
 
             if (file == null || file.ContentLength <= 0)
-                return RedirectToAction("CheckedOutDocument", new { documentId = docId, upload = "upload Complete" });
+                return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded = true });
 
-            string fileName = Path.GetFileName(file.FileName);
-            string path = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
+            string fileName = _repositoryFacade.DocFileRepository.Get(model.DocId).Name;
+            string truePath = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
+            string path = Path.Combine(truePath+".temp");
             file.SaveAs(path);
 
-            LocalAndSharePointFileManager.CommitChanges(
-                _repositoryFacade.DocFileRepository.Get(docId).Meeting.Group.Name, file.FileName, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            System.IO.File.Delete(truePath);
+            System.IO.File.Move(path,truePath);
 
-            return RedirectToAction("CheckedOutDocument", new { documentId = docId, upload = "upload Complete" });
+            return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded = true });
         }
 
         /// <summary>
