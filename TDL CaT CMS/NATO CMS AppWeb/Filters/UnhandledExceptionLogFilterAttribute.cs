@@ -30,8 +30,8 @@ namespace Nato.Cms.App.Web.Filters
         /// <param name="filterContext">The context the exception was in.</param>
         public override void OnException(ExceptionContext filterContext)
         {
-            var logMessage = String.Format("Uncaught exception | {0}\n{1}", filterContext.Exception.Message, filterContext.Exception.StackTrace);
-            var errorId = System.Guid.NewGuid().ToString();
+            var logMessage = String.Format("Uncaught exception | {0}\n{1}", filterContext.Exception.Message ?? "Null message", filterContext.Exception.StackTrace ?? "Null stack trace");
+            var errorId = System.Guid.NewGuid().ToString() ?? "Null error id";
             m_logger.Log(logMessage, LogEntry.LogType.Fatal, errorId);
 
             var errorAlert = new ErrorAlertView

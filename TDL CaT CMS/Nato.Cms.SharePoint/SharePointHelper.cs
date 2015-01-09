@@ -48,7 +48,7 @@ namespace Nato.Cms.SharePoint
         {
             m_logger = logger;
 
-            m_logger.Debug(String.Format("Creating SharePoint helper with auth cookie: {0}", authCookie.Value));
+            m_logger.Debug(String.Format("Creating SharePoint helper with auth cookie: {0}", authCookie.Value ?? "Null cookie"));
             m_AuthCookie = authCookie;
         }
 
@@ -66,7 +66,7 @@ namespace Nato.Cms.SharePoint
             context.AuthenticationMode = ClientAuthenticationMode.Anonymous;
             context.ExecutingWebRequest += (s, e) =>
             {
-                m_logger.Debug(String.Format("Executing context request using cookie {0}", m_AuthCookie.Value));
+                m_logger.Debug(String.Format("Executing context request using cookie {0}", m_AuthCookie.Value ?? "Null cookie"));
                 
                 e.WebRequestExecutor.WebRequest.CookieContainer = new CookieContainer();
                 e.WebRequestExecutor.WebRequest.CookieContainer.Add(m_AuthCookie);
@@ -110,7 +110,7 @@ namespace Nato.Cms.SharePoint
         /// <returns>Auth cookie.</returns>
         static public Cookie GetAuthCookie(string userName, string password, ILogger logger)
         {
-            logger.Trace(String.Format("Getting auth cookie for user name: {0}", userName));
+            logger.Trace(String.Format("Getting auth cookie for user name: {0}", userName ?? "Null Username"));
             
             var context = new ClientContext(SHAREPOINT_URL);
 
@@ -129,7 +129,7 @@ namespace Nato.Cms.SharePoint
             var cookieCollection = args.WebRequestExecutor.WebRequest.CookieContainer.GetCookies(new Uri(SHAREPOINT_URL));
             var authCookie = FindAuthCookie(cookieCollection);
 
-            logger.Trace(String.Format("Got auth cookie with value: {0}", authCookie.Value));
+            logger.Trace(String.Format("Got auth cookie with value: {0}", authCookie.Value ?? "Null cookie"));
             return authCookie;
         }
 
