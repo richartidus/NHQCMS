@@ -472,6 +472,13 @@ namespace Nato.Cms.App.Web.Controllers
         private void SaveRevisionHistory(DocumentFile file)
         {
             int origDocId = _originalDocumentId == 0 ? file.Id : _originalDocumentId;
+            var originalDocCheck = _repositoryFacade.RevisionHistoryRepository.Get().Where(r => r.OriginalDocumentId.Equals(_originalDocumentId));
+
+            if (!originalDocCheck.Any())
+            {
+                origDocId = _repositoryFacade.RevisionHistoryRepository.Get().First(r => r.ThisDocumentId.Equals(_originalDocumentId)).OriginalDocumentId;
+            }
+
             RevisionHistory revision = new RevisionHistory(file.MeetingId,origDocId,file.RevisionNumber,file.Id);
             _repositoryFacade.RevisionHistoryRepository.Save(revision);
         }

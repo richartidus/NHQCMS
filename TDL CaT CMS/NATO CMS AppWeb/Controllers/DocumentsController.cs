@@ -230,19 +230,23 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentFile lastRevision = _repositoryFacade.RevisionHistoryRepository.Get().Where(rh => rh.OriginalDocumentId.Equals(origDocId) && rh.Revision.Equals(doc.RevisionNumber - 1))
                     .Select(rh => rh.DocFile).First();
 
-                DocumentVotingLink lastLink = _repositoryFacade.DocumentVotingLinkRepository.Get().First(dv => dv.DocumentId.Equals(lastRevision.Id));
-                lastLink.EndVoting();
-                _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
+                List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.DocumentId.Equals(lastRevision.Id)).ToList();
+                if (lastLinks.Any())
+                {
+                    DocumentVotingLink lastLink = lastLinks.First();
+                    lastLink.EndVoting();
+                    _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
+                }
             }
 
             List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
-
             if (activeVotes.Any())
             {
                 VotingPeriod vote = activeVotes.First();
                 DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
                 _repositoryFacade.DocumentVotingLinkRepository.Save(link);
             }
+
             return RedirectToAction("PendingDocuments", new { groupId = doc.Meeting.GroupId });
         }
         #endregion
