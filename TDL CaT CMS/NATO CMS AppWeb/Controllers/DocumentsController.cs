@@ -10,6 +10,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.Common;
+using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -17,13 +18,16 @@ namespace Nato.Cms.App.Web.Controllers
     {
         private readonly RepositoryFacade _repositoryFacade;
 
+        private readonly ILogger m_logger;
+
         /// <summary>
         /// 
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public DocumentsController(RepositoryFacade repositoryFacade)
+        public DocumentsController(RepositoryFacade repositoryFacade, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
+            m_logger = logger;
         }
 
         #region View Actions
@@ -34,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index(int groupId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             var fullDocList = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
                     .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
                     .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id)).OrderBy(df => df.Id);
@@ -61,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult PendingDocuments(int groupId)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail()));
             List<PendingDocumentsViewModel> pendingDocuments = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId.Equals(groupId))
                 .Where(df => df.Status.Equals(FileStatus.Pending) && df.NationId.Equals(user.Nationality.Id)).OrderBy(df => df.Id).Select(ConvertToPendingDocsViewModel).ToList();
@@ -86,11 +90,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Document(int docId)
         {
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
-            SharePointHelper helper = new SharePointHelper(cookie);
+            SharePointHelper helper = new SharePointHelper(cookie, m_logger);
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
             User user = _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(helper.GetUserEmail()));
-            docView.Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,user.Email,cookie);
+            docView.Available = SharePointFileHandler.CheckDocumentAvailability(docFile.Name, docFile.Meeting.Group.Name,user.Email,cookie, m_logger);
             docView.Revisable = docFile.NationId.Equals(user.Nationality.Id) && docFile.Status.Equals(FileStatus.Accepted);
 
             docView.ConfigurationItem = _repositoryFacade.ConfigItemRepository.Get(docFile.ConfigItemId).Name;
@@ -151,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
             string result=string.Empty;
 
             if(!uploaded)
-             result= LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
+             result= LocalAndSharePointFileManager.CheckoutDocument(model.Group, model.Name, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
 
             ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
 
@@ -198,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
 
             // send existing document into the method, altered document is returned along with the result message
-            string result = LocalAndSharePointFileManager.PublishDocumentAsPdf(doc, pdf, current, cookie, out doc);
+            string result = LocalAndSharePointFileManager.PublishDocumentAsPdf(doc, pdf, current, cookie, out doc, m_logger);
 
             if (!result.Equals(LocalAndSharePointFileManager.Success))
             {
@@ -230,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             string fileLocation;
-            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, docName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
+            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, docName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
             ActionResult view = Json(new { view = Url.Action("CheckedOutDocument", "Documents", new { documentId = docId, uploaded=false }) });
             if (!result.Equals(LocalAndSharePointFileManager.Success))
             {
@@ -251,7 +255,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             string fileLocation;
-            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, docName, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation);
+            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, docName, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
             ActionResult view = Json(new { filePath = fileLocation });
             if (!result.Equals(LocalAndSharePointFileManager.Success))
             {
@@ -274,12 +278,12 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             ActionResult view = null;
             string result;
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
 
             switch (action)
             {
                 case (int)SharepointActionEnum.Discard:
-                    result = LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(docFile.Meeting.Group.Name, docFile.Name, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                    result = LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(docFile.Meeting.Group.Name, docFile.Name, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                         ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
                     break;
@@ -287,7 +291,7 @@ namespace Nato.Cms.App.Web.Controllers
                     result =
                         LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name,
                             docFile.Name, message,
-                            _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                            _repositoryFacade.UserRepository.Get().First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
 
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                             ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
@@ -342,7 +346,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId,int startIndex,DateTime? startDate, DateTime? endDate)
         {
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             IEnumerable<DocumentFile> docs = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
                     .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
                     .First(u => u.Email.Equals(sharePointHelper.GetUserEmail())).Nationality.Id)).OrderBy(df => df.Id);

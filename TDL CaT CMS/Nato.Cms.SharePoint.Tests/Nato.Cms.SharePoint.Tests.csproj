@@ -62,6 +62,10 @@
     <Compile Include="SharePointHelper_Tests.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
       <Project>{fc8f83c4-443b-4665-acb8-935b1066e8aa}</Project>
       <Name>Nato.Cms.SharePoint</Name>

@@ -3,6 +3,7 @@
  using System.Net;
  using Microsoft.SharePoint.Client;
 using File = Microsoft.SharePoint.Client.File;
+using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.SharePoint
 {
@@ -16,13 +17,13 @@ namespace Nato.Cms.SharePoint
         /// <param name="localLocation"></param>
         /// <param name="cookie"></param>
         /// <returns></returns>
-        public static bool CreateNewFile(string name, string groupName,string localLocation,Cookie cookie)
+        public static bool CreateNewFile(string name, string groupName,string localLocation,Cookie cookie, ILogger logger)
         {
             try
             {
                 ClientContext context;
                 Web web;
-                List list = GetGroupList(groupName,cookie, out context, out web);
+                List list = GetGroupList(groupName,cookie, out context, out web, logger);
                 context.Load(list.RootFolder);
                 context.ExecuteQuery();
 
@@ -48,13 +49,13 @@ namespace Nato.Cms.SharePoint
         /// <param name="checkout"></param>
         /// <param name="cookie"></param>
         /// <returns></returns>
-        public static byte[] GetExistingFile(string name,string groupName,string localPath,bool checkout,Cookie cookie)
+        public static byte[] GetExistingFile(string name,string groupName,string localPath,bool checkout,Cookie cookie, ILogger logger)
         {
             ClientContext context;
             Web web;
             byte[] array;
 
-            List list = GetGroupList(groupName,cookie, out context, out web);
+            List list = GetGroupList(groupName, cookie, out context, out web, logger);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
             context.Load(file, f=>f.CheckOutType,f=>f.ServerRelativeUrl);
             context.ExecuteQuery();
@@ -84,11 +85,11 @@ namespace Nato.Cms.SharePoint
         /// <param name="groupName"></param>
         /// <param name="cookie"></param>
         /// <returns></returns>
-        public static bool DiscardCheckout(string fileName, string groupName,Cookie cookie)
+        public static bool DiscardCheckout(string fileName, string groupName,Cookie cookie, ILogger logger)
         {
             ClientContext context;
             Web web;
-            List list = GetGroupList(groupName,cookie, out context, out web);
+            List list = GetGroupList(groupName, cookie, out context, out web, logger);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, fileName));
             context.Load(file,f=>f.CheckOutType);
             context.ExecuteQuery();
@@ -111,11 +112,11 @@ namespace Nato.Cms.SharePoint
         /// <param name="cookie"></param>
         /// <returns></returns>
         public static bool CheckInWithChangeDescription(string fileName, string groupName, string description,
-            string localPath, string email,Cookie cookie)
+            string localPath, string email,Cookie cookie, ILogger logger)
         {
             ClientContext context;
             Web web;
-            List list = GetGroupList(groupName,cookie, out context, out web);
+            List list = GetGroupList(groupName,cookie, out context, out web, logger);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, fileName));
             context.Load(file, f => f.CheckedOutByUser,f=>f.CheckOutType,f=>f.CheckedOutByUser.Email);
             context.ExecuteQuery();
@@ -125,7 +126,7 @@ namespace Nato.Cms.SharePoint
             if (!file.CheckedOutByUser.Email.Equals(email))
                 return false;
 
-            UpdateExistingFile(fileName, groupName, localPath,cookie);
+            UpdateExistingFile(fileName, groupName, localPath,cookie, logger);
             file.CheckIn(description, CheckinType.MinorCheckIn);
             context.ExecuteQuery();
 
@@ -143,11 +144,11 @@ namespace Nato.Cms.SharePoint
         /// <param name="email"></param>
         /// <param name="cookie"></param>
         /// <returns></returns>
-        public static bool CheckDocumentAvailability(string fileName, string groupName, string email,Cookie cookie)
+        public static bool CheckDocumentAvailability(string fileName, string groupName, string email,Cookie cookie, ILogger logger)
         {
             ClientContext context;
             Web web;
-            List list = GetGroupList(groupName,cookie, out context, out web);
+            List list = GetGroupList(groupName,cookie, out context, out web, logger);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, fileName));
             context.Load(file, f => f.CheckedOutByUser, f => f.CheckOutType, f => f.CheckedOutByUser.Email);
             context.ExecuteQuery();
@@ -166,14 +167,14 @@ namespace Nato.Cms.SharePoint
         /// <param name="localPath"></param>
         /// <param name="cookie"></param>
         /// <returns></returns>
-        public static bool UpdateExistingFile(string name, string groupName, string localPath,Cookie cookie)
+        public static bool UpdateExistingFile(string name, string groupName, string localPath,Cookie cookie, ILogger logger)
         {
             try
             {
                 ClientContext context;
                 Web web;
                 byte[] array;
-                List list = GetGroupList(groupName,cookie, out context, out web);
+                List list = GetGroupList(groupName,cookie, out context, out web, logger);
                 File file =
                     web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
                 context.Load(file);
@@ -211,9 +212,9 @@ namespace Nato.Cms.SharePoint
         /// <param name="context"></param>
         /// <param name="web"></param>
         /// <returns></returns>
-        private static List GetGroupList(string location,Cookie cookie, out ClientContext context, out Web web)
+        private static List GetGroupList(string location,Cookie cookie, out ClientContext context, out Web web, ILogger logger)
         {
-            SharePointHelper sharePoint = new SharePointHelper(cookie);
+            SharePointHelper sharePoint = new SharePointHelper(cookie, logger);
             context = sharePoint.GetContext();
             string sharePointUrl = context.Url;
             Web website = context.Web;

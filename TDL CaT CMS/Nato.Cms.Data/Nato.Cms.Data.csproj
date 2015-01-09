@@ -32,10 +32,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="EntityFramework">
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="EntityFramework.SqlServer">
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="System" />
@@ -260,6 +262,14 @@
     <Compile Include="Migrations\201412031136012_AddNatoBody.Designer.cs">
       <DependentUpon>201412031136012_AddNatoBody.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.cs" />
+    <Compile Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.Designer.cs">
+      <DependentUpon>201501081458181_AddErrorReferenceToLogEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs" />
+    <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.Designer.cs">
+      <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -297,6 +307,11 @@
     <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501061301431_AddLogEntry.cs" />
+    <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
+      <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
@@ -387,6 +402,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
@@ -575,6 +594,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501061301431_AddLogEntry.resx">
+      <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.resx">
+      <DependentUpon>201501081458181_AddErrorReferenceToLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.resx">
+      <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
