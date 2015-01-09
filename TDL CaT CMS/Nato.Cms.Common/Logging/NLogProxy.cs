@@ -1,4 +1,3 @@
-using Nato.Cms.Models.Domain;
 using NLog;
 using NLog.Common;
 using System;

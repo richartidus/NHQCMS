@@ -1,5 +1,3 @@
-using Nato.Cms.Models.Domain;
-
 namespace Nato.Cms.Common.Logging
 {
     /// <summary>

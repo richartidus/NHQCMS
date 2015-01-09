@@ -266,6 +266,10 @@
     <Compile Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.Designer.cs">
       <DependentUpon>201501081458181_AddErrorReferenceToLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs" />
+    <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.Designer.cs">
+      <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -343,7 +347,6 @@
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Repositories\LogEntryRepository.cs" />
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\ChangeProposalRepository.cs" />
     <Compile Include="Repositories\CommentSheetRepository.cs" />
@@ -353,7 +356,6 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
-    <Compile Include="Repositories\ILogEntryRepository.cs" />
     <Compile Include="Repositories\IChangeProposalRepository.cs" />
     <Compile Include="Repositories\ICommentSheetRepository.cs" />
     <Compile Include="Repositories\ICommunityRepository.cs" />
@@ -400,6 +402,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
@@ -594,6 +600,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.resx">
       <DependentUpon>201501081458181_AddErrorReferenceToLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.resx">
+      <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

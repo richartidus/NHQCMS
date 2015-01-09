@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Filters
         {
             var logMessage = String.Format("Uncaught exception | {0}\n{1}", filterContext.Exception.Message, filterContext.Exception.StackTrace);
             var errorId = System.Guid.NewGuid().ToString();
-            m_logger.Log(logMessage, Cms.Models.Domain.LogEntry.LogType.Fatal, errorId);
+            m_logger.Log(logMessage, LogEntry.LogType.Fatal, errorId);
 
             var errorAlert = new ErrorAlertView
             {

@@ -1,11 +1,11 @@
 using System;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Common.Logging
 {
     /// <summary>
     /// Represents a log event in the system.
     /// </summary>
-    public class LogEntry : DataStoreEntityBase<LogEntry, int>
+    public class LogEntry
     {
         /// <summary>
         /// Levels of severity a log entry can have.
@@ -20,6 +20,11 @@ namespace Nato.Cms.Models.Domain
             Debug = 5,
             Trace = 6
         };
+
+        /// <summary>
+        /// The database ID for the log entry.
+        /// </summary>
+        public int Id { get; set; }
 
         /// <summary>
         /// The time the event occurred at.
