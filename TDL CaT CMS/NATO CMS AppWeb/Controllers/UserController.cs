@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Users.AspNet;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
@@ -46,17 +47,23 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IProfileService m_profileService = default(IProfileService);
 
         /// <summary>
+        /// Logger to write messages to.
+        /// </summary>
+        private readonly ILogger m_logger = default(ILogger);
+
+        /// <summary>
         /// Create a new AccountController and set repository members.
         /// </summary>
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public UserController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
+        public UserController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, ILogger logger)
             : base(repositoryFacade.UserRepository)
         {
             m_repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -118,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
                     return View(model);
                 }
 
-                var spAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password);
+                var spAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password, m_logger);
                 Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, spAuthCookie);
 
                 FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);

@@ -12,6 +12,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using WebGrease.Css.Extensions;
+using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -29,6 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private int _originalDocumentId;
 
+        private ILogger m_logger;
 
         /// <summary>
         /// Constructor
@@ -36,11 +38,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade"></param>
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
-        public DocumentGenerationController(RepositoryFacade repositoryFacade,MembershipService membershipService,ProfileService profileService)
+        public DocumentGenerationController(RepositoryFacade repositoryFacade,MembershipService membershipService,ProfileService profileService, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
             _membershipService = membershipService;
             _profileService = profileService;
+            m_logger = logger;
         }
 
 
@@ -315,7 +318,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
-                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
                 if (result.Equals(LocalAndSharePointFileManager.Success))
                 {
                     int id = SaveDocumentToDatabase(newFile, model.DocumentLink, model.DocRelevancy, mlId);
@@ -404,7 +407,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             id = 0;
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
-            string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+            string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             if (result.Equals(LocalAndSharePointFileManager.Success))
                 id=SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy,model.MlNumber);
 

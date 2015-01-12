@@ -4,6 +4,7 @@ using Microsoft.SharePoint.Client;
 using System;
 using System.Linq;
 using System.Web.Configuration;
+using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.SharePoint
 {
@@ -33,11 +34,20 @@ namespace Nato.Cms.SharePoint
         private readonly Cookie m_AuthCookie;
 
         /// <summary>
+        /// The logger to write messages to.
+        /// </summary>
+        private readonly ILogger m_logger;
+
+        /// <summary>
         /// Create a new instance of SharePointHelper using the provided authentication cookie.
         /// </summary>
         /// <param name="authCookie">The FedAuth cookie to use for the SharePoint Client Context.</param>
-        public SharePointHelper(Cookie authCookie)
+        /// <param name="logger">The logger to use for writing debug messages to.</param>
+        public SharePointHelper(Cookie authCookie, ILogger logger)
         {
+            m_logger = logger;
+
+            m_logger.Debug(String.Format("Creating SharePoint helper with auth cookie: {0}", authCookie.Value ?? "Null cookie"));
             m_AuthCookie = authCookie;
         }
 
@@ -47,16 +57,23 @@ namespace Nato.Cms.SharePoint
         /// <returns>ClientContext for the SharePoint site.</returns>
         public ClientContext GetContext()
         {
+            m_logger.Trace("Entering SharePointHelper GetContext");
+
             var context = new ClientContext(SHAREPOINT_URL);
 
             //Add the cookie to web requests made by the ClientContext
             context.AuthenticationMode = ClientAuthenticationMode.Anonymous;
             context.ExecutingWebRequest += (s, e) =>
             {
+                m_logger.Debug(String.Format("Executing context request using cookie {0}", m_AuthCookie.Value ?? "Null cookie"));
+                
                 e.WebRequestExecutor.WebRequest.CookieContainer = new CookieContainer();
                 e.WebRequestExecutor.WebRequest.CookieContainer.Add(m_AuthCookie);
+
+                m_logger.Trace("Finished adding cookie to context request.");
             };
 
+            m_logger.Trace("Leaving SharePointHelper GetContext");
             return context;
         }
 
@@ -66,8 +83,10 @@ namespace Nato.Cms.SharePoint
         /// <param name="userName">Username to use in the Forms Authentication.</param>
         /// <param name="password">Password to use in the Forms Authentication.</param>
         /// <returns>Auth cookie.</returns>
-        static public Cookie GetAuthCookie(string userName, string password)
+        static public Cookie GetAuthCookie(string userName, string password, ILogger logger)
         {
+            logger.Trace(String.Format("Getting auth cookie for user name: {0}", userName ?? "Null Username"));
+            
             var context = new ClientContext(SHAREPOINT_URL);
 
             WebRequestEventArgs args = null;
@@ -85,6 +104,7 @@ namespace Nato.Cms.SharePoint
             var cookieCollection = args.WebRequestExecutor.WebRequest.CookieContainer.GetCookies(new Uri(SHAREPOINT_URL));
             var authCookie = FindAuthCookie(cookieCollection);
 
+            logger.Trace(String.Format("Got auth cookie with value: {0}", authCookie.Value ?? "Null cookie"));
             return authCookie;
         }
 

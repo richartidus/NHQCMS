@@ -6,7 +6,9 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Models.Domain;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -110,7 +112,9 @@ namespace Nato.Cms.App.Web.Tests
             var mock = RepositoryFacadeMocker.MockFacade();
             mock.Object.UserRepository = userRepository.Object;
 
-            var controller = new UserController(mock.Object, mockMembershipService.Object, mockProfileService.Object);
+            var mockLogger = new Mock<ILogger>();
+
+            var controller = new UserController(mock.Object, mockMembershipService.Object, mockProfileService.Object, mockLogger.Object);
             return controller;
         }
     }
