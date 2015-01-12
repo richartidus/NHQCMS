@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Ninject;
 using System;
 using System.Collections.Generic;

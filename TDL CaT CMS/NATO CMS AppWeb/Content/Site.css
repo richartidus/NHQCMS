@@ -26,6 +26,7 @@ textarea {
     list-style-type: none;
     padding: 0;
 }
+
 .login-form .alert {
     font-weight: bold;
 }
@@ -36,6 +37,7 @@ textarea {
 .request-access-form input, .request-access-form select {
     max-width: 100%;
 }
+
 .request-access-form .optional-tag {
     color: #999;
     font-style: italic;
@@ -44,6 +46,7 @@ textarea {
     list-style-type: none;
     padding: 0;
 }
+
 .request-access-form .alert {
     font-weight: bold;
 }
@@ -127,4 +130,62 @@ input[type="checkbox"].input-validation-error {
 
 .span6 {
     width: 50%;
+}
+
+.grey {
+    background-color: grey;
+}
+
+.middle {
+    text-align: center;
+}
+
+    .middle.move {
+        width: 50px;
+    }
+
+.img-circle {
+    background-color: black;
+    height: 10px;
+    margin-left: 11px;
+    margin-top: 5px;
+    width: 10px;
+}
+
+#results table {
+    height: 687px;
+    margin-left: -90px;
+    width: 1589px;
+    max-width: 1589px;
+}
+
+#results thead, #results tbody {
+    float: left;
+    width: 1604px;
+}
+
+#results>table>tbody {
+    margin-top: 55px;
+    max-height: 630px;
+    overflow: scroll;
+    position: absolute;
+}
+
+#results td, #results th {
+    float: left;
+    height: 110px;
+    width: 49px;
+    word-wrap: break-word;
+}
+
+#results th {
+    height: 58px;
+}
+
+#results td:nth-child(2),#results th:nth-child(2) {
+    width: 76px;
+}
+
+#results td:first-child,#results th:first-child {
+    width: 90px;
 }

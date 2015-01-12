@@ -1,12 +1,11 @@
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Models.Domain;
 using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -19,7 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository this controller will use to get community information
         /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+        private readonly RepositoryFacade _repositoryFacade;
 
         /// <summary>
         /// Constructor
@@ -168,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Has this been disposed
         /// </summary>
-        private bool m_disposed = false;
+        private bool m_disposed;
 
         /// <summary>
         /// Action for creating a new object of type <see cref="TEntity"/> in the datastore
@@ -261,7 +260,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public virtual ActionResult Delete(int id)
         {
-            var view = default(ActionResult);
+            ActionResult view;
             var model = default(NationViewModel);
 
             try
@@ -288,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public virtual ActionResult Delete(NationViewModel model)
         {
-            var view = default(ActionResult);
+            ActionResult view;
 
             if (ModelState.IsValid)
             {

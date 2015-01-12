@@ -1,0 +1,85 @@
+@using Nato.Cms.App.Web.Models
+@model ActiveVotingPeriodViewModel
+
+@{
+    ViewBag.Title = string.Format("confirm votes from {0} in Group {1}", Model.NationName, Model.GroupName);
+}
+
+<h3>@ViewBag.Title</h3>
+<div class="row-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+            <table class="table table-bordered">
+                <tr>
+                    <th>DLCP Number</th>
+                    <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
+                    <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
+                    @for (int i = 0; i < Model.Movements.Count; i++)
+                    {
+                        <th class="middle">@Html.DisplayFor(m => m.Movements[i].Name)</th>
+                    }
+                    <th>Confirmed</th>
+                </tr>
+                @{
+                    for (int i = 0; i < Model.Documents.Count; i++)
+                    {
+                        <tr id="@Model.Documents.ElementAt(i).Key">
+                            <td>
+                                @Model.Documents.ElementAt(i).Value.Name
+                                <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
+                            </td>
+                            <td>
+                                @Model.Documents.ElementAt(i).Value.Title
+                                <input class="hidden" name="Documents[@i].Value.Title" value="@Model.Documents.ElementAt(i).Value.Title" />
+                                <input class="hidden" name="Documents[@i].Value.DocId" value="@Model.Documents.ElementAt(i).Value.DocId" />
+                            </td>
+                            <td class="middle">
+                                @Model.Documents.ElementAt(i).Value.Section
+                                <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
+                                <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.MovementId" />
+                            </td>
+                            @foreach (MovementData move in Model.Movements)
+                            {
+                                <td class="middle move">
+                                    @{
+                                        if (move.AllowVote && Model.VotedMovementIds[Model.Documents.ElementAt(i).Key] == move.Id)
+                                        {
+                                            <div class="img-circle"></div>
+                                        }
+                                        else
+                                        {
+                                            <span></span>
+                                        }
+                                    }
+                                </td>
+                            }
+                            <td class="middle form-group">
+                                <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
+                                <input type="checkbox" name="ConfirmedVotes[@i].Value" value="true"/>
+                                <input type="hidden" name="ConfirmedVotes[@i].Value" value="false"/>
+                            </td>
+                        </tr>
+                    }
+                }
+            </table>
+            <div class="form-group">
+                @for (int i = 0; i < Model.VotedMovementIds.Count; i++)
+                {
+                    <input class="hidden" name="VotedMovementIds[@i].Key" value="@Model.VotedMovementIds.ElementAt(i).Key" />
+                    <input id="@Model.VotedMovementIds.ElementAt(i).Key" class="hidden" name="VotedMovementIds[@i].Value" value="@Model.VotedMovementIds.ElementAt(i).Value" />
+                }
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="confirm Vote(s)" class="btn btn-default" />
+            </div>
+        </div>
+    }
+</div>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('td span').parent().addClass('grey');
+    });
+</script>

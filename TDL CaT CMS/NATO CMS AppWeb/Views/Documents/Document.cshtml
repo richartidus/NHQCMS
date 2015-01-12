@@ -89,11 +89,11 @@
                     @{
                         if (Model.UserRole == (int)Account.Roles.HeadOfDelegation)
                         {
-                            @Html.ActionLink("Publish", "ApproveDocument", new { docId = @Model.DocId }, new { @class = "btn btn-success" })
+                            @Html.ActionLink("Submit", "ApproveDocument", new { docId = @Model.DocId }, new { @class = "btn btn-success" })
                         }
                         else
                         {
-                            @Html.ActionLink("Request Publish", "RequestPublish", new { docId = @Model.DocId }, new { @class = "btn btn-success" })
+                            @Html.ActionLink("Request Submit", "RequestPublish", new { docId = @Model.DocId }, new { @class = "btn btn-success" })
                         }
                     }
                 </td>
