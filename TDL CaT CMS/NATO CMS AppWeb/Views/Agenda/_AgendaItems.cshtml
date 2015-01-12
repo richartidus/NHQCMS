@@ -83,7 +83,7 @@
 <script id="AddNewAgenda" type="application/html-template">
 
     <section>
-        <button type="button" class="close" id="AddNewAgendaCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
+        <button type="button" class="close" id="AddNewAgendaCloseButton" data-dismiss="alert"><span aria-hidden="true">x</span></button>
     </section>
 
     <h4><u>Add New Agenda:</u></h4>
@@ -124,7 +124,6 @@
         $('#AddAgenda').hide();  // Automatically hide the add new Agenda dropdown on the Agenda item panel.
 
         $('#AddAgenda').on("click", "#AgendaItemButtonSave", function () {
-            console.log("working");
             AddNewAgenda();
         });
 
@@ -175,6 +174,10 @@
                 if (theChosenOne) {
                     $("#dropDownAgenda").val(theChosenOne);
                 }
+                else {
+                    var defaultOption = $('<option selected="true" style="display:none;">Select Agenda Item...</option>')
+                    $("#dropDownAgenda").append(defaultOption);
+                }
             }
         })
     };
@@ -196,7 +199,7 @@
                 if (data.Success === true) {
                     GetListOfAgendas();
                     $("#AgendaItemButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
-                    UpdateSectionHeaderDropDown();
+                    UpdateSectionHeaderDropDown(postData.SectionHeaderId);
                     setTimeout(function () {
                         $("#AgendaItemButtonSave")
                             .removeClass("btn-success")
@@ -233,7 +236,7 @@
 
     function UpdateAgendaItem(){
 
-        if ($("#agendaTitle").val() === ""){
+        if ($("#editAgendaTitle").val() === "") {
             $("#EditAgendaItemTitleFormGroup").addClass("has-error");
             $("#agendaItemTitleErrorMessage").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
         }
@@ -298,11 +301,13 @@
     // Used for displaying the edit agenda popdown element in those <ul> <li> tags.
     $('#EditAgendaArea').click(function () {
         $('#EditAgenda').show();
+        $('#AddAgenda').hide();
         ShowEditAgendaDropdownWindow();
     });
 
     $('#AddAgendaArea').click(function () {
         $('#AddAgenda').show();
+        $('#EditAgenda').hide();
         ShowAddAgendaDropdownWindow();
     });
 
