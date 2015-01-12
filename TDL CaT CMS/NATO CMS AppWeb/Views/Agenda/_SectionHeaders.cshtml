@@ -170,7 +170,8 @@
                 $('#EditAgendaArea .btn').attr( "disabled", "disabled" );
                 UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
                 DisplayEditSectionElement();
-                $('#AgendaItems').show();   // This is found in the other partial view.
+                $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a  
+                $('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
                 GetListOfAgendas();
                 $(".close").click();
             });
