@@ -1,0 +1,57 @@
+@using Nato.Cms.App.Web.Models
+
+@model IEnumerable<VotingPeriodViewModel>
+
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.First().StartDate)</th>
+        <th>@Html.DisplayNameFor(model => model.First().EndDate)</th>
+        <th>@Html.DisplayNameFor(model => model.First().Status)</th>
+        <th></th>
+        <th></th>
+    </tr>
+
+    @foreach (var model in Model)
+    {
+        var text = string.Format("{0} Period", (model.Status.Equals("Closed") ? "Open" : "Close"));
+
+        <tr>
+            <td>@Html.DisplayFor(m => model.StartDate)</td>
+            <td>@Html.DisplayFor(m => model.EndDate)</td>
+            <td>@Html.DisplayFor(m => model.Status)</td>
+            <td>@Html.ActionLink("Edit Voting Period", "EditPeriod","Voting", new { periodId = model.Id,groupId = Model.First().Meetings.First().GroupId },null)</td>
+            @if (model.Status.Equals("Closed") && model.EndDate < DateTime.UtcNow)
+            {
+                <td></td>
+            }
+            else
+            {
+                <td><button class="btn btn-primary changeStatus" id="@(model.Id)">@text</button> </td>
+            }
+        </tr>
+    }
+</table>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.changeStatus').click(function () {
+            $('#waitingModalTrigger').click();
+            var postData = {
+                periodId: $(this).attr('id'),
+                docs: $('#docs').text(),
+                groupId: window.location.search.split('=')[1]
+            };
+
+            $.ajax({
+                url: '@Url.Action("ChangeStatus","Voting")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function (returnData) {
+                    $('#VotingPeriodsList').html(returnData);
+                    $('#waitingModalTrigger').click();
+                }
+            });
+        });
+    });
+</script>

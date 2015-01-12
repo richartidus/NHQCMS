@@ -340,7 +340,6 @@ END
 DECLARE @TempConfigurationItem TABLE (Id int,Name nvarchar(100),Abbreviation nvarchar(10),active bit,CiOrder int,dormant bit,custodian int,groupId int)
 DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
 DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
-DECLARE @TempMovement TABLE (Id int,Name nvarchar(1),Active bit,[Order] int,vote bit)
 DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location nvarchar(max),hostId int,groupId int)
 DECLARE @TempDocument Table (Id int, configItemId int,DocTypeId int,MeetingId int,classificationid int,title nvarchar(max),Name nvarchar(400),revNumber int,statusid int,releasabilityId int,
 	subDate datetime,approvedDate datetime,DlcpNumber int,nationId int)
@@ -354,6 +353,10 @@ DECLARE @IgnoreList TABLE (Id int)
 DECLARE @badMeetings TABLE (id int)
 DECLARE @TempMovementHistory TABLE (SectionId int,MovementDate datetime,DocId int,RevisionId int,MeetingId int)
 DECLARE @CommentSheet TABLE (Id int)
+DECLARE @TempVotingPeriod TABLE (StartDate datetime, EndDate datetime,MeetingId int,docId int,periodId int,DLCPVotingPeriodID int)
+DECLARE @TempVotingHistory TABLE (DocVotingId int,nationId int, movementId int,voteDate datetime,archived bit)
+DECLARE @VotingHistoryLink TABLE (DLCPVotingPeriodID int,PeriodId int)
+DECLARE @MeetingId int
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
 SET @DefaultDate = '1901-01-01 00:00:00.000'
@@ -429,13 +432,10 @@ END
 ------ populate movement transfer table AND pass INTO the new DB----------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Movement])
 BEGIN
-	INSERT INTO @TempMovement
-	SELECT s.SectionID,s.Title,s.Active,s.SectionOrder,s.AllowVote
-	FROM [DLWGCMDB].[dbo].[Section] s
-
 	SET IDENTITY_INSERT [cms].[dbo].[Movement] ON;
-	INSERT INTO [cms].[dbo].[Movement] ("Id","Name","Active","MovementOrder","AllowVote")
-	SELECT * FROM @TempMovement
+	INSERT INTO [cms].[dbo].[Movement] ("Id","Name","MovementOrder","Archived","Active","AllowVote","AllowRevisions","VoteFrom")
+	VALUES (2,'B',1,0,1,1,1,1),(3,'C',2,0,1,1,1,1),(4,'D',3,0,1,1,1,1),(5,'E',4,0,1,1,1,1),(6,'F',6,0,1,1,0,0),
+		   (7,'G',8,0,1,0,0,0),(8,'H',5,0,1,1,1,0),(9,'I',7,0,1,0,0,0),(10,'U',0,0,1,0,0,0),(11,'W',9,0,1,1,0,0)
 	SET IDENTITY_INSERT [cms].[dbo].[Movement] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
@@ -452,7 +452,7 @@ BEGIN
 	AND m.EndDate IS NOT NULL
 	AND m.StartDate IS NOT NULL
 	AND M.HostNationID != 8
-	AND M.Active=1
+	AND m.Active=1
 
 	INSERT INTO @TempMeeting
 	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
@@ -460,7 +460,7 @@ BEGIN
 	WHERE m.HostNationID IS NULL
 	AND m.StartDate IS NOT NULL
 	AND m.StartDate IS NOT NULL
-	AND M.Active=1
+	AND m.Active=1
 
 	INSERT INTO @TempMeeting
 	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
@@ -2473,10 +2473,11 @@ BEGIN
 		ON od.DLCPID = olr.DLCPID
 		JOIN [cms].[dbo].RevisionHistory rh
 		ON olr.DLCPID = rh.OriginalDocumentId
-		where om.DLCPID IN (select id from [cms].[dbo].[DocumentFile])
+		where rh.ThisDocumentId IN (select id from [cms].[dbo].[DocumentFile])
 		AND om.MeetingID IN (select id from [cms].[dbo].[Meeting])
 		AND olr.RevisionNumber=@i
 		AND rh.Revision=@i
+		and om.Active=1
 		ORDER BY OM.DLCPMovementID
 
 		SET @i=@i+1
@@ -3099,6 +3100,80 @@ BEGIN
 	on mlm.DLCPID = cp.DocFileId
 END
 --------------------------------------------------------------------------------------------------------------------------
+-- migrate Voting Periods for meetings------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[VotingPeriod])
+BEGIN
+	SET @MeetingId = 7119
+	DECLARE @BeginDate datetime
+	DECLARE @EndDate datetime
+	DECLARE @MaxMeeting int
+	DECLARE @PeriodID int
+	SET @MaxMeeting = (SELECT TOP 1 MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting] ORDER BY MeetingID DESC)
+	SET	@PeriodID = 1
+	WHILE (@MeetingId < @MaxMeeting)
+	BEGIN
+		SET @BeginDate=(SELECT m.EndDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = (@MeetingId))
+		SET @EndDate=(SELECT m.StartDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = @MeetingId+1)
+
+		INSERT INTO @TempVotingPeriod ("StartDate","EndDate","MeetingId","docId","periodId","DLCPVotingPeriodID")
+		SELECT vp.StartDate, vp.EndDate, (@MeetingId+1),rh.ThisDocumentId,@PeriodID,vp.DLCPVotingPeriodID
+		FROM [DLWGCMDB].[dbo].[VotingPeriod] vp
+		JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
+		ON vp.DLCPRevisionID = r.DLCPRevisionID
+		join [cms].[dbo].[RevisionHistory] rh on (rh.Revision=r.RevisionNumber AND rh.OriginalDocumentId=r.DLCPID)
+		WHERE vp.StartDate >= @BeginDate
+		AND vp.EndDate <= @EndDate
+		AND vp.DLCPVotingPeriodID IN (SELECT ov.VotingPeriodID FROM [DLWGVoting].[dbo].[OnlineVoting] ov)
+		
+		IF EXISTS (SELECT * FROM @TempVotingPeriod)
+		BEGIN
+			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
+			ALTER TABLE [cms].[dbo].[VotingPeriod] NOCHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
+			INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active","Archived")
+			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId+1,0,0
+			ALTER TABLE [cms].[dbo].[VotingPeriod] CHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
+			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
+
+			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("DocumentId","VotingPeriodId","VotingStarted","VotingEnded","Archived")
+			SELECT tvp.docId,tvp.periodId,tvp.StartDate,tvp.EndDate,0
+			FROM @TempVotingPeriod tvp
+			WHERE tvp.docId IS NOT NULL
+
+			INSERT INTO @VotingHistoryLink ("DLCPVotingPeriodID","PeriodId")
+			SELECT tvp.DLCPVotingPeriodID,@PeriodID
+			FROM @TempVotingPeriod tvp
+		END
+		
+		SET @MeetingId = @MeetingId + 1 
+		SET @PeriodID = @PeriodID + 1
+		DELETE FROM @TempVotingPeriod
+	END
+
+	INSERT INTO @TempVotingHistory ("movementId","nationId","voteDate","DocVotingId","archived")
+	SELECT ov.SectionID, tnm.newNationId,ov.VoteTime, dl.Id,0
+	FROM [DLWGVoting].[dbo].[OnlineVoting] ov
+	JOIN @TempNationMatching tnm
+	ON ov.NationID = tnm.oldNationId
+	JOIN [DLWGCMDB].[dbo].[VotingPeriod] vp
+	ON ov.VotingPeriodID = vp.DLCPVotingPeriodID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
+	ON vp.DLCPRevisionID = r.DLCPRevisionID
+	JOIN @VotingHistoryLink vhl 
+	ON vhl.DLCPVotingPeriodID=ov.DLCPVotingID
+	jOIN [cms].[dbo].[RevisionHistory] rh ON r.DLCPID = RH.OriginalDocumentId
+	join [cms].[dbo].[DocumentVotingLink] dl
+	on rh.ThisDocumentId=dl.documentId
+	JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
+	WHERE rh.Revision=r.RevisionNumber  AND rh.OriginalDocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId
+
+	
+	INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
+	SELECT * FROM @TempVotingHistory
+	
+	UPDATE [cms].[dbo].[VotingPeriod] SET MeetingId=7126 WHERE MeetingId=7123
+
+END
+--------------------------------------------------------------------------------------------------------------------------
 -- migrate working papers and information papers -------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DocumentFile] WHERE DocTypeId=1)
 BEGIN
@@ -3153,4 +3228,10 @@ BEGIN
 	ALTER TABLE [cms].[dbo].[DocumentFile] CHECK CONSTRAINT [FK_dbo.DocumentFile_dbo.Classification_ClassificationId]
 
 END
+--------------------------------------------------------------------------------------------------------------------------
+--update doc file types---------------------------------------------------------------------------------------------------
+UPDATE [cms].[dbo].[DocumentFile] SET CurrentFileTypeId =2 WHERE Name LIKE '%.pdf'
+UPDATE [cms].[dbo].[DocumentFile] SET Name=CONCAT(Name,'x') WHERE Name LIKE '%.doc'
+UPDATE [cms].[dbo].[DocumentFile] SET CurrentFileTypeId =1 WHERE Name LIKE '%.docx'
+
 --------------------------------------------------------------------------------------------------------------------------

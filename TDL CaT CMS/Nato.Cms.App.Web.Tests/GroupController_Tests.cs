@@ -7,10 +7,12 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using System.Collections.Generic;
 using System.Web.Security;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.App.Web.Tests

@@ -1,3 +1,4 @@
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
@@ -28,17 +29,39 @@ namespace Nato.Cms.Data
         public IAccountRepository AccountRepository = default(IAccountRepository);
         public INotificationRepository NotificationRepository = default(INotificationRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
+        public IVotingPeriodRepository VotingRepository = default(IVotingPeriodRepository);
+        public IDocumentVotingLinkRepository DocumentVotingLinkRepository = default(IDocumentVotingLinkRepository);
         public IAccountRejectionRepository AccountRejectionRepository = default(IAccountRejectionRepository);
+        public IVotingHistoryRepository VotingHistoryRepository = default (IVotingHistoryRepository);
 
-        public RepositoryFacade(IGroupRepository grpRepo, IMeetingRepository meetRepo, IDocumentFileRepository docFileRepository,
-            IClassificationRepository classificationRepository, IDocumentNumberComponentOrderingRepository dncoRepo, IConfigurationItemRepository configRepo,
-            IDocumentTypeRepository docTypeRepository, IReleasabilityRepository releasabilityRepository, IUserRepository userRepository,
-            IChangeProposalRepository changeProposalRepository, IMovementHistoryRepository movementHistoryRepository, IMovementRepository movementRepository,
-            IRevisionHistoryRepository revisionHistoryRepository, ICommentSheetRepository commentSheetRepository, IParticipatingEntityRepository participatingEntityRepository,
-            INatoRankTitleRepository natoRankTitleRepository, ICommunityRepository communityRepository,
-            IConfigurationItemEditionRepository configurationItemEditionRepository, IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
-            IFileTypeRepository fileTypeRepository, IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
-            IAccountRepository accountRepository, INotificationRepository notificationRepository, IAccountRejectionRepository accountRejectionRepository)
+        public RepositoryFacade(
+            IGroupRepository grpRepo,
+            IMeetingRepository meetRepo,
+            IDocumentFileRepository docFileRepository,
+            IClassificationRepository classificationRepository,
+            IDocumentNumberComponentOrderingRepository dncoRepo,
+            IConfigurationItemRepository configRepo,
+            IDocumentTypeRepository docTypeRepository,
+            IReleasabilityRepository releasabilityRepository,
+            IUserRepository userRepository,
+            IChangeProposalRepository changeProposalRepository,
+            IMovementHistoryRepository movementHistoryRepository,
+            IMovementRepository movementRepository,
+            IRevisionHistoryRepository revisionHistoryRepository,
+            ICommentSheetRepository commentSheetRepository,
+            INatoRankTitleRepository natoRankTitleRepository,
+            ICommunityRepository communityRepository,
+            IConfigurationItemEditionRepository configurationItemEditionRepository,
+            IMultiLinkDocumentsRepository multiLinkDocumentsRepository,
+            IFileTypeRepository fileTypeRepository,
+            IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
+            IAccountRepository accountRepository,
+            INotificationRepository notificationRepository,
+            IVotingPeriodRepository votingRepository,
+            IDocumentVotingLinkRepository docVotingLinkRepository,
+            IAccountRejectionRepository accountRejectionRepository,
+            IVotingHistoryRepository votingHistoryRepository,
+            IParticipatingEntityRepository participatingEntityRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -63,7 +86,10 @@ namespace Nato.Cms.Data
             AccountRepository = accountRepository;
             NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
+            VotingRepository = votingRepository;
+            DocumentVotingLinkRepository = docVotingLinkRepository;
             AccountRejectionRepository = accountRejectionRepository;
+            VotingHistoryRepository = votingHistoryRepository;
         }
     }
 }

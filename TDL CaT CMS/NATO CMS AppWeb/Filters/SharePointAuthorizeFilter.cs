@@ -73,7 +73,8 @@ namespace Nato.Cms.App.Web.Filters
 
             if (userIsAuthenticated)
             {
-                m_logger.Debug(String.Format("User is authenticated as {0}.", Membership.GetUser().UserName ?? "Null Username"));
+                var currentUserName = filterContext.RequestContext.HttpContext.User.Identity.Name ?? "Null Username";
+                m_logger.Debug(String.Format("User is authenticated as {0}.", currentUserName));
             }
             else
             {

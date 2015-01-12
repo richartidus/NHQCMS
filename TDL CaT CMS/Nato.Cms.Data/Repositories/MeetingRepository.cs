@@ -1,9 +1,7 @@
 using Nato.Cms.Models.Domain;
-using System;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.Repositories
 {

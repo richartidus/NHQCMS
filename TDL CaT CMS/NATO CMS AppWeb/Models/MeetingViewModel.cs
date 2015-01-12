@@ -73,6 +73,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public SelectList AvailableHosts { get; set; }
 
-
+        public string GroupName { get; set; }
     }
 }
