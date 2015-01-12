@@ -72,6 +72,7 @@
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
+    <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="NatoBody.cs" />
     <Compile Include="ParticipatingEntity.cs" />
     <Compile Include="FileType.cs" />
@@ -100,6 +101,8 @@
     <Compile Include="User.cs" />
     <Compile Include="Notification.cs" />
     <Compile Include="Account.cs" />
+    <Compile Include="VotingHistory.cs" />
+    <Compile Include="VotingPeriod.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,0 +1,130 @@
+using System;
+using System.Net;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Routing;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data;
+using Nato.Cms.SharePoint;
+
+namespace Nato.Cms.App.Web.Tests
+{
+    [TestClass]
+    public class VotingControllerTests
+    {
+        private RepositoryFacade _dbContext;
+        private VotingController _controller;
+        private IMembershipService _membershipService;
+        private IProfileService _profileService;
+
+        private ControllerContext MockControllerContext()
+        {
+            var mockHttpContext = new Mock<HttpContextBase>();
+
+            var mockCookie = new Cookie()
+            {
+                Name = "FedAuth",
+                Value ="77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48U1A+MCMuZnxleHR8bWFkZGVyc29uajAxLDAjLmZ8ZXh0fG1hZGRlcnNvbmowMSwxMzA2MzYzMTAwNjc2NTAxODAsVHJ1ZSx0NW1RbytsUWRGcHl4RjRBUkRnME9RbWtKbFFEbXFpMnVycTZ5dGt5REp3QmJzL2lWaHRwQXVFSm1TcnR3T0w1YVBrczJ5c2svMDBHUDFldVFWRTVNVU05NHo0bUsyR3orN2ZrQjZRUW9YUkpJN09zdXpSaUs2dlBmVzlydTVGRFpuajRjSzUwN0pEbnkxajAxVHI5a0tBRy83MUVTY2hWdlNvOHVJQ3hkcmxmallERTJiTEJKWUZ0ZkZ0M3JoTlJQNno1dHdkT0t4aE9qNmc3b1NraGxPZm41Q2EyVlJwbXJrNWlJRzBySUZ2RWpEZFZpUFFBWUpNZEMwbDBoTWlBSkF0aUg5OFhqUHQ0Y3BPbTJPRStyWk10em1uZXE2cG1PeUV0d1dNVEY3UmFtaEdZWjB5RC83SFBvalR5cTBtUlBpTWl2SUw3YXRKVjU3ZHkzL1JNY0E9PSxodHRwczovL3Nwc3J2LWJuOjgzL192dGlfYmluL2F1dGhlbnRpY2F0aW9uLmFzbXg8L1NQPg==",
+				Domain = "spsrv-bn"
+            };
+
+            mockHttpContext.Setup(c => c.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(mockCookie);
+
+            ControllerContext controllerContext = new ControllerContext(mockHttpContext.Object, new RouteData(), new Mock<ControllerBase>().Object);
+
+            return controllerContext;
+        }
+
+        [TestInitialize]
+        public void InitializeObjects()
+        {
+            _dbContext = RepositoryFacadeMocker.MockFacade().Object;
+            _dbContext.GroupRepository = RepositoryFacadeMocker.MockGroupSetup().Object;
+            _dbContext.AccountRepository = RepositoryFacadeMocker.MockAccountSetup().Object;
+            _dbContext.UserRepository = RepositoryFacadeMocker.MockUserSetup().Object;
+            _dbContext.MeetingRepository = RepositoryFacadeMocker.MockMeetingSetup().Object;
+            _dbContext.VotingRepository = RepositoryFacadeMocker.MockVotingPeriodSetup().Object;
+            _membershipService = RepositoryFacadeMocker.MockMembershipService().Object;
+            _profileService = new Mock<IProfileService>().Object;
+
+            _controller = new VotingController(_dbContext,_membershipService,_profileService)
+            {
+                ControllerContext = MockControllerContext()
+            };
+        }
+
+        [TestMethod]
+        public void IndexTest()
+        {
+            var index = _controller.Index(1) as ViewResult;
+
+            Assert.IsNotNull(index);
+            Assert.AreEqual("Index",index.ViewName);
+        }
+
+        [TestMethod]
+        public void VotingPeriodsIndexTest()
+        {
+            var view = _controller.VotingPeriodsIndex(1) as ViewResult;
+
+            Assert.IsNotNull(view);
+            
+            Assert.AreEqual("VotingPeriodsIndex",view.ViewName);
+        }
+
+        [TestMethod]
+        public void VotingPeriodDocumentsIndexTest()
+        {
+            var view = _controller.VotingPeriodDocumentsIndex(1) as ViewResult;
+
+            Assert.IsNotNull(view);
+            Assert.AreEqual("VotingPeriodDocumentsIndex",view.ViewName);
+        }
+
+        [TestMethod]
+        public void VotingResultsTest()
+        {
+            var view = _controller.VotingResults(1) as ViewResult;
+
+            Assert.IsNotNull(view);
+            Assert.AreEqual("VotingResults",view.ViewName);
+        }
+
+        [TestMethod]
+        public void NewVotingPeriodGetTest()
+        {
+            var view = _controller.NewVotingPeriod(1) as ViewResult;
+
+            Assert.IsNotNull(view);
+            Assert.AreEqual("NewVotingPeriod",view.ViewName);
+        }
+
+        [TestMethod]
+        public void EditPeriodGetTest()
+        {
+            var view = _controller.EditPeriod(2,1) as ViewResult;
+            var endDate = DateTime.UtcNow.AddMonths(2);
+            Assert.IsNotNull(view);
+            Assert.AreEqual("EditPeriod",view.ViewName);
+
+            var model = new VotingPeriodViewModel
+            {
+                EndDate = endDate,
+                Id = 2,
+                MeetingId = 2,
+                StartDate = DateTime.UtcNow
+            };
+
+            view = _controller.EditPeriod(model) as ViewResult;
+
+            Assert.IsNotNull(view);
+            Assert.AreEqual("EditPeriod", view.ViewName);
+        }
+
+    }
+}

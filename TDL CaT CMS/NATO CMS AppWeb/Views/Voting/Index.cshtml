@@ -1,0 +1,24 @@
+@using Nato.Cms.Models.Domain
+@model Nato.Cms.App.Web.Models.VotingIndexViewModel
+
+@{
+    ViewBag.Title = string.Format("Voting Management Index for {0}", Model.GroupName);
+}
+
+<h3>@ViewBag.Title</h3>
+
+<div class="row-fluid">
+    <ul class="list-unstyled">
+        @if (Model.Role.Equals(Account.Roles.Manager))
+        {
+            <li>@Html.ActionLink("Voting Periods by Meeting", "VotingPeriodsIndex", new {groupId = Model.GroupId}, null)</li>
+            <li>@Html.ActionLink("Documents In Voting Periods by Meeting", "VotingPeriodDocumentsIndex", new {groupId = Model.GroupId}, null)</li>
+            <li>@Html.ActionLink("Add Documents To Voting Period", "SuggestedVotingItems", new {groupId = Model.GroupId}, null)</li>   
+        }
+        @if (Model.Role.Equals(Account.Roles.HeadOfDelegation))
+        {
+            <li>@Html.ActionLink("Active Voting Period Details", "ActiveVotingPeriodIndex", new {groupId = Model.GroupId}, null)</li>
+        }
+        <li>@Html.ActionLink("Voting Period Results","VotingResults",new {groupId=Model.GroupId})</li>
+    </ul>
+</div>

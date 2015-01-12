@@ -15,6 +15,8 @@
             <li>@Html.ActionLink("Meetings", "Index", "Meeting", new { id = Model.Id }, null)</li>
         }
         
+        <li>@Html.ActionLink("Voting Periods", "Index", "Voting", new { groupId = Model.Id }, null)</li>
+        
         <li>@Html.ActionLink("Existing Documents", "Index", "Documents", new { groupId = Model.Id }, null)</li>
         <li>@Html.ActionLink("Pending documents", "PendingDocuments", "Documents", new {groupId = Model.Id },null)</li>
     </ul>
