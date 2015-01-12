@@ -16,7 +16,7 @@ using User = Nato.Cms.Models.Domain.User;
 namespace Nato.Cms.App.Web.Users
 {
     /// <summary>
-    /// Exception thrown if a request is made that requiers a user to be logged in to ASP.NET membership.
+    /// Exception thrown if a request is made that requires a user to be logged in to ASP.NET membership.
     /// </summary>
     [Serializable]
     public class UserNotLoggedInException : Exception
@@ -666,6 +666,53 @@ namespace Nato.Cms.App.Web.Users
                 else
                 {
                     throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// The body the user is associated with.
+        /// </summary>
+        public ParticipatingEntity AssociatedBody
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.AssociatedBody;
+                }
+                else
+                {
+                    return null;
+                }
+            }
+            set
+            {
+                if (m_cmsUser != null)
+                {
+                    m_cmsUser.AssociatedBody = value;
+                }
+                else
+                {
+                    throw new NullReferenceException("Cannot set property; CMS user is required.");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets the users participating entity (null if no CMS user, associated body if they have one, nation otherwise).
+        /// </summary>
+        public ParticipatingEntity ParticipatingEntity
+        {
+            get
+            {
+                if (m_cmsUser != null)
+                {
+                    return m_cmsUser.GetParticipatingEntity();
+                }
+                else
+                {
+                    return null;
                 }
             }
         }
