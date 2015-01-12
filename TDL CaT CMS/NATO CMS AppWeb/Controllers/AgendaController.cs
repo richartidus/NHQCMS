@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             FormattedSectionHeaders = FormattedSectionHeaders
-                .OrderByDescending(x => x.Position)
+                .OrderBy(x => x.Position)
                 .ToList();
 
             return Json(FormattedSectionHeaders, JsonRequestBehavior.AllowGet);
@@ -172,7 +172,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             FormattedAgendaItems = FormattedAgendaItems
-                .OrderByDescending(x => x.Position)
+                .OrderBy(x => x.Position)
                 .ToList();
 
             return Json(FormattedAgendaItems, JsonRequestBehavior.AllowGet);
@@ -265,7 +265,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                _repositoryFacade.SectionHeaderRepository.Archive(Id);
+                _repositoryFacade.SectionHeaderRepository.Delete(Id);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -290,7 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                _repositoryFacade.AgendaItemRepository.Archive(Id);
+                _repositoryFacade.AgendaItemRepository.Delete(Id);
                 success = true;
             }
             catch (Exception ex)

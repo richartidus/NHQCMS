@@ -223,6 +223,7 @@
         // Displays the edit field for the section header (within the list group).
         function DisplayEditSectionElement() {
             $('#EditSection').empty();
+
             var sectionHeaderName = $("#dropDownHeader option:selected").text();
             var agendaPosition = $("#dropDownHeader option:selected").data('order');
             var oldRepeatingValue = $("#dropDownHeader option:selected").data('useInNextMeeting');
@@ -238,6 +239,9 @@
                 .replace('{{Old-Agenda-Position}}', agendaPosition)
                 .replace('{{Old-Repeating-Value}}', ischecked)
             $('#EditSection').append(html);
+
+            var defaultOption = $('<option selected="true" style="display:none;">Select Agenda Item...</option>')
+            $("#dropDownAgenda").append(defaultOption);
         }
 
         // Displays the add new section header (within the list group).
@@ -248,7 +252,10 @@
         };
 
         // A cool nifty way of getting Json from the controller to populate the dropdown list!
-        function GetListOfSectionHeaders() {
+        function GetListOfSectionHeaders(selectedVal) {
+
+            var theChosenOne = selectedVal;
+
             $.ajax({
                 type: "GET",
                 url: "@Url.Action("GetSectionHeaders", "Agenda")",
@@ -265,7 +272,11 @@
                         var option = $('<option />').val(value.Section_Header_Id).text(value.Section_Header_Name).data('order', value.Position).data('useInNextMeeting', value.Use_In_Next_Meeting);
                         $("#dropDownHeader").append(option);
                     })
+                    if (theChosenOne) {
+                        $("#dropDownHeader").val(theChosenOne);
+                    }
                 }
+
             })
             
         };
@@ -297,7 +308,11 @@
                     $("#SectionHeaderButtonSave").attr("disabled", false);
                     if (data.Success === true) {
                         $("#SectionHeaderButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
+
                         UpdateSectionHeaderDropDown();
+                        $("#Add_sectionTitle").empty();
+                        $("#Add_positionInAgenda").empty();
+                        $("#Add_useAgendaItemNextMeeting").prop('checked', false);
                         setTimeout(function () {
                             $("#SectionHeaderButtonSave")
                                 .removeClass("btn-success")
@@ -351,7 +366,8 @@
                     url: "@Url.Action("UpdateSectionHeader", "Agenda")",
                     data: query,
                     success: function (data) {
-                        UpdateSectionHeaderDropDown();                 // Update the dropdown list.
+                        console.log(query.Section_Header_Id);
+                        UpdateSectionHeaderDropDown(query.Section_Header_Id);                 // Update the dropdown list.
                         
                         $("#EditSectionTitleFormGroup").removeClass("has-error");
                         $("#sectionTitleErrorMessage").empty();
@@ -434,9 +450,9 @@
             });
         }
 
-        function UpdateSectionHeaderDropDown(){
+        function UpdateSectionHeaderDropDown(param){
             $("#dropDownHeader").empty(); // Clear out the old section headers.
-            GetListOfSectionHeaders();    // Update the list of Section Headers to include the new Section Header.
+            GetListOfSectionHeaders(param);    // Update the list of Section Headers to include the new Section Header.
         }
 
         /// End Saving new section header.

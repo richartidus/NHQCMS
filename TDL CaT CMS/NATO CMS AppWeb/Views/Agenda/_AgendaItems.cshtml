@@ -49,7 +49,7 @@
             <label for="agendaTitle" class="col-sm-2 control-label">Agenda Title:</label>
             <div class="col-sm-10">
                 <div id="agendaItemTitleErrorMessage"></div>
-                <input class="form-control" id="agendaTitle" value="{{Old-Agenda-Name}}" />
+                <input class="form-control" id="editAgendaTitle" value="{{Old-Agenda-Name}}" />
             </div>
         </div>
 
@@ -65,7 +65,7 @@
         <div class="form-group">
             <label for="useAgendaInNextMeeting" class="col-sm-2 control-label">Add to next Meeting?:</label>
             <div class="col-sm-10">
-                <input type="checkbox" id="useAgendaItemNextMeeting-AgendaItem" {{old-agenda-repeating-value}} />
+                <input type="checkbox" id="useAgendaItemNextMeeting-AgendaItem" {{Old-Agenda-Repeating-Value}} />
             </div>
         </div>
     </form>
@@ -153,7 +153,10 @@
         $('#EditAgendaArea').append(html);
     };
 
-    function GetListOfAgendas() {
+    function GetListOfAgendas(selectedVal) {
+
+        var theChosenOne = selectedVal;
+
         var postData = {
             Id: $('#dropDownHeader').val() // We take the id of the Section Header
         };
@@ -165,12 +168,13 @@
             data: postData,
             success: function (data) {
                 console.log(data);
-                var defaultOption = $('<option selected="true" style="display:none;">Select Agenda Item...</option>')
-                $("#dropDownAgenda").append(defaultOption);
                 $.each(data, function (key, value) {
-                    var option = $('<option />').val(value.Id).text(value.Name).data('order', value.Position).data('useInNextMeeting', value.Repeating);
+                    var option = $('<option />').val(value.Id).text(value.Name).data('order', value.Position).data('useInNextMeetingAgenda', value.Use_Next_Agenda);
                     $("#dropDownAgenda").append(option);
                 })
+                if (theChosenOne) {
+                    $("#dropDownAgenda").val(theChosenOne);
+                }
             }
         })
     };
@@ -236,7 +240,7 @@
         else{
             var query = {
                 AgendaItemId: $("#EditAgendaArea .btn").attr('id'),
-                Name: $("#agendaTitle").val(),
+                Name: $("#editAgendaTitle").val(),
                 Position: $("#agendaPosition").val(),
                 Use_Next_Agenda: $('#useAgendaItemNextMeeting-AgendaItem').is(':checked'),
                 SectionHeaderId: $("#EditSectionHeaderArea .btn").attr('id')
@@ -247,7 +251,7 @@
                 url: "@Url.Action("UpdateAgendaItems", "Agenda")",
                 data: query,
             success: function (data) {
-                GetListOfAgendas();                 // Update the dropdown list.
+                GetListOfAgendas(query.AgendaItemId);                 // Update the dropdown list.
                         
                 $("#EditAgendaItemTitleFormGroup").removeClass("has-error");
                 $("#agendaItemTitleErrorMessage").empty();
@@ -317,7 +321,7 @@
             GetListOfAgendas(); // Update the list to reflect that this has actually been removed.
 
             if (data.Success === true){
-                var title = $("#agendaTitle").val();
+                var title = $("#editAgendaTitle").val();
                 $("#ErrorMessage").show();
                 $("#ErrorMessage").html("<div class='alert alert-success' role='alert'> <strong>Removed:</strong> " + title + "</div>");
                 setTimeout(function () {
@@ -325,7 +329,7 @@
                 }, 5750);
             }
             else {
-                var title = $("#agendaTitle").val();
+                var title = $("#editAgendaTitle").val();
                 $("#ErrorMessage").show();
                 $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
                 setTimeout(function () {
@@ -334,7 +338,7 @@
             }
         },
         fail: function(data){
-            var title = $("#agendaTitle").val();
+            var title = $("#editAgendaTitle").val();
             $("#ErrorMessage").show();
             $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
             setTimeout(function () {
@@ -350,7 +354,8 @@
         $('#EditAgenda').empty();
         var agendaName = $("#dropDownAgenda option:selected").text();
         var agendaPosition = $("#dropDownAgenda option:selected").data('order');
-        var oldRepeatingValue = $("#dropDownAgenda option:selected").data('useInNextMeeting');
+        var oldRepeatingValue = $("#dropDownAgenda option:selected").data('useInNextMeetingAgenda');
+        console.log(oldRepeatingValue);
         var isChecked = "";
         if (oldRepeatingValue === true) {
             isChecked = "checked = 'checked'";

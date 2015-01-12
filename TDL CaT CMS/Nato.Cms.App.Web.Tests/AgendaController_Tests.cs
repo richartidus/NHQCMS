@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests
         /// Checks that we are returning a descending list of section headers based on their relative order.
         /// </summary>
         [TestMethod]
-        public void Getting_Section_Headers_Returned_In_Descending_Order()
+        public void Getting_Section_Headers_Returned_In_Asscending_Order()
         {
             var json = new JavaScriptSerializer();
             // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
@@ -95,7 +95,8 @@ namespace Nato.Cms.App.Web.Tests
                 new GetSectionHeadersViewModel{Position = 2, Section_Header_Name = ""}
             };
 
-            var expected = json.Serialize(testOutputData.OrderByDescending(x => x.Position).ToList());
+            // Ascending order.
+            var expected = json.Serialize(testOutputData.OrderBy(x => x.Position).ToList());
 
             var nonOrdered = json.Serialize(testOutputData);
 
@@ -109,6 +110,34 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.AreEqual(expected, result);
             Assert.AreNotEqual(nonOrdered, result); // Because this shouldn't be ordered - checks the test data is not in order.
+        }
+
+        /// <summary>
+        /// Checks that we are returning a descending list of section headers based on their relative order.
+        /// </summary>
+        [TestMethod]
+        public void Getting_Agenda_Item_Returned_In_Asscending_Order()
+        {
+            var json = new JavaScriptSerializer();
+            // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
+            var testInputData = new List<AgendaItem>
+            {
+                new AgendaItem{Position = 1, SectionHeaderId = 8, Name = "a"},
+                new AgendaItem{Position = 3, SectionHeaderId = 8, Name = "a"},
+                new AgendaItem{Position = 2, SectionHeaderId = 8, Name = "a"}
+            };
+
+            var expected = "[{\"Id\":0,\"Name\":\"a\",\"Position\":1,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":2,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":3,\"Use_Next_Agenda\":false}]";
+
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockContext.Setup(context => context.Get(false)).Returns(() => testInputData);
+
+            mockFacade.AgendaItemRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+            var result = json.Serialize(controller.GetAgendaItems(8).Data);
+
+            Assert.AreEqual(expected, result);
         }
 
         /// <summary>
