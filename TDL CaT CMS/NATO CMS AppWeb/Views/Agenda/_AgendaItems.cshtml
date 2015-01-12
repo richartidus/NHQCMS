@@ -92,6 +92,7 @@
         <div class="form-group">
             <label for="sectionTitle" class="col-sm-2 control-label">Agenda Title:</label>
             <div class="col-sm-10">
+                <span id="agendaTitle_Error"></span>
                 <input class="form-control" id="agendaTitle" placeholder="Enter Agenda Name Here">
             </div>
         </div>
@@ -124,7 +125,13 @@
         $('#AddAgenda').hide();  // Automatically hide the add new Agenda dropdown on the Agenda item panel.
 
         $('#AddAgenda').on("click", "#AgendaItemButtonSave", function () {
-            AddNewAgenda();
+            if ($("#agendaTitle").val()) {
+                AddNewAgenda();
+            }
+            else {
+                $("#agendaTitle").addClass("has-error");
+                $("#agendaTitle_Error").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
+            }
         });
 
         $('select[name="Agenda_Items"]').change(function () {

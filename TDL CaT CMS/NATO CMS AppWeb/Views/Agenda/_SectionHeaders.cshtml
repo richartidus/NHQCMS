@@ -124,8 +124,9 @@
         <div class="form-group">
             <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
             <div class="col-sm-10">
+                <span id="Add_sectionTitle_error"></span>
                 <input class="form-control" id="Add_sectionTitle" placeholder="Enter Heading Name Here">
-            </div>
+</div>
         </div>
 
         <div class="form-group">
@@ -197,7 +198,13 @@
             })
 
             $('#AddSectionHeader').on("click", "#SectionHeaderButtonSave", function () {
-                SaveNewSectionHeader();
+                if ($("#Add_sectionTitle").val()){
+                    SaveNewSectionHeader();
+                }
+                else {
+                    $("#Add_sectionTitle").addClass("has-error");
+                    $("#Add_sectionTitle_error").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
+                }
             });
 
             // When the Update button is clicked.
@@ -377,6 +384,7 @@
                         $("#sectionTitleErrorMessage").empty();
 
                         if (data.Success === true) {
+                            $("#UpdateSectionHeader").removeClass("btn-info")
                             $("#UpdateSectionHeader").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Updated!');
                             setTimeout(function () {
                                 $("#UpdateSectionHeader")
