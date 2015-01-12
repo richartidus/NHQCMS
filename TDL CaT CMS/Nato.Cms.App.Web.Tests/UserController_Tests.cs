@@ -5,10 +5,9 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
-using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -31,7 +30,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var controller = GetControllerWithMockRepos();
             var result = controller.Update(2) as ViewResult;
-
+            Assert.IsNotNull(result);
             Assert.AreEqual(UPDATE_VIEW_NAME, result.ViewName);
         }
 
@@ -47,6 +46,7 @@ namespace Nato.Cms.App.Web.Tests
             controller.ModelState.AddModelError("TestError", "TestError");
 
             var result = controller.Update(model) as ViewResult;
+            Assert.IsNotNull(result);
             Assert.AreEqual(result.ViewName, UPDATE_VIEW_NAME);
         }
 
@@ -61,6 +61,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = GetControllerWithMockRepos();
 
             var result = controller.Update(model) as ViewResult;
+            Assert.IsNotNull(result);
             Assert.AreEqual(result.ViewName, UPDATE_VIEW_NAME);
         }
 
@@ -93,6 +94,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = GetControllerWithMockRepos();
             var result = controller.Update(model) as RedirectToRouteResult;
 
+            Assert.IsNotNull(result);
             Assert.AreEqual("Details", result.RouteValues["action"]);
             Assert.AreEqual("User", result.RouteValues["controller"]);
             Assert.AreEqual(model.Id, result.RouteValues["id"]);

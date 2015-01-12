@@ -8,11 +8,10 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Common;
-using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -30,6 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade"></param>
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
+        /// <param name="logger"></param>
         public DocumentsController(RepositoryFacade repositoryFacade, MembershipService membershipService, ProfileService profileService, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
@@ -311,7 +311,6 @@ namespace Nato.Cms.App.Web.Controllers
             DocumentFile docFile = _repositoryFacade.DocFileRepository.Get(docId);
             ActionResult view = null;
             string result;
-            SharePointHelper sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
 
             switch (action)
             {
@@ -326,7 +325,7 @@ namespace Nato.Cms.App.Web.Controllers
                             docFile.Name, message,
                             _repositoryFacade.UserRepository.Get()
                             .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
-                            .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE]);
+                            .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE],m_logger);
 
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                             ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
