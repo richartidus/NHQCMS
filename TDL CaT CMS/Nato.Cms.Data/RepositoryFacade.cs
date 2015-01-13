@@ -1,3 +1,4 @@
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 
@@ -28,11 +29,13 @@ namespace Nato.Cms.Data
         public IAccountRepository AccountRepository = default(IAccountRepository);
         public INotificationRepository NotificationRepository = default(INotificationRepository);
         public IMultiDocumentsDocumentFileLinkRepository MultiDocumentsDocumentFileLinkRepository = default(IMultiDocumentsDocumentFileLinkRepository);
+        public IVotingPeriodRepository VotingRepository = default(IVotingPeriodRepository);
+        public IDocumentVotingLinkRepository DocumentVotingLinkRepository = default(IDocumentVotingLinkRepository);
         public IAccountRejectionRepository AccountRejectionRepository = default(IAccountRejectionRepository);
-        public ISectionHeaderRepository SectionHeaderRepository = default(ISectionHeaderRepository);
-        public IAgendaItemRepository AgendaItemRepository = default(IAgendaItemRepository);
+        public IVotingHistoryRepository VotingHistoryRepository = default (IVotingHistoryRepository);
 
-        public RepositoryFacade(IGroupRepository grpRepo,
+        public RepositoryFacade(
+            IGroupRepository grpRepo,
             IMeetingRepository meetRepo,
             IDocumentFileRepository docFileRepository,
             IClassificationRepository classificationRepository,
@@ -55,9 +58,11 @@ namespace Nato.Cms.Data
             IMultiDocumentsDocumentFileLinkRepository multiDocumentsDocumentFileLinkRepository,
             IAccountRepository accountRepository,
             INotificationRepository notificationRepository,
-            ISectionHeaderRepository sectionHeaderRepository,
+            IVotingPeriodRepository votingRepository,
+            IDocumentVotingLinkRepository docVotingLinkRepository,
             IAccountRejectionRepository accountRejectionRepository,
-            IAgendaItemRepository agendaItemRepository)
+            IVotingHistoryRepository votingHistoryRepository,
+            IParticipatingEntityRepository participatingEntityRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -82,9 +87,10 @@ namespace Nato.Cms.Data
             AccountRepository = accountRepository;
             NotificationRepository = notificationRepository;
             MultiDocumentsDocumentFileLinkRepository = multiDocumentsDocumentFileLinkRepository;
-            SectionHeaderRepository = sectionHeaderRepository;
+            VotingRepository = votingRepository;
+            DocumentVotingLinkRepository = docVotingLinkRepository;
             AccountRejectionRepository = accountRejectionRepository;
-            AgendaItemRepository = agendaItemRepository;
+            VotingHistoryRepository = votingHistoryRepository;
         }
     }
 }

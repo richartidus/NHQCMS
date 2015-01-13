@@ -2,6 +2,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.SharePoint;
 using System.Net;
 using System.Web.Mvc;
@@ -28,7 +29,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
                 Assert.Fail("SignOut was called!");
             });
 
-            var filter = new SharePointAuthorizeFilter();
+            var filter = new SharePointAuthorizeFilter(new Mock<ILogger>().Object);
             filter.OnAuthorization(mockContext.Object, mockFormsAuthenticationService.Object);
         }
 
@@ -48,7 +49,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
                 signoutCalled = true;
             });
 
-            var filter = new SharePointAuthorizeFilter();
+            var filter = new SharePointAuthorizeFilter(new Mock<ILogger>().Object);
             filter.OnAuthorization(mockContext.Object, mockFormsAuthenticationService.Object);
 
             Assert.IsTrue(signoutCalled);

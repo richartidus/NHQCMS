@@ -6,6 +6,7 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.Common;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 

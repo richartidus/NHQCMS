@@ -1,0 +1,52 @@
+using System;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Nato.Cms.Models.Domain
+{
+    public class VotingPeriod : DataStoreEntityBase<VotingPeriod, int>
+    {
+        [DisplayName("Period Start")]
+        public DateTime PeriodStart { get; private set; }
+        [DisplayName("Period End")]
+        public DateTime PeriodEnd { get; private set; }
+
+        public bool Active { get; private set; }
+
+        [ForeignKey("Meeting")]
+        public int MeetingId { get; private set; }
+
+        protected VotingPeriod() { }
+
+        public VotingPeriod(DateTime start, DateTime end, int meetingId, int id): base(id)
+        {
+            PeriodStart = start;
+            PeriodEnd = end;
+            MeetingId = meetingId;
+            Active = false;
+        }
+
+        public void CloseVotingPeriod()
+        {
+            PeriodEnd = DateTime.UtcNow;
+            Active = false;
+        }
+
+        public void ChangePeriodStart(DateTime newDate)
+        {
+            PeriodStart = newDate;
+        }
+
+        public void ChangePeriodEnd(DateTime newDate)
+        {
+            PeriodEnd = newDate;
+        }
+
+        public void ActivatePeriod()
+        {
+            Active = true;
+        }
+
+        public virtual Meeting Meeting { get; set; }
+    }
+}

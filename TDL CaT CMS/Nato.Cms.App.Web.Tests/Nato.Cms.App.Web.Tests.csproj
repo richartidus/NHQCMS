@@ -47,6 +47,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.Web.Extensions" />
@@ -92,6 +93,8 @@
     <Compile Include="ConfigurationItemEditionController_Tests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
+    <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
+    <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
     <Compile Include="Helpers\EnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -104,14 +107,21 @@
     <Compile Include="RepositoryFacadeMocker.cs" />
     <Compile Include="SystemUser_Tests.cs" />
     <Compile Include="AgendaController_Tests.cs" />
+    <Compile Include="Mocks\RepositoryFacadeMocker.cs" />
+    <Compile Include="SystemUser_Tests.cs" />
     <Compile Include="GroupController_Tests.cs" />
     <Compile Include="UserController_Tests.cs" />
+    <Compile Include="VotingControllerTests.cs" />
     <Compile Include="NatoBodyController_Tests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
       <Project>{3ae3988b-a593-473c-a248-174a3d4864c6}</Project>
       <Name>Nato.Cms.App.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
       <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
@@ -127,9 +137,12 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
       <ItemGroup>

@@ -1,8 +1,8 @@
 using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Models.Domain;

@@ -32,10 +32,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="EntityFramework">
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="EntityFramework.SqlServer">
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="System" />
@@ -248,9 +250,17 @@
     <Compile Include="Migrations\201411251113516_DataMigrationSeup.Designer.cs">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201411270936088_AddVotingFunctionality.cs" />
+    <Compile Include="Migrations\201411270936088_AddVotingFunctionality.Designer.cs">
+      <DependentUpon>201411270936088_AddVotingFunctionality.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201411251615594_AddAccountRejection.cs" />
     <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.cs" />
+    <Compile Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.Designer.cs">
+      <DependentUpon>201412031518145_AddVotingHistoryAndMovementRestrictions.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201411281730530_IntroduceNationHeirarchy.cs" />
     <Compile Include="Migrations\201411281730530_IntroduceNationHeirarchy.Designer.cs">
@@ -259,6 +269,14 @@
     <Compile Include="Migrations\201412031136012_AddNatoBody.cs" />
     <Compile Include="Migrations\201412031136012_AddNatoBody.Designer.cs">
       <DependentUpon>201412031136012_AddNatoBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.cs" />
+    <Compile Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.Designer.cs">
+      <DependentUpon>201501081458181_AddErrorReferenceToLogEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs" />
+    <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.Designer.cs">
+      <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -321,6 +339,15 @@
     <Compile Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.Designer.cs">
       <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412161623014_AddVoteFromParameterToMovement.cs" />
+    <Compile Include="Migrations\201412161623014_AddVoteFromParameterToMovement.Designer.cs">
+      <DependentUpon>201412161623014_AddVoteFromParameterToMovement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501061301431_AddLogEntry.cs" />
+    <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
+      <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
     <Compile Include="ModelMapping\AgendaItemMap.cs" />
@@ -335,6 +362,7 @@
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentFileMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
+    <Compile Include="ModelMapping\DocumentVotingLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
@@ -357,6 +385,8 @@
     <Compile Include="ModelMapping\ConfigurationItemMap.cs" />
     <Compile Include="ModelMapping\GroupMapping.cs" />
     <Compile Include="ModelMapping\NationMap.cs" />
+    <Compile Include="ModelMapping\VotingHistoyMap.cs" />
+    <Compile Include="ModelMapping\VotingPeriodMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\ChangeProposalRepository.cs" />
@@ -366,6 +396,12 @@
     <Compile Include="Repositories\DocumentFileRepository.cs" />
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
+    <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Repositories\FileTypeRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IChangeProposalRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\ICommentSheetRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\ICommunityRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
     <Compile Include="Repositories\IAgendaItemRepository.cs" />
     <Compile Include="Repositories\IChangeProposalRepository.cs" />
@@ -373,22 +409,28 @@
     <Compile Include="Repositories\ICommunityRepository.cs" />
     <Compile Include="Repositories\GroupRepository.cs" />
     <Compile Include="Repositories\ClassificationRepository.cs" />
-    <Compile Include="Repositories\IClassificationRepository.cs" />
-    <Compile Include="Repositories\IConfigurationItemEditionRepository.cs" />
-    <Compile Include="Repositories\IConfigurationItemRepository.cs" />
-    <Compile Include="Repositories\IDocumentFileRepository.cs" />
-    <Compile Include="Repositories\IDocumentNumberComponentOrderingRepository.cs" />
-    <Compile Include="Repositories\IDocumentTypeRepository.cs" />
-    <Compile Include="Repositories\IFileTypeRepository.cs" />
-    <Compile Include="Repositories\IGroupRepository.cs" />
-    <Compile Include="Repositories\IMeetingRepository.cs" />
-    <Compile Include="Repositories\IMovementHistoryRepository.cs" />
-    <Compile Include="Repositories\IAccountRejectionRepository.cs" />
-    <Compile Include="Repositories\IMovementRepository.cs" />
-    <Compile Include="Repositories\IMultiDocumentsDocumentFileLinkRepository.cs" />
-    <Compile Include="Repositories\IMultiLinkDocumentsRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IClassificationRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IConfigurationItemEditionRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IConfigurationItemRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IDocumentFileRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IDocumentNumberComponentOrderingRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IDocumentTypeRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IFileTypeRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IGroupRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IMeetingRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IMovementHistoryRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IAccountRejectionRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IMovementRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IMultiDocumentsDocumentFileLinkRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IMultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
     <Compile Include="Repositories\IParticipatingEntityRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IRevisionHistoryRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IAccountRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\INotificationRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IUserRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\INatoRankTitleRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IReleasabilityRepository.cs" />
     <Compile Include="Repositories\IRevisionHistoryRepository.cs" />
     <Compile Include="Repositories\IAccountRepository.cs" />
     <Compile Include="Repositories\INotificationRepository.cs" />
@@ -402,6 +444,8 @@
     <Compile Include="Repositories\MultiDocumentsDocumentFileLinkRepository.cs" />
     <Compile Include="Repositories\MultiLinkDocumentsRepository.cs" />
     <Compile Include="Repositories\ParticipatingEntityRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IVotingHistoryRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IVotingPeriodRepository.cs" />
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
@@ -410,6 +454,8 @@
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
+    <Compile Include="Repositories\VotingHistoryRepository.cs" />
+    <Compile Include="Repositories\VotingPeriodRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -417,6 +463,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
@@ -567,6 +617,9 @@
     <EmbeddedResource Include="Migrations\201411251113516_DataMigrationSeup.resx">
       <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411270936088_AddVotingFunctionality.resx">
+      <DependentUpon>201411270936088_AddVotingFunctionality.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201411251615594_AddAccountRejection.resx">
       <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
     </EmbeddedResource>
@@ -582,11 +635,14 @@
     <EmbeddedResource Include="Migrations\201412031136012_AddNatoBody.resx">
       <DependentUpon>201412031136012_AddNatoBody.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201412020946545_CreateAuthorProperty.resx">
-      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
       <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.resx">
+      <DependentUpon>201412031518145_AddVotingHistoryAndMovementRestrictions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412020946545_CreateAuthorProperty.resx">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.resx">
       <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
@@ -606,6 +662,17 @@
     <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412161623014_AddVoteFromParameterToMovement.resx">
+      <DependentUpon>201412161623014_AddVoteFromParameterToMovement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501061301431_AddLogEntry.resx">
+      <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.resx">
+      <DependentUpon>201501081458181_AddErrorReferenceToLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.resx">
+      <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
     <EmbeddedResource Include="Migrations\201501051431518_Agenda.resx">
       <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
     </EmbeddedResource>

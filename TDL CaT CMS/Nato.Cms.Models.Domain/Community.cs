@@ -57,5 +57,10 @@ namespace Nato.Cms.Models.Domain
         {
             Name = name;
         }
+
+        public bool CanVote()
+        {
+            return Id == 1;
+        }
     }
 }

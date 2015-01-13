@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Ninject;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Helpers;

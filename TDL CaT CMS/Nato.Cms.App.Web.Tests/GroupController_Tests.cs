@@ -7,10 +7,13 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using System.Collections.Generic;
 using System.Web.Security;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -134,7 +137,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
             mockRepository.Object.AccountRepository = mockAccountRepo.Object;
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
+            var mockLogger = new Mock<ILogger>();
+
+            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockLogger.Object);
 
             var viewModel = new RequestAccountViewModel
             {
@@ -164,7 +169,9 @@ namespace Nato.Cms.App.Web.Tests
             var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
             mockRepository.Object.AccountRepository = mockAccountRepo.Object;
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
+            var mockLogger = new Mock<ILogger>();
+
+            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockLogger.Object);
 
             var viewModel = new RequestAccountViewModel
             {
@@ -232,7 +239,9 @@ namespace Nato.Cms.App.Web.Tests
             mockRepository.Object.GroupRepository = GetGroupRepoWithNoGroup().Object;
             mockRepository.Object.UserRepository = GetMockUserRepoWithUser().Object;
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
+            var mockLogger = new Mock<ILogger>();
+
+            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockLogger.Object);
             return controller;
         }
 
@@ -262,7 +271,9 @@ namespace Nato.Cms.App.Web.Tests
             mockRepository.Object.GroupRepository = GetMockGroupRepoWithGroup(true).Object;
             mockRepository.Object.UserRepository = GetMockUserRepoWithUser().Object;
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
+            var mockLogger = new Mock<ILogger>();
+
+            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockLogger.Object);
             return controller;
         }
 
@@ -279,7 +290,9 @@ namespace Nato.Cms.App.Web.Tests
             mockRepository.Object.GroupRepository = GetMockGroupRepoWithGroup(false).Object;
             mockRepository.Object.UserRepository = GetMockUserRepoWithUser().Object;
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object);
+            var mockLogger = new Mock<ILogger>();
+
+            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockLogger.Object);
             return controller;
         }
 
