@@ -1,6 +1,7 @@
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -58,6 +59,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new AccountRejectionMap());
             modelBuilder.Configurations.Add(new LogEntryMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
+            modelBuilder.Configurations.Add(new FileBaseMap());
+            modelBuilder.Configurations.Add(new FileRevisionMap());
         }
 
         /// <summary>

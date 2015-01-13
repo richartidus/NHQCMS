@@ -40,14 +40,33 @@ namespace Nato.Cms.Data.Migrations
                     {
                         Id = c.Int(nullable: false, identity: true),
                         DocTypeId = c.Int(nullable: false),
-                        NationId = c.Int(nullable: false),
+                        OriginatorId = c.Int(nullable: false),
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.DocumentType", t => t.DocTypeId, cascadeDelete: true)
-                .ForeignKey("dbo.ParticipatingEntity", t => t.Id)
+                .ForeignKey("dbo.ParticipatingEntity", t => t.OriginatorId, cascadeDelete: true)
                 .Index(t => t.DocTypeId)
-                .Index(t => t.NationId);
+                .Index(t => t.OriginatorId);
+            
+            CreateTable(
+                "dbo.FileBase",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Name = c.String(nullable: false),
+                        UploadedDate = c.DateTime(nullable: false),
+                        AcceptedDate = c.DateTime(nullable: false),
+                        Status = c.Byte(nullable: false),
+                        CurrentFileTypeId = c.Int(nullable: false),
+                        AuthorId = c.Int(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.User", t => t.AuthorId, cascadeDelete: true)
+                .ForeignKey("dbo.FileTypes", t => t.CurrentFileTypeId, cascadeDelete: true)
+                .Index(t => t.CurrentFileTypeId)
+                .Index(t => t.AuthorId);
             
             CreateTable(
                 "dbo.ChangeProposal",
@@ -73,6 +92,30 @@ namespace Nato.Cms.Data.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.ChangeProposal", t => t.Id)
                 .Index(t => t.Id);
+            
+            CreateTable(
+                "dbo.FileRevision",
+                c => new
+                    {
+                        Id = c.Int(nullable: false),
+                        Title = c.String(nullable: false),
+                        ClassificationId = c.Int(nullable: false),
+                        ReleasabilityId = c.Int(nullable: false),
+                        RevisionNumber = c.Int(nullable: false),
+                        MeetingId = c.Int(nullable: false),
+                        DocumentId = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.FileBase", t => t.Id)
+                .ForeignKey("dbo.Classification", t => t.ClassificationId, cascadeDelete: true)
+                .ForeignKey("dbo.Releasability", t => t.ReleasabilityId, cascadeDelete: true)
+                .ForeignKey("dbo.Meeting", t => t.MeetingId, cascadeDelete: true)
+                .ForeignKey("dbo.Document", t => t.DocumentId, cascadeDelete: true)
+                .Index(t => t.Id)
+                .Index(t => t.ClassificationId)
+                .Index(t => t.ReleasabilityId)
+                .Index(t => t.MeetingId)
+                .Index(t => t.DocumentId);
             
             AddColumn("dbo.CommentSheet", "CommentSheetNumber", c => c.Int(nullable: false));
             AlterColumn("dbo.CommentSheet", "Id", c => c.Int(nullable: false));
@@ -108,8 +151,10 @@ namespace Nato.Cms.Data.Migrations
             DropPrimaryKey("dbo.CommentSheet");
             AlterColumn("dbo.CommentSheet", "Id", c => c.Int(nullable: false, identity: true));
             DropColumn("dbo.CommentSheet", "CommentSheetNumber");
+            DropTable("dbo.FileRevision");
             DropTable("dbo.MultiLinkDocuments");
             DropTable("dbo.ChangeProposal");
+            DropTable("dbo.FileBase");
             DropTable("dbo.Document");
             
 

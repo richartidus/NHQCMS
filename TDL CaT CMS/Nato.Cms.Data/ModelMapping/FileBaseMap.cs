@@ -11,8 +11,7 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("FileBase");
             HasKey(f => f.Id);
-            Property(f => f.Name).IsRequired()
-                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_fileName") {IsUnique = true}));
+            Property(f => f.Name).IsRequired();
             Property(f => f.UploadedDate).IsRequired();
             Property(f => f.AcceptedDate).IsRequired();
             Property(f => f.AuthorId).IsRequired();
