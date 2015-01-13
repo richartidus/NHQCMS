@@ -404,7 +404,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\ICommunityRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
-    <Compile Include="Repositories\IAgendaItemRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IAgendaItemRepository.cs" />
     <Compile Include="Repositories\GroupRepository.cs" />
     <Compile Include="Repositories\ClassificationRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IClassificationRepository.cs" />
@@ -426,7 +426,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IUserRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReleasabilityRepository.cs" />
-    <Compile Include="Repositories\ISectionHeaderRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\ISectionHeaderRepository.cs" />
     <Compile Include="Repositories\MeetingRepository.cs" />
     <Compile Include="Repositories\MovementHistoryRepository.cs" />
     <Compile Include="Repositories\MovementRepository.cs" />
