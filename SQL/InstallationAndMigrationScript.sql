@@ -106,7 +106,7 @@ BEGIN
 	--(305, N'Tiger Team TOR', N'N/A', 4, 0),
 	(306, N'NPMA-NPAG Support Staff', N'NPS', 4, 0),
 	(307, N'CaP/1 CIS Support Staff', N'CIS', 4, 0),
-	(308, N'Data Link Support Support Staff', N'DLS', 4, 0),
+	(308, N'Data Link Support Staff', N'DLS', 4, 0),
 	--(309, N'ITS Support Staff', N'ITS', 4, 0),
 	(310, N'NMS Support Staff', N'NMS', 4, 0),
 	(311, N'XML Support Staff ', N'XMS', 4, 0),

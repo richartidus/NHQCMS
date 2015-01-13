@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the Nation
         /// </summary>
         [Required]
-        [RegularExpression(ParticipatingEntity.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Nation name can only contain characters from the Latin alphabet and spaces")]
+        [RegularExpression(NatoBody.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Nation name can only contain characters from the Latin alphabet and spaces")]
         public string Name { get; set; }
 
         /// <summary>
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [StringLength(Nation.ABBREVIATION_LENGTH,ErrorMessage="Invalid Abbreviation length",MinimumLength=Nation.ABBREVIATION_LENGTH)]
-        [RegularExpression(ParticipatingEntity.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Abbreviation can only contain upper characters from the Latin alphabet")]
+        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage="Abbreviation can only contain upper characters from the Latin alphabet")]
         public string Abbreviation { get; set; }
 
         /// <summary>
@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DisplayName("Short Abbreviation")]
         [StringLength(Nation.SHORT_ABBREVIATION_LENGTH,ErrorMessage="Invalid short abbreviation length",MinimumLength=Nation.SHORT_ABBREVIATION_LENGTH)]
-        [RegularExpression(ParticipatingEntity.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Short abbreviation can only contain upper characters from the Latin alphabet")]       
+        [RegularExpression(Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Short abbreviation can only contain upper characters from the Latin alphabet")]       
         public string ShortAbbreviation { get; set; }
 
         /// <summary>
