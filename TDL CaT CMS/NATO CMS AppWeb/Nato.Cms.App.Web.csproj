@@ -155,9 +155,7 @@
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
-    <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
-    <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute.cs" />
     <Compile Include="Helpers\AccountHelper.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
@@ -185,7 +183,6 @@
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
-    <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
     <Compile Include="Models\VoteResultsViewModel.cs" />
     <Compile Include="Models\VotingIndexViewModel.cs" />
@@ -196,7 +193,6 @@
     <Compile Include="Ninject\DocumentVotingLinkRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingHistoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingPeriodRepositoryDependancyResolver.cs" />
-    <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\NatoBodyViewModel.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
@@ -221,7 +217,6 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\CommunityController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
-    <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Controllers\MultiLinkDocumentSelectionController.cs" />
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />

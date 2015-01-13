@@ -42,6 +42,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockAccountRejection = new Mock<IAccountRejectionRepository>();
             var mockVotingHistory = new Mock<IVotingHistoryRepository>();
             var mockAgendaItems = new Mock<IAgendaItemRepository>();
+            var mockSectionHeader = new Mock<ISectionHeaderRepository>();
+
             return new Mock<RepositoryFacade>(
                 mockGroup.Object,
                 mockMeeting.Object,
@@ -69,22 +71,27 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockDocVotingLink.Object,
                 mockAccountRejection.Object,
                 mockVotingHistory.Object,
-                mockParticipatingEntity.Object);
+                mockParticipatingEntity.Object,
+                mockSectionHeader.Object,
+                mockAgendaItems.Object);
+
         }
-            return new Mock<RepositoryFacade>(mockGroup.Object, mockMeeting.Object, mockDocFile.Object,
-            Group sampleGroup = new Group(1,"TDL CaT")
+
+        public static Mock<IGroupRepository> MockGroupSetup()
+        {
+            Group sampleGroup = new Group(1, "TDL CaT")
             {
                 DocumentPrefix = "TDL",
                 GroupType = GroupType.CATLevel
             };
-                mockClassification.Object, mockDnco.Object, mockConfig.Object,
+
             var groupRepo = new Mock<IGroupRepository>();
-            
+
             groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
-                mockDocType.Object, mockRelease.Object, mockUser.Object,
+
             return groupRepo;
         }
-                mockChangeProp.Object, mockMovementHist.Object, mockMovement.Object,
+
         public static Mock<IAccountRepository> MockAccountSetup()
         {
             var accRepo = new Mock<IAccountRepository>();
@@ -97,33 +104,32 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 ApprovedByManager = true,
                 Status = Account.AccountStatus.Activated
             };
-                mockRevisionHist.Object, mockComment.Object, mockParticipatingEntity.Object,
-                mockChangeProp.Object,
-                mockMovementHist.Object,
-                mockMovement.Object,
-                mockRevisionHist.Object,
-                mockComment.Object,
-                mockParticipatingEntity.Object,
-                mockNato.Object, 
-                mockNato.Object, mockCommunity.Object,
+
+            accRepo.Setup(a => a.Get(1)).Returns(account);
+            accRepo.Setup(a => a.Get(false)).Returns(new List<Account> { account });
+
             return accRepo;
+
         }
-                mockConfigItemEdition.Object, mockMultiLinkDocs.Object,
+
+        public static Mock<IParticipatingEntityRepository> MockNationSetup()
+        {
             Nation nation = new Nation("United Kingdom", 1)
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-                mockFileTypeRepository.Object, mockMultiDocDocFileLink.Object,            
+
             var nationRepo = new Mock<IParticipatingEntityRepository>();
-                mockAccount.Object, mockNotification.Object, mockAccountRejection.Object);
-                mockSectionHeader.Object,
-                mockAgendaItems.Object);
+
+            nationRepo.Setup(n => n.Get<Nation>(nation.Id)).Returns(nation);
+
+            return nationRepo;
         }
 
         public static Mock<INatoRankTitleRepository> MockRankTitleSetup()
         {
-            NatoRankTitle rankTitle=new NatoRankTitle("Mr",1)
+            NatoRankTitle rankTitle = new NatoRankTitle("Mr", 1)
             {
                 RankOrTitle = NatoRankTitle.RankTitle.Title
             };
@@ -164,7 +170,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
 
             userRepo.Setup(u => u.Get(user.Id)).Returns(user);
 
-            userRepo.Setup(u => u.Get(false)).Returns(new List<User> {user});
+            userRepo.Setup(u => u.Get(false)).Returns(new List<User> { user });
 
             return userRepo;
         }
@@ -206,7 +212,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
 
             var mockMeeting = new Mock<IMeetingRepository>();
 
-            mockMeeting.Setup(m=>m.Get(false)).Returns(meetings);
+            mockMeeting.Setup(m => m.Get(false)).Returns(meetings);
             mockMeeting.Setup(m => m.Get(1)).Returns(meetings[1]);
             mockMeeting.Setup(m => m.Get(2)).Returns(meetings[2]);
             mockMeeting.Setup(r => r.Get(group)).Returns(meetings);
@@ -254,7 +260,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 "MaddersonJ01"
             };
 
-            var mockMembershipUser = new Mock<MembershipUser>{DefaultValue = DefaultValue.Mock};
+            var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
             mockMembershipUser.Setup(u => u.ProviderUserKey).Returns("46842bbb-8e6a-4ffd-92fc-618d2c1678f7");
 
             var mockMembershipService = new Mock<IMembershipService>();
