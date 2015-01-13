@@ -7,7 +7,7 @@ namespace Nato.Cms.Data.ModelMapping
     {
         public DocumentMap()
         {
-            ToTable("DocumentFile");
+            ToTable("Document");
             HasKey(d => d.Id);
             Property(d => d.DocTypeId).IsRequired();
             Property(d => d.NationId).IsRequired();
