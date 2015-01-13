@@ -1,0 +1,304 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    public class AgendaController : Controller
+    {
+        /// <summary>
+        /// Repository this controller will use.
+        /// </summary>
+        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+
+        /// <summary>
+        /// Constructor.
+        /// </summary>
+        /// <param name="repositoryFacade"></param>
+        public AgendaController(RepositoryFacade repositoryFacade)
+        {
+            _repositoryFacade = repositoryFacade;
+        }
+
+        //
+        // GET: /Agenda/
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        /// <summary>
+        /// Given a Meeting Id, we return the matching Agenda for the Meeting.
+        /// </summary>
+        /// <returns>View with Manage Agenda options.</returns>
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
+        public ActionResult Manage(int id)
+        {
+            var meetingForGroup = _repositoryFacade.MeetingRepository.Get(id);
+
+            var viewModel = new AgendaViewModel
+            {
+               Section_Header_Meeting_Number = meetingForGroup.Number,
+               Section_Header_Meeting_Id = meetingForGroup.Id
+            };
+
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// We must order by the Section_Order. We populate the "add section header" dropdown list using this method.
+        /// </summary>
+        /// <returns>SectionHeaderItems in Json format.</returns>
+        [HttpGet]
+        public JsonResult GetSectionHeaders(int meetingId)
+        {
+            var sectionHeaders = _repositoryFacade.SectionHeaderRepository.Get()
+                .Where(headers => headers.MeetingId == meetingId);
+            var FormattedSectionHeaders = new List<GetSectionHeadersViewModel>();
+
+            foreach (var item in sectionHeaders)
+            {
+                FormattedSectionHeaders.Add(new GetSectionHeadersViewModel 
+                { 
+                    Section_Header_Id   = item.Id,
+                    Section_Header_Name = item.Name,
+                    Position            = item.Position,
+                    Use_In_Next_Meeting = item.Use_Next_Agenda
+                });
+            }
+
+            FormattedSectionHeaders = FormattedSectionHeaders
+                .OrderBy(x => x.Position)
+                .ToList();
+
+            return Json(FormattedSectionHeaders, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// When we want to save a new Section Header in the database, we pass the Section Header object 
+        /// into this method call.
+        /// </summary>
+        /// <param name="newSectionHeader">The new Section Header we want to save in the database.</param>
+        /// <returns>
+        /// In a Json representation:
+        /// Success = true if the new Section Header was saved without incident in the database (else false).
+        /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
+        /// </returns>
+        [HttpPost]
+        public JsonResult SaveSectionHeader(AgendaViewModel saveSectionHeader)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+            var newSectionHeader = default(SectionHeader);
+
+            try
+            {
+                newSectionHeader = new SectionHeader()
+                {
+                    Name = saveSectionHeader.Section_Header_Name,
+                    Position = saveSectionHeader.Section_Header_Position,
+                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
+                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
+                };
+
+                _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
+                success = true; // We were able to save, thus we were successful.
+            }
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
+            {
+                success = false;
+                exception = ex.Message;       // Add the error message to the json result.
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public JsonResult UpdateSectionHeader(AgendaViewModel saveSectionHeader)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+            var newSectionHeader = default(SectionHeader);
+
+            try
+            {
+                newSectionHeader = new SectionHeader(saveSectionHeader.Section_Header_Id)
+                {
+                    Name = saveSectionHeader.Section_Header_Name,
+                    Position = saveSectionHeader.Section_Header_Position,
+                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
+                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
+                };
+
+                _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
+                success = true; // We were able to save, thus we were successful.
+            }
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
+            {
+                success = false;
+                exception = ex.Message;       // Add the error message to the json result.
+            }
+
+            return Json(new { Success = success, Exception = exception, Selected = saveSectionHeader.Section_Header_Id }, JsonRequestBehavior.AllowGet);
+        }
+
+
+        /// <summary>
+        /// Based on the Section Header Id, we return the pertaining Agenda Items.
+        /// </summary>
+        /// <param name="Id"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult GetAgendaItems(Int32 Id)
+        {
+            var agendaItems = _repositoryFacade.AgendaItemRepository.Get()
+                .Where(agendas => agendas.SectionHeaderId == Id);
+            var FormattedAgendaItems = new List<GetAgendaItemsViewModel>();
+
+            foreach (var item in agendaItems)
+            {
+                FormattedAgendaItems.Add(new GetAgendaItemsViewModel
+                {
+                    Id = item.Id,
+                    Name = item.Name,
+                    Position = item.Position,
+                    Use_Next_Agenda = item.Use_Next_Agenda
+                });
+            }
+
+            FormattedAgendaItems = FormattedAgendaItems
+                .OrderBy(x => x.Position)
+                .ToList();
+
+            return Json(FormattedAgendaItems, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// When we want to save a new Agenda Item within the database, we pass the correct values in the Agenda Item
+        /// object and then attempt to save it within the database.
+        /// </summary>
+        /// <param name="agendaItem">The new Agenda Item that we want to save in the database.</param>
+        /// <returns>
+        /// In a Json representation:
+        /// Success = true if the new Agenda Item was saved without incident in the database (else false).
+        /// Excepton = null if Success = true. Else, the exception message and validation message.
+        /// </returns>
+        [HttpPost]
+        public JsonResult SaveAgendaItem(AgendaItemSaveViewModel newAgendaItem)
+        {
+            var success   = default(Boolean);
+            var exception = default(String);
+
+            var agendaItem = new AgendaItem
+            {
+                SectionHeaderId = newAgendaItem.SectionHeaderId,
+                Name            = newAgendaItem.Name,
+                Position        = newAgendaItem.Position,
+                Use_Next_Agenda = newAgendaItem.Use_Next_Agenda
+            };
+
+            try
+            {
+                _repositoryFacade.AgendaItemRepository.Save(agendaItem);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                exception = ex.Message; // We don't need to set success to false as this is defaulted to false.
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Allows for an existing Agenda Item to be updated.
+        /// </summary>
+        /// <param name="updatedAgendaItem">The values passed in from the view.</param>
+        /// <returns>A Json object representation with information on the success of the update operation.</returns>
+        [HttpPost]
+        public JsonResult UpdateAgendaItems(AgendaItemSaveViewModel updatedAgendaItem)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+            var newSectionHeader = default(AgendaItem);
+
+            try
+            {
+                newSectionHeader = new AgendaItem(updatedAgendaItem.AgendaItemId)
+                {
+                    Name = updatedAgendaItem.Name,
+                    Position = updatedAgendaItem.Position,
+                    Use_Next_Agenda = updatedAgendaItem.Use_Next_Agenda,
+                    SectionHeaderId = updatedAgendaItem.SectionHeaderId
+                };
+
+                _repositoryFacade.AgendaItemRepository.Save(newSectionHeader);
+                success = true; // We were able to save, thus we were successful.
+            }
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
+            {
+                success = false;
+                exception = ex.Message;       // Add the error message to the json result.
+            }
+
+            return Json(new { Success = success, Exception = exception, Selected = updatedAgendaItem.AgendaItemId }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Calling this method with a Section Header Id will cause that Section
+        /// Header to be deleted by means of setting the Archive to true.
+        /// This affects the GET method which means that the item is actually soft deleted
+        /// i.e still exists in the database but is ignored by the GET method.
+        /// </summary>
+        /// <param name="Id">The Id of the Section Header that you want to delete.</param>
+        /// <returns>A json result containing whether the action was successful or not.</returns>
+        [HttpPost]
+        public JsonResult DeleteSectionHeader(Int32 Id)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+
+            try
+            {
+                _repositoryFacade.SectionHeaderRepository.Delete(Id);
+                success = true; // We were able to save, thus we were successful.
+            }
+            catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
+            {
+                success = false;
+                exception = ex.Message;       // Add the error message to the json result.
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Calling this method with an Agenda Id will cause that Agenda to be deleted.
+        /// </summary>
+        /// <param name="Id">The Id of the Agenda that we want to delete.</param>
+        /// <returns>A json result containing whether the action was successful or not.</returns>
+        [HttpPost]
+        public JsonResult DeleteAgendaItem(Int32 Id)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+
+            try
+            {
+                _repositoryFacade.AgendaItemRepository.Delete(Id);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                exception = ex.Message;
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
+	}
+}

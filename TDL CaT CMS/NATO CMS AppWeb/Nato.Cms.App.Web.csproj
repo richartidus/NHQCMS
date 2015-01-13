@@ -151,10 +151,11 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="Controllers\MovementsController.cs" />
+    <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
-    <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
+    <Compile Include="Controllers\MovementsController.cs" />
+    <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute.cs" />
     <Compile Include="Helpers\AccountHelper.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
@@ -173,8 +174,15 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
-    <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
+    <Compile Include="Models\AgendaItemSaveViewModel.cs" />
+    <Compile Include="Models\AgendaViewModel.cs" />
+    <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\GetAgendaItemsViewModel.cs" />
+    <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
+    <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
     <Compile Include="Models\VoteResultsViewModel.cs" />
     <Compile Include="Models\VotingIndexViewModel.cs" />
@@ -185,7 +193,6 @@
     <Compile Include="Ninject\DocumentVotingLinkRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingHistoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\VotingPeriodRepositoryDependancyResolver.cs" />
-    <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\NatoBodyViewModel.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
     <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
@@ -337,6 +344,8 @@
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls.swf" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls_pdf.swf" />
     <Content Include="Content\img\loader.GIF" />
+    <Content Include="Content\img\flags.png" />
+    <Content Include="Content\intlTelInput.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -379,6 +388,7 @@
     <Content Include="fonts\glyphicons-halflings-regular.eot" />
     <Content Include="Content\bootstrap-theme.css.map" />
     <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Scripts\agenda\agenda.js" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.responsive.scss" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.jqueryui.scss" />
     <None Include="NLog.xsd">
@@ -411,6 +421,7 @@
     <Content Include="Scripts\DataTables-1.10.4\dataTables.tableTools.min.js" />
     <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.js" />
     <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.min.js" />
+    <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.gitignore" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.jshintrc" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.travis.yml" />
@@ -455,6 +466,8 @@
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
+    <Content Include="Scripts\intlTelInput.js" />
+    <Content Include="Scripts\intlTelInput.min.js" />
     <Content Include="Scripts\jquery-1.11.1.js" />
     <Content Include="Scripts\jquery-1.11.1.min.js" />
     <Content Include="Scripts\jquery-ui-1.11.1.js" />
@@ -464,6 +477,7 @@
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\libphonenumber\utils.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.js" />
@@ -546,6 +560,10 @@
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
     <Content Include="Views\Movements\ChangeMovement.cshtml" />
+    <Content Include="Views\Agenda\Manage.cshtml" />
+    <Content Include="Views\Agenda\_SectionHeaders.cshtml" />
+    <Content Include="Views\Agenda\_QuickReports.cshtml" />
+    <Content Include="Views\Agenda\_AgendaItems.cshtml" />
     <Content Include="Views\User\PendingReject.cshtml" />
     <Content Include="Views\Voting\Index.cshtml" />
     <Content Include="Views\Voting\VotingPeriodsIndex.cshtml" />
@@ -578,6 +596,7 @@
     <Content Include="Views\User\_DetailsEdit.cshtml" />
     <Content Include="Views\User\_DetailsDisplay.cshtml" />
     <Content Include="Views\NatoBody\Delete.cshtml" />
+    <Content Include="Views\Agenda\_Actions.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
@@ -607,7 +626,9 @@
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
+  <PropertyGroup />
   <PropertyGroup>
+    <StartupObject />
     <ApplicationManifest>Views\Shared\_SelectionDropDownsPartial.cshtml</ApplicationManifest>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
@@ -630,6 +651,9 @@
           <CustomServerUrl>
           </CustomServerUrl>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+          <servers defaultServer="SelfHostServer">
+            <server name="SelfHostServer" exePath="" cmdArgs="" url="http://localhost:50869/" workingDir="" />
+          </servers>
         </WebProjectProperties>
       </FlavorProperties>
     </VisualStudio>

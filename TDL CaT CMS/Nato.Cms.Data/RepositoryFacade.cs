@@ -1,5 +1,6 @@
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -27,7 +28,7 @@ namespace Nato.Cms.Data
         public IDocumentVotingLinkRepository DocumentVotingLinkRepository;
         public IAccountRejectionRepository AccountRejectionRepository;
         public IVotingHistoryRepository VotingHistoryRepository;
-        public FileBaseRepository FileBaseRepository;
+        public IAgendaItemRepository AgendaItemRepository = default (IAgendaItemRepository);
 
         public RepositoryFacade(
             IGroupRepository grpRepo,
@@ -53,6 +54,8 @@ namespace Nato.Cms.Data
             IVotingHistoryRepository votingHistoryRepository,
             IParticipatingEntityRepository participatingEntityRepository,
             FileBaseRepository fileBaseRepository)
+            ISectionHeaderRepository sectionHeaderRepository,
+            IAgendaItemRepository agendaItemRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -77,6 +80,8 @@ namespace Nato.Cms.Data
             AccountRejectionRepository = accountRejectionRepository;
             VotingHistoryRepository = votingHistoryRepository;
             FileBaseRepository = fileBaseRepository;
+            SectionHeaderRepository = sectionHeaderRepository;
+            AgendaItemRepository = agendaItemRepository;
         }
     }
 }

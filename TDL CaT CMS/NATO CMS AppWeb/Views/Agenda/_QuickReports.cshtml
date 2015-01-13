@@ -1,0 +1,20 @@
+<!--
+    Produces the "Quick Reports" section of the Agenda meetings page.
+    3 buttons for navigating to:
+        View Agenda
+        View Action Item Status List
+        View Movement Record
+-->
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h3 class="panel-title">Quick Reports</h3>
+    </div>
+    <div class="panel-body">
+        @Html.ActionLink("View Agenda", "action", "controller", null, new { @class = "btn btn-default" })
+
+        @Html.ActionLink("View Action Item Status List", "action", "controller", null, new { @class = "btn btn-default" })
+
+        @Html.ActionLink("View Movement Record", "action", "controller", null, new { @class = "btn btn-default" })
+    </div>
+</div>

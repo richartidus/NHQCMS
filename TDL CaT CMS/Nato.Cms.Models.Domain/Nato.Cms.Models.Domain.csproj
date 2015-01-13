@@ -60,6 +60,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccountRejection.cs" />
+    <Compile Include="AgendaItem.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CommentSheet.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
@@ -93,6 +94,7 @@
     <Compile Include="MultiLinkDocument.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="CommonRegex.cs" />
+    <Compile Include="SectionHeader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DataStoreEntityBase[T].cs" />
     <Compile Include="NatoRankTitle.cs" />
