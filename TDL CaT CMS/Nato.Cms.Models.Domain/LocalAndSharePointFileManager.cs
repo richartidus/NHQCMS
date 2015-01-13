@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docType"></param>
         /// <param name="cookie"></param>
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
-        public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie, ILogger logger)
+        public static string NewDocument(Document docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie, ILogger logger)
         {
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
 
@@ -33,11 +33,11 @@ namespace Nato.Cms.Models.Domain
             if (!result.Equals(Success))
                 return result;
 
-            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
-                return "Document File Creation Failed";
+            //if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
+            //    return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, location,cookie, logger))
-                return "Uploading File to SharePoint failed";
+            //if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, location,cookie, logger))
+            //    return "Uploading File to SharePoint failed";
 
             return Success;
         }
@@ -154,24 +154,24 @@ namespace Nato.Cms.Models.Domain
             return Success;
         }
 
-        public static string PublishDocumentAsPdf(DocumentFile inDoc,FileType pdf,FileType existing,Cookie cookie,out DocumentFile doc, ILogger logger)
+        public static string PublishDocumentAsPdf(Document inDoc,FileType pdf,FileType existing,Cookie cookie,out Document doc, ILogger logger)
         {
             doc = inDoc;
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
-            string file = doc.Name;
-            string result=CheckoutDocument(doc.Meeting.Group.Name,doc.Name,false,cookie,out file, logger);
-            if (!result.Equals(Success))
-                return result;
+            //string file = doc.Name;
+            //string result=CheckoutDocument(doc.Meeting.Group.Name,doc.Name,false,cookie,out file, logger);
+            //if (!result.Equals(Success))
+            //    return result;
 
-            if (!DocumentFileGenerator.ConvertToPdf(location, doc))
-                return "could not convert file";
+            //if (!DocumentFileGenerator.ConvertToPdf(location, doc))
+            //    return "could not convert file";
 
-            doc.Status = FileStatus.Accepted;
-            doc.SetFileType(pdf.Id);
-            doc.Name = doc.Name.Replace(existing.FileExtension, pdf.FileExtension);
+            //doc.Status = FileStatus.Accepted;
+            //doc.SetFileType(pdf.Id);
+            //doc.Name = doc.Name.Replace(existing.FileExtension, pdf.FileExtension);
 
-            if (!SharePointFileHandler.CreateNewFile(doc.Name, doc.Meeting.Group.Name, location, cookie, logger))
-                return "Uploading File to SharePoint failed";
+            //if (!SharePointFileHandler.CreateNewFile(doc.Name, doc.Meeting.Group.Name, location, cookie, logger))
+            //    return "Uploading File to SharePoint failed";
 
             return Success;
         }

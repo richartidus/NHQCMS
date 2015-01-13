@@ -251,13 +251,11 @@
     <Compile Include="Models\ReleasabilityViewModel.cs" />
     <Compile Include="Models\UserDetailsViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
-    <Compile Include="Ninject\ChangeProposalRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\CommentSheetRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />
-    <Compile Include="Ninject\DocumentFileRepositoryResolver.cs" />
+    <Compile Include="Ninject\DocumentRepositoryResolver.cs" />
     <Compile Include="Ninject\DocumentNumberComponentOrderingRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\DocumentTypeRepositoryResolver.cs" />
     <Compile Include="Ninject\FileTypeRepositoryDependancyResolver.cs" />
@@ -267,9 +265,6 @@
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MovementHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\MovementRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\MultiDocumentsDocumentFileLinkRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\MultiLinkDocumentsRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\RevisionHistoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\AccountRepositoryDependancyResolver.cs" />

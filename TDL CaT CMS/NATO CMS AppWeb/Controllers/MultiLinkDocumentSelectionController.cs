@@ -5,7 +5,6 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Common;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -14,7 +13,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// private vars for connecting to the repositories
         /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+        private readonly RepositoryFacade _repositoryFacade;
 
         /// <summary>
         /// constructor
@@ -39,7 +38,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult GetDocumentsList(int? docTypeId, int? configItemId, int? meetingId,int? classificationId,DateTime? startDate,DateTime? endDate,int groupId)
         {
-            IEnumerable<DocumentFile> files = _repositoryFacade.DocFileRepository.Get().Where(f=>f.Meeting.GroupId.Equals(groupId));
+            IEnumerable<Document> files = _repositoryFacade.DocumentRepository.Get().Where(f =>_repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                                .Where(fb => fb.Meeting.GroupId.Equals(groupId)).Select(fb => fb.DocumentId).ToList().Contains(f.Id));
             int count;
             files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files.ToList(),startDate,endDate,out count);
             LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).ToList(),
                 Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
                 NewMl = true,
-                NewMlNumber = _repositoryFacade.MultiLinkDocumentsRepository.Get().Select(ml=>ml.MlNumberId).Distinct().Count()+1,
+                NewMlNumber = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Select(ml=>ml.MlNumber).Distinct().Count()+1,
                 StartDate = new DateTime(),
                 EndDate = new DateTime()
             };
@@ -89,9 +89,9 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddSelectedFileToDocumentsLinkList(int fileId)
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            DocumentFile file = _repositoryFacade.DocFileRepository.Get(fileId);
+            Document file = _repositoryFacade.DocumentRepository.Get(fileId);
             if (model.DocumentLink == null)
-                model.DocumentLink = new List<DocumentFile> {file};
+                model.DocumentLink = new List<Document> {file};
             else if(!model.DocumentLink.Exists(f=>f.Id.Equals(file.Id)))
                 model.DocumentLink.Add(file);
 
@@ -128,28 +128,30 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult GetMlNumberList(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId)
         {
-            var linkNumbers = _repositoryFacade.MultiLinkDocumentsRepository.Get().Where(ml => ml.ChangeProp.DocFile.Meeting.GroupId.Equals(groupId)).GroupBy(ml=>ml.MlNumberId).Select(grp=>grp.First());
-            IEnumerable<MultiLinkDocuments> tempfiles;
-            if (docTypeId != null)
-            {
-                tempfiles = linkNumbers.Where(f=>f.ChangeProp.DocFile.DocTypeId.Equals(docTypeId));
-                linkNumbers = tempfiles;
-            }
-            if (configItemId != null)
-            {
-                tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.ConfigItemId.Equals(configItemId));
-                linkNumbers = tempfiles;
-            }
-            if (meetingId != null)
-            {
-                tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.MeetingId.Equals(meetingId));
-                linkNumbers = tempfiles;
-            }
-            if (classificationId != null)
-            {
-                tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.ClassificationId.Equals(classificationId));
-                linkNumbers = tempfiles;
-            }
+            var linkNumbers = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(ml => _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                                .Where(fr => fr.Meeting.GroupId.Equals(groupId)).Select(fr => fr.DocumentId).ToList().Contains(ml.Id))
+                                .GroupBy(ml => ml.MlNumber).Select(grp => grp.First());
+            IEnumerable<MultiLinkDocument> tempfiles;
+            //if (docTypeId != null)
+            //{
+            //    tempfiles = linkNumbers.Where(f=>f.ChangeProp.DocFile.DocTypeId.Equals(docTypeId));
+            //    linkNumbers = tempfiles;
+            //}
+            //if (configItemId != null)
+            //{
+            //    tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.ConfigItemId.Equals(configItemId));
+            //    linkNumbers = tempfiles;
+            //}
+            //if (meetingId != null)
+            //{
+            //    tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.MeetingId.Equals(meetingId));
+            //    linkNumbers = tempfiles;
+            //}
+            //if (classificationId != null)
+            //{
+            //    tempfiles = linkNumbers.Where(f => f.ChangeProp.DocFile.ClassificationId.Equals(classificationId));
+            //    linkNumbers = tempfiles;
+            //}
 
 
             var docs = linkNumbers.Select(ConvertToListModel);
@@ -162,12 +164,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="doc"></param>
         /// <returns></returns>
-        private LinkNumbersViewModel ConvertToListModel(MultiLinkDocuments doc)
+        private LinkNumbersViewModel ConvertToListModel(MultiLinkDocument doc)
         {
             LinkNumbersViewModel model = new LinkNumbersViewModel
             {
-                MlNumber=doc.MlNumberId,
-                FirstDocName=doc.ChangeProp.DocFile.Name,
+                MlNumber=doc.MlNumber,
+                //FirstDocName=doc.Name,
             };
             return model;
         }

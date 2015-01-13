@@ -9,12 +9,8 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("CommentSheet");
             HasKey(cs => cs.Id);
-            Property(cs => cs.MeetingId).IsRequired();
-            Property(cs => cs.NationId).IsRequired();
             Property(cs => cs.ChangePropId).IsRequired();
-            Property(cs => cs.DocId).IsRequired();
-            Property(cs => cs.Status).IsRequired();
-            Property(cs => cs.AcceptedDate).IsRequired();
+            Property(cs => cs.CommentSheetNumber).IsRequired();
         }
     }
 }

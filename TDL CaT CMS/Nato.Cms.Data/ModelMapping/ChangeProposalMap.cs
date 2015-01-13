@@ -11,9 +11,8 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("ChangeProposal");
             HasKey(cp => cp.Id);
-            Property(cp => cp.DocFileId)
-                .IsRequired()
-                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_DocFileId") {IsUnique = true}));
+            Property(cp => cp.ChangeProposalNumber).IsRequired();
+            Property(cp => cp.ConfigItemId).IsRequired();
         }
     }
 }

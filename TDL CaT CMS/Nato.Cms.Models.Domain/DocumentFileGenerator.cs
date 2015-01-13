@@ -3,8 +3,6 @@ using System.IO;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
-using OpenXmlPowerTools;
-using System.Xml.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -23,7 +21,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docType"></param>
         /// <param name="location"></param>
         /// <returns></returns>
-        public static bool CreateNewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
+        public static bool CreateNewDocument(Document docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
         {
             byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
 
@@ -80,10 +78,10 @@ namespace Nato.Cms.Models.Domain
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
-                File.WriteAllBytes(string.Format("{0}/{1}", location, docFile.Name), stream.ToArray());
+                //File.WriteAllBytes(string.Format("{0}/{1}", location, docFile.Name), stream.ToArray());
             }
 
-            return File.Exists(string.Format("{0}/{1}", location, docFile.Name));
+            return true; //File.Exists(string.Format("{0}/{1}", location, docFile.Name));
         }
 
         /// <summary>
@@ -92,38 +90,38 @@ namespace Nato.Cms.Models.Domain
         /// <param name="location"></param>
         /// <param name="docFile"></param>
         /// <returns></returns>
-        public static bool ConvertToPdf(string location, DocumentFile docFile)
+        public static bool ConvertToPdf(string location, Document docFile)
         {
-            string path = string.Format("{0}/{1}", location, docFile.Name);
-            string pdfName = string.Format("{0}/{1}", location, docFile.Name.Replace(docFile.DocType.FileType.FileExtension, ".pdf"));
-            byte[] byteArray = File.ReadAllBytes(path);
-            using (MemoryStream memoryStream = new MemoryStream())
-            {
-                memoryStream.Write(byteArray, 0, byteArray.Length);
-                using (WordprocessingDocument doc = WordprocessingDocument.Open(memoryStream, true))
-                {
-                    Body body = doc.MainDocumentPart.Document.Body;
-                    var first = body.ChildElements.First<Paragraph>();
-                    foreach (var part in doc.MainDocumentPart.HeaderParts)
-                    {
-                        foreach (var innerPart in part.Header)
-                        {
-                            Paragraph para = body.InsertBefore(new Paragraph(), first);
-                            Run run = para.AppendChild(new Run());
-                            run.AppendChild(new Text(innerPart.InnerText));
-                        }
-                    }
-                    doc.MainDocumentPart.Document.Save();
-                    HtmlConverterSettings settings = new HtmlConverterSettings();
-                    XElement html = HtmlConverter.ConvertToHtml(doc, settings);
-                    File.WriteAllText(pdfName.Replace("pdf", "html"), html.ToStringNewLineOnAttributes());
-                }
-            }
+            //string path = string.Format("{0}/{1}", location, docFile.Name);
+            //string pdfName = string.Format("{0}/{1}", location, docFile.Name.Replace(docFile.DocType.FileType.FileExtension, ".pdf"));
+            //byte[] byteArray = File.ReadAllBytes(path);
+            //using (MemoryStream memoryStream = new MemoryStream())
+            //{
+            //    memoryStream.Write(byteArray, 0, byteArray.Length);
+            //    using (WordprocessingDocument doc = WordprocessingDocument.Open(memoryStream, true))
+            //    {
+            //        Body body = doc.MainDocumentPart.Document.Body;
+            //        var first = body.ChildElements.First<Paragraph>();
+            //        foreach (var part in doc.MainDocumentPart.HeaderParts)
+            //        {
+            //            foreach (var innerPart in part.Header)
+            //            {
+            //                Paragraph para = body.InsertBefore(new Paragraph(), first);
+            //                Run run = para.AppendChild(new Run());
+            //                run.AppendChild(new Text(innerPart.InnerText));
+            //            }
+            //        }
+            //        doc.MainDocumentPart.Document.Save();
+            //        HtmlConverterSettings settings = new HtmlConverterSettings();
+            //        XElement html = HtmlConverter.ConvertToHtml(doc, settings);
+            //        File.WriteAllText(pdfName.Replace("pdf", "html"), html.ToStringNewLineOnAttributes());
+            //    }
+            //}
 
-            NReco.PdfGenerator.HtmlToPdfConverter converter = new NReco.PdfGenerator.HtmlToPdfConverter();
-            byteArray= converter.GeneratePdfFromFile(pdfName.Replace("pdf", "html"), null);
-            File.WriteAllBytes(pdfName, byteArray);
-            return File.Exists(pdfName);
+            //NReco.PdfGenerator.HtmlToPdfConverter converter = new NReco.PdfGenerator.HtmlToPdfConverter();
+            //byteArray= converter.GeneratePdfFromFile(pdfName.Replace("pdf", "html"), null);
+            //File.WriteAllBytes(pdfName, byteArray);
+            return true; //File.Exists(pdfName);
         }
     }
 }

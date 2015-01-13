@@ -18,7 +18,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId","MlDocs","Pages" };
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1);
-            DocumentFile file = new DocumentFile(1,1,1,1,1,1,1,1,1){RevisionNumber = 1,Name="testDoc.docx",DocType = docType};
+            Document file = new Document(1,1,1){DocType = docType};
             
                   
             Dictionary<string, string> metaTags = tagList.Where(t=>!t.Equals("Pages")).ToDictionary(tag => tag, tag => "test");
@@ -46,7 +46,7 @@ namespace Nato.Cms.Models.Domain.Tests
             string location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" };
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1) { FileType = new FileType("WordDoc", ".docx", ".dotx") };
-            DocumentFile file = new DocumentFile(1, 1, 1, 1, 1, 1, 1, 1, 1) { RevisionNumber = 1, Name = "MockCPDocument.docx", DocType = docType };
+            Document file = new Document(1, 1,  1) {DocType = docType };
 
             Assert.IsTrue(DocumentFileGenerator.ConvertToPdf(location, file));
         }
