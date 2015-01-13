@@ -10,7 +10,7 @@ namespace Nato.Cms.Data.ModelMapping
             ToTable("Document");
             HasKey(d => d.Id);
             Property(d => d.DocTypeId).IsRequired();
-            Property(d => d.NationId).IsRequired();
+            Property(d => d.OriginatorId).IsRequired();
         }
     }
 }

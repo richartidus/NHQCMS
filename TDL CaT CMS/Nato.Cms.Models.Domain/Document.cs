@@ -14,8 +14,8 @@ namespace Nato.Cms.Models.Domain
         public int DocTypeId { get; private set; }
 
        
-        [ForeignKey("Nationality")]
-        public int NationId { get; private set; }
+        [ForeignKey("Source")]
+        public int OriginatorId { get; private set; }
 
         /// <summary>
         /// EF constructor
@@ -32,11 +32,11 @@ namespace Nato.Cms.Models.Domain
         public Document(int docTypeId, int nationId,  int id = default(int)): base(id)
         {
             DocTypeId = docTypeId;
-            NationId = nationId;    
+            OriginatorId = nationId;    
         }
         
         public virtual DocumentType DocType { get; set; }
 
-        public virtual Nation Nationality { get; set; }
+        public virtual ParticipatingEntity Source { get; set; }
     }
 }

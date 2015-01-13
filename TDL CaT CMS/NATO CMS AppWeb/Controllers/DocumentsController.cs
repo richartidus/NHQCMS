@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
             List<PendingDocumentsViewModel> pendingDocuments = _repositoryFacade.DocumentRepository.Get().Where(df =>_repositoryFacade.FileBaseRepository.Get<FileRevision>()
                                 .Where(fb => fb.Meeting.GroupId.Equals(groupId)).Select(f => f.Id).ToList().Contains(df.Id))
                                 .Where(df => _repositoryFacade.FileBaseRepository.Get().Where(fb=>fb.Status.Equals(FileStatus.Pending)).Select(fb=>fb.Id).ToList()
-                                    .Contains(df.Id) && df.NationId.Equals(user.Nationality.Id)).OrderBy(df => df.Id).Select(ConvertToPendingDocsViewModel).ToList();
+                                    .Contains(df.Id) && df.OriginatorId.Equals(user.Nationality.Id)).OrderBy(df => df.Id).Select(ConvertToPendingDocsViewModel).ToList();
 
             if (!pendingDocuments.Any())
             {
@@ -386,7 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId, int startIndex, DateTime? startDate, DateTime? endDate)
         {
             IEnumerable<Document> docs = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(df => df.Meeting.GroupId == groupId)
-                    .Where(df => df.Status == FileStatus.Accepted || df.Doc.NationId.Equals(_repositoryFacade.UserRepository.Get()
+                    .Where(df => df.Status == FileStatus.Accepted || df.Doc.OriginatorId.Equals(_repositoryFacade.UserRepository.Get()
                     .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
                     .Nationality.Id)).OrderBy(df => df.Id).Select(df=>df.Doc);
             int maxCount;

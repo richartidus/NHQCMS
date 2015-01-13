@@ -45,7 +45,7 @@ namespace Nato.Cms.Data.Migrations
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.DocumentType", t => t.DocTypeId, cascadeDelete: true)
-                .ForeignKey("dbo.Nation", t => t.NationId)
+                .ForeignKey("dbo.ParticipatingEntity", t => t.Id)
                 .Index(t => t.DocTypeId)
                 .Index(t => t.NationId);
             
