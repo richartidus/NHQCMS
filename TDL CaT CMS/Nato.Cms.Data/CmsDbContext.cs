@@ -59,10 +59,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new ParticipatingEntityMap());
             modelBuilder.Configurations.Add(new AccountRejectionMap());
             modelBuilder.Configurations.Add(new LogEntryMap());
-            modelBuilder.Configurations.Add(new AccountRejectionMap());
             modelBuilder.Configurations.Add(new AgendaItemMap());
             modelBuilder.Configurations.Add(new SectionHeaderMap());
-            modelBuilder.Configurations.Add(new ParticipatingEntityMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
         }
 
