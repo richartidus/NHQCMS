@@ -61,8 +61,7 @@ BEGIN
 	(44, 'NCPAC Workshop', 37,'NCPACWS',3, 0),
 	(45, 'SC (CISS)', 37,'SC (CISS)',3, 0),
 	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3, 0),
-	(48, 'WECDIS CaT', 37,'WECDIS',3, 0),
-	(0,'DUMMY',0,'DUMMY',1, 1);
+	(48, 'WECDIS CaT', 37,'WECDIS',3, 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[ParticipatingEntity] ON;
@@ -343,11 +342,12 @@ DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location n
 DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(50))
 DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
 DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassificationId int)
-DECLARE @tempFile TABLE (name nvarchar(max),subDate datetime, approvedDate datetime, statusid int)
-DECLARE @tempRevision TABLE (classificationId int, meetinId int, title int, releasability int,docId int)
-DECLARE @tempDocument TABLE (originator int, doctypeId int)
-DECLARE @tempChangeProposal TABLE (configItemId int, number int,docId int)
+DECLARE @tempFile TABLE (name nvarchar(max),subDate datetime, approvedDate datetime, statusid int,fileTypeId int)
+DECLARE @tempRevision TABLE (classificationId int, meetingId int, title int, releasability int,docId int)
+DECLARE @tempChangeProposalDocument TABLE (configItemId int, number int,docId int,originator int, doctypeId int)
 DECLARE @tempMultiLink TABLE (changePropId int,MlNumber int)
+DECLARE @IgnoreList TABLE (Id int)
+DECLARE @badMeetings TABLE (id int)
 DECLARE @MeetingId int
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
@@ -358,8 +358,8 @@ SET @TDLCatId = (SELECT Id FROM [cms].[dbo].[Group] WHERE Name='TDL CaT')
 INSERT INTO @TempNationMatching
 SELECT NewNation.Id,OldNation.NationID
 FROM [DLWGCMDB].DBO.Nation OldNation
-INNER JOIN [cms].dbo.Nation NewNation
-ON OldNation.[2Character] COLLATE DATABASE_DEFAULT = NewNation.ShortAbbreviation COLLATE DATABASE_DEFAULT
+INNER JOIN [cms].dbo.ParticipatingEntity NewNation
+ON OldNation.[3Character] COLLATE DATABASE_DEFAULT = NewNation.Abbreviation COLLATE DATABASE_DEFAULT
 --------------------------------------------------------------------------------------------------------------------------
 
 ----- populate the file status matcher------------------------------------------------------------------------------------
@@ -425,5 +425,81 @@ BEGIN
 	VALUES (2,'B',1,0,1,1,1,1),(3,'C',2,0,1,1,1,1),(4,'D',3,0,1,1,1,1),(5,'E',4,0,1,1,1,1),(6,'F',6,0,1,1,0,0),
 		   (7,'G',8,0,1,0,0,0),(8,'H',5,0,1,1,1,0),(9,'I',7,0,1,0,0,0),(10,'U',0,0,1,0,0,0),(11,'W',9,0,1,1,0,0)
 	SET IDENTITY_INSERT [cms].[dbo].[Movement] OFF;
+END
+--------------------------------------------------------------------------------------------------------------------------
+------ populate the Meeting transfer table, manage the null data in dates or host nations, then pass to new DB------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Meeting])
+BEGIN
+	INSERT INTO @TempMeeting
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,tnm.newNationId,@TDLCatId
+	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+	JOIN @TempNationMatching tnm
+	ON m.HostNationID = tnm.oldNationId
+	WHERE m.HostNationID IS NOT NULL
+	AND m.EndDate IS NOT NULL
+	AND m.StartDate IS NOT NULL
+	AND M.HostNationID != 8
+	AND m.Active=1
+
+	INSERT INTO @TempMeeting
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
+	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+	WHERE m.HostNationID IS NULL
+	AND m.StartDate IS NOT NULL
+	AND m.StartDate IS NOT NULL
+	AND m.Active=1
+
+	INSERT INTO @TempMeeting
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
+	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+	WHERE m.HostNationID =8
+	AND m.StartDate IS NOT NULL
+	AND m.StartDate IS NOT NULL
+	AND M.Active=1
+
+	INSERT INTO @TempMeeting
+	SELECT m.MeetingID,m.MeetingNumber,@DefaultDate,@DefaultDate,'',666,@TDLCatId
+	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
+	WHERE m.HostNationID IS NULL
+	AND m.StartDate IS NULL
+	AND m.StartDate IS NULL
+	AND m.Active=1
+
+	SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
+	INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId")
+	SELECT * FROM @TempMeeting
+	SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
+END
+--------------------------------------------------------------------------------------------------------------------------
+INSERT INTO @badMeetings
+SELECT MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting]
+WHERE MeetingID NOT IN (SELECT Id FROM [cms].[dbo].[Meeting])
+INSERT INTO @badMeetings VALUES (-1)
+--------------------------------------------------------------------------------------------------------------------------
+-- collect DLCP data and pass to DB ----------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
+BEGIN
+	INSERT INTO @tempChangeProposalDocument (configItemId,number,originator,doctypeId,docId)
+	SELECT cp.ConfigurationItemID,cp.DLCPNumber,cp.SponsoringNation,2,cp.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] cp
+	WHERE CP.ConfigurationItemID != -1
+
+	SET IDENTITY_INSERT [cms].[dbo].[Document] ON
+	INSERT INTO [cms].[dbo].[Document] (Id,DocTypeId,OriginatorId,Archived)
+	SELECT cpd.docId,cpd.doctypeId,tn.newNationId,0
+	FROM @tempChangeProposalDocument cpd
+	JOIN @TempNationMatching tn
+	ON cpd.originator = tn.oldNationId
+	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
+
+	ALTER TABLE [cms].[dbo].[ChangeProposal] NOCHECK CONSTRAINT [FK_dbo.ChangeProposal_dbo.Document_Id]
+	ALTER TABLE [cms].[dbo].[ChangeProposal] NOCHECK CONSTRAINT [FK_dbo.ChangeProposal_dbo.ConfigurationItem_ConfigItemId]
+
+	INSERT INTO [cms].[dbo].[ChangeProposal] (Id,ConfigItemId,ChangeProposalNumber)
+	SELECT cpd.docId,cpd.configItemId,cpd.number
+	FROM @tempChangeProposalDocument cpd
+
+	ALTER TABLE [cms].[dbo].[ChangeProposal] CHECK CONSTRAINT [FK_dbo.ChangeProposal_dbo.Document_Id]
+	ALTER TABLE [cms].[dbo].[ChangeProposal] CHECK CONSTRAINT [FK_dbo.ChangeProposal_dbo.ConfigurationItem_ConfigItemId]
 END
 --------------------------------------------------------------------------------------------------------------------------
