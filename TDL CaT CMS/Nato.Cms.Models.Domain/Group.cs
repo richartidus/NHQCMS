@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
     {
 
         /// <summary>
-        /// Member varible for this group
+        /// Member variable for this group
         /// </summary>
         private Group m_Parent = default(Group);
 
@@ -34,7 +34,7 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<Account> Accounts { get; set; }
 
         /// <summary>
-        /// Memember variable for the <see cref="Name"/> property
+        /// Member variable for the <see cref="Name"/> property
         /// </summary>
         private string m_Name = string.Empty;
 
@@ -94,7 +94,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The configuration items the group is repsonsible for managing
+        /// The configuration items the group is responsible for managing
         /// </summary>
         public virtual ICollection<ConfigurationItem> ConfigurationItems
         {
@@ -113,6 +113,11 @@ namespace Nato.Cms.Models.Domain
         /// Prefix that will be used in the generation of document numbers for the group
         /// </summary>
         public string DocumentPrefix { get; set; }
+
+        /// <summary>
+        /// The support staff for the group.
+        /// </summary>
+        public virtual SupportStaff SupportStaff { get; set; }
 
         /// <summary>
         /// Constructor for EF
@@ -172,20 +177,20 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Ensures that the heirarchy of containers is not recursive 
+        /// Ensures that the hierarchy of containers is not recursive 
         /// </summary>
         /// <exception cref="CyclicHeirarchException">Thrown when the group encounters itself in the seen groups list</exception>
         public void RecursiveParentageCheck(ICollection<Group> seenGroups)
         {
             //Should not have already seen this group
             if (seenGroups.Contains(this))
-                throw new CyclicHeirarchyException("Change in group heirarchy would result in a recursive heirarchy");
+                throw new CyclicHeirarchyException("Change in group hierarchy would result in a recursive hierarchy");
 
             //Reached the root on null
             if (this.Parent == null)
                 return;
 
-            //add this group to seen groups and continue heirarchy traversal
+            //add this group to seen groups and continue hierarchy traversal
             seenGroups.Add(this);
             this.Parent.RecursiveParentageCheck(seenGroups);
         }

@@ -145,5 +145,6 @@ namespace Nato.Cms.Models.Domain
         NatoBody= 1,
         NonNatoAgency= 2,
         NatoAgency = 3,
+        SupportStaff = 4
     }
 }

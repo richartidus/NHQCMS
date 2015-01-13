@@ -17,55 +17,6 @@ BEGIN
 	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative (ICI)', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
-	INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived") VALUES
-	(3, 'TDL CaT', 11,'TDL',3, 0),
-	(4, 'C3 Board', NULL,'AC/322',1, 0),
-	(5, 'MC3 CaT', 4,'MC3',3, 0),
-	(6, 'NIMA', 4,'NIMA',0, 0),
-	(7, 'Architecture CaT', 4,'Architecture',3, 0),
-	(8, 'Interop Profiles CaT', 4,'Interop Profiles',3, 0),
-	(9, 'Tiger Team TOR', 4,'Tiger Team',0, 0),
-	(10, 'NPMA-NPAG', 4,'NPMA-NPAG',0, 0),
-	(11, 'CaP/1 CIS', 4,'AC/322(CP1)',2, 0),
-	(12, 'TDL CaT ITS', 3,'TDL ITS',3, 0),
-	(13, 'TDL CaT NMS', 3,'TDL NMS',3, 0),
-	(14, 'TDL CaT XMLS', 3,'TDL XMLS',3, 0),
-	(15, 'ALTBMD Workshop',3, 'TDL ALTBMDWS',3, 0),
-	(16, 'Link 22 Transition Workshop', 3,'TDL L22TWS',3, 0),
-	(17, 'NTDLS', 3,'NTDLS',3, 0),
-	(18, 'LOS Comms CaT', 11,'LOS Comms',3, 0),
-	(19, 'NACPWS', 18,'NACPWS',3, 0),
-	(20, 'BLOS Comms', 18,'BLOS Comms',3, 0),
-	(21, 'MTF CaT', 11,'MTF',3, 0),
-	(22, 'SATCOM CaT', 11,'SATCOM',3, 0),
-	(23, 'Network AND Security', 11,'Network AND Security',3, 0),
-	(24, 'IIS CaT', 11,'IIS',3, 0),
-	(25, 'NSG', 24,'NSG',3, 0),
-	(26, 'CaP/2 Nav/Ident', 4,'AC/322(CP2)',2, 0),
-	(27, 'FFT CaT', 26,'FFT',3, 0),
-	(28, 'BCID CaT', 26,'BCID',3, 0),
-	(29, 'IFF CaT', 26,'IFF',3, 0),
-	(30, 'NAVWAR CaT',26, 'NAVWAR',3, 0),
-	(32, 'CaP/3 Civ/Mil Spectrum', 4,'AC/322(CP3)',2, 0),
-	(33, 'SpA CaT',32,'SpA',3, 0),
-	(34, 'WRC15 CaT', 32,'WRC15',3, 0),
-	(35, 'ISTCCT', 32,'ISTCCT',3, 0),
-	(36, 'UHF REORG CaT', 32,'UHF REORG',3, 0),
-	(37, 'CaP/4 IA & Cyber Defence', 4,'AC/322(CP4)',2, 0),
-	(38, 'IA CD Workshops', NULL,NULL,3, 0),
-	(39, 'Crypto CaT', 37,'Crypto',3, 0),
-	(40, 'Common Criteria CaT',37,'Common Criteria',3, 0),
-	(41, 'Cyber Defence CaT', 37,'Cyber Defence',3, 0),
-	(42, 'Interop Assessment', NULL,NULL,3, 0),
-	(43, 'C3B CFI', 37,'C3B CFI',3, 0),
-	(44, 'NCPAC Workshop', 37,'NCPACWS',3, 0),
-	(45, 'SC (CISS)', 37,'SC (CISS)',3, 0),
-	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3, 0),
-	(48, 'WECDIS CaT', 37,'WECDIS',3, 0),
-	(0,'DUMMY',0,'DUMMY',1, 1);
-	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
-
 	SET IDENTITY_INSERT [cms].[dbo].[ParticipatingEntity] ON;
 
 	INSERT INTO [cms].[dbo].[ParticipatingEntity] ("Id", "Name", "Abbreviation","Type","Archived") VALUES
@@ -147,12 +98,144 @@ BEGIN
 	(106, N'Bosnia Herzigovina', N'BIH',0,0),
 	(107,N'Allied Command Operations',N'ACO',1,0),
 	(108,N'Allied Command Transformation',N'ACT',1,0),
-	(666, N'DLSS', N'DLS',0,0);
-SET IDENTITY_INSERT [cms].[dbo].[ParticipatingEntity] OFF;
+	(300, N'C3S Support Staff', N'C3S', 4, 0),
+	(301, N'MC3 Support Staff', N'MCS', 4, 0),
+	(302, N'NIMA Support  Staff', N'NIS', 4, 0),
+	(303, N'Arcitecture CaT', N'ARS', 4, 0),
+	(304, N'Interop Profiles CaT', N'IPS', 4, 0),
+	--(305, N'Tiger Team TOR', N'N/A', 4, 0),
+	(306, N'NPMA-NPAG Support Staff', N'NPS', 4, 0),
+	(307, N'CaP/1 CIS Support Staff', N'CIS', 4, 0),
+	(308, N'Data Link Support Support Staff', N'DLS', 4, 0),
+	--(309, N'ITS Support Staff', N'ITS', 4, 0),
+	(310, N'NMS Support Staff', N'NMS', 4, 0),
+	(311, N'XML Support Staff ', N'XMS', 4, 0),
+	(312, N'ALTBMD Support Staff', N'ALS', 4, 0),
+	(313, N'Link 22 TWS Support Staff', N'TWS', 4, 0),
+	--(314, N'NTDLS Support Staff', N'N/A', 4, 0),
+	(315, N'LOS Comms CaT Support Staff', N'LCS', 4, 0),
+	(316, N'NACPWS Support Staff', N'NAS', 4, 0),
+	--(317, N'BLOS Comms Support Staff', N'BCS', 4, 0),
+	(318, N'MTF CaT Support Staff', N'MTS', 4, 0),
+	(319, N'SATCOM CaT Support Staff', N'SCS', 4, 0),
+	(320, N'Network and Security Support Staff', N'NSS', 4, 0),
+	(321, N'IIS CaT Support Staff', N'IIS', 4, 0),
+	(322, N'NSG Support Staff', N'SGS', 4, 0),
+	(323, N'CaP/2 Nav/Ident Support Staff', N'C2S', 4, 0),
+	(324, N'FFT CaT Support Staff', N'FFS', 4, 0),
+	--(325, N'BCID CaT Support Staff', N'BCS', 4, 0),
+	(326, N'IFF CaT Support Staff', N'IFS', 4, 0),
+	(327, N'NAVWAR CaT Support Staff', N'NWS', 4, 0),
+	(328, N'WECDIS CaT Support Staff', N'WES', 4, 0),
+	(329, N'CaP/3 Civ/Mil Spectrum', N'CSS', 4, 0),
+	(330, N'SpA CaT Support Staff', N'SAS', 4, 0),
+	(331, N'WRC15 CaT Support Staff', N'WRS', 4, 0),
+	--(332, N'ISTCCT Support Staff', N'ITS', 4, 0),
+	(333, N'UHF REORG  CaT Support Staff', N'URS', 4, 0),
+	(334, N'CaP/4 IA & Cyber Defense Support Staff', N'C4S', 4, 0),
+	(335, N'IA CD Workshops Support Staff', N'IAS', 4, 0),
+	(336, N'Crypto CaT Support Staff', N'CYS', 4, 0),
+	(337, N'Common Criteria CaT Support Staff', N'CCS', 4, 0),
+	(338, N'Cyber Defence CaT Support Staff', N'CDS', 4, 0);
+	SET IDENTITY_INSERT [cms].[dbo].[ParticipatingEntity] OFF;
+
+	INSERT INTO [cms].[dbo].[SupportStaff]("Id") VALUES
+	(300),
+	(301),
+	(302),
+	(303),
+	(304),
+	--(305),
+	(306),
+	(307),
+	(308),
+	--(309),
+	(310),
+	(311),
+	(312),
+	(313),
+	--(314),
+	(315),
+	(316),
+	--(317),
+	(318),
+	(319),
+	(320),
+	(321),
+	(322),
+	(323),
+	(324),
+	--(325),
+	(326),
+	(327),
+	(328),
+	(329),
+	(330),
+	(331),
+	--(332),
+	(333),
+	(334),
+	(335),
+	(336),
+	(337),
+	(338);
+
+	SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
+	INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived", "SupportStaff_Id") VALUES
+	(3, 'TDL CaT', 11,'TDL',3, 0, 308),
+	(4, 'C3 Board', NULL,'AC/322',1, 0, 300),
+	(5, 'MC3 CaT', 4,'MC3',3, 0, 301),
+	(6, 'NIMA', 4,'NIMA',0, 0, 302),
+	(7, 'Architecture CaT', 4,'Architecture',3, 0, 303),
+	(8, 'Interop Profiles CaT', 4,'Interop Profiles',3, 0, 304),
+	--(9, 'Tiger Team TOR', 4,'Tiger Team',0, 0, 305),
+	(10, 'NPMA-NPAG', 4,'NPMA-NPAG',0, 0, 306),
+	(11, 'CaP/1 CIS', 4,'AC/322(CP1)',2, 0, 307),
+	--(12, 'TDL CaT ITS', 3,'TDL ITS',3, 0, 309),
+	(13, 'TDL CaT NMS', 3,'TDL NMS',3, 0, 310),
+	(14, 'TDL CaT XMLS', 3,'TDL XMLS',3, 0, 311),
+	(15, 'ALTBMD Workshop',3, 'TDL ALTBMDWS',3, 0, 312),
+	(16, 'Link 22 Transition Workshop', 3,'TDL L22TWS',3, 0, 313),
+	--(17, 'NTDLS', 3,'NTDLS',3, 0, 314),
+	(18, 'LOS Comms CaT', 11,'LOS Comms',3, 0, 315),
+	(19, 'NACPWS', 18,'NACPWS',3, 0, 316),
+	--(20, 'BLOS Comms', 18,'BLOS Comms',3, 0, 317),
+	(21, 'MTF CaT', 11,'MTF',3, 0, 318),
+	(22, 'SATCOM CaT', 11,'SATCOM',3, 0, 319),
+	(23, 'Network AND Security', 11,'Network AND Security',3, 0, 320),
+	(24, 'IIS CaT', 11,'IIS',3, 0, 321),
+	(25, 'NSG', 24,'NSG',3, 0, 322),
+	(26, 'CaP/2 Nav/Ident', 4,'AC/322(CP2)',2, 0, 323),
+	(27, 'FFT CaT', 26,'FFT',3, 0, 324),
+	--(28, 'BCID CaT', 26,'BCID',3, 0, 325),
+	(29, 'IFF CaT', 26,'IFF',3, 0, 326),
+	(30, 'NAVWAR CaT',26, 'NAVWAR',3, 0, 327),
+	(32, 'CaP/3 Civ/Mil Spectrum', 4,'AC/322(CP3)',2, 0, 329),
+	(33, 'SpA CaT',32,'SpA',3, 0, 330),
+	(34, 'WRC15 CaT', 32,'WRC15',3, 0, 331),
+	--(35, 'ISTCCT', 32,'ISTCCT',3, 0, 332),
+	(36, 'UHF REORG CaT', 32,'UHF REORG',3, 0, 333),
+	(37, 'CaP/4 IA & Cyber Defence', 4,'AC/322(CP4)',2, 0, 334),
+	(38, 'IA CD Workshops', NULL,NULL,3, 0, 335),
+	(39, 'Crypto CaT', 37,'Crypto',3, 0, 336),
+	(40, 'Common Criteria CaT',37,'Common Criteria',3, 0, 337),
+	(41, 'Cyber Defence CaT', 37,'Cyber Defence',3, 0, 338),
+	(42, 'Interop Assessment', NULL,NULL,3, 0, NULL),
+	(43, 'C3B CFI', 37,'C3B CFI',3, 0, NULL),
+	(44, 'NCPAC Workshop', 37,'NCPACWS',3, 0, NULL),
+	(45, 'SC (CISS)', 37,'SC (CISS)',3, 0, NULL),
+	(47, 'Meta Data Harmonisation', 37,'Meta Data Harmonisation',3, 0, NULL),
+	(48, 'WECDIS CaT', 37,'WECDIS',3, 0, 328),
+	(0,'DUMMY',0,'DUMMY',1, 1, NULL);
+	SET IDENTITY_INSERT [cms].[dbo].[Group] OFF;
+
+
 
 INSERT INTO [cms].[dbo].[NatoBody]("Id") VALUES
 (107),
 (108);
+
+
 
 INSERT INTO [cms].[dbo].[Nation] ("Id","ShortAbbreviation","CommunityId") VALUES
 	(2, N'AL', 1),
@@ -230,8 +313,7 @@ INSERT INTO [cms].[dbo].[Nation] ("Id","ShortAbbreviation","CommunityId") VALUES
 	(101,N'TW', 7),
 	(104,N'SN', 7),
 	(105,N'CH', 7),
-	(106,N'BK', 4),
-	(666,N'DL', 1);
+	(106,N'BK', 4);
 
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);
@@ -407,7 +489,7 @@ BEGIN
 	FROM @TempConfigurationItem
 	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] ON;
 	INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
-	VALUES (0,'DUMMY','DUMMY',0,0,0,666,0)
+	VALUES (0,'DUMMY','DUMMY',0,0,0,308,0)
 	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
@@ -455,7 +537,7 @@ BEGIN
 	AND m.Active=1
 
 	INSERT INTO @TempMeeting
-	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,308,@TDLCatId
 	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
 	WHERE m.HostNationID IS NULL
 	AND m.StartDate IS NOT NULL
@@ -463,7 +545,7 @@ BEGIN
 	AND m.Active=1
 
 	INSERT INTO @TempMeeting
-	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,666,@TDLCatId
+	SELECT m.MeetingID,m.MeetingNumber,m.StartDate,m.EndDate,m.Location,308,@TDLCatId
 	FROM [DLWGCMDB].[dbo].[DLWGMeeting] m
 	WHERE m.HostNationID =8
 	AND m.StartDate IS NOT NULL
@@ -2630,7 +2712,7 @@ BEGIN
 	AND (td.Name LIKE '%-R[0-9]-%' AND td.Name NOT LIKE '%-R0-%')
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,cp.Id,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2662,7 +2744,7 @@ BEGIN
 	AND rh.Revision=1
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2694,7 +2776,7 @@ BEGIN
 	AND rh.Revision=2
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2726,7 +2808,7 @@ BEGIN
 	AND rh.Revision=3
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2756,7 +2838,7 @@ BEGIN
 	AND rh.Revision=4
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2818,7 +2900,7 @@ BEGIN
 	AND rh.Revision=6
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2848,7 +2930,7 @@ BEGIN
 	AND rh.Revision=7
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2878,7 +2960,7 @@ BEGIN
 	AND rh.Revision=8
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2908,7 +2990,7 @@ BEGIN
 	AND rh.Revision=9
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2938,7 +3020,7 @@ BEGIN
 	AND rh.Revision=10
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2968,7 +3050,7 @@ BEGIN
 	AND rh.Revision=11
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -2998,7 +3080,7 @@ BEGIN
 	AND rh.Revision=12
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -3028,7 +3110,7 @@ BEGIN
 	AND rh.Revision=13
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -3058,7 +3140,7 @@ BEGIN
 	AND rh.Revision=14
 
 	INSERT INTO [cms].[dbo].[CommentSheet] ("MeetingId","DocId","ChangePropId","Status","AcceptedDate","NationId")
-	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,666
+	SELECT df.MeetingId,df.Id,rh.ThisDocumentId,td.Active,td.approvedDate,308
 	FROM @TempCommentSheetData td
 	JOIN [cms].[dbo].[DocumentFile] df
 	ON td.Name = df.Name
@@ -3124,7 +3206,7 @@ BEGIN
 		WHERE vp.StartDate >= @BeginDate
 		AND vp.EndDate <= @EndDate
 		AND vp.DLCPVotingPeriodID IN (SELECT ov.VotingPeriodID FROM [DLWGVoting].[dbo].[OnlineVoting] ov)
-		
+
 		IF EXISTS (SELECT * FROM @TempVotingPeriod)
 		BEGIN
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
@@ -3143,8 +3225,8 @@ BEGIN
 			SELECT tvp.DLCPVotingPeriodID,@PeriodID
 			FROM @TempVotingPeriod tvp
 		END
-		
-		SET @MeetingId = @MeetingId + 1 
+
+		SET @MeetingId = @MeetingId + 1
 		SET @PeriodID = @PeriodID + 1
 		DELETE FROM @TempVotingPeriod
 	END
@@ -3158,7 +3240,7 @@ BEGIN
 	ON ov.VotingPeriodID = vp.DLCPVotingPeriodID
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
 	ON vp.DLCPRevisionID = r.DLCPRevisionID
-	JOIN @VotingHistoryLink vhl 
+	JOIN @VotingHistoryLink vhl
 	ON vhl.DLCPVotingPeriodID=ov.DLCPVotingID
 	jOIN [cms].[dbo].[RevisionHistory] rh ON r.DLCPID = RH.OriginalDocumentId
 	join [cms].[dbo].[DocumentVotingLink] dl
@@ -3166,10 +3248,10 @@ BEGIN
 	JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
 	WHERE rh.Revision=r.RevisionNumber  AND rh.OriginalDocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId
 
-	
+
 	INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
 	SELECT * FROM @TempVotingHistory
-	
+
 	UPDATE [cms].[dbo].[VotingPeriod] SET MeetingId=7126 WHERE MeetingId=7123
 
 END
