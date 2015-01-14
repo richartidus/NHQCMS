@@ -137,6 +137,8 @@
         $('select[name="Agenda_Items"]').change(function () {
             UpdateEditAgendaItemButton();   // Creates (and removes the old) button with the Id of the selected header.
             ShowEditAgendaDropdownWindow();
+            // Renders a partial view based on the Agenda items.
+            RenderAction($('select[name="Agenda_Items"]').val());
         });
 
         $('#EditAgenda').on("click", "#UpdateAgendaItem", function () {
@@ -398,4 +400,22 @@
         $('#AddAgenda').hide();
     })
 
+    function RenderAction(id) {
+        var query = {
+            AgendaItemId: id
+        }
+        console.log(query);
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
+            data: query,
+            success: function (data) {
+                $("#ActionView").empty();
+                $("#ActionView").html(data);
+            }
+        })
+    };
+
 </script>
+
+<span id="ActionView"></span>

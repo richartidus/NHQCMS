@@ -174,6 +174,7 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\AgendaActionViewModel.cs" />
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
@@ -603,6 +604,8 @@
     <Content Include="Views\User\_DetailsDisplay.cshtml" />
     <Content Include="Views\NatoBody\Delete.cshtml" />
     <Content Include="Views\Agenda\_Actions.cshtml" />
+    <Content Include="Views\Agenda\_ActionsBlank.cshtml" />
+    <Content Include="Views\Agenda\_AddAction.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -300,5 +300,39 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="AgendaItemId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult DisplayAgendaActionItems(int AgendaItemId)
+        {
+            var viewModel = default(List<AgendaActionViewModel>);
+
+            var query = _repositoryFacade.AgendaActionRepository.Get()
+                .Where(a => a.Id == AgendaItemId);
+
+                foreach (var item in query)
+                {
+                    viewModel.Add(
+                    new AgendaActionViewModel
+                    {
+                        Agenda_Item_Id = AgendaItemId,
+                        Description = item.Description,
+                        Id = item.Id,
+                        Order = item.Order
+                    });
+                }
+            if (viewModel != null) 
+            {
+                return PartialView("_Actions", viewModel);
+            }
+            else
+            {
+                return PartialView("_ActionsBlank");
+            }
+        }
 	}
 }
