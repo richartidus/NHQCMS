@@ -528,8 +528,11 @@ namespace Nato.Cms.App.Web.Controllers
         private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(DocumentFile doc)
         {
             string fileType="";
-            if(doc.CurrentFileTypeId>0)
-                fileType=_repositoryFacade.FileTypeRepository.Get(doc.CurrentFileTypeId).FileExtension;
+            if (doc.CurrentFileTypeId > 0)
+                fileType =
+                    _repositoryFacade.FileTypeRepository.Get(type => type.Id == doc.CurrentFileTypeId)
+                        .Last()
+                        .FileExtension;
 
             return new SuggestedVotingItemsViewModel
             {
