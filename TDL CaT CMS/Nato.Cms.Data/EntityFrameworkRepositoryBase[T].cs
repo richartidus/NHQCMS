@@ -86,7 +86,12 @@ namespace Nato.Cms.Data
         /// <returns>IEnumerable of entities.</returns>
         public virtual IEnumerable<TEntity> Get(bool includeArchive = false)
         {
-            return Entities.Where(entity => entity.Archived == includeArchive).ToList();
+            IEnumerable<TEntity> results = Entities;
+            if (!includeArchive)
+            {
+               results = results.Where(entity => entity.Archived == false);
+            }
+            return results.ToList();
         }
 
         /// <summary>
