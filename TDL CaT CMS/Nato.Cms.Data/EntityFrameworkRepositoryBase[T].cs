@@ -168,7 +168,23 @@ namespace Nato.Cms.Data
             Func<IQueryable<TEntity>, IOrderedEnumerable<TEntity>> orderBy = null,
             bool includeArchived = false)
         {
-            throw new NotImplementedException();
+
+            IQueryable<TEntity> query = m_entities;
+            query = query.Where(filter);
+
+            if (!includeArchived)
+            {
+                query = query.Where(entity => entity.Archived == false);
+            }
+      
+            if (orderBy != null)
+            {
+                return orderBy(query).ToList();
+            }
+            else
+            {
+                return query.ToList();
+            }           
         }
     }
 }
