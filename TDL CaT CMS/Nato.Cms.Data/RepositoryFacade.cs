@@ -35,6 +35,7 @@ namespace Nato.Cms.Data
         public IVotingHistoryRepository VotingHistoryRepository = default (IVotingHistoryRepository);
         public ISectionHeaderRepository SectionHeaderRepository = default  (ISectionHeaderRepository);
         public IAgendaItemRepository AgendaItemRepository = default (IAgendaItemRepository);
+        public IAgendaActionRepository AgendaActionRepository = default(IAgendaActionRepository);
 
         public RepositoryFacade(
             IGroupRepository grpRepo,
@@ -65,7 +66,8 @@ namespace Nato.Cms.Data
             IVotingHistoryRepository votingHistoryRepository,
             IParticipatingEntityRepository participatingEntityRepository,
             ISectionHeaderRepository sectionHeaderRepository,
-            IAgendaItemRepository agendaItemRepository)
+            IAgendaItemRepository agendaItemRepository,
+            IAgendaActionRepository agendaActionRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -96,6 +98,7 @@ namespace Nato.Cms.Data
             VotingHistoryRepository = votingHistoryRepository;
             SectionHeaderRepository = sectionHeaderRepository;
             AgendaItemRepository = agendaItemRepository;
+            AgendaActionRepository = agendaActionRepository;
         }
     }
 }
