@@ -150,5 +150,20 @@ namespace Nato.Cms.Data
                 m_DbContext.SaveChanges();
             }
         }
+
+        /// <summary>
+        /// Retrieve entities from data store based on supplied conditions
+        /// </summary>
+        /// <param name="filter">Linq expression to filter results by</param>
+        /// <param name="orderBy">Expression to order list by</param>
+        /// <param name="includeArchived">Whether to include archived or not</param>
+        /// <returns>Entities matchgin criteria</returns>
+        public IEnumerable<TEntity> Get(
+            System.Linq.Expressions.Expression<Func<TEntity, bool>> filter, 
+            Func<IQueryable<TEntity>, IOrderedEnumerable<TEntity>> orderBy = null,
+            bool includeArchived = false)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
