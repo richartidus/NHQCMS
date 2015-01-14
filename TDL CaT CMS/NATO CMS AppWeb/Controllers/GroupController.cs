@@ -242,6 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
                 GroupType = group.GroupType,
                 ExistingName = group.Name,
+                SupportStaffId = group.SupportStaff != null ? (int?)group.SupportStaff.Id : null,
                 SupportStaffName = group.SupportStaff != null ? group.SupportStaff.Name : string.Empty
             };
             return viewGroup;
@@ -264,6 +265,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group.ChangeParent(_repositoryFacade.GroupRepository.Get(viewModel.ParentId.Value));
             }
+
+            if (viewModel.SupportStaffId != null)
+            {
+                group.SupportStaffId = viewModel.SupportStaffId;
+            }
+            else
+            {
+                group.SupportStaffId = null;
+            }
+
             return group;
         }
 
