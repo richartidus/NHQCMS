@@ -215,10 +215,10 @@ namespace Nato.Cms.App.Web.Controllers
                 List<int> latestRevisions = _repositoryFacade.RevisionHistoryRepository.Get().OrderByDescending(rh => rh.Revision)
                         .DistinctBy(rh => new {rh.OriginalDocumentId}).Select(rh => rh.ThisDocumentId).ToList();
 
-                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => latestRevisions.Contains(mh.ChangeProp.DocFileId) && !mh.Movemnt.VoteFrom)
+                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get(mh => latestRevisions.Contains(mh.ChangeProp.DocFileId) && !mh.Movemnt.VoteFrom)
                         .DistinctBy(mh=>mh.ChangeProp.DocFileId).Select(mh => mh.ChangeProp.DocFileId).ToList();
 
-                var votableDocs = _repositoryFacade.DocFileRepository.Get().Where(df => latestRevisions.Contains(df.Id) && !docList.Contains(df.Id))
+                var votableDocs = _repositoryFacade.DocFileRepository.Get(df => latestRevisions.Contains(df.Id) && !docList.Contains(df.Id))
                         .Where(df => !nonVotableDocs.Contains(df.Id) && df.Status == FileStatus.Accepted && df.DocTypeId.Equals(changePropDocTypeId)).ToList();
 
                 model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
