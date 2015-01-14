@@ -46,6 +46,7 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="CommunityId"/> property
         /// </summary>
         private int m_CommunityId;
+        /// </summary>
 
         /// <summary>
         /// Shortened abbreviation of the the nations name

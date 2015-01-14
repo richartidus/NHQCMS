@@ -67,6 +67,8 @@
     <Compile Include="Account_Tests.cs" />
     <Compile Include="Notification_Tests.cs" />
     <Compile Include="AccountRejection_Tests.cs" />
+    <Compile Include="AgendaItemTests.cs" />
+    <Compile Include="SectionHeaderTests.cs" />
     <Compile Include="User_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DatabaseEntityBase_Tests.cs" />

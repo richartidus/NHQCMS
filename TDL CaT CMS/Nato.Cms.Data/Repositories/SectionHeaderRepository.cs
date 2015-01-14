@@ -1,0 +1,16 @@
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.Data.Repositories
+{
+    /// <summary>
+    /// Repository for the Service model
+    /// </summary>
+    public class SectionHeaderRepository : EntityFrameworkRepositoryBase<SectionHeader, int>, ISectionHeaderRepository
+    {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="dbContext">Name of the connection string in the config file</param>
+        public SectionHeaderRepository(CmsDbContext dbContext) : base(dbContext) { }
+    }
+}
