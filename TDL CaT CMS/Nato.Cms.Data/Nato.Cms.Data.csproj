@@ -464,6 +464,7 @@
     <Compile Include="Repositories\VotingHistoryRepository.cs" />
     <Compile Include="Repositories\VotingPeriodRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
+    <Compile Include="SqlErrorHandler.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

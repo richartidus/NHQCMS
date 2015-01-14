@@ -127,6 +127,20 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             return nationRepo;
         }
 
+        public static Mock<IParticipatingEntityRepository> MockSupportStaffSetup()
+        {
+            var supportStaff = new SupportStaff("Data Link Support Staff", 1)
+            {
+                Abbreviation = "DLSS"
+            };
+
+            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>();
+
+            participatingEntityRepo.Setup(n => n.Get<SupportStaff>(supportStaff.Id)).Returns(supportStaff);
+
+            return participatingEntityRepo;
+        }
+
         public static Mock<INatoRankTitleRepository> MockRankTitleSetup()
         {
             NatoRankTitle rankTitle = new NatoRankTitle("Mr", 1)
