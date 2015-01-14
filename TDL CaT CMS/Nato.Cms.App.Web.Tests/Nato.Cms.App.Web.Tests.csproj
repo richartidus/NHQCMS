@@ -108,6 +108,7 @@
     <Compile Include="AgendaController_Tests.cs" />
     <Compile Include="Mocks\RepositoryFacadeMocker.cs" />
     <Compile Include="GroupController_Tests.cs" />
+    <Compile Include="SupportStaffController_Tests.cs" />
     <Compile Include="UserController_Tests.cs" />
     <Compile Include="VotingControllerTests.cs" />
     <Compile Include="NatoBodyController_Tests.cs" />
