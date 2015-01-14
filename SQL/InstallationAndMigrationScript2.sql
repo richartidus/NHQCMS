@@ -1627,3 +1627,15 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 END
 --------------------------------------------------------------------------------------------------------------------------
+-- migrate the data for ML Documents  ------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[MultiLinkDocuments]) AND EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
+BEGIN
+	insert into [cms].[dbo].[MultiLinkDocuments] ("MlNumber","Id")
+	select ml.MultilinkNumber,cp.Id
+	from [DLWGCMDB].[dbo].[Multilink] ml
+	join [DLWGCMDB].[dbo].[MultilinkMembership] mlm
+	on ml.MultilinkID = mlm.MultilinkID
+	join [cms].[dbo].[ChangeProposal] cp
+	on mlm.DLCPID = cp.Id
+END
+--------------------------------------------------------------------------------------------------------------------------
