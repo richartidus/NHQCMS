@@ -315,6 +315,30 @@
     <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
       <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501051431518_Agenda.cs" />
+    <Compile Include="Migrations\201501051431518_Agenda.Designer.cs">
+      <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051516352_removed-agenda-model.cs" />
+    <Compile Include="Migrations\201501051516352_removed-agenda-model.Designer.cs">
+      <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051557544_updated-fk-On-Section-Header.cs" />
+    <Compile Include="Migrations\201501051557544_updated-fk-On-Section-Header.Designer.cs">
+      <DependentUpon>201501051557544_updated-fk-On-Section-Header.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.cs" />
+    <Compile Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.Designer.cs">
+      <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs" />
+    <Compile Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.Designer.cs">
+      <DependentUpon>201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs" />
+    <Compile Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.Designer.cs">
+      <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201412161623014_AddVoteFromParameterToMovement.cs" />
     <Compile Include="Migrations\201412161623014_AddVoteFromParameterToMovement.Designer.cs">
       <DependentUpon>201412161623014_AddVoteFromParameterToMovement.cs</DependentUpon>
@@ -326,6 +350,7 @@
     <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
+    <Compile Include="ModelMapping\AgendaItemMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
       <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
     </Compile>
@@ -350,6 +375,7 @@
     <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
+    <Compile Include="ModelMapping\SectionHeaderMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
@@ -371,11 +397,12 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
-    <Compile Include="Repositories\FileTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IChangeProposalRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\ICommentSheetRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\ICommunityRepository.cs" />
+    <Compile Include="Repositories\FileTypeRepository.cs" />
+    <Compile Include="Repositories\IAgendaItemRepository.cs" />
     <Compile Include="Repositories\GroupRepository.cs" />
     <Compile Include="Repositories\ClassificationRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IClassificationRepository.cs" />
@@ -400,6 +427,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IUserRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReleasabilityRepository.cs" />
+    <Compile Include="Repositories\ISectionHeaderRepository.cs" />
     <Compile Include="Repositories\MeetingRepository.cs" />
     <Compile Include="Repositories\MovementHistoryRepository.cs" />
     <Compile Include="Repositories\MovementRepository.cs" />
@@ -411,6 +439,8 @@
     <Compile Include="Repositories\RevisionHistoryRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
+    <Compile Include="Repositories\SectionHeaderRepository.cs" />
+    <Compile Include="Repositories\AgendaItemRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Repositories\NatoRankTitleRepository.cs" />
     <Compile Include="Repositories\ReleasabilityRepository.cs" />
@@ -633,6 +663,24 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.resx">
       <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051431518_Agenda.resx">
+      <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051516352_removed-agenda-model.resx">
+      <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051557544_updated-fk-On-Section-Header.resx">
+      <DependentUpon>201501051557544_updated-fk-On-Section-Header.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.resx">
+      <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.resx">
+      <DependentUpon>201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.resx">
+      <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

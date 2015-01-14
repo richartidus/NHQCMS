@@ -33,6 +33,8 @@ namespace Nato.Cms.Data
         public IDocumentVotingLinkRepository DocumentVotingLinkRepository = default(IDocumentVotingLinkRepository);
         public IAccountRejectionRepository AccountRejectionRepository = default(IAccountRejectionRepository);
         public IVotingHistoryRepository VotingHistoryRepository = default (IVotingHistoryRepository);
+        public ISectionHeaderRepository SectionHeaderRepository = default  (ISectionHeaderRepository);
+        public IAgendaItemRepository AgendaItemRepository = default (IAgendaItemRepository);
 
         public RepositoryFacade(
             IGroupRepository grpRepo,
@@ -48,7 +50,7 @@ namespace Nato.Cms.Data
             IMovementHistoryRepository movementHistoryRepository,
             IMovementRepository movementRepository,
             IRevisionHistoryRepository revisionHistoryRepository,
-            ICommentSheetRepository commentSheetRepository,
+            ICommentSheetRepository commentSheetRepository, 
             INatoRankTitleRepository natoRankTitleRepository,
             ICommunityRepository communityRepository,
             IConfigurationItemEditionRepository configurationItemEditionRepository,
@@ -61,7 +63,9 @@ namespace Nato.Cms.Data
             IDocumentVotingLinkRepository docVotingLinkRepository,
             IAccountRejectionRepository accountRejectionRepository,
             IVotingHistoryRepository votingHistoryRepository,
-            IParticipatingEntityRepository participatingEntityRepository)
+            IParticipatingEntityRepository participatingEntityRepository,
+            ISectionHeaderRepository sectionHeaderRepository,
+            IAgendaItemRepository agendaItemRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -90,6 +94,8 @@ namespace Nato.Cms.Data
             DocumentVotingLinkRepository = docVotingLinkRepository;
             AccountRejectionRepository = accountRejectionRepository;
             VotingHistoryRepository = votingHistoryRepository;
+            SectionHeaderRepository = sectionHeaderRepository;
+            AgendaItemRepository = agendaItemRepository;
         }
     }
 }

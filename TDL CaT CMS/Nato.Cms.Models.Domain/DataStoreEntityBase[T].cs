@@ -14,7 +14,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>    
     public abstract class DataStoreEntityBase<TEntity, TIdentifier> : IDataStoreEntity<TIdentifier> where TEntity : DataStoreEntityBase<TEntity, TIdentifier>
     {
-
         /// <summary>
         /// Unique identifier for an entity in the datastore
         /// </summary>
