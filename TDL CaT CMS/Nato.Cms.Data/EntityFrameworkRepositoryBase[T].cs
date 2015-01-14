@@ -160,12 +160,10 @@ namespace Nato.Cms.Data
         /// Retrieve entities from data store based on supplied conditions
         /// </summary>
         /// <param name="filter">Linq expression to filter results by</param>
-        /// <param name="orderBy">Expression to order list by</param>
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <returns>Entities matchgin criteria</returns>
         public IEnumerable<TEntity> Get(
             System.Linq.Expressions.Expression<Func<TEntity, bool>> filter, 
-            Func<IQueryable<TEntity>, IOrderedEnumerable<TEntity>> orderBy = null,
             bool includeArchived = false)
         {
 
@@ -176,15 +174,7 @@ namespace Nato.Cms.Data
             {
                 query = query.Where(entity => entity.Archived == false);
             }
-      
-            if (orderBy != null)
-            {
-                return orderBy(query).ToList();
-            }
-            else
-            {
-                return query.ToList();
-            }           
+            return query.ToList();          
         }
     }
 }
