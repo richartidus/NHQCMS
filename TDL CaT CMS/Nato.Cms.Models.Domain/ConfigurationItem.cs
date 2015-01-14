@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for property <see cref="Custodian"/>
         /// </summary>
-        private Nation m_Custodian = default(Nation);
+        private ParticipatingEntity m_Custodian = default(ParticipatingEntity);
 
         /// <summary>
         /// Member variable for property <see cref="Group"/>
@@ -88,7 +88,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Customdian of the Configuration item
         /// </summary>
-        public virtual Nation Custodian
+        public virtual ParticipatingEntity Custodian
         {
             get
             {

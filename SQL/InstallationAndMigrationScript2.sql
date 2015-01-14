@@ -312,9 +312,13 @@ INSERT INTO [cms].[dbo].[Nation] ("Id","ShortAbbreviation","CommunityId") VALUES
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7);
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
 
-	INSERT INTO [cms].[dbo].[FileTypes] ("FileExtension", "TemplateExtension", "TypeName") VALUES
-	('.docx','.dotx','WordDoc'),
-	('.pdf','.pdf','PDF');
+	SET IDENTITY_INSERT [cms].[dbo].[FileTypes] ON
+
+	INSERT INTO [cms].[dbo].[FileTypes] ("Id","FileExtension", "TemplateExtension", "TypeName") VALUES
+	(1,'.docx','.dotx','WordDoc'),
+	(2,'.pdf','.pdf','PDF');
+
+	SET IDENTITY_INSERT [cms].[dbo].[FileTypes] OFF
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
 	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order")
@@ -355,7 +359,7 @@ SET @DefaultDate = '1901-01-01 00:00:00.000'
 SET @TDLCatId = (SELECT Id FROM [cms].[dbo].[Group] WHERE Name='TDL CaT')
 --------------------------------------------------------------------------------------------------------------------------
 ----- populate the nation matching table ---------------------------------------------------------------------------------
-INSERT INTO @TempNationMatching
+INSERT INTO @TempNationMatching(newNationId,oldNationId)
 SELECT NewNation.Id,OldNation.NationID
 FROM [DLWGCMDB].DBO.Nation OldNation
 INNER JOIN [cms].dbo.ParticipatingEntity NewNation
@@ -390,12 +394,11 @@ BEGIN
 	FROM [DLWGCMDB].dbo.ConfigurationItem oci
 	INNER JOIN @TempNationMatching tnm
 	ON tnm.oldNationId = oci.CustodianNation
-	WHERE OCI.CustodianNation != 8
 
 	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] ON;
 	INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
-	SELECT *
-	FROM @TempConfigurationItem
+	SELECT c.Id,c.Name,c.Abbreviation,c.active,c.CiOrder,c.dormant,c.custodian,c.groupId
+	FROM @TempConfigurationItem c
 	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------

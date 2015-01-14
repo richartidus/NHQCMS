@@ -282,6 +282,10 @@
     <Compile Include="Migrations\201501131420166_RefactorDocumentsAndFiles.Designer.cs">
       <DependentUpon>201501131420166_RefactorDocumentsAndFiles.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501140950507_ChangeCustodianToEntity.cs" />
+    <Compile Include="Migrations\201501140950507_ChangeCustodianToEntity.Designer.cs">
+      <DependentUpon>201501140950507_ChangeCustodianToEntity.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -680,6 +684,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.resx">
       <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501140950507_ChangeCustodianToEntity.resx">
+      <DependentUpon>201501140950507_ChangeCustodianToEntity.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
