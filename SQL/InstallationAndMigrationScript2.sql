@@ -352,6 +352,7 @@ DECLARE @tempChangeProposalDocument TABLE (configItemId int, number int,docId in
 DECLARE @tempMultiLink TABLE (changePropId int,MlNumber int)
 DECLARE @IgnoreList TABLE (Id int)
 DECLARE @badMeetings TABLE (id int)
+DECLARE @TempCommentSheetDocument TABLE (changeProposalNumber int,id int,Linkable bit,originator int,doctypeId int)
 DECLARE @MeetingId int
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
@@ -1637,5 +1638,69 @@ BEGIN
 	on ml.MultilinkID = mlm.MultilinkID
 	join [cms].[dbo].[ChangeProposal] cp
 	on mlm.DLCPID = cp.Id
+END
+--------------------------------------------------------------------------------------------------------------------------
+-- migrate the comment sheet data ----------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS  (SELECT * FROM [cms].[dbo].[ChangeProposal])
+BEGIN
+	IF EXISTS (SELECT * FROM @tempFile)
+	BEGIN
+		DELETE FROM @tempFile
+		DELETE FROM @tempRevision
+	END
+
+	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
+	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,c.OriginatingNationID,c.DLCPID
+	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
+	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+
+	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
+	SELECT c.DLCPCommentSheetID, replace(c.ElectronicDocument,'.%',''),1,c.SubmissionStatusID,c.DateCreated,c.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+
+	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
+	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,c.OriginatingNationID,c.DLCPID
+	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
+	WHERE C.ElectronicDocument  LIKE '%.pdf'
+
+	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
+	SELECT c.DLCPCommentSheetID, replace(c.ElectronicDocument,'.%',''),2,c.SubmissionStatusID,c.DateCreated,c.AcceptedDate
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	WHERE C.ElectronicDocument  LIKE '%.pdf'
+
+	INSERT INTO [cms].[dbo].[Document]("Id","DocTypeId","OriginatorId","Archived")
+	SELECT c.id,c.doctypeId,c.originator,0
+	FROM @TempCommentSheetDocument c
+
+	INSERT INTO [cms].[dbo].[CommentSheet]("Id","ChangePropId","Linkable")
+	SELECT c.id,c.changeProposalNumber,c.Linkable
+	FROM @TempCommentSheetDocument c
+
+	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
+	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
+	FROM @tempFile f
+
+	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
+	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,c.DistributionCaveat,0,''
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	JOIN @tempFile tf
+	ON c.DLCPCommentSheetID = tf.docId
+	JOIN [cms].[dbo].[FileBase] fb
+	ON tf.name=fb.Name
+	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+
+	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
+	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,c.DistributionCaveat,0,''
+	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	JOIN @tempFile tf
+	ON c.DLCPCommentSheetID = tf.docId
+	JOIN [cms].[dbo].[FileBase] fb
+	ON tf.name=fb.Name
+	WHERE C.ElectronicDocument  LIKE '%.pdf'
+
+	INSERT INTO [cms].[dbo].[FileRevision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
+	SELECT r.fileId,r.classificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
+	FROM @tempRevision r
 END
 --------------------------------------------------------------------------------------------------------------------------
