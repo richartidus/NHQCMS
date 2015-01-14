@@ -486,8 +486,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private VotingDocumentData ConvertToDocumentData(DocumentFile doc)
         {
-            MovementHistory movement = _repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangeProp.DocFileId.Equals(doc.Id));
-            string extension = !doc.CurrentFileTypeId.Equals(0)?_repositoryFacade.FileTypeRepository.Get(doc.CurrentFileTypeId).FileExtension:string.Empty;
+            MovementHistory movement = _repositoryFacade.MovementHistoryRepository.Get(history => history.ChangeProp.DocFileId == doc.Id)
+                    .Last();
+
+            string extension = !doc.CurrentFileTypeId.Equals(0) ? _repositoryFacade.FileTypeRepository.Get(fileType => fileType.Id == doc.CurrentFileTypeId).First().FileExtension : string.Empty;
+            
             VotingDocumentData data = new VotingDocumentData
             {
                 DocId = doc.Id,
