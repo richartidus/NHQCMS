@@ -36,5 +36,15 @@ namespace Nato.Cms.App.Web.Controllers
             var supportStaffs = m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>().OrderBy(supportStaff => supportStaff.Name);
             return View("Index", supportStaffs);
         }
+
+        /// <summary>
+        /// Gets the new view to create a new Support Staff group.
+        /// </summary>
+        /// <returns>View containing the form to create a new Support Staff group.</returns>
+        [HttpGet]
+        public ViewResult New()
+        {
+            return View("New");
+        }
     }
 }

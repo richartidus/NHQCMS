@@ -3,6 +3,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -23,6 +25,20 @@ namespace Nato.Cms.App.Web.Tests
             var result = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", result.ViewName);
+            Assert.IsInstanceOfType(result.Model, typeof(IEnumerable<SupportStaff>));
+        }
+
+        /// <summary>
+        /// Ensures the New page is loaded correctly for GET requests.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffNewGet_Test()
+        {
+            var controller = GetSupportStaffControllerWithMocks();
+
+            var result = controller.New() as ViewResult;
+
+            Assert.AreEqual("New", result.ViewName);
         }
 
         /// <summary>

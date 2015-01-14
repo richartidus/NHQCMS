@@ -12,6 +12,8 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public abstract class ParticipatingEntity : DataStoreEntityBase<ParticipatingEntity, int>
     {
+        public const int NAME_MAX_LENGTH = 60;
+
         /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
