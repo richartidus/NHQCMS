@@ -290,6 +290,10 @@
     <Compile Include="Migrations\201501131128565_MeetingHostToParticipatingEntity.Designer.cs">
       <DependentUpon>201501131128565_MeetingHostToParticipatingEntity.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.cs" />
+    <Compile Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.Designer.cs">
+      <DependentUpon>201501140855300_FixSupportStaffReferenceInGroup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -655,6 +659,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501131128565_MeetingHostToParticipatingEntity.resx">
       <DependentUpon>201501131128565_MeetingHostToParticipatingEntity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.resx">
+      <DependentUpon>201501140855300_FixSupportStaffReferenceInGroup.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

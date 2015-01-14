@@ -115,6 +115,11 @@ namespace Nato.Cms.Models.Domain
         public string DocumentPrefix { get; set; }
 
         /// <summary>
+        /// ID of the groups support staff. Used by EF for navigation.
+        /// </summary>
+        public int? SupportStaffId { get; set; }
+
+        /// <summary>
         /// The support staff for the group.
         /// </summary>
         public virtual SupportStaff SupportStaff { get; set; }
