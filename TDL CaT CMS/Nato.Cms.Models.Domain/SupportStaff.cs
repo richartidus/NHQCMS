@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The length of the abbreviation.
         /// </summary>
-        private const int ABBREVIATION_LENGTH = 5;
+        public const int ABBREVIATION_LENGTH = 5;
 
         /// <summary>
         /// The method to use when validating the abbreviation length.

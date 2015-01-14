@@ -10,9 +10,8 @@
     <table class="table sortable-table">
         <thead>
             <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.Name)
-                </th>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th>@Html.DisplayNameFor(model => model.Abbreviation)</th>
             </tr>
         </thead>
 
@@ -21,6 +20,7 @@
             {
                 <tr>
                     <td>@Html.ActionLink(supportStaff.Name, "Update", "SupportStaff", new { supportStaff.Id }, null)</td>
+                    <td>@Html.DisplayFor(modelItem => supportStaff.Abbreviation)</td>
                 </tr>
             }
         </tbody>
