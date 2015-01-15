@@ -1,8 +1,10 @@
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
+using System.Net;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -88,6 +90,69 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a form to update the requested Support Staff.
+        /// </summary>
+        /// <param name="id">The ID of the Support Staff to update.</param>
+        /// <returns>View containing form to update Support Staff.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var entity = m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>(id);
+                var viewModel = ConvertToViewModel(entity);
+                result = View("Update", viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                result = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Processes an update to a SupportStaff entity.
+        /// </summary>
+        /// <param name="viewModel">The form data to use for the update.</param>
+        /// <returns>Redirect to index on success, update form with error otherwise.</returns>
+        [HttpPost]
+        public ActionResult Update(SupportStaffViewModel viewModel)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var entity = ConvertToDomainModel(viewModel);
+                    m_repositoryFacade.ParticipatingEntityRepository.Save(entity);
+                    result = RedirectToAction("Index");
+                }
+                catch (DbUpdateException ex)
+                {
+                    if (SqlErrorHandler.CheckForUniqueError(ex))
+                    {
+                        ModelState.AddModelError(string.Empty, "One or more fields contain a value that is already in use by another Support Staff group.");
+                        result = View("Update", viewModel);
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+            }
+            else
+            {
+                result = View("Update", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Converts a support staff view model to a domain model.
         /// </summary>
         /// <param name="viewModel">The view model to convert from.</param>
@@ -100,6 +165,23 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return domainModel;
+        }
+
+        /// <summary>
+        /// Converts a support staff model to a view model.
+        /// </summary>
+        /// <param name="domainModel">The domain model to convert from.</param>
+        /// <returns>View model representation of the passed domain model.</returns>
+        private SupportStaffViewModel ConvertToViewModel(SupportStaff domainModel)
+        {
+            var viewModel = new SupportStaffViewModel
+            {
+                Id           = domainModel.Id,
+                Name         = domainModel.Name,
+                Abbreviation = domainModel.Abbreviation
+            };
+
+            return viewModel;
         }
     }
 }
