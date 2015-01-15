@@ -278,6 +278,10 @@
     <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.Designer.cs">
       <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.cs" />
+    <Compile Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.Designer.cs">
+      <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -681,6 +685,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.resx">
       <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.resx">
+      <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
