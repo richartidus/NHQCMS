@@ -115,9 +115,10 @@
             setTimeout(function () {
                 $('#saveNewAction')
                 .removeClass('btn-success')
-                .addClass('btn-primary')
+                .addClass('btn-primary').html("Save");
+                RenderAction($('select[name="Agenda_Items"]').val());
+            }, 1000)
 
-            }, 2750)
         }
     })
     };

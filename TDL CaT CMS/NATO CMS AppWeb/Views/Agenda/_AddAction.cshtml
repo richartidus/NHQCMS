@@ -21,7 +21,7 @@
         </h4>
         <div class="form-group">
             <form class="form-inline">
-                @Html.ValidationSummary(false)
+                @Html.ValidationSummary(true)
 
                 @Html.LabelFor(modelItem => Model.Order):
                 @Html.EditorFor(modelItem => Model.Order)
@@ -64,9 +64,9 @@
             setTimeout(function () {
                 $('#saveNewAction')
                 .removeClass('btn-success')
-                .addClass('btn-primary')
-
-            }, 2750)
+                .addClass('btn-primary').html("Save");
+                RenderAction($('select[name="Agenda_Items"]').val());
+            }, 1000)
         }
     })
     };

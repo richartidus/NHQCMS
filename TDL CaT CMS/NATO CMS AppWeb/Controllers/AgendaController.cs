@@ -302,10 +302,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// 
+        /// Responsable for the Actions section.
         /// </summary>
-        /// <param name="AgendaItemId"></param>
-        /// <returns></returns>
+        /// <param name="AgendaItemId">Used when looking up all Actions that belong to an Agenda.</param>
+        /// <returns>Partial view for either no pre-existing data or a partial view containing the Actions.</returns>
         [HttpPost]
         public ActionResult DisplayAgendaActionItems(int AgendaItemId)
         {
@@ -336,10 +336,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// 
+        /// Adds a new Action pertaining to an Agenda to the database.
         /// </summary>
-        /// <param name="postData"></param>
-        /// <returns></returns>
+        /// <param name="postData">All required params of the AgendaActionViewModel object.</param>
+        /// <returns>Json which contains whether or not the update was successful (and any exception message).</returns>
         [HttpPost]
         public JsonResult SaveAction(AgendaActionViewModel postData)
         {
@@ -365,6 +365,36 @@ namespace Nato.Cms.App.Web.Controllers
                 exception = ex.Message;
             }
 
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Updates an individual action that belongs to an Agenda.
+        /// </summary>
+        /// <param name="postData">Contains the Id of the Action along with the Order and the Description.</param>
+        /// <returns>Json which contains whether or not the update was successful (and any exception message).</returns>
+        [HttpPost]
+        public JsonResult EditAction(AgendaActionViewModel postData)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+
+            try
+            {
+                var agendaAction = new AgendaAction(postData.Id)
+                {
+                    Order = postData.Order,
+                    Description = postData.Description
+                };
+
+                _repositoryFacade.AgendaActionRepository.Save(agendaAction);
+                success = true;
+            }
+            catch(Exception ex)
+            {
+                success = false;
+                exception = ex.Message;
+            }
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
 	}
