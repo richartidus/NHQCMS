@@ -242,15 +242,16 @@ namespace Nato.Cms.App.Web.Controllers
                     _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
                 }
             }
-
-            List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
-            if (activeVotes.Any())
+            if (doc.DocType.Abbreviation.Equals("CP"))
             {
-                VotingPeriod vote = activeVotes.First();
-                DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
-                _repositoryFacade.DocumentVotingLinkRepository.Save(link);
+                List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
+                if (activeVotes.Any())
+                {
+                    VotingPeriod vote = activeVotes.First();
+                    DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
+                    _repositoryFacade.DocumentVotingLinkRepository.Save(link);
+                }
             }
-
             return RedirectToAction("PendingDocuments", new { groupId = doc.Meeting.GroupId });
         }
         #endregion

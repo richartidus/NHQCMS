@@ -257,7 +257,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid additonal emails can be correctly set
+        /// Makes sure valid additional emails can be correctly set
         /// </summary>
         [TestMethod]
         public void ValidAdditionalEmail_Test()
@@ -276,7 +276,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the addtional email property
+        /// Make sure whitespace is correctly trimmed from the additional email property
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnAdditionalEmail_Test()
@@ -433,7 +433,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the addtional address info property
+        /// Make sure whitespace is correctly trimmed from the additional address info property
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnAdditionalAddressInfo_Test()
@@ -472,7 +472,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the addtional address info property
+        /// Make sure whitespace is correctly trimmed from the additional address info property
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnStreet_Test()
@@ -551,7 +551,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the addtional address info property
+        /// Make sure whitespace is correctly trimmed from the additional address info property
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnZip_Test()
@@ -622,6 +622,36 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User { SuperUser = expectedValue };
             Assert.AreEqual(expectedValue, user.SuperUser);
+        }
+
+        /// <summary>
+        /// Ensures that GetParticipatingEntity returns the nation when the user does not have an associated body.
+        /// </summary>
+        [TestMethod]
+        public void GetParticipatingEntityWithoutAssocBody_Test()
+        {
+            var nation = new Nation("Test Nation");
+            var user = new User { Nationality = nation };
+
+            var participatingEntity = user.GetParticipatingEntity();
+
+            Assert.AreEqual(nation, participatingEntity);
+        }
+
+        /// <summary>
+        /// Ensures that GetParticipatingEntity returns the associated body when the user has one.
+        /// </summary>
+        [TestMethod]
+        public void GetParticipatingEntityWithAssocBody_Test()
+        {
+            var nation = new Nation("Test Nation");
+            var associatedBody = new NatoBody("Allied Command Operations");
+            var user = new User { Nationality = nation, AssociatedBody = associatedBody };
+
+            var participatingEntity = user.GetParticipatingEntity();
+
+            Assert.AreEqual(associatedBody, participatingEntity);
+            Assert.AreNotEqual(nation, participatingEntity);
         }
     }
 }

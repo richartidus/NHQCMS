@@ -421,6 +421,10 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                    
+                    //Prevent user from changing their own nationality by resetting it to their current nationality.
+                    model.NationId = user.Nationality.Id;
+
                     user = UpdateUser(user, model);
                     user.SaveChanges();
 
