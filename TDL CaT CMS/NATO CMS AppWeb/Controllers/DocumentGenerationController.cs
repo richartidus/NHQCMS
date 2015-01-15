@@ -372,6 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
                // Group = mainDoc.Meeting.Group,
               //  Title = mainDoc.Title,
             };
+            model.DocumentLink.ForEach(l=>l.Name=l.Name.Replace(_repositoryFacade.FileTypeRepository.Get(l.CurrentFileTypeId).FileExtension,""));
 
             if (Session["model"] != null)
                 Session["model"] = model;
