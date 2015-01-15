@@ -1,0 +1,527 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using System.Web.Script.Serialization;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
+namespace Nato.Cms.App.Web.Tests
+{
+    /// <summary>
+    /// Unit tests for the Agenda Controller.
+    /// Each new unit of functionality should be in it's own region.
+    /// </summary>
+    [TestClass]
+    public class AgendaController_Tests
+    {
+        #region Displaying Data On The View
+        /// <summary>
+        /// Ensures that we are returning an Action Result.
+        /// </summary>
+        [TestMethod]
+        public void Index_Page_Exists()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade();
+            var controller = new AgendaController(mockFacade.Object);
+            var result = controller.Index();
+
+            Assert.IsInstanceOfType(result, typeof(ActionResult));
+        }
+
+        /// <summary>
+        /// We expect the Agenda to display the number of the meeting. This is not 
+        /// to be confused with the Id of the meeting (which is passed in to the URL).
+        /// </summary>
+        [TestMethod]
+        public void Manage_Agenda_Displays_Argument_Meeting_Id()
+        {
+            const int expectedMeetingNumber = 5; 
+            var mockContext = new Mock<IMeetingRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockContext.Setup(g => g.Get(It.IsAny<int>()))
+                .Returns(() =>
+                {
+                    var mockMeeting = new Mock<Meeting>().Object;
+                    mockMeeting.Number = expectedMeetingNumber;
+                    return mockMeeting;
+                });
+            mockFacade.MeetingRepository = mockContext.Object; 
+            var controller = new AgendaController(mockFacade); 
+            var view = controller.Manage(3) as ViewResult;     // Store our view.
+            var returnedModel = (AgendaViewModel)view.Model;   // Must cast as view model type.
+
+            Assert.AreEqual(returnedModel.Section_Header_Meeting_Number, expectedMeetingNumber);
+        }
+
+        /// <summary>
+        /// Checks that the list of Section Headers are returned in Json, and that the 
+        /// type of serialized item is of the Section Header model.
+        /// </summary>
+        [TestMethod]
+        public void Get_Json_Result_From_Controller_For_Agenda_Section_Headers()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade();
+            var controller = new AgendaController(mockFacade.Object);
+            var result     = controller.GetSectionHeaders(8);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+            Assert.IsInstanceOfType(result.Data, typeof(List<GetSectionHeadersViewModel>));
+        }
+
+        /// <summary>
+        /// Checks that we are returning a descending list of section headers based on their relative order.
+        /// </summary>
+        [TestMethod]
+        public void Getting_Section_Headers_Returned_In_Asscending_Order()
+        {
+            var json = new JavaScriptSerializer();
+            // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
+            var testInputData = new List<SectionHeader>
+            {
+                new SectionHeader{Position = 1, MeetingId = 8},
+                new SectionHeader{Position = 3, MeetingId = 8},
+                new SectionHeader{Position = 2, MeetingId = 8}
+            };
+
+            var testOutputData = new List<GetSectionHeadersViewModel>
+            {
+                new GetSectionHeadersViewModel{Position = 1, Section_Header_Name = ""},
+                new GetSectionHeadersViewModel{Position = 3, Section_Header_Name = ""},
+                new GetSectionHeadersViewModel{Position = 2, Section_Header_Name = ""}
+            };
+
+            // Ascending order.
+            var expected = json.Serialize(testOutputData.OrderBy(x => x.Position).ToList());
+
+            var nonOrdered = json.Serialize(testOutputData);
+
+            var mockContext = new Mock<ISectionHeaderRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockContext.Setup(context => context.Get(false)).Returns(() => testInputData);
+
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+            var result = json.Serialize(controller.GetSectionHeaders(8).Data);
+
+            Assert.AreEqual(expected, result);
+            Assert.AreNotEqual(nonOrdered, result); // Because this shouldn't be ordered - checks the test data is not in order.
+        }
+
+        /// <summary>
+        /// Checks that we are returning a descending list of section headers based on their relative order.
+        /// </summary>
+        [TestMethod]
+        public void Getting_Agenda_Item_Returned_In_Asscending_Order()
+        {
+            var json = new JavaScriptSerializer();
+            // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
+            var testInputData = new List<AgendaItem>
+            {
+                new AgendaItem{Position = 1, SectionHeaderId = 8, Name = "a"},
+                new AgendaItem{Position = 3, SectionHeaderId = 8, Name = "a"},
+                new AgendaItem{Position = 2, SectionHeaderId = 8, Name = "a"}
+            };
+
+            var expected = "[{\"Id\":0,\"Name\":\"a\",\"Position\":1,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":2,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":3,\"Use_Next_Agenda\":false}]";
+
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockContext.Setup(context => context.Get(false)).Returns(() => testInputData);
+
+            mockFacade.AgendaItemRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+            var result = json.Serialize(controller.GetAgendaItems(8).Data);
+
+            Assert.AreEqual(expected, result);
+        }
+
+        /// <summary>
+        /// We need to be sure that given an Id of a Section Header, that we are returned 
+        /// all the Agenda Items that pertain to that Section Header.
+        /// </summary>
+        [TestMethod]
+        public void Get_Json_Result_From_Controller_For_Agenda_Items()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade();
+            var controller = new AgendaController(mockFacade.Object);
+            var result = controller.GetAgendaItems(8);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+        #endregion
+
+        #region Saving A Section Header
+        /// <summary>
+        /// Check that we are returned the Json "yep! everything is okay!" response (true)
+        /// as we mock the storage procedure with valid data.
+        /// </summary>
+        [TestMethod]
+        public void Save_New_Section_Header_Returns_Correct_Json()
+        {
+            var json              = new JavaScriptSerializer();
+            var expected          = "{\"Success\":true,\"Exception\":null}";
+            var newSectionHeader = new AgendaViewModel { Section_Header_Name = "Example Name" };
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result     = controller.SaveSectionHeader(newSectionHeader).Data;
+            var actual     = json.Serialize(result);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// Tests that we are catching exceptions on Saving, and that we fail gracefully.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Invalid_Section_Throws_Exception()
+        {
+            var newSectionHeader = new SectionHeader();
+            var viewModel        = new AgendaViewModel();
+            var mockContext      = new Mock<ISectionHeaderRepository>();
+            var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
+
+            mockContext.Setup(context => context.Save(newSectionHeader))
+                .Throws<Exception>();
+            // Now pass our new mockd up and setup repository to the facade.
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                controller.SaveSectionHeader(viewModel);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observed.
+                // Why are we catching exception? Well, whilst the DbEntityValidationException
+                // inherits from System.Exception, I was getting an "does not inherit from System.Exception" error.
+            }
+
+        }
+
+        /// <summary>
+        /// Even though we throw an exception on save failure, we want to make sure the 
+        /// error is reflected in the json message that is returned.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Null_Section_Returns_Correct_Json()
+        {
+            var newSectionHeader = new SectionHeader();
+            var mockContext      = new Mock<ISectionHeaderRepository>();
+            var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
+            var viewModel        = new AgendaViewModel { };
+            var expected         = "{\"Success\":false,\"Exception\":\"Value cannot be null.\\r\\nParameter name: Section Header Null\"}";
+            var result           = default(JsonResult);
+            var json             = new JavaScriptSerializer();
+
+
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                result = controller.SaveSectionHeader(viewModel);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observerd.
+            }
+            finally // Just make sure that we are getting the correct json back.
+            {
+                var actual = json.Serialize(result.Data);
+                Assert.AreEqual(expected, actual);
+            }
+        }
+
+        /// <summary>
+        /// Even though we throw an exception on save failure, we want to make sure the 
+        /// error is reflected in the json message that is returned.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Empty_Section_Returns_Correct_Json()
+        {
+            var newSectionHeader = new SectionHeader();
+            var mockContext      = new Mock<ISectionHeaderRepository>();
+            var mockFacade       = RepositoryFacadeMocker.MockFacade().Object;
+            var viewModel        = new AgendaViewModel { Section_Header_Name = "" };
+            var expected         = "{\"Success\":false,\"Exception\":\"Section Header Blank\"}";
+            var result           = default(JsonResult);
+            var json             = new JavaScriptSerializer();
+
+
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                result = controller.SaveSectionHeader(viewModel);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observerd.
+            }
+            finally // Just make sure that we are getting the correct json back.
+            {
+                var actual = json.Serialize(result.Data);
+                Assert.AreEqual(expected, actual);
+            }
+        }
+        #endregion
+
+        #region Saving An Agenda Item
+        /// <summary>
+        /// Check that we are returned the Json "yep! everything is okay!" response (true)
+        /// as we mock the storage procedure with valid data.
+        /// </summary>
+        [TestMethod]
+        public void Save_New_Agenda_Item_Returns_Correct_Json()
+        {
+            var json     = new JavaScriptSerializer();
+            var expected = "{\"Success\":true,\"Exception\":null}";
+
+            var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
+            var controller    = new AgendaController(mockFacade);
+            var newAgendaItem = new AgendaItemSaveViewModel { Name = "George" };
+
+            var result = controller.SaveAgendaItem(newAgendaItem).Data; // Grab the json data result.
+            var actual = json.Serialize(result);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// Tests that we are catching exceptions on Saving, and that we fail gracefully.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Invalid_Agenda_Item_Throws_Exception()
+        {
+            var newAgendaItem = new AgendaItemSaveViewModel();
+            var agendaItem    = new AgendaItem();
+            var mockContext   = new Mock<IAgendaItemRepository>();
+            var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
+
+            mockContext.Setup(context => context.Save(agendaItem))
+                .Throws<Exception>();
+            // Now pass our new mockd up and setup repository to the facade.
+            mockFacade.AgendaItemRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                controller.SaveAgendaItem(newAgendaItem);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observed.
+                // Why are we catching exception? Well, whilst the DbEntityValidationException
+                // inherits from System.Exception, I was getting an "does not inherit from System.Exception" error.
+            }
+
+        }
+
+        /// <summary>
+        /// Even though we throw an exception on save failure, we want to make sure the 
+        /// error is reflected in the json message that is returned.
+        /// </summary>
+        [TestMethod]
+        public void Saving_New_Invalid_Agenda_Returns_Correct_Json()
+        {
+            var newAgendaItem = new AgendaItem();
+            var mockContext   = new Mock<IAgendaItemRepository>();
+            var agendaItem = new AgendaItemSaveViewModel { Name = "George", Position = 5, SectionHeaderId = 1 };
+            var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
+            var result        = default(JsonResult);
+
+
+            mockContext.Setup(context => context.Save(newAgendaItem))
+                .Throws(new Exception()); // Test that we are returning that message too.
+            mockFacade.AgendaItemRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                result = controller.SaveAgendaItem(agendaItem);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observerd.
+            }
+            finally // Just make sure that we are getting the correct json back.
+            {
+                Assert.IsInstanceOfType(result, typeof(JsonResult));
+            }
+        }
+        #endregion
+
+        #region Deleting A Section Header
+        /// <summary>
+        /// When we have a successful save from the database, ensure that the returned json illustrates this.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Section_Header_Returns_Correct_Json()
+        {
+            var json     = new JavaScriptSerializer();
+            var expected = "{\"Success\":true,\"Exception\":null}";
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result = controller.DeleteSectionHeader(8).Data; // Grab the json data result.
+            var actual = json.Serialize(result);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// When something goes wrong with the delete, we expect that this will be caught 
+        /// and that the 
+        /// </summary>
+        [TestMethod]
+        public void Deleting_Invalid_Section_Header_Results_In_Exception_Thrown()
+        {
+            var mockContext = new Mock<ISectionHeaderRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+
+            mockContext.Setup(context => context.Delete(8))
+                .Throws<Exception>();
+
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                controller.DeleteSectionHeader(8);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior observed.
+            }
+        }
+
+        /// <summary>
+        /// Even though we throw an exception on delete faulure, we need to know that we have failed!
+        /// Thus, as a result we want to ensure that we are returned the correct json message.
+        /// </summary>
+        [TestMethod]
+        public void Deleting_Invalid_Section_Header_Results_In_Json()
+        {
+            var mockContext   = new Mock<ISectionHeaderRepository>();
+            var mockFacade    = RepositoryFacadeMocker.MockFacade().Object;
+            var result        = default(JsonResult);
+
+            mockContext.Setup(context => context.Delete(8))
+                .Throws(new Exception());
+
+            mockFacade.SectionHeaderRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                result = controller.DeleteSectionHeader(8);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior observed.
+            }
+            finally
+            {
+                var actual = result;
+                Assert.IsInstanceOfType(actual, typeof(JsonResult));
+            }
+        }
+        #endregion
+
+        #region Deleting An Agenda Item
+        /// <summary>
+        /// When we have a successful save from the database, ensure that the returned json illustrates this.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Agenda_Item_Returns_Correct_Json()
+        {
+            var json = new JavaScriptSerializer();
+            var expected = "{\"Success\":true,\"Exception\":null}";
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result = controller.DeleteAgendaItem(8).Data; // Grab the json data result.
+            var actual = json.Serialize(result);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// When something goes wrong with the delete, we expect that this will be caught 
+        /// and that the 
+        /// </summary>
+        [TestMethod]
+        public void Deleting_Invalid_Agenda_Item_Results_In_Exception_Thrown()
+        {
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+
+            mockContext.Setup(context => context.Delete(8))
+                .Throws<Exception>();
+
+            mockFacade.AgendaItemRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                controller.DeleteAgendaItem(8);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior observed.
+            }
+        }
+
+        /// <summary>
+        /// Even though we throw an exception on delete faulure, we need to know that we have failed!
+        /// Thus, as a result we want to ensure that we are returned the correct json message.
+        /// </summary>
+        [TestMethod]
+        public void Deleting_Invalid_Agenda_Item_Results_In_Correct_Json()
+        {
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade  = RepositoryFacadeMocker.MockFacade().Object;
+            var result      = default(JsonResult);
+
+            mockContext.Setup(context => context.Delete(8))
+                .Throws(new Exception());
+
+            mockFacade.AgendaItemRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                result = controller.DeleteAgendaItem(8);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior observed.
+            }
+            finally
+            {
+                var actual = result;
+                Assert.IsInstanceOfType(actual, typeof(JsonResult));
+            }
+        }
+        #endregion
+    }
+}

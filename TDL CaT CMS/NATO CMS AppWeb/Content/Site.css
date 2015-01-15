@@ -132,6 +132,11 @@ input[type="checkbox"].input-validation-error {
     width: 50%;
 }
 
+/* George /Agenda/Manage/ */
+#dropDownHeader, #dropDownAgenda, #sectionTitle, #Add_sectionTitle, #editAgendaTitle, #agendaTitle {
+    max-width: 100%;
+}
+
 .grey {
     background-color: grey;
 }

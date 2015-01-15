@@ -699,6 +699,31 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Nation Country { get; set; }
 
+        /// <summary>
+        /// The participating entity the user is associated with.
+        /// </summary>
+        public virtual ParticipatingEntity AssociatedBody { get; set; }
+
+        /// <summary>
+        /// Gets the users participating entity.
+        /// </summary>
+        /// <returns>The associated body if they have one, otherwise returns their nationality.</returns>
+        public ParticipatingEntity GetParticipatingEntity()
+        {
+            var participatingEntity = default(ParticipatingEntity);
+
+            if (AssociatedBody == null)
+            {
+                participatingEntity = Nationality;
+            }
+            else
+            {
+                participatingEntity = AssociatedBody;
+            }
+
+            return participatingEntity;
+        }
+
         //constructor for EF
         public User() { }
 
