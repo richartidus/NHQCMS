@@ -181,6 +181,7 @@
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />

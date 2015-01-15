@@ -4,7 +4,6 @@ using System.Web.Security;
 using Moq;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
@@ -14,12 +13,13 @@ namespace Nato.Cms.App.Web.Tests.Mocks
     {
         public static Mock<RepositoryFacade> MockFacade()
         {
-            var mockClassification = new Mock<IClassificationRepository>() { DefaultValue = DefaultValue.Mock };
             var mockGroup = new Mock<IGroupRepository>();
+            var mockConfig = new Mock<IConfigurationItemRepository>();
             var mockMeeting = new Mock<IMeetingRepository>();
             var mockDnco = new Mock<IDocumentNumberComponentOrderingRepository>();
-            var mockConfig = new Mock<IConfigurationItemRepository>();
             var mockDocType = new Mock<IDocumentTypeRepository>();
+            var mockDocument = new Mock<IDocumentRepository>();
+            var mockClassification = new Mock<IClassificationRepository>() { DefaultValue = DefaultValue.Mock };
             var mockRelease = new Mock<IReleasabilityRepository>();
             var mockUser = new Mock<IUserRepository>();
             var mockMovementHist = new Mock<IMovementHistoryRepository>();
@@ -37,10 +37,12 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockVotingHistory = new Mock<IVotingHistoryRepository>();
             var mockAgendaItems = new Mock<IAgendaItemRepository>();
             var mockSectionHeader = new Mock<ISectionHeaderRepository>();
+            var mockFileBase = new Mock<IFileBaseRepository>();
 
             return new Mock<RepositoryFacade>(
                 mockGroup.Object,
                 mockMeeting.Object,
+                mockDocument.Object,
                 mockClassification.Object,
                 mockDnco.Object,
                 mockConfig.Object,
@@ -60,6 +62,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockAccountRejection.Object,
                 mockVotingHistory.Object,
                 mockParticipatingEntity.Object,
+                mockFileBase.Object,
                 mockSectionHeader.Object,
                 mockAgendaItems.Object);
 
