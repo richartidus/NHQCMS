@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string Nation { get; set; }
 
-        public List<Document> DocumentLink { get; set; }
+        public List<FileRevision> DocumentLink { get; set; }
 
         public int? MlNumber { get; set; }
     }

@@ -50,7 +50,12 @@ namespace Nato.Cms.App.Web.Controllers
             //        .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
             //        .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
             //        .Nationality.Id)).OrderBy(df => df.Id);
-           List<DocumentsViewModel> documents = new List<DocumentsViewModel>();//fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
+            User user = _repositoryFacade.UserRepository.Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
+                                _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
+            var fullDocList = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(f => f.Meeting.GroupId.Equals(groupId))
+                .Where(f => f.Status.Equals(FileStatus.Accepted) || f.Doc.OriginatorId.Equals(user.Nationality.Id)).OrderBy(f => f.DocumentId);
+
+           List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
 
             //if (documents.Any())
             //{
@@ -100,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Document(int docId)
         {
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
-            Document docFile = _repositoryFacade.DocumentRepository.Get(docId);
+            FileRevision docFile = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
@@ -160,7 +165,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult CheckedOutDocument(int documentId, bool uploaded)
         {
-            DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.DocumentRepository.Get(documentId));
+            DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.FileBaseRepository.Get<FileRevision>(documentId));
             string fileLocation = string.Empty;
             string result = string.Empty;
 
@@ -385,10 +390,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId, int startIndex, DateTime? startDate, DateTime? endDate)
         {
-            IEnumerable<Document> docs = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(df => df.Meeting.GroupId == groupId)
+            IEnumerable<FileRevision> docs = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(df => df.Meeting.GroupId == groupId)
                     .Where(df => df.Status == FileStatus.Accepted || df.Doc.OriginatorId.Equals(_repositoryFacade.UserRepository.Get()
                     .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
-                    .Nationality.Id)).OrderBy(df => df.Id).Select(df=>df.Doc);
+                    .Nationality.Id)).OrderBy(df => df.Id);
             int maxCount;
             docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs.ToList(), startDate, endDate, out maxCount).Skip(startIndex).Take(20);
             List<DocumentsViewModel> documents = docs.Select(ConvertToViewModel).ToList();
@@ -434,16 +439,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="docFile"></param>
         /// <returns></returns>
-        private DocumentsViewModel ConvertToViewModel(Document docFile)
+        private DocumentsViewModel ConvertToViewModel(FileRevision docFile)
         {
             DocumentsViewModel docView = new DocumentsViewModel
             {
-                //Name = docFile.Name,
-                //Revision = docFile.RevisionNumber,
-                //Status = docFile.Status,
-                //DocTypeId = docFile.DocTypeId,
-                //DocId = docFile.Id,
-                //Group = docFile.Meeting.Group.Name,
+                Name = docFile.Name,
+                Revision = docFile.RevisionNumber,
+                Status = docFile.Status,
+                DocTypeId = docFile.Doc.DocTypeId,
+                DocId = docFile.Id,
+                Group = docFile.Meeting.Group.Name,
             };
 
             return docView;

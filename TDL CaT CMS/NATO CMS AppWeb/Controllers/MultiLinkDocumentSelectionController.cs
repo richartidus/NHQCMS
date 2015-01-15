@@ -38,8 +38,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult GetDocumentsList(int? docTypeId, int? configItemId, int? meetingId,int? classificationId,DateTime? startDate,DateTime? endDate,int groupId)
         {
-            IEnumerable<Document> files = _repositoryFacade.DocumentRepository.Get().Where(f =>_repositoryFacade.FileBaseRepository.Get<FileRevision>()
-                                .Where(fb => fb.Meeting.GroupId.Equals(groupId)).Select(fb => fb.DocumentId).ToList().Contains(f.Id));
+            //IEnumerable<Document> files = _repositoryFacade.DocumentRepository.Get().Where(f =>_repositoryFacade.FileBaseRepository.Get<FileRevision>()
+            //                    .Where(fb => fb.Meeting.GroupId.Equals(groupId)).Select(fb => fb.DocumentId).ToList().Contains(f.Id));
+            IEnumerable<FileRevision> files = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(f => f.Meeting.GroupId.Equals(groupId));
             int count;
             files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files.ToList(),startDate,endDate,out count);
             LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
@@ -89,9 +90,9 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddSelectedFileToDocumentsLinkList(int fileId)
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            Document file = _repositoryFacade.DocumentRepository.Get(fileId);
+            FileRevision file = _repositoryFacade.FileBaseRepository.Get<FileRevision>(fileId);
             if (model.DocumentLink == null)
-                model.DocumentLink = new List<Document> {file};
+                model.DocumentLink = new List<FileRevision> {file};
             else if(!model.DocumentLink.Exists(f=>f.Id.Equals(file.Id)))
                 model.DocumentLink.Add(file);
 
