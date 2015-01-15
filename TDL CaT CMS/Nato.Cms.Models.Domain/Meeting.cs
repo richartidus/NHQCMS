@@ -99,7 +99,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Hosts of the meeting
         /// </summary>
-        public virtual Nation Host { get; set; }
+        public virtual ParticipatingEntity Host { get; set; }
 
         /// <summary>
         /// Database id of the group
