@@ -282,6 +282,10 @@
     <Compile Include="Migrations\201501140852453_AddAction.Designer.cs">
       <DependentUpon>201501140852453_AddAction.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501141617013_AddedSectionHeaderId.cs" />
+    <Compile Include="Migrations\201501141617013_AddedSectionHeaderId.Designer.cs">
+      <DependentUpon>201501141617013_AddedSectionHeaderId.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -691,6 +695,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501140852453_AddAction.resx">
       <DependentUpon>201501140852453_AddAction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501141617013_AddedSectionHeaderId.resx">
+      <DependentUpon>201501141617013_AddedSectionHeaderId.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

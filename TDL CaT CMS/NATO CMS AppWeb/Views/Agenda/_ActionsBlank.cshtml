@@ -1,3 +1,4 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
 <div id="Actions">
     <div class="panel panel-warning">
         <div class="panel-heading">
@@ -7,9 +8,22 @@
             <div class="pull-left">
                 <p class="text-warning">No existing actions found. Click to add an action.</p>
             </div>
-            <div class="pull-right">
-                <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add Action</button>
+            <div class="pull-right" id="AddActionButtonContainer">
+                <button class="btn btn-primary" id="addAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add Action</button>
             </div>
         </div>
+            @Html.Partial("_AddAction", Model)
     </div>
 </div>
+
+<script>
+    $(document).ready(function () {
+        $('#addActionSection').hide();
+        $('#AddActionButtonContainer').on("click", "#addAction", function () {
+            $('#addActionSection').show();
+        });
+        $('#actionFooter').on("click", "#newActionClose", function () {
+            $('#addActionSection').hide();
+        });
+    });
+</script>

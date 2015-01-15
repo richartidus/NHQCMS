@@ -309,10 +309,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult DisplayAgendaActionItems(int AgendaItemId)
         {
-            var viewModel = default(List<AgendaActionViewModel>);
+            var viewModel = new List<AgendaActionViewModel>();
 
             var query = _repositoryFacade.AgendaActionRepository.Get()
-                .Where(a => a.Id == AgendaItemId);
+                .Where(a => a.Agenda_Item_Id == AgendaItemId);
 
                 foreach (var item in query)
                 {
@@ -325,7 +325,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Order = item.Order
                     });
                 }
-            if (viewModel != null) 
+            if (viewModel.Count > 0) 
             {
                 return PartialView("_Actions", viewModel);
             }
@@ -333,6 +333,39 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 return PartialView("_ActionsBlank");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="postData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult SaveAction(AgendaActionViewModel postData)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+            var agendaAction = default(AgendaAction);
+
+            try
+            {
+                agendaAction = new AgendaAction
+                {
+                    Agenda_Item_Id = postData.Agenda_Item_Id,
+                    Description = postData.Description,
+                    Order = postData.Order
+                };
+
+                _repositoryFacade.AgendaActionRepository.Save(agendaAction);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                success = false;
+                exception = ex.Message;
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
 	}
 }

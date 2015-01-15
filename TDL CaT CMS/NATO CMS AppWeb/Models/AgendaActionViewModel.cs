@@ -18,13 +18,13 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The order in which the action should appear relative to the other Action items.
         /// </summary>
-        [Required]
+        [Required(ErrorMessage = "The Order is required")]
         public int Order { get; set; }
 
         /// <summary>
         /// Long description of the action as shown on the view.
         /// </summary>
-        [Required]
+        [Required(ErrorMessage = "Description is required")]
         public string Description { get; set; }
     }
 }

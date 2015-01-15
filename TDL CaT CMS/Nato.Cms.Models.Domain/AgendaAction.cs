@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 namespace Nato.Cms.Models.Domain
 {
     public class AgendaAction : DataStoreEntityBase<AgendaAction, int>
@@ -15,6 +16,12 @@ namespace Nato.Cms.Models.Domain
         /// Foriegn key - Action belongs to an Agenda Item.
         /// </summary>
         public virtual AgendaItem Agenda_Item { get; set; }
+
+        /// <summary>
+        /// Allows us to access the Section Headers Foreign Key.
+        /// </summary>
+        [ForeignKey("Agenda_Item")]
+        public int Agenda_Item_Id { get; set; }
         #endregion
 
         /// <summary>
