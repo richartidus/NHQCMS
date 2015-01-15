@@ -1,5 +1,6 @@
 using Nato.Cms.Common;
 using System;
+using System.ComponentModel;
 using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
@@ -225,6 +226,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The last name of the user.
         /// </summary>
+        [DisplayName("Last Name")]
         public string LastName
         {
             get
@@ -252,6 +254,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The first name of the user.
         /// </summary>
+        [DisplayName("First Name")]
         public string FirstName
         {
             get
