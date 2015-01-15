@@ -4,6 +4,13 @@
     ViewBag.Title = string.Format("Meetings for {0}", Model.GroupName);
 }
 
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
+
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     <p>

@@ -278,6 +278,10 @@
     <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.Designer.cs">
       <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501121117139_AddAssociatedBodyToUser.cs" />
+    <Compile Include="Migrations\201501121117139_AddAssociatedBodyToUser.Designer.cs">
+      <DependentUpon>201501121117139_AddAssociatedBodyToUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -663,6 +667,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.resx">
       <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501121117139_AddAssociatedBodyToUser.resx">
+      <DependentUpon>201501121117139_AddAssociatedBodyToUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501051431518_Agenda.resx">
       <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
