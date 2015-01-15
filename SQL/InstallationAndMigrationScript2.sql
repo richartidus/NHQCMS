@@ -349,6 +349,7 @@ DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassification
 DECLARE @tempFile TABLE (name nvarchar(max),subDate datetime, approvedDate datetime, statusid int,fileTypeId int,docId int)
 DECLARE @tempRevision TABLE (classificationId int, meetingId int, title nvarchar(max), releasability int,fileId int,revision int,docId int)
 DECLARE @tempChangeProposalDocument TABLE (configItemId int, number int,docId int,originator int, doctypeId int)
+DECLARE @TempMovementHistory TABLE (SectionId int,MovementDate datetime,CPId int,MeetingId int)
 DECLARE @tempMultiLink TABLE (changePropId int,MlNumber int)
 DECLARE @IgnoreList TABLE (Id int)
 DECLARE @badMeetings TABLE (id int)
@@ -1650,8 +1651,10 @@ BEGIN
 	END
 
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
-	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,c.OriginatingNationID,c.DLCPID
+	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
 	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
+	JOIN @TempNationMatching nm
+	ON c.OriginatingNationID = nm.oldNationId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
@@ -1660,8 +1663,10 @@ BEGIN
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
 
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
-	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,c.OriginatingNationID,c.DLCPID
+	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
 	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
+	JOIN @TempNationMatching nm
+	ON c.OriginatingNationID = nm.oldNationId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
@@ -1669,38 +1674,110 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
 
+	SET IDENTITY_INSERT [cms].[dbo].[Document] ON
+
 	INSERT INTO [cms].[dbo].[Document]("Id","DocTypeId","OriginatorId","Archived")
 	SELECT c.id,c.doctypeId,c.originator,0
 	FROM @TempCommentSheetDocument c
+
+	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
+	SET IDENTITY_INSERT [cms].[dbo].[CommentSheet] ON
 
 	INSERT INTO [cms].[dbo].[CommentSheet]("Id","ChangePropId","Linkable")
 	SELECT c.id,c.changeProposalNumber,c.Linkable
 	FROM @TempCommentSheetDocument c
 
+	SET IDENTITY_INSERT [cms].[dbo].[CommentSheet] OFF
+
+	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+
 	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
 	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
 	FROM @tempFile f
+	WHERE f.subDate IS NOT NULL
+	AND f.approvedDate IS NOT NULL
+
+	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
+	SELECT @DefaultDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
+	FROM @tempFile f
+	WHERE f.subDate IS NULL
+	AND f.approvedDate IS NOT NULL
+
+	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
+	SELECT f.subDate,@DefaultDate,'',0,f.fileTypeId,f.name,f.statusid
+	FROM @tempFile f
+	WHERE f.subDate IS NOT NULL
+	AND f.approvedDate IS NULL
+
+	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
+	SELECT @DefaultDate,@DefaultDate,'',0,f.fileTypeId,f.name,f.statusid
+	FROM @tempFile f
+	WHERE f.subDate IS NULL
+	AND f.approvedDate IS NULL
+
+	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
-	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,c.DistributionCaveat,0,''
+	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,rm.NewReleasabilityId,0,''
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	JOIN @tempFile tf
 	ON c.DLCPCommentSheetID = tf.docId
 	JOIN [cms].[dbo].[FileBase] fb
 	ON tf.name=fb.Name
+	JOIN @ReleasabilityMatcher rm
+	ON c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
-	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,c.DistributionCaveat,0,''
+	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,rm.NewReleasabilityId,0,''
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	JOIN @tempFile tf
 	ON c.DLCPCommentSheetID = tf.docId
 	JOIN [cms].[dbo].[FileBase] fb
 	ON tf.name=fb.Name
+	JOIN @ReleasabilityMatcher rm
+	ON c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
-	SELECT r.fileId,r.classificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
+	SELECT r.fileId,cm.NewClassificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
 	FROM @tempRevision r
+	JOIN @ClassificationMatcher cm
+	ON r.classificationId=cm.OldClassificationId
+	WHERE (r.releasability!=5 AND docId!=20848 AND meetingId!=7122)
+	AND (r.releasability!=1 AND docId!=20989 AND meetingId!=7126)
+END
+--------------------------------------------------------------------------------------------------------------------------
+-- migrate the movement history data -------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[MovementHistory])
+BEGIN
+	DECLARE @i int
+	SET @i=0
+	WHILE(@i<16)
+	BEGIN
+		INSERT INTO @TempMovementHistory("SectionId","CPId","MeetingId","MovementDate")
+		SELECT om.SectionID,rh.DocumentId,om.MeetingID,om.MovementDate
+		FROM [DLWGCMDB].[dbo].[DLCPMovement] om
+		JOIN [DLWGCMDB].[dbo].[Section] os
+		ON om.SectionID=os.SectionID
+		JOIN [DLWGCMDB].[dbo].DLCP od
+		ON om.DLCPID = od.DLCPID
+		JOIN [DLWGCMDB].[dbo].[DLCPRevision] olr
+		ON od.DLCPID = olr.DLCPID
+		JOIN [cms].[dbo].[FileRevision] rh
+		ON olr.DLCPID = rh.DocumentId
+		where rh.DocumentId IN (select id from [cms].[dbo].[ChangeProposal])
+		AND om.MeetingID IN (select id from [cms].[dbo].[Meeting])
+		AND olr.RevisionNumber=@i
+		AND rh.RevisionNumber=@i
+		and om.Active=1
+		ORDER BY OM.DLCPMovementID
+
+		SET @i=@i+1
+	END
+
+	INSERT INTO [cms].[dbo].[MovementHistory] ("ChangePropId","MovementId","MovedTime" ,"MeetingId")
+	SELECT mh.CPId,mh.SectionId,mh.MovementDate,mh.MeetingId FROM @TempMovementHistory mh
+
 END
 --------------------------------------------------------------------------------------------------------------------------
