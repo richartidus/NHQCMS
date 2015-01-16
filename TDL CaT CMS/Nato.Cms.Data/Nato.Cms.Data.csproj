@@ -294,6 +294,10 @@
     <Compile Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.Designer.cs">
       <DependentUpon>201501140855300_FixSupportStaffReferenceInGroup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.cs" />
+    <Compile Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.Designer.cs">
+      <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201501121117139_AddAssociatedBodyToUser.cs" />
     <Compile Include="Migrations\201501121117139_AddAssociatedBodyToUser.Designer.cs">
       <DependentUpon>201501121117139_AddAssociatedBodyToUser.cs</DependentUpon>
@@ -718,6 +722,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.resx">
       <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.resx">
+      <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

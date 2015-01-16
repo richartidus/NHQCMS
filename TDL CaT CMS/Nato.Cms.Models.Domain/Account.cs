@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 namespace Nato.Cms.Models.Domain
 {
     [AttributeUsage(System.AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
@@ -73,9 +74,19 @@ namespace Nato.Cms.Models.Domain
         public virtual AccountRejection AccountRejection { get; set; }
 
         /// <summary>
+        /// Id of the user the account is for. Used by EF for navigation.
+        /// </summary>
+        public int UserId { get; set; }
+
+        /// <summary>
         /// The user this account belongs to.
         /// </summary>
         public virtual User User { get; set; }
+
+        /// <summary>
+        /// Id of the group the account is for. Used by EF for navigation.
+        /// </summary>
+        public int GroupId { get; set; }
 
         /// <summary>
         /// The group this account belongs to.
