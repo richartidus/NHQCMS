@@ -7,7 +7,7 @@ INSERT INTO [cms].[dbo].[User] ("Id", "LastName",  "FirstName", "Organisation", 
 SET IDENTITY_INSERT [cms].[dbo].[User] OFF;
 
 SET IDENTITY_INSERT [cms].[dbo].[Account] ON;
-INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "Group_Id", "User_Id", "Status", "ApprovedByHoD", "ApprovedByManager") VALUES
+INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "GroupId", "UserId", "Status", "ApprovedByHoD", "ApprovedByManager") VALUES
                       (   1,      1,          3,         1,        3,               1,                   1),
                       (   2,      1,          3,         2,        3,               1,                   1),
                       (   3,      1,          3,         3,        3,               1,                   1),

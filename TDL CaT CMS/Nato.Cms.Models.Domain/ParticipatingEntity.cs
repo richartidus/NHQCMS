@@ -8,29 +8,36 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Participating Entities are either Nations or agencies that particpate in the system
+    /// Participating Entities are either Nations or agencies that participate in the system
     /// </summary>
     public abstract class ParticipatingEntity : DataStoreEntityBase<ParticipatingEntity, int>
     {
-          /// <summary>
-        /// Regualar expression that validates Nations abbreviations   
-        /// </summary>
-        public const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z]+$";
+        public const int NAME_MAX_LENGTH = 60;
 
-        /// <summary>
-        /// Regular expression to validate Nation name
-        /// </summary>
-        public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
-              
         /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
         private string m_Name = string.Empty;
 
         /// <summary>
-        /// Length of standard abbreviation
+        /// Maximum length of standard abbreviation
         /// </summary>
-        public readonly ushort m_Abbreviation_Length;
+        public readonly ushort m_Abbreviation_Max_Length;
+
+        /// <summary>
+        /// The type of abbreviation length.
+        /// </summary>
+        public readonly AbbreviationLengthType m_AbbreviationLengthType;
+
+        /// <summary>
+        /// The regex to check for a valid abbreviation.
+        /// </summary>
+        public readonly string m_AbbreviationValidRegex;
+
+        /// <summary>
+        /// The regex to check for a valid name.
+        /// </summary>
+        public readonly string m_NameValidRegex;
 
         /// <summary>
         /// Member variable for <see cref="Abbreviation"/> property
@@ -46,16 +53,14 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_Abbreviation;
             }
-
             set
             {
                 value = value.Trim();
 
-                if (!AbbreviationValid(value, m_Abbreviation_Length))
+                if (!AbbreviationValid(value, m_Abbreviation_Max_Length, m_AbbreviationLengthType, m_AbbreviationValidRegex))
                     throw new ArgumentException("Abbreviation");
                 m_Abbreviation = value;
             }
-
         }
 
         /// <summary>
@@ -64,10 +69,29 @@ namespace Nato.Cms.Models.Domain
         /// <param name="abbreviation">Abbreviation to validate</param>
         /// <param name="length">Length abbreviation must be</param>
         /// <returns>Result of check</returns>
-        protected bool AbbreviationValid(string abbreviation, ushort length)
+        protected bool AbbreviationValid(string abbreviation, ushort length, AbbreviationLengthType lengthType, string abbreviationRegex)
         {
-            return AbbreviationCharactersValid(abbreviation)
-                && abbreviation.Length == length;
+            return AbbreviationCharactersValid(abbreviation, abbreviationRegex)
+                && AbbreviationLengthValid(abbreviation, length, lengthType);
+        }
+
+        /// <summary>
+        /// Checks the length of an abbreviation.
+        /// </summary>
+        /// <param name="abbreviation">The abbreviation to check.</param>
+        /// <param name="length">The maximum length of the abbreviation.</param>
+        /// <param name="lengthType">Whether the abbreviation must be == or <= the passed max length.</param>
+        /// <returns>True on valid length. False on invalid.</returns>
+        private bool AbbreviationLengthValid(string abbreviation, ushort length, AbbreviationLengthType lengthType)
+        {
+            if (lengthType == AbbreviationLengthType.Required)
+            {
+                return abbreviation.Length == length;
+            }
+            else
+            {
+                return abbreviation.Length <= length;
+            }
         }
 
         /// <summary>
@@ -75,9 +99,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="abbreviation">Abbreviation to check</param>
         /// <returns>Result of character check</returns>
-        private bool AbbreviationCharactersValid(string abbreviation)
+        private bool AbbreviationCharactersValid(string abbreviation, string abbreviationRegex)
         {
-            var regEx = new Regex(ParticipatingEntity.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION);
+            var regEx = new Regex(abbreviationRegex);
             return regEx.IsMatch(abbreviation);
         }
 
@@ -93,7 +117,7 @@ namespace Nato.Cms.Models.Domain
             set
             {
                 value = value.Trim();
-                if (NameContainsIlegalCharacters(value))
+                if (NameContainsIlegalCharacters(value, m_NameValidRegex))
                     throw new ArgumentException("Name");
                 m_Name = value;
             }
@@ -104,36 +128,57 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="name">Name to check</param>
         /// <returns>Result of test</returns>
-        private bool NameContainsIlegalCharacters(string name)
+        private bool NameContainsIlegalCharacters(string name, string nameRegex)
         {
-            var regEx = new Regex(ParticipatingEntity.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION);
+            var regEx = new Regex(nameRegex);
             var result = !regEx.IsMatch(name);
             return result;
         }
+
         /// <summary>
-        /// Type of particpating entity
+        /// Type of participating entity
         /// </summary>
         public ParticipatingEntityType Type { get; set; }
-
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="abbreviation"></param>
-        protected ParticipatingEntity(int id, string name, ushort abbreviationLength, ParticipatingEntityType type)
+        protected ParticipatingEntity(int id, string name, ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, ParticipatingEntityType type, string nameValidRegex)
             : base(id)
         {
-            m_Abbreviation_Length = abbreviationLength;
+            m_Abbreviation_Max_Length = abbreviationLength;
+            m_AbbreviationLengthType = abbreviationLengthType;
+            m_AbbreviationValidRegex = abbreviationValidRegex;
+            m_NameValidRegex = nameValidRegex;
             Name = name;
         }
 
         /// <summary>
         /// Entity framework constructor
         /// </summary>
-        protected ParticipatingEntity(ushort abbreviationLength)
+        protected ParticipatingEntity(ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, ParticipatingEntityType type, string nameValidRegex)
         {
-            m_Abbreviation_Length = abbreviationLength;
+            m_Abbreviation_Max_Length = abbreviationLength;
+            m_AbbreviationLengthType = abbreviationLengthType;
+            m_AbbreviationValidRegex = abbreviationValidRegex;
+            m_NameValidRegex = nameValidRegex;
         }
+    }
+
+    /// <summary>
+    /// Type of abbreviation length.
+    /// </summary>
+    public enum AbbreviationLengthType
+    {
+        /// <summary>
+        /// Forces length to be equal to the max abbreviation length.
+        /// </summary>
+        Required = 0,
+        /// <summary>
+        /// Allows length to be shorted than the max abbreviation length.
+        /// </summary>
+        Max = 1
     }
 
     /// <summary>
@@ -141,9 +186,10 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public enum ParticipatingEntityType : byte 
     {
-        Nation= 0,
-        NatoBody= 1,
-        NonNatoAgency= 2,
+        Nation = 0,
+        NatoBody = 1,
+        NonNatoAgency = 2,
         NatoAgency = 3,
+        SupportStaff = 4
     }
 }

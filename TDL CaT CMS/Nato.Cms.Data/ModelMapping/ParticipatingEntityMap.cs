@@ -25,7 +25,7 @@ namespace Nato.Cms.Data.ModelMapping
             this.Property(entity => entity.Name)
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
-                .HasMaxLength(60);
+                .HasMaxLength(ParticipatingEntity.NAME_MAX_LENGTH);
 
             this.Property(entity => entity.Abbreviation)
                 .IsRequired()
