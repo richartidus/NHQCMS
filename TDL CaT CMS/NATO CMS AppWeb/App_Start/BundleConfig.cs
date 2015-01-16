@@ -43,10 +43,11 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new StyleBundle("~/Content/DataTables").Include(
                 "~/Content/DataTables-1.10.4/css/dataTables.bootstrap.css"));
-
             bundles.Add(new ScriptBundle("~/bundles/DataTables-Generic").Include(
+                "~/Scripts/moment.min.js",
                 "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
                 "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
                 "~/Scripts/DataTable-GenericInit.js"));
         }
     }

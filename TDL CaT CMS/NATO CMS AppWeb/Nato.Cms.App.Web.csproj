@@ -427,6 +427,7 @@
     <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.js" />
     <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.min.js" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
+    <Content Include="Scripts\DataTables-Plugins\sorting\datetime-moment.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.gitignore" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.jshintrc" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.travis.yml" />
@@ -471,8 +472,6 @@
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
-    <Content Include="Scripts\intlTelInput.js" />
-    <Content Include="Scripts\intlTelInput.min.js" />
     <Content Include="Scripts\jquery-1.11.1.js" />
     <Content Include="Scripts\jquery-1.11.1.min.js" />
     <Content Include="Scripts\jquery-ui-1.11.1.js" />
@@ -482,8 +481,11 @@
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
-    <Content Include="Scripts\libphonenumber\utils.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\moment-with-locales.js" />
+    <Content Include="Scripts\moment-with-locales.min.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Scripts\moment.min.js" />
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.min.js" />
