@@ -278,6 +278,22 @@
     <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.Designer.cs">
       <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501131021247_AddSupportStaff.cs" />
+    <Compile Include="Migrations\201501131021247_AddSupportStaff.Designer.cs">
+      <DependentUpon>201501131021247_AddSupportStaff.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501131122508_CiCustodianToParticipatingEntity.cs" />
+    <Compile Include="Migrations\201501131122508_CiCustodianToParticipatingEntity.Designer.cs">
+      <DependentUpon>201501131122508_CiCustodianToParticipatingEntity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501131128565_MeetingHostToParticipatingEntity.cs" />
+    <Compile Include="Migrations\201501131128565_MeetingHostToParticipatingEntity.Designer.cs">
+      <DependentUpon>201501131128565_MeetingHostToParticipatingEntity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.cs" />
+    <Compile Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.Designer.cs">
+      <DependentUpon>201501140855300_FixSupportStaffReferenceInGroup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.cs" />
     <Compile Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.Designer.cs">
       <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
@@ -378,6 +394,7 @@
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\MultiDocumentsDocumentFileLinkMap.cs" />
     <Compile Include="ModelMapping\MultiLinkDocumentsMap.cs" />
+    <Compile Include="ModelMapping\SupportStaffMap.cs" />
     <Compile Include="ModelMapping\NatoBodyMap.cs" />
     <Compile Include="ModelMapping\ParticipatingEntityMap.cs" />
     <Compile Include="ModelMapping\RevisionHistoryMap.cs" />
@@ -455,6 +472,7 @@
     <Compile Include="Repositories\VotingHistoryRepository.cs" />
     <Compile Include="Repositories\VotingPeriodRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
+    <Compile Include="SqlErrorHandler.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -672,17 +690,29 @@
     <EmbeddedResource Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.resx">
       <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501131021247_AddSupportStaff.resx">
+      <DependentUpon>201501131021247_AddSupportStaff.cs</DependentUpon>
+      </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501121117139_AddAssociatedBodyToUser.resx">
       <DependentUpon>201501121117139_AddAssociatedBodyToUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501051431518_Agenda.resx">
       <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501131122508_CiCustodianToParticipatingEntity.resx">
+      <DependentUpon>201501131122508_CiCustodianToParticipatingEntity.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501051516352_removed-agenda-model.resx">
       <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501131128565_MeetingHostToParticipatingEntity.resx">
+      <DependentUpon>201501131128565_MeetingHostToParticipatingEntity.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501051557544_updated-fk-On-Section-Header.resx">
       <DependentUpon>201501051557544_updated-fk-On-Section-Header.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.resx">
+      <DependentUpon>201501140855300_FixSupportStaffReferenceInGroup.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.resx">
       <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>

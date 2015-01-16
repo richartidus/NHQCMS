@@ -215,10 +215,10 @@ namespace Nato.Cms.App.Web.Controllers
                 List<int> latestRevisions = _repositoryFacade.RevisionHistoryRepository.Get().OrderByDescending(rh => rh.Revision)
                         .DistinctBy(rh => new {rh.OriginalDocumentId}).Select(rh => rh.ThisDocumentId).ToList();
 
-                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => latestRevisions.Contains(mh.ChangeProp.DocFileId) && !mh.Movemnt.VoteFrom)
+                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get(mh => latestRevisions.Contains(mh.ChangeProp.DocFileId) && !mh.Movemnt.VoteFrom)
                         .DistinctBy(mh=>mh.ChangeProp.DocFileId).Select(mh => mh.ChangeProp.DocFileId).ToList();
 
-                var votableDocs = _repositoryFacade.DocFileRepository.Get().Where(df => latestRevisions.Contains(df.Id) && !docList.Contains(df.Id))
+                var votableDocs = _repositoryFacade.DocFileRepository.Get(df => latestRevisions.Contains(df.Id) && !docList.Contains(df.Id))
                         .Where(df => !nonVotableDocs.Contains(df.Id) && df.Status == FileStatus.Accepted && df.DocTypeId.Equals(changePropDocTypeId)).ToList();
 
                 model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
@@ -486,8 +486,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private VotingDocumentData ConvertToDocumentData(DocumentFile doc)
         {
-            MovementHistory movement = _repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangeProp.DocFileId.Equals(doc.Id));
-            string extension = !doc.CurrentFileTypeId.Equals(0)?_repositoryFacade.FileTypeRepository.Get(doc.CurrentFileTypeId).FileExtension:string.Empty;
+            MovementHistory movement = _repositoryFacade.MovementHistoryRepository.Get(history => history.ChangeProp.DocFileId == doc.Id)
+                    .Last();
+
+            string extension = !doc.CurrentFileTypeId.Equals(0) ? _repositoryFacade.FileTypeRepository.Get(fileType => fileType.Id == doc.CurrentFileTypeId).First().FileExtension : string.Empty;
+            
             VotingDocumentData data = new VotingDocumentData
             {
                 DocId = doc.Id,
@@ -525,8 +528,11 @@ namespace Nato.Cms.App.Web.Controllers
         private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(DocumentFile doc)
         {
             string fileType="";
-            if(doc.CurrentFileTypeId>0)
-                fileType=_repositoryFacade.FileTypeRepository.Get(doc.CurrentFileTypeId).FileExtension;
+            if (doc.CurrentFileTypeId > 0)
+                fileType =
+                    _repositoryFacade.FileTypeRepository.Get(type => type.Id == doc.CurrentFileTypeId)
+                        .Last()
+                        .FileExtension;
 
             return new SuggestedVotingItemsViewModel
             {
