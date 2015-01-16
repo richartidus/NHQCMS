@@ -730,7 +730,6 @@
     <EmbeddedResource Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.resx">
       <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
     </EmbeddedResource>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501151637552_UserMakeStateNullable.resx">
       <DependentUpon>201501151637552_UserMakeStateNullable.cs</DependentUpon>
     </EmbeddedResource>
