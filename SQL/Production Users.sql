@@ -1,7 +1,6 @@
 USE [CMS]
 GO
 SET IDENTITY_INSERT [dbo].[User] ON
-
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [AdditionalAddressInfo], [Street], [HouseNo], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus]) VALUES (4, N'Green', N'Simon', N'borwell Ltd', N'Software Engineer', N'simon@borwell.com', NULL, N'441684377980', NULL, NULL, N'Malvern Hills Science Park', N'Geraldine Road', NULL, N'Malvern', N'WR14 3SZ', N'Worcestershire', 28, 1, N'ed04451d-0b1a-4e58-98cc-d7ac0ff631dc', NULL, 1, 0, 28, 3, NULL)
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [AdditionalAddressInfo], [Street], [HouseNo], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus]) VALUES (5, N'Green', N'Simon', N'borwell Ltd', N'Software Engineer', N'simon.green@borwell.com', NULL, N'441684377980', NULL, NULL, N'Malvern Hilss Science Park', N'Geraldine Road', NULL, N'Malvern', N'WR14 3SZ', N'Worcestershire', 28, 1, N'ab3123ba-553b-2b32-ac43-233bcabeaabc', NULL, 0, 0, 28, 3, NULL)
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [AdditionalAddressInfo], [Street], [HouseNo], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus]) VALUES (6, N'Newman', N'Ben', N'borwell Ltd.', N'Junior Software Engineer', N'bennewman@outlook.com', NULL, N'441684377980', NULL, NULL, N'Malvern Hill Science Park', N'Geraldine Road', NULL, N'Malvern', N'WR14 3SZ', N'Worcestershire', 28, 1, N'6c6cb7fd-a58e-44a4-8c15-733b9e4aa533', NULL, 1, 0, 28, 3, NULL)
@@ -16,16 +15,15 @@ INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], 
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [AdditionalAddressInfo], [Street], [HouseNo], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus]) VALUES (29, N'MTFHOD', N'New', N'iNDUSTRY', N'System Tester', N'cmsnewone@yahoo.de', N'kernchen.andreas@hq.nato.int', N'3227075433', N'254 5433', NULL, N'NATO HQ', N'Boulevard Leopold III', N'2', N'Brussels', N'3080', N'Flanders', 34, 41, N'00000000-0000-0000-0000-000000000000', NULL, 0, 0, 3, 1, 0)
 INSERT [dbo].[User] ([Id], [LastName], [FirstName], [Organisation], [Position], [Email], [AdditionalEmail], [Phone], [NsnDsn], [Fax], [AdditionalAddressInfo], [Street], [HouseNo], [City], [ZipCode], [State], [Nationality_Id], [NatoRankTitle_Id], [AspNetMembershipId], [CreationToken], [SuperUser], [Archived], [Country_Id], [Status], [SubStatus]) VALUES (32, N'Rodeia', N'Alexandre', N'MoD', N'CIS Rep', N'pedro-rodeia@sapo.pt', NULL, N'00351910000001', N'0001', NULL, N'Av Ilha da madeira', N'Rua da Ilha da Madeira', N'No1', N'Lisboa', N'1000', N'Lisboa', 22, 1, N'9316d11d-3e9a-483c-a0af-f9ef4fcac4f5', NULL, 0, 0, 22, 1, 1)
 SET IDENTITY_INSERT [dbo].[User] OFF
-SET IDENTITY_INSERT [dbo].[Account] ON
 
+SET IDENTITY_INSERT [dbo].[Account] ON
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (1, 1, 3, 4, 3, 1, 1, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (2, 2, 3, 5, 3, 1, 1, 0)
-INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (3, 3, 3, 6, 3, 1, 1, 0)
-INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (6, 3, 3, 9, 3, 1, 1, 0)
+INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (3, 1, 3, 6, 3, 1, 1, 0)
+INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (6, 1, 3, 9, 3, 1, 1, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (7, 3, 3, 10, 3, 1, 1, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (8, 3, 3, 11, 3, 1, 1, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (14, 1, 3, 18, 3, 1, 1, 0)
-INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (22, 1, 27, 4, 3, 1, 1, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (23, 2, 21, 4, 3, 1, 1, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (24, 2, 3, 25, 3, 0, 1, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (25, 3, 3, 26, 3, 1, 1, 0)
@@ -33,4 +31,8 @@ INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [Approved
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (27, 1, 3, 28, 3, 0, 1, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (28, 2, 21, 29, 1, 0, 0, 0)
 INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (29, 3, 3, 32, 3, 1, 1, 0)
+INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (30, 1, 27, 28, 3, 0, 1, 0)
+INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (31, 2, 27, 26, 3, 0, 1, 0)
+INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (32, 3, 27, 32, 3, 0, 1, 0)
+INSERT [dbo].[Account] ([Id], [Role], [Group_Id], [User_Id], [Status], [ApprovedByHoD], [ApprovedByManager], [Archived]) VALUES (33, 3, 27, 4, 3, 1, 1, 0)
 SET IDENTITY_INSERT [dbo].[Account] OFF
