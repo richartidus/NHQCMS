@@ -144,7 +144,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The state/county of the users address.
         /// </summary>
-        [Required]
         [MaxLength(30)]
         public string State { get; set; }
 

@@ -302,6 +302,10 @@
     <Compile Include="Migrations\201501121117139_AddAssociatedBodyToUser.Designer.cs">
       <DependentUpon>201501121117139_AddAssociatedBodyToUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501151637552_UserMakeStateNullable.cs" />
+    <Compile Include="Migrations\201501151637552_UserMakeStateNullable.Designer.cs">
+      <DependentUpon>201501151637552_UserMakeStateNullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -725,6 +729,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.resx">
       <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501151637552_UserMakeStateNullable.resx">
+      <DependentUpon>201501151637552_UserMakeStateNullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -202,7 +202,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="State"/> property
         /// </summary>
-        private string m_State = string.Empty;
+        private string m_State;
 
         /// <summary>
         /// Member variable for <see cref="SuperUser"/> property
@@ -626,16 +626,18 @@ namespace Nato.Cms.Models.Domain
             get { return m_State; }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("State cannot be empty.");
+                    value = value.Trim();
+
+                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("State cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    }
                 }
-
-                if (value.Length > ADDRESS_MAX_LENGTH)
+                else
                 {
-                    throw new ArgumentException("State cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    value = null;
                 }
 
                 m_State = value;
