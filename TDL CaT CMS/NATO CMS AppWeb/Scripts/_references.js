@@ -49,3 +49,6 @@
 /// <reference path="datatables-1.10.4/datatables.bootstrap.js" />
 /// <reference path="datatables-1.10.4/datatables.autofill.min.js" />
 /// <reference path="datatable-genericinit.js" />
+/// <reference path="moment-with-locales.min.js" />
+/// <reference path="moment.min.js" />
+/// <reference path="datatables-plugins/sorting/datetime-moment.js" />
