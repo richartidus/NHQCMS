@@ -327,6 +327,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             if (viewModel.Count > 0) 
             {
+                viewModel = viewModel.OrderBy(m => m.Order).ToList();
                 return PartialView("_Actions", viewModel);
             }
             else
