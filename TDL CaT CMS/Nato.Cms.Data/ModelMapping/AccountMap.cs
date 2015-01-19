@@ -15,6 +15,12 @@ namespace Nato.Cms.Data.ModelMapping
             ToTable("Account");
             HasKey(account => account.Id);
 
+            Property(account => account.UserId)
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_account_user_group_unique", 1) { IsUnique = true }));
+
+            Property(account => account.GroupId)
+                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_account_user_group_unique", 2) { IsUnique = true }));
+
             Property(account => account.Role)
                 .IsRequired();
 

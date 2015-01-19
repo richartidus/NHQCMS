@@ -153,6 +153,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
+    <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
@@ -180,6 +181,7 @@
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\SupportStaffViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
@@ -421,6 +423,7 @@
     <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.js" />
     <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.min.js" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
+    <Content Include="Scripts\DataTables-Plugins\sorting\datetime-moment.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.gitignore" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.jshintrc" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.travis.yml" />
@@ -465,8 +468,6 @@
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
-    <Content Include="Scripts\intlTelInput.js" />
-    <Content Include="Scripts\intlTelInput.min.js" />
     <Content Include="Scripts\jquery-1.11.1.js" />
     <Content Include="Scripts\jquery-1.11.1.min.js" />
     <Content Include="Scripts\jquery-ui-1.11.1.js" />
@@ -476,8 +477,11 @@
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
-    <Content Include="Scripts\libphonenumber\utils.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\moment-with-locales.js" />
+    <Content Include="Scripts\moment-with-locales.min.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Scripts\moment.min.js" />
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.js" />
     <Content Include="Scripts\respond.matchmedia.addListener.min.js" />
@@ -588,7 +592,6 @@
     <Content Include="Views\Group\Participants.cshtml" />
     <Content Include="Views\Voting\VotingResults.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingResultsTablePartial.cshtml" />
-    <Content Include="Views\Group\Participants.cshtml" />
     <Content Include="Views\Group\JoinList.cshtml" />
     <Content Include="Views\Group\JoinRequest.cshtml" />
     <Content Include="Views\User\_AccountCard.cshtml" />
@@ -596,6 +599,9 @@
     <Content Include="Views\User\_DetailsDisplay.cshtml" />
     <Content Include="Views\NatoBody\Delete.cshtml" />
     <Content Include="Views\Agenda\_Actions.cshtml" />
+    <Content Include="Views\SupportStaff\Index.cshtml" />
+    <Content Include="Views\SupportStaff\New.cshtml" />
+    <Content Include="Views\SupportStaff\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -539,7 +539,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="doc"></param>
+        /// <param name="documentVotingLinkId"></param>
         /// <param name="period"></param>
         /// <param name="nations"></param>
         /// <param name="fileTypes"></param>

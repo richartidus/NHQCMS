@@ -71,7 +71,6 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.State)
-                .IsRequired()
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.AspNetMembershipId)

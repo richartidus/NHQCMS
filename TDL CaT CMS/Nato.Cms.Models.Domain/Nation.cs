@@ -21,7 +21,22 @@ namespace Nato.Cms.Models.Domain
         /// Length of short abbreviation
         /// </summary>
         public const ushort SHORT_ABBREVIATION_LENGTH = 2;
-     
+
+        /// <summary>
+        /// The type of abbreviation length to use.
+        /// </summary>
+        private const AbbreviationLengthType ABBREVIATION_LENGTH_TYPE = AbbreviationLengthType.Required;
+
+        /// <summary>
+        /// Regular expression to use when validating abbreviations.
+        /// </summary>
+        public const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z]+$";
+
+        /// <summary>
+        /// Regular expression to validate name
+        /// </summary>
+        public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
+
         /// <summary>
         /// Member variable for <see cref="ShortAbbreviation"/> property
         /// </summary>
@@ -46,7 +61,7 @@ namespace Nato.Cms.Models.Domain
             {
 
                 value = value.Trim();
-                if (!AbbreviationValid(value, SHORT_ABBREVIATION_LENGTH))
+                if (!AbbreviationValid(value, SHORT_ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION))
                     throw new ArgumentException("ShortAbbreviation");
                 m_ShortAbbreviation = value;
             }
@@ -79,7 +94,8 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
-        protected Nation():base(ABBREVIATION_LENGTH)
+        protected Nation()
+            : base(ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.Nation, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION)
         {
 
         }
@@ -88,7 +104,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor for Nation
         /// </summary>
         /// <param name="name">Name of Nation</param>
-        public Nation(string name,int id =default(int)):base(id,name,ABBREVIATION_LENGTH,ParticipatingEntityType.Nation)
+        public Nation(string name,int id =default(int)):base(id,name,ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.Nation, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION)
         {
             Name = name;
         }

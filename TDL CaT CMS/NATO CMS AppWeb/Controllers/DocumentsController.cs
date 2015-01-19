@@ -249,13 +249,15 @@ namespace Nato.Cms.App.Web.Controllers
             //        _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
             //    }
             //}
-
+            //if (doc.DocType.Abbreviation.Equals("CP"))
+            //{
             //List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
             //if (activeVotes.Any())
             //{
             //    VotingPeriod vote = activeVotes.First();
             //    DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
             //    _repositoryFacade.DocumentVotingLinkRepository.Save(link);
+            //    }
             //}
 
             return RedirectToAction("PendingDocuments", new { groupId = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr=>fr.DocumentId.Equals(docId)).Meeting.GroupId });

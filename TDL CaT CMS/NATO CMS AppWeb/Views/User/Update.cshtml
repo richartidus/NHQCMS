@@ -55,7 +55,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.NationId)
-                @Html.DropDownListFor(model => model.NationId, Model.Nations, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.NationId, Model.Nations, string.Empty, new { @class = "form-control", @disabled = "disabled", @title = "Nationality cannot be changed." })
                 @Html.ValidationMessageFor(model => model.NationId)
             </div>
 

@@ -168,7 +168,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The state/county of the users address.
         /// </summary>
-        [Required]
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
         public string State { get; set; }
 

@@ -44,12 +44,6 @@ namespace Nato.Cms.App.Web.Models
         public GroupType GroupType { get; set; }
         
         /// <summary>
-        /// Contains the URL to the SharePoint site for this group
-        /// </summary>
-        [DisplayName("SharePoint URL")]
-        public string SharePointUrl { get; set; }
-        
-        /// <summary>
         /// Holds the existing name of the Group (used for renaming SharePoint sites)
         /// </summary>
         public string ExistingName { get; set; }   
@@ -66,5 +60,17 @@ namespace Nato.Cms.App.Web.Models
         /// Whether the current user is a manager or not. Used to show/hide manager options.
         /// </summary>
         public bool CurrentUserIsManager { get; set; }
+
+        /// <summary>
+        /// The ID of the groups support staff (if any).
+        /// </summary>
+        [DisplayName("Support Staff Group")]
+        public int? SupportStaffId { get; set; }
+
+        /// <summary>
+        /// The name of the groups support staff group.
+        /// </summary>
+        [DisplayName("Support Staff Group")]
+        public string SupportStaffName { get; set; }
     }
 }

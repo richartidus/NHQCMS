@@ -115,10 +115,13 @@ else
                                     <td>City</td>
                                     <td>@account.User.City</td>
                                 </tr>
-                                <tr>
-                                    <td>State</td>
-                                    <td>@account.User.State</td>
-                                </tr>
+                                @if (account.User.State != null)
+                                {
+                                    <tr>
+                                        <td>House Number</td>
+                                        <td>@account.User.State</td>
+                                    </tr>
+                                }
                                 <tr>
                                     <td>Zip Code</td>
                                     <td>@account.User.ZipCode</td>
@@ -253,10 +256,14 @@ else
                                     <td>City</td>
                                     <td>@account.User.City</td>
                                 </tr>
-                                <tr>
-                                    <td>State</td>
-                                    <td>@account.User.State</td>
-                                </tr>
+
+                                @if (account.User.State != null)
+                                {
+                                    <tr>
+                                        <td>House Number</td>
+                                        <td>@account.User.State</td>
+                                    </tr>
+                                }
                                 <tr>
                                     <td>Zip Code</td>
                                     <td>@account.User.ZipCode</td>

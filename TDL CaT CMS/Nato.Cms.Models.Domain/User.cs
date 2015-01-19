@@ -1,5 +1,6 @@
 using Nato.Cms.Common;
 using System;
+using System.ComponentModel;
 using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
@@ -201,7 +202,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="State"/> property
         /// </summary>
-        private string m_State = string.Empty;
+        private string m_State;
 
         /// <summary>
         /// Member variable for <see cref="SuperUser"/> property
@@ -225,6 +226,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The last name of the user.
         /// </summary>
+        [DisplayName("Last Name")]
         public string LastName
         {
             get
@@ -252,6 +254,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The first name of the user.
         /// </summary>
+        [DisplayName("First Name")]
         public string FirstName
         {
             get
@@ -623,16 +626,18 @@ namespace Nato.Cms.Models.Domain
             get { return m_State; }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if (!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("State cannot be empty.");
+                    value = value.Trim();
+
+                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("State cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    }
                 }
-
-                if (value.Length > ADDRESS_MAX_LENGTH)
+                else
                 {
-                    throw new ArgumentException("State cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    value = null;
                 }
 
                 m_State = value;
@@ -695,6 +700,31 @@ namespace Nato.Cms.Models.Domain
         /// The users country for their address.
         /// </summary>
         public virtual Nation Country { get; set; }
+
+        /// <summary>
+        /// The participating entity the user is associated with.
+        /// </summary>
+        public virtual ParticipatingEntity AssociatedBody { get; set; }
+
+        /// <summary>
+        /// Gets the users participating entity.
+        /// </summary>
+        /// <returns>The associated body if they have one, otherwise returns their nationality.</returns>
+        public ParticipatingEntity GetParticipatingEntity()
+        {
+            var participatingEntity = default(ParticipatingEntity);
+
+            if (AssociatedBody == null)
+            {
+                participatingEntity = Nationality;
+            }
+            else
+            {
+                participatingEntity = AssociatedBody;
+            }
+
+            return participatingEntity;
+        }
 
         //constructor for EF
         public User() { }
