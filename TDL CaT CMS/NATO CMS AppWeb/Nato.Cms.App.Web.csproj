@@ -472,6 +472,10 @@
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
+    <Content Include="Scripts\html5shiv-printshiv.js" />
+    <Content Include="Scripts\html5shiv-printshiv.min.js" />
+    <Content Include="Scripts\html5shiv.js" />
+    <Content Include="Scripts\html5shiv.min.js" />
     <Content Include="Scripts\jquery-1.11.1.js" />
     <Content Include="Scripts\jquery-1.11.1.min.js" />
     <Content Include="Scripts\jquery-ui-1.11.1.js" />
