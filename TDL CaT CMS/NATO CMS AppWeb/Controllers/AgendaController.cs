@@ -349,7 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                agendaAction = new AgendaAction
+                agendaAction = new AgendaAction(postData.Id)
                 {
                     Agenda_Item_Id = postData.Agenda_Item_Id,
                     Description = postData.Description,
@@ -368,34 +368,21 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
 
-        /// <summary>
-        /// Updates an individual action that belongs to an Agenda.
-        /// </summary>
-        /// <param name="postData">Contains the Id of the Action along with the Order and the Description.</param>
-        /// <returns>Json which contains whether or not the update was successful (and any exception message).</returns>
-        [HttpPost]
-        public JsonResult EditAction(AgendaActionViewModel postData)
+        public ActionResult EditAction(int? id)
         {
-            var success = default(Boolean);
-            var exception = default(String);
-
-            try
+            var ActionToBeEdited = _repositoryFacade.AgendaActionRepository.Get().Where(a => a.Id == id);
+            var ViewModel = new List<AgendaActionViewModel>();
+            foreach (var item in ActionToBeEdited)
             {
-                var agendaAction = new AgendaAction(postData.Id)
+                ViewModel.Add(new AgendaActionViewModel
                 {
-                    Order = postData.Order,
-                    Description = postData.Description
-                };
-
-                _repositoryFacade.AgendaActionRepository.Save(agendaAction);
-                success = true;
+                    Agenda_Item_Id = item.Agenda_Item_Id,
+                    Description = item.Description,
+                    Id = item.Id,
+                    Order = item.Order
+                });
             }
-            catch(Exception ex)
-            {
-                success = false;
-                exception = ex.Message;
-            }
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+            return PartialView("_EditAction", ViewModel);
         }
 	}
 }
