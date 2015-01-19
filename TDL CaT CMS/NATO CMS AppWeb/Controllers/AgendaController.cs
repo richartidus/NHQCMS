@@ -369,7 +369,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
 
-        public ActionResult EditAction(int? id)
+        public ActionResult EditAction(int id)
         {
             var ActionToBeEdited = _repositoryFacade.AgendaActionRepository.Get().Where(a => a.Id == id);
             var ViewModel = new List<AgendaActionViewModel>();
@@ -384,6 +384,29 @@ namespace Nato.Cms.App.Web.Controllers
                 });
             }
             return PartialView("_EditAction", ViewModel);
+        }
+
+        /// <summary>
+        /// Used for deleting an Action from the Database.
+        /// </summary>
+        /// <param name="id">The Id of the Action that we want to delete.</param>
+        /// <returns>Json object with two properties; Error is only populated when success = false.</returns>
+        [HttpPost]
+        public JsonResult DeleteAction(int id)
+        {
+            var success = default(bool);
+            var error = default(string);
+            try
+            {
+                _repositoryFacade.AgendaActionRepository.Delete(id);
+                success = true;
+            }
+            catch (Exception ex) 
+            {
+                success = false;
+                error = ex.Message;
+            }
+            return Json(new { Success = success, Error = error }, JsonRequestBehavior.AllowGet);
         }
 	}
 }

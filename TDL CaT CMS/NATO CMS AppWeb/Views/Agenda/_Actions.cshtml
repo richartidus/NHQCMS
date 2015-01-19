@@ -54,7 +54,24 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" id="saveAction">Save changes</button>
+                        <button type="button" class="btn btn-info" id="saveAction"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Delete Action Item-->
+        <div class="modal fade" id="deleteActionItem" tabindex="-1" role="dialog" aria-labelledby="deleteActionItem" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title">Delete Action <span id="deleteActionItemTitle"></span></h4>
+                    </div>
+                    Are you sure you want to delete this item?
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-danger" id="deleteAction"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
                     </div>
                 </div>
             </div>
@@ -92,7 +109,7 @@
                                 <button class="btn btn-default btn-xs EditAction" data-toggle="modal" data-target="#editActionItem" data-action-id="@item.Id" data-agenda-id="@item.Agenda_Item_Id"> Edit</button>
                             </td>
                             <td>
-                                <button class="btn btn-danger btn-xs DeleteAction" data-action-id="@item.Id"> Delete</button>
+                                <button class="btn btn-danger btn-xs DeleteAction" data-toggle="modal" data-target="#deleteActionItem" data-delete-action-id="@item.Id"> Delete</button>
                             </td>
                         </tr>
                     }
@@ -117,6 +134,9 @@
         $('.ActionTable').on("click", ".EditAction", function () {
             EditAction($(this).attr('data-action-id'), $(this).attr('data-agenda-id'));
         });
+        $('.ActionTable').on("click", ".DeleteAction", function () {
+            $("#deleteAction").attr("data-id-to-delete", $(this).attr('data-delete-action-id'));
+        });
         $('.modal-content').on("click", "#saveAction", function () {
             var postData = {
                 Id: $("#editActionItemTitle").text(),
@@ -135,6 +155,15 @@
 
                 }
             });
+        });
+        $('.modal-content').on("click", "#deleteAction", function () {
+            var id = $(this).attr('data-id-to-delete');
+            console.log("Got This Far! " + id);
+            var postData = {
+                Id: id
+            };
+            console.log(postData);
+            DeleteAction(postData);
         });
     });
 
@@ -164,7 +193,7 @@
     };
 
     // Passed the Id of the edit button which contains the
-    function EditAction(actionId, agendaItemId) {;
+    function EditAction(actionId, agendaItemId) {
         var link = "@Url.Action("EditAction", "Agenda", new { id = "-1" })";
         link = link.replace("-1", actionId);
         $('#editActionItemTitle').text(actionId);
@@ -175,9 +204,22 @@
             dataType: "html",
             success: function(data){
                 $('#editActionItemBody').html(data);
-
             }
         });
     };
+
+    function DeleteAction(postData) {
+        $.post("@Url.Action("DeleteAction", "Agenda")", postData, function (data) {
+            if (data.Success) {
+                $(".close").click();
+                setTimeout(function () {
+                    RenderAction($('select[name="Agenda_Items"]').val());
+                }, 1000)
+            }
+            else {
+                console.log("fail");
+            }
+        });
+    }
 
 </script>
