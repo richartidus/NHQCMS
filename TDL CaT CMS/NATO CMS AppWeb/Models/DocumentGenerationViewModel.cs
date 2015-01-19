@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string DocRelevancy { get; set; }
 
-        public Document Document { get; set; }
+        public FileRevision Document { get; set; }
 
         public DocumentType DocType { get; set; }
 

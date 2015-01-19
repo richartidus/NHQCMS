@@ -2,17 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Net;
 using System.Text;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint;
-using WebGrease.Css.Extensions;
-using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -30,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private int _originalDocumentId;
 
-        private ILogger m_logger;
+        private readonly ILogger m_logger;
 
         /// <summary>
         /// Constructor
@@ -38,6 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade"></param>
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
+        /// <param name="logger"></param>
         public DocumentGenerationController(RepositoryFacade repositoryFacade,MembershipService membershipService,ProfileService profileService, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
@@ -123,12 +121,13 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
             documentRelevancies.ForEach(r =>docRelevancies.Add(r,DocumentRelevancyAbbreviations
                 .GetDocumentRelevancyAbbreviations((DocumentRelevancy) Enum.Parse(typeof (DocumentRelevancy), r))));
-            
-            int nationality = user.Nationality.Id;
-            Document document = new Document(docTypeId,nationality);
-            Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
+            int nationality = user.Nationality.Id;
+            FileRevision document = new FileRevision(meeting.Id,classifications.First().Id,releasabilities.First().Id,revision,"",0,"",1,user.Id){Doc = new Document(docTypeId,nationality)};
+            Dictionary<int,int> configNumbers = new Dictionary<int, int>();
+            
+            
             Nation nation = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality;
 
@@ -137,9 +136,13 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (ConfigurationItem configItem in configItems)
                 {
                     ConfigurationItem item = configItem;
-                    //var lastDoc = _repositoryFacade.DocumentRepository.Get().Where(df => df.RevisionNumber == 0 && df.ConfigItemId.Equals(item.Id)).OrderBy(df=>df.DLCPNumber);
-                    //int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().DLCPNumber ?? 0) : 0;
-                    //configNumbers.Add(configItem.Id, dlcpNumber + 1);
+                    var lastDoc = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                        join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
+                        where cp.ConfigItemId.Equals(item.Id)
+                        where fr.RevisionNumber.Equals(0)
+                        select cp).OrderBy(cp=>cp.ChangeProposalNumber).ToList();
+                    int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().ChangeProposalNumber) : 0;
+                    configNumbers.Add(configItem.Id, dlcpNumber + 1);
                 }
             }
 
@@ -168,7 +171,9 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                //docGenerator.ConfigNumber = _repositoryFacade.DocFileRepository.Get().Count(df => df.MeetingId.Equals(meeting.Id) && df.NationId.Equals(nation.Id) && df.DocTypeId.Equals(docTypeId)) + 1;
+                docGenerator.ConfigNumber = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                    join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
+                    where fr.MeetingId.Equals(meeting.Id) select cp).Count(cp => cp.OriginatorId.Equals(nation.Id) && cp.DocTypeId.Equals(docTypeId))+1;
             }
 
             if (Session["model"] != null)
