@@ -1,6 +1,5 @@
 body {
-    padding-top: 50px;
-    padding-bottom: 20px;
+    background-color: #D0E4FD;
 }
 
 /* Set padding to keep content from hitting the edges */
@@ -193,4 +192,37 @@ input[type="checkbox"].input-validation-error {
 
 #results td:first-child,#results th:first-child {
     width: 90px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.header {
+    background-color: #F0F0FF;
+    position: absolute;
+    width: 100%;
+}
+.header > a {
+    display: block;
+}
+.header > ul {
+    padding: 20px;
+    font-size: 22px;
+}
+
+.header > .nav-pills > li > a {
+    color: #003399;
+}
+.header > .nav-pills > li > a > span {
+    font-size: 28px;
+}
+.header > .nav-pills > li > a.username-toggle {
+    padding: 12px 15px;
 }
