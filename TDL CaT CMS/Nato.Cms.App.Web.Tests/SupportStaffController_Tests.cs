@@ -1,16 +1,15 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
-using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Tests.Mocks;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Tests;
-using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Net;
 using System.Web.Mvc;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data.Tests;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
 {
