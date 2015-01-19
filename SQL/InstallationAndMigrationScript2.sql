@@ -1658,8 +1658,10 @@ BEGIN
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
-	SELECT c.DLCPCommentSheetID, REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),1,c.SubmissionStatusID,c.DateCreated,c.AcceptedDate
+	SELECT c.DLCPCommentSheetID, REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),1,fm.NewStatusId,c.DateCreated,c.AcceptedDate
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	join @FileStatusMatcher fm
+	on c.SubmissionStatusID=fm.OldStatusId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
 
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
@@ -1670,9 +1672,14 @@ BEGIN
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
-	SELECT c.DLCPCommentSheetID,REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),2,c.SubmissionStatusID,c.DateCreated,c.AcceptedDate
+	SELECT c.DLCPCommentSheetID,REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),2,fm.NewStatusId,c.DateCreated,c.AcceptedDate
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	join @FileStatusMatcher fm
+	on c.SubmissionStatusID=fm.OldStatusId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
+
+	update @tempFile set subDate=@DefaultDate where subDate is null
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	SET IDENTITY_INSERT [cms].[dbo].[Document] ON
 
@@ -1692,56 +1699,35 @@ BEGIN
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
-	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,fm.NewStatusId
+	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
 	FROM @tempFile f
-	join @FileStatusMatcher fm
-	on f.statusid=fm.OldStatusId
-	WHERE f.subDate IS NOT NULL
-	AND f.approvedDate IS NOT NULL
-
-	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
-	SELECT @DefaultDate,f.approvedDate,'',0,f.fileTypeId,f.name,fm.NewStatusId
-	FROM @tempFile f
-	join @FileStatusMatcher fm
-	on f.statusid=fm.OldStatusId
-	WHERE f.subDate IS NULL
-	AND f.approvedDate IS NOT NULL
-
-	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
-	SELECT f.subDate,@DefaultDate,'',0,f.fileTypeId,f.name,fm.NewStatusId
-	FROM @tempFile f
-	join @FileStatusMatcher fm
-	on f.statusid=fm.OldStatusId
-	WHERE f.subDate IS NOT NULL
-	AND f.approvedDate IS NULL
-
-	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
-	SELECT @DefaultDate,@DefaultDate,'',0,f.fileTypeId,f.name,fm.NewStatusId
-	FROM @tempFile f
-	join @FileStatusMatcher fm
-	on f.statusid=fm.OldStatusId
-	WHERE f.subDate IS NULL
-	AND f.approvedDate IS NULL
-
+	
 	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
 	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,rm.NewReleasabilityId,0,''
-	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+		from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	join @tempFile tf
 	on c.DLCPCommentSheetID=tf.docId
 	join [cms].[dbo].[FileBase] fb
-	on tf.name=fb.Name
+	on (tf.name=fb.Name
+	and tf.approvedDate=fb.AcceptedDate
+	and tf.subDate=fb.UploadedDate
+	and tf.statusid=fb.[Status]
+	and tf.fileTypeId=fb.CurrentFileTypeId)
 	join @ReleasabilityMatcher rm
 	on c.DistributionCaveat=rm.OldReleasabilityId
+
+	ALTER TABLE [cms].[dbo].[FileRevision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
 	SELECT r.fileId,cm.NewClassificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
 	FROM @tempRevision r
 	JOIN @ClassificationMatcher cm
 	ON r.classificationId=cm.OldClassificationId
-	WHERE (r.releasability!=5 or docId!=20848 or meetingId!=7122)
-	and (r.releasability!=1 or docId!=20989 or meetingId!=7126)
+
+ALTER TABLE [cms].[dbo].[FileRevision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
+
 END
 --------------------------------------------------------------------------------------------------------------------------
 -- migrate the movement history data -------------------------------------------------------------------------------------

@@ -17,7 +17,7 @@ namespace Nato.Cms.Data.Migrations
             DropForeignKey("dbo.MultiLinkDocuments", "ChangeProposalId", "dbo.ChangeProposal");
             DropForeignKey("dbo.MovementHistory", "ChangePropId", "dbo.ChangeProposal");
             DropForeignKey("dbo.CommentSheet", "ChangePropId", "dbo.ChangeProposal");
-            DropForeignKey("dbo.DocumentVotingLink","DocumentId","dbo.DocumentFile");
+            DropForeignKey("dbo.DocumentVotingLink", "DocumentId", "dbo.DocumentFile");
             DropIndex("dbo.DocumentFile", "unique_Name");
             DropIndex("dbo.DocumentFile", new[] { "ClassificationId" });
             DropIndex("dbo.DocumentFile", new[] { "ReleasabilityId" });
@@ -110,14 +110,14 @@ namespace Nato.Cms.Data.Migrations
                 .ForeignKey("dbo.Classification", t => t.ClassificationId, cascadeDelete: true)
                 .ForeignKey("dbo.Releasability", t => t.ReleasabilityId, cascadeDelete: true)
                 .ForeignKey("dbo.Meeting", t => t.MeetingId, cascadeDelete: true)
-                .ForeignKey("dbo.Document", t => t.DocumentId, cascadeDelete: true)
+                .ForeignKey("dbo.Document", t => t.DocumentId, cascadeDelete: false)
                 .Index(t => t.Id)
                 .Index(t => t.ClassificationId)
                 .Index(t => t.ReleasabilityId)
                 .Index(t => t.MeetingId)
                 .Index(t => t.DocumentId);
             
-            AddColumn("dbo.CommentSheet", "CommentSheetNumber", c => c.Int(nullable: false));
+            AddColumn("dbo.CommentSheet", "Linkable", c => c.Boolean(nullable: false));
             AlterColumn("dbo.CommentSheet", "Id", c => c.Int(nullable: false));
             AddPrimaryKey("dbo.CommentSheet", "Id");
             CreateIndex("dbo.CommentSheet", "Id");
@@ -134,6 +134,7 @@ namespace Nato.Cms.Data.Migrations
         
         public override void Down()
         {
+
             DropForeignKey("dbo.CommentSheet", "ChangePropId", "dbo.ChangeProposal");
             DropForeignKey("dbo.MovementHistory", "ChangePropId", "dbo.ChangeProposal");
             DropForeignKey("dbo.MultiLinkDocuments", "Id", "dbo.ChangeProposal");
@@ -156,7 +157,6 @@ namespace Nato.Cms.Data.Migrations
             DropTable("dbo.ChangeProposal");
             DropTable("dbo.FileBase");
             DropTable("dbo.Document");
-            
 
             CreateTable(
                 "dbo.MultiDocumentsDocumentFileLink",
