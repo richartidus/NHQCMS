@@ -206,7 +206,6 @@ input[type="checkbox"].input-validation-error {
 
 .header {
     background-color: #F0F0FF;
-    position: absolute;
     width: 100%;
 }
 .header > a {
