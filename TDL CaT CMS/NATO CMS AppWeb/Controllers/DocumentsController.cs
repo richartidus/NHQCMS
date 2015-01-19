@@ -46,10 +46,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index(int groupId)
         {
-            //var fullDocList = _repositoryFacade.DocumentRepository.Get().Where(df => df.Meeting.GroupId == groupId)
-            //        .Where(df => df.Status == FileStatus.Accepted || df.NationId.Equals(_repositoryFacade.UserRepository.Get()
-            //        .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
-            //        .Nationality.Id)).OrderBy(df => df.Id);
             User user = _repositoryFacade.UserRepository.Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
                                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
             var fullDocList = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(f => f.Meeting.GroupId.Equals(groupId))
@@ -57,17 +53,17 @@ namespace Nato.Cms.App.Web.Controllers
 
            List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
 
-            //if (documents.Any())
-            //{
-            //    documents.First().Group = _repositoryFacade.DocumentRepository.Get().First(df => df.Meeting.GroupId == groupId).Meeting.Group.Name;
-            //    documents.First().GroupId = groupId;
-            //    documents.First().StartIndex = 0;
-            //    documents.First().MaxCount = fullDocList.Count();
-            //}
-            //else
-            //{
+            if (documents.Any())
+            {
+                documents.First().Group = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.Meeting.GroupId.Equals(groupId)).Meeting.Group.Name;
+                documents.First().GroupId = groupId;
+                documents.First().StartIndex = 0;
+                documents.First().MaxCount = fullDocList.Count();
+            }
+            else
+            {
                 documents.Add(new DocumentsViewModel { Name = "No Documents in this group available for viewing." });
-            //}
+            }
             return View(documents);
         }
 
@@ -397,7 +393,12 @@ namespace Nato.Cms.App.Web.Controllers
                     .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
                     .Nationality.Id)).OrderBy(df => df.Id);
             int maxCount;
-            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs.ToList(), startDate, endDate, out maxCount).Skip(startIndex).Take(20);
+            List<ChangeProposal> changeProposals=null;
+            if (configItemId != null)
+            {
+                changeProposals = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().ToList();
+            }
+            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs.ToList(), startDate, endDate,changeProposals, out maxCount).Skip(startIndex).Take(20);
             List<DocumentsViewModel> documents = docs.Select(ConvertToViewModel).ToList();
 
             if (documents.Any())

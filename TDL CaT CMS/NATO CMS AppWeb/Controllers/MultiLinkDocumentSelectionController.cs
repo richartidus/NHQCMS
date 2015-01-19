@@ -42,7 +42,12 @@ namespace Nato.Cms.App.Web.Controllers
             //                    .Where(fb => fb.Meeting.GroupId.Equals(groupId)).Select(fb => fb.DocumentId).ToList().Contains(f.Id));
             IEnumerable<FileRevision> files = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(f => f.Meeting.GroupId.Equals(groupId));
             int count;
-            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId,meetingId,classificationId, files.ToList(),startDate,endDate,out count);
+            List<ChangeProposal> changeProposals = null;
+            if (configItemId != null)
+            {
+                changeProposals = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().ToList();
+            }
+            files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, files.ToList(), startDate, endDate, changeProposals, out count);
             LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
 
             return PartialView("../DocumentGeneration/_LinkDocumentsListPartial", model);

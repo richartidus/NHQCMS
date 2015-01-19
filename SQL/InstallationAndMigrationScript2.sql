@@ -1662,6 +1662,8 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	join @FileStatusMatcher fm
 	on c.SubmissionStatusID=fm.OldStatusId
+	JOIN @TempNationMatching nm
+	ON c.OriginatingNationID = nm.oldNationId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
 
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
@@ -1676,6 +1678,8 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	join @FileStatusMatcher fm
 	on c.SubmissionStatusID=fm.OldStatusId
+	JOIN @TempNationMatching nm
+	ON c.OriginatingNationID = nm.oldNationId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
 
 	update @tempFile set subDate=@DefaultDate where subDate is null
