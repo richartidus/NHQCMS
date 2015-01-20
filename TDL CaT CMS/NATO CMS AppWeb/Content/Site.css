@@ -240,6 +240,15 @@ input[type="checkbox"].input-validation-error {
         padding-bottom: 25px;
     }
 
+    .navbar-nato .navbar-nav > .nav-notification > a {
+        padding-top: 15px;
+        padding-bottom: 22px;
+        font-size: 20px;
+    }
+    .navbar-nato .navbar-nav > .nav-notification > a > .glyphicon {
+        font-size: 30px;
+    }
+
     .navbar-nato .nav > li > a:hover,
     .navbar-nato .nav > li > a:focus,
     .navbar-nato .nav .open > a {
@@ -300,5 +309,5 @@ input[type="checkbox"].input-validation-error {
     border: 1px solid #6F9DD9;
     overflow: auto;
     height: 100%;
-    padding: 5px 15px;
+    padding: 15px;
 }

@@ -1,15 +1,11 @@
 @model Nato.Cms.App.Web.Models.NavBarModel
-<div class="header">
-    <a href="@Url.Action("Index", "Home")" class="pull-left">
-        <img src="~/Content/img/header.png" alt="NATO HQ Consultation, Command & Control Staff Logo" />
-    </a>
 
-    <ul class="nav nav-pills navbar-right"></ul>
-    <div class="clearfix"></div>
-</div>
-
-<nav class="navbar group-nav">
+<nav class="navbar navbar-nato navbar-fixed-top">
     <div class="container-fluid">
-        <ul class="nav nav-tabs"></ul>
+        <div class="navbar-header">
+            <a class="navbar-brand" href="#">
+                <img src="~/Content/img/nato_logo.png" alt="NATO Logo" />
+            </a>
+        </div>
     </div>
 </nav>
