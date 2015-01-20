@@ -351,9 +351,12 @@
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls.swf" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls_pdf.swf" />
     <Content Include="Content\img\C3_Staff.png" />
+    <Content Include="Content\img\FileTypeIcons\acrobat.ico" />
+    <Content Include="Content\img\FileTypeIcons\word.ico" />
     <Content Include="Content\img\loader.GIF" />
     <Content Include="Content\img\nato_compass.png" />
     <Content Include="Content\img\nato_logo.png" />
+    <Content Include="Content\img\Static\NATO_HQ.jpg" />
     <Content Include="Content\img\TDLCaT.png" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
@@ -500,6 +503,7 @@
     <Content Include="Scripts\respond.min.js" />
     <Content Include="Scripts\spcontext.js" />
     <Content Include="Scripts\_references.js" />
+    <Content Include="Views\Home\TravelersInfo.cshtml" />
     <None Include="Views\Navigation\_SideBar.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>

@@ -10,6 +10,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View();
         }
 
+        public ActionResult TravelersInfo()
+        {
+            return View();
+        }
+
         public ActionResult Error()
         {
             ViewBag.Error = Session["error"];
