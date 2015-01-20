@@ -326,11 +326,7 @@
                         $("#Add_positionInAgenda").empty();
                         $("#Add_useAgendaItemNextMeeting").prop('checked', false);
                         setTimeout(function () {
-                            $("#SectionHeaderButtonSave")
-                                .removeClass("btn-success")
-                                .addClass("btn-primary")
-                                .removeAttr("disabled")
-                                .html('<i class="glyphicon glyphicon-save"></i> Save');
+                            $('#AddNewSectionHeaderCloseButton').click();
                         }, 2750);
                     }
                     else {
