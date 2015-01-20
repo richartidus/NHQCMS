@@ -350,7 +350,6 @@
     <Content Include="Content\DataTables-1.10.4\images\xls_hover.png" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls.swf" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls_pdf.swf" />
-    <Content Include="Content\img\header.png" />
     <Content Include="Content\img\loader.GIF" />
     <Content Include="Content\img\nato_compass.png" />
     <Content Include="Content\img\nato_logo.png" />
