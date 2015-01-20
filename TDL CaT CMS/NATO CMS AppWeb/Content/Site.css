@@ -277,6 +277,7 @@ input[type="checkbox"].input-validation-error {
     margin-right: 5px;
     height: 100%;
     overflow-y: auto;
+    font-size: 13px;
 }
 
     .left-nav > .header {
@@ -286,6 +287,7 @@ input[type="checkbox"].input-validation-error {
         padding: 1px 5px;
         width: 100%;
         display: block;
+        font-size: 14px;
     }
 
     .left-nav img {
@@ -297,6 +299,7 @@ input[type="checkbox"].input-validation-error {
         list-style-type: square;
         color: #990000;
         padding-left: 30px;
+        margin: 8px 0;
     }
 
         .left-nav ul > li {
@@ -305,6 +308,9 @@ input[type="checkbox"].input-validation-error {
 
             .left-nav ul > li > a {
                 color: #003399;
+            }
+            .left-nav ul > li.disabled {
+                color: #aaa;
             }
 
 .page-content {
