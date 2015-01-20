@@ -296,6 +296,9 @@
                         if (theChosenOne) {
                             $("#dropDownHeader").val(theChosenOne);
                         }
+                        $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a  
+                        $('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
+                        GetListOfAgendas();
                     }
                     else{
                         var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Section Headers</option>')
