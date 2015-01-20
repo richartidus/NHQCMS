@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Models.Domain;
+using System;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -52,16 +53,16 @@ namespace Nato.Cms.App.Web.Tests
             var membershipUser = new Mock<MembershipUser>();
 
             var cmsUser = GetMockUser();
-            cmsUser.Object.FirstName = FIRST_NAME_A;
+            cmsUser.FirstName = FIRST_NAME_A;
 
             var userProfile = GetMockProfile();
             userProfile.Object.FirstName = FIRST_NAME_B;
 
             var mockRepository = RepositoryFacadeMocker.MockFacade();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
             Assert.IsNotNull(mockUser);
-            Assert.AreEqual(cmsUser.Object.FirstName, userProfile.Object.FirstName);
+            Assert.AreEqual(cmsUser.FirstName, userProfile.Object.FirstName);
         }
 
         /// <summary>
@@ -73,7 +74,7 @@ namespace Nato.Cms.App.Web.Tests
             var cmsUser = GetMockUser();
             var mockRepository = RepositoryFacadeMocker.MockFacade();
 
-            var systemUser = new SystemUser(null, null, cmsUser.Object, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
+            var systemUser = new SystemUser(null, null, cmsUser, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
             Assert.IsNotNull(systemUser);
         }
 
@@ -204,6 +205,67 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Ensures associated body can be set/get when there is a CMS user.
+        /// </summary>
+        [TestMethod]
+        public void AssociatedBody_WithCmsUser_Test()
+        {
+            var associatedBody = new NatoBody("Allied Command Operations");
+            var systemUser = GetMockSystemUser();
+
+            systemUser.AssociatedBody = associatedBody;
+
+            Assert.AreEqual(associatedBody, systemUser.AssociatedBody);
+        }
+
+        /// <summary>
+        /// Ensure associated body returns null if there is no CMS user in the system user object.
+        /// </summary>
+        [TestMethod]
+        public void AssociatedBody_WithoutCmsUser_Get_Test()
+        {
+            var systemUser = GetMockSystemUserWithoutCmsUser();
+            Assert.IsNull(systemUser.AssociatedBody);
+        }
+
+        /// <summary>
+        /// Ensure associated body throws exception if there is no CMS user in the system user object.
+        /// </summary>
+        [TestMethod]
+        public void AssociatedBody_WithoutCmsUser_Set_Test()
+        {
+            var associatedBody = new NatoBody("Allied Command Operations");
+            var systemUser = GetMockSystemUserWithoutCmsUser();
+
+            try
+            {
+                systemUser.AssociatedBody = associatedBody;
+                Assert.Fail("Associated body did not throw an exception.");
+            }
+            catch(NullReferenceException) { }
+        }
+
+        /// <summary>
+        /// Ensure participating entity returns null if there is no CMS user in the system user object.
+        /// </summary>
+        [TestMethod]
+        public void ParticipatingEntity_WithoutCmsUser_Test()
+        {
+            var systemUser = GetMockSystemUserWithoutCmsUser();
+            Assert.IsNull(systemUser.ParticipatingEntity);
+        }
+
+        /// <summary>
+        /// Ensure participating entity returns the entity if there is a CMS user in the system user object.
+        /// </summary>
+        [TestMethod]
+        public void ParticipatingEntity_WithCmsUser_Test()
+        {
+            var systemUser = GetMockSystemUser();
+            Assert.IsNotNull(systemUser.ParticipatingEntity);
+        }
+
+        /// <summary>
         /// Gets a mock SystemUser for testing.
         /// </summary>
         /// <returns>Mock SystemUser for testing.</returns>
@@ -214,7 +276,22 @@ namespace Nato.Cms.App.Web.Tests
             var cmsUser = GetMockUser();
             var mockRepository = RepositoryFacadeMocker.MockFacade();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
+
+            return mockUser;
+        }
+
+        /// <summary>
+        /// Gets a mock SystemUser for testing.
+        /// </summary>
+        /// <returns>Mock SystemUser for testing.</returns>
+        private static SystemUser GetMockSystemUserWithoutCmsUser()
+        {
+            var membershipUser = GetMockMembershipUser();
+            var userProfile = GetMockProfile();
+            var mockRepository = RepositoryFacadeMocker.MockFacade();
+
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, null, mockRepository.Object.UserRepository, mockRepository.Object.AccountRepository);
 
             return mockUser;
         }
@@ -251,16 +328,19 @@ namespace Nato.Cms.App.Web.Tests
         /// Gets a new mock CMS user using sample data.
         /// </summary>
         /// <returns>Mock using type User containing sample data.</returns>
-        private static Mock<User> GetMockUser()
+        private static User GetMockUser()
         {
-            var user = new Mock<User>();
+            var user = new User
+            {
+                FirstName = SAMPLE_FIRST_NAME,
+                LastName = SAMPLE_LAST_NAME,
+                Organisation = SAMPLE_ORGANISATION,
+                Position = SAMPLE_POSITION,
+                Phone = SAMPLE_PHONE,
+                Nationality = new Mock<Nation>() { DefaultValue = DefaultValue.Mock }.Object
+            };
 
-            user.Object.FirstName = SAMPLE_FIRST_NAME;
-            user.Object.LastName = SAMPLE_LAST_NAME;
-            user.Object.Organisation = SAMPLE_ORGANISATION;
-            user.Object.Position = SAMPLE_POSITION;
-            user.Object.Phone = SAMPLE_PHONE;
-
+            
             return user;
         }
     }

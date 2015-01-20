@@ -86,7 +86,12 @@ namespace Nato.Cms.Data
         /// <returns>IEnumerable of entities.</returns>
         public virtual IEnumerable<TEntity> Get(bool includeArchive = false)
         {
-            return Entities.Where(entity => entity.Archived == includeArchive).ToList();
+            IEnumerable<TEntity> results = Entities;
+            if (!includeArchive)
+            {
+               results = results.Where(entity => entity.Archived == false);
+            }
+            return results.ToList();
         }
 
         /// <summary>
@@ -149,6 +154,27 @@ namespace Nato.Cms.Data
 
                 m_DbContext.SaveChanges();
             }
+        }
+
+        /// <summary>
+        /// Retrieve entities from data store based on supplied conditions
+        /// </summary>
+        /// <param name="filter">Linq expression to filter results by</param>
+        /// <param name="includeArchived">Whether to include archived or not</param>
+        /// <returns>Entities matchgin criteria</returns>
+        public IEnumerable<TEntity> Get(
+            System.Linq.Expressions.Expression<Func<TEntity, bool>> filter, 
+            bool includeArchived = false)
+        {
+
+            IQueryable<TEntity> query = m_entities;
+            query = query.Where(filter);
+
+            if (!includeArchived)
+            {
+                query = query.Where(entity => entity.Archived == false);
+            }
+            return query.ToList();          
         }
     }
 }

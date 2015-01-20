@@ -101,6 +101,7 @@
     <Compile Include="NatoRankTitle.cs" />
     <Compile Include="Releasability.cs" />
     <Compile Include="SharepointActionEnum.cs" />
+    <Compile Include="SupportStaff.cs" />
     <Compile Include="User.cs" />
     <Compile Include="Notification.cs" />
     <Compile Include="Account.cs" />

@@ -81,6 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New()
         {
             AddAvailableParentsToViewBag();
+            AddSupportGroupsToViewBag();
             return View("New", new GroupViewModel());
         }
 
@@ -91,6 +92,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var availableParents = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
             ViewBag.ParentSelection = availableParents;
+        }
+
+        /// <summary>
+        /// Adds support groups to the view bag for use in select lists.
+        /// </summary>
+        private void AddSupportGroupsToViewBag()
+        {
+            var supportGroups = _repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>().Select(m => new { Id = m.Id, Name = m.Name });
+            ViewBag.SupportStaffSelection = supportGroups;
         }
 
         /// <summary>
@@ -122,11 +132,13 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
                     AddAvailableParentsToViewBag();
+                    AddSupportGroupsToViewBag();
                 }
             }
             else
             {
                 AddAvailableParentsToViewBag();
+                AddSupportGroupsToViewBag();
             }
             return returnResult;
         }
@@ -147,6 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = _repositoryFacade.GroupRepository.Get(id);
                 var viewModel = ConvertToViewModel(group);
                 AddAvailableParentsToViewBag();
+                AddSupportGroupsToViewBag();
                 view = View("Update", viewModel);
             }
             catch (Exception)
@@ -181,18 +194,20 @@ namespace Nato.Cms.App.Web.Controllers
                     sharePointHelper.RenameSite(model.ExistingName, group.Name);
 
                     _repositoryFacade.GroupRepository.Save(group);
-
+                    
                     view = RedirectToAction("Index");
                 }
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
                     AddAvailableParentsToViewBag();
+                    AddSupportGroupsToViewBag();
                 }
             }
             else
             {
                 AddAvailableParentsToViewBag();
+                AddSupportGroupsToViewBag();
             }
             return view;
         }
@@ -226,8 +241,9 @@ namespace Nato.Cms.App.Web.Controllers
                 ParentName = group.Parent!=null ? group.Parent.Name:string.Empty,
                 DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
                 GroupType = group.GroupType,
-                SharePointUrl = SharePointHelper.GetSiteUrl(group.Name),
-                ExistingName = group.Name
+                ExistingName = group.Name,
+                SupportStaffId = group.SupportStaff != null ? (int?)group.SupportStaff.Id : null,
+                SupportStaffName = group.SupportStaff != null ? group.SupportStaff.Name : string.Empty
             };
             return viewGroup;
         }
@@ -249,6 +265,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group.ChangeParent(_repositoryFacade.GroupRepository.Get(viewModel.ParentId.Value));
             }
+
+            if (viewModel.SupportStaffId != null)
+            {
+                group.SupportStaffId = viewModel.SupportStaffId;
+            }
+            else
+            {
+                group.SupportStaffId = null;
+            }
+
             return group;
         }
 
