@@ -513,5 +513,49 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
+
+        /// <summary>
+        /// Tests that the method returns the expected type.
+        /// The test should pass if the type is of JsonResult, and that the string 
+        /// returned matched that of the expected result.
+        /// </summary>
+        [TestMethod]
+        public void Save_Action_Resullt_Is_Expected_Type()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade  = RepositoryFacadeMocker.MockFacade().Object;
+            var controller  = new AgendaController(mockFacade);
+            var dummyData   = new AgendaActionViewModel
+            { 
+                Agenda_Item_Id = 3,
+                Description = "Test Desctiption",
+                Order = 102
+            };
+            var expectedJsonData = "{\"Success\":true,\"Exception\":null}";
+            var result = controller.SaveAction(dummyData);
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+            Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
+        }
+
+        /// <summary>
+        /// Tests that method catches Exception when bad input given.
+        /// The test should pass if bad data is given and the preceding exception is caught resulting
+        /// in the method returning a failed response within the json return.
+        /// </summary>
+        [TestMethod]
+        public void Save_Aciton_Result_Throws_Exception_On_Bad_Input()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var dummyBadData = new AgendaActionViewModel
+            {
+                Agenda_Item_Id = 3,
+                Order = 102
+            };
+
+        }
     }
 }
