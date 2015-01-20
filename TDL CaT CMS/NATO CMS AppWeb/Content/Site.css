@@ -308,26 +308,38 @@ input[type="checkbox"].input-validation-error {
 
 
 .navbar-nato {
+    background: url(/Content/img/nato_compass.png) no-repeat center bottom;
     background-color: #4798C5;
+    background: url(/Content/img/nato_compass.png) no-repeat center bottom, -moz-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url(/Content/img/nato_compass.png) no-repeat center bottom, -o-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url(/Content/img/nato_compass.png) no-repeat center bottom, -webkit-gradient(linear, left top, left bottom, from(#4798C5), to(#C7E1EE));
     background: url(/Content/img/nato_compass.png) no-repeat center bottom, -webkit-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url(/Content/img/nato_compass.png) no-repeat center bottom, linear-gradient(to bottom, #4798C5, #C7E1EE);
     border-bottom: 3px solid #07B2EA;
     font-size: 18px;
     min-height: 70px;
-    /*background-image: -o-linear-gradient(top, #4798C5, #C7E1EE), url(/Content/img/nato_compass.png);
-    background-image: -webkit-gradient(linear, left top, left bottom, from(#4798C5), to(#C7E1EE)), url(/Content/img/nato_compass.png);
-    background-image: -webkit-linear-gradient(top, #4798C5, #C7E1EE), url(/Content/img/nato_compass.png);
-    background-image: linear-gradient(to bottom, #4798C5, #C7E1EE), url(/Content/img/nato_compass.png);*/
 }
 
-.navbar-nato .navbar-brand {
-    padding: 5px;
-}
+    .navbar-nato .navbar-brand {
+        padding: 5px;
+    }
 
-.navbar-nato a {
-    color: #0C3A6B;
-}
+    .navbar-nato a {
+        color: #0C3A6B;
+    }
 
-.navbar-nato .navbar-nav > li > a {
-    padding-top: 25px;
-    padding-bottom: 25px;
-}
+    .navbar-nato .navbar-nav > li > a {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .navbar-nato .nav > li > a:hover,
+    .navbar-nato .nav > li > a:focus {
+        color: #FFFFFF;
+        background-color: #0C3A6B;
+        background-image: -moz-linear-gradient(top, #0C3A6B, #07B2EA);
+        background-image: -o-linear-gradient(top, #0C3A6B, #07B2EA);
+        background-image: -webkit-gradient(linear, left top, left bottom, from(#0C3A6B), to(#07B2EA));
+        background-image: -webkit-linear-gradient(top, #0C3A6B, #07B2EA);
+        background-image: linear-gradient(to bottom, #0C3A6B, #07B2EA);
+    }
