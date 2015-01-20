@@ -445,38 +445,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="configItemId"></param>
         private int SaveDocumentToDatabase(FileRevision file,List<FileRevision> documentLink,string docRelevancy,int? currentMl,int? configItemId)
         {
-            //if (file.DocTypeId == _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id)
-            //{
-            //    ChangeProposal cp = new ChangeProposal(file.Id);
-            //    _repositoryFacade.ChangeProposalRepository.Save(cp);
-            //    MovementHistory mh = new MovementHistory(cp.Id, _repositoryFacade.MovementRepository.Get().First(mr => mr.Name.Equals("B")).Id,file.MeetingId);
-            //    _repositoryFacade.MovementHistoryRepository.Save(mh);
-
-            //    if (docRelevancy.Equals(DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument)))
-            //    {
-            //        MultiLinkDocuments mld;
-            //        if (currentMl != null)
-            //        {
-            //            mld = new MultiLinkDocuments(cp.Id, (int) currentMl);
-            //            _repositoryFacade.MultiLinkDocumentsRepository.Save(mld);
-            //        }
-            //        else
-            //        {
-            //            int mlNumbers =_repositoryFacade.MultiLinkDocumentsRepository.Get().Select(ml => ml.MlNumberId).Distinct().Count() + 1;
-            //            mld = new MultiLinkDocuments(cp.Id, mlNumbers);
-            //            _repositoryFacade.MultiLinkDocumentsRepository.Save(mld);
-            //        }
-            //    }
-            //}
-            if (file.DocumentId==0)
+            if (file.DocumentId == 0)
             {
-                var document = new Document(file.Doc.DocTypeId, file.Doc.OriginatorId);
                 file.Doc.DocType = _repositoryFacade.DocTypeRepository.Get(file.Doc.DocTypeId);
                 if (file.Doc.DocType.Abbreviation.Equals("CP"))
                 {
-                    int cpNumber = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().Last(c => c.ConfigItemId.Equals(configItemId)).ChangeProposalNumber + 1;
-                    int ci = configItemId??0;
-                    ChangeProposal cp = new ChangeProposal(ci,cpNumber,file.Doc.DocTypeId,file.Doc.OriginatorId);
+                    var previousCps = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().ToList();
+
+                    int cpNumber = (previousCps.Any() ? previousCps.Last(c => c.ConfigItemId.Equals(configItemId)).ChangeProposalNumber : 0) + 1;
+                    int ci = configItemId ?? 0;
+                    ChangeProposal cp = new ChangeProposal(ci, cpNumber, file.Doc.DocTypeId, file.Doc.OriginatorId);
 
                     if (docRelevancy.Equals(DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument)))
                     {
@@ -487,29 +465,36 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                         else
                         {
-                            mlNumber = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().OrderBy(mld => mld.MlNumber).Last().MlNumber + 1;
+                            mlNumber = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().OrderBy(mld => mld.MlNumber)
+                                    .Last().MlNumber + 1;
                         }
-                        document = new MultiLinkDocument(mlNumber, cp.ConfigItemId, cp.ChangeProposalNumber, cp.DocTypeId, cp.OriginatorId);
+                        var mldocument = new MultiLinkDocument(mlNumber, cp.ConfigItemId, cp.ChangeProposalNumber,
+                            cp.DocTypeId, cp.OriginatorId);
+                        _repositoryFacade.DocumentRepository.Save(mldocument);
+                        file.SetDocId(mldocument.Id);
                     }
                     else
                     {
-                        document = cp;
+                        _repositoryFacade.DocumentRepository.Save(cp);
+                        file.SetDocId(cp.Id);
                     }
                 }
-
-                if (file.Doc.DocType.Abbreviation.Equals("C") && documentLink != null)
+                else if (file.Doc.DocType.Abbreviation.Equals("C") && documentLink != null)
                 {
-                    //int changePropId =_repositoryFacade.ChangeProposalRepository.Get().First(cp => cp.DocFileId.Equals(documentLink.First().Id)).Id;
                     int changePropId = documentLink.First().DocumentId;
-                    //CommentSheet cs = new CommentSheet(file.MeetingId, user.Nationality.Id, file.Id, changePropId, true);
                     CommentSheet cs = (CommentSheet) file.Doc;
-                    document = new CommentSheet(cs.Linkable,changePropId,cs.OriginatorId,cs.DocTypeId);
+                    var csdocument = new CommentSheet(cs.Linkable, changePropId, cs.OriginatorId, cs.DocTypeId);
+                    _repositoryFacade.DocumentRepository.Save(csdocument);
+                    file.SetDocId(csdocument.Id);
                 }
-
-                _repositoryFacade.DocumentRepository.Save(document);
-                file.SetDocId(document.Id);
+                else
+                {
+                    var document = new Document(file.Doc.DocTypeId, file.Doc.OriginatorId);
+                    _repositoryFacade.DocumentRepository.Save(document);
+                    file.SetDocId(document.Id);
+                }
             }
-            
+
             _repositoryFacade.FileBaseRepository.Save(file);
 
             return file.Id;
@@ -562,7 +547,7 @@ namespace Nato.Cms.App.Web.Controllers
                         break;
                     case "RelatedDocs":
                         builder = new StringBuilder();
-                        //model.DocumentLink.ForEach(dl=> builder.AppendLine(dl.Name.Replace(model.DocType.FileType.FileExtension,"")));
+                        model.DocumentLink.ForEach(dl=> builder.AppendLine(dl.Name.Replace(model.DocType.FileType.FileExtension,"")));
                         value = builder.ToString();
                         break;
                     case "Date":

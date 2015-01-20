@@ -6,7 +6,7 @@ namespace Nato.Cms.Models.Domain
 {
     public class FileBase : DataStoreEntityBase<FileBase,int>
     {
-        private static readonly DateTime MinDateTime = new DateTime(1910, 01, 01, 00, 00, 00);
+        public static readonly DateTime MinDateTime = new DateTime(1910, 01, 01, 00, 00, 00);
         /// <summary>
         /// Name of the file
         /// </summary>

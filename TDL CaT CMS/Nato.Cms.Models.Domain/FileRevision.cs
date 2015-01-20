@@ -39,6 +39,7 @@ namespace Nato.Cms.Models.Domain
 
         public void SetDocId(int id)
         {
+            Doc = null;
             DocumentId = id;
         }
 

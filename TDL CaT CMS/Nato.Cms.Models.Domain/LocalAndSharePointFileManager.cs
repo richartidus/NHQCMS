@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
                 return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, location,cookie, logger))
+            if (!SharePointFileHandler.CreateNewFile(docFile.Name+docType.FileType.FileExtension, groupName, location,cookie, logger))
                 return "Uploading File to SharePoint failed";
 
             return Success;
