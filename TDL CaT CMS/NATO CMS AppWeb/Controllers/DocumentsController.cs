@@ -207,9 +207,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult ApproveDocument(int docId)
         {
-            Document doc = _repositoryFacade.DocumentRepository.Get(docId);
+            FileRevision doc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
             FileType pdf = _repositoryFacade.FileTypeRepository.Get().First(ft => ft.TypeName.Equals("PDF"));
-            FileType current = _repositoryFacade.FileTypeRepository.Get(doc.DocType.FileTypeId);
+            FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Doc.DocType.FileTypeId);
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
 
             // send existing document into the method, altered document is returned along with the result message
@@ -227,7 +227,8 @@ namespace Nato.Cms.App.Web.Controllers
                 return RedirectToAction("Error", "Home");
             }
 
-            _repositoryFacade.DocumentRepository.Save(doc);
+            _repositoryFacade.DocumentRepository.Save(doc.Doc);
+            _repositoryFacade.FileBaseRepository.Save(doc);
 
             //if (doc.RevisionNumber > 0)
             //{

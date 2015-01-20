@@ -37,6 +37,11 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Doc")]
         public int DocumentId { get; private set; }
 
+        public void SetDocId(int id)
+        {
+            DocumentId = id;
+        }
+
         protected FileRevision() { }
 
         /// <summary>

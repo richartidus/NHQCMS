@@ -41,6 +41,7 @@ namespace Nato.Cms.Models.Domain
 
         public void AcceptFile()
         {
+            Status = FileStatus.Accepted;
             AcceptedDate = DateTime.UtcNow;
         }
 
