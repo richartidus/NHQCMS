@@ -156,8 +156,8 @@
     <script>
         // Anything that needs loading at page load goes here.
         $(document).ready(function () {
-            var defaultOption = $('<option selected="true" style="display:none;">Select Section Header...</option>')
-            $("#dropDownHeader").append(defaultOption);
+            //var defaultOption = $('<option selected="true" style="display:none;">Select Section Header...</option>')
+            //$("#dropDownHeader").append(defaultOption);
             GetListOfSectionHeaders();
 
             $('#EditSection').hide();       // Hides the <li> element in the list group with id='EditSection'.
@@ -167,13 +167,7 @@
             $('#EditAgendaArea').attr("disabled", true); // disables the Edit Agenda button.
 
             $('select[name="Section_Header_Items"]').change(function () {
-                $('#EditAgendaArea .btn').attr( "disabled", "disabled" );
-                UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
-                DisplayEditSectionElement();
-                $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a  
-                $('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
-                GetListOfAgendas();
-                $(".close").click();
+                DropDownHeaderChanged();
             });
 
             $('#EditSectionHeaderArea').click(function () {
@@ -221,6 +215,16 @@
                     });
             });
         });
+
+        function DropDownHeaderChanged(){
+            $('#EditAgendaArea .btn').attr( "disabled", "disabled" );
+            UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
+            DisplayEditSectionElement();
+            $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a  
+            $('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
+            GetListOfAgendas();
+            $(".close").click();
+        }
 
         // Updates the Header edit button Id with the Id of the header element in the selected dropdown box.
         function UpdateEditHeaderButton() {
@@ -275,12 +279,27 @@
                 },
                 success: function(dataElements)
                 {
-                    $.each(dataElements, function (key, value) {
-                        var option = $('<option />').val(value.Section_Header_Id).text(value.Section_Header_Name).data('order', value.Position).data('useInNextMeeting', value.Use_In_Next_Meeting);
-                        $("#dropDownHeader").append(option);
-                    })
-                    if (theChosenOne) {
-                        $("#dropDownHeader").val(theChosenOne);
+                    if(dataElements[0] != null) {
+                        //DropDownHeaderChanged();
+                        $("#EditSectionHeaderArea .btn").prop("disabled", false);
+                        console.log("HERE");
+                        var firstrun = false;
+                        $.each(dataElements, function (key, value) {
+                            if (firstrun === false){
+                                var id = value.Section_Header_Id;
+                                $('#EditSectionHeaderArea .btn').prop("id", id);
+                                firstrun = true;
+                            }
+                            var option = $('<option />').val(value.Section_Header_Id).text(value.Section_Header_Name).data('order', value.Position).data('useInNextMeeting', value.Use_In_Next_Meeting);
+                            $("#dropDownHeader").append(option);
+                        })
+                        if (theChosenOne) {
+                            $("#dropDownHeader").val(theChosenOne);
+                        }
+                    }
+                    else{
+                        var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Section Headers</option>')
+                        $("#dropDownHeader").append(defaultOption);
                     }
                 }
 
