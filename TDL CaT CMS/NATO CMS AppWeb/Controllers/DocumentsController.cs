@@ -182,9 +182,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult RejectDocument(int docId)
         {
-            Document doc = _repositoryFacade.DocumentRepository.Get(docId);
-            //doc.Status = FileStatus.Draft;
-            _repositoryFacade.DocumentRepository.Save(doc);
+            FileRevision doc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
+            doc.ChangeStatus(FileStatus.Draft);
+            _repositoryFacade.FileBaseRepository.Save(doc);
             return RedirectToAction("PendingDocuments", "Documents", new { groupId = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(docId)).Meeting.GroupId });
         }
 
@@ -195,9 +195,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult RequestPublish(int docId)
         {
-            Document doc = _repositoryFacade.DocumentRepository.Get(docId);
-            //doc.Status = FileStatus.Pending;
-            _repositoryFacade.DocumentRepository.Save(doc);
+            FileRevision doc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
+            doc.ChangeStatus(FileStatus.Pending);
+            _repositoryFacade.FileBaseRepository.Save(doc);
 
             return RedirectToAction("Document", new { docId });
         }
@@ -232,32 +232,32 @@ namespace Nato.Cms.App.Web.Controllers
             _repositoryFacade.DocumentRepository.Save(doc.Doc);
             _repositoryFacade.FileBaseRepository.Save(doc);
 
-            //if (doc.RevisionNumber > 0)
-            //{
-            //    int origDocId = _repositoryFacade.RevisionHistoryRepository.Get().Where(rh => rh.ThisDocumentId.Equals(doc.Id))
-            //            .Select(rh => rh.OriginalDocumentId).First();
+            if (doc.RevisionNumber > 0)
+            {
+                FileRevision lastRevision = _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                    .Where(rh =>rh.DocumentId.Equals(doc.DocumentId) && rh.RevisionNumber.Equals(doc.RevisionNumber - 1))
+                    .Select(rh => rh).First();
+                
+                List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.DocumentId.Equals(lastRevision.Id)).ToList();
 
-            //    Document lastRevision = _repositoryFacade.RevisionHistoryRepository.Get().Where(rh => rh.OriginalDocumentId.Equals(origDocId) && rh.Revision.Equals(doc.RevisionNumber - 1))
-            //        .Select(rh => rh.DocFile).First();
+                if (lastLinks.Any())
+                {
+                    DocumentVotingLink lastLink = lastLinks.First();
+                    lastLink.EndVoting();
+                    _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
+                }
+            }
 
-            //    List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.DocumentId.Equals(lastRevision.Id)).ToList();
-            //    if (lastLinks.Any())
-            //    {
-            //        DocumentVotingLink lastLink = lastLinks.First();
-            //        lastLink.EndVoting();
-            //        _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
-            //    }
-            //}
-            //if (doc.DocType.Abbreviation.Equals("CP"))
-            //{
-            //List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
-            //if (activeVotes.Any())
-            //{
-            //    VotingPeriod vote = activeVotes.First();
-            //    DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
-            //    _repositoryFacade.DocumentVotingLinkRepository.Save(link);
-            //    }
-            //}
+            if (doc.Doc.DocType.Abbreviation.Equals("CP"))
+            {
+                List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
+                if (activeVotes.Any())
+                {
+                    VotingPeriod vote = activeVotes.First();
+                    DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
+                    _repositoryFacade.DocumentVotingLinkRepository.Save(link);
+                }
+            }
 
             return RedirectToAction("PendingDocuments", new { groupId = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr=>fr.DocumentId.Equals(docId)).Meeting.GroupId });
         }

@@ -39,10 +39,11 @@ namespace Nato.Cms.Models.Domain
             CurrentFileTypeId = newTypeId;
         }
 
-        public void AcceptFile()
+        public void ChangeStatus(FileStatus status)
         {
-            Status = FileStatus.Accepted;
-            AcceptedDate = DateTime.UtcNow;
+            Status = status;
+            if(status.Equals(FileStatus.Accepted))
+                AcceptedDate = DateTime.UtcNow;
         }
 
         protected FileBase(){}
