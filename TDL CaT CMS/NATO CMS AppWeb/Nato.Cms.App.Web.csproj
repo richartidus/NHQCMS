@@ -354,6 +354,7 @@
     <Content Include="Content\img\loader.GIF" />
     <Content Include="Content\img\nato_compass.png" />
     <Content Include="Content\img\nato_logo.png" />
+    <Content Include="Content\img\TDLCaT.png" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
