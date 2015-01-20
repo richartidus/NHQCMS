@@ -309,10 +309,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult DisplayAgendaActionItems(int AgendaItemId)
         {
+            var returnable = default(ActionResult);
             var viewModel = new List<AgendaActionViewModel>();
-
-            var query = _repositoryFacade.AgendaActionRepository.Get()
-                .Where(a => a.Agenda_Item_Id == AgendaItemId);
+            var allItems = _repositoryFacade.AgendaActionRepository.Get();
+            var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
 
                 foreach (var item in query)
                 {
@@ -328,12 +328,24 @@ namespace Nato.Cms.App.Web.Controllers
             if (viewModel.Count > 0) 
             {
                 viewModel = viewModel.OrderBy(m => m.Order).ToList();
-                return PartialView("_Actions", viewModel);
+                returnable = PartialView("_Actions", viewModel);
             }
             else
             {
-                return PartialView("_ActionsBlank");
+                returnable = PartialView("_ActionsBlank");
             }
+
+            return returnable;
+        }
+
+        /// <summary>
+        /// Refactored our of the <see cref="DisplayAgendaActionItems"/> for ease of testing.
+        /// Given <paramref name="AgendaItemId"/>, select from query items that match.
+        /// </summary>
+        /// <returns>Agenda Actions where the foriegn key for the Agenda Item Id matches that of <param name="agendaItemId"></param></returns>
+        public IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
+        {
+            return query.Where(a => a.Agenda_Item_Id == agendaItemId);
         }
 
         /// <summary>
@@ -374,7 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The unique identifier of the object to be updated.</param>
         /// <returns>Partial view with the model pre-populated with the existing properties.</returns>
-        public ActionResult EditAction(int id)
+        public PartialViewResult EditAction(int id)
         {
             var ActionToBeEdited = _repositoryFacade.AgendaActionRepository.Get().Where(a => a.Id == id);
             var ViewModel = new List<AgendaActionViewModel>();
@@ -406,7 +418,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.AgendaActionRepository.Delete(id);
                 success = true;
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 success = false;
                 error = ex.Message;

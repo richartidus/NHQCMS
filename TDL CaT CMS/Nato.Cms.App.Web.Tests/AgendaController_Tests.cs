@@ -516,6 +516,45 @@ namespace Nato.Cms.App.Web.Tests
 
         /// <summary>
         /// Tests that the method returns the expected type.
+        /// This test should pass if the type returned is of type ActionResult.
+        /// </summary>
+        [TestMethod]
+        public void Display_Agenda_Action_Items_Returns_Expected_Type()
+        {
+            var mockContext = new Mock<IAgendaActionRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DisplayAgendaActionItems(9);
+
+            Assert.IsInstanceOfType(result, typeof(ActionResult));
+        }
+
+        /// <summary>
+        /// Tests that the method returns based on Agenda Item Id passed in.
+        /// Test should pass if the results returned are only linked to the Agenda Item Id that is passed in.
+        /// </summary>
+        [TestMethod]
+        public void Display_Agenda_Action_Items_Selects_Actions_From_Agenda_Items()
+        {
+            var mockContext = new Mock<IAgendaActionRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var expectedValue = 1;
+            var testData = new List<AgendaAction>
+            {
+                new AgendaAction{ Agenda_Item_Id = 1},
+                new AgendaAction{ Agenda_Item_Id = 2},
+            };
+            var expected = testData.Where(a => a.Agenda_Item_Id == expectedValue);
+            
+            var actual = controller.SelectActionsBasedOnAgendaItemRelationship(testData, expectedValue);
+
+            Assert.AreEqual(expected.First(), actual.First());
+        }
+
+        /// <summary>
+        /// Tests that the method returns the expected type.
         /// The test should pass if the type is of JsonResult, and that the string 
         /// returned matched that of the expected result.
         /// </summary>
@@ -548,14 +587,67 @@ namespace Nato.Cms.App.Web.Tests
         {
             var javaScriptSerializer = new JavaScriptSerializer();
             var mockContext = new Mock<IAgendaItemRepository>();
+            
+            var dummyBadData = new AgendaItem();
+            var dummyBadDataViewModel = new AgendaActionViewModel();
+
+            mockContext.Setup(context => context.Save(dummyBadData))
+                .Throws(new Exception());
+
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
-            var dummyBadData = new AgendaActionViewModel
-            {
-                Agenda_Item_Id = 3,
-                Order = 102
-            };
 
+            var result = default(JsonResult);
+
+            try
+            {
+                result = controller.SaveAction(dummyBadDataViewModel);
+                Assert.Fail();
+            }
+            catch(Exception)
+            {
+                // Nothing to do here, expected behavior observed.
+            }
+            finally
+            {
+                Assert.IsInstanceOfType(result, typeof(JsonResult));
+            }
+        }
+
+        /// <summary>
+        /// Tests that the method returns the expected type.
+        /// The test should pass if the type is of PartialViewResult, and that the string 
+        /// returned matched that of the expected result.
+        /// </summary>
+        [TestMethod]
+        public void Edit_Action_Returns_Correct_Type()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            
+            var result = controller.EditAction(1);
+
+            Assert.AreEqual(result.GetType(), typeof(PartialViewResult));
+        }
+
+        /// <summary>
+        /// Tests that the method returns the expected type.
+        /// The test should pass if the type is of JsonResult, and that the string 
+        /// returned matched that of the expected result.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Action_Returns_Correct_Type()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DeleteAction(1);
+
+            Assert.AreEqual(result.GetType(), typeof(JsonResult));
         }
     }
 }
