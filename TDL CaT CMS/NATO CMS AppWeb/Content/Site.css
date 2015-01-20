@@ -207,7 +207,7 @@ input[type="checkbox"].input-validation-error {
 
 
 /* Prevents nav-bar from collapsing. See http://stackoverflow.com/questions/23535289/bootstrap-3-disable-navbar-collapse. */
-.navbar-collapse.collapse {
+/*.navbar-collapse.collapse {
     display: block !important;
 }
 
@@ -221,10 +221,10 @@ input[type="checkbox"].input-validation-error {
 
 .navbar-right {
     float: right !important;
-}
+}*/
 /* End of nav-bar collapse disabling. */
 
-.header {
+/*.header {
     background-color: #F0F0FF;
     width: 100%;
 }
@@ -303,4 +303,31 @@ input[type="checkbox"].input-validation-error {
     margin: 0 -160px 0 auto;
     width: 100%;
     border: 1px solid #6F9DD9;
+}*/
+
+
+
+.navbar-nato {
+    background-color: #4798C5;
+    background: url(/Content/img/nato_compass.png) no-repeat center bottom, -webkit-linear-gradient(top, #4798C5, #C7E1EE);
+    border-bottom: 3px solid #07B2EA;
+    font-size: 18px;
+    min-height: 70px;
+    /*background-image: -o-linear-gradient(top, #4798C5, #C7E1EE), url(/Content/img/nato_compass.png);
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#4798C5), to(#C7E1EE)), url(/Content/img/nato_compass.png);
+    background-image: -webkit-linear-gradient(top, #4798C5, #C7E1EE), url(/Content/img/nato_compass.png);
+    background-image: linear-gradient(to bottom, #4798C5, #C7E1EE), url(/Content/img/nato_compass.png);*/
+}
+
+.navbar-nato .navbar-brand {
+    padding: 5px;
+}
+
+.navbar-nato a {
+    color: #0C3A6B;
+}
+
+.navbar-nato .navbar-nav > li > a {
+    padding-top: 25px;
+    padding-bottom: 25px;
 }
