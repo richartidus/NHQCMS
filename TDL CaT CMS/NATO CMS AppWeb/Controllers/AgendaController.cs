@@ -154,7 +154,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id"></param>
         /// <returns></returns>
         [HttpPost]
-        public JsonResult GetAgendaItems(Int32 Id)
+        public JsonResult GetAgendaItems(int Id)
         {
             var agendaItems = _repositoryFacade.AgendaItemRepository.Get()
                 .Where(agendas => agendas.SectionHeaderId == Id);
@@ -258,7 +258,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id">The Id of the Section Header that you want to delete.</param>
         /// <returns>A json result containing whether the action was successful or not.</returns>
         [HttpPost]
-        public JsonResult DeleteSectionHeader(Int32 Id)
+        public JsonResult DeleteSectionHeader(int Id)
         {
             var success = default(Boolean);
             var exception = default(String);
@@ -283,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id">The Id of the Agenda that we want to delete.</param>
         /// <returns>A json result containing whether the action was successful or not.</returns>
         [HttpPost]
-        public JsonResult DeleteAgendaItem(Int32 Id)
+        public JsonResult DeleteAgendaItem(int Id)
         {
             var success = default(Boolean);
             var exception = default(String);
@@ -369,6 +369,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Call to load up a view for editing an existing Action.
+        /// </summary>
+        /// <param name="id">The unique identifier of the object to be updated.</param>
+        /// <returns>Partial view with the model pre-populated with the existing properties.</returns>
         public ActionResult EditAction(int id)
         {
             var ActionToBeEdited = _repositoryFacade.AgendaActionRepository.Get().Where(a => a.Id == id);
