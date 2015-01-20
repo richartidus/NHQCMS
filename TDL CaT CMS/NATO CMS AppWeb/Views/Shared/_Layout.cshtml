@@ -30,12 +30,6 @@
                 <li>Travellers Info</li>
                 <li>Disclaimer</li>
             </ul>
-
-            <span>Information</span>
-            <ul>
-                <li>Travellers Info</li>
-                <li>Disclaimer</li>
-            </ul>
         </div>
 
         <div class="main-content">
@@ -48,26 +42,3 @@
     @RenderSection("scripts", required: false)
 </body>
 </html>
-
-
-@*<!DOCTYPE html>
-<html>
-<head>
-</head>
-<body>
-    @{Html.RenderAction("NavBar", "NavBar", null);}
-
-    <div class="container body-content container-fluid">
-        @RenderBody()
-
-        <div class="row-fluid">
-            <hr />
-        </div>
-        <footer>
-            <p>NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version</p>
-        </footer>
-    </div>
-
-    
-</body>
-</html>*@
