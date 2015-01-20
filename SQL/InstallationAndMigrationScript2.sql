@@ -354,6 +354,9 @@ DECLARE @tempMultiLink TABLE (changePropId int,MlNumber int)
 DECLARE @IgnoreList TABLE (Id int)
 DECLARE @badMeetings TABLE (id int)
 DECLARE @TempCommentSheetDocument TABLE (changeProposalNumber int,id int,Linkable bit,originator int,doctypeId int)
+DECLARE @TempVotingPeriod TABLE (StartDate datetime, EndDate datetime,MeetingId int,docId int,periodId int,DLCPVotingPeriodID int)
+DECLARE @TempVotingHistory TABLE (DocVotingId int,nationId int, movementId int,voteDate datetime,archived bit)
+DECLARE @VotingHistoryLink TABLE (DLCPVotingPeriodID int,PeriodId int)
 DECLARE @MeetingId int
 DECLARE @TDLCatId int
 DECLARE @DefaultDate datetime
@@ -1761,6 +1764,80 @@ BEGIN
 
 	INSERT INTO [cms].[dbo].[MovementHistory] ("ChangePropId","MovementId","MovedTime" ,"MeetingId")
 	SELECT mh.CPId,mh.SectionId,mh.MovementDate,mh.MeetingId FROM @TempMovementHistory mh
+
+END
+--------------------------------------------------------------------------------------------------------------------------
+-- migrate Voting Periods for meetings------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[VotingPeriod])
+BEGIN
+	SET @MeetingId = 7119
+	DECLARE @BeginDate datetime
+	DECLARE @EndDate datetime
+	DECLARE @MaxMeeting int
+	DECLARE @PeriodID int
+	SET @MaxMeeting = (SELECT TOP 1 MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting] ORDER BY MeetingID DESC)
+	SET	@PeriodID = 1
+	WHILE (@MeetingId < @MaxMeeting)
+	BEGIN
+		SET @BeginDate=(SELECT m.EndDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = (@MeetingId))
+		SET @EndDate=(SELECT m.StartDate FROM [DLWGCMDB].[dbo].[DLWGMeeting] m WHERE m.MeetingID = @MeetingId+1)
+
+		INSERT INTO @TempVotingPeriod ("StartDate","EndDate","MeetingId","docId","periodId","DLCPVotingPeriodID")
+		SELECT vp.StartDate, vp.EndDate, (@MeetingId+1),rh.Id,@PeriodID,vp.DLCPVotingPeriodID
+		FROM [DLWGCMDB].[dbo].[VotingPeriod] vp
+		JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
+		ON vp.DLCPRevisionID = r.DLCPRevisionID
+		join [cms].[dbo].[FileRevision] rh on (rh.RevisionNumber=r.RevisionNumber AND rh.DocumentId=r.DLCPID)
+		WHERE vp.StartDate >= @BeginDate
+		AND vp.EndDate <= @EndDate
+		AND vp.DLCPVotingPeriodID IN (SELECT ov.VotingPeriodID FROM [DLWGVoting].[dbo].[OnlineVoting] ov)
+
+		IF EXISTS (SELECT * FROM @TempVotingPeriod)
+		BEGIN
+			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] ON
+			ALTER TABLE [cms].[dbo].[VotingPeriod] NOCHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
+			INSERT INTO [cms].[dbo].[VotingPeriod] ("Id","PeriodStart","PeriodEnd","MeetingId","Active","Archived")
+			SELECT @PeriodID, @BeginDate,@EndDate,@MeetingId+1,0,0
+			ALTER TABLE [cms].[dbo].[VotingPeriod] CHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
+			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
+
+			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("DocumentId","VotingPeriodId","VotingStarted","VotingEnded","Archived")
+			SELECT tvp.docId,tvp.periodId,tvp.StartDate,tvp.EndDate,0
+			FROM @TempVotingPeriod tvp
+			WHERE tvp.docId IS NOT NULL
+
+			INSERT INTO @VotingHistoryLink ("DLCPVotingPeriodID","PeriodId")
+			SELECT tvp.DLCPVotingPeriodID,@PeriodID
+			FROM @TempVotingPeriod tvp
+		END
+
+		SET @MeetingId = @MeetingId + 1
+		SET @PeriodID = @PeriodID + 1
+		DELETE FROM @TempVotingPeriod
+	END
+
+	INSERT INTO @TempVotingHistory ("movementId","nationId","voteDate","DocVotingId","archived")
+	SELECT ov.SectionID, tnm.newNationId,ov.VoteTime, dl.Id,0
+	FROM [DLWGVoting].[dbo].[OnlineVoting] ov
+	JOIN @TempNationMatching tnm
+	ON ov.NationID = tnm.oldNationId
+	JOIN [DLWGCMDB].[dbo].[VotingPeriod] vp
+	ON ov.VotingPeriodID = vp.DLCPVotingPeriodID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
+	ON vp.DLCPRevisionID = r.DLCPRevisionID
+	JOIN @VotingHistoryLink vhl
+	ON vhl.DLCPVotingPeriodID=ov.DLCPVotingID
+	JOIN [cms].[dbo].[FileRevision] rh ON r.DLCPID = rh.DocumentId
+	JOIN [cms].[dbo].[DocumentVotingLink] dl
+	ON rh.Id=dl.documentId
+	JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
+	WHERE rh.RevisionNumber=r.RevisionNumber  AND rh.DocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId
+
+
+	INSERT INTO [cms].[dbo].[VotingHistory] ("DocumentVotingId","NationId","MovementId","VoteDate","Archived")
+	SELECT * FROM @TempVotingHistory
+
+	UPDATE [cms].[dbo].[VotingPeriod] SET MeetingId=7126 WHERE MeetingId=7123
 
 END
 --------------------------------------------------------------------------------------------------------------------------
