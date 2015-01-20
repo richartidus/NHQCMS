@@ -245,9 +245,10 @@ input[type="checkbox"].input-validation-error {
         padding-bottom: 22px;
         font-size: 20px;
     }
-    .navbar-nato .navbar-nav > .nav-notification > a > .glyphicon {
-        font-size: 30px;
-    }
+
+        .navbar-nato .navbar-nav > .nav-notification > a > .glyphicon {
+            font-size: 30px;
+        }
 
     .navbar-nato .nav > li > a:hover,
     .navbar-nato .nav > li > a:focus,
@@ -264,6 +265,7 @@ input[type="checkbox"].input-validation-error {
 .content-wrapper {
     padding: 5px;
     height: 100%;
+    padding-bottom: 25px;
 }
 
 .left-nav {
@@ -274,6 +276,7 @@ input[type="checkbox"].input-validation-error {
     border: 1px solid #6F9DD9;
     margin-right: 5px;
     height: 100%;
+    overflow-y: auto;
 }
 
     .left-nav > .header {
@@ -310,4 +313,16 @@ input[type="checkbox"].input-validation-error {
     overflow: auto;
     height: 100%;
     padding: 15px;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #800000;
+    color: #FFFFFF;
+    font-size: 12px;
+    padding-top: 3px;
+    padding-bottom: 3px;
 }

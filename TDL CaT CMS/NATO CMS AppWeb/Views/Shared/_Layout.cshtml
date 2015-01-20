@@ -42,23 +42,11 @@
         </div>
     </div>
 
-    @*@{Html.RenderAction("NavBar", "NavBar", null);}
-
-    <div style="width: 100%; height: 35px;"></div>
-
-    <div class="main-wrap">
-        <div class="left-nav">
-            <span>Information</span>
-            <ul>
-                <li>Travellers Info</li>
-                <li>Disclaimer</li>
-            </ul>
+    <footer class="footer">
+        <div class="container-fluid">
+            NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version
         </div>
-
-        <div class="main-content">
-            @RenderBody()
-        </div>
-    </div>*@
+    </footer>
 
     @Scripts.Render("~/bundles/bootstrap")
     @Scripts.Render("~/bundles/spcontext")
