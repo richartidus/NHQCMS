@@ -283,6 +283,19 @@ input[type="checkbox"].input-validation-error {
     font-size: 12px;
 }
 
+.left-nav > span {
+    background-color: #D6E8FF;
+    width: 100%;
+    display: block;
+    padding: 5px;
+    border-top: 1px solid #6F9DD9;
+    border-bottom: 1px solid #6F9DD9;
+}
+
+.left-nav > span:first-child {
+    border-top: none !important;
+}
+
 .main-content {
     float: right;
     background-color: #fff;
