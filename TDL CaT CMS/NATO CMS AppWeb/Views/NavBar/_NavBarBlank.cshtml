@@ -1,8 +1,15 @@
 @model Nato.Cms.App.Web.Models.NavBarModel
-<div class="navbar navbar-inverse navbar-fixed-top">
-    <div class="container">
-        <div class="navbar-header">
-            @Html.ActionLink("TDL CaT CMS", "Index", "Home", null, new { @class = "navbar-brand" })
-        </div>
-    </div>
+<div class="header">
+    <a href="@Url.Action("Index", "Home")" class="pull-left">
+        <img src="~/Content/img/header.png" alt="NATO HQ Consultation, Command & Control Staff Logo" />
+    </a>
+
+    <ul class="nav nav-pills navbar-right"></ul>
+    <div class="clearfix"></div>
 </div>
+
+<nav class="navbar group-nav">
+    <div class="container-fluid">
+        <ul class="nav nav-tabs"></ul>
+    </div>
+</nav>
