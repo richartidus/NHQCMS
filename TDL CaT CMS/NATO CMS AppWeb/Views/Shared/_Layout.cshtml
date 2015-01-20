@@ -19,23 +19,14 @@
 </head>
 
 <body>
-    @{Html.RenderAction("NavBar", "NavBar", null);}
+    @{Html.RenderAction("NavBar", "Navigation", null);}
 
     <div class="content-wrapper">
-        <div class="left-nav">
-            <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
-
-            <span class="header">Information</span>
-            <ul>
-                <li class="disabled">Travelers Info</li>
-                <li class="disabled">Disclaimer</li>
-                <li class="disabled">Feedback</li>
-                <li class="disabled">STANAGs</li>
-                <li><a href="https://nhqc3s.hq.nato.int/Apps/ETSI/etsi.htm">ETSI Stds</a></li>
-                <li><a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP2/default.aspx">NISPViewer</a></li>
-                <li><a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP/index.html">NISP</a></li>
-            </ul>
-        </div>
+        @if (User.Identity.IsAuthenticated)
+        {
+            Html.RenderAction("SideBar", "Navigation", null);
+        }
+        
         <div class="page-content">
             @RenderBody()
         </div>

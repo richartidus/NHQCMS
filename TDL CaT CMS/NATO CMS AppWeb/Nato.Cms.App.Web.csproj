@@ -223,7 +223,7 @@
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
     <Compile Include="Controllers\NatoRankTitleController.cs" />
-    <Compile Include="Controllers\NavBarController.cs" />
+    <Compile Include="Controllers\NavigationController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Controllers\StandardMvcControllerBase.cs" />
     <Compile Include="Controllers\UserController.cs" />
@@ -500,6 +500,7 @@
     <Content Include="Scripts\respond.min.js" />
     <Content Include="Scripts\spcontext.js" />
     <Content Include="Scripts\_references.js" />
+    <None Include="Views\Navigation\_SideBar.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -544,7 +545,7 @@
     <Content Include="Views\Meeting\Index.cshtml" />
     <Content Include="Views\Meeting\_MeetingList.cshtml" />
     <Content Include="Views\Meeting\New.cshtml" />
-    <Content Include="Views\NavBar\_NavBar.cshtml" />
+    <Content Include="Views\Navigation\_NavBar.cshtml" />
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
     <Content Include="Views\User\LogIn.cshtml" />
@@ -567,7 +568,7 @@
     <Content Include="Views\User\Pending.cshtml" />
     <Content Include="Views\User\Details.cshtml" />
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
-    <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
+    <Content Include="Views\Navigation\_NavBarBlank.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
     <Content Include="Views\Nation\Delete.cshtml" />
     <Content Include="Views\Classification\Delete.cshtml" />

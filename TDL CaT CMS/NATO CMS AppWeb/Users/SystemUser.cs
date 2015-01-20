@@ -1035,7 +1035,7 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>SystemUser for the currently logged in user.</returns>
         public static SystemUser GetCurrentUser(IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
         {
-            var currentMembershipUser = GetCurrentMembershipUser(membershipService);
+                var currentMembershipUser = GetCurrentMembershipUser(membershipService);
             var currentProfile = GetProfileForMembershipUser(profileService, currentMembershipUser);
             var currentCmsUser = GetCmsUserByMembershipUser(userRepository, currentMembershipUser);
             

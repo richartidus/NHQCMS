@@ -9,9 +9,10 @@ using Nato.Cms.App.Web.Services;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller for the nav bar
+    /// Controller for navigation menus.
     /// </summary>
-    public class NavBarController : Controller
+    [AllowAnonymous]
+    public class NavigationController : Controller
     {
         private readonly IMembershipService m_membershipService;
 
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public NavBarController(IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
+        public NavigationController(IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
         {
             m_membershipService = membershipService;
             m_profileService = profileService;
@@ -37,7 +38,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns the navbar
         /// </summary>
         /// <returns>Navbar as partial view</returns>
-        [AllowAnonymous]
         public PartialViewResult NavBar()
         {
             var view = default(PartialViewResult);
@@ -64,6 +64,16 @@ namespace Nato.Cms.App.Web.Controllers
                 view = PartialView("_NavBar", navBarModel);
             }
 
+            return view;
+        }
+
+        /// <summary>
+        /// Gets the sidebar shown to the left of each page.
+        /// </summary>
+        /// <returns>Partial view containing the sidebar.</returns>
+        public PartialViewResult SideBar()
+        {
+            var view = PartialView("_SideBar");
             return view;
         }
 	}
