@@ -1,3 +1,5 @@
+using Nato.Cms.Data.Migrations.Operation;
+
 namespace Nato.Cms.Data.Migrations
 {
     using System;
@@ -28,12 +30,14 @@ namespace Nato.Cms.Data.Migrations
             DropIndex("dbo.RevisionHistory", new[] { "ThisDocumentId" });
             DropIndex("dbo.MultiLinkDocuments", new[] { "ChangeProposalId" });
             DropIndex("dbo.MultiLinkDocuments", "Ml_Number");
-            DropPrimaryKey("dbo.CommentSheet");
             DropTable("dbo.DocumentFile");
             DropTable("dbo.ChangeProposal");
             DropTable("dbo.RevisionHistory");
             DropTable("dbo.MultiLinkDocuments");
             DropTable("dbo.MultiDocumentsDocumentFileLink");
+
+            this.ChangeIdentity(IdentityChange.SwitchIdentityOff, "dbo.CommentSheet", "Id");
+
             CreateTable(
                 "dbo.Document",
                 c => new
@@ -119,8 +123,6 @@ namespace Nato.Cms.Data.Migrations
             
             AddColumn("dbo.CommentSheet", "Linkable", c => c.Boolean(nullable: false));
             AlterColumn("dbo.CommentSheet", "Id", c => c.Int(nullable: false));
-            AddPrimaryKey("dbo.CommentSheet", "Id");
-            CreateIndex("dbo.CommentSheet", "Id");
             AddForeignKey("dbo.CommentSheet", "Id", "dbo.Document", "Id");
             AddForeignKey("dbo.MovementHistory", "ChangePropId", "dbo.ChangeProposal", "Id");
             AddForeignKey("dbo.CommentSheet", "ChangePropId", "dbo.ChangeProposal", "Id");
@@ -149,7 +151,6 @@ namespace Nato.Cms.Data.Migrations
             DropIndex("dbo.ChangeProposal", new[] { "Id" });
             DropIndex("dbo.Document", new[] { "NationId" });
             DropIndex("dbo.Document", new[] { "DocTypeId" });
-            DropPrimaryKey("dbo.CommentSheet");
             AlterColumn("dbo.CommentSheet", "Id", c => c.Int(nullable: false, identity: true));
             DropColumn("dbo.CommentSheet", "CommentSheetNumber");
             DropTable("dbo.FileRevision");
@@ -157,6 +158,8 @@ namespace Nato.Cms.Data.Migrations
             DropTable("dbo.ChangeProposal");
             DropTable("dbo.FileBase");
             DropTable("dbo.Document");
+
+            this.ChangeIdentity(IdentityChange.SwitchIdentityOn, "dbo.CommentSheet", "Id");
 
             CreateTable(
                 "dbo.MultiDocumentsDocumentFileLink",
@@ -234,7 +237,6 @@ namespace Nato.Cms.Data.Migrations
             AddColumn("dbo.CommentSheet", "DocId", c => c.Int(nullable: false));
             AddColumn("dbo.CommentSheet", "NationId", c => c.Int(nullable: false));
             AddColumn("dbo.CommentSheet", "MeetingId", c => c.Int(nullable: false));
-            AddPrimaryKey("dbo.CommentSheet", "Id");
             CreateIndex("dbo.MultiLinkDocuments", "MlNumberId", name: "Ml_Number");
             CreateIndex("dbo.MultiLinkDocuments", "ChangeProposalId");
             CreateIndex("dbo.RevisionHistory", "ThisDocumentId");

@@ -1692,13 +1692,10 @@ BEGIN
 	FROM @TempCommentSheetDocument c
 
 	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
-	SET IDENTITY_INSERT [cms].[dbo].[CommentSheet] ON
 
 	INSERT INTO [cms].[dbo].[CommentSheet]("Id","ChangePropId","Linkable")
 	SELECT c.id,c.changeProposalNumber,c.Linkable
 	FROM @TempCommentSheetDocument c
-
-	SET IDENTITY_INSERT [cms].[dbo].[CommentSheet] OFF
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 

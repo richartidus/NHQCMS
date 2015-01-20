@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Web.Mvc;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
@@ -374,9 +375,9 @@ namespace Nato.Cms.App.Web.Controllers
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
-            //Document mainDoc = _repositoryFacade.DocFileRepository.Get(docId);
+            FileRevision mainDoc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
             DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
-            //Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
+            Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
             string nation = user.Nationality.Abbreviation;
             List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
@@ -389,15 +390,18 @@ namespace Nato.Cms.App.Web.Controllers
                 Items = configItems,
                 Item = configItems.First(),
                 Nation = nation,
-              //  Meeting = meeting,
-               // DocumentLink = new List<Document> { mainDoc },
+                Meeting = meeting,
+                DocumentLink = new List<FileRevision> { mainDoc },
                 Dnco = docType.DocNumberOrder.OrderList,
                 Releasabilities = releasabilities,
                 Releasability = releasabilities.First(),
-               // Document = new Document(meeting.Id, 0, 0, docType.Id, 0, user.Nationality.Id, docType.Id, mainDoc.DLCPNumber, user.Id),
+                Document = new FileRevision(meeting.Id, 0, 0, 0, string.Empty,0,string.Empty,docType.FileTypeId, user.Id)
+                {
+                    Doc = new Document(docType.Id,user.Nationality.Id)
+                },
                 DocType = docType,
-               // Group = mainDoc.Meeting.Group,
-              //  Title = mainDoc.Title,
+                Group = mainDoc.Meeting.Group,
+                Title = mainDoc.Title,
             };
 
             if (Session["model"] != null)
@@ -482,8 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
                 else if (file.Doc.DocType.Abbreviation.Equals("C") && documentLink != null)
                 {
                     int changePropId = documentLink.First().DocumentId;
-                    CommentSheet cs = (CommentSheet) file.Doc;
-                    var csdocument = new CommentSheet(cs.Linkable, changePropId, cs.OriginatorId, cs.DocTypeId);
+                    var csdocument = new CommentSheet(false, changePropId, file.Doc.OriginatorId, file.Doc.DocTypeId);
                     _repositoryFacade.DocumentRepository.Save(csdocument);
                     file.SetDocId(csdocument.Id);
                 }
@@ -534,9 +537,8 @@ namespace Nato.Cms.App.Web.Controllers
                         break;
                     case "Revisions":
                         builder = new StringBuilder();
-                        //_repositoryFacade.DocFileRepository.Get()
-                        //    .Where(df => df.Name.Contains(file.Name.Substring(0, file.Name.LastIndexOf("-", StringComparison.Ordinal))))
-                        //    .Select(df => df.RevisionNumber).ForEach(r => builder.Append("R" + r));
+                        _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(fr => fr.DocumentId.Equals(file.DocumentId))
+                            .Select(fr => fr.RevisionNumber).ForEach(r => builder.AppendLine("R" + r));
                         value = builder.ToString();
                         break;
                     case "ConfigItem":
