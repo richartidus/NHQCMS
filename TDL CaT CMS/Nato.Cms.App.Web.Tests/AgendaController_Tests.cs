@@ -21,7 +21,6 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class AgendaController_Tests
     {
-        #region Displaying Data On The View
         /// <summary>
         /// Ensures that we are returning an Action Result.
         /// </summary>
@@ -155,9 +154,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
-        #endregion
 
-        #region Saving A Section Header
         /// <summary>
         /// Check that we are returned the Json "yep! everything is okay!" response (true)
         /// as we mock the storage procedure with valid data.
@@ -277,9 +274,7 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.AreEqual(expected, actual);
             }
         }
-        #endregion
 
-        #region Saving An Agenda Item
         /// <summary>
         /// Check that we are returned the Json "yep! everything is okay!" response (true)
         /// as we mock the storage procedure with valid data.
@@ -364,9 +359,7 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.IsInstanceOfType(result, typeof(JsonResult));
             }
         }
-        #endregion
 
-        #region Deleting A Section Header
         /// <summary>
         /// When we have a successful save from the database, ensure that the returned json illustrates this.
         /// </summary>
@@ -443,9 +436,7 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
-        #endregion
 
-        #region Deleting An Agenda Item
         /// <summary>
         /// When we have a successful save from the database, ensure that the returned json illustrates this.
         /// </summary>
@@ -522,6 +513,5 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
-        #endregion
     }
 }
