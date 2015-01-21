@@ -98,6 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="docId"></param>
         /// <returns></returns>
+        [GroupSideBar("docId", GroupSource.DocumentFileId)]
         public ActionResult Document(int docId)
         {
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
@@ -159,6 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentId"></param>
         /// <param name="uploaded"></param>
         /// <returns></returns>
+        [GroupSideBar("documentId", GroupSource.DocumentFileId)]
         public ActionResult CheckedOutDocument(int documentId, bool uploaded)
         {
             DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.DocFileRepository.Get(documentId));
