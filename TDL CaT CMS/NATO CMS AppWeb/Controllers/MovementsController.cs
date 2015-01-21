@@ -26,6 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
      
         #region Movement History
         [HttpGet]
+        [GroupSideBar("docId", GroupSource.DocumentFileId)]
         public ActionResult UpdateMovementHistory(int docId)
         {
             ChangeProposal doc = _repositoryFacade.ChangeProposalRepository.Get().First(cp=>cp.DocFileId.Equals(docId));
@@ -48,6 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [GroupSideBar("DocumentId", GroupSource.DocumentFileId)]
         public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             ActionResult view = View("ChangeMovement",model);
