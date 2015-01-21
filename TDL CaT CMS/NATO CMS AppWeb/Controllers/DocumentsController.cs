@@ -514,7 +514,7 @@ namespace Nato.Cms.App.Web.Controllers
             CommentSheetViewModel model = new CommentSheetViewModel
             {
                 AcceptedDate = sheet.AcceptedDate.Equals(FileBase.MinDateTime) ? "" : sheet.AcceptedDate.ToShortDateString(),
-                MeetingNumber = _repositoryFacade.MeetingRepository.Get(sheet.MeetingId).Number,
+                MeetingNumber = sheet.Meeting.Number,
                 Name = sheet.Name,
                 Nation = sheet.Doc.Source.Abbreviation,
                 Status = Enum.GetName(typeof(CommentStatus), sheet.Status),
