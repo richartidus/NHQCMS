@@ -482,6 +482,8 @@ namespace Nato.Cms.App.Web.Controllers
                         _repositoryFacade.DocumentRepository.Save(cp);
                         file.SetDocId(cp.Id);
                     }
+                    MovementHistory mh = new MovementHistory(cp.Id, _repositoryFacade.MovementRepository.Get().First(mr => mr.Name.Equals("B")).Id, file.MeetingId);
+                    _repositoryFacade.MovementHistoryRepository.Save(mh);
                 }
                 else if (file.Doc.DocType.Abbreviation.Equals("C") && documentLink != null)
                 {

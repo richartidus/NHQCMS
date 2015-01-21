@@ -368,9 +368,11 @@ namespace Nato.Cms.App.Web.Controllers
             if (file == null || file.ContentLength <= 0)
                 return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded = true });
 
-            string fileName = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(docId)).Name;
-            if (fileName != null)
+            var docfile = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
+            
+            if (docfile != null)
             {
+                string fileName = string.Format("{0}{1}", docfile.Name, docfile.FileType.FileExtension);
                 string truePath = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
                 string path = Path.Combine(truePath + ".temp");
                 file.SaveAs(path);
