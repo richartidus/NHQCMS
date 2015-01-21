@@ -59,8 +59,6 @@ namespace Nato.Cms.Models.Domain.Tests
             AssertWhiteSpaceTrimmedOnPropertySet_Helper(m => m.Name, expectedValue);
         }
 
-        
-
         /// <summary>
         /// Asserts valid abbreviations can be set to the entity
         /// </summary>  
@@ -71,8 +69,6 @@ namespace Nato.Cms.Models.Domain.Tests
             var particiaptingEntity = _participatingEntitySpecifiction.PartcipatingEntityExampleFactoryMethod();
             TestHelpers.AssignValidValuesToProperty_TestHelper(particiaptingEntity, abbreviations, x => x.Abbreviation);
         }
-
-
 
         /// <summary>
         /// Asserts that invalid abbreviation values are rejected
@@ -85,6 +81,9 @@ namespace Nato.Cms.Models.Domain.Tests
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<ParticipatingEntity, ArgumentException, string>(participatingEntity, invalidAbbreviations, x => x.Abbreviation);
         }
 
+        /// <summary>
+        /// Asserts that preceding and trailing white space are removed from the abbreviation
+        /// </summary>
         [TestMethod]
         public void AssertPrecedingAndTrailingWhiteSpaceRemovedForAbbreviation()
         {
