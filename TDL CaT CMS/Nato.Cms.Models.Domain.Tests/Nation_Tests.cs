@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -13,8 +14,29 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Contains unit tests for the nation model class
     /// </summary>
     [TestClass]
-    public class Nation_Tests
+    public class Nation_Tests:ParticipatingEntity_TestsBase<Nation>
     {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public Nation_Tests()
+            : base
+                (
+                    new ParticipatingEntitySpecifiction<Nation>()
+                    {
+                        PartcipatingEntityExampleFactoryMethod = () => new Nation("Portugal"),
+                        ValidNameExamples = new []{ "United States", "United Kingdom", "Germany", "France", "The United States Of America"},
+                        InvalidNameExamples = new[] { "!UnitedStates", "", " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" },
+                        ValidAbbreviationExamples = new[] { "USA", "GBR", "TUR", "POL" },
+                        InvalidAbbreviationExamples = new[]
+                        {
+                            "!US", "US@", "U1K", "U K", " U ", "gBr", "gbr", //Invalid characters
+                            "US", "USAA", "U", "GBRWER" //lengths are incorrect
+                        },
+                    }
+            )
+        {
+        }
 
         /// <summary>
         /// Ensure that Nation is constructed with name
@@ -27,110 +49,6 @@ namespace Nato.Cms.Models.Domain.Tests
             var nation = new Nation(nationName);
 
             Assert.AreEqual(nationName, nation.Name);
-        }
-
-
-        /// <summary>
-        /// Ensures valid values for nation name pass validation
-        /// </summary>
-        [TestMethod]
-        public void SetNationName_Test()
-        {
-            var nationNames = new string[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" };
-            var nation = new Nation("Portugal");
-            TestHelpers.AssignValidValuesToProperty_TestHelper(nation, nationNames, x => x.Name);
-        }
-
-        /// <summary>
-        /// Ensures validation stops invalid characters for a nations name
-        /// </summary>
-        [TestMethod]
-        public void SetInvalidCharactersInName_Test()
-        {
-            var invalidNames = new string[] { "!UnitedStates", "", " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" };
-            var nation = new Nation("Portugal");
-
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidNames, x => x.Name);
-        }
-
-        /// <summary>
-        /// Ensures that leading and trailing whitespace is removed
-        /// </summary>
-        [TestMethod]
-        public void TrimWhitesSpaceOnNameSet_Test()
-        {
-            var expectedValue = "United States";            
-            var untrimmedValues = new string[]
-                {
-                    " United States",
-                    "United States ",
-                    " United States ",
-                    "   United States  "
-                };
-
-            foreach (var untrimmedValue in untrimmedValues)
-            {
-                var nation = new Nation(untrimmedValue);
-                Assert.AreEqual(nation.Name,expectedValue);
-            }
-        }
-
-        /// <summary>
-        /// Ensure validation of abbreviation property allows valid input
-        /// </summary>  
-        [TestMethod]
-        public void SetAbbreviation_Test()
-        {
-            var abbreviations = new string[] { "USA", "GBR", "TUR", "POL" };
-
-            var nation = new Nation("Test");
-            TestHelpers.AssignValidValuesToProperty_TestHelper(nation, abbreviations, x => x.Abbreviation);
-
-        }
-
-        /// <summary>
-        /// Ensures that a nations abbreviation is only 3 characters long
-        /// </summary>
-        [TestMethod]
-        public void InvalidAbbreviationLength_Test()
-        {
-            var invalidAbbreviations = new string[] { "US", "USAA", "U", "GBRWER" };
-            var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidAbbreviations, x => x.Abbreviation);
-        }
-
-        /// <summary>
-        /// Ensure invalid abbreviations cannot be added set
-        /// </summary>
-        [TestMethod]
-        public void IllegalCharactersAbbreviation_Test()
-        {
-            var invalidAbbreviations = new string[] { "!US", "US@", "U1K", "U K", " U ", "gBr", "gbr" };
-            var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidAbbreviations, x => x.Abbreviation);
-        }
-
-        /// <summary>
-        /// Ensures trailing and leading white space are trimmed from the abbreviation 
-        /// </summary>
-        [TestMethod]
-        public void TrimWhiteSpaceOnAbbreviationSet_Test()
-        {
-            var expectedValue = "USA";
-            var untrimmedValues = new string[]
-                {
-                    " USA",
-                    "USA ",
-                    " USA ",
-                    "   USA  "
-                };
-
-            foreach (var untrimmedValue in untrimmedValues)
-            {
-                var nation = new Nation("United States");
-                nation.Abbreviation = untrimmedValue;
-                Assert.AreEqual(expectedValue,nation.Abbreviation);
-            }
         }
 
         /// <summary>

@@ -62,6 +62,8 @@
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
+    <Compile Include="ParticipatingEntitySpecifiction.cs" />
+    <Compile Include="ParticipatingEntity_TestsBase.cs" />
     <Compile Include="SupportStaff_Tests.cs" />
     <Compile Include="Nation_Tests.cs" />
     <Compile Include="Account_Tests.cs" />
