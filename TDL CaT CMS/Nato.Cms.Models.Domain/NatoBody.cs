@@ -37,11 +37,12 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="name">Name of the entity</param>
         /// <param name="id">Database Id</param>
-        public NatoBody(string name, int id = default(int)) : base(id, name, NatoBody.ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.NatoBody, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION) { }
+        public NatoBody(string name, int id = default(int)) 
+            : base(id, name, ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.NatoBody, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION) { }
 
         /// <summary>
         /// Entity framework constructor
         /// </summary>
-        protected NatoBody() : base(ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.Nation, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION) { }
+        protected NatoBody() : base(ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.NatoBody, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION) { }
     }
 }

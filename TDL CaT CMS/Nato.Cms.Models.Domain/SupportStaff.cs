@@ -34,10 +34,10 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
-        protected SupportStaff() : base(ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.NatoBody, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION) { }
+        protected SupportStaff() : base(ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.SupportStaff, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION) { }
 
         public SupportStaff(string name, int id = default(int))
-            : base(id, name, ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.NatoBody, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION)
+            : base(id, name, ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.SupportStaff, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION)
         {
 
         }
