@@ -284,6 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group</param>
         /// <returns>View for managing a group</returns>
         [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
         public ActionResult Manage(int id)
         {
             var group = _repositoryFacade.GroupRepository.Get(id);
@@ -303,6 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of participants.</returns>
         [HttpGet]
         [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
         public ActionResult Participants(int id)
         {
             var participants = GetParticipantsForGroup(id);

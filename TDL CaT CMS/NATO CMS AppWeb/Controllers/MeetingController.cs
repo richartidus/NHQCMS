@@ -38,6 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group to manage meetings for</param>
         /// <returns>Index view </returns>
         [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -88,6 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         [HttpGet]
+        [GroupSideBar("id")]
         public ActionResult New(int id)
         {
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
@@ -103,6 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of inherited classes New method.</returns>
         [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         [HttpPost]
+        [GroupSideBar("id")]
         public override ActionResult New(MeetingViewModel model)
         {
             return base.New(model);
@@ -113,6 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [GroupSideBar("groupId")]
         private int GetSuggestedNextMeetingNumber(int groupId)
         {
             int suggestedNumber = 1;

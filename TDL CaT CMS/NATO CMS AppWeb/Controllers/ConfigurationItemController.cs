@@ -34,6 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         /// <param name="id">Id of the group to show configuration items for</param>
         [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -60,6 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [GroupSideBar("id")]
         public ActionResult New(int id)
         {
             var viewModel = new ConfigurationItemViewModel { GroupId = id };

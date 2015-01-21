@@ -1,5 +1,40 @@
+@model Nato.Cms.App.Web.Models.SideBarViewModel
 <div class="left-nav">
     <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+
+    @if (Model != null)
+    {
+        <span class="header">@Model.GroupName</span>
+        <ul>
+            <li><a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Meetings</a></li>
+            <li><a href="@Url.Action("Index", "Documents", new { groupId = Model.GroupId })">DLCP Search</a></li>
+            <li><a href="@Url.Action("Index", "Documents", new { groupId = Model.GroupId })">Document Search</a></li>
+            <li><a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Period Results</a></li>
+            <li><a href="@Url.Action("DocumentTypeChooser", "DocumentGeneration", new { groupId = Model.GroupId })">Create Document</a></li>
+            <li><a href="@Url.Action("Participants", "Group", new { id = Model.GroupId })">Authorised Users</a></li>
+        </ul>
+        
+        switch (Model.GroupUserRole)
+        {
+            case Nato.Cms.Models.Domain.Account.Roles.Manager:
+                <span class="header">@Model.GroupName Manager</span>
+                <ul>
+                    <li><a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Items</a></li>
+                    <li><a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Meetings</a></li>
+                    <li><a href="@Url.Action("Index", "Voting", new { groupId = Model.GroupId })">Voting Information</a></li>
+                </ul>
+                break;
+            case Nato.Cms.Models.Domain.Account.Roles.HeadOfDelegation:
+                <span class="header">@Model.GroupName HoD</span>
+                <ul>
+                    <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a></li>
+                    <li><a href="@Url.Action("PendingDocuments", "Documents", new { groupId = Model.GroupId })">Pending Documents</a></li>
+                </ul>
+                break;
+            default:
+                break;
+        }
+    }
 
     <span class="header">Information</span>
     <ul>

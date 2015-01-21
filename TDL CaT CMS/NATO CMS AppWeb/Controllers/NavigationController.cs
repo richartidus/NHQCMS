@@ -5,6 +5,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Services;
+using System;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -73,7 +74,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing the sidebar.</returns>
         public PartialViewResult SideBar()
         {
-            var view = PartialView("_SideBar");
+            var view = default(PartialViewResult);
+
+            if (TempData["SideBar_GroupId"] == null)
+            {
+                view = PartialView("_SideBar");
+            }
+            else
+            {
+                var group = _repositoryFacade.GroupRepository.Get(Convert.ToInt32(TempData["SideBar_GroupId"]));
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+                var viewModel = new SideBarViewModel
+                {
+                    GroupId = group.Id,
+                    GroupName = group.Name,
+                    GroupLogo = "C3_Staff.png",
+                    GroupUserRole = currentUser.GetRoleInGroup(group)
+                };
+
+                view = PartialView("_SideBar", viewModel);
+            }
+
             return view;
         }
 	}

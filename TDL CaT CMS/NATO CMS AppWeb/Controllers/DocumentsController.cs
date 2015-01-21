@@ -12,6 +12,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -44,6 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
         {
             var fullDocList = _repositoryFacade.DocFileRepository.Get().Where(df => df.Meeting.GroupId == groupId)
@@ -71,6 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [GroupSideBar("groupId")]
         public ActionResult PendingDocuments(int groupId)
         {
             User user = _repositoryFacade.UserRepository.Get()
