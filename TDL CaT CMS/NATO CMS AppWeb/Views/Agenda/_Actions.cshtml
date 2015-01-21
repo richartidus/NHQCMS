@@ -141,7 +141,7 @@
         });
         $('.modal-content').on("click", "#saveAction", function () {
             var postData = {
-                Id: $("#editActionItemTitle").text(),
+                Id: $("#editActionItemTitle").attr('data-item-id'),
                 Agenda_Item_Id: $("#editActionItemTitle").attr('data-agenda-item-id'),
                 Order: $('#actionOrderNew').val(),
                 Description: $("#actionDescriptionNew").val()
@@ -198,7 +198,7 @@
     function EditAction(actionId, agendaItemId) {
         var link = "@Url.Action("EditAction", "Agenda", new { id = "-1" })";
         link = link.replace("-1", actionId);
-        $('#editActionItemTitle').text(actionId);
+        $('#editActionItemTitle').attr('data-item-id', actionId);
         $('#editActionItemTitle').attr('data-agenda-item-id', agendaItemId);
         
         $.ajax({

@@ -311,6 +311,7 @@
                 success: function (data) {
 
                     $('#AgendaItems').show();   // This is found in the other partial view.
+                    RenderAction($('select[name="Agenda_Items"]').val());
 
                     $("#SectionHeaderButtonSave").attr("disabled", false);
                     if (data.Success === true) {
@@ -468,5 +469,21 @@
             GetListOfSectionHeaders(param);    // Update the list of Section Headers to include the new Section Header.
         }
 
-        /// End Saving new section header.
+
+        function RenderAction(id) {
+            var query = {
+                AgendaItemId: id
+            }
+            console.log(query);
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
+                data: query,
+            success: function (data) {
+                $("#ActionView").empty();
+                $("#ActionView").html(data);
+            }
+        })
+        };
+
     </script>
