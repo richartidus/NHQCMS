@@ -330,6 +330,9 @@ input[type="checkbox"].input-validation-error {
     height: 100%;
     padding: 15px;
 }
+.page-content h2 {
+    margin-top: 8px;
+}
 
 .footer {
     position: absolute;
