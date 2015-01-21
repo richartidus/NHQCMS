@@ -24,12 +24,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regular expression to use when validating abbreviations.
         /// </summary>
-        public const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z1-9]+$";
+        public const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z1-9-&]+$";
 
         /// <summary>
         /// Regular expression to validate name
         /// </summary>
-        public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z1-9 ]+$";
+        public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z1-9-& ]+$";
  
         /// <summary>
         /// The NATO body the agency is subordinate to
