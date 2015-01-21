@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     dlcps.RemoveAll(alreadyVoted.Contains);
 
-                    model.Documents =_repositoryFacade.DocumentRepository.Get().Where(d => dlcps.Contains(d.Id)).ToDictionary(k =>  k.Id, ConvertToDocumentData);
+                    model.Documents = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
                     model.Movements = _repositoryFacade.MovementRepository.Get().Where(m=>m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
@@ -209,17 +209,22 @@ namespace Nato.Cms.App.Web.Controllers
             if (activeVotes.Any())
             {
                 VotingPeriod vote = activeVotes.First();
-                List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv=>dv.RevisionId).ToList();
+                List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv => dv.RevisionId).ToList();
+
                 int changePropDocTypeId = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id;
 
-                List<int> latestRevisions = _repositoryFacade.FileBaseRepository.Get<FileRevision>().OrderByDescending(rh => rh.RevisionNumber)
-                        .DistinctBy(rh => new {rh.DocumentId}).Select(rh => rh.DocumentId).ToList();
+                List<int> latestRevisions = _repositoryFacade.FileBaseRepository.Get<FileRevision>().OrderByDescending(fr => fr.RevisionNumber)
+                        .DistinctBy(fr => fr.DocumentId).Select(fr => fr.Id).ToList();
 
-                List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => latestRevisions.Contains(mh.ChangeProp.Id) && !mh.Movemnt.VoteFrom)
-                        .DistinctBy(mh=>mh.ChangeProp.Id).Select(mh => mh.ChangeProp.Id).ToList();
 
-                var votableDocs = _repositoryFacade.DocumentRepository.Get().Where(df => latestRevisions.Contains(df.Id) && !docList.Contains(df.Id))
-                        .Where(df => !nonVotableDocs.Contains(df.Id) && _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr=>fr.DocumentId.Equals(df.Id)).Status == FileStatus.Accepted && df.DocTypeId.Equals(changePropDocTypeId)).ToList();
+                //List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get(mh => latestRevisions.Contains(mh.ChangeProp.Id) && !mh.Movemnt.VoteFrom)
+                //        .DistinctBy(mh => mh.ChangeProp.Id).Select(mh => mh.ChangeProp.Id).ToList();
+                List<int> nonVotableDocs = (from mh in _repositoryFacade.MovementHistoryRepository.Get()
+                    join fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>() on mh.ChangePropId equals fr.DocumentId
+                    where latestRevisions.Contains(fr.Id) where !mh.Movemnt.VoteFrom select mh.ChangePropId).Distinct().ToList();
+
+                var votableDocs = _repositoryFacade.FileBaseRepository.Get<FileRevision>(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
+                        .Where(fr => !nonVotableDocs.Contains(fr.DocumentId) && fr.Status.Equals(FileStatus.Accepted) && fr.Doc.DocTypeId.Equals(changePropDocTypeId)).ToList();
 
                 model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
             }
@@ -484,17 +489,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="doc"></param>
         /// <returns></returns>
-        private VotingDocumentData ConvertToDocumentData(Document doc)
+        private VotingDocumentData ConvertToDocumentData(FileRevision doc)
         {
-            MovementHistory movement = _repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangeProp.Id.Equals(doc.Id));
-            string extension = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr=>fr.DocumentId.Equals(doc.Id)).FileType.FileExtension;
+            MovementHistory movement = _repositoryFacade.MovementHistoryRepository.Get(history => history.ChangeProp.Id == doc.DocumentId)
+                    .Last();
+
+            string extension = !doc.CurrentFileTypeId.Equals(0) ? _repositoryFacade.FileTypeRepository.Get(fileType => fileType.Id == doc.CurrentFileTypeId).First().FileExtension : string.Empty;
+
             VotingDocumentData data = new VotingDocumentData
             {
                 DocId = doc.Id,
                 MovementId = movement.MovementId,
                 Section = movement.Movemnt.Name,
-                Title = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc.Id)).Title,
-                Name = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc.Id)).Name.Replace(extension, string.Empty),
+                Title = doc.Title,
+                Name = doc.Name.Replace(extension, string.Empty),
                 MoveOrder = movement.Movemnt.MovementOrder
             };
 
@@ -522,15 +530,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="doc"></param>
         /// <returns></returns>
-        private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(Document doc)
+        private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(FileRevision doc)
         {
             string fileType="";
-            if (_repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc.Id)).CurrentFileTypeId > 0)
-                fileType = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc.Id)).FileType.FileExtension;
+            if (doc.CurrentFileTypeId > 0)
+                fileType = _repositoryFacade.FileTypeRepository.Get(type => type.Id == doc.CurrentFileTypeId).Last().FileExtension;
 
             return new SuggestedVotingItemsViewModel
             {
-                Name = string.IsNullOrEmpty(fileType) ? _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc.Id)).Name : _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc.Id)).Name.Replace(fileType, ""),
+                Name = string.IsNullOrEmpty(fileType) ? doc.Name : doc.Name.Replace(fileType, ""),
                 DocId = doc.Id,
                 AddToVotes = false
             };
