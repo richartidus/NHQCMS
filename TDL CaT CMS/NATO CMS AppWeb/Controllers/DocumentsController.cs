@@ -76,11 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            //List<PendingDocumentsViewModel> pendingDocuments = _repositoryFacade.DocumentRepository.Get().Where(df =>_repositoryFacade.FileBaseRepository.Get<FileRevision>()
-            //                    .Where(fb => fb.Meeting.GroupId.Equals(groupId)).Select(f => f.Id).ToList().Contains(df.Id))
-            //                    .Where(df => _repositoryFacade.FileBaseRepository.Get().Where(fb=>fb.Status.Equals(FileStatus.Pending)).Select(fb=>fb.Id).ToList()
-            //                        .Contains(df.Id) && df.OriginatorId.Equals(user.Nationality.Id)).OrderBy(df => df.Id).Select(ConvertToPendingDocsViewModel).ToList();
-
+            
             List<PendingDocumentsViewModel> pendingDocuments = (from d in _repositoryFacade.DocumentRepository.Get()
                 join fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>() on d.Id equals fr.DocumentId
                 where fr.Meeting.GroupId.Equals(groupId) where fr.Status.Equals(FileStatus.Pending) where d.OriginatorId.Equals(user.Nationality.Id)
@@ -190,7 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
             FileRevision doc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
             doc.ChangeStatus(FileStatus.Draft);
             _repositoryFacade.FileBaseRepository.Save(doc);
-            return RedirectToAction("PendingDocuments", "Documents", new { groupId = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(docId)).Meeting.GroupId });
+            return RedirectToAction("PendingDocuments", "Documents", new { groupId = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId).Meeting.GroupId });
         }
 
         /// <summary>

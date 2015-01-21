@@ -25,11 +25,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly MembershipService _membershipService;
         private readonly ProfileService _profileService;
 
-        /// <summary>
-        /// private vars for Revision history storage
-        /// </summary>
-        private int _originalDocumentId;
-
         private readonly ILogger m_logger;
 
         /// <summary>
@@ -280,16 +275,8 @@ namespace Nato.Cms.App.Web.Controllers
             Group group = _repositoryFacade.MeetingRepository.Get(oldRevision.MeetingId).Group;
             Meeting meeting = GetCurrentMeeting(group);
             int newRevision = oldRevision.RevisionNumber + 1;
-            _originalDocumentId = oldRevision.Id;
             int? mlId = null;
             
-            //Document newFile = new Document(meeting.Id,oldRevision.ClassificationId,oldRevision.ReleasabilityId,oldRevision.DocTypeId,oldRevision.ConfigItemId,oldRevision.NationId,
-            //        oldRevision.DocType.FileTypeId, oldRevision.DLCPNumber, user.Id)
-            //{
-            //    RevisionNumber = newRevision,
-            //    Status = FileStatus.Draft,
-            //    Name = oldRevision.Name.Substring(0,oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal))+"-R"+newRevision+oldRevision.DocType.FileType.FileExtension
-            //};
             string newName = oldRevision.Name.Substring(0, oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal)) + "-R" + newRevision;
 
             FileRevision newFile = new FileRevision(meeting.Id, oldRevision.ClassificationId, oldRevision.ReleasabilityId, newRevision, 
@@ -320,15 +307,6 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Item = changeProp.ConfigItem;
                 model.ConfigNumber = changeProp.ConfigItemId;
            
-            //    var multiDoc =_repositoryFacade.MultiLinkDocumentsRepository.Get().Where(ml => ml.ChangeProp.DocFileId.Equals(_originalDocumentId)).ToList();
-            //    if (multiDoc.Any())
-            //    {
-            //        model.DocRelevancy = DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument);
-            //         mlId= multiDoc.First().MlNumberId;
-            //        List<int> docIds =_repositoryFacade.MultiDocumentsDocumentLinkRepository.Get().Where(mdl => mdl.MlNumberId.Equals(mlId))
-            //                .Select(mdl => mdl.DocFileId).ToList();
-            //        model.DocumentLink = _repositoryFacade.DocFileRepository.Get().Where(df => docIds.Contains(df.Id)).ToList();
-            //    }
                 var multiDoc = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(ml => ml.Id.Equals(oldRevision.DocumentId)).ToList();
                 if (multiDoc.Any())
                 {
