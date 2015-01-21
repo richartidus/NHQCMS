@@ -1,5 +1,6 @@
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Models.Domain;
 using Ninject;
 using System;
 using System.Web.Mvc;
@@ -9,7 +10,8 @@ namespace Nato.Cms.App.Web.Filters
     public enum GroupSource
     {
         Id,
-        MeetingId
+        MeetingId,
+        ConfigurationItemId
     }
 
     /// <summary>
@@ -58,6 +60,11 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupSource.MeetingId:
                         groupId = GetGroupId_ViaMeeting(entityId);
                         break;
+                    case GroupSource.ConfigurationItemId:
+                        groupId = GetGroupId_ViaConfigurationItemId(entityId);
+                        break;
+                    default:
+                        throw new NotImplementedException("The passed group source type has not been implemented.");
                 }
                 
                 filterContext.Controller.TempData["SideBar_GroupId"] = groupId;
@@ -72,6 +79,12 @@ namespace Nato.Cms.App.Web.Filters
         {
             var meetingRepo = m_kernel.Get<IMeetingRepository>();
             return meetingRepo.Get(meetingId).GroupId;
+        }
+
+        private int GetGroupId_ViaConfigurationItemId(int configurationItemId)
+        {
+            var configurationItemRepo = m_kernel.Get<IConfigurationItemRepository>();
+            return configurationItemRepo.Get(configurationItemId).GroupId;
         }
     }
 }
