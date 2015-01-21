@@ -80,10 +80,10 @@ namespace Nato.Cms.Models.Domain
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
-                File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.Name,docFile.FileType.FileExtension), stream.ToArray());
+                File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.Name,docType.FileType.FileExtension), stream.ToArray());
             }
 
-            return File.Exists(string.Format("{0}/{1}{2}", location, docFile.Name, docFile.FileType.FileExtension));
+            return File.Exists(string.Format("{0}/{1}{2}", location, docFile.Name, docType.FileType.FileExtension));
         }
 
         /// <summary>

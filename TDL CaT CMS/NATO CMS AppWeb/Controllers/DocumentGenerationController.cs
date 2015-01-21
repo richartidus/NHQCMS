@@ -329,11 +329,11 @@ namespace Nato.Cms.App.Web.Controllers
             //                .Select(mdl => mdl.DocFileId).ToList();
             //        model.DocumentLink = _repositoryFacade.DocFileRepository.Get().Where(df => docIds.Contains(df.Id)).ToList();
             //    }
-                MultiLinkDocument multiDoc = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>(oldRevision.DocumentId);
-                if (multiDoc != null)
+                var multiDoc = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(ml => ml.Id.Equals(oldRevision.DocumentId)).ToList();
+                if (multiDoc.Any())
                 {
                     model.DocRelevancy = DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument);
-                    mlId = multiDoc.MlNumber;
+                    mlId = multiDoc.First().MlNumber;
                     List<int> docIds =_repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(mdl => mdl.MlNumber.Equals(mlId))
                             .Select(mld => mld.Id).ToList();
                     model.DocumentLink = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(fr => docIds.Contains(fr.Id)).ToList();
@@ -499,7 +499,7 @@ namespace Nato.Cms.App.Web.Controllers
                     file.SetDocId(document.Id);
                 }
             }
-
+            file.Doc = null;
             _repositoryFacade.FileBaseRepository.Save(file);
 
             return file.Id;
