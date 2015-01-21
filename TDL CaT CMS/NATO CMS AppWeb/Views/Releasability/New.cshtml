@@ -7,7 +7,7 @@
     ViewBag.TestList.Add(new Nato.Cms.App.Web.Models.CheckableListTableViewModel() { Id = 1, Label = "Test", Checked = true });
 }
 
-<h2>New</h2>
+<h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     @using (Html.BeginForm())
     {
