@@ -296,6 +296,8 @@
                     else{
                         var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Section Headers</option>')
                         $("#dropDownHeader").append(defaultOption);
+                        $("#AgendaItems").hide();
+                        $("#EditSectionHeaderArea .btn").attr("disabled", "disabled");
                     }
                 }
 

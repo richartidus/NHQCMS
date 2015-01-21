@@ -191,6 +191,7 @@
                 else {
                     var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
                     $("#dropDownAgenda").append(defaultOption);
+                    $("#EditAgendaArea .btn").attr("disabled", "disabled");
                 }
             }
         })
