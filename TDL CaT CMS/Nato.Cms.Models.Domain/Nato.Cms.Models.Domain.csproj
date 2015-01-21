@@ -74,6 +74,7 @@
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="NatoAgency.cs" />
     <Compile Include="NatoBody.cs" />
     <Compile Include="ParticipatingEntity.cs" />
     <Compile Include="FileType.cs" />
