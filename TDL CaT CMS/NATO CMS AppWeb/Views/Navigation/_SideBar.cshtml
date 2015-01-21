@@ -6,7 +6,7 @@
     {
         <span class="header">@Model.GroupName</span>
         <ul>
-            <li><a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Meetings</a></li>
+            <li class="disabled">Meetings</li>
             <li><a href="@Url.Action("Index", "Documents", new { groupId = Model.GroupId })">DLCP Search</a></li>
             <li><a href="@Url.Action("Index", "Documents", new { groupId = Model.GroupId })">Document Search</a></li>
             <li><a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Period Results</a></li>
@@ -20,7 +20,7 @@
                 <span class="header">@Model.GroupName Manager</span>
                 <ul>
                     <li><a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Items</a></li>
-                    <li><a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Meetings</a></li>
+                    <li><a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Manage Meetings</a></li>
                     <li><a href="@Url.Action("Index", "Voting", new { groupId = Model.GroupId })">Voting Information</a></li>
                 </ul>
                 break;

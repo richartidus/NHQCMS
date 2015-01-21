@@ -48,7 +48,14 @@
             </ul>
 
             <ul class="nav navbar-nav navbar-right">
-                <li role="presentation" class="dropdown nav-notification">
+                @{
+                    var alertBadgeClass = string.Empty;
+                    if (Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action).Any())
+                    {
+                        alertBadgeClass = "nav-notification-alert";
+                    }
+                }
+                <li role="presentation" class="dropdown nav-notification @alertBadgeClass">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
                         <span class="glyphicon glyphicon-flag"></span> @Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action).Count()
                     </a>
@@ -68,7 +75,14 @@
                     </ul>
                 </li>
 
-                <li role="presentation" class="dropdown nav-notification">
+                @{
+                    var infoBadgeClass = string.Empty;
+                    if (Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Information).Any())
+                    {
+                        infoBadgeClass = "nav-notification-info";
+                    }
+                }
+                <li role="presentation" class="dropdown nav-notification @infoBadgeClass">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
                         <span class="glyphicon glyphicon-info-sign"></span> @Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Information).Count()
                     </a>
