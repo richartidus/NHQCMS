@@ -923,7 +923,8 @@ namespace Nato.Cms.App.Web.Users
         {
             var roleInGroup = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
-                && account.Status == Account.AccountStatus.Activated).Select(account => account.Role).FirstOrDefault();
+                && account.Status == Account.AccountStatus.Activated
+                && Equals(account.Group, group)).Select(account => account.Role).First();
 
             return roleInGroup;
         }

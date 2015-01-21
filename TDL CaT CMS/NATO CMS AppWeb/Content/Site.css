@@ -167,7 +167,6 @@ input[type="checkbox"].input-validation-error {
 
 #results table {
     height: 687px;
-    margin-left: -90px;
     width: 1589px;
     max-width: 1589px;
 }
@@ -181,7 +180,7 @@ input[type="checkbox"].input-validation-error {
     margin-top: 55px;
     max-height: 630px;
     overflow: scroll;
-    position: absolute;
+    
 }
 
 #results td, #results th {
@@ -203,16 +202,7 @@ input[type="checkbox"].input-validation-error {
         width: 90px;
     }
 
-
-
-
-
-
-
-
-
-
-
+/* /// NavBar styles /// */
 .navbar-nato {
     background: url(/Content/img/nato_compass.png) no-repeat center bottom;
     background-color: #4798C5;
@@ -223,7 +213,7 @@ input[type="checkbox"].input-validation-error {
     background: url(/Content/img/nato_compass.png) no-repeat center bottom, linear-gradient(to bottom, #4798C5, #C7E1EE);
     border-bottom: 3px solid #07B2EA;
     font-size: 18px;
-    min-height: 70px;
+    min-height: 73px;
     margin-bottom: 0;
 }
 
@@ -261,6 +251,7 @@ input[type="checkbox"].input-validation-error {
         background-image: -webkit-linear-gradient(top, #0C3A6B, #07B2EA);
         background-image: linear-gradient(to bottom, #0C3A6B, #07B2EA);
     }
+/* /// End NavBar styles /// */
 
 .content-wrapper {
     padding: 5px;
@@ -268,6 +259,7 @@ input[type="checkbox"].input-validation-error {
     padding-bottom: 25px;
 }
 
+/* /// SideBar styles /// */
 .left-nav {
     width: 160px;
     float: left;
@@ -312,6 +304,7 @@ input[type="checkbox"].input-validation-error {
             .left-nav ul > li.disabled {
                 color: #aaa;
             }
+/* /// End SideBar styles /// */
 
 .page-content {
     background-color: #FFFFFF;
