@@ -70,6 +70,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Override the base New action so we can add attributes to it.
+        /// </summary>
+        [HttpPost]
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [GroupSideBar("id")]
+        public override ActionResult New(ConfigurationItemViewModel model)
+        {
+            return base.New(model);
+        }
+
+        /// <summary>
         /// Gets the update page for a configuration item. Needs this override so we can use attributes.
         /// </summary>
         /// <param name="id">ID of the configuration ID to update.</param>

@@ -11,7 +11,8 @@ namespace Nato.Cms.App.Web.Filters
     {
         Id,
         MeetingId,
-        ConfigurationItemId
+        ConfigurationItemId,
+        ConfigurationItemEditionId
     }
 
     /// <summary>
@@ -63,6 +64,9 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupSource.ConfigurationItemId:
                         groupId = GetGroupId_ViaConfigurationItemId(entityId);
                         break;
+                    case GroupSource.ConfigurationItemEditionId:
+                        groupId = GetGroupId_ViaConfigurationItemEditionId(entityId);
+                        break;
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");
                 }
@@ -85,6 +89,12 @@ namespace Nato.Cms.App.Web.Filters
         {
             var configurationItemRepo = m_kernel.Get<IConfigurationItemRepository>();
             return configurationItemRepo.Get(configurationItemId).GroupId;
+        }
+
+        private int GetGroupId_ViaConfigurationItemEditionId(int configurationItemEditionId)
+        {
+            var configurationItemEditionRepo = m_kernel.Get<IConfigurationItemEditionRepository>();
+            return configurationItemEditionRepo.Get(configurationItemEditionId).ConfigurationItem.GroupId;
         }
     }
 }
