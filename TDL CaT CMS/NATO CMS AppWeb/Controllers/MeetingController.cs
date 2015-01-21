@@ -116,7 +116,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
-        [GroupSideBar("groupId")]
         private int GetSuggestedNextMeetingNumber(int groupId)
         {
             int suggestedNumber = 1;
@@ -169,6 +168,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Base classes Update method result.</returns>
         [HttpGet]
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
         public override ActionResult Update(int id)
         {
             return base.Update(id);
@@ -182,6 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
         public override ActionResult Update(MeetingViewModel model)
         {
             ActionResult view;
