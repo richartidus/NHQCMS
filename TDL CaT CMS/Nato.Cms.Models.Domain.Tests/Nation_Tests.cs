@@ -91,20 +91,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnShortAbbreviationSet_Test()
         {
             var expectedValue = "US";
-            var untrimmedValues = new string[]
-                {
-                    " US",
-                    "US ",
-                    " US ",
-                    "   US  "
-                };
-
-            foreach (var untrimmedValue in untrimmedValues)
-            {
-                var nation = new Nation("United States");
-                nation.ShortAbbreviation = untrimmedValue;
-                Assert.AreEqual(expectedValue,nation.ShortAbbreviation);
-            }
+            AssertWhiteSpaceTrimmedOnPropertySet_Helper(m => m.ShortAbbreviation, expectedValue);      
         }
 
         /// <summary>

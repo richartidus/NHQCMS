@@ -78,7 +78,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidAbbreviations = _participatingEntitySpecifiction.InvalidAbbreviationExamples;
             var participatingEntity = _participatingEntitySpecifiction.PartcipatingEntityExampleFactoryMethod();
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<ParticipatingEntity, ArgumentException, string>(participatingEntity, invalidAbbreviations, x => x.Abbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TParticiaptingEntity, ArgumentException, string>(participatingEntity, invalidAbbreviations, x => x.Abbreviation);
         }
 
         /// <summary>
@@ -96,7 +96,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// </summary>
         /// <param name="propertyExpression">Property to assign untrimmed values to</param>
         /// <param name="expectedValue">The expected value</param>
-        protected void AssertWhiteSpaceTrimmedOnPropertySet_Helper(Expression<Func<ParticipatingEntity, string>> propertyExpression, string expectedValue)
+        protected void AssertWhiteSpaceTrimmedOnPropertySet_Helper(Expression<Func<TParticiaptingEntity, string>> propertyExpression, string expectedValue)
         {
             var untrimmedValues = new string[]
                 {
