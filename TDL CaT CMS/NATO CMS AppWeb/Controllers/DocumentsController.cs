@@ -238,7 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Where(rh =>rh.DocumentId.Equals(doc.DocumentId) && rh.RevisionNumber.Equals(doc.RevisionNumber - 1))
                     .Select(rh => rh).First();
                 
-                List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.DocumentId.Equals(lastRevision.Id)).ToList();
+                List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.RevisionId.Equals(lastRevision.Id)).ToList();
 
                 if (lastLinks.Any())
                 {

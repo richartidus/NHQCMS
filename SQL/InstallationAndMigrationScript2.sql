@@ -1801,7 +1801,7 @@ BEGIN
 			ALTER TABLE [cms].[dbo].[VotingPeriod] CHECK CONSTRAINT [FK_dbo.VotingPeriod_dbo.Meeting_MeetingId]
 			SET IDENTITY_INSERT [cms].[dbo].[VotingPeriod] OFF
 
-			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("DocumentId","VotingPeriodId","VotingStarted","VotingEnded","Archived")
+			INSERT INTO [cms].[dbo].[DocumentVotingLink] ("RevisionId","VotingPeriodId","VotingStarted","VotingEnded","Archived")
 			SELECT tvp.docId,tvp.periodId,tvp.StartDate,tvp.EndDate,0
 			FROM @TempVotingPeriod tvp
 			WHERE tvp.docId IS NOT NULL
@@ -1829,7 +1829,7 @@ BEGIN
 	ON vhl.DLCPVotingPeriodID=ov.DLCPVotingID
 	JOIN [cms].[dbo].[FileRevision] rh ON r.DLCPID = rh.DocumentId
 	JOIN [cms].[dbo].[DocumentVotingLink] dl
-	ON rh.Id=dl.documentId
+	ON rh.Id=dl.RevisionId
 	JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
 	WHERE rh.RevisionNumber=r.RevisionNumber  AND rh.DocumentId=r.DLCPID AND nvp.Id =vhl.PeriodId
 

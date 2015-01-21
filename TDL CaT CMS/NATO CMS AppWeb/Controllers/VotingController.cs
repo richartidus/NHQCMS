@@ -162,10 +162,10 @@ namespace Nato.Cms.App.Web.Controllers
                     int activePeriodId = activePeriod.First().Id;
 
                     List<int> dlcps =_repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(activePeriodId) && dv.VotingEnded > DateTime.UtcNow)
-                            .Select(dv => dv.DocumentId).ToList();
+                            .Select(dv => dv.RevisionId).ToList();
 
-                    List<int> alreadyVoted =_repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.DocumentId))
-                            .Select(vh => vh.DocumentVoting.DocumentId).ToList();
+                    List<int> alreadyVoted =_repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.RevisionId))
+                            .Select(vh => vh.DocumentVoting.RevisionId).ToList();
 
                     dlcps.RemoveAll(alreadyVoted.Contains);
 
@@ -209,7 +209,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (activeVotes.Any())
             {
                 VotingPeriod vote = activeVotes.First();
-                List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv=>dv.DocumentId).ToList();
+                List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv=>dv.RevisionId).ToList();
                 int changePropDocTypeId = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id;
 
                 List<int> latestRevisions = _repositoryFacade.FileBaseRepository.Get<FileRevision>().OrderByDescending(rh => rh.RevisionNumber)
@@ -312,7 +312,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (int dlcp in confirmedDLCPs)
             {
-                int docVoteLink = _repositoryFacade.DocumentVotingLinkRepository.Get().Last(x => x.Document.Id.Equals(model.Documents[dlcp].DocId)).Id;
+                int docVoteLink = _repositoryFacade.DocumentVotingLinkRepository.Get().Last(x => x.Revision.Id.Equals(model.Documents[dlcp].DocId)).Id;
                 VotingHistory record = new VotingHistory(docVoteLink,nation.Id,model.VotedMovementIds[dlcp]);
 
                 _repositoryFacade.VotingHistoryRepository.Save(record);
@@ -544,20 +544,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="nations"></param>
         /// <param name="fileTypes"></param>
         /// <returns></returns>
-        private VoteResultsViewModel ConvertToVoteResultsViewModel(int doc, int period,Dictionary<int,string> nations,IReadOnlyDictionary<int, string> fileTypes)
+        private VoteResultsViewModel ConvertToVoteResultsViewModel(int documentVotingLinkId, int period, Dictionary<int, string> nations, IReadOnlyDictionary<int, string> fileTypes)
         {
             VoteResultsViewModel result = new VoteResultsViewModel();
 
-            var docDetails = _repositoryFacade.DocumentVotingLinkRepository.Get().Select(dv => new { dv.DocumentId, _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc)).Name, _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc)).CurrentFileTypeId, dv.Id })
-                .First(dv=>dv.Id.Equals(doc));
-            int meetingId = _repositoryFacade.VotingRepository.Get(period).MeetingId;
-            string extension = !_repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.DocumentId.Equals(doc)).CurrentFileTypeId.Equals(0) ? fileTypes[docDetails.CurrentFileTypeId] : string.Empty;
+            var docDetails = _repositoryFacade.DocumentVotingLinkRepository.Get(dv => dv.Id.Equals(documentVotingLinkId)).
+                Select(dv => new { dv.RevisionId, dv.Revision.Name, dv.Revision.CurrentFileTypeId, dv.Id, dv.Revision.DocumentId }).First();
 
-            result.DlcpNumber = docDetails.Name.Replace(extension,string.Empty);
-            result.DocId = docDetails.DocumentId;
+            int meetingId = _repositoryFacade.VotingRepository.Get(vp => vp.Id == period).First().MeetingId;
+            string extension = !docDetails.CurrentFileTypeId.Equals(0) ? fileTypes[docDetails.CurrentFileTypeId] : string.Empty;
+
+            result.DlcpNumber = docDetails.Name.Replace(extension, string.Empty);
+            result.DocId = docDetails.RevisionId;
             result.Nations = nations;
-            result.Votes = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.DocumentVotingId.Equals(doc)).ToDictionary(k => k.NationId, v => v.Movement);
-            result.SectionName = _repositoryFacade.MovementHistoryRepository.Get().Last(m => m.ChangeProp.Id.Equals(docDetails.DocumentId) && m.MeetingId <= meetingId).Movemnt.Name;
+            result.Votes = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.DocumentVotingId.Equals(documentVotingLinkId)).ToDictionary(k => k.NationId, v => v.Movement);
+            result.SectionName = _repositoryFacade.MovementHistoryRepository.Get(m => m.ChangeProp.Id.Equals(docDetails.DocumentId) && m.MeetingId <= meetingId).Last().Movemnt.Name;
 
             return result;
         }
