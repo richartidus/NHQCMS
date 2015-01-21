@@ -150,6 +150,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View to update the model with</returns>
         [HttpGet]
         [RequireSuperUser]
+        [GroupSideBar("id")]
         public ActionResult Update(int id)
         {
             ActionResult view;
@@ -177,6 +178,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireSuperUser]
+        [GroupSideBar("id")]
         public ActionResult Update(GroupViewModel model)
         {
             ActionResult view = View(model);
