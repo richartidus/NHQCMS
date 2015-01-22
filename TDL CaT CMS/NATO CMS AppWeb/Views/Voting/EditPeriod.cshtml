@@ -16,8 +16,9 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.MeetingId)
-                @Html.DisplayFor(model=>model.MeetingId)
+                @Html.DisplayFor(model=>model.MeetingNumber)
                 <input type="hidden" name="MeetingId" value="@Model.MeetingId" />
+                <input type="hidden" name="MeetingNumber" value="@Model.MeetingNumber" />
                 @Html.ValidationMessageFor(model => model.MeetingId)
             </div>
             <div class="form-group">

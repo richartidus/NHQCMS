@@ -276,6 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
+        [GroupSideBar("groupId")]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
             ActionResult view = View("EditPeriod", model);
@@ -450,6 +451,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
                 Meetings = new List<MeetingViewModel> {new MeetingViewModel {GroupId = votePeriod.Meeting.GroupId}},
+                MeetingNumber = votePeriod.Meeting.Number
             };
             return model;
         }
