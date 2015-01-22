@@ -4,11 +4,11 @@ using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject
 {
-    public class CommentSheetRepositoryDependancyResolver:NinjectModule
+    public class DocumentRepositoryResolver:NinjectModule
     {
         public override void Load()
         {
-            Bind<ICommentSheetRepository>().To<CommentSheetRepository>();
+            Bind<IDocumentRepository>().To<DocumentRepository>();
         }
     }
 }
