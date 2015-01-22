@@ -14,7 +14,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(dvl => dvl.VotingPeriodId).IsRequired();
             Property(dvl => dvl.VotingEnded).IsRequired();
             Property(dvl => dvl.VotingStarted).IsRequired();
-            Property(dvl => dvl.DocumentId).IsRequired();
+            Property(dvl => dvl.RevisionId).IsRequired();
         }
     }
 }

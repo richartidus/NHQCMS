@@ -6,8 +6,8 @@ namespace Nato.Cms.Models.Domain
 {
     public class DocumentVotingLink : DataStoreEntityBase<DocumentVotingLink, int>
     {
-        [ForeignKey("Document")]
-        public int DocumentId { get; private set; }
+        [ForeignKey("Revision")]
+        public int RevisionId { get; private set; }
 
 
         public int VotingPeriodId { get; private set; }
@@ -20,9 +20,9 @@ namespace Nato.Cms.Models.Domain
 
         protected DocumentVotingLink() { }
 
-        public DocumentVotingLink(int docId, int votePeriodId,DateTime periodEnd)
+        public DocumentVotingLink(int revId, int votePeriodId,DateTime periodEnd)
         {
-            DocumentId = docId;
+            RevisionId = revId;
             VotingPeriodId = votePeriodId;
             VotingStarted = DateTime.UtcNow;
             VotingEnded = periodEnd;
@@ -38,6 +38,6 @@ namespace Nato.Cms.Models.Domain
             VotingStarted = newDate;
         }
 
-        public virtual DocumentFile Document { get; set; }
+        public virtual FileRevision Revision { get; set; }
     }
 }
