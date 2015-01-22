@@ -187,6 +187,11 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Country")]
         public int CountryId { get; set; }
 
+        /// <summary>
+        /// ID of the NATO organisation the user belongs to.
+        /// </summary>
+        [DisplayName("NATO Organisation")]
+        public int OrganisationId { get; set; }
 
         /// <summary>
         /// List of NATO ranks for the rank dropdown.
@@ -202,5 +207,10 @@ namespace Nato.Cms.App.Web.Models
         /// List of nations for nationality dropdown.
         /// </summary>
         public SelectList Nations { get; set; }
+
+        /// <summary>
+        /// List of organisations for the organisation dropdown.
+        /// </summary>
+        public SelectList Organisations { get; set; }
     }
 }

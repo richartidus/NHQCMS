@@ -52,6 +52,12 @@
                 @Html.ValidationMessageFor(model => model.TitleId)
             </div>
 
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.OrganisationId)
+                @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.OrganisationId)
+            </div>
+
             <div class="form-group">
                 @Html.LabelFor(model => model.LastName)
                 @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
@@ -196,6 +202,9 @@
         /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
         var titleInput;
 
+        /// <field name="natoOrganisationInput" type="Object">jQuery object of the NATO Organisation input element.</field>
+        var natoOrganisationInput;
+
         /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
         var nsnInput;
 
@@ -214,6 +223,7 @@
             subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
             rankInput = $("#@Html.IdFor(model => model.RankId)");
             titleInput = $("#@Html.IdFor(model => model.TitleId)");
+            natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
         }
 
@@ -224,6 +234,7 @@
                 subStatusInput,
                 rankInput,
                 titleInput,
+                natoOrganisationInput,
                 nsnInput
             ];
 
@@ -244,14 +255,18 @@
         function onStatusChange() {
             /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(true, true);
+            resetStatusRelatedInputs(true, true, true);
 
             var selectedStatus = getValueAsInt(statusInput);
             
             switch (selectedStatus) {
                 case Enum.Statuses.Government:
+                    showAndRequireInput(subStatusInput);
+                    showAndRequireInput(nsnInput);
+                    break;
                 case Enum.Statuses.NATO:
                     showAndRequireInput(subStatusInput);
+                    showAndRequireInput(natoOrganisationInput);
                     showAndRequireInput(nsnInput);
                     break;
                 case Enum.Statuses.Military:
@@ -267,7 +282,7 @@
         function onSubStatusChange() {
             /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(false, false);
+            resetStatusRelatedInputs(false, false, false);
 
             var selectedSubStatus = getValueAsInt(subStatusInput);
 
@@ -289,9 +304,10 @@
             changeInputRequired(input, true);
         }
 
-        function resetStatusRelatedInputs(includeSubStatus, includeNsn) {
+        function resetStatusRelatedInputs(includeSubStatus, includeNatoOrganisation, includeNsn) {
             /// <summary>Resets input fields related to the Status input field (excluding the Status input itself).</summary>
             /// <param name="includeSubStatus" type="Boolean">True to also reset the SubStatus input, false to skip it.</param>
+            /// <param name="includeNatoOrganisation" type="Boolean">True to also reset the NATO Organisation input, false to skip it.</param>
             /// <param name="includeNsn" type="Boolean">True to also reset the NATO / National Communications Network input, false to skip it.</param>
 
             var inputsToReset = [
@@ -301,6 +317,10 @@
 
             if (includeSubStatus) {
                 inputsToReset.unshift(subStatusInput);
+            }
+
+            if (includeNatoOrganisation) {
+                inputsToReset.push(natoOrganisationInput);
             }
 
             if (includeNsn) {

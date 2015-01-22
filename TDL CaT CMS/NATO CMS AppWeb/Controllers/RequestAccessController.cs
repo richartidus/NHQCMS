@@ -291,7 +291,22 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
 
+            model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
+            
             return model;
+        }
+
+        /// <summary>
+        /// Gets a list of NATO organisations from the DB with the NHQC3S organisation added to it.
+        /// </summary>
+        /// <returns>List of NATO organisations.</returns>
+        private List<NatoBody> GetOrganisations()
+        {
+            var organisations = m_repositoryFacade.ParticipatingEntityRepository.Get<NatoBody>().ToList();
+            organisations.Add(new NatoBody("NHQC3S", -1));
+            organisations.OrderBy(natoBody => natoBody.Name);
+
+            return organisations;
         }
 
         /// <summary>
