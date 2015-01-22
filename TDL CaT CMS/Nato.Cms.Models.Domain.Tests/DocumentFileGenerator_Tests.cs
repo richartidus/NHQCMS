@@ -17,9 +17,10 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId","MlDocs","Pages" };
-            DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1);
-            Document file = new Document(1,1,1){DocType = docType};
             FileType type = new FileType("doc", ".docx", "");
+            DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1){FileType = type};
+            Document file = new Document(1,1,1){DocType = docType};
+            
             FileRevision fileRevision = new FileRevision(1,1,1,0,"test",1,"test",1,1){Doc = file,FileType = type};
             
                   
