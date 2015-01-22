@@ -21,7 +21,7 @@
                     <ul class="dropdown-menu scrollable-menu" role="menu">
                         @foreach (var group in Model.Groups)
                         {
-                            <li>@Html.ActionLink(group.Name, "Manage", "Group", new { id = group.Id }, null)</li>
+                            <li>@Html.ActionLink(group.Name, "Index", "Group", new { id = group.Id }, null)</li>
                         }
                         <li class="divider"></li>
                         <li>@Html.ActionLink("Add Group", "JoinList", "Group")</li>
@@ -36,7 +36,7 @@
                             <li>@Html.ActionLink("Classifications", "Index", "Classification")</li>
                             <li>@Html.ActionLink("Communities", "Index", "Community")</li>
                             <li>@Html.ActionLink("Support Staff", "Index", "SupportStaff")</li>
-                            <li>@Html.ActionLink("Groups", "Index", "Group")</li>
+                            <li>@Html.ActionLink("Groups", "Manage", "Group")</li>
                             <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
                             <li>@Html.ActionLink("NATO Bodies", "Index", "NatoBody")</li>
                             <li>@Html.ActionLink("NATO Ranks & Titles", "Index", "NatoRankTitle")</li>

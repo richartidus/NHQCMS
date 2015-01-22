@@ -531,13 +531,13 @@
     <Content Include="Views\Classification\Index.cshtml" />
     <Content Include="Views\Classification\New.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
-    <Content Include="Views\Group\Index.cshtml" />
+    <Content Include="Views\Group\Manage.cshtml" />
     <Content Include="Views\Group\New.cshtml" />
     <Content Include="Views\Group\Update.cshtml" />
     <Content Include="Views\Releasability\Index.cshtml" />
     <Content Include="Scripts\jquery-1.11.1.min.map" />
     <Content Include="Views\Releasability\New.cshtml" />
-    <Content Include="Views\Group\Manage.cshtml" />
+    <Content Include="Views\Group\Index.cshtml" />
     <Content Include="Views\ConfigurationItem\Index.cshtml" />
     <Content Include="Views\ConfigurationItem\New.cshtml" />
     <Content Include="Views\ConfigurationItem\Update.cshtml" />

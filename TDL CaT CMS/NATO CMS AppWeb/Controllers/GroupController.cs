@@ -66,10 +66,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View with list of all groups.</returns>
         [RequireSuperUser]
-        public ActionResult Index()
+        public ActionResult Manage()
         {
             var groups = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
-            return View("Index", groups);
+            return View("Manage", groups);
         }
 
         /// <summary>
@@ -150,7 +150,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View to update the model with</returns>
         [HttpGet]
         [RequireSuperUser]
-        [GroupSideBar("id")]
         public ActionResult Update(int id)
         {
             ActionResult view;
@@ -178,7 +177,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireSuperUser]
-        [GroupSideBar("id")]
         public ActionResult Update(GroupViewModel model)
         {
             ActionResult view = View(model);
@@ -287,7 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for managing a group</returns>
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
-        public ActionResult Manage(int id)
+        public ActionResult Index(int id)
         {
             var group = _repositoryFacade.GroupRepository.Get(id);
             var groupView = ConvertToViewModel(group);
@@ -296,7 +294,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
 
-            return View("Manage", groupView);
+            return View("Index", groupView);
         }
 
         /// <summary>

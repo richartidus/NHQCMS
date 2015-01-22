@@ -13,7 +13,7 @@
         <option id="blank">Select Voting Date Span</option>
         @foreach (VotingPeriodViewModel period in Model.Periods)
         {
-            <option id="@period.Id">@period.StartDate.ToShortDateString() - @period.EndDate.ToShortDateString()</option>
+            <option id="@period.Id">@period.MeetingNumber (@period.StartDate.ToShortDateString() - @period.EndDate.ToShortDateString())</option>
         }
     </select>
     <div id="results">
