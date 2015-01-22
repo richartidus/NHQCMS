@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.ConfigurationItemViewModel
 
 @{
-    ViewBag.Title = "Update";
+    ViewBag.Title = "Update Configuration Item";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -11,15 +11,14 @@
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            <hr />
-            @Html.ValidationSummary(true)
+            @Html.ValidationSummary(true, "Unable to update Configuration Item.", new { @class = "alert alert-danger" }, "strong")
             @Html.HiddenFor(model => model.Id)
             @Html.HiddenFor(model => model.GroupId)
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.EditorFor(model => model.Name)
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
                     @Html.ValidationMessageFor(model => model.Name)
                 </div>
             </div>
@@ -27,7 +26,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.EditorFor(model => model.Abbreviation)
+                    @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control", @autofocus = "autofocus" })
                     @Html.ValidationMessageFor(model => model.Abbreviation)
                 </div>
             </div>
@@ -35,14 +34,14 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.CustodianId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.DropDownListFor(model => model.CustodianId, new SelectList(ViewBag.Custodians, "Id", "Abbreviation"))
+                    @Html.DropDownListFor(model => model.CustodianId, new SelectList(ViewBag.Custodians, "Id", "Abbreviation"), new { @class="form-control" })
                     @Html.ValidationMessageFor(model => model.CustodianId)
                 </div>
             </div>
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Save" class="btn btn-default" />
+                    <input type="submit" value="Update" class="btn btn-primary" />
                 </div>
             </div>
         </div>
