@@ -432,9 +432,9 @@ namespace Nato.Cms.App.Web.Controllers
                 file.Doc.DocType = _repositoryFacade.DocTypeRepository.Get(file.Doc.DocTypeId);
                 if (file.Doc.DocType.Abbreviation.Equals("CP"))
                 {
-                    var previousCps = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().ToList();
+                    var previousCps = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().Where(c=>c.ConfigItemId.Equals(configItemId)).ToList();
 
-                    int cpNumber = (previousCps.Any() ? previousCps.Last(c => c.ConfigItemId.Equals(configItemId)).ChangeProposalNumber : 0) + 1;
+                    int cpNumber = (previousCps.Any() ? previousCps.Last().ChangeProposalNumber : 0) + 1;
                     int ci = configItemId ?? 0;
                     ChangeProposal cp = new ChangeProposal(ci, cpNumber, file.Doc.DocTypeId, file.Doc.OriginatorId);
 
