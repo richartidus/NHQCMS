@@ -251,6 +251,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
+        [GroupSideBar("groupId")]
         public ActionResult NewVotingPeriod([Bind(Exclude = "Id")]VotingPeriodViewModel model)
         {
             ActionResult result = View("NewVotingPeriod", model);
