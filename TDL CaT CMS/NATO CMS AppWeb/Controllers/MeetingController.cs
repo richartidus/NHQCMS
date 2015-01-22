@@ -193,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var meetingToUpdate = _repositoryFacade.MeetingRepository.Get(model.Id);
                     meetingToUpdate.ChangesDates(model.Start, model.End);
-                    meetingToUpdate.Host = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.HostId);
+                    meetingToUpdate.Host = _repositoryFacade.ParticipatingEntityRepository.Get(model.HostId);
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
 
