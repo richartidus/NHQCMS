@@ -292,7 +292,8 @@ namespace Nato.Cms.App.Web.Controllers
             model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            
+            model.SupportStaffs = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>().OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
+
             return model;
         }
 

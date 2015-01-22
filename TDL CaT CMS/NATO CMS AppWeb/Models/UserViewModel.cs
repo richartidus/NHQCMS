@@ -194,6 +194,12 @@ namespace Nato.Cms.App.Web.Models
         public int OrganisationId { get; set; }
 
         /// <summary>
+        /// ID of the associated body the user is associated with.
+        /// </summary>
+        [DisplayName("Associated Body")]
+        public int AssociatedBodyId { get; set; }
+
+        /// <summary>
         /// List of NATO ranks for the rank dropdown.
         /// </summary>
         public SelectList Ranks { get; set; }
@@ -212,5 +218,10 @@ namespace Nato.Cms.App.Web.Models
         /// List of organisations for the organisation dropdown.
         /// </summary>
         public SelectList Organisations { get; set; }
+
+        /// <summary>
+        /// List of support staff for the support staff dropdown.
+        /// </summary>
+        public SelectList SupportStaffs { get; set; }
     }
 }

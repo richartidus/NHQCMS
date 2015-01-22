@@ -59,6 +59,12 @@
             </div>
 
             <div class="form-group">
+                @Html.LabelFor(model => model.AssociatedBodyId)
+                @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AssociatedBodyId)
+            </div>
+
+            <div class="form-group">
                 @Html.LabelFor(model => model.LastName)
                 @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.LastName)
