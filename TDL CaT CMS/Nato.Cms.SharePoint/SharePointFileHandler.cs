@@ -54,7 +54,10 @@ namespace Nato.Cms.SharePoint
             ClientContext context;
             Web web;
             byte[] array;
-
+            if (name.Contains("template"))
+            {
+                groupName = "Templates";
+            }
             List list = GetGroupList(groupName, cookie, out context, out web, logger);
             File file = web.GetFileByServerRelativeUrl(string.Format("{0}/{1}", list.RootFolder.ServerRelativeUrl, name));
             context.Load(file, f=>f.CheckOutType,f=>f.ServerRelativeUrl);
@@ -218,7 +221,7 @@ namespace Nato.Cms.SharePoint
             context = sharePoint.GetContext();
             string sharePointUrl = context.Url;
             Web website = context.Web;
-            context.Load(website, w => w.Webs, w => w.Lists);
+            context.Load(website, w => w.Webs, w => w.Lists,w=>w.CustomMasterUrl);
             context.ExecuteQuery();
             web = website.Webs.ToList().First(w => w.Url.Equals(SharePointHelper.GetSiteUrl(location)));
             List list = web.Lists.GetByTitle("Documents");

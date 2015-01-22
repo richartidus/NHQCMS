@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain
     {
         public const string LocalPath = "/docs";
         public const string Success = "true";
-        private const string TemplatesPath = "templates/{0}_template";
+        private const string TemplatesPath = "{0}_template";
 
         /// <summary>
         /// create new document with the DocumentFileGenerator, then upload to sharepoint with the SharePointFileHandler
