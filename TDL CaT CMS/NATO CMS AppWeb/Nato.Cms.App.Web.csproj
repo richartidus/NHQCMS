@@ -154,6 +154,7 @@
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
+    <Compile Include="Filters\GroupSideBarAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
@@ -181,6 +182,7 @@
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\SideBarViewModel.cs" />
     <Compile Include="Models\SupportStaffViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
@@ -210,7 +212,6 @@
     <Compile Include="Services\IFormsAuthenticationService.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
     <Compile Include="Users\AspNet\UserProfile.cs" />
-    <Compile Include="Controllers\AdministratorController.cs" />
     <Compile Include="Controllers\ConfigurationItemController.cs" />
     <Compile Include="Controllers\ConfigurationItemEditionController.cs" />
     <Compile Include="Controllers\DocumentGenerationController.cs" />
@@ -224,7 +225,7 @@
     <Compile Include="Controllers\NationController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
     <Compile Include="Controllers\NatoRankTitleController.cs" />
-    <Compile Include="Controllers\NavBarController.cs" />
+    <Compile Include="Controllers\NavigationController.cs" />
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Controllers\StandardMvcControllerBase.cs" />
     <Compile Include="Controllers\UserController.cs" />
@@ -346,7 +347,14 @@
     <Content Include="Content\DataTables-1.10.4\images\xls_hover.png" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls.swf" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="Content\img\C3_Staff.png" />
+    <Content Include="Content\img\FileTypeIcons\acrobat.ico" />
+    <Content Include="Content\img\FileTypeIcons\word.ico" />
     <Content Include="Content\img\loader.GIF" />
+    <Content Include="Content\img\nato_compass.png" />
+    <Content Include="Content\img\nato_logo.png" />
+    <Content Include="Content\img\Static\NATO_HQ.jpg" />
+    <Content Include="Content\img\TDLCaT.png" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -468,6 +476,10 @@
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
+    <Content Include="Scripts\html5shiv-printshiv.js" />
+    <Content Include="Scripts\html5shiv-printshiv.min.js" />
+    <Content Include="Scripts\html5shiv.js" />
+    <Content Include="Scripts\html5shiv.min.js" />
     <Content Include="Scripts\jquery-1.11.1.js" />
     <Content Include="Scripts\jquery-1.11.1.min.js" />
     <Content Include="Scripts\jquery-ui-1.11.1.js" />
@@ -488,6 +500,9 @@
     <Content Include="Scripts\respond.min.js" />
     <Content Include="Scripts\spcontext.js" />
     <Content Include="Scripts\_references.js" />
+    <Content Include="Views\Home\TravelersInfo.cshtml" />
+    <Content Include="Views\Home\Disclaimer.cshtml" />
+    <None Include="Views\Navigation\_SideBar.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -505,7 +520,6 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Nation\Index.cshtml" />
     <Content Include="Views\Nation\New.cshtml" />
-    <Content Include="Views\Administrator\Index.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
     <Content Include="Views\Community\Index.cshtml" />
     <Content Include="Views\Community\New.cshtml" />
@@ -513,13 +527,13 @@
     <Content Include="Views\Classification\Index.cshtml" />
     <Content Include="Views\Classification\New.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
-    <Content Include="Views\Group\Index.cshtml" />
+    <Content Include="Views\Group\Manage.cshtml" />
     <Content Include="Views\Group\New.cshtml" />
     <Content Include="Views\Group\Update.cshtml" />
     <Content Include="Views\Releasability\Index.cshtml" />
     <Content Include="Scripts\jquery-1.11.1.min.map" />
     <Content Include="Views\Releasability\New.cshtml" />
-    <Content Include="Views\Group\Manage.cshtml" />
+    <Content Include="Views\Group\Index.cshtml" />
     <Content Include="Views\ConfigurationItem\Index.cshtml" />
     <Content Include="Views\ConfigurationItem\New.cshtml" />
     <Content Include="Views\ConfigurationItem\Update.cshtml" />
@@ -532,7 +546,7 @@
     <Content Include="Views\Meeting\Index.cshtml" />
     <Content Include="Views\Meeting\_MeetingList.cshtml" />
     <Content Include="Views\Meeting\New.cshtml" />
-    <Content Include="Views\NavBar\_NavBar.cshtml" />
+    <Content Include="Views\Navigation\_NavBar.cshtml" />
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
     <Content Include="Views\User\LogIn.cshtml" />
@@ -555,7 +569,7 @@
     <Content Include="Views\User\Pending.cshtml" />
     <Content Include="Views\User\Details.cshtml" />
     <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
-    <Content Include="Views\NavBar\_NavBarBlank.cshtml" />
+    <Content Include="Views\Navigation\_NavBarBlank.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
     <Content Include="Views\Nation\Delete.cshtml" />
     <Content Include="Views\Classification\Delete.cshtml" />

@@ -4,10 +4,6 @@
     ViewBag.Title = "New Group";
 }
 
-@{
-    Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");
-}
-
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     @using (Html.BeginForm())
@@ -15,14 +11,13 @@
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            <hr />
-            @Html.ValidationSummary(true)
+            @Html.ValidationSummary(true, "Unable to create Group.", new { @class = "alert alert-danger" }, "strong")
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
 
-                    @Html.EditorFor(model => model.Name)
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
                     @Html.ValidationMessageFor(model => model.Name)
                 </div>
             </div>
@@ -31,7 +26,7 @@
                 @Html.LabelFor(model => model.ParentId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
 
-                    @Html.DropDownListFor(model => model.ParentId, new SelectList(ViewBag.ParentSelection, "Id", "Name"), string.Empty)
+                    @Html.DropDownListFor(model => model.ParentId, new SelectList(ViewBag.ParentSelection, "Id", "Name"), string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.ParentId)
                 </div>
             </div>
@@ -41,7 +36,7 @@
                 @Html.LabelFor(model => model.GroupType, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
 
-                    @Html.EnumDropDownListFor(model => model.GroupType)
+                    @Html.EnumDropDownListFor(model => model.GroupType, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.GroupType)
                 </div>
             </div>
@@ -50,7 +45,7 @@
                 @Html.LabelFor(model => model.DocumentPrefix, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
 
-                    @Html.EditorFor(model => model.DocumentPrefix)
+                    @Html.TextBoxFor(model => model.DocumentPrefix, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.DocumentPrefix)
                 </div>
             </div>
@@ -58,14 +53,14 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.SupportStaffId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.DropDownListFor(model => model.SupportStaffId, new SelectList(ViewBag.SupportStaffSelection, "Id", "Name"), string.Empty)
+                    @Html.DropDownListFor(model => model.SupportStaffId, new SelectList(ViewBag.SupportStaffSelection, "Id", "Name"), string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.SupportStaffId)
                 </div>
             </div>
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" id="submit" value="Create" class="btn btn-default" />
+                    <input type="submit" id="submit" value="Create" class="btn btn-primary" />
                 </div>
             </div>
 
@@ -74,12 +69,17 @@
     }
 
     <div>
-        @Html.ActionLink("Back to List", "Index")
+        @Html.ActionLink("Back to List", "Manage")
     </div>
 </div>
 
-<script type="text/javascript">
-    $("#submit").click(function () {
-        $("#waitingModalTrigger").click();
-    });
-</script>
+@{
+    Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");
+}
+@section Scripts {
+    <script type="text/javascript">
+        $("#submit").click(function () {
+            $("#waitingModalTrigger").click();
+        });
+    </script>
+}

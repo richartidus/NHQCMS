@@ -30,6 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -50,6 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [GroupSideBar("groupId")]
         public ActionResult VotingPeriodsIndex(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -68,6 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [GroupSideBar("groupId")]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -81,6 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View("VotingPeriodDocumentsIndex", model);
         }
 
+        [GroupSideBar("groupId")]
         public ActionResult VotingResults(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -111,6 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [GroupSideBar("groupId")]
         public ActionResult NewVotingPeriod(int groupId)
         {
             Group group = _repositoryFacade.GroupRepository.Get(groupId);
@@ -129,6 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("groupId",Account.Roles.Manager)]
+        [GroupSideBar("groupId")]
         public ActionResult EditPeriod(int periodId,int groupId)
         {
             VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(_repositoryFacade.VotingRepository.Get(periodId));
@@ -143,6 +149,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
+        [GroupSideBar("groupId")]
         public ActionResult ActiveVotingPeriodIndex(int groupId)
         {
             Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality;
@@ -184,6 +191,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
+        [GroupSideBar("groupId")]
         public ActionResult ConfirmVotes(int groupId)
         {
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
@@ -201,6 +209,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(int groupId)
         {
             List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get().Where(v => v.Meeting.GroupId.Equals(groupId) && v.Active).ToList();
@@ -247,6 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
+        [GroupSideBar("groupId")]
         public ActionResult NewVotingPeriod([Bind(Exclude = "Id")]VotingPeriodViewModel model)
         {
             ActionResult result = View("NewVotingPeriod", model);
@@ -272,6 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
+        [GroupSideBar("groupId")]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
             ActionResult view = View("EditPeriod", model);
@@ -335,6 +346,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns the appropriate Partial View, depending on which page the Request came from</returns>
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [GroupSideBar("groupId")]
         public ActionResult ChangeStatus(int periodId, bool docs, int groupId)
         {
             VotingPeriod period = _repositoryFacade.VotingRepository.Get(periodId);
@@ -396,6 +408,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
+        [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> model,int groupId)
         {
             ActionResult view = View("SuggestedVotingItems", model);
@@ -444,6 +457,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
                 Meetings = new List<MeetingViewModel> {new MeetingViewModel {GroupId = votePeriod.Meeting.GroupId}},
+                MeetingNumber = votePeriod.Meeting.Number
             };
             return model;
         }
