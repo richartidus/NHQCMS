@@ -1,7 +1,7 @@
- using System.IO;
- using System.Linq;
- using System.Net;
- using Microsoft.SharePoint.Client;
+using System.IO;
+using System.Linq;
+using System.Net;
+using Microsoft.SharePoint.Client;
 using File = Microsoft.SharePoint.Client.File;
 using Nato.Cms.Common.Logging;
 
@@ -16,6 +16,7 @@ namespace Nato.Cms.SharePoint
         /// <param name="groupName"></param>
         /// <param name="localLocation"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static bool CreateNewFile(string name, string groupName,string localLocation,Cookie cookie, ILogger logger)
         {
@@ -48,6 +49,7 @@ namespace Nato.Cms.SharePoint
         /// <param name="localPath"></param>
         /// <param name="checkout"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static byte[] GetExistingFile(string name,string groupName,string localPath,bool checkout,Cookie cookie, ILogger logger)
         {
@@ -87,6 +89,7 @@ namespace Nato.Cms.SharePoint
         /// <param name="fileName"></param>
         /// <param name="groupName"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static bool DiscardCheckout(string fileName, string groupName,Cookie cookie, ILogger logger)
         {
@@ -113,6 +116,7 @@ namespace Nato.Cms.SharePoint
         /// <param name="localPath"></param>
         /// <param name="email"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger" />
         /// <returns></returns>
         public static bool CheckInWithChangeDescription(string fileName, string groupName, string description,
             string localPath, string email,Cookie cookie, ILogger logger)
@@ -146,6 +150,7 @@ namespace Nato.Cms.SharePoint
         /// <param name="groupName"></param>
         /// <param name="email"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static bool CheckDocumentAvailability(string fileName, string groupName, string email,Cookie cookie, ILogger logger)
         {
@@ -169,6 +174,7 @@ namespace Nato.Cms.SharePoint
         /// <param name="groupName"></param>
         /// <param name="localPath"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static bool UpdateExistingFile(string name, string groupName, string localPath,Cookie cookie, ILogger logger)
         {
@@ -214,12 +220,12 @@ namespace Nato.Cms.SharePoint
         /// <param name="cookie"></param>
         /// <param name="context"></param>
         /// <param name="web"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         private static List GetGroupList(string location,Cookie cookie, out ClientContext context, out Web web, ILogger logger)
         {
             SharePointHelper sharePoint = new SharePointHelper(cookie, logger);
             context = sharePoint.GetContext();
-            string sharePointUrl = context.Url;
             Web website = context.Web;
             context.Load(website, w => w.Webs, w => w.Lists,w=>w.CustomMasterUrl);
             context.ExecuteQuery();
