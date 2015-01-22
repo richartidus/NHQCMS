@@ -13,6 +13,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -61,6 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(model);
         }
 
+        [GroupSideBar("groupId")]
         public ActionResult DocumentTypeChooser(int groupId)
         {
             GenerateDocumentViewModel model = new GenerateDocumentViewModel
@@ -81,6 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="revision"></param>
         /// <returns></returns>
         [HttpGet]
+        [GroupSideBar("groupId")]
         public ActionResult NewDocument(int docTypeId,int groupId, int revision)
         {
             User user = _repositoryFacade.UserRepository.Get()

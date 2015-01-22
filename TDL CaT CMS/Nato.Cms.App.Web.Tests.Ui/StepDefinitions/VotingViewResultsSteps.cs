@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
         public void ThenIShouldSeeTheResultsPageWithNoResults()
         {
             var title = Driver.Title;
-            Assert.IsTrue(title.Equals("Voting Results by Document for Group TDL CaT"));
+            Assert.IsTrue(title.Equals("Voting Results by Document for Group TDL CaT - NHQC3S CMS"));
         }
 
         [When(@"I select (.*) in the select box")]

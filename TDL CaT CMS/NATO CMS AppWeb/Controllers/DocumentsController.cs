@@ -12,6 +12,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -44,6 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
         {
             User user = _repositoryFacade.UserRepository.Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
@@ -72,6 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
+        [GroupSideBar("groupId")]
         public ActionResult PendingDocuments(int groupId)
         {
             User user = _repositoryFacade.UserRepository.Get()
@@ -99,6 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="docId"></param>
         /// <returns></returns>
+        [GroupSideBar("docId", GroupSource.DocumentFileId)]
         public ActionResult Document(int docId)
         {
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
@@ -161,6 +165,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentId"></param>
         /// <param name="uploaded"></param>
         /// <returns></returns>
+        [GroupSideBar("documentId", GroupSource.DocumentFileId)]
         public ActionResult CheckedOutDocument(int documentId, bool uploaded)
         {
             DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.FileBaseRepository.Get<FileRevision>(documentId));
