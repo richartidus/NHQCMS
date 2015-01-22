@@ -58,7 +58,7 @@
                 @Html.ValidationMessageFor(model => model.OrganisationId)
             </div>
 
-            <div class="form-group">
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.AssociatedBodyId)
                 @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.AssociatedBodyId)
@@ -194,6 +194,7 @@
 
     @(Html.GetEnums<CmsUser.Statuses>())
     @(Html.GetEnums<CmsUser.SubStatuses>())
+    @(Html.GetEnums<CmsUser.NatoOrganisations>())
 
     <script>
         /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
@@ -210,6 +211,9 @@
 
         /// <field name="natoOrganisationInput" type="Object">jQuery object of the NATO Organisation input element.</field>
         var natoOrganisationInput;
+
+        /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
+        var associatedBodyInput;
 
         /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
         var nsnInput;
@@ -230,6 +234,7 @@
             rankInput = $("#@Html.IdFor(model => model.RankId)");
             titleInput = $("#@Html.IdFor(model => model.TitleId)");
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
+            associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
             nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
         }
 
@@ -241,6 +246,7 @@
                 rankInput,
                 titleInput,
                 natoOrganisationInput,
+                associatedBodyInput,
                 nsnInput
             ];
 
@@ -256,12 +262,13 @@
 
             statusInput.change(onStatusChange);
             subStatusInput.change(onSubStatusChange);
+            natoOrganisationInput.change(onNatoOrganisationChange);
         }
 
         function onStatusChange() {
             /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(true, true, true);
+            resetStatusRelatedInputs(true, true, true, true, true);
 
             var selectedStatus = getValueAsInt(statusInput);
             
@@ -288,7 +295,7 @@
         function onSubStatusChange() {
             /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(false, false, false);
+            resetStatusRelatedInputs(true, false, false, false, false);
 
             var selectedSubStatus = getValueAsInt(subStatusInput);
 
@@ -302,6 +309,18 @@
             }
         }
 
+        function onNatoOrganisationChange() {
+            /// <summary>Event handler for when the NATO Organisation field is changed. Updates/hides/shows other inputs depending on selection.</summary>
+
+            resetStatusRelatedInputs(false, false, false, true, false);
+
+            var selectedOrganisation = getValueAsInt(natoOrganisationInput);
+
+            if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
+                showAndRequireInput(associatedBodyInput);
+            }
+        }
+
         function showAndRequireInput(input) {
             /// <summary>Shows the passed input and makes it a required field.</summary>
             /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show.</param>
@@ -310,16 +329,19 @@
             changeInputRequired(input, true);
         }
 
-        function resetStatusRelatedInputs(includeSubStatus, includeNatoOrganisation, includeNsn) {
+        function resetStatusRelatedInputs(includeRankTitle, includeSubStatus, includeNatoOrganisation, includeAssociatedBody, includeNsn) {
             /// <summary>Resets input fields related to the Status input field (excluding the Status input itself).</summary>
+            /// <param name="includeRankTitle" type="Boolean">True to also reset the Rank and Title inputs, false to skip them.</param>
             /// <param name="includeSubStatus" type="Boolean">True to also reset the SubStatus input, false to skip it.</param>
             /// <param name="includeNatoOrganisation" type="Boolean">True to also reset the NATO Organisation input, false to skip it.</param>
+            /// <param name="includeAssociatedBody" type="Boolean">True to also reset the Associated Body input, false to skip it.</param>
             /// <param name="includeNsn" type="Boolean">True to also reset the NATO / National Communications Network input, false to skip it.</param>
 
-            var inputsToReset = [
-                rankInput,
-                titleInput
-            ];
+            var inputsToReset = [];
+
+            if (includeRankTitle) {
+                inputsToReset.push(rankInput, titleInput);
+            }
 
             if (includeSubStatus) {
                 inputsToReset.unshift(subStatusInput);
@@ -327,6 +349,10 @@
 
             if (includeNatoOrganisation) {
                 inputsToReset.push(natoOrganisationInput);
+            }
+
+            if (includeAssociatedBody) {
+                inputsToReset.push(associatedBodyInput);
             }
 
             if (includeNsn) {

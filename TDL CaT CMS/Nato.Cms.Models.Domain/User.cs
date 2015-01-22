@@ -64,6 +64,15 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The types of NATO organisations; used on the request access form.
+        /// </summary>
+        public enum NatoOrganisations
+        {
+            NHQC3S = -1,
+            Other = 0
+        }
+
+        /// <summary>
         /// Maximum length for fields that store names.
         /// </summary>
         public const int NAME_MAX_LENGTH = 50;
