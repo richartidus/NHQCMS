@@ -2,10 +2,10 @@
 @model ActiveVotingPeriodViewModel
 
 @{
-    ViewBag.Title = string.Format("documents awaiting votes from {0} in Group {1}", Model.NationName, Model.GroupName);
+    ViewBag.Title = string.Format("Documents Awaiting Votes from {0} in Group {1}", Model.NationName, Model.GroupName);
 }
 
-<h3>@ViewBag.Title</h3>
+<h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     @using (Html.BeginForm())
     {

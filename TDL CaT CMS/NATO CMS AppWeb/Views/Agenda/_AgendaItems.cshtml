@@ -215,13 +215,7 @@
                     GetListOfAgendas();
                     $("#AgendaItemButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
                     UpdateSectionHeaderDropDown(postData.SectionHeaderId);
-                    setTimeout(function () {
-                        $("#AgendaItemButtonSave")
-                            .removeClass("btn-success")
-                            .addClass("btn-primary")
-                            .removeAttr("disabled")
-                            .html('<i class="glyphicon glyphicon-save"></i> Save');
-                    }, 2750);
+                    $("#AddNewAgendaCloseButton").click();
                 }
                 else {
                     $("#AgendaItemButtonSave").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');

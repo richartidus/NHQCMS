@@ -1,19 +1,17 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.App.Web.Filters;
-using System.Net;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     [RequireSuperUser]
     public class MovementsController : Controller
     {
-        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
+        private readonly RepositoryFacade _repositoryFacade;
 
         /// <summary>
         /// constructor
@@ -26,20 +24,23 @@ namespace Nato.Cms.App.Web.Controllers
      
         #region Movement History
         [HttpGet]
+        [GroupSideBar("docId", GroupSource.DocumentFileId)]
         public ActionResult UpdateMovementHistory(int docId)
         {
-            ChangeProposal doc = _repositoryFacade.ChangeProposalRepository.Get().First(cp=>cp.DocFileId.Equals(docId));
+            //ChangeProposal doc = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().First(cp=>cp.Id.Equals(docId));
+            FileRevision doc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
+
             Meeting currentMeeting = _repositoryFacade.MeetingRepository.Get().First(m => DateTime.Compare(m.End,DateTime.UtcNow)>=0);
             MovementHistoryViewModel viewModel = new MovementHistoryViewModel
             {
                 Movements=_repositoryFacade.MovementRepository.Get().ToList(),
                 RecentMeetingNumbers = _repositoryFacade.MeetingRepository.Get().Where(m=>(currentMeeting.Id-2)<=m.Id && m.Id<currentMeeting.Id).ToList(),
-                DocumentId=doc.DocFile.Id,
-                DocumentName = doc.DocFile.Name,
+                DocumentId=doc.Id,
+                DocumentName = doc.Name,
                 MovedTime = DateTime.UtcNow,
                 MeetingNumber=currentMeeting.Number,
-                ChangePropId =doc.Id,
-                MovementId=_repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangePropId.Equals(doc.Id)).MovementId,
+                ChangePropId =doc.DocumentId,
+                MovementId=_repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangePropId.Equals(doc.DocumentId)).MovementId,
             };
             viewModel.RecentMeetingNumbers.Add(currentMeeting);
             viewModel.MeetingId = currentMeeting.Id;
@@ -48,6 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [GroupSideBar("DocumentId", GroupSource.DocumentFileId)]
         public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             ActionResult view = View("ChangeMovement",model);
@@ -58,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     MovementHistory history = ConvertToMovementHistory(model);
                     history.Movemnt = _repositoryFacade.MovementRepository.Get(history.MovementId);
-                    history.ChangeProp = _repositoryFacade.ChangeProposalRepository.Get(history.ChangePropId);
+                    history.ChangeProp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(history.ChangePropId);
                     
                     _repositoryFacade.MovementHistoryRepository.Save(history);
 
