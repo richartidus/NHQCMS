@@ -35,6 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the configuration item to manage editions for</param>
         /// <returns>View</returns>
         [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.ConfigurationItemId)]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -62,6 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the configuration item</param>
         [HttpGet]
         [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.ConfigurationItemId)]
         public ActionResult New(int id)
         {
             ActionResult view;
@@ -84,11 +86,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Override the base New action so we can add attributes to it.
+        /// </summary>
+        [HttpPost]
+        [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.ConfigurationItemId)]
+        public override ActionResult New(ConfigurationItemEditionViewModel model)
+        {
+            return base.New(model);
+        }
+
+        /// <summary>
         /// Overrides the base Update method so attributes can be used.
         /// </summary>
         /// <param name="id">ID of the configuration item edition to update.</param>
         /// <returns>View to update the configuration item edition.</returns>
         [RequireUserInGroupWithRoleFromConfigurationItemEdition("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.ConfigurationItemEditionId)]
         public override ActionResult Update(int id)
         {
             return base.Update(id);
@@ -100,6 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to update the configuration item edition with.</param>
         /// <returns>View model with the outcome of the update.</returns>
         [RequireUserInGroupWithRoleFromConfigurationItemEdition("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.ConfigurationItemEditionId)]
         public override ActionResult Update(ConfigurationItemEditionViewModel model)
         {
             return base.Update(model);

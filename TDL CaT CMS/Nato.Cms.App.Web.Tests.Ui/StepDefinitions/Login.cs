@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
         [Then(@"I should see the Homepage (.*)")]
         public void ThenIShouldSeeTheHomepage(string p0)
         {
-            string logout = Driver.FindElement(By.Id("logOutMenu")).Text;
+            string logout = Driver.FindElement(By.ClassName("username-toggle")).Text;
 
             Assert.AreEqual(logout,p0);
         }

@@ -2,18 +2,30 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class ChangeProposal : DataStoreEntityBase<ChangeProposal, int>
+    public class ChangeProposal : Document
     {
-        [ForeignKey("DocFile")]
-        public int DocFileId { get; private set; }
+        [ForeignKey("ConfigItem")]
+        public int ConfigItemId { get; private set; }
+
+        public int ChangeProposalNumber { get; private set; }
+
 
         protected ChangeProposal() { }
 
-        public ChangeProposal(int docFileId, int id = default (int)) : base(id)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="configItemId"></param>
+        /// <param name="changeProposalNumber"></param>
+        /// <param name="docTypeId"></param>
+        /// <param name="nationId"></param>
+        /// <param name="id"></param>
+        public ChangeProposal(int configItemId,int changeProposalNumber,int docTypeId,int nationId,int id = default(int)):base (docTypeId,nationId,id)
         {
-            DocFileId = docFileId;
+            ConfigItemId = configItemId;
+            ChangeProposalNumber = changeProposalNumber;
         }
 
-        public virtual DocumentFile DocFile { get; set; }
+        public virtual ConfigurationItem ConfigItem { get; set; }
     }
 }

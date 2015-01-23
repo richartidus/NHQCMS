@@ -52,3 +52,5 @@
 /// <reference path="moment-with-locales.min.js" />
 /// <reference path="moment.min.js" />
 /// <reference path="datatables-plugins/sorting/datetime-moment.js" />
+/// <reference path="html5shiv-printshiv.min.js" />
+/// <reference path="html5shiv.min.js" />

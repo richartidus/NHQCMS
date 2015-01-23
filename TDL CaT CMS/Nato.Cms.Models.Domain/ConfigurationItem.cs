@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for property <see cref="Custodian"/>
         /// </summary>
-        private ParticipatingEntity m_Custodian;
+        private ParticipatingEntity m_Custodian = default(ParticipatingEntity);
 
         /// <summary>
         /// Member variable for property <see cref="Group"/>
