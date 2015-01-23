@@ -289,49 +289,39 @@
             /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
             var selectedStatus = getValueAsInt(statusInput);
-            
-            var hideOrganisationPositon = false;
+
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, nsnInput, groupInput, userTypeInput];
             if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
-                hideOrganisationPositon = true;
+                inputsToHide.push(organisationInput, positionInput);
             }
-            resetStatusRelatedInputs(true, true, hideOrganisationPositon, true, true, true, true);
+            hideInputs(inputsToHide);
             
+            var inputsToShow = [];
             switch (selectedStatus) {
                 case Enum.Statuses.Military:
-                    showAndRequireInput(rankInput);
-                    showAndRequireInput(organisationInput);
-                    showAndRequireInput(positionInput);
-                    showAndRequireInput(groupInput);
-                    showAndRequireInput(userTypeInput);
-                    showAndRequireInput(nsnInput);
+                    inputsToShow = [rankInput, organisationInput, positionInput, groupInput, userTypeInput, nsnInput];
                     break;
                 case Enum.Statuses.Government:
-                    showAndRequireInput(subStatusInput);
-                    showAndRequireInput(nsnInput);
-                    showAndRequireInput(organisationInput);
-                    showAndRequireInput(groupInput);
-                    showAndRequireInput(userTypeInput);
-                    showAndRequireInput(positionInput);
+                    inputsToShow = [subStatusInput, nsnInput, organisationInput, groupInput, userTypeInput, positionInput];
                     break;
                 case Enum.Statuses.NATO:
-                    showAndRequireInput(subStatusInput);
-                    showAndRequireInput(natoOrganisationInput);
-                    showAndRequireInput(nsnInput);
+                    inputsToShow = [subStatusInput, natoOrganisationInput, nsnInput];
                     break;
                 case Enum.Statuses.Industry:
-                    showAndRequireInput(titleInput);
-                    showAndRequireInput(groupInput);
-                    showAndRequireInput(userTypeInput);
-                    showAndRequireInput(organisationInput);
-                    showAndRequireInput(positionInput);
+                    inputsToShow = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
                     break;
             }
+
+            inputsToShow.forEach(function (input) {
+                showAndRequireInput(input);
+            })
         }
 
         function onSubStatusChange() {
             /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(true, false, false, false, false, false, false);
+            var inputsToHide = [rankInput, titleInput];
+            hideInputs(inputsToHide);
 
             var selectedSubStatus = getValueAsInt(subStatusInput);
 
@@ -349,20 +339,19 @@
             /// <summary>Event handler for when the NATO Organisation field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
             var selectedOrganisation = getValueAsInt(natoOrganisationInput);
-            var resetGroupUserType = false;
-            var resetAssociatedBody = false;
 
+            var inputsToHide = [];
             if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
-                resetGroupUserType = true;
+                inputsToHide = [groupInput, userTypeInput];
                 showAndRequireInput(associatedBodyInput);
             }
             else {
-                resetAssociatedBody = true;
+                inputsToHide = [associatedBodyInput];
                 showAndRequireInput(groupInput);
                 showAndRequireInput(userTypeInput);
             }
 
-            resetStatusRelatedInputs(false, false, false, false, resetAssociatedBody, false, resetGroupUserType);
+            hideInputs(inputsToHide);
         }
 
         function showAndRequireInput(input) {
@@ -373,47 +362,11 @@
             changeInputRequired(input, true);
         }
 
-        function resetStatusRelatedInputs(includeRankTitle, includeSubStatus, includeOrganisationPosition, includeNatoOrganisation, includeAssociatedBody, includeNsn, includeGroupUserType) {
-            /// <summary>Resets input fields related to the Status input field (excluding the Status input itself).</summary>
-            /// <param name="includeRankTitle" type="Boolean">True to reset the Rank and Title inputs, false to skip them.</param>
-            /// <param name="includeSubStatus" type="Boolean">True to reset the SubStatus input, false to skip it.</param>
-            /// <param name="includeOrganisationPosition" type="Boolean">True to reset the Organisation and Position inputs, false to skip them.</param>
-            /// <param name="includeNatoOrganisation" type="Boolean">True to reset the NATO Organisation input, false to skip it.</param>
-            /// <param name="includeAssociatedBody" type="Boolean">True to reset the Associated Body input, false to skip it.</param>
-            /// <param name="includeNsn" type="Boolean">True to reset the NATO / National Communications Network input, false to skip it.</param>
-            /// <param name="includeGroupUserType" type="Boolean">True to reset the Group and User Type inputs, false to skip them.</param>
+        function hideInputs(inputsToHide) {
+            /// <summary>Resets input fields.</summary>
+            /// <param name="inputsToHide" type="Array">Array of jQuery objects containing inputs to reset and hide.</param>
 
-            var inputsToReset = [];
-
-            if (includeRankTitle) {
-                inputsToReset.push(rankInput, titleInput);
-            }
-
-            if (includeSubStatus) {
-                inputsToReset.push(subStatusInput);
-            }
-
-            if (includeOrganisationPosition) {
-                inputsToReset.push(organisationInput, positionInput);
-            }
-
-            if (includeNatoOrganisation) {
-                inputsToReset.push(natoOrganisationInput);
-            }
-
-            if (includeAssociatedBody) {
-                inputsToReset.push(associatedBodyInput);
-            }
-
-            if (includeNsn) {
-                inputsToReset.push(nsnInput);
-            }
-
-            if (includeGroupUserType) {
-                inputsToReset.push(groupInput, userTypeInput);
-            }
-
-            inputsToReset.forEach(function (input) {
+            inputsToHide.forEach(function (input) {
                 changeFormGroupVisibility(input, false);
                 changeInputRequired(input, false);
                 clearInput(input);
