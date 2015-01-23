@@ -281,7 +281,7 @@
     <Compile Include="Migrations\201501131021247_AddSupportStaff.cs" />
     <Compile Include="Migrations\201501131021247_AddSupportStaff.Designer.cs">
       <DependentUpon>201501131021247_AddSupportStaff.cs</DependentUpon>
-    </Compile> 
+    </Compile>
     <Compile Include="Migrations\201501140852453_AddAction.cs" />
     <Compile Include="Migrations\201501140852453_AddAction.Designer.cs">
       <DependentUpon>201501140852453_AddAction.cs</DependentUpon>
@@ -436,8 +436,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\AgendaActionRepository.cs" />
-    <Compile Include="Repositories\ChangeProposalRepository.cs" />
-    <Compile Include="Repositories\CommentSheetRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentRepository.cs" />
@@ -446,11 +444,8 @@
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IChangeProposalRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\ICommentSheetRepository.cs" />
     <Compile Include="Repositories\FileBaseRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IFileBaseRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\ICommunityRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaItemRepository.cs" />
