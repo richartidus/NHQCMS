@@ -191,13 +191,13 @@ namespace Nato.Cms.App.Web.Models
         /// ID of the NATO organisation the user belongs to.
         /// </summary>
         [DisplayName("NATO Organisation")]
-        public int OrganisationId { get; set; }
+        public int? OrganisationId { get; set; }
 
         /// <summary>
         /// ID of the associated body the user is associated with.
         /// </summary>
         [DisplayName("Associated Body")]
-        public int AssociatedBodyId { get; set; }
+        public int? AssociatedBodyId { get; set; }
 
         /// <summary>
         /// List of NATO ranks for the rank dropdown.

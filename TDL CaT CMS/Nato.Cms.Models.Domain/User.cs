@@ -30,6 +30,18 @@ namespace Nato.Cms.Models.Domain
     public class RequiresNsnAttribute : Attribute { }
 
     /// <summary>
+    /// Attribute for Statuses that require a NATO Organisation.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresNatoOrganisationAttribute : Attribute { }
+
+    /// <summary>
+    /// Attribute for NATO Organisations that require a Support Staff group.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
+    public class RequiresSupportStaffAttribute : Attribute { }
+
+    /// <summary>
     /// Represents a user in the system
     /// </summary>
     public class User : DataStoreEntityBase<User, int>
@@ -45,6 +57,7 @@ namespace Nato.Cms.Models.Domain
             [RequiresSubStatus]
             [RequiresNsn]
             Government = 1,
+            [RequiresNatoOrganisation]
             [RequiresSubStatus]
             [RequiresNsn]
             NATO = 2,

@@ -59,9 +59,9 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.AssociatedBodyId)
+                @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff")
                 @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.AssociatedBodyId)
+                @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
             </div>
 
             <div class="form-group">

@@ -226,6 +226,19 @@ namespace Nato.Cms.App.Web.Controllers
                 return false;
             }
 
+            var natoOrganisationRequired = EnumHelper.CheckIfAttributeExistsOnValue<CmsUser.Statuses>(model.Status, typeof(RequiresNatoOrganisationAttribute));
+            if (natoOrganisationRequired && model.OrganisationId == null)
+            {
+                ModelState.AddModelError(string.Empty, "NATO Organisation is required.");
+                return false;
+            }
+
+            if (model.OrganisationId == (int)CmsUser.NatoOrganisations.NHQC3S && model.AssociatedBodyId == null)
+            {
+                ModelState.AddModelError(string.Empty, "Support Staff is required.");
+                return false;
+            }
+
             return true;
         }
 
