@@ -14,7 +14,7 @@
 
             <div class="pull-right">
                 <span id="EditAgendaArea">
-                    <button class="btn btn-warning" disabled><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Agenda</button>
+                    <button class="btn btn-warning"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Agenda</button>
                 </span>
 
                 <span id="AddAgendaArea">
@@ -173,17 +173,25 @@
             datatype: 'json',
             data: postData,
             success: function (data) {
-                console.log(data);
-                $.each(data, function (key, value) {
-                    var option = $('<option />').val(value.Id).text(value.Name).data('order', value.Position).data('useInNextMeetingAgenda', value.Use_Next_Agenda);
-                    $("#dropDownAgenda").append(option);
-                })
-                if (theChosenOne) {
-                    $("#dropDownAgenda").val(theChosenOne);
+                if (data[0] != null) {
+                    var firstrun = false;
+                    $.each(data, function (key, value) {
+                        if (firstrun === false) {
+                            var id = value.Id;
+                            $('#EditAgendaArea .btn').prop("id", id);
+                            firstrun = true;
+                        }
+                        var option = $('<option />').val(value.Id).text(value.Name).data('order', value.Position).data('useInNextMeetingAgenda', value.Use_Next_Agenda);
+                        $("#dropDownAgenda").append(option);
+                    })
+                    if (theChosenOne) {
+                        $("#dropDownAgenda").val(theChosenOne);
+                    }
                 }
                 else {
-                    var defaultOption = $('<option selected="true" style="display:none;">Select Agenda Item...</option>')
+                    var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
                     $("#dropDownAgenda").append(defaultOption);
+                    $("#EditAgendaArea .btn").attr("disabled", "disabled");
                 }
             }
         })
@@ -207,13 +215,7 @@
                     GetListOfAgendas();
                     $("#AgendaItemButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
                     UpdateSectionHeaderDropDown(postData.SectionHeaderId);
-                    setTimeout(function () {
-                        $("#AgendaItemButtonSave")
-                            .removeClass("btn-success")
-                            .addClass("btn-primary")
-                            .removeAttr("disabled")
-                            .html('<i class="glyphicon glyphicon-save"></i> Save');
-                    }, 2750);
+                    $("#AddNewAgendaCloseButton").click();
                 }
                 else {
                     $("#AgendaItemButtonSave").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
