@@ -1,43 +1,55 @@
 @model Nato.Cms.App.Web.Models.NationViewModel
 
 @{
-    ViewBag.Title = "New Nation Setup";
+    ViewBag.Title = "New Nation";
 }
 
 <h2>@ViewBag.Title</h2>
-
 <div class="row-fluid">
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
 
-        <ul>
-            <li>
-                @Html.LabelFor(nation => nation.Name)
-                @Html.TextBoxFor(nation => nation.Name)
-                @Html.ValidationMessageFor(nation => nation.Name)
-            </li>
-            <li>
-                @Html.LabelFor(nation => nation.Abbreviation)
-                @Html.TextBoxFor(nation => nation.Abbreviation)
-                @Html.ValidationMessageFor(nation => nation.Abbreviation)
-            </li>
-            <li>
-                @Html.LabelFor(nation => nation.ShortAbbreviation)
-                @Html.TextBoxFor(nation => nation.ShortAbbreviation)
-                @Html.ValidationMessageFor(nation => nation.ShortAbbreviation)
-            </li>
-            <li>
-                @Html.LabelFor(nation => nation.CommunityId)
-                @Html.DropDownListFor(nation => nation.CommunityId, Model.Communities)
-                @Html.ValidationMessageFor(nation => nation.CommunityId)
-            </li>
-            <li>
-                <input type="submit" value="Create" formaction="new" />
-                <input type="submit" value="Cancel" formaction="index" class="cancel" />
-            </li>
-        </ul>
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "Unable to create Nation.", new { @class = "alert alert-danger" }, "strong")
 
-        @Html.ValidationSummary(true)
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
+                    @Html.ValidationMessageFor(model => model.Name)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Abbreviation)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ShortAbbreviation, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(model => model.ShortAbbreviation, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ShortAbbreviation)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.CommunityId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(nation => nation.CommunityId, Model.Communities, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(nation => nation.CommunityId)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" id="submit" value="Create" class="btn btn-primary" />
+                </div>
+            </div>
+        </div>
     }
 </div>

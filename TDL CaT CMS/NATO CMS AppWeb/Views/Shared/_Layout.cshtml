@@ -1,29 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="~/favicon.ico">
+
+    <title>@ViewBag.Title - NHQC3S CMS</title>
 
     @Styles.Render("~/Content/css")
+    @RenderSection("styles", required: false)
 
+    <!--[if lt IE 9]>
+        @Scripts.Render("~/bundles/ltIE9helpers")
+    <![endif]-->
     @Scripts.Render("~/bundles/modernizr")
     @Scripts.Render("~/bundles/jquery")
-    @RenderSection("styles", required: false)
 </head>
+
 <body>
-    @{Html.RenderAction("NavBar", "NavBar", null);}
+    @{Html.RenderAction("NavBar", "Navigation", null);}
 
-    <div class="container body-content container-fluid">
-        @RenderBody()
-
-        <div class="row-fluid">
-            <hr />
+    <div class="content-wrapper">
+        @if (User.Identity.IsAuthenticated)
+        {
+            Html.RenderAction("SideBar", "Navigation", null);
+        }
+        
+        <div class="page-content">
+            @RenderBody()
         </div>
-        <footer>
-            <p>NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version</p>
-        </footer>
     </div>
+
+    <footer class="footer">
+        <div class="container-fluid">
+            NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version
+        </div>
+    </footer>
 
     @Scripts.Render("~/bundles/bootstrap")
     @Scripts.Render("~/bundles/spcontext")

@@ -41,16 +41,14 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new MeetingModelMap());
             modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
             modelBuilder.Configurations.Add(new DocumentTypeMap());
-            modelBuilder.Configurations.Add(new DocumentFileMap());
+            modelBuilder.Configurations.Add(new DocumentMap());
             modelBuilder.Configurations.Add(new NatoRankTitleMap());
             modelBuilder.Configurations.Add(new UserMap());
             modelBuilder.Configurations.Add(new MovementMap());
             modelBuilder.Configurations.Add(new ChangeProposalMap());
             modelBuilder.Configurations.Add(new MovementHistoryMap());
-            modelBuilder.Configurations.Add(new RevisionHistoryMap());
             modelBuilder.Configurations.Add(new CommentSheetMap());
-            modelBuilder.Configurations.Add(new MultiLinkDocumentsMap());
-            modelBuilder.Configurations.Add(new MultiDocumentsDocumentFileLinkMap());
+            modelBuilder.Configurations.Add(new MultiLinkDocumentMap());
             modelBuilder.Configurations.Add(new AccountMap());
             modelBuilder.Configurations.Add(new NotificationMap());
             modelBuilder.Configurations.Add(new VotingPeriodMap());
@@ -62,6 +60,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new AgendaItemMap());
             modelBuilder.Configurations.Add(new SectionHeaderMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
+            modelBuilder.Configurations.Add(new FileBaseMap());
+            modelBuilder.Configurations.Add(new FileRevisionMap());
             modelBuilder.Configurations.Add(new ActionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
         }

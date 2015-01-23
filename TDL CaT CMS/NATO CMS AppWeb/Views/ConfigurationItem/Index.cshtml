@@ -21,12 +21,8 @@
                 <th>
                     @Html.DisplayNameFor(model => model.CustodianName)
                 </th>
-                <th>
-
-                </th>
-                <th>
-
-                </th>
+                <th class="dt-no-sort"></th>
+                <th class="dt-no-sort"></th>
             </tr>
         </thead>
         <tbody>
@@ -52,10 +48,6 @@
             }
         </tbody>
     </table>
-
-    <div>
-        @Html.ActionLink("Back to Group Management", "Manage", "Group", new { id = ViewBag.GroupId }, null)
-    </div>
 </div>
 
 @section styles{
