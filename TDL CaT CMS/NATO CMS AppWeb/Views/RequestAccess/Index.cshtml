@@ -17,18 +17,6 @@
         <div class="col-md-4">
             <h4>Personal</h4>
             <div class="form-group">
-                @Html.LabelFor(model => model.GroupId)
-                @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.GroupId)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.UserType)
-                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.UserType)
-            </div>
-
-            <div class="form-group">
                 @Html.LabelFor(model => model.Status)
                 @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Status)
@@ -52,18 +40,6 @@
                 @Html.ValidationMessageFor(model => model.TitleId)
             </div>
 
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.OrganisationId)
-                @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.OrganisationId)
-            </div>
-
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff")
-                @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
-            </div>
-
             <div class="form-group">
                 @Html.LabelFor(model => model.LastName)
                 @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
@@ -82,16 +58,40 @@
                 @Html.ValidationMessageFor(model => model.NationId)
             </div>
 
-            <div class="form-group">
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.OrganisationId)
+                @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.OrganisationId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff")
+                @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
+            </div>
+
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
                 @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Organisation)
             </div>
 
-            <div class="form-group">
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.Position)
                 @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Position)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.GroupId)
+                @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.GroupId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.UserType)
+                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.UserType)
             </div>
         </div>
 
@@ -196,7 +196,7 @@
     @(Html.GetEnums<CmsUser.SubStatuses>())
     @(Html.GetEnums<CmsUser.NatoOrganisations>())
 
-    <script>
+    <script type="text/javascript">
         /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
         var statusInput;
 
@@ -218,6 +218,18 @@
         /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
         var nsnInput;
 
+        /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
+        var organisationInput;
+
+        /// <field name="positionInput" type="Object">jQuery object of the Position / Job Title input element.</field>
+        var positionInput;
+
+        /// <field name="groupInput" type="Object">jQuery object of the Group input element.</field>
+        var groupInput;
+
+        /// <field name="userTypeInput" type="Object">jQuery object of the User Type input element.</field>
+        var userTypeInput;
+
         $(document).ready(function () {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
@@ -236,6 +248,10 @@
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
             nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
+            organisationInput = $("#@Html.IdFor(model => model.Organisation)");
+            positionInput = $("#@Html.IdFor(model => model.Position)");
+            groupInput = $("#@Html.IdFor(model => model.GroupId)");
+            userTypeInput = $("#@Html.IdFor(model => model.UserType)");
         }
 
         function showInputsWithValues() {
@@ -247,7 +263,11 @@
                 titleInput,
                 natoOrganisationInput,
                 associatedBodyInput,
-                nsnInput
+                nsnInput,
+                organisationInput,
+                positionInput,
+                groupInput,
+                userTypeInput
             ];
 
             inputsToCheck.forEach(function (input) {
@@ -268,26 +288,42 @@
         function onStatusChange() {
             /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(true, true, true, true, true);
-
             var selectedStatus = getValueAsInt(statusInput);
             
+            var hideOrganisationPositon = false;
+            if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
+                hideOrganisationPositon = true;
+            }
+            resetStatusRelatedInputs(true, true, hideOrganisationPositon, true, true, true, true);
+            
             switch (selectedStatus) {
+                case Enum.Statuses.Military:
+                    showAndRequireInput(rankInput);
+                    showAndRequireInput(organisationInput);
+                    showAndRequireInput(positionInput);
+                    showAndRequireInput(groupInput);
+                    showAndRequireInput(userTypeInput);
+                    showAndRequireInput(nsnInput);
+                    break;
                 case Enum.Statuses.Government:
                     showAndRequireInput(subStatusInput);
                     showAndRequireInput(nsnInput);
+                    showAndRequireInput(organisationInput);
+                    showAndRequireInput(groupInput);
+                    showAndRequireInput(userTypeInput);
+                    showAndRequireInput(positionInput);
                     break;
                 case Enum.Statuses.NATO:
                     showAndRequireInput(subStatusInput);
                     showAndRequireInput(natoOrganisationInput);
                     showAndRequireInput(nsnInput);
                     break;
-                case Enum.Statuses.Military:
-                    showAndRequireInput(rankInput);
-                    showAndRequireInput(nsnInput);
-                    break;
                 case Enum.Statuses.Industry:
                     showAndRequireInput(titleInput);
+                    showAndRequireInput(groupInput);
+                    showAndRequireInput(userTypeInput);
+                    showAndRequireInput(organisationInput);
+                    showAndRequireInput(positionInput);
                     break;
             }
         }
@@ -295,7 +331,7 @@
         function onSubStatusChange() {
             /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(true, false, false, false, false);
+            resetStatusRelatedInputs(true, false, false, false, false, false, false);
 
             var selectedSubStatus = getValueAsInt(subStatusInput);
 
@@ -312,13 +348,21 @@
         function onNatoOrganisationChange() {
             /// <summary>Event handler for when the NATO Organisation field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(false, false, false, true, false);
-
             var selectedOrganisation = getValueAsInt(natoOrganisationInput);
+            var resetGroupUserType = false;
+            var resetAssociatedBody = false;
 
             if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
+                resetGroupUserType = true;
                 showAndRequireInput(associatedBodyInput);
             }
+            else {
+                resetAssociatedBody = true;
+                showAndRequireInput(groupInput);
+                showAndRequireInput(userTypeInput);
+            }
+
+            resetStatusRelatedInputs(false, false, false, false, resetAssociatedBody, false, resetGroupUserType);
         }
 
         function showAndRequireInput(input) {
@@ -329,13 +373,15 @@
             changeInputRequired(input, true);
         }
 
-        function resetStatusRelatedInputs(includeRankTitle, includeSubStatus, includeNatoOrganisation, includeAssociatedBody, includeNsn) {
+        function resetStatusRelatedInputs(includeRankTitle, includeSubStatus, includeOrganisationPosition, includeNatoOrganisation, includeAssociatedBody, includeNsn, includeGroupUserType) {
             /// <summary>Resets input fields related to the Status input field (excluding the Status input itself).</summary>
-            /// <param name="includeRankTitle" type="Boolean">True to also reset the Rank and Title inputs, false to skip them.</param>
-            /// <param name="includeSubStatus" type="Boolean">True to also reset the SubStatus input, false to skip it.</param>
-            /// <param name="includeNatoOrganisation" type="Boolean">True to also reset the NATO Organisation input, false to skip it.</param>
-            /// <param name="includeAssociatedBody" type="Boolean">True to also reset the Associated Body input, false to skip it.</param>
-            /// <param name="includeNsn" type="Boolean">True to also reset the NATO / National Communications Network input, false to skip it.</param>
+            /// <param name="includeRankTitle" type="Boolean">True to reset the Rank and Title inputs, false to skip them.</param>
+            /// <param name="includeSubStatus" type="Boolean">True to reset the SubStatus input, false to skip it.</param>
+            /// <param name="includeOrganisationPosition" type="Boolean">True to reset the Organisation and Position inputs, false to skip them.</param>
+            /// <param name="includeNatoOrganisation" type="Boolean">True to reset the NATO Organisation input, false to skip it.</param>
+            /// <param name="includeAssociatedBody" type="Boolean">True to reset the Associated Body input, false to skip it.</param>
+            /// <param name="includeNsn" type="Boolean">True to reset the NATO / National Communications Network input, false to skip it.</param>
+            /// <param name="includeGroupUserType" type="Boolean">True to reset the Group and User Type inputs, false to skip them.</param>
 
             var inputsToReset = [];
 
@@ -344,7 +390,11 @@
             }
 
             if (includeSubStatus) {
-                inputsToReset.unshift(subStatusInput);
+                inputsToReset.push(subStatusInput);
+            }
+
+            if (includeOrganisationPosition) {
+                inputsToReset.push(organisationInput, positionInput);
             }
 
             if (includeNatoOrganisation) {
@@ -357,6 +407,10 @@
 
             if (includeNsn) {
                 inputsToReset.push(nsnInput);
+            }
+
+            if (includeGroupUserType) {
+                inputsToReset.push(groupInput, userTypeInput);
             }
 
             inputsToReset.forEach(function (input) {
