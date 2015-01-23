@@ -4,25 +4,21 @@
     ViewBag.Title = "Update NATO Body";
 }
 
-
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-
-
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            <hr />
-            @Html.ValidationSummary(true)
+            @Html.ValidationSummary(true, "Unable to update NATO Body.", new { @class = "alert alert-danger" }, "strong")
             @Html.HiddenFor(model => model.Id)
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.EditorFor(model => model.Name)
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
                     @Html.ValidationMessageFor(model => model.Name)
                 </div>
             </div>
@@ -30,14 +26,14 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.EditorFor(model => model.Abbreviation)
+                    @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.Abbreviation)
                 </div>
             </div>
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Save" class="btn btn-default" />
+                    <input type="submit" value="Update" class="btn btn-primary" />
                 </div>
             </div>
         </div>

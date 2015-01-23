@@ -12,6 +12,7 @@ using Nato.Cms.Data.Repositories;
 using Nato.Cms.Models.Domain;
 using System.Net;
 using System.Runtime.CompilerServices;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Tests
 {

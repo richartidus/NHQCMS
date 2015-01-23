@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
 
         public static void LogOut()
         {
-            string text = Driver.FindElement(By.Id("logOutMenu")).Text;
+            string text = Driver.FindElement(By.ClassName("username-toggle")).Text;
             Click(text);
             Click("Log Out");
         }

@@ -180,7 +180,7 @@
             var postData = { docNumber: $('#docNumber').text() }
             $('#waitingModalTrigger').click();
             $.ajax({
-                url: '@Url.Action("CreateDocumentFile", "DocumentGeneration")',
+                url: '@Url.Action("CreateDocument", "DocumentGeneration")',
                 type: "POST",
                 datatype: 'json',
                 data: postData,

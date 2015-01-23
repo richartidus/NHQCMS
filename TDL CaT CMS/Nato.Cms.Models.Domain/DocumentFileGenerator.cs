@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Xml.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using OpenXmlPowerTools;
-using System.Xml.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docType"></param>
         /// <param name="location"></param>
         /// <returns></returns>
-        public static bool CreateNewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
+        public static bool CreateNewDocument(FileRevision docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
         {
             byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
 
@@ -80,10 +80,10 @@ namespace Nato.Cms.Models.Domain
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
-                File.WriteAllBytes(string.Format("{0}/{1}", location, docFile.Name), stream.ToArray());
+                File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.Name,docType.FileType.FileExtension), stream.ToArray());
             }
 
-            return File.Exists(string.Format("{0}/{1}", location, docFile.Name));
+            return File.Exists(string.Format("{0}/{1}{2}", location, docFile.Name, docType.FileType.FileExtension));
         }
 
         /// <summary>
@@ -92,10 +92,10 @@ namespace Nato.Cms.Models.Domain
         /// <param name="location"></param>
         /// <param name="docFile"></param>
         /// <returns></returns>
-        public static bool ConvertToPdf(string location, DocumentFile docFile)
+        public static bool ConvertToPdf(string location, FileRevision docFile)
         {
-            string path = string.Format("{0}/{1}", location, docFile.Name);
-            string pdfName = string.Format("{0}/{1}", location, docFile.Name.Replace(docFile.DocType.FileType.FileExtension, ".pdf"));
+            string path = string.Format("{0}/{1}{2}", location, docFile.Name,docFile.FileType.FileExtension);
+            string pdfName = string.Format("{0}/{1}{2}", location, docFile.Name, ".pdf");
             byte[] byteArray = File.ReadAllBytes(path);
             using (MemoryStream memoryStream = new MemoryStream())
             {
@@ -121,7 +121,7 @@ namespace Nato.Cms.Models.Domain
             }
 
             NReco.PdfGenerator.HtmlToPdfConverter converter = new NReco.PdfGenerator.HtmlToPdfConverter();
-            byteArray= converter.GeneratePdfFromFile(pdfName.Replace("pdf", "html"), null);
+            byteArray = converter.GeneratePdfFromFile(pdfName.Replace("pdf", "html"), null);
             File.WriteAllBytes(pdfName, byteArray);
             return File.Exists(pdfName);
         }
