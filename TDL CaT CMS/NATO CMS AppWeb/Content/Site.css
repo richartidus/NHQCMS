@@ -55,6 +55,10 @@ textarea {
 .request-access-form .alert {
     font-weight: bold;
 }
+
+.request-access-form label[for=NsnDsnOptOut] {
+    font-weight: normal;
+}
 /* /// End request access styles /// */
 
 /* /// Notification styles /// */
