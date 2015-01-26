@@ -113,8 +113,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var requestAccountViewModel = new RequestAccountViewModel
             {
-                GroupId = accessViewModel.GroupId,
-                UserType = accessViewModel.UserType
+                GroupId = (int)accessViewModel.GroupId,
+                UserType = (Account.Roles)accessViewModel.UserType
             };
 
             return requestAccountViewModel;
@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
             var isValid = false;
 
             if (ModelState.IsValid
-                && CheckUserType(model.UserType)
+                && CheckUserType((Account.Roles)model.UserType)
                 && ValidateStatusFields(model)
                 && CheckAddressFields(model))
             {

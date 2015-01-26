@@ -65,7 +65,7 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff")
+                @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff Group")
                 @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
             </div>
@@ -344,6 +344,7 @@
             if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
                 inputsToHide = [groupInput, userTypeInput];
                 showAndRequireInput(associatedBodyInput);
+                showAndRequireInput(positionInput);
             }
             else {
                 inputsToHide = [associatedBodyInput];

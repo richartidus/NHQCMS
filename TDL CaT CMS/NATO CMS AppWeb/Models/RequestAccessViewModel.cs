@@ -13,16 +13,14 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The ID of the group the user is requesting an account in.
         /// </summary>
-        [Required]
         [DisplayName("Group")]
-        public int GroupId { get; set; }
+        public int? GroupId { get; set; }
 
         /// <summary>
         /// The role the user has requested in the group.
         /// </summary>
-        [Required]
         [DisplayName("User Type")]
-        public Account.Roles UserType { get; set; }
+        public Account.Roles? UserType { get; set; }
 
 
         /// <summary>

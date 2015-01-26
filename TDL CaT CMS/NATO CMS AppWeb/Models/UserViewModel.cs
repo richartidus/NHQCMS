@@ -84,7 +84,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The organisation / company the user belongs to.
         /// </summary>
-        [Required]
         [MaxLength(User.NAME_MAX_LENGTH)]
         [DisplayName("Organisation / Company")]
         public string Organisation { get; set; }
