@@ -270,7 +270,7 @@
                 userTypeInput
             ];
 
-            inputsToCheck.forEach(function (input) {
+            jQuery.each(inputsToCheck, function (index, input) {
                 if (input.val() != "") {
                     showAndRequireInput(input);
                 }
@@ -312,9 +312,9 @@
                     break;
             }
 
-            inputsToShow.forEach(function (input) {
+            jQuery.each(inputsToShow, function (index, input) {
                 showAndRequireInput(input);
-            })
+            });
         }
 
         function onSubStatusChange() {
@@ -367,7 +367,7 @@
             /// <summary>Resets input fields.</summary>
             /// <param name="inputsToHide" type="Array">Array of jQuery objects containing inputs to reset and hide.</param>
 
-            inputsToHide.forEach(function (input) {
+            jQuery.each(inputsToHide, function (index, input) {
                 changeFormGroupVisibility(input, false);
                 changeInputRequired(input, false);
                 clearInput(input);
