@@ -308,25 +308,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="AgendaItemId">Used when looking up all Actions that belong to an Agenda.</param>
         /// <returns>Partial view for either no pre-existing data or a partial view containing the Actions.</returns>
         [HttpPost]
-        public ActionResult DisplayAgendaActionItems(int AgendaItemId)
+        public ActionResult DisplayAgendaActionItems(int? AgendaItemId)
         {
             var returnable = default(ActionResult);
             var viewModel = new List<AgendaActionViewModel>();
-            var allItems = _repositoryFacade.AgendaActionRepository.Get();
-            var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
+            if (AgendaItemId != null)
+            {
+                var allItems = _repositoryFacade.AgendaActionRepository.Get();
+                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, (int)AgendaItemId);
 
                 foreach (var item in query)
                 {
                     viewModel.Add(
                     new AgendaActionViewModel
                     {
-                        Agenda_Item_Id = AgendaItemId,
+                        Agenda_Item_Id = (int)AgendaItemId,
                         Description = item.Description,
                         Id = item.Id,
                         Order = item.Order
                     });
                 }
-            if (viewModel.Count > 0) 
+            }
+            if (viewModel.Count > 0)
             {
                 viewModel = viewModel.OrderBy(m => m.Order).ToList();
                 returnable = PartialView("_Actions", viewModel);

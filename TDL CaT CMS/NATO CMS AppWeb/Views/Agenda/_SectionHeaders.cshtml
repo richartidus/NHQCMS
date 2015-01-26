@@ -326,20 +326,12 @@
                 url: "@Url.Action("SaveSectionHeader", "Agenda")",
                 data: query,
                 success: function (data) {
-
-                    $('#AgendaItems').show();   // This is found in the other partial view.
-                    RenderAction($('select[name="Agenda_Items"]').val());
-
-                    $("#SectionHeaderButtonSave").attr("disabled", false);
                     if (data.Success === true) {
-                        $("#SectionHeaderButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
-
+                        $("#EditSectionHeaderArea").attr("disabled", false);
                         UpdateSectionHeaderDropDown();
-                        $("#Add_sectionTitle").empty();
-                        $("#Add_positionInAgenda").empty();
-                        $("#Add_useAgendaItemNextMeeting").prop('checked', false);
+                        $('#AgendaItems').show();   // This is found in the other partial view.
+                        RenderAction($('select[name="Agenda_Items"]').val());
                         $('#AddNewSectionHeaderCloseButton').click();
-
                     }
                     else {
                         $("#SectionHeaderButtonSave").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
@@ -393,15 +385,7 @@
                         $("#sectionTitleErrorMessage").empty();
 
                         if (data.Success === true) {
-                            $("#UpdateSectionHeader").removeClass("btn-info")
-                            $("#UpdateSectionHeader").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Updated!');
-                            setTimeout(function () {
-                                $("#UpdateSectionHeader")
-                                .removeClass("btn-success")
-                                .addClass("btn-info")
-                                .removeAttr("disabled")
-                                .html('<span class="glyphicon glyphicon-ok"></span> Update');
-                            }, 2750);
+                            $("#EditSectionHeaderCloseButton").trigger("click");
                         }
                         else{
                             $("#UpdateSectionHeader").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
@@ -478,19 +462,20 @@
 
 
         function RenderAction(id) {
-            var query = {
-                AgendaItemId: id
-            }
-            console.log(query);
-            $.ajax({
-                type: "POST",
-                url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
-                data: query,
-            success: function (data) {
-                $("#ActionView").empty();
-                $("#ActionView").html(data);
-            }
-        })
+                var query = {
+                    AgendaItemId: id
+                }
+                console.log(query);
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
+                    data: query,
+                success: function (data) {
+                    console.log("Getting this far?");
+                    $("#ActionView").empty();
+                    $("#ActionView").html(data);
+                }
+            })
         };
 
     </script>
