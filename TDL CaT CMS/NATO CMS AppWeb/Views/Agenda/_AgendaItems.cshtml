@@ -1,6 +1,6 @@
 <div id="AgendaItems" style="display:none;">
 
-    <div class="panel panel-success">
+    <div class="panel">
         <div class="panel-heading">
             <h3 class="panel-title">Agenda Items</h3>
         </div>
@@ -188,6 +188,8 @@
                         }
                         var option = $('<option />').val(value.Id).text(value.Name).data('order', value.Position).data('useInNextMeetingAgenda', value.Use_Next_Agenda);
                         $("#dropDownAgenda").append(option);
+                        $("#AgendaItems .panel").removeClass("panel-warning");
+                        $("#AgendaItems .panel").addClass("panel-success");
                     })
                     if (theChosenOne) {
                         $("#dropDownAgenda").val(theChosenOne);
@@ -197,7 +199,8 @@
                     var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
                     $("#dropDownAgenda").append(defaultOption);
                     $("#EditAgendaArea .btn").attr("disabled", "disabled");
-
+                    $("#AgendaItems .panel").removeClass("panel-success");
+                    $("#AgendaItems .panel").addClass("panel-warning");
                 }
                 RenderAction($('select[name="Agenda_Items"]').val());
             }

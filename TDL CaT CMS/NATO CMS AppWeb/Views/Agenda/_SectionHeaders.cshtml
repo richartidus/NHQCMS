@@ -4,57 +4,57 @@
 
 
 <!--This region contains the code for the add a section panel.-->
-<div class="panel panel-default">
+<div id="sectionHeaderContainer">
+    <div class="panel">
+        <div class="modal fade" id="confirm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
 
-    <div class="modal fade" id="confirm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title" id="myModalLabel">Confirm Removal</h4>
+                    </div>
 
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                    <h4 class="modal-title" id="myModalLabel">Confirm Removal</h4>
-                </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to remove this item?<span class="item-to-remove"></span></p>
+                    </div>
 
-                <div class="modal-body">
-                    <p>Are you sure you want to remove this item?<span class="item-to-remove"></span></p>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                    <button id="delete" class="btn btn-danger danger">Remove</button>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <button id="delete" class="btn btn-danger danger">Remove</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
 
-    <div class="panel-heading">
-        <h3 class="panel-title">Section Header</h3>
-    </div>
-    <div class="panel-body">
-        
-        <!--Header dropdown -->
-
-        <div id="headerDropdown" class="pull-left">
-            <select id="dropDownHeader" class="form-control " name="Section_Header_Items">
-                <!--Populated via the GetListOfSectionHeaders() JS method.-->
-            </select>
+        <div class="panel-heading">
+            <h3 class="panel-title">Section Header</h3>
         </div>
+        <div class="panel-body">
 
-        <div class="pull-right">
-            <span id="EditSectionHeaderArea">
-                <button class="btn btn-warning" disabled><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Section</button>
-                <!--
-                This section is populated when the Section Header Items dropdown is changed.
-                A JavaScript Template is used to update the ID of the button which, when clicked
-                will be used as the reference to which Header Item requires updating.
-                -->
-            </span>
+            <!--Header dropdown -->
 
-            <span id="AddSectionHeaderArea">
-                <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add New Section Header</button>
-            </span>
-        </div>
+            <div id="headerDropdown" class="pull-left">
+                <select id="dropDownHeader" class="form-control " name="Section_Header_Items">
+                    <!--Populated via the GetListOfSectionHeaders() JS method.-->
+                </select>
+            </div>
+
+            <div class="pull-right">
+                <span id="EditSectionHeaderArea">
+                    <button class="btn btn-warning" disabled><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Section</button>
+                    <!--
+                    This section is populated when the Section Header Items dropdown is changed.
+                    A JavaScript Template is used to update the ID of the button which, when clicked
+                    will be used as the reference to which Header Item requires updating.
+                    -->
+                </span>
+
+                <span id="AddSectionHeaderArea">
+                    <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add New Section Header</button>
+                </span>
+            </div>
 
         </div>
 
@@ -68,6 +68,7 @@
         </ul>
 
     </div>
+</div>
 
     <!--Edit Section button template-->
     <script id="EditSectionHeaderButton" type="application/html-template">
@@ -207,6 +208,7 @@
                 $('#confirm').modal({ backdrop: 'static', keyboard: false })
                     .one('click', '#delete', function () {
                         $(".close").click();
+                        $("#Actions").hide();
                         DeleteSectionHeader();
                     });
             });
@@ -292,9 +294,13 @@
                         $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a  
                         $('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
                         GetListOfAgendas();
+                        $("#sectionHeaderContainer .panel").removeClass("panel-warning");
+                        $("#sectionHeaderContainer .panel").addClass("panel-success");
                     }
                     else{
                         var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Section Headers</option>')
+                        $("#sectionHeaderContainer .panel").removeClass("panel-success");
+                        $("#sectionHeaderContainer .panel").addClass("panel-warning");
                         $("#dropDownHeader").append(defaultOption);
                         $("#AgendaItems").hide();
                         $("#EditSectionHeaderArea .btn").attr("disabled", "disabled");
@@ -326,6 +332,8 @@
                 url: "@Url.Action("SaveSectionHeader", "Agenda")",
                 data: query,
                 success: function (data) {
+
+
                     if (data.Success === true) {
                         $("#EditSectionHeaderArea").attr("disabled", false);
                         UpdateSectionHeaderDropDown();
