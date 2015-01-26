@@ -292,7 +292,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
         private RequestAccessViewModel GetModelWithPopulatedSelectLists(RequestAccessViewModel model)
         {
-            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
+            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().Where(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager)).OrderBy(group => group.Name), "Id", "Name");
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
 
             model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
