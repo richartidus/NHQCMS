@@ -48,7 +48,6 @@
     });
 
     function SaveNewAction() {
-        console.log("this far");
         var postData = {
             Agenda_Item_Id: $('select[name="Agenda_Items"]').val(),
             Order: $('#Order').val(),
@@ -60,15 +59,7 @@
             url: "@Url.Action("SaveAction", "Agenda")",
             data: postData,
         success: function (data) {
-            console.log("success");
-            $('#saveNewAction').removeClass('btn-primary');
-            $('#saveNewAction').addClass('btn-success').html("Success");
-            setTimeout(function () {
-                $('#saveNewAction')
-                .removeClass('btn-success')
-                .addClass('btn-primary').html("Save");
-                RenderAction($('select[name="Agenda_Items"]').val());
-            }, 1000)
+            RenderAction($('select[name="Agenda_Items"]').val());
         }
     })
     };
