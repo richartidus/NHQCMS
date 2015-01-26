@@ -179,6 +179,7 @@
             data: postData,
             success: function (data) {
                 if (data[0] != null) {
+
                     var firstrun = false;
                     $.each(data, function (key, value) {
                         if (firstrun === false) {
@@ -188,12 +189,14 @@
                         }
                         var option = $('<option />').val(value.Id).text(value.Name).data('order', value.Position).data('useInNextMeetingAgenda', value.Use_Next_Agenda);
                         $("#dropDownAgenda").append(option);
-                        $("#AgendaItems .panel").removeClass("panel-warning");
-                        $("#AgendaItems .panel").addClass("panel-success");
                     })
+                    $("#AgendaItems .panel").removeClass("panel-warning");
+                    $("#AgendaItems .panel").addClass("panel-success");
+                    $('#ActionView').show();
                     if (theChosenOne) {
                         $("#dropDownAgenda").val(theChosenOne);
                     }
+                    $("#EditAgendaArea .btn").removeAttr("disabled");
                 }
                 else {
                     var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
@@ -201,6 +204,7 @@
                     $("#EditAgendaArea .btn").attr("disabled", "disabled");
                     $("#AgendaItems .panel").removeClass("panel-success");
                     $("#AgendaItems .panel").addClass("panel-warning");
+                    $('#ActionView').hide();
                 }
                 RenderAction($('select[name="Agenda_Items"]').val());
             }
