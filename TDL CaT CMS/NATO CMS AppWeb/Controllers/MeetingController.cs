@@ -142,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
             {
-                Host = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.HostId),
+                Host = _repositoryFacade.ParticipatingEntityRepository.Get(model.HostId),
                 Location = model.Location
             };
             return newMeeting;
@@ -228,7 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a select list of available nations
+        /// Creates a select list of available hosts
         /// </summary>
         /// <returns>Select list</returns>
         private SelectList BuildAvailableHostsSelectList()
