@@ -98,7 +98,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Maximum length for fields that store NSN/DSN numbers.
         /// </summary>
-        public const int NSN_MAX_LENGTH = 8;
+        public const int NSN_MAX_LENGTH = 20;
 
         /// <summary>
         /// Maximum length for fields that store address information.
