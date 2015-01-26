@@ -219,6 +219,9 @@
         /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
         var nsnInput;
 
+        /// <field name="nsnOptOutInput" type="Object">jQuery object of the NSN/DSN opt-out check-box element.</field>
+        var nsnOptOutInput;
+
         /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
         var organisationInput;
 
@@ -249,6 +252,7 @@
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
             nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
+            nsnOptOutInput = $("#@Html.IdFor(model => model.NsnDsnOptOut)");
             organisationInput = $("#@Html.IdFor(model => model.Organisation)");
             positionInput = $("#@Html.IdFor(model => model.Position)");
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
@@ -284,6 +288,7 @@
             statusInput.change(onStatusChange);
             subStatusInput.change(onSubStatusChange);
             natoOrganisationInput.change(onNatoOrganisationChange);
+            nsnOptOutInput.change(onNsnDsnOptOutChange);
         }
 
         function onStatusChange() {
@@ -354,6 +359,12 @@
             }
 
             hideInputs(inputsToHide);
+        }
+
+        function onNsnDsnOptOutChange() {
+            /// <summary>Event handler for when the NATO Communications Network opt out check-box is changed.</summary>
+
+            nsnInput.prop('disabled', nsnOptOutInput.is(":checked"));
         }
 
         function showAndRequireInput(input) {
