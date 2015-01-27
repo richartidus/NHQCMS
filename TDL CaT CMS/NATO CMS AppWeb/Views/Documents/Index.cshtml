@@ -5,7 +5,7 @@
     ViewBag.Title = string.Format("Documents for {0}", Model.First().Group);
 }
 
-<h3>@ViewBag.Title</h3>
+<h2>@ViewBag.Title</h2>
 <div class="row-fluid" id="filters">
     @{
         Html.RenderPartial("_SelectionDropDownsPartial", new MultiLinkDocumentsViewModel());

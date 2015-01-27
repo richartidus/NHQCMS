@@ -2,10 +2,10 @@
 @model Nato.Cms.App.Web.Models.VotingIndexViewModel
 
 @{
-    ViewBag.Title = string.Format("Voting Management Index for {0}", Model.GroupName);
+    ViewBag.Title = string.Format("Voting Information for {0}", Model.GroupName);
 }
 
-<h3>@ViewBag.Title</h3>
+<h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
     <ul class="list-unstyled">
@@ -19,6 +19,5 @@
         {
             <li>@Html.ActionLink("Active Voting Period Details", "ActiveVotingPeriodIndex", new {groupId = Model.GroupId}, null)</li>
         }
-        <li>@Html.ActionLink("Voting Period Results","VotingResults",new {groupId=Model.GroupId})</li>
     </ul>
 </div>

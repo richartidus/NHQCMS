@@ -33,15 +33,12 @@ namespace Nato.Cms.App.Web.Helpers
                 User = user.CmsUser,
                 Message = message,
                 Action = action,
-                Controller = controller
+                Controller = controller,
+                Category = category
             };
 
             repository.Save(notification);
-
-            if (category == Notification.Categories.Action)
-            {
-                SendNotificationEmail(notification);
-            }
+            SendNotificationEmail(notification);
         }
 
         /// <summary>

@@ -9,16 +9,16 @@
 
     <table class="table">
         <tr>
-            <th>@Html.DisplayNameFor(m => m.First().documents.First().Document.Name)</th>
-            <th>@Html.DisplayNameFor(m=>m.First().documents.First().Document.RevisionNumber)</th>
-            <th>@Html.DisplayNameFor(m => m.First().documents.First().VotingStarted)</th>
-            <th>@Html.DisplayNameFor(m => m.First().documents.First().VotingEnded)</th>
+            <th>@Html.DisplayNameFor(m => m.documents.First().Revision.Name)</th>
+            <th>@Html.DisplayNameFor(m=>m.documents.First().Revision.RevisionNumber)</th>
+            <th>@Html.DisplayNameFor(m => m.documents.First().VotingStarted)</th>
+            <th>@Html.DisplayNameFor(m => m.documents.First().VotingEnded)</th>
         </tr>
         @foreach (var docLink in model.documents)
         {
             <tr>
-                <td>@Html.ActionLink(docLink.Document.Name, "Document", "Documents", new {docId = docLink.DocumentId },null)</td>
-                <td>@Html.DisplayFor(m=>docLink.Document.RevisionNumber)</td>
+                <td>@Html.ActionLink(docLink.Revision.Name, "Document", "Documents", new {docId = docLink.RevisionId },null)</td>
+                <td>@Html.DisplayFor(m=>docLink.Revision.RevisionNumber)</td>
                 <td>@Html.DisplayFor(m => docLink.VotingStarted)</td>
                 <td>@Html.DisplayFor(m=>docLink.VotingEnded)</td>
             </tr>

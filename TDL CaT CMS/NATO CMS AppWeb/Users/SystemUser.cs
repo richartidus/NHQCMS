@@ -923,7 +923,8 @@ namespace Nato.Cms.App.Web.Users
         {
             var roleInGroup = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
-                && account.Status == Account.AccountStatus.Activated).Select(account => account.Role).FirstOrDefault();
+                && account.Status == Account.AccountStatus.Activated
+                && Equals(account.Group, group)).Select(account => account.Role).First();
 
             return roleInGroup;
         }
@@ -1035,7 +1036,7 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>SystemUser for the currently logged in user.</returns>
         public static SystemUser GetCurrentUser(IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
         {
-            var currentMembershipUser = GetCurrentMembershipUser(membershipService);
+                var currentMembershipUser = GetCurrentMembershipUser(membershipService);
             var currentProfile = GetProfileForMembershipUser(profileService, currentMembershipUser);
             var currentCmsUser = GetCmsUserByMembershipUser(userRepository, currentMembershipUser);
             
