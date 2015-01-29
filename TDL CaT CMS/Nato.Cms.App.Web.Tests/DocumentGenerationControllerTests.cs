@@ -42,10 +42,12 @@ namespace Nato.Cms.App.Web.Tests
                 Meeting = new Meeting(1,DateTime.UtcNow, DateTime.UtcNow.AddDays(5),group),
                 Group = group,
                 DocRelevancy = "SD",
-                DocType = new DocumentType(new List<string>{""}, "test","test","TR",1,1,1),
+                DocType = new DocumentType(new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" },
+                    "test", "test", "TR", 1, 1, 1),
                 Releasability = new Releasability("test",1),
                 Title = "Test",
-                DocNumber = "TEST-SD-12-ABC-GBR-M11-R0"
+                DocNumber = "TEST-SD-12-ABC-GBR-M11-R0",
+                Dnco = new List<string> { "Group", "-", "Relevancy", "-", "Number", "ConfigurationItem", "-", "Nation", "-", "Meeting", "-", "Revision" }
             };
 
             _repositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
@@ -90,6 +92,18 @@ namespace Nato.Cms.App.Web.Tests
         public void TestValidationFailsMissingTitle()
         {
             _model.Title = null;
+
+            CompleteController();
+
+            bool result = _controller.ValidateDocumentAttributes();
+
+            Assert.IsFalse(result);
+        }
+
+        [TestMethod]
+        public void TestValidationFailsMissingConfigItem()
+        {
+            _model.Item = null;
 
             CompleteController();
 
