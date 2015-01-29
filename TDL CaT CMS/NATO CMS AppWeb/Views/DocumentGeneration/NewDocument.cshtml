@@ -110,17 +110,17 @@
                             <span>@string.Format("R{0}", Model.Document.RevisionNumber)</span>
                                 break;
                             case "Relevancy":
-                                <span class="DocRelevancy">
-                                    @if (Model.DocRelevancy != null)
-                                    {
-                                        @Model.DocRelevancy
-                                    }
-                                    else
-                                    {
-                                        @("Select Document Relevancy")
-                                    }
-                                </span>
-                                <span class="mlNumber"></span>
+                            <span class="DocRelevancy">
+                                @if (Model.DocRelevancy != null)
+                                {
+                                    @Model.DocRelevancy
+                                }
+                                else
+                                {
+                                    @("Select Document Relevancy")
+                                }
+                            </span>
+                            <span class="mlNumber"></span>
                                 break;
                             case "DocType":
                             <span>@Model.DocType.Abbreviation</span>
@@ -135,11 +135,12 @@
                             <span class="Title">@Model.Title</span>
                                 break;
                             case "Number":
-                            <span class="number">@if(Model.ConfigNumber>0){@Model.ConfigNumber}</span>
-                                break;
+                            <span class="number">@if (Model.ConfigNumber > 0)
+                            {@Model.ConfigNumber}</span>
+                            break;
                             case "CPNumber":
                             <span>@Model.DocumentLink.First().Name</span>
-                                break;
+                            break;
                         }
                     }
                 }
@@ -201,31 +202,48 @@
             changed(val, id);
         });
 
-        $('input[type=text].DocNumberInput').keyup(function() {
+        $('input[type=text]').keyup(function() {
             var id = this.id;
             var val = $(this).val();
-            changed(val, id);
+            if ($(this).hasClass('DocNumberInput')) {
+                changed(val, id);
+            } else {
+                update(val, id);
+            }
+            
         });
 
         $('#submit').click(function() {
             var postData = { docNumber: $('#docNumber').text() }
             $('#waitingModalTrigger').click();
+
             $.ajax({
-                url: '@Url.Action("CreateDocument", "DocumentGeneration")',
+                url:'@Url.Action("ValidateDocumentAttributes","DocumentGeneration")',
                 type: "POST",
-                datatype: 'json',
-                data: postData,
-                success: function(returnData) {
-                    if (returnData != null && !$.isEmptyObject(returnData)) {
-                        window.location.href = returnData;
+                success: function(returnValidationData) {
+                    if (returnValidationData === "passed Validation") {
+                        $.ajax({
+                            url: '@Url.Action("CreateDocument", "DocumentGeneration")',
+                            type: "POST",
+                            datatype: 'json',
+                            data: postData,
+                            success: function(returnData) {
+                                if (returnData != null && !$.isEmptyObject(returnData)) {
+                                    window.location.href = returnData;
+                                } else {
+                                    $('#waitingModalTrigger').click();
+                                    alert("the document was not created successfully");
+                                }
+                            },
+                            failure: function() {
+                                $('#waitingModalTrigger').click();
+                                alert("the document was not created successfully");
+                            }
+                        });
                     } else {
                         $('#waitingModalTrigger').click();
-                        alert("the document was not created successfully");
+                        alert(returnValidationData);
                     }
-                },
-                failure: function() {
-                    $('#waitingModalTrigger').click();
-                    alert("the document was not created successfully");
                 }
             });
         });
