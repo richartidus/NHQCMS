@@ -123,5 +123,55 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsFalse(result);
         }
+
+        [TestMethod]
+        public void TestValidationFailsMissingReleasability()
+        {
+            _model.Releasability = null;
+
+            CompleteController();
+
+            bool result = _controller.ValidateDocumentAttributes();
+
+            Assert.IsFalse(result);
+        }
+
+        [TestMethod]
+        public void TestValidationFailsMissingRelevancy()
+        {
+            _model.DocRelevancy = null;
+
+            CompleteController();
+
+            bool result = _controller.ValidateDocumentAttributes();
+
+            Assert.IsFalse(result);
+        }
+
+        [TestMethod]
+        public void TestValidationPassesMissingConfigItemWhenNotRelevant()
+        {
+            _model.Item = null;
+            _model.Dnco.Remove("ConfigurationItem");
+
+            CompleteController();
+
+            bool result = _controller.ValidateDocumentAttributes();
+
+            Assert.IsTrue(result);
+        }
+
+        [TestMethod]
+        public void TestValidationPassesMissingRelevancyWhenNotRelevant()
+        {
+            _model.DocRelevancy = null;
+            _model.Dnco.Remove("Relevancy");
+
+            CompleteController();
+
+            bool result = _controller.ValidateDocumentAttributes();
+
+            Assert.IsTrue(result);
+        }
     }
 }

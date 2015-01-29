@@ -411,6 +411,10 @@ namespace Nato.Cms.App.Web.Controllers
                 return false;
             if (model.Nation == null)
                 return false;
+            if (model.Releasability == null)
+                return false;
+            if (model.Dnco.Contains("Relevancy") && model.DocRelevancy == null)
+                return false;
 
             return true;
         }
