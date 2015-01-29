@@ -64,17 +64,34 @@ namespace Nato.Cms.App.Web.Tests
             _mockContext.Setup(c => c.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(mockCookie);
         }
 
+        private void CompleteController()
+        {
+            _mockContext.Setup(c => c.Session["model"]).Returns(_model);
+
+            _controller = new DocumentGenerationController(_repositoryFacade, _membershipService, _profileService, _logger)
+            {
+                ControllerContext = new ControllerContext(_mockContext.Object, new RouteData(), new Mock<ControllerBase>().Object)
+            };
+        }
+
         [TestMethod]
         public void TestValidationFailsMissingClassification()
         {
             _model.Classification = null;
 
-            _mockContext.Setup(c => c.Session["model"]).Returns(_model);
+            CompleteController();
 
-            _controller= new DocumentGenerationController(_repositoryFacade,_membershipService,_profileService,_logger)
-            {
-                ControllerContext = new ControllerContext(_mockContext.Object,new RouteData(),new Mock<ControllerBase>().Object )
-            };
+            bool result = _controller.ValidateDocumentAttributes();
+
+            Assert.IsFalse(result);
+        }
+
+        [TestMethod]
+        public void TestValidationFailsMissingTitle()
+        {
+            _model.Title = null;
+
+            CompleteController();
 
             bool result = _controller.ValidateDocumentAttributes();
 

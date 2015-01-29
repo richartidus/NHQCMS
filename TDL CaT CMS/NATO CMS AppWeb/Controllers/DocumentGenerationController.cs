@@ -401,7 +401,8 @@ namespace Nato.Cms.App.Web.Controllers
                 return false;
             if (model.Classification == null)
                 return false;
-
+            if (model.Title == null)
+                return false;
 
             return true;
         }
