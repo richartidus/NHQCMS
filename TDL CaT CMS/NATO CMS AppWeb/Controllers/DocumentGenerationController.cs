@@ -23,8 +23,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// private vars for connecting to the repositories
         /// </summary>
         private readonly RepositoryFacade _repositoryFacade;
-        private readonly MembershipService _membershipService;
-        private readonly ProfileService _profileService;
+        private readonly IMembershipService _membershipService;
+        private readonly IProfileService _profileService;
 
         private readonly ILogger m_logger;
 
@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
         /// <param name="logger"></param>
-        public DocumentGenerationController(RepositoryFacade repositoryFacade,MembershipService membershipService,ProfileService profileService, ILogger logger)
+        public DocumentGenerationController(RepositoryFacade repositoryFacade,IMembershipService membershipService,IProfileService profileService, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
             _membershipService = membershipService;
@@ -390,6 +390,20 @@ namespace Nato.Cms.App.Web.Controllers
                 Session.Add("model", model);
 
             return View("NewDocument", model);
+        }
+
+        [HttpPost]
+        public bool ValidateDocumentAttributes()
+        {
+            var model = Session["model"] as DocumentGenerationViewModel;
+
+            if (model==null)
+                return false;
+            if (model.Classification == null)
+                return false;
+
+
+            return true;
         }
 
         /// <summary>
