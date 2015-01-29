@@ -397,26 +397,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        public bool ValidateDocumentAttributes()
+        public string ValidateDocumentAttributes()
         {
+            StringBuilder returnMessage= new StringBuilder();
             var model = Session["model"] as DocumentGenerationViewModel;
 
-            if (model==null)
-                return false;
+            if (model == null)
+                return "Session data expired";
             if (model.Classification == null)
-                return false;
+                returnMessage.AppendLine("Select Classification");
             if (model.Title == null)
-                return false;
+                returnMessage.AppendLine("Enter Title");
             if (model.Dnco.Contains("ConfigurationItem") && model.Item == null)
-                return false;
-            if (model.Nation == null)
-                return false;
+                returnMessage.AppendLine("Select Configuration Item");
             if (model.Releasability == null)
-                return false;
+                returnMessage.AppendLine("Select Releasability");
             if (model.Dnco.Contains("Relevancy") && model.DocRelevancy == null)
-                return false;
+                returnMessage.AppendLine("Select Document Relevancy");
 
-            return true;
+            string finalMessage = returnMessage.ToString();
+            return string.IsNullOrEmpty(finalMessage) ? "passed Validation" : finalMessage;
         }
 
         /// <summary>

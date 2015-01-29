@@ -83,9 +83,9 @@ namespace Nato.Cms.App.Web.Tests
 
             CompleteController();
 
-            bool result = _controller.ValidateDocumentAttributes();
+            string result = _controller.ValidateDocumentAttributes();
 
-            Assert.IsFalse(result);
+            Assert.AreEqual("Select Classification\r\n",result);
         }
 
         [TestMethod]
@@ -95,9 +95,9 @@ namespace Nato.Cms.App.Web.Tests
 
             CompleteController();
 
-            bool result = _controller.ValidateDocumentAttributes();
+            string result = _controller.ValidateDocumentAttributes();
 
-            Assert.IsFalse(result);
+            Assert.AreEqual("Enter Title\r\n", result);
         }
 
         [TestMethod]
@@ -107,21 +107,9 @@ namespace Nato.Cms.App.Web.Tests
 
             CompleteController();
 
-            bool result = _controller.ValidateDocumentAttributes();
+            string result = _controller.ValidateDocumentAttributes();
 
-            Assert.IsFalse(result);
-        }
-
-        [TestMethod]
-        public void TestValidationFailsMissingNation()
-        {
-            _model.Nation = null;
-
-            CompleteController();
-
-            bool result = _controller.ValidateDocumentAttributes();
-
-            Assert.IsFalse(result);
+            Assert.AreEqual("Select Configuration Item\r\n", result);
         }
 
         [TestMethod]
@@ -131,9 +119,9 @@ namespace Nato.Cms.App.Web.Tests
 
             CompleteController();
 
-            bool result = _controller.ValidateDocumentAttributes();
+            string result = _controller.ValidateDocumentAttributes();
 
-            Assert.IsFalse(result);
+            Assert.AreEqual("Select Releasability\r\n", result);
         }
 
         [TestMethod]
@@ -143,9 +131,9 @@ namespace Nato.Cms.App.Web.Tests
 
             CompleteController();
 
-            bool result = _controller.ValidateDocumentAttributes();
+            string result = _controller.ValidateDocumentAttributes();
 
-            Assert.IsFalse(result);
+            Assert.AreEqual("Select Document Relevancy\r\n", result);
         }
 
         [TestMethod]
@@ -156,9 +144,9 @@ namespace Nato.Cms.App.Web.Tests
 
             CompleteController();
 
-            bool result = _controller.ValidateDocumentAttributes();
+            string result = _controller.ValidateDocumentAttributes();
 
-            Assert.IsTrue(result);
+            Assert.AreEqual("passed Validation", result);
         }
 
         [TestMethod]
@@ -169,9 +157,9 @@ namespace Nato.Cms.App.Web.Tests
 
             CompleteController();
 
-            bool result = _controller.ValidateDocumentAttributes();
+            string result = _controller.ValidateDocumentAttributes();
 
-            Assert.IsTrue(result);
+            Assert.AreEqual("passed Validation", result);
         }
     }
 }
