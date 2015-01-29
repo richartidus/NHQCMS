@@ -111,5 +111,17 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsFalse(result);
         }
+
+        [TestMethod]
+        public void TestValidationFailsMissingNation()
+        {
+            _model.Nation = null;
+
+            CompleteController();
+
+            bool result = _controller.ValidateDocumentAttributes();
+
+            Assert.IsFalse(result);
+        }
     }
 }

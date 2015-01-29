@@ -392,6 +392,10 @@ namespace Nato.Cms.App.Web.Controllers
             return View("NewDocument", model);
         }
 
+        /// <summary>
+        /// validate the ViewModel
+        /// </summary>
+        /// <returns></returns>
         [HttpPost]
         public bool ValidateDocumentAttributes()
         {
@@ -404,6 +408,8 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.Title == null)
                 return false;
             if (model.Dnco.Contains("ConfigurationItem") && model.Item == null)
+                return false;
+            if (model.Nation == null)
                 return false;
 
             return true;
