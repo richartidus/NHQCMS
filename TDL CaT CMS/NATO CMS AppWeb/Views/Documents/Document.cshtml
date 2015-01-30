@@ -69,8 +69,10 @@
     <table class="details" style="border:none">
         <tr>
             @{
-                <td><button class="btn btn-primary view">View Document</button><span id="@Model.DocId" class="hidden">@Model.Name</span></td>
-
+                if (Model.FileExists)
+                {
+                    <td><button class="btn btn-primary view">View Document</button><span id="@Model.DocId" class="hidden">@Model.Name</span></td>
+                }
                 if (Model.Available && Model.Status != FileStatus.Accepted && Model.Status != FileStatus.Pending)
                 {
                     <td><button class="btn btn-danger edit">Edit Document</button><span id="@Model.DocId" class="hidden">@Model.Name</span></td>
