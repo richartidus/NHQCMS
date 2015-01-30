@@ -14,11 +14,11 @@
 
             <div class="pull-right">
                 <span id="EditAgendaArea">
-                    <button class="btn btn-warning"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Agenda</button>
+                    <button class="btn btn-default"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit</button>
                 </span>
 
                 <span id="AddAgendaArea">
-                    <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add New Agenda</button>
+                    <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
                 </span>
             </div>
 
@@ -70,14 +70,14 @@
         </div>
     </form>
     <button class="btn btn-info" id="UpdateAgendaItem"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-    <button class="btn btn-danger" id="DeleteAgendaItem"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
+    <button class="btn btn-danger" id="DeleteAgendaItem"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
     <br />
     <br />
 </script>
 
 <!--Edit Section button template-->
 <script id="EditAgendaItemButton" type="application/html-template">
-    <button class="btn btn-warning" id="{{current-selected-agenda-item-id}}"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Agenda</button>
+    <button class="btn btn-default" id="{{current-selected-agenda-item-id}}"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit</button>
 </script>
 
 <script id="AddNewAgenda" type="application/html-template">

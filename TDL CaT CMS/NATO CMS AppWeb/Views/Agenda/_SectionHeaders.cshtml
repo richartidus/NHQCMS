@@ -21,7 +21,7 @@
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                        <button id="delete" class="btn btn-danger danger">Remove</button>
+                        <button id="delete" class="btn btn-danger danger">Delete</button>
                     </div>
                 </div>
             </div>
@@ -43,7 +43,7 @@
 
             <div class="pull-right">
                 <span id="EditSectionHeaderArea">
-                    <button class="btn btn-warning" disabled><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Section</button>
+                    <button class="btn btn-default" disabled><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit</button>
                     <!--
                     This section is populated when the Section Header Items dropdown is changed.
                     A JavaScript Template is used to update the ID of the button which, when clicked
@@ -52,7 +52,7 @@
                 </span>
 
                 <span id="AddSectionHeaderArea">
-                    <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add New Section Header</button>
+                    <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
                 </span>
             </div>
 
@@ -72,7 +72,7 @@
 
     <!--Edit Section button template-->
     <script id="EditSectionHeaderButton" type="application/html-template">
-        <button class="btn btn-warning" id="{{current-selected-header-item-id}}"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Section</button>
+        <button class="btn btn-default" id="{{current-selected-header-item-id}}"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit</button>
     </script>
 
     <!--Edit Section template-->
@@ -83,7 +83,7 @@
     <h4><u>Edit {{Heading-Name}}:</u></h4>
 
     <form class="form-horizontal" role="form">
-        <div class="form-group" id="EditSectionTitleFormGroup">
+        <div class="form-group" id="sectionHeaderFormGroup">
             <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
             <div class="col-sm-10">
                 <div id="sectionTitleErrorMessage"></div>
@@ -106,7 +106,7 @@
         </div>
     </form>
         <button class="btn btn-info" id="UpdateSectionHeader"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-        <button class="btn btn-danger" id="DeleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
+        <button class="btn btn-danger" id="DeleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
         <br />
         <br />
     </script>
@@ -292,7 +292,7 @@
                             $("#dropDownHeader").val(theChosenOne);
                         }
                         $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a  
-                        $('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
+                        //$('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
                         GetListOfAgendas();
                         $("#sectionHeaderContainer .panel").removeClass("panel-warning");
                         $("#sectionHeaderContainer .panel").addClass("panel-success");
@@ -333,7 +333,6 @@
                 data: query,
                 success: function (data) {
 
-
                     if (data.Success === true) {
                         $("#EditSectionHeaderArea").attr("disabled", false);
                         UpdateSectionHeaderDropDown();
@@ -369,7 +368,7 @@
         function UpdateSectionHeader(){
 
             if ($("#sectionTitle").val() === ""){
-                $("#EditSectionTitleFormGroup").addClass("has-error");
+                $("#sectionHeaderFormGroup").addClass("has-error");
                 $("#sectionTitleErrorMessage").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
             }
             else{
@@ -387,7 +386,7 @@
                     data: query,
                     success: function (data) {
                         console.log(query.Section_Header_Id);
-                        UpdateSectionHeaderDropDown(query.Section_Header_Id);                 // Update the dropdown list.
+                        UpdateSectionHeaderDropDown(query.Section_Header_Id); // Update the dropdown list.
                         
                         $("#EditSectionTitleFormGroup").removeClass("has-error");
                         $("#sectionTitleErrorMessage").empty();
