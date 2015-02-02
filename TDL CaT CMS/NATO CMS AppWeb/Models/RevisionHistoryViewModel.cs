@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Models
         public int MeetingNumber { get; set; }
         public int RevisionNumber { get; set; }
         public DateTime RevisionDate { get; set; }
-        public DocumentFile DocFile { get; set; }
+        public FileRevision DocFile { get; set; }
         public bool linkAvailable { get; set; }
     }
 }

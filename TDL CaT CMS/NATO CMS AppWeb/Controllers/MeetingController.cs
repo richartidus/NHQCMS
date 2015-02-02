@@ -38,6 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group to manage meetings for</param>
         /// <returns>Index view </returns>
         [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
             ActionResult view;
@@ -88,6 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         [HttpGet]
+        [GroupSideBar("id")]
         public ActionResult New(int id)
         {
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
@@ -103,6 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of inherited classes New method.</returns>
         [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
         [HttpPost]
+        [GroupSideBar("id")]
         public override ActionResult New(MeetingViewModel model)
         {
             return base.New(model);
@@ -139,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
             {
-                Host = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.HostId),
+                Host = _repositoryFacade.ParticipatingEntityRepository.Get(model.HostId),
                 Location = model.Location
             };
             return newMeeting;
@@ -165,6 +168,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Base classes Update method result.</returns>
         [HttpGet]
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
         public override ActionResult Update(int id)
         {
             return base.Update(id);
@@ -178,6 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
         public override ActionResult Update(MeetingViewModel model)
         {
             ActionResult view;
@@ -188,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var meetingToUpdate = _repositoryFacade.MeetingRepository.Get(model.Id);
                     meetingToUpdate.ChangesDates(model.Start, model.End);
-                    meetingToUpdate.Host = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.HostId);
+                    meetingToUpdate.Host = _repositoryFacade.ParticipatingEntityRepository.Get(model.HostId);
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
 
@@ -223,7 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a select list of available nations
+        /// Creates a select list of available hosts
         /// </summary>
         /// <returns>Select list</returns>
         private SelectList BuildAvailableHostsSelectList()

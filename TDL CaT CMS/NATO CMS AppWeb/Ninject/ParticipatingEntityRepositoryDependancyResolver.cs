@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Ninject
 {

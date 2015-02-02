@@ -27,5 +27,10 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DisplayName("Meeting")]
         public int MeetingId { get; set; }
+
+        /// <summary>
+        /// Used to show the meeting number in views instead of the DB ID number.
+        /// </summary>
+        public int MeetingNumber { get; set; }
     }
 }

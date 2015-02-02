@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain
     {
         public const string LocalPath = "/docs";
         public const string Success = "true";
-        private const string TemplatesPath = "templates/{0}_template";
+        private const string TemplatesPath = "{0}_template";
 
         /// <summary>
         /// create new document with the DocumentFileGenerator, then upload to sharepoint with the SharePointFileHandler
@@ -21,8 +21,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="groupName"></param>
         /// <param name="docType"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
-        public static string NewDocument(DocumentFile docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie, ILogger logger)
+        public static string NewDocument(FileRevision docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie, ILogger logger)
         {
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
 
@@ -36,7 +37,7 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
                 return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name, groupName, location,cookie, logger))
+            if (!SharePointFileHandler.CreateNewFile(docFile.Name+docType.FileType.FileExtension, groupName, location,cookie, logger))
                 return "Uploading File to SharePoint failed";
 
             return Success;
@@ -48,6 +49,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="groupName"></param>
         /// <param name="fileName"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static string CommitChanges(string groupName, string fileName,Cookie cookie, ILogger logger)
         {
@@ -65,6 +67,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="checkout"></param>
         /// <param name="cookie"></param>
         /// <param name="file"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static string CheckoutDocument(string groupName, string fileName, bool checkout,Cookie cookie, out string file, ILogger logger)
         {
@@ -99,6 +102,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="groupName"></param>
         /// <param name="fileName"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static string DiscardCheckoutAndDeleteLocalFile(string groupName, string fileName,Cookie cookie, ILogger logger)
         {
@@ -131,6 +135,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="description"></param>
         /// <param name="email"></param>
         /// <param name="cookie"></param>
+        /// <param name="logger"></param>
         /// <returns></returns>
         public static string CheckInDocumentChangesWithDescription(string groupName, string fileName, string description,string email,Cookie cookie, ILogger logger)
         {
@@ -154,23 +159,33 @@ namespace Nato.Cms.Models.Domain
             return Success;
         }
 
-        public static string PublishDocumentAsPdf(DocumentFile inDoc,FileType pdf,FileType existing,Cookie cookie,out DocumentFile doc, ILogger logger)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="inDoc"></param>
+        /// <param name="pdf"></param>
+        /// <param name="existing"></param>
+        /// <param name="cookie"></param>
+        /// <param name="doc"></param>
+        /// <param name="logger"></param>
+        /// <returns></returns>
+        public static string PublishDocumentAsPdf(FileRevision inDoc,FileType pdf,FileType existing,Cookie cookie,out FileRevision doc, ILogger logger)
         {
             doc = inDoc;
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
-            string file = doc.Name;
-            string result=CheckoutDocument(doc.Meeting.Group.Name,doc.Name,false,cookie,out file, logger);
+            string file = string.Empty;
+            string filename = string.Format("{0}{1}", doc.Name, doc.FileType.FileExtension);
+            string result=CheckoutDocument(doc.Meeting.Group.Name,filename,false,cookie,out file, logger);
             if (!result.Equals(Success))
                 return result;
 
             if (!DocumentFileGenerator.ConvertToPdf(location, doc))
                 return "could not convert file";
 
-            doc.Status = FileStatus.Accepted;
+            doc.ChangeStatus(FileStatus.Accepted);
             doc.SetFileType(pdf.Id);
-            doc.Name = doc.Name.Replace(existing.FileExtension, pdf.FileExtension);
-
-            if (!SharePointFileHandler.CreateNewFile(doc.Name, doc.Meeting.Group.Name, location, cookie, logger))
+            filename = string.Format("{0}{1}", doc.Name, pdf.FileExtension);
+            if (!SharePointFileHandler.CreateNewFile(filename, doc.Meeting.Group.Name, location, cookie, logger))
                 return "Uploading File to SharePoint failed";
 
             return Success;

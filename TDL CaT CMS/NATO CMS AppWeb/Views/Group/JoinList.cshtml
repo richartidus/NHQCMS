@@ -1,7 +1,7 @@
 @model IEnumerable<Nato.Cms.App.Web.Models.JoinGroupListViewModel>
 
 @{
-    ViewBag.Title = "Join Group";
+    ViewBag.Title = "Add Group";
 }
 
 @section styles{
@@ -35,7 +35,7 @@
                         @switch (item.UserStatusInGroup)
                         {
                             case Nato.Cms.Models.Domain.Account.AccountStatus.Activated:
-                                <button class="btn btn-success btn-sm" disabled>Joined</button>
+                                <button class="btn btn-success btn-sm" disabled>Active</button>
                                 break;
                             case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingHoDApproval:
                                 <button class="btn btn-warning btn-sm" disabled>Awaiting Head of Delegation Approval</button>
