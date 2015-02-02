@@ -6,13 +6,18 @@
         </div>
         <div class="panel-body">
 
+            <!--Error Message for Agenda Item-->
+            <div id="agendaMessage" class="pull-left">
+
+            </div>
+
             <div id="agendaDropdown" class="pull-left">
                 <select id="dropDownAgenda" class="form-control " name="Agenda_Items">
                     <!--Populated via the GetListOfAgendas() JS method.-->
                 </select>
             </div>
 
-            <div class="pull-right">
+            <div class="pull-right ">
                 <span id="EditAgendaArea">
                     <button class="btn btn-default"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit</button>
                 </span>
@@ -25,7 +30,7 @@
         </div>
 
 
-        <ul class="list-group">
+        <ul class="list-group"">
             <li class="list-group-item" id="EditAgenda">
                 <!--This section will be populated when the edit section button is pressed.-->
             </li>
@@ -172,6 +177,7 @@
             Id: $('#dropDownHeader').val() // We take the id of the Section Header
         };
         $("#dropDownAgenda").empty(); // Clear it first, then populate it.
+        $("#agendaMessage").empty();
         $.ajax({
             url: '@Url.Action("GetAgendaItems", "Agenda")',
             type: "POST",
@@ -179,7 +185,7 @@
             data: postData,
             success: function (data) {
                 if (data[0] != null) {
-
+                    $("#dropDownAgenda").show();
                     var firstrun = false;
                     $.each(data, function (key, value) {
                         if (firstrun === false) {
@@ -199,8 +205,11 @@
                     $("#EditAgendaArea .btn").removeAttr("disabled");
                 }
                 else {
-                    var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
-                    $("#dropDownAgenda").append(defaultOption);
+                    // var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
+                    // $("#dropDownAgenda").append(defaultOption);
+                    $("#dropDownAgenda").hide();
+                    var msg = $('<p class="text-warning">No Pre-existing Section Headers</p>');
+                    $("#agendaMessage").append(msg);
                     $("#EditAgendaArea .btn").attr("disabled", "disabled");
                     $("#AgendaItems .panel").removeClass("panel-success");
                     $("#AgendaItems .panel").addClass("panel-warning");

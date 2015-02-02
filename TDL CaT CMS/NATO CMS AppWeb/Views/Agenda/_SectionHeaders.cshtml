@@ -33,6 +33,12 @@
         </div>
         <div class="panel-body">
 
+            <!--Header message-->
+            
+            <div id="headerMessage" class="pull-left">
+
+            </div>
+
             <!--Header dropdown -->
 
             <div id="headerDropdown" class="pull-left">
@@ -276,6 +282,8 @@
                 },
                 success: function(dataElements)
                 {
+                    $("#headerMessage").empty();
+                    $("#dropDownHeader").show();
                     if(dataElements[0] != null) {
                         $("#EditSectionHeaderArea .btn").prop("disabled", false);
                         var firstrun = false;
@@ -298,10 +306,13 @@
                         $("#sectionHeaderContainer .panel").addClass("panel-success");
                     }
                     else{
-                        var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Section Headers</option>')
+                        //var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Section Headers</option>')
                         $("#sectionHeaderContainer .panel").removeClass("panel-success");
                         $("#sectionHeaderContainer .panel").addClass("panel-warning");
-                        $("#dropDownHeader").append(defaultOption);
+                        //$("#dropDownHeader").append(defaultOption);
+                        var msg = $('<p class="text-warning">No Pre-existing Section Headers</p>');
+                        $("#headerMessage").append(msg);
+                        $("#dropDownHeader").hide();
                         $("#AgendaItems").hide();
                         $("#EditSectionHeaderArea .btn").attr("disabled", "disabled");
                     }
