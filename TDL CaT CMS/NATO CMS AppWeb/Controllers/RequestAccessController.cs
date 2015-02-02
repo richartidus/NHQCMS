@@ -319,7 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
         private List<NatoBody> GetOrganisations()
         {
             var organisations = m_repositoryFacade.ParticipatingEntityRepository.Get<NatoBody>().ToList();
-            organisations.Add(new NatoBody("NHQC3S", -1));
+            organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
             organisations.OrderBy(natoBody => natoBody.Name);
 
             return organisations;
