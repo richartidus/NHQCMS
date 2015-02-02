@@ -272,7 +272,7 @@
             ];
 
             jQuery.each(inputsToCheck, function (index, input) {
-                if (input.val() != "") {
+                if (input.val() !== "" || input.hasClass("input-validation-error")) {
                     inputHelpers.showAndRequireInput(input);
                 }
             });

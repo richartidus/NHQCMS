@@ -152,10 +152,21 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var isValid = false;
 
-            if (ModelState.IsValid
-                && CheckUserType((Account.Roles)model.UserType)
-                && ValidateStatusFields(model)
-                && CheckAddressFields(model))
+            var modelStateValid = ModelState.IsValid;
+
+            var userTypeValid = true;
+            if (model.UserType != null)
+            {
+                userTypeValid = ValidateUserType((Account.Roles)model.UserType);
+            }
+
+            var statusFieldsValid = ValidateStatusFields(model);
+            var addressFieldsValid = ValidateAddressFields(model);
+
+            if (modelStateValid
+                && userTypeValid
+                && statusFieldsValid
+                && addressFieldsValid)
             {
                 isValid = true;
             }
@@ -168,7 +179,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model containing data to validate.</param>
         /// <returns>True if required fields are filled, false otherwise.</returns>
-        private bool CheckAddressFields(RequestAccessViewModel model)
+        private bool ValidateAddressFields(RequestAccessViewModel model)
         {
             var requiredFieldsFilled = true;
 
@@ -186,9 +197,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="selectedType">The type the user selected.</param>
         /// <returns>True if the selected type is allowed during registration, false otherwise.</returns>
-        private bool CheckUserType(Account.Roles selectedType)
+        private bool ValidateUserType(Account.Roles selectedType)
         {
-            return EnumHelper.CheckIfAttributeExistsOnValue<Account.Roles>(selectedType, typeof(ShowOnRequestAccessPageAttribute));
+            var roleIsAllowed = EnumHelper.CheckIfAttributeExistsOnValue<Account.Roles>(selectedType, typeof(ShowOnRequestAccessPageAttribute));
+
+            if (!roleIsAllowed)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(ex => ex.UserType, "Invalid User Type.");
+            }
+
+            return roleIsAllowed;
         }
 
         /// <summary>
@@ -201,14 +219,7 @@ namespace Nato.Cms.App.Web.Controllers
             var subStatusRequired = EnumHelper.CheckIfAttributeExistsOnValue<CmsUser.Statuses>(model.Status, typeof(RequiresSubStatusAttribute));
             if (subStatusRequired && model.SubStatus == null)
             {
-                ModelState.AddModelError(string.Empty, "Sub Status is required.");
-                return false;
-            }
-
-            var nsnRequired = EnumHelper.CheckIfAttributeExistsOnValue<CmsUser.Statuses>(model.Status, typeof(RequiresNsnAttribute));
-            if (nsnRequired && model.NsnDsn == null)
-            {
-                ModelState.AddModelError(string.Empty, "NATO / National Communications Network is required.");
+                ModelState.AddModelError<RequestAccessViewModel, CmsUser.SubStatuses?>(ex => ex.SubStatus, "Sub Status is required.");
                 return false;
             }
 
@@ -217,12 +228,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (rankRequired && model.RankId == null)
             {
-                ModelState.AddModelError(string.Empty, "Rank is required.");
+                ModelState.AddModelError<RequestAccessViewModel, int?>(ex => ex.RankId, "Rank is required.");
                 return false;
             }
             else if (titleRequired && model.TitleId == null)
             {
-                ModelState.AddModelError(string.Empty, "Title is required.");
+                ModelState.AddModelError<RequestAccessViewModel, int?>(ex => ex.TitleId, "Title is required.");
                 return false;
             }
 
