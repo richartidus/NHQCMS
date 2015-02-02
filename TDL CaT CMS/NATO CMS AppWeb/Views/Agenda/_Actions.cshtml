@@ -125,6 +125,7 @@
     $(document).ready(function () {
         $('#addActionSection').hide();
         $('#AddActionButtonContainer').on("click", "#addAction", function () {
+            $("#AddActionButtonContainer .btn").prop("disabled", true);
             $('#addActionSection').show();
             $('#Description').focus();
         });
@@ -133,6 +134,7 @@
         });
         $('#actionFooter').on("click", "#newActionClose", function () {
             $('#addActionSection').hide();
+            $("#AddActionButtonContainer .btn").prop("disabled", false);
         });
         $('.ActionTable').on("click", ".EditAction", function () {
             EditAction($(this).attr('data-action-id'), $(this).attr('data-agenda-id'));
@@ -182,6 +184,7 @@
             url: "@Url.Action("SaveAction", "Agenda")",
             data: postData,
             success: function (data) {
+                $("#AddActionButtonContainer .btn").prop("disabled", false);
                 RenderAction($('select[name="Agenda_Items"]').val());
             }
         })
