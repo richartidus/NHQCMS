@@ -126,6 +126,7 @@
         $('#addActionSection').hide();
         $('#AddActionButtonContainer').on("click", "#addAction", function () {
             $('#addActionSection').show();
+            $('#Description').focus();
         });
         $('#addActionSection').on("click", "#saveNewAction", function () {
             SaveNewAction();

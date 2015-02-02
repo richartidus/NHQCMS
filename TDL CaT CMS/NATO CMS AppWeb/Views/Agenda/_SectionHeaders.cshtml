@@ -179,12 +179,14 @@
                 $("#AddSectionHeader").hide();
                 $('#EditSection').show();   // Shows the <li> element pertaining to the list-group.
                 DisplayEditSectionElement();
+                $("#sectionTitle").focus();
             });
 
             $('#AddSectionHeaderArea').click(function () {
                 $("#EditSection").hide();
                 $('#AddSectionHeader').show();
                 DisplayAddSectionElement();
+                $("#Add_sectionTitle").focus();
             });
 
             $('#EditSection').on("click", "#EditSectionHeaderCloseButton", function () {
