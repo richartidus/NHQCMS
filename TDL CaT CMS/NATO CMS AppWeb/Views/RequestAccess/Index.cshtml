@@ -77,12 +77,6 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.Position)
-                @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Position)
-            </div>
-
-            <div class="form-group hide">
                 @Html.LabelFor(model => model.GroupId)
                 @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.GroupId)
@@ -92,6 +86,12 @@
                 @Html.LabelFor(model => model.UserType)
                 @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.UserType)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.Position)
+                @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Position)
             </div>
         </div>
 
@@ -110,10 +110,9 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.NsnDsn)
+                @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
                 @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.NsnDsn)
-                @Html.CheckBoxFor(model => model.NsnDsnOptOut) @Html.LabelFor(model => model.NsnDsnOptOut)
             </div>
 
             <div class="form-group">
@@ -192,6 +191,7 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter")
+    <script src="~/Scripts/Helpers/inputHelpers.js"></script>
 
     @(Html.GetEnums<CmsUser.Statuses>())
     @(Html.GetEnums<CmsUser.SubStatuses>())
@@ -218,9 +218,6 @@
 
         /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
         var nsnInput;
-
-        /// <field name="nsnOptOutInput" type="Object">jQuery object of the NSN/DSN opt-out check-box element.</field>
-        var nsnOptOutInput;
 
         /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
         var organisationInput;
@@ -252,7 +249,6 @@
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
             nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
-            nsnOptOutInput = $("#@Html.IdFor(model => model.NsnDsnOptOut)");
             organisationInput = $("#@Html.IdFor(model => model.Organisation)");
             positionInput = $("#@Html.IdFor(model => model.Position)");
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
@@ -277,7 +273,7 @@
 
             jQuery.each(inputsToCheck, function (index, input) {
                 if (input.val() != "") {
-                    showAndRequireInput(input);
+                    inputHelpers.showAndRequireInput(input);
                 }
             });
         }
@@ -288,38 +284,40 @@
             statusInput.change(onStatusChange);
             subStatusInput.change(onSubStatusChange);
             natoOrganisationInput.change(onNatoOrganisationChange);
-            nsnOptOutInput.change(onNsnDsnOptOutChange);
         }
 
         function onStatusChange() {
             /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            var selectedStatus = getValueAsInt(statusInput);
+            var selectedStatus = inputHelpers.getValueAsInt(statusInput);
 
             var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, nsnInput, groupInput, userTypeInput];
             if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
                 inputsToHide.push(organisationInput, positionInput);
             }
-            hideInputs(inputsToHide);
+            inputHelpers.hideInputs(inputsToHide);
             
-            var inputsToShow = [];
+            var inputsToRequire = [];
             switch (selectedStatus) {
                 case Enum.Statuses.Military:
-                    inputsToShow = [rankInput, organisationInput, positionInput, groupInput, userTypeInput, nsnInput];
+                    inputsToRequire = [rankInput, organisationInput, positionInput, groupInput, userTypeInput];
+                    inputHelpers.showInput(nsnInput);
                     break;
                 case Enum.Statuses.Government:
-                    inputsToShow = [subStatusInput, nsnInput, organisationInput, groupInput, userTypeInput, positionInput];
+                    inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
+                    inputHelpers.showInput(nsnInput);
                     break;
                 case Enum.Statuses.NATO:
-                    inputsToShow = [subStatusInput, natoOrganisationInput, nsnInput, positionInput];
+                    inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
+                    inputHelpers.showInput(nsnInput);
                     break;
                 case Enum.Statuses.Industry:
-                    inputsToShow = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
+                    inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
                     break;
             }
 
-            jQuery.each(inputsToShow, function (index, input) {
-                showAndRequireInput(input);
+            jQuery.each(inputsToRequire, function (index, input) {
+                inputHelpers.showAndRequireInput(input);
             });
         }
 
@@ -327,16 +325,16 @@
             /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
             var inputsToHide = [rankInput, titleInput];
-            hideInputs(inputsToHide);
+            inputHelpers.hideInputs(inputsToHide);
 
-            var selectedSubStatus = getValueAsInt(subStatusInput);
+            var selectedSubStatus = inputHelpers.getValueAsInt(subStatusInput);
 
             switch (selectedSubStatus) {
                 case Enum.SubStatuses.Military:
-                    showAndRequireInput(rankInput);
+                    inputHelpers.showAndRequireInput(rankInput);
                     break;
                 case Enum.SubStatuses.Civilian:
-                    showAndRequireInput(titleInput);
+                    inputHelpers.showAndRequireInput(titleInput);
                     break;
             }
         }
@@ -344,89 +342,24 @@
         function onNatoOrganisationChange() {
             /// <summary>Event handler for when the NATO Organisation field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            var selectedOrganisation = getValueAsInt(natoOrganisationInput);
+            var selectedOrganisation = inputHelpers.getValueAsInt(natoOrganisationInput);
 
             var inputsToHide = [];
             if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
                 inputsToHide = [groupInput, userTypeInput];
-                showAndRequireInput(associatedBodyInput);
-                showAndRequireInput(positionInput);
+                inputHelpers.showAndRequireInput(associatedBodyInput);
+                inputHelpers.showAndRequireInput(positionInput);
             }
-            else {
+            else if(!isNaN(selectedOrganisation)) {
                 inputsToHide = [associatedBodyInput];
-                showAndRequireInput(groupInput);
-                showAndRequireInput(userTypeInput);
-            }
-
-            hideInputs(inputsToHide);
-        }
-
-        function onNsnDsnOptOutChange() {
-            /// <summary>Event handler for when the NATO Communications Network opt out check-box is changed.</summary>
-
-            nsnInput.prop('disabled', nsnOptOutInput.is(":checked"));
-        }
-
-        function showAndRequireInput(input) {
-            /// <summary>Shows the passed input and makes it a required field.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show.</param>
-
-            changeFormGroupVisibility(input, true);
-            changeInputRequired(input, true);
-        }
-
-        function hideInputs(inputsToHide) {
-            /// <summary>Resets input fields.</summary>
-            /// <param name="inputsToHide" type="Array">Array of jQuery objects containing inputs to reset and hide.</param>
-
-            jQuery.each(inputsToHide, function (index, input) {
-                changeFormGroupVisibility(input, false);
-                changeInputRequired(input, false);
-                clearInput(input);
-            });
-        }
-
-        function changeInputRequired(input, required) {
-            /// <summary>Sets whether the passed input is required or not.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which needs to be required or not.</param>
-            /// <param name="required" type="Boolean">True to require the input, false otherwise.</param>
-
-            if (required) {
-                input.rules("add", "required");
+                inputHelpers.showAndRequireInput(groupInput);
+                inputHelpers.showAndRequireInput(userTypeInput);
             }
             else {
-                input.rules("remove", "required");
+                inputsToHide = [associatedBodyInput, groupInput, userTypeInput];
             }
-        }
 
-        function changeFormGroupVisibility(input, show) {
-            /// <summary>Hides or shows a form group by adding/removing the hide class to the passed inputs closest form-group classed element.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show or hide.</param>
-            /// <param name="show" type="Boolean">True to show the form group, false to hide it.</param>
-            
-            var formGroup = input.closest(".form-group");
-
-            if (show) {
-                formGroup.removeClass("hide");
-            }
-            else {
-                formGroup.addClass("hide");
-            }
-        }
-
-        function clearInput(input) {
-            /// <summary>Sets the value of the passed input to be empty.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field to clear.</param>
-
-            input.val("");
-        }
-
-        function getValueAsInt(field) {
-            /// <summary>Gets the value of the passed input as an integer.</summary>
-            /// <param name="field" type="Object">jQuery object of the input field containing the value.</param>
-            /// <returns type="Number">Value of the field as an integer.</returns>
-
-            return parseInt(field.val());
+            inputHelpers.hideInputs(inputsToHide);
         }
     </script>
 }

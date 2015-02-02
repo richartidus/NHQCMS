@@ -54,3 +54,4 @@
 /// <reference path="datatables-plugins/sorting/datetime-moment.js" />
 /// <reference path="html5shiv-printshiv.min.js" />
 /// <reference path="html5shiv.min.js" />
+/// <reference path="helpers/inputhelpers.js" />
