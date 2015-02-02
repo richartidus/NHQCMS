@@ -183,6 +183,7 @@
             });
 
             $('#AddSectionHeaderArea').click(function () {
+                $("#AddSectionHeaderArea .btn").prop("disabled", true);
                 $("#EditSection").hide();
                 $('#AddSectionHeader').show();
                 DisplayAddSectionElement();
@@ -195,10 +196,12 @@
 
             $('#AddSectionHeader').on("click", "#AddNewSectionHeaderCloseButton", function () {
                 $('#AddSectionHeader').hide();
+                $("#AddSectionHeaderArea .btn").prop("disabled", false);
             })
 
             $('#AddSectionHeader').on("click", "#SectionHeaderButtonSave", function () {
                 if ($("#Add_sectionTitle").val()){
+                    $("#AddSectionHeaderArea").prop("disabled", false);
                     SaveNewSectionHeader();
                 }
                 else {

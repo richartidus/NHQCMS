@@ -134,6 +134,7 @@
         $('#AddAgenda').on("click", "#AgendaItemButtonSave", function () {
             if ($("#agendaTitle").val()) {
                 AddNewAgenda();
+                $("#AddAgendaArea .btn").prop("disabled", false);
             }
             else {
                 $("#agendaTitle").addClass("has-error");
@@ -333,6 +334,7 @@
     });
 
     $('#AddAgendaArea').click(function () {
+        $("#AddAgendaArea .btn").prop("disabled", true);
         $('#AddAgenda').show();
         $('#EditAgenda').hide();
         ShowAddAgendaDropdownWindow();
@@ -418,6 +420,7 @@
     //For the close button on the new Agenda item.
     $('#AddAgenda').on("click", "#AddNewAgendaCloseButton", function () {
         $('#AddAgenda').hide();
+        $("#AddAgendaArea .btn").prop("disabled", false);
     })
 
 
