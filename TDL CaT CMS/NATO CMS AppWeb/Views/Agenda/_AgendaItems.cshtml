@@ -186,6 +186,7 @@
             success: function (data) {
                 if (data[0] != null) {
                     $("#dropDownAgenda").show();
+                    $("#agendaMessage").empty();
                     var firstrun = false;
                     $.each(data, function (key, value) {
                         if (firstrun === false) {

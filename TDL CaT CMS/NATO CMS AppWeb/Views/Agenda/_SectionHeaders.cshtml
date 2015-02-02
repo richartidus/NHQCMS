@@ -315,6 +315,8 @@
                         $("#dropDownHeader").hide();
                         $("#AgendaItems").hide();
                         $("#EditSectionHeaderArea .btn").attr("disabled", "disabled");
+
+
                     }
                 }
 
@@ -377,7 +379,7 @@
         }
 
         function UpdateSectionHeader(){
-
+            UpdateEditHeaderButton();
             if ($("#sectionTitle").val() === ""){
                 $("#sectionHeaderFormGroup").addClass("has-error");
                 $("#sectionTitleErrorMessage").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
@@ -475,6 +477,7 @@
 
         function UpdateSectionHeaderDropDown(param){
             $("#dropDownHeader").empty(); // Clear out the old section headers.
+            console.log(param);
             GetListOfSectionHeaders(param);    // Update the list of Section Headers to include the new Section Header.
         }
 
