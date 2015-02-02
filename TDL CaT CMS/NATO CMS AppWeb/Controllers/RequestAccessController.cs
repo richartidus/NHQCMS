@@ -292,7 +292,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
         private RequestAccessViewModel GetModelWithPopulatedSelectLists(RequestAccessViewModel model)
         {
-            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().Where(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager)).OrderBy(group => group.Name), "Id", "Name");
+            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager)).OrderBy(group => group.Name), "Id", "Name");
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
 
             model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
@@ -305,7 +305,9 @@ namespace Nato.Cms.App.Web.Controllers
             model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>().OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
+            model.SupportStaffs = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>()
+                .Where(supportStaff => m_repositoryFacade.UserRepository.Get().Any(user => user.AssociatedBody == supportStaff))
+                .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
 
             return model;
         }
