@@ -353,15 +353,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
-        /// Additional information about the users address.
+        /// The 1st line of the users address.
         /// </summary>
-        public string AdditionalAddressInfo
+        public string AddressLine1
         {
             get
             {
                 if (m_cmsUser != null)
                 {
-                    return m_cmsUser.AdditionalAddressInfo;
+                    return m_cmsUser.AddressLine1;
                 }
                 else
                 {
@@ -372,7 +372,7 @@ namespace Nato.Cms.App.Web.Users
             {
                 if (m_cmsUser != null)
                 {
-                    m_cmsUser.AdditionalAddressInfo = value;
+                    m_cmsUser.AddressLine1 = value;
                 }
                 else
                 {
@@ -382,15 +382,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
-        /// The users house number.
+        /// The 2nd line of the users address.
         /// </summary>
-        public string HouseNo
+        public string AddressLine2
         {
             get
             {
                 if (m_cmsUser != null)
                 {
-                    return m_cmsUser.HouseNo;
+                    return m_cmsUser.AddressLine2;
                 }
                 else
                 {
@@ -401,7 +401,7 @@ namespace Nato.Cms.App.Web.Users
             {
                 if (m_cmsUser != null)
                 {
-                    m_cmsUser.HouseNo = value;
+                    m_cmsUser.AddressLine2 = value;
                 }
                 else
                 {
@@ -411,15 +411,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
-        /// The users street address.
+        /// The 3rd line of the users address.
         /// </summary>
-        public string Street
+        public string AddressLine3
         {
             get
             {
                 if (m_cmsUser != null)
                 {
-                    return m_cmsUser.Street;
+                    return m_cmsUser.AddressLine3;
                 }
                 else
                 {
@@ -430,7 +430,7 @@ namespace Nato.Cms.App.Web.Users
             {
                 if (m_cmsUser != null)
                 {
-                    m_cmsUser.Street = value;
+                    m_cmsUser.AddressLine3 = value;
                 }
                 else
                 {

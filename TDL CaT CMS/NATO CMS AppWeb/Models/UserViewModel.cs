@@ -136,26 +136,25 @@ namespace Nato.Cms.App.Web.Models
         public string Fax { get; set; }
 
         /// <summary>
-        /// Any additional information about the users address.
+        /// The 1st line of the users address.
         /// </summary>
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
-        [DisplayName("Additional Address Information")]
-        public string AdditionalAddressInfo { get; set; }
+        [DisplayName("Address Line 1")]
+        public string AddressLine1 { get; set; }
 
         /// <summary>
-        /// The users house number.
+        /// The 2nd line of the users address.
         /// </summary>
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
-        [RegularExpression(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "House Number can only contain numbers, letters and spaces.")]
-        [DisplayName("House Number")]
-        public string HouseNo { get; set; }
+        [DisplayName("Address Line 2")]
+        public string AddressLine2 { get; set; }
 
         /// <summary>
-        /// The street address of the user.
+        /// The 3rd line of the users address.
         /// </summary>
-        [Required]
         [MaxLength(User.ADDRESS_MAX_LENGTH)]
-        public string Street { get; set; }
+        [DisplayName("Address Line 3")]
+        public string AddressLine3 { get; set; }
 
         /// <summary>
         /// The city the users address is in.

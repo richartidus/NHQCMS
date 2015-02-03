@@ -183,9 +183,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var requiredFieldsFilled = true;
 
-            if (string.IsNullOrWhiteSpace(model.AdditionalAddressInfo) && string.IsNullOrWhiteSpace(model.HouseNo))
+            if (string.IsNullOrWhiteSpace(model.AddressLine1)
+                && string.IsNullOrWhiteSpace(model.AddressLine2)
+                && string.IsNullOrWhiteSpace(model.AddressLine3))
             {
-                ModelState.AddModelError(string.Empty, "Additional Address Information or House Number is required.");
+                ModelState.AddModelError(string.Empty, "At least one address line is required.");
                 requiredFieldsFilled = false;
             }
 
@@ -390,9 +392,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Phone = model.Phone,
                 Fax = model.Fax,
                 
-                AdditionalAddressInfo = model.AdditionalAddressInfo,
-                HouseNo = model.HouseNo,
-                Street = model.Street,
+                AddressLine1 = model.AddressLine1,
+                AddressLine2 = model.AddressLine2,
+                AddressLine3 = model.AddressLine3,
                 City = model.City,
                 State = model.State,
                 ZipCode = model.ZipCode,

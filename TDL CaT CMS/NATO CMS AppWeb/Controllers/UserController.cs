@@ -331,14 +331,14 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var viewModel = new UserViewModel
                 {
-                    AdditionalAddressInfo = user.AdditionalAddressInfo,
+                    AddressLine1 = user.AddressLine1,
                     AdditionalEmail = user.AdditionalEmail,
                     City = user.City,
                     CountryId = user.Country.Id,
                     Email = user.Email,
                     Fax = user.Fax,
                     FirstName = user.FirstName,
-                    HouseNo = user.HouseNo,
+                    AddressLine2 = user.AddressLine2,
                     Id = user.Id,
                     LastName = user.LastName,
                     NationId = user.Nationality.Id,
@@ -350,7 +350,7 @@ namespace Nato.Cms.App.Web.Controllers
                     RankTitleId = user.NatoRankTitle.Id,
                     State = user.State,
                     Status = user.Status,
-                    Street = user.Street,
+                    AddressLine3 = user.AddressLine3,
                     SubStatus = user.SubStatus,
                     TitleId = user.NatoRankTitle.Id,
                     ZipCode = user.ZipCode,
@@ -474,9 +474,9 @@ namespace Nato.Cms.App.Web.Controllers
             user.Phone = model.Phone;
             user.Fax = model.Fax;
 
-            user.AdditionalAddressInfo = model.AdditionalAddressInfo;
-            user.HouseNo = model.HouseNo;
-            user.Street = model.Street;
+            user.AddressLine1 = model.AddressLine1;
+            user.AddressLine2 = model.AddressLine2;
+            user.AddressLine3 = model.AddressLine3;
             user.City = model.City;
             user.State = model.State;
             user.ZipCode = model.ZipCode;
@@ -728,7 +728,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="entity">The user entity from the database.</param>
         /// <returns>UserDetailsViewModel from passed entity.</returns>
-        private UserDetailsViewModel ConvertToDetailsViewModel(User entity)
+        private UserViewModel ConvertToDetailsViewModel(User entity)
         {
             var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity))
                 .Select(account => new AccountViewModel
@@ -741,10 +741,10 @@ namespace Nato.Cms.App.Web.Controllers
                     ApprovedByManager = account.ApprovedByManager
                 });
 
-            var detailsViewModel = new UserDetailsViewModel
+            var detailsViewModel = new UserViewModel
             {
                 Id = entity.Id,
-                NatoRankTitle = entity.NatoRankTitle.Name,
+                RankTitle = entity.NatoRankTitle.Name,
                 LastName = entity.LastName,
                 FirstName = entity.FirstName,
                 NsnDsn = entity.NsnDsn,
@@ -755,14 +755,13 @@ namespace Nato.Cms.App.Web.Controllers
                 Phone = entity.Phone,
                 Fax = entity.Fax,
                 Nationality = entity.Nationality.Name,
-                AdditionalAddressInfo = entity.AdditionalAddressInfo,
-                HouseNo = entity.HouseNo,
-                Street = entity.Street,
+                AddressLine1 = entity.AddressLine1,
+                AddressLine2 = entity.AddressLine2,
+                AddressLine3 = entity.AddressLine3,
                 City = entity.City,
                 State = entity.State,
                 ZipCode = entity.ZipCode,
-                CountryId = entity.Country.Id,
-                GroupAccounts = groupAccounts
+                CountryId = entity.Country.Id
             };
 
             return detailsViewModel;
@@ -820,9 +819,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Phone = entity.Phone,
                 Fax = entity.Fax,
 
-                AdditionalAddressInfo = entity.AdditionalAddressInfo,
-                HouseNo = entity.HouseNo,
-                Street = entity.Street,
+                AddressLine1 = entity.AddressLine1,
+                AddressLine2 = entity.AddressLine2,
+                AddressLine3 = entity.AddressLine3,
                 City = entity.City,
                 State = entity.State,
                 ZipCode = entity.ZipCode,
@@ -956,14 +955,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new UserViewModel
                 {
-                    AdditionalAddressInfo = user.AdditionalAddressInfo,
+                    AddressLine1 = user.AddressLine1,
                     AdditionalEmail = user.AdditionalEmail,
                     City = user.City,
                     CountryId = user.Country.Id,
                     Email = user.Email,
                     Fax = user.Fax,
                     FirstName = user.FirstName,
-                    HouseNo = user.HouseNo,
+                    AddressLine2 = user.AddressLine2,
                     Id = user.Id,
                     LastName = user.LastName,
                     NationId = user.Nationality.Id,
@@ -975,7 +974,7 @@ namespace Nato.Cms.App.Web.Controllers
                     RankTitleId = user.NatoRankTitle.Id,
                     State = user.State,
                     Status = user.Status,
-                    Street = user.Street,
+                    AddressLine3 = user.AddressLine3,
                     SubStatus = user.SubStatus,
                     TitleId = user.NatoRankTitle.Id,
                     ZipCode = user.ZipCode

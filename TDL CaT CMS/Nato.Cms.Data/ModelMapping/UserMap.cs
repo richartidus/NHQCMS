@@ -52,14 +52,13 @@ namespace Nato.Cms.Data.ModelMapping
             Property(user => user.Fax)
                 .HasMaxLength(User.PHONE_MAX_LENGTH);
 
-            Property(user => user.AdditionalAddressInfo)
+            Property(user => user.AddressLine1)
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
-            Property(user => user.Street)
-                .IsRequired()
+            Property(user => user.AddressLine2)
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
-            Property(user => user.HouseNo)
+            Property(user => user.AddressLine3)
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.City)
