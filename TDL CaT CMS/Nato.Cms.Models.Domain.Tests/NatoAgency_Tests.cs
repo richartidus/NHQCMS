@@ -3,6 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
+   
     /// <summary>
     /// Tests for the NATO agency class
     /// </summary>
@@ -100,6 +101,6 @@ namespace Nato.Cms.Models.Domain.Tests
 
 
 
-
+    
     }
 }
