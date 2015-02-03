@@ -301,5 +301,38 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
-	}
+
+        /// <summary>
+        /// Populates the References drop down in the Manage Agenda.
+        /// </summary>
+        /// <returns>JSON representation of Groups.</returns>
+        [HttpGet]
+        public JsonResult GetListOfGroups()
+        {
+            var groups = _repositoryFacade.GroupRepository.Get();
+            var groupViewModel = new List<GroupViewModel>();
+            foreach (var item in groups)
+            {
+                groupViewModel.Add(new GroupViewModel { Id = item.Id, Name = item.Name });
+            }
+
+            return Json(groupViewModel, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Populates the Type drop down in the manage agenda.
+        /// </summary>
+        /// <returns>JSON representation of Document Types.</returns>
+        [HttpGet]
+        public JsonResult GetListOfDocumentTypes()
+        {
+            var documentTypes = _repositoryFacade.DocTypeRepository.Get();
+            var documentTypeViewModel = new List<DocumentTypeViewModel>();
+            foreach (var item in documentTypes)
+            {
+                documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Title });
+            }
+            return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
+        }
+    }
 }

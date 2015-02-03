@@ -1,0 +1,52 @@
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <h3 class="panel-title">References</h3>
+    </div>
+    <div class="panel-body">
+        <form class="form-inline">
+            <label for="referenceGroup">Group: </label>
+            <select id="referenceGroup" class="form-control">
+                <!--Populated by the GetGroups JS method.-->
+            </select>
+            <label for="referenceType">Type: </label>
+            <select id="referenceType" class="form-control">
+                <!--Populated by the GetTypes JS method.-->
+            </select>
+            <label for="referenceDocuments">Document: </label>
+            <select id="referenceDocuments" class="form-control">
+                <!--Populated by the GetDocuments JS method.-->
+            </select>
+            <label for="referenceOrder">Order: </label>
+            <input id="referenceOrder" type="text" class="form-control">
+        </form>
+</div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        GetGroups();
+        GetTypes();
+    });
+
+    function GetGroups() {
+        $.getJSON("@Url.Action("GetListOfGroups", "Agenda")", {}, function (data) {
+            $.each(data, function (key, value) {
+                var option = $('<option />').val(value.Id).text(value.Name);
+                $("#referenceGroup").append(option);
+            });
+        });
+    };
+
+    function GetTypes() {
+        $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function (data) {
+            $.each(data, function (key, value) {
+                var option = $('<option />').val(value.Id).text(value.Title);
+                $("#referenceType").append(option);
+            });
+        });
+    };
+
+    function GetDocuments() {
+
+    };
+</script>

@@ -523,5 +523,36 @@ namespace Nato.Cms.App.Web.Tests
             }
         }
         #endregion
+
+        /// <summary>
+        /// Return JSON.
+        /// </summary>
+        [TestMethod]
+        public void Return_List_Of_Groups()
+        {
+            var mockContext = new Mock<IGroupRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.GetListOfGroups();
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        /// <summary>
+        /// Returns JSON.
+        /// </summary>
+        [TestMethod]
+        public void Find_List_Of_Document_Types_Based_On_Group()
+        {
+            var mockContext = new Mock<IDocumentTypeRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.GetListOfDocumentTypes();
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
     }
 }
