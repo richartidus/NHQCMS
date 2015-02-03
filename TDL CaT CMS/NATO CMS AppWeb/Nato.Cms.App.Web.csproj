@@ -185,6 +185,7 @@
     <Compile Include="Models\SideBarViewModel.cs" />
     <Compile Include="Models\SupportStaffViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\AgendaReferencesRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />

@@ -67,10 +67,10 @@ namespace Nato.Cms.Models.Domain
         #region object links
         // These will be populated soon.
         // ToDo:
-        //      References,
         //      Meeting Actions,
         //      ActionItems.
         public virtual SectionHeader Section_Header { get; set; }
+   
         #endregion
     }
 }
