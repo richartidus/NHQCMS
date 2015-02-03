@@ -2,7 +2,6 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System;
@@ -15,7 +14,7 @@ using CmsUser = Nato.Cms.Models.Domain.User;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller for handling actions releating to access requests.
+    /// Controller for handling actions relating to access requests.
     /// </summary>
     [AllowAnonymous]
     [RequireAnonymous]
@@ -57,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var model = GetModelWithPopulatedSelectLists(new RequestAccessViewModel());
-            return View(model);
+            return View("Index", model);
         }
 
         /// <summary>
@@ -91,12 +90,10 @@ namespace Nato.Cms.App.Web.Controllers
                         transaction.Commit();
                         view = RedirectToLoginWithPendingSuccessMessage();
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         transaction.Rollback();
-
-                        ModelState.AddModelError(string.Empty, ex.Message);
-                        view = GetRequestAccessViewWithPopulatedModel(model);
+                        throw;
                     }
                 }
             }
@@ -153,19 +150,9 @@ namespace Nato.Cms.App.Web.Controllers
             var isValid = false;
 
             var modelStateValid = ModelState.IsValid;
-
-            var userTypeValid = true;
-            if (model.UserType != null)
-            {
-                userTypeValid = ValidateUserType((Account.Roles)model.UserType);
-            }
-
-            var statusFieldsValid = ValidateStatusFields(model);
-            var addressFieldsValid = ValidateAddressFields(model);
+            var addressFieldsValid = ValidateAddressLineFields(model);
 
             if (modelStateValid
-                && userTypeValid
-                && statusFieldsValid
                 && addressFieldsValid)
             {
                 isValid = true;
@@ -175,11 +162,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to see if at least one of house number or additional address info is filled in.
+        /// Checks to see if at least one of address line 1, 2 or 3 is filled in.
         /// </summary>
         /// <param name="model">Model containing data to validate.</param>
         /// <returns>True if required fields are filled, false otherwise.</returns>
-        private bool ValidateAddressFields(RequestAccessViewModel model)
+        private bool ValidateAddressLineFields(RequestAccessViewModel model)
         {
             var requiredFieldsFilled = true;
 
@@ -286,7 +273,7 @@ namespace Nato.Cms.App.Web.Controllers
         private ActionResult GetRequestAccessViewWithPopulatedModel(RequestAccessViewModel model)
         {
             model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
+            return View("Index", model);
         }
 
         /// <summary>
