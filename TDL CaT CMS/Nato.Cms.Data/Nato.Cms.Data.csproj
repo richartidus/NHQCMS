@@ -314,6 +314,10 @@
     <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.Designer.cs">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502041449095_PartcipatingEntityToDocumentOwnerRename.cs" />
+    <Compile Include="Migrations\201502041449095_PartcipatingEntityToDocumentOwnerRename.Designer.cs">
+      <DependentUpon>201502041449095_PartcipatingEntityToDocumentOwnerRename.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -409,7 +413,7 @@
     <Compile Include="ModelMapping\MultiLinkDocumentMap.cs" />
     <Compile Include="ModelMapping\SupportStaffMap.cs" />
     <Compile Include="ModelMapping\NatoBodyMap.cs" />
-    <Compile Include="ModelMapping\ParticipatingEntityMap.cs" />
+    <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
     <Compile Include="ModelMapping\SectionHeaderMap.cs" />
@@ -738,6 +742,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.resx">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502041449095_PartcipatingEntityToDocumentOwnerRename.resx">
+      <DependentUpon>201502041449095_PartcipatingEntityToDocumentOwnerRename.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

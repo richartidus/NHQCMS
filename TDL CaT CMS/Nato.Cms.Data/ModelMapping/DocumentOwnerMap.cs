@@ -13,14 +13,14 @@ namespace Nato.Cms.Data.ModelMapping
     /// <summary>
     /// Database mapping information for particpating entities
     /// </summary>
-    class ParticipatingEntityMap : EntityTypeConfiguration<DocumentOwner>
+    class DocumentOwnerMap : EntityTypeConfiguration<DocumentOwner>
     {
         /// <summary>
         /// Nato Entity mapping for EF
         /// </summary>
-        public ParticipatingEntityMap()
+        public DocumentOwnerMap()
         {
-            this.ToTable("ParticipatingEntity");
+            this.ToTable("DocumentOwner");
 
             this.Property(entity => entity.Name)
                 .IsRequired()
