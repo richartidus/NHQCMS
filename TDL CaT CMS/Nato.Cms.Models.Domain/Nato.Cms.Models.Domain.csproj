@@ -79,7 +79,7 @@
     <Compile Include="FileRevision.cs" />
     <Compile Include="NatoBody.cs" />
     <Compile Include="NatoWorkingStructureEntity.cs" />
-    <Compile Include="ParticipatingEntity.cs" />
+    <Compile Include="DocumentOwner.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />
     <Compile Include="FileStatus.cs" />

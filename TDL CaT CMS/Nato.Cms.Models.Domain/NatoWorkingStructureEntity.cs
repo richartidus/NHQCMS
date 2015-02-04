@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// Represents an entity that falls within NATO working structure.
     /// </summary>
     /// <remarks>Examples include Nations, Strategic commands and internal and external agencies</remarks>
-    public abstract class NatoWorkingStructureEntity
+    public abstract class NatoWorkingStructureEntity//:DataStoreEntityBase<NatoWorkingStructureEntity,int>
     {
     }
 }
