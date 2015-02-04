@@ -79,6 +79,11 @@ namespace Nato.Cms.App.Web.Helpers
                 modelState.AddModelError<RequestAccessViewModel, User.SubStatuses?>(fields => fields.SubStatus, "Sub Status is required.");
                 fieldsValid = false;
             }
+            else if(!ValidateSubStatus(model, modelState))
+            {
+                fieldsValid = false;
+            }
+
             if (string.IsNullOrWhiteSpace(model.Organisation))
             {
                 modelState.AddModelError<RequestAccessViewModel, string>(fields => fields.Organisation, "Organisation is required.");
@@ -153,6 +158,43 @@ namespace Nato.Cms.App.Web.Helpers
                 fieldsValid = false;
             }
 
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Validates fields related to the SubStatus field.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <param name="modelState">The model state to add error messages to.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private static bool ValidateSubStatus(RequestAccessViewModel model, ModelStateDictionary modelState)
+        {
+            var fieldsValid = false;
+
+            if (model.SubStatus == User.SubStatuses.Military)
+            {
+                fieldsValid = ValidateSubStatusMilitaryFields(model, modelState);
+            }
+
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Ensures that fields that become required when the Military sub status is chosen are filled in.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <param name="modelState">The model state to add error messages to.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private static bool ValidateSubStatusMilitaryFields(RequestAccessViewModel model, ModelStateDictionary modelState)
+        {
+            var fieldsValid = true;
+
+            if (model.RankId == null)
+            {
+                modelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.RankId, "Rank is required.");
+                fieldsValid = false;
+            }
+            
             return fieldsValid;
         }
     }

@@ -193,8 +193,6 @@ namespace Nato.Cms.App.Web.Controllers
             return fieldsValid;
         }
 
-        
-
         /// <summary>
         /// Checks the role the user selected as their User Type to see if it was a valid selection for requesting access.
         /// </summary>
