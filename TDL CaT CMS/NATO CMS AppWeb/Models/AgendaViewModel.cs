@@ -32,5 +32,7 @@ namespace Nato.Cms.App.Web.Models
 
         [Required]
         public Boolean Section_Header_Next_Agenda { get; set; }
+
+        public int Group_Id { get; set; }
     }
 }

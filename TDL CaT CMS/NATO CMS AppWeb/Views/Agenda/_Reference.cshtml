@@ -1,17 +1,23 @@
+@model Nato.Cms.App.Web.Models.AgendaViewModel
+
 <div class="panel panel-default">
     <div class="panel-heading">
         <h3 class="panel-title">References</h3>
     </div>
     <div class="panel-body">
-        <form class="form-inline">
-            <label for="referenceGroup">Group: </label>
-            <select id="referenceGroup" class="form-control">
-                <!--Populated by the GetGroups JS method.-->
-            </select>
-            <label for="referenceType">Type: </label>
-            <select id="referenceType" class="form-control">
-                <!--Populated by the GetTypes JS method.-->
-            </select>
+        <div class="well well-sm">
+            <form class="form-inline">
+                <label for="referenceGroup">Filter by Group: </label>
+                <select id="referenceGroup" class="form-control">
+                    <!--Populated by the GetGroups JS method.-->
+                </select>
+                <label for="referenceType">Filter by Type: </label>
+                <select id="referenceType" class="form-control">
+                    <!--Populated by the GetTypes JS method.-->
+                </select>
+            </form>
+        </div>
+        <form class="form-inline pull-left">
             <label for="referenceDocuments">Document: </label>
             <select id="referenceDocuments" class="form-control">
                 <!--Populated by the GetDocuments JS method.-->
@@ -19,14 +25,37 @@
             <label for="referenceOrder">Order: </label>
             <input id="referenceOrder" type="text" class="form-control">
         </form>
-</div>
+
+        <form class="form-inline pull-right">
+            <button class="btn">Add</button>
+        </form>
+
+    </div>
 </div>
 
 <script>
+    var initiatedGroups = false;
+    var initiatedTypes = false;
     $(document).ready(function () {
         GetGroups();
         GetTypes();
+        InitialDocumentLoad();
+        $('select[id="referenceGroup"]').change(function () {
+            GetDocuments();
+        });
+        $('select[id="referenceType"]').change(function () {
+            GetDocuments();
+        });
     });
+
+    function InitialDocumentLoad() {
+
+        if (initiatedGroups === true && initiatedTypes === true) {
+            GetDocuments();
+        } else {
+            setTimeout(InitialDocumentLoad, 100);
+        };
+    };
 
     function GetGroups() {
         $.getJSON("@Url.Action("GetListOfGroups", "Agenda")", {}, function (data) {
@@ -34,6 +63,8 @@
                 var option = $('<option />').val(value.Id).text(value.Name);
                 $("#referenceGroup").append(option);
             });
+            $("#referenceGroup").val("@Model.Group_Id");
+            initiatedGroups = true;
         });
     };
 
@@ -43,14 +74,20 @@
                 var option = $('<option />').val(value.Id).text(value.Title);
                 $("#referenceType").append(option);
             });
+            initiatedTypes = true;
         });
     };
 
     function GetDocuments() {
-        $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function (data) {
+        $("#referenceDocuments").empty();
+        var query = {
+            TypeId: $("#referenceType").val(),
+            GroupId: $("#referenceGroup").val()
+        };
+        $.getJSON("@Url.Action("GetListOfDocuments", "Agenda")", query, function (data) {
             $.each(data, function (key, value) {
-                var option = $('<option />').val(value.Id).text(value.Title);
-                $("#referenceType").append(option);
+                var option = $('<option />').val(value.DocId).text(value.Title);
+                $("#referenceDocuments").append(option);
             });
         });
     };

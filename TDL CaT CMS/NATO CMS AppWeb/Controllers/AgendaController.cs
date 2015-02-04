@@ -45,7 +45,8 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new AgendaViewModel
             {
                Section_Header_Meeting_Number = meetingForGroup.Number,
-               Section_Header_Meeting_Id = meetingForGroup.Id
+               Section_Header_Meeting_Id = meetingForGroup.Id,
+               Group_Id = meetingForGroup.GroupId
             };
 
             return View(viewModel);
@@ -315,6 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 groupViewModel.Add(new GroupViewModel { Id = item.Id, Name = item.Name });
             }
+            groupViewModel = groupViewModel.OrderBy(group => group.Name).ToList();
 
             return Json(groupViewModel, JsonRequestBehavior.AllowGet);
         }
@@ -332,6 +334,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Title });
             }
+            documentTypeViewModel = documentTypeViewModel.OrderBy(type => type.Title).ToList();
+
             return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
         }
 
@@ -342,16 +346,18 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
         {
-            var fileRevision = GetListOfDocumentIdsBasedOnGroup(viewModel.GroupId);
-            var documents = GetListOfDocumentsBasedOnDocumentType(viewModel.TypeId);
+            var groups = GetListOfDocumentIdsBasedOnGroup(viewModel.GroupId);
+            var documents = GetListOfDocumentIdsBasedOnDocumentType(viewModel.TypeId);
             var documentViewModel = new List<DocumentsViewModel>();
             foreach (var item in documents)
             {
-                if (fileRevision.Contains(item.Id))
+                if (groups.Select(group => group.DocumentId).Contains(item))
                 {
-                    documentViewModel.Add(new DocumentsViewModel { DocId = item.Id, Title = item.Title });
+                    var documentTitle = groups.Where(group => group.DocumentId == item).Select(d => d.Title).FirstOrDefault();
+                    documentViewModel.Add(new DocumentsViewModel { DocId = item, Title = documentTitle });
                 }
             }
+            documentViewModel = documentViewModel.OrderBy(document => document.Title).ToList();
 
             return Json(documentViewModel, JsonRequestBehavior.AllowGet);
         }
@@ -361,11 +367,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId">Using FileRevision, access Meeting then groupId.</param>
         /// <returns>List of Document Id's for a given group.</returns>
-        private IEnumerable<int> GetListOfDocumentIdsBasedOnGroup(int groupId)
+        private IEnumerable<FileRevision> GetListOfDocumentIdsBasedOnGroup(int groupId)
         {
-            return _repositoryFacade.FileBaseRepository.Get<FileRevision>()
-                .Where(file => file.Meeting.GroupId == groupId)
-                .Select(file => file.DocumentId);
+            return _repositoryFacade.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
         }
 
         /// <summary>
@@ -373,10 +377,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="typeId">A Document is related to a Document Type. Filter by typeId.</param>
         /// <returns>It is the <see cref="DocumentType"/> that contains the name of the document which is why this is returned.</returns>
-        private IEnumerable<DocumentType> GetListOfDocumentsBasedOnDocumentType(int typeId)
+        private IEnumerable<int> GetListOfDocumentIdsBasedOnDocumentType(int typeId)
         {
-            return _repositoryFacade.DocTypeRepository.Get()
-                .Where(document => document.FileTypeId == typeId);
+            return _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId)
+                .Select(document => document.Id);
         }
     }
 }

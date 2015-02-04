@@ -561,11 +561,5 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
-
-        [TestMethod]
-        public void Return_Documents_Based_On_GroupId_And_TypeId()
-        {
-
-        }
     }
 }
