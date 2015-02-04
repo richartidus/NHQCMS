@@ -106,8 +106,6 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[NTDLIPPlatform] p
 	JOIN @TempNationMatching nm
 	ON p.Nation=nm.oldNationId
-	JOIN @RoleMatcher rm
-	ON p.[Role] = rm.oldRoleId
 	WHERE P.[Role] IS NULL
 	AND p.RetirementDate>'0001-01-01'
 	AND p.SourceReleaseDate>'0001-01-01'
@@ -117,8 +115,6 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[NTDLIPPlatform] p
 	JOIN @TempNationMatching nm
 	ON p.Nation=nm.oldNationId
-	JOIN @RoleMatcher rm
-	ON p.[Role] = rm.oldRoleId
 	WHERE P.[Role] IS NULL
 	AND p.RetirementDate='0001-01-01'
 	AND p.SourceReleaseDate>'0001-01-01'
@@ -128,8 +124,6 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[NTDLIPPlatform] p
 	JOIN @TempNationMatching nm
 	ON p.Nation=nm.oldNationId
-	JOIN @RoleMatcher rm
-	ON p.[Role] = rm.oldRoleId
 	WHERE P.[Role] IS NULL
 	AND p.RetirementDate>'0001-01-01'
 	AND p.SourceReleaseDate='0001-01-01'

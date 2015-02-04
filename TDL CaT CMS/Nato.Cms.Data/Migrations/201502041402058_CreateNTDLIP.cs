@@ -47,7 +47,7 @@ namespace Nato.Cms.Data.Migrations
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.Nation", t => t.NationId)
+                .ForeignKey("dbo.ParticipatingEntity", t => t.NationId, cascadeDelete: true)
                 .ForeignKey("dbo.PlatformRole", t => t.PlatformRoleId)
                 .ForeignKey("dbo.Service", t => t.ServiceId, cascadeDelete: true)
                 .ForeignKey("dbo.User", t => t.LastModifiedBy, cascadeDelete: true)
@@ -133,7 +133,7 @@ namespace Nato.Cms.Data.Migrations
             DropForeignKey("dbo.Platform", "LastModifiedBy", "dbo.User");
             DropForeignKey("dbo.Platform", "ServiceId", "dbo.Service");
             DropForeignKey("dbo.Platform", "PlatformRoleId", "dbo.PlatformRole");
-            DropForeignKey("dbo.Platform", "NationId", "dbo.Nation");
+            DropForeignKey("dbo.Platform", "NationId", "dbo.ParticipatingEntity");
             DropForeignKey("dbo.DataLink", "CategoryId", "dbo.Category");
             DropIndex("dbo.PlatformDataLinkPriority", new[] { "PriorityId" });
             DropIndex("dbo.PlatformDataLinkPriority", new[] { "DataLinkId" });

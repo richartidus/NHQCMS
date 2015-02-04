@@ -59,7 +59,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
 
         public Service Service { get; set; }
 
-        public Nation Nation { get; set; }
+        public ParticipatingEntity Nation { get; set; }
 
         public PlatformVersion Version { get; set; }
 
