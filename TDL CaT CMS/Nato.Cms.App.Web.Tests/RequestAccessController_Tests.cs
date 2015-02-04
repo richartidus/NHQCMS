@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Tests
     public class RequestAccessController_Tests
     {
         /// <summary>
-        /// Makes sure that the Index Get action returns 
+        /// Makes sure that the Index Get action returns the request access form.
         /// </summary>
         [TestMethod]
         public void RequestAccessGetIndex_Test()
