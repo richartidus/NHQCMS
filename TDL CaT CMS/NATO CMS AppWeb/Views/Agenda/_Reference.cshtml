@@ -47,6 +47,11 @@
     };
 
     function GetDocuments() {
-
+        $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function (data) {
+            $.each(data, function (key, value) {
+                var option = $('<option />').val(value.Id).text(value.Title);
+                $("#referenceType").append(option);
+            });
+        });
     };
 </script>

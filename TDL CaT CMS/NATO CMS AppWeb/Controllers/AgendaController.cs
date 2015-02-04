@@ -334,5 +334,39 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
         }
+
+        /// <summary>
+        /// Populates the Documents drop down in the manage agenda.
+        /// </summary>
+        /// <returns>Based on Group and Type, a JSON representation of Documents.</returns>
+        [HttpGet]
+        public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
+        {
+            var fileRevision = GetListOfDocumentIdsBasedOnGroup(viewModel.GroupId);
+            var documents = GetListOfDocumentsBasedOnDocumentType(viewModel.TypeId);
+            var documentViewModel = new List<DocumentsViewModel>();
+            foreach (var item in documents)
+            {
+                if (fileRevision.Contains(item.Id))
+                {
+                    documentViewModel.Add(new DocumentsViewModel { DocId = item.Id, Title = item.Title });
+                }
+            }
+
+            return Json(documentViewModel, JsonRequestBehavior.AllowGet);
+        }
+
+        private IEnumerable<int> GetListOfDocumentIdsBasedOnGroup(int groupId)
+        {
+            return _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                .Where(file => file.Meeting.GroupId == groupId)
+                .Select(file => file.DocumentId);
+        }
+
+        private IEnumerable<DocumentType> GetListOfDocumentsBasedOnDocumentType(int typeId)
+        {
+            return _repositoryFacade.DocTypeRepository.Get()
+                .Where(document => document.FileTypeId == typeId);
+        }
     }
 }

@@ -524,9 +524,6 @@ namespace Nato.Cms.App.Web.Tests
         }
         #endregion
 
-        /// <summary>
-        /// Return JSON.
-        /// </summary>
         [TestMethod]
         public void Return_List_Of_Groups()
         {
@@ -539,9 +536,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
 
-        /// <summary>
-        /// Returns JSON.
-        /// </summary>
         [TestMethod]
         public void Find_List_Of_Document_Types_Based_On_Group()
         {
@@ -554,5 +548,24 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
 
+        [TestMethod]
+        public void Return_Documents()
+        {
+            var mockContext = new Mock<IDocumentRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var viewModel = new AgendaReferenceDocumentQueryViewModel { GroupId = 1, TypeId = 1 };
+
+            var result = controller.GetListOfDocuments(viewModel);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        [TestMethod]
+        public void Return_Documents_Based_On_GroupId_And_TypeId()
+        {
+
+        }
     }
 }
