@@ -314,6 +314,10 @@
     <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.Designer.cs">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502041402058_CreateNTDLIP.cs" />
+    <Compile Include="Migrations\201502041402058_CreateNTDLIP.Designer.cs">
+      <DependentUpon>201502041402058_CreateNTDLIP.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -425,6 +429,8 @@
     <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\CategoryMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\PlatformDataLinkPriorityMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformRoleMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformVersionMap.cs" />
@@ -432,12 +438,16 @@
     <Compile Include="NTDLIP\ModelMapping\ServiceMap.cs" />
     <Compile Include="NTDLIP\NTDLIPFacade.cs" />
     <Compile Include="NTDLIP\Repositiories\CategoryRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\DataLinkRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\ICategoryRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\IDataLinkRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformDataLinkPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRoleRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformVersionRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IServiceRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\PlatformDataLinkPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformRoleRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformVersionRepository.cs" />
@@ -757,6 +767,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.resx">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502041402058_CreateNTDLIP.resx">
+      <DependentUpon>201502041402058_CreateNTDLIP.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
