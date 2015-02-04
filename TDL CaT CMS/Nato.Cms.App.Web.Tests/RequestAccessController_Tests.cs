@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Web.Mvc;
@@ -118,6 +119,70 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Ensures that the rank id is used to get the RankTitle if a rank has been selected.
+        /// </summary>
+        [TestMethod]
+        public void RankIdStoresInRankTitleId_Test()
+        {
+            var testRankId = 1;
+
+            var mockFacade = default(Mock<RepositoryFacade>);
+            var controller = GetController(out mockFacade);
+
+            var mockRankTitleRepo = RepositoryFacadeMocker.MockRankTitleSetup();
+            mockRankTitleRepo.Setup(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>())).Callback<int>(passedId =>
+            {
+                Assert.AreEqual(testRankId, passedId);
+            });
+            mockFacade.Object.NatoRankTitleRepository = mockRankTitleRepo.Object;
+
+            var model = GetValidModel();
+            model.RankId = testRankId;
+            model.TitleId = null;
+
+            controller.Index(model);
+        }
+
+        /// <summary>
+        /// Ensures that the title id is used to get the RankTitle if a title has been selected.
+        /// </summary>
+        [TestMethod]
+        public void TitleIdStoresInRankTitleId_Test()
+        {
+            var testTitleId = 1;
+
+            var mockFacade = default(Mock<RepositoryFacade>);
+            var controller = GetController(out mockFacade);
+
+            var mockRankTitleRepo = RepositoryFacadeMocker.MockRankTitleSetup();
+            mockRankTitleRepo.Setup(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>())).Callback<int>(passedId =>
+            {
+                Assert.AreEqual(testTitleId, passedId);
+            });
+            mockFacade.Object.NatoRankTitleRepository = mockRankTitleRepo.Object;
+
+            var model = GetValidModel();
+            model.RankId = null;
+            model.TitleId = testTitleId;
+
+            controller.Index(model);
+        }
+
+        /// <summary>
+        /// Gets a mocked user repository with a mocked transaction in it.
+        /// </summary>
+        /// <returns></returns>
+        private Mock<IUserRepository> GetMockUserRepoWithMockTransaction()
+        {
+            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
+
+            var mockTransaction = new Mock<ITransaction>();
+            mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
+
+            return mockUserRepo;
+        }
+
+        /// <summary>
         /// Checks to see if the passed error message exists in the passed model state.
         /// </summary>
         /// <param name="modelState">The model state to search for the error message in.</param>
@@ -190,6 +255,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
             mockFacade = RepositoryFacadeMocker.MockFacade();
+            mockFacade.Object.UserRepository = GetMockUserRepoWithMockTransaction().Object;
 
             var controller = new RequestAccessController(mockFacade.Object, mockMembershipService.Object, mockProfileService.Object);
 
