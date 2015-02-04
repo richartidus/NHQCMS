@@ -20,10 +20,13 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         public int NationId { get; private set; }
 
         [ForeignKey("Version")]
-        public int VersionId { get; private set; }
+        public int? VersionId { get; private set; }
 
         [ForeignKey("User")]
         public int LastModifiedBy { get; private set; }
+
+        [ForeignKey("Role")]
+        public int? PlatformRoleId { get; private set; }
 
         protected Platform() { }
 
@@ -38,9 +41,10 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <param name="reviewDate"></param>
         /// <param name="lastModifiedBy"></param>
         /// <param name="sourceReleaseDate"></param>
+        /// <param name="roleId"></param>
         /// <param name="id"></param>
-        public Platform(string name, int serviceId, int nationId, int versionId, DateTime? retirementDate, DateTime reviewDate, 
-            int lastModifiedBy,DateTime sourceReleaseDate, int id = default(int)) : base(id)
+        public Platform(string name, int serviceId, int nationId, int? versionId, DateTime? retirementDate, DateTime reviewDate, 
+            int lastModifiedBy,DateTime sourceReleaseDate, int? roleId, int id = default(int)) : base(id)
         {
             Name = name;
             ServiceId = serviceId;
@@ -50,6 +54,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
             ReviewDate = reviewDate;
             LastModifiedBy = lastModifiedBy;
             SourceReleaseDate = sourceReleaseDate;
+            PlatformRoleId = roleId;
         }
 
         public Service Service { get; set; }
@@ -59,5 +64,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         public PlatformVersion Version { get; set; }
 
         public User User { get; set; }
+
+        public PlatformRole Role { get; set; }
     }
 }
