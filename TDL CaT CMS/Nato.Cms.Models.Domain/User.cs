@@ -6,42 +6,6 @@ using System.Text.RegularExpressions;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Attribute for Statuses that require a SubStatus.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresSubStatusAttribute : Attribute { }
-
-    /// <summary>
-    /// Attribute for Statuses that require a Title.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresTitleAttribute : Attribute { }
-
-    /// <summary>
-    /// Attribute for Statuses that require a Rank.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresRankAttribute : Attribute { }
-
-    /// <summary>
-    /// Attribute for Statuses that require a NSN/DSN number.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresNsnAttribute : Attribute { }
-
-    /// <summary>
-    /// Attribute for Statuses that require a NATO Organisation.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresNatoOrganisationAttribute : Attribute { }
-
-    /// <summary>
-    /// Attribute for NATO Organisations that require a Support Staff group.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresSupportStaffAttribute : Attribute { }
-
-    /// <summary>
     /// Represents a user in the system
     /// </summary>
     public class User : DataStoreEntityBase<User, int>
@@ -51,17 +15,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Statuses
         {
-            [RequiresRank]
-            [RequiresNsn]
             Military = 0,
-            [RequiresSubStatus]
-            [RequiresNsn]
             Government = 1,
-            [RequiresNatoOrganisation]
-            [RequiresSubStatus]
-            [RequiresNsn]
             NATO = 2,
-            [RequiresTitle]
             Industry = 3
         }
 
@@ -70,9 +26,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum SubStatuses
         {
-            [RequiresRank]
             Military = 0,
-            [RequiresTitle]
             Civilian = 1
         }
 
