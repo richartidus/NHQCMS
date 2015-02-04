@@ -79,10 +79,6 @@ namespace Nato.Cms.App.Web.Helpers
                 modelState.AddModelError<RequestAccessViewModel, User.SubStatuses?>(fields => fields.SubStatus, "Sub Status is required.");
                 fieldsValid = false;
             }
-            else if(!ValidateSubStatus(model, modelState))
-            {
-                fieldsValid = false;
-            }
 
             if (string.IsNullOrWhiteSpace(model.Organisation))
             {
@@ -167,13 +163,17 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="model">Data to validate.</param>
         /// <param name="modelState">The model state to add error messages to.</param>
         /// <returns>True if required fields are filled in, false otherwise.</returns>
-        private static bool ValidateSubStatus(RequestAccessViewModel model, ModelStateDictionary modelState)
+        public static bool ValidateSubStatus(RequestAccessViewModel model, ModelStateDictionary modelState)
         {
             var fieldsValid = false;
 
             if (model.SubStatus == User.SubStatuses.Military)
             {
                 fieldsValid = ValidateSubStatusMilitaryFields(model, modelState);
+            }
+            else if (model.SubStatus == User.SubStatuses.Civilian)
+            {
+                fieldsValid = ValidateSubStatusCivilianFields(model, modelState);
             }
 
             return fieldsValid;
@@ -195,6 +195,25 @@ namespace Nato.Cms.App.Web.Helpers
                 fieldsValid = false;
             }
             
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Ensures that fields that become required when the Civilian sub status is chosen are filled in.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <param name="modelState">The model state to add error messages to.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private static bool ValidateSubStatusCivilianFields(RequestAccessViewModel model, ModelStateDictionary modelState)
+        {
+            var fieldsValid = true;
+
+            if (model.TitleId == null)
+            {
+                modelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.TitleId, "Title is required.");
+                fieldsValid = false;
+            }
+
             return fieldsValid;
         }
     }

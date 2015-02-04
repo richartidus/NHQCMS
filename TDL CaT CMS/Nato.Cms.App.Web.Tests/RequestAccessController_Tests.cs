@@ -271,6 +271,24 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Ensures correct fields are marked as required if the SubStatus field is set to Civilian.
+        /// </summary>
+        [TestMethod]
+        public void SubStatusCivilianRequiredFields_Test()
+        {
+            var controller = GetController();
+            var postedModel = new RequestAccessViewModel
+            {
+                Status = User.Statuses.Government,
+                SubStatus = User.SubStatuses.Civilian
+            };
+
+            var result = controller.Index(postedModel);
+
+            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.TitleId));
+        }
+
+        /// <summary>
         /// Checks to make sure the model state has a field with an error that it is required.
         /// </summary>
         /// <typeparam name="TProperty">The data type the field stores.</typeparam>

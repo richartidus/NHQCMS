@@ -190,6 +190,11 @@ namespace Nato.Cms.App.Web.Controllers
                     break;
             }
 
+            if (model.SubStatus != null)
+            {
+                fieldsValid = RequestAccessValidationHelper.ValidateSubStatus(model, ModelState);
+            }
+
             return fieldsValid;
         }
 
