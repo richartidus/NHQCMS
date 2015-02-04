@@ -150,14 +150,71 @@ namespace Nato.Cms.App.Web.Controllers
 
             var modelStateValid = ModelState.IsValid;
             var addressFieldsValid = ValidateAddressLineFields(model);
+            var additionalRequiredFieldsValid = ValidateAdditionalFields(model);
 
             if (modelStateValid
-                && addressFieldsValid)
+                && addressFieldsValid
+                && additionalRequiredFieldsValid)
             {
                 isValid = true;
             }
 
             return isValid;
+        }
+
+        /// <summary>
+        /// Checks to see if additional required fields are filled in (e.g. fields that appear when Status is changed).
+        /// </summary>
+        /// <param name="model">The data to check for required fields.</param>
+        /// <returns>True if required fields are valid, false otherwise.</returns>
+        private bool ValidateAdditionalFields(RequestAccessViewModel model)
+        {
+            var fieldsValid = false;
+
+            switch (model.Status)
+            {
+                case CmsUser.Statuses.Military:
+                    fieldsValid = ValidateMilitaryFields(model);
+                    break;
+                default:
+                    fieldsValid = true;
+                    break;
+            }
+
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Ensures that fields that become required when the Military status is chosen are filled in.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private bool ValidateMilitaryFields(RequestAccessViewModel model)
+        {
+            var fieldsValid = true;
+
+            if (model.RankId == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.RankId, "Rank is required.");
+                fieldsValid = false;
+            }
+            if (string.IsNullOrWhiteSpace(model.Organisation))
+            {
+                ModelState.AddModelError<RequestAccessViewModel, string>(fields => fields.Organisation, "Organisation is required.");
+                fieldsValid = false;
+            }
+            if (model.GroupId == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.GroupId, "Group is required.");
+                fieldsValid = false;
+            }
+            if (model.UserType == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(fields => fields.UserType, "User Type is required.");
+                fieldsValid = false;
+            }
+
+            return fieldsValid;
         }
 
         /// <summary>

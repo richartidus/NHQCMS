@@ -8,6 +8,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System;
+using System.Linq.Expressions;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
@@ -170,6 +171,64 @@ namespace Nato.Cms.App.Web.Tests
             controller.Index(model);
 
             mockRankTitleRepo.Verify(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>()));
+        }
+
+        /// <summary>
+        /// Ensures correct fields are marked as required if the Status field is set to Military.
+        /// </summary>
+        [TestMethod]
+        public void StatusMilitaryRequiredFields_Test()
+        {
+            var controller = GetController();
+            var postedModel = new RequestAccessViewModel
+            {
+                Status = User.Statuses.Military
+            };
+
+            var result = controller.Index(postedModel);
+
+            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.RankId));
+            Assert.IsTrue(CheckModelStateContainsRequiredField<string>(controller.ModelState, model => model.Organisation));
+            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.GroupId));
+            Assert.IsTrue(CheckModelStateContainsRequiredField<Account.Roles?>(controller.ModelState, model => model.UserType));
+        }
+
+        /// <summary>
+        /// Checks to make sure the model state has a field with an error that it is required.
+        /// </summary>
+        /// <typeparam name="TProperty">The data type the field stores.</typeparam>
+        /// <param name="fieldExpression">Expression to the field.</param>
+        /// <returns>True if field has a required error on it, false otherwise.</returns>
+        private bool CheckModelStateContainsRequiredField<TProperty>(ModelStateDictionary modelState,
+            Expression<Func<RequestAccessViewModel, TProperty>> fieldExpression)
+        {
+            var containsRequiredField = false;
+
+            var fieldModelState = modelState[GetFieldKeyName<TProperty>(fieldExpression)];
+
+            if (fieldModelState != null)
+            {
+                foreach (var error in fieldModelState.Errors)
+                {
+                    if (error.ErrorMessage.Contains("is required."))
+                    {
+                        containsRequiredField = true;
+                    }
+                }
+            }
+
+            return containsRequiredField;
+        }
+
+        /// <summary>
+        /// Gets the string used as the key for a field.
+        /// </summary>
+        /// <typeparam name="TProperty">The type of variable the field stores.</typeparam>
+        /// <param name="expression">Expression of the field to get the key for.</param>
+        /// <returns>String of the name used as the key for a field.</returns>
+        private string GetFieldKeyName<TProperty>(Expression<Func<RequestAccessViewModel, TProperty>> expression)
+        {
+            return ExpressionHelper.GetExpressionText(expression);
         }
 
         /// <summary>
