@@ -36,6 +36,7 @@
 <script>
     var initiatedGroups = false;
     var initiatedTypes = false;
+
     $(document).ready(function () {
         GetGroups();
         GetTypes();
@@ -49,7 +50,6 @@
     });
 
     function InitialDocumentLoad() {
-
         if (initiatedGroups === true && initiatedTypes === true) {
             GetDocuments();
         } else {
@@ -86,7 +86,7 @@
         };
         $.getJSON("@Url.Action("GetListOfDocuments", "Agenda")", query, function (data) {
             $.each(data, function (key, value) {
-                var option = $('<option />').val(value.DocId).text(value.Title);
+                var option = $('<option />').val(value.RevisionId).text(value.RevisionName);
                 $("#referenceDocuments").append(option);
             });
         });

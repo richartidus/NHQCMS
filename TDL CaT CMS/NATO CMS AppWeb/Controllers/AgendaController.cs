@@ -346,20 +346,15 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
         {
-            var groups = GetListOfDocumentIdsBasedOnGroup(viewModel.GroupId);
-            var documents = GetListOfDocumentIdsBasedOnDocumentType(viewModel.TypeId);
-            var documentViewModel = new List<DocumentsViewModel>();
-            foreach (var item in documents)
-            {
-                if (groups.Select(group => group.DocumentId).Contains(item))
-                {
-                    var documentTitle = groups.Where(group => group.DocumentId == item).Select(d => d.Title).FirstOrDefault();
-                    documentViewModel.Add(new DocumentsViewModel { DocId = item, Title = documentTitle });
-                }
-            }
-            documentViewModel = documentViewModel.OrderBy(document => document.Title).ToList();
 
-            return Json(documentViewModel, JsonRequestBehavior.AllowGet);
+            var publishedGroupDocuments = _repositoryFacade.DocumentRepository.Get(document=>document.DocTypeId == viewModel.TypeId);
+            publishedGroupDocuments = publishedGroupDocuments
+                .Where(document=> document.SubmittedTo().Id == viewModel.GroupId                  
+                && document.GetPublishedRevisions().Count() > 0);
+            
+           var matchingReferences = publishedGroupDocuments.Select(d=> new AgendaReferenceViewModel(){RevisionId=d.GetLatestRevision().Id,RevisionName=d.GetLatestRevision().Name});
+
+           return Json(matchingReferences, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -379,8 +374,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>It is the <see cref="DocumentType"/> that contains the name of the document which is why this is returned.</returns>
         private IEnumerable<int> GetListOfDocumentIdsBasedOnDocumentType(int typeId)
         {
-            return _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId)
-                .Select(document => document.Id);
+            var meh = _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId);
+            
+            
+            return meh.Select(document => document.Id);
+        }
+
+
+        private IEnumerable<Document> GetListOfPublishedDocumentsBasedOnType(int typeId)
+        {
+           return _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId && document.GetPublishedRevisions().Count()>0);
         }
     }
 }

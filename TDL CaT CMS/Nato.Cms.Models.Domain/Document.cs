@@ -1,4 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics;
+using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -38,5 +43,55 @@ namespace Nato.Cms.Models.Domain
         public virtual DocumentType DocType { get; set; }
 
         public virtual ParticipatingEntity Source { get; set; }
+
+        private ICollection<FileRevision> m_revisions = new Collection<FileRevision>();
+
+        public virtual ICollection<FileRevision> Revisions
+        {
+            get
+            { return m_revisions; }
+        }
+
+        /// <summary>
+        /// Returns the revisions of this document that are publicly available 
+        /// </summary>
+        /// <returns></returns>
+        public IEnumerable<FileRevision> GetPublishedRevisions()
+        {
+            return Revisions.Where(r => r.Status == FileStatus.Accepted);
+        }
+
+        public Group SubmittedTo()
+        {
+            if(Revisions.FirstOrDefault()!=null)
+            {
+                return Revisions.FirstOrDefault().Meeting.Group;
+            }
+            else
+            {
+                Debug.WriteLine(this.Id);
+                return new Group(0, "Whoops");
+            }
+
+        }
+
+
+        public FileRevision GetRevision(int revisionId)
+        {
+            var matchingRevision = Revisions.Where(r=>r.Id == revisionId).FirstOrDefault();
+
+            if(matchingRevision==default(FileRevision))
+            {
+                throw new ArgumentException("No revision matching Id found");
+            }
+            return matchingRevision;
+        }
+
+        public FileRevision GetLatestRevision()
+        {          
+            var latestRevisionNumber = GetPublishedRevisions().Max(r => r.RevisionNumber);
+            return GetPublishedRevisions().Where(r => r.RevisionNumber == latestRevisionNumber).FirstOrDefault();
+        }
+
     }
 }
