@@ -280,7 +280,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets a new database transaction context.
         /// </summary>
         /// <returns>New DbContextTransaction via the repository facade.</returns>
-        private DbContextTransaction NewDbTransaction()
+        private ITransaction NewDbTransaction()
         {
             return m_repositoryFacade.UserRepository.BeginTransaction();
         }
