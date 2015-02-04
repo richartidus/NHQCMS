@@ -356,6 +356,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(documentViewModel, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Use the <see cref="FileRevision"/> to get documents by groupId.
+        /// </summary>
+        /// <param name="groupId">Using FileRevision, access Meeting then groupId.</param>
+        /// <returns>List of Document Id's for a given group.</returns>
         private IEnumerable<int> GetListOfDocumentIdsBasedOnGroup(int groupId)
         {
             return _repositoryFacade.FileBaseRepository.Get<FileRevision>()
@@ -363,6 +368,11 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(file => file.DocumentId);
         }
 
+        /// <summary>
+        /// TypeId is contained within document under <see cref="FileTypeId"/>.
+        /// </summary>
+        /// <param name="typeId">A Document is related to a Document Type. Filter by typeId.</param>
+        /// <returns>It is the <see cref="DocumentType"/> that contains the name of the document which is why this is returned.</returns>
         private IEnumerable<DocumentType> GetListOfDocumentsBasedOnDocumentType(int typeId)
         {
             return _repositoryFacade.DocTypeRepository.Get()
