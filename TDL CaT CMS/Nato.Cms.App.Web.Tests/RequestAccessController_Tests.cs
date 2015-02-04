@@ -214,6 +214,24 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Ensures correct fields are marked as required if the Status field is set to NATO.
+        /// </summary>
+        [TestMethod]
+        public void StatusNatoRequiredFields_Test()
+        {
+            var controller = GetController();
+            var postedModel = new RequestAccessViewModel
+            {
+                Status = User.Statuses.NATO
+            };
+
+            var result = controller.Index(postedModel);
+
+            Assert.IsTrue(CheckModelStateContainsRequiredField<User.SubStatuses?>(controller.ModelState, model => model.SubStatus));
+            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.OrganisationId));
+        }
+
+        /// <summary>
         /// Checks to make sure the model state has a field with an error that it is required.
         /// </summary>
         /// <typeparam name="TProperty">The data type the field stores.</typeparam>

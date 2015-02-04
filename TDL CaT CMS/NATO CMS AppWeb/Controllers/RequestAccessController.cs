@@ -179,6 +179,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case CmsUser.Statuses.Government:
                     fieldsValid = ValidateGovernmentFields(model);
                     break;
+                case CmsUser.Statuses.NATO:
+                    fieldsValid = ValidateNatoFields(model);
+                    break;
                 default:
                     fieldsValid = true;
                     break;
@@ -247,6 +250,29 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.UserType == null)
             {
                 ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(fields => fields.UserType, "User Type is required.");
+                fieldsValid = false;
+            }
+
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Ensures that fields that become required when the NATO status is chosen are filled in.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private bool ValidateNatoFields(RequestAccessViewModel model)
+        {
+            var fieldsValid = true;
+
+            if (model.SubStatus == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, CmsUser.SubStatuses?>(fields => fields.SubStatus, "Sub Status is required.");
+                fieldsValid = false;
+            }
+            if (model.OrganisationId == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.OrganisationId, "NATO Organisation is required.");
                 fieldsValid = false;
             }
 
