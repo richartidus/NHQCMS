@@ -182,6 +182,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case CmsUser.Statuses.NATO:
                     fieldsValid = ValidateNatoFields(model);
                     break;
+                case CmsUser.Statuses.Industry:
+                    fieldsValid = ValidateIndustryFields(model);
+                    break;
                 default:
                     fieldsValid = true;
                     break;
@@ -273,6 +276,39 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.OrganisationId == null)
             {
                 ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.OrganisationId, "NATO Organisation is required.");
+                fieldsValid = false;
+            }
+
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Ensures that fields that become required when the Industry status is chosen are filled in.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private bool ValidateIndustryFields(RequestAccessViewModel model)
+        {
+            var fieldsValid = true;
+
+            if (model.TitleId == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.TitleId, "Title is required.");
+                fieldsValid = false;
+            }
+            if (string.IsNullOrWhiteSpace(model.Organisation))
+            {
+                ModelState.AddModelError<RequestAccessViewModel, string>(fields => fields.Organisation, "Organisation is required.");
+                fieldsValid = false;
+            }
+            if (model.GroupId == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.GroupId, "Group is required.");
+                fieldsValid = false;
+            }
+            if (model.UserType == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(fields => fields.UserType, "User Type is required.");
                 fieldsValid = false;
             }
 

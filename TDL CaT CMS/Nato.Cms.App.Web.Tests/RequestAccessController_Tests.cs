@@ -138,6 +138,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.Object.NatoRankTitleRepository = mockRankTitleRepo.Object;
 
             var model = GetValidModel();
+            model.Status = User.Statuses.Military;
             model.RankId = testRankId;
             model.TitleId = null;
 
@@ -229,6 +230,26 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsTrue(CheckModelStateContainsRequiredField<User.SubStatuses?>(controller.ModelState, model => model.SubStatus));
             Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.OrganisationId));
+        }
+
+        /// <summary>
+        /// Ensures correct fields are marked as required if the Status field is set to Industry.
+        /// </summary>
+        [TestMethod]
+        public void StatusIndustryRequiredFields_Test()
+        {
+            var controller = GetController();
+            var postedModel = new RequestAccessViewModel
+            {
+                Status = User.Statuses.Industry
+            };
+
+            var result = controller.Index(postedModel);
+
+            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.TitleId));
+            Assert.IsTrue(CheckModelStateContainsRequiredField<string>(controller.ModelState, model => model.Organisation));
+            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.GroupId));
+            Assert.IsTrue(CheckModelStateContainsRequiredField<Account.Roles?>(controller.ModelState, model => model.UserType));
         }
 
         /// <summary>
