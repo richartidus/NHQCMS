@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             m_SampleNationRepositoryCallCount = 0;
             var mockNationRepo = new Mock<IParticipatingEntityRepository>();
-            mockNationRepo.Setup(repo => repo.Save(It.IsAny<ParticipatingEntity>())).Callback<ParticipatingEntity>
+            mockNationRepo.Setup(repo => repo.Save(It.IsAny<DocumentOwner>())).Callback<DocumentOwner>
                 (n => m_SampleNationRepositoryCallCount++);
             MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
         }

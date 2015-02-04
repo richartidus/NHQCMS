@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Responsible for representing a Nation within the Domain model 
     /// </summary>
-    public class Nation:ParticipatingEntity
+    public class Nation:DocumentOwner
     {
         /// <summary>
         /// Length of standard abbreviation

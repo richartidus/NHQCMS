@@ -704,15 +704,15 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The participating entity the user is associated with.
         /// </summary>
-        public virtual ParticipatingEntity AssociatedBody { get; set; }
+        public virtual DocumentOwner AssociatedBody { get; set; }
 
         /// <summary>
         /// Gets the users participating entity.
         /// </summary>
         /// <returns>The associated body if they have one, otherwise returns their nationality.</returns>
-        public ParticipatingEntity GetParticipatingEntity()
+        public DocumentOwner GetParticipatingEntity()
         {
-            var participatingEntity = default(ParticipatingEntity);
+            var participatingEntity = default(DocumentOwner);
 
             if (AssociatedBody == null)
             {

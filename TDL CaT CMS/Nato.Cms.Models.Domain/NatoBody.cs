@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a contributing entity within the CMS which are part of NATO.
     /// </summary>
-    public class NatoBody:ParticipatingEntity
+    public class NatoBody:DocumentOwner
     {
 
         /// <summary>

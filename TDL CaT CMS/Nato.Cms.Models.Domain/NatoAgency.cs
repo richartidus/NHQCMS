@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a NATO agency within the domain
     /// </summary>
-    public class NatoAgency:ParticipatingEntity
+    public class NatoAgency:DocumentOwner
     {
         /// <summary>
         /// Maximum length an abbreviation can be

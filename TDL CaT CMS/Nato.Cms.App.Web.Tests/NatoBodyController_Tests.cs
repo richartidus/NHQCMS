@@ -146,11 +146,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionConvertsModelForRepositoryCorrectly_Test()
         {
-            var natoBodies = new List<ParticipatingEntity>();
+            var natoBodies = new List<DocumentOwner>();
 
             var repository = new Mock<IParticipatingEntityRepository>();
-            repository.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()))
-                .Callback<ParticipatingEntity>(natoBodies.Add);
+            repository.Setup(r => r.Save(It.IsAny<DocumentOwner>()))
+                .Callback<DocumentOwner>(natoBodies.Add);
 
             var controller = new NatoBodyController(repository.Object);
             var viewModel = AlliedCommandTransformationViewModel;
@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var repository = new Mock<IParticipatingEntityRepository>();
-            repository.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()));
+            repository.Setup(r => r.Save(It.IsAny<DocumentOwner>()));
 
             var controller = new NatoBodyController(repository.Object);
             var viewModel = AlliedCommandTransformationViewModel;
@@ -187,7 +187,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionModelStateErrorReturnsViewWithModel_Test()
         {
             var repository = new Mock<IParticipatingEntityRepository>();
-            repository.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()));
+            repository.Setup(r => r.Save(It.IsAny<DocumentOwner>()));
 
             var controller = new NatoBodyController(repository.Object);
             controller.ModelState.AddModelError("test", "test");
@@ -279,12 +279,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionAddsViewModelToRepository_Test()
         {
-            ParticipatingEntity savedDomainModel = null;
+            DocumentOwner savedDomainModel = null;
 
             var repo = new Mock<IParticipatingEntityRepository>();
 
-            repo.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()))
-                .Callback<ParticipatingEntity>(nb => savedDomainModel = nb);
+            repo.Setup(r => r.Save(It.IsAny<DocumentOwner>()))
+                .Callback<DocumentOwner>(nb => savedDomainModel = nb);
 
             var controller = new NatoBodyController(repo.Object);
             controller.Update(AlliedCommandTransformationViewModel);
@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Tests
           
 
             var repo = new Mock<IParticipatingEntityRepository>();
-            repo.Setup(r => r.Save(It.IsAny<ParticipatingEntity>()))
+            repo.Setup(r => r.Save(It.IsAny<DocumentOwner>()))
                 .Throws<Exception>();
 
             var controller = new NatoBodyController(repo.Object);

@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a support staff group.
     /// </summary>
-    public class SupportStaff : ParticipatingEntity
+    public class SupportStaff : DocumentOwner
     {
         /// <summary>
         /// The length of the abbreviation.

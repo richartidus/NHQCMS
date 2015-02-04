@@ -37,6 +37,6 @@ namespace Nato.Cms.Models.Domain
         
         public virtual DocumentType DocType { get; set; }
 
-        public virtual ParticipatingEntity Source { get; set; }
+        public virtual DocumentOwner Source { get; set; }
     }
 }

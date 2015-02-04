@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Participating Entities are either Nations or agencies that participate in the system
+    /// Document owners are a <see cref="NatoWorkingStructureEntity"/>" who can produce documents within the CMS
     /// </summary>
-    public abstract class ParticipatingEntity : DataStoreEntityBase<ParticipatingEntity, int>
+    public abstract class DocumentOwner : DataStoreEntityBase<DocumentOwner, int>
     {
         /// <summary>
         /// Maximum length allowed for partcipating entities
@@ -147,7 +147,7 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="abbreviation"></param>
-        protected ParticipatingEntity(int id, string name, ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, ParticipatingEntityType type, string nameValidRegex)
+        protected DocumentOwner(int id, string name, ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, ParticipatingEntityType type, string nameValidRegex)
             : base(id)
         {
             m_Abbreviation_Max_Length = abbreviationLength;
@@ -160,7 +160,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Entity framework constructor
         /// </summary>
-        protected ParticipatingEntity(ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, ParticipatingEntityType type, string nameValidRegex)
+        protected DocumentOwner(ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, ParticipatingEntityType type, string nameValidRegex)
         {
             m_Abbreviation_Max_Length = abbreviationLength;
             m_AbbreviationLengthType = abbreviationLengthType;
