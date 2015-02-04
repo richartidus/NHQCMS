@@ -77,6 +77,7 @@
     <Compile Include="FileBase.cs" />
     <Compile Include="FileRevision.cs" />
     <Compile Include="NatoBody.cs" />
+    <Compile Include="NTDLIP\Category.cs" />
     <Compile Include="NTDLIP\Platform.cs" />
     <Compile Include="NTDLIP\PlatformRole.cs" />
     <Compile Include="NTDLIP\PlatformVersion.cs" />
