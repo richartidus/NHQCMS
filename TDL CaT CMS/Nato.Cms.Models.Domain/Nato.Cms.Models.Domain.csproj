@@ -77,6 +77,12 @@
     <Compile Include="FileBase.cs" />
     <Compile Include="FileRevision.cs" />
     <Compile Include="NatoBody.cs" />
+    <Compile Include="NTDLIP\Platform.cs" />
+    <Compile Include="NTDLIP\PlatformRole.cs" />
+    <Compile Include="NTDLIP\PlatformVersion.cs" />
+    <Compile Include="NTDLIP\Priority.cs" />
+    <Compile Include="NTDLIP\RAGStatus.cs" />
+    <Compile Include="NTDLIP\Service.cs" />
     <Compile Include="ParticipatingEntity.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />
