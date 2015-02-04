@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.Controllers
             var isValid = false;
 
             var modelStateValid = ModelState.IsValid;
-            var addressFieldsValid = ValidateAddressLineFields(model);
+            var addressFieldsValid = RequestAccessValidationHelper.ValidateAddressLineFields(model, ModelState);
             var additionalRequiredFieldsValid = ValidateAdditionalFields(model);
 
             if (modelStateValid
@@ -174,16 +174,16 @@ namespace Nato.Cms.App.Web.Controllers
             switch (model.Status)
             {
                 case CmsUser.Statuses.Military:
-                    fieldsValid = ValidateMilitaryFields(model);
+                    fieldsValid = RequestAccessValidationHelper.ValidateMilitaryFields(model, ModelState);
                     break;
                 case CmsUser.Statuses.Government:
-                    fieldsValid = ValidateGovernmentFields(model);
+                    fieldsValid = RequestAccessValidationHelper.ValidateGovernmentFields(model, ModelState);
                     break;
                 case CmsUser.Statuses.NATO:
-                    fieldsValid = ValidateNatoFields(model);
+                    fieldsValid = RequestAccessValidationHelper.ValidateNatoFields(model, ModelState);
                     break;
                 case CmsUser.Statuses.Industry:
-                    fieldsValid = ValidateIndustryFields(model);
+                    fieldsValid = RequestAccessValidationHelper.ValidateIndustryFields(model, ModelState);
                     break;
                 default:
                     fieldsValid = true;
@@ -193,147 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
             return fieldsValid;
         }
 
-        /// <summary>
-        /// Ensures that fields that become required when the Military status is chosen are filled in.
-        /// </summary>
-        /// <param name="model">Data to validate.</param>
-        /// <returns>True if required fields are filled in, false otherwise.</returns>
-        private bool ValidateMilitaryFields(RequestAccessViewModel model)
-        {
-            var fieldsValid = true;
-
-            if (model.RankId == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.RankId, "Rank is required.");
-                fieldsValid = false;
-            }
-            if (string.IsNullOrWhiteSpace(model.Organisation))
-            {
-                ModelState.AddModelError<RequestAccessViewModel, string>(fields => fields.Organisation, "Organisation is required.");
-                fieldsValid = false;
-            }
-            if (model.GroupId == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.GroupId, "Group is required.");
-                fieldsValid = false;
-            }
-            if (model.UserType == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(fields => fields.UserType, "User Type is required.");
-                fieldsValid = false;
-            }
-
-            return fieldsValid;
-        }
-
-        /// <summary>
-        /// Ensures that fields that become required when the Government status is chosen are filled in.
-        /// </summary>
-        /// <param name="model">Data to validate.</param>
-        /// <returns>True if required fields are filled in, false otherwise.</returns>
-        private bool ValidateGovernmentFields(RequestAccessViewModel model)
-        {
-            var fieldsValid = true;
-
-            if (model.SubStatus == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, CmsUser.SubStatuses?>(fields => fields.SubStatus, "Sub Status is required.");
-                fieldsValid = false;
-            }
-            if (string.IsNullOrWhiteSpace(model.Organisation))
-            {
-                ModelState.AddModelError<RequestAccessViewModel, string>(fields => fields.Organisation, "Organisation is required.");
-                fieldsValid = false;
-            }
-            if (model.GroupId == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.GroupId, "Group is required.");
-                fieldsValid = false;
-            }
-            if (model.UserType == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(fields => fields.UserType, "User Type is required.");
-                fieldsValid = false;
-            }
-
-            return fieldsValid;
-        }
-
-        /// <summary>
-        /// Ensures that fields that become required when the NATO status is chosen are filled in.
-        /// </summary>
-        /// <param name="model">Data to validate.</param>
-        /// <returns>True if required fields are filled in, false otherwise.</returns>
-        private bool ValidateNatoFields(RequestAccessViewModel model)
-        {
-            var fieldsValid = true;
-
-            if (model.SubStatus == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, CmsUser.SubStatuses?>(fields => fields.SubStatus, "Sub Status is required.");
-                fieldsValid = false;
-            }
-            if (model.OrganisationId == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.OrganisationId, "NATO Organisation is required.");
-                fieldsValid = false;
-            }
-
-            return fieldsValid;
-        }
-
-        /// <summary>
-        /// Ensures that fields that become required when the Industry status is chosen are filled in.
-        /// </summary>
-        /// <param name="model">Data to validate.</param>
-        /// <returns>True if required fields are filled in, false otherwise.</returns>
-        private bool ValidateIndustryFields(RequestAccessViewModel model)
-        {
-            var fieldsValid = true;
-
-            if (model.TitleId == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.TitleId, "Title is required.");
-                fieldsValid = false;
-            }
-            if (string.IsNullOrWhiteSpace(model.Organisation))
-            {
-                ModelState.AddModelError<RequestAccessViewModel, string>(fields => fields.Organisation, "Organisation is required.");
-                fieldsValid = false;
-            }
-            if (model.GroupId == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.GroupId, "Group is required.");
-                fieldsValid = false;
-            }
-            if (model.UserType == null)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(fields => fields.UserType, "User Type is required.");
-                fieldsValid = false;
-            }
-
-            return fieldsValid;
-        }
-
-        /// <summary>
-        /// Checks to see if at least one of address line 1, 2 or 3 is filled in.
-        /// </summary>
-        /// <param name="model">Model containing data to validate.</param>
-        /// <returns>True if required fields are filled, false otherwise.</returns>
-        private bool ValidateAddressLineFields(RequestAccessViewModel model)
-        {
-            var requiredFieldsFilled = true;
-
-            if (string.IsNullOrWhiteSpace(model.AddressLine1)
-                && string.IsNullOrWhiteSpace(model.AddressLine2)
-                && string.IsNullOrWhiteSpace(model.AddressLine3))
-            {
-                ModelState.AddModelError(string.Empty, "At least one address line is required.");
-                requiredFieldsFilled = false;
-            }
-
-            return requiredFieldsFilled;
-        }
+        
 
         /// <summary>
         /// Checks the role the user selected as their User Type to see if it was a valid selection for requesting access.
