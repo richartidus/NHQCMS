@@ -141,6 +141,8 @@ namespace Nato.Cms.App.Web.Tests
             model.TitleId = null;
 
             controller.Index(model);
+
+            mockRankTitleRepo.Verify(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>()));
         }
 
         /// <summary>
@@ -166,6 +168,8 @@ namespace Nato.Cms.App.Web.Tests
             model.TitleId = testTitleId;
 
             controller.Index(model);
+
+            mockRankTitleRepo.Verify(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>()));
         }
 
         /// <summary>
