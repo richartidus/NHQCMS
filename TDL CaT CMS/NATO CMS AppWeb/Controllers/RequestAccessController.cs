@@ -176,6 +176,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case CmsUser.Statuses.Military:
                     fieldsValid = ValidateMilitaryFields(model);
                     break;
+                case CmsUser.Statuses.Government:
+                    fieldsValid = ValidateGovernmentFields(model);
+                    break;
                 default:
                     fieldsValid = true;
                     break;
@@ -196,6 +199,39 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.RankId == null)
             {
                 ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.RankId, "Rank is required.");
+                fieldsValid = false;
+            }
+            if (string.IsNullOrWhiteSpace(model.Organisation))
+            {
+                ModelState.AddModelError<RequestAccessViewModel, string>(fields => fields.Organisation, "Organisation is required.");
+                fieldsValid = false;
+            }
+            if (model.GroupId == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.GroupId, "Group is required.");
+                fieldsValid = false;
+            }
+            if (model.UserType == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(fields => fields.UserType, "User Type is required.");
+                fieldsValid = false;
+            }
+
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Ensures that fields that become required when the Government status is chosen are filled in.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private bool ValidateGovernmentFields(RequestAccessViewModel model)
+        {
+            var fieldsValid = true;
+
+            if (model.SubStatus == null)
+            {
+                ModelState.AddModelError<RequestAccessViewModel, CmsUser.SubStatuses?>(fields => fields.SubStatus, "Sub Status is required.");
                 fieldsValid = false;
             }
             if (string.IsNullOrWhiteSpace(model.Organisation))
