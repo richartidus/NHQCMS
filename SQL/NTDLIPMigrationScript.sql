@@ -130,4 +130,56 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Platform] OFF
 END
 -----------------------------------------------------------------------------------------------------------------------------
+-- Temporary manual insert of problem platforms all other missing ones are NATO and dont have an entity entry ---------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Platform] WHERE ID=1)
+BEGIN
+	SET IDENTITY_INSERT [cms].[dbo].[Platform] ON
+	INSERT INTO [cms].[dbo].[Platform] (Id,Name,ServiceId,NationId,VersionId,RetirementDate,ReviewDate,LastModifiedBy,SourceReleaseDate,PlatformRoleId,Archived)
+	VALUES (1,'TAC/MOBILE',2,29,1,CONVERT(DATETIME,'1901-01-01'),CONVERT(DATETIME,'2012-11-07'),1,CONVERT(DATETIME,'1901-01-01'),NULL,0),
+	(347,'F-16',1,21,null,null,CONVERT(DATETIME,'2013-10-30'),1,CONVERT(DATETIME,'2013-10-30'),null,0),
+	(480,'rtyrty',6,308,85,null,CONVERT(DATETIME,'2014-01-15'),1,CONVERT(DATETIME,'2014-01-15'),112,0)
+	SET IDENTITY_INSERT [cms].[dbo].[Platform] OFF
+END
+-----------------------------------------------------------------------------------------------------------------------------
+-- DataLink Migration -------------------------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DataLink])
+BEGIN
+	SET IDENTITY_INSERT [cms].[dbo].[DataLink] ON
+	INSERT INTO [cms].[dbo].[DataLink] (Id,CategoryId,Name,Archived)
+	SELECT d.ID,d.Category,d.DataLink,0
+	FROM [DLWGCMDB].[dbo].[NTDLIPDataLink] d
+	SET IDENTITY_INSERT [cms].[dbo].[DataLink] OFF
+END
+-----------------------------------------------------------------------------------------------------------------------------
+-- Platform Datalink Priority Migration -------------------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[PlatformDataLinkPriority])
+BEGIN
+	SET IDENTITY_INSERT [cms].[dbo].[PlatformDataLinkPriority] ON
+	INSERT INTO [cms].[dbo].[PlatformDataLinkPriority] (Id,PlatformId,DataLinkId,PriorityId,StartDate,EndDate,[Status],Archived)
+	SELECT p.ID,p.PlatformID,p.DataLinkID,p.PriorityID,p.StartDate,p.EndDate,2,0
+	FROM [DLWGCMDB].dbo.[NTDLIPPlatform_DL_Priority] p
+	WHERE P.RAGStatus LIKE '%Y%'
+	AND p.PlatformID NOT IN (15,34,242,299)
+
+	INSERT INTO [cms].[dbo].[PlatformDataLinkPriority] (Id,PlatformId,DataLinkId,PriorityId,StartDate,EndDate,[Status],Archived)
+	SELECT p.ID,p.PlatformID,p.DataLinkID,p.PriorityID,p.StartDate,p.EndDate,1,0
+	FROM [DLWGCMDB].dbo.[NTDLIPPlatform_DL_Priority] p
+	WHERE P.RAGStatus LIKE '%G%'
+	AND p.PlatformID NOT IN (15,34,242,299)
+
+	INSERT INTO [cms].[dbo].[PlatformDataLinkPriority] (Id,PlatformId,DataLinkId,PriorityId,StartDate,EndDate,[Status],Archived)
+	SELECT p.ID,p.PlatformID,p.DataLinkID,p.PriorityID,p.StartDate,p.EndDate,3,0
+	FROM [DLWGCMDB].dbo.[NTDLIPPlatform_DL_Priority] p
+	WHERE P.RAGStatus LIKE '%R%'
+	AND p.PlatformID NOT IN (15,34,242,299)
+
+	INSERT INTO [cms].[dbo].[PlatformDataLinkPriority] (Id,PlatformId,DataLinkId,PriorityId,StartDate,EndDate,[Status],Archived)
+	SELECT p.ID,p.PlatformID,p.DataLinkID,p.PriorityID,p.StartDate,p.EndDate,1,0
+	FROM [DLWGCMDB].dbo.[NTDLIPPlatform_DL_Priority] p
+	WHERE P.RAGStatus LIKE ''
+	AND p.PlatformID NOT IN (15,34,242,299)
+
+	SET IDENTITY_INSERT [cms].[dbo].[PlatformDataLinkPriority] OFF
+END
+-----------------------------------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------------------------------
