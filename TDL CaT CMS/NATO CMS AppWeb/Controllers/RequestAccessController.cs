@@ -6,7 +6,6 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using CmsUser = Nato.Cms.Models.Domain.User;

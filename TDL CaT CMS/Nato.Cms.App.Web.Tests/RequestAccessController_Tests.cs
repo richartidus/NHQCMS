@@ -1,15 +1,13 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Tests.Mocks;
-using Nato.Cms.App.Web.Services;
 using Moq;
+using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using System.Web.Mvc;
-using Nato.Cms.Models.Domain;
-using System.Data.Entity;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -39,32 +37,47 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void ValidRequestAccessViewModel_Test()
         {
-            var controller = GetController();
-            var model = new RequestAccessViewModel
-            {
-                Status       = User.Statuses.Industry,
-                TitleId      = 1,
-                LastName     = "Newman",
-                FirstName    = "Ben",
-                NationId     = 1,
-                Organisation = "borwell Ltd.",
-                GroupId      = 1,
-                UserType     = Account.Roles.User,
-                Position     = "Software Engineer",
-                Email        = "Ben.Newman@borwell.com",
-                Phone        = "441684377980",
-                AddressLine1 = "Unit 32",
-                AddressLine2 = "Malvern Hills Science Park",
-                AddressLine3 = "Geraldine Road",
-                City         = "Malvern",
-                ZipCode      = "WR14 3SZ",
-                CountryId    = 1
-            };
+            var mockFacade = default(Mock<RepositoryFacade>);
+            var controller = GetController(out mockFacade);
 
-            var result = controller.Index(model) as RedirectToRouteResult;
+            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
+            var mockTransaction = new Mock<ITransaction>();
+            mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
+            mockFacade.Object.UserRepository = mockUserRepo.Object;
 
+            var result = controller.Index(GetValidModel()) as RedirectToRouteResult;
+
+            mockUserRepo.Verify(userRepo => userRepo.Save(It.IsAny<User>()));
+            mockTransaction.Verify(transaction => transaction.Commit());
             Assert.AreEqual("User", result.RouteValues["controller"]);
             Assert.AreEqual("Login", result.RouteValues["action"]);
+        }
+
+        /// <summary>
+        /// Ensures that any DB changes are rolled back and that an exception is thrown should something go wrong.
+        /// </summary>
+        [TestMethod]
+        public void ExceptionRollsBackAndThrows_Test()
+        {
+            var mockFacade = default(Mock<RepositoryFacade>);
+            var controller = GetController(out mockFacade);
+
+            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
+            var mockTransaction = new Mock<ITransaction>();
+            mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
+            mockUserRepo.Setup(userRepo => userRepo.Save(It.IsAny<User>())).Throws(new Exception());
+            mockFacade.Object.UserRepository = mockUserRepo.Object;
+
+            try
+            {
+                controller.Index(GetValidModel());
+                Assert.Fail("An exception was not thrown.");
+            }
+            catch
+            {
+                mockTransaction.Verify(transaction => transaction.Rollback());
+                mockTransaction.Verify(transaction => transaction.Commit(), Times.Never);
+            }
         }
 
         /// <summary>
@@ -91,13 +104,11 @@ namespace Nato.Cms.App.Web.Tests
         public void MissingAddressReturnsModelError_Test()
         {
             var controller = GetController();
-            var model = new RequestAccessViewModel
-            {
-                AddressLine1 = null,
-                AddressLine2 = "",
-                AddressLine3 = null
-            };
-
+            var model = GetValidModel();
+            model.AddressLine1 = null;
+            model.AddressLine2 = "";
+            model.AddressLine3 = string.Empty;
+            
             var viewResult = controller.Index(model) as ViewResult;
 
             Assert.IsFalse(controller.ModelState.IsValid);
@@ -140,23 +151,59 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Gets a valid RequestAccessViewModel for use in tests.
+        /// </summary>
+        /// <returns>RequestAccessViewModel with valid data.</returns>
+        private RequestAccessViewModel GetValidModel()
+        {
+            var model = new RequestAccessViewModel
+            {
+                Status = User.Statuses.Industry,
+                TitleId = 1,
+                LastName = "Newman",
+                FirstName = "Ben",
+                NationId = 1,
+                Organisation = "borwell Ltd.",
+                GroupId = 1,
+                UserType = Account.Roles.User,
+                Position = "Software Engineer",
+                Email = "Ben.Newman@borwell.com",
+                Phone = "441684377980",
+                AddressLine1 = "Unit 32",
+                AddressLine2 = "Malvern Hills Science Park",
+                AddressLine3 = "Geraldine Road",
+                City = "Malvern",
+                ZipCode = "WR14 3SZ",
+                CountryId = 1
+            };
+
+            return model;
+        }
+
+        /// <summary>
+        /// Gets a request access controller with mocked services to use during testing.
+        /// </summary>
+        /// <param name="mockFacade">RepositoryFacade used to construct controller. Can be used later to configure moq (setup, callback etc.).</param>
+        /// <returns>RequestAccessController with mocked facades and services.</returns>
+        private RequestAccessController GetController(out Mock<RepositoryFacade> mockFacade)
+        {
+            var mockMembershipService = new Mock<IMembershipService>();
+            var mockProfileService = new Mock<IProfileService>();
+            mockFacade = RepositoryFacadeMocker.MockFacade();
+
+            var controller = new RequestAccessController(mockFacade.Object, mockMembershipService.Object, mockProfileService.Object);
+
+            return controller;
+        }
+
+        /// <summary>
         /// Gets a request access controller with mocked services to use during testing.
         /// </summary>
         /// <returns>RequestAccessController constructed with basic mocked facades and services.</returns>
         private RequestAccessController GetController()
         {
-            var mockMembershipService = new Mock<IMembershipService>();
-            var mockProfileService = new Mock<IProfileService>();
-
-            var mockFacade = RepositoryFacadeMocker.MockFacade();
-
-            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
-            mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(new Mock<ITransaction>().Object);
-            mockFacade.Object.UserRepository = mockUserRepo.Object;
-
-            var controller = new RequestAccessController(mockFacade.Object, mockMembershipService.Object, mockProfileService.Object);
-
-            return controller;
+            var mockFacade = default(Mock<RepositoryFacade>);
+            return GetController(out mockFacade);
         }
     }
 }
