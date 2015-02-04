@@ -63,6 +63,7 @@
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
     <Compile Include="NTDLIP\CategoryTests.cs" />
+    <Compile Include="NTDLIP\DataLinkTests.cs" />
     <Compile Include="NTDLIP\PlatformRoleTests.cs" />
     <Compile Include="NTDLIP\PlatformTests.cs" />
     <Compile Include="NTDLIP\PlatformVersionTests.cs" />

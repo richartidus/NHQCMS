@@ -424,12 +424,15 @@
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\CategoryMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformRoleMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformVersionMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PriorityMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\ServiceMap.cs" />
     <Compile Include="NTDLIP\NTDLIPFacade.cs" />
+    <Compile Include="NTDLIP\Repositiories\CategoryRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\ICategoryRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRoleRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformVersionRepository.cs" />
