@@ -17,9 +17,9 @@ BEGIN
 	INSERT [cms].[dbo].[Community] ([Id], [Name], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative (ICI)', 0);
 	SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
-	SET IDENTITY_INSERT [cms].[dbo].[ParticipatingEntity] ON;
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
 
-	INSERT INTO [cms].[dbo].[ParticipatingEntity] ("Id", "Name", "Abbreviation","Type","Archived") VALUES
+	INSERT INTO [cms].[dbo].[DocumentOwner] ("Id", "Name", "Abbreviation","Type","Archived") VALUES
 	(2, N'Albania', N'ALB',0,0),
 	(3, N'Belgium', N'BEL',0,0),
 	(4, N'Bulgaria', N'BGR',0,0),
@@ -135,7 +135,7 @@ BEGIN
 	(336, N'Crypto CaT Support Staff', N'CYS', 4, 0),
 	(337, N'Common Criteria CaT Support Staff', N'CCS', 4, 0),
 	(338, N'Cyber Defence CaT Support Staff', N'CDS', 4, 0);
-	SET IDENTITY_INSERT [cms].[dbo].[ParticipatingEntity] OFF;
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] OFF;
 
 	INSERT INTO [cms].[dbo].[SupportStaff]("Id") VALUES
 	(300),
@@ -445,7 +445,7 @@ SET @TDLCatId = (SELECT Id FROM [cms].[dbo].[Group] WHERE Name='TDL CaT')
 INSERT INTO @TempNationMatching(newNationId,oldNationId)
 SELECT NewNation.Id,OldNation.NationID
 FROM [DLWGCMDB].DBO.Nation OldNation
-INNER JOIN [cms].dbo.ParticipatingEntity NewNation
+INNER JOIN [cms].dbo.DocumentOwner NewNation
 ON OldNation.[3Character] COLLATE DATABASE_DEFAULT = NewNation.Abbreviation COLLATE DATABASE_DEFAULT
 --------------------------------------------------------------------------------------------------------------------------
 
