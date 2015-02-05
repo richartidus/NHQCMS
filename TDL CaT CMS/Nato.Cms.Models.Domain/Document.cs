@@ -67,15 +67,9 @@ namespace Nato.Cms.Models.Domain
             return Revisions.FirstOrDefault().Meeting.Group;
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="revisionId"></param>
-        /// <returns></returns>
         public FileRevision GetRevision(int revisionId)
         {
             var matchingRevision = Revisions.Where(r => r.Id == revisionId).FirstOrDefault();
-
             if (matchingRevision == default(FileRevision))
             {
                 throw new ArgumentException("No revision matching Id found");

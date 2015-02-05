@@ -334,7 +334,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Title });
             }
-            documentTypeViewModel = documentTypeViewModel.OrderBy(type => type.Title).ToList();
+            documentTypeViewModel = documentTypeViewModel.OrderByDescending(type => type.Title).ToList();
 
             return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
         }

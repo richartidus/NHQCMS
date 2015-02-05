@@ -527,7 +527,6 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Return_List_Of_Groups()
         {
-            var mockContext = new Mock<IGroupRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
 
@@ -539,7 +538,6 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Find_List_Of_Document_Types_Based_On_Group()
         {
-            var mockContext = new Mock<IDocumentTypeRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
 
@@ -551,7 +549,6 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Return_Documents()
         {
-            var mockContext = new Mock<IDocumentRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
 
@@ -560,6 +557,44 @@ namespace Nato.Cms.App.Web.Tests
             var result = controller.GetListOfDocuments(viewModel);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        [TestMethod]
+        public void Get_List_Of_Document_Based_On_View_Model()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var viewModel = new AgendaReferenceDocumentQueryViewModel {GroupId = 2, TypeId = 3};
+            var controller = new AgendaController(mockFacade);
+            var result = controller.GetListOfDocuments(viewModel);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        /// <summary>
+        /// Return all the References for an Agenda item as References relate to the Agenda.
+        /// </summary>
+        [TestMethod]
+        public void Get_References_Based_On_Agenda_Item_Id()
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Stores a new Reference pertaining to an Agenda Item Id.
+        /// </summary>
+        [TestMethod]
+        public void Save_New_Reference_To_An_Agneda()
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Removes a Reference from the agenda.
+        /// </summary>
+        [TestMethod]
+        public void Remove_Reference_From_An_Agenda()
+        {
+            throw new NotImplementedException();
         }
     }
 }
