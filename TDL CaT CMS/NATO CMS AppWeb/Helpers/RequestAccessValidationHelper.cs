@@ -231,6 +231,10 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 fieldsValid = ValidateNatoOrgNhqc3s(model, modelState);
             }
+            else
+            {
+                fieldsValid = ValidateNatoOrgOther(model, modelState);
+            }
 
             return fieldsValid;
         }
@@ -248,6 +252,30 @@ namespace Nato.Cms.App.Web.Helpers
             if (model.AssociatedBodyId == null)
             {
                 modelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.AssociatedBodyId, "Support Staff is required.");
+                fieldsValid = false;
+            }
+
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Ensures that fields that become required when the NATO Organisation is not set to NHQC3S are filled in.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <param name="modelState">The model state to add error messages to.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private static bool ValidateNatoOrgOther(RequestAccessViewModel model, ModelStateDictionary modelState)
+        {
+            var fieldsValid = true;
+
+            if (model.GroupId == null)
+            {
+                modelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.GroupId, "Group is required.");
+                fieldsValid = false;
+            }
+            if (model.UserType == null)
+            {
+                modelState.AddModelError<RequestAccessViewModel, Account.Roles?>(fields => fields.UserType, "User Type is required.");
                 fieldsValid = false;
             }
 
