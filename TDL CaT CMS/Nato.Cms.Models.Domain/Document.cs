@@ -67,7 +67,11 @@ namespace Nato.Cms.Models.Domain
             return Revisions.FirstOrDefault().Meeting.Group;
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="revisionId"></param>
+        /// <returns></returns>
         public FileRevision GetRevision(int revisionId)
         {
             var matchingRevision = Revisions.Where(r => r.Id == revisionId).FirstOrDefault();
@@ -79,6 +83,10 @@ namespace Nato.Cms.Models.Domain
             return matchingRevision;
         }
 
+        /// <summary>
+        /// Used to find the latest version of a Document for displaying in the Reference view.
+        /// </summary>
+        /// <returns></returns>
         public FileRevision GetLatestRevision()
         {
             var latestRevisionNumber = GetPublishedRevisions().Max(r => r.RevisionNumber);
