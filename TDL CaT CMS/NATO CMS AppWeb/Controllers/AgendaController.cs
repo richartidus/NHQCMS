@@ -377,10 +377,18 @@ namespace Nato.Cms.App.Web.Controllers
             return documentsWithMatchingType.Select(document => document.Id);
         }
 
-
+        /// <summary>
+        /// Where the Document is published, return all document of a given type.
+        /// </summary>
+        /// <param name="typeId">The unique Identity of the type which documents should be returned for.</param>
+        /// <returns>A list of published documents (where the file status is Accepted) based on the type given.</returns>
         private IEnumerable<Document> GetListOfPublishedDocumentsBasedOnType(int typeId)
         {
-           return _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId && document.GetPublishedRevisions().Count() > 0);
+           return _repositoryFacade.DocumentRepository
+               .Get(
+               document => document.DocTypeId == typeId 
+                   && document.GetPublishedRevisions().Count() > 0
+               );
         }
     }
 }
