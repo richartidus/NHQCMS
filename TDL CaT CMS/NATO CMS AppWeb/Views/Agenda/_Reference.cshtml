@@ -26,9 +26,9 @@
             <input id="referenceOrder" type="text" class="form-control">
         </form>
 
-        <form class="form-inline pull-right">
-            <button class="btn">Add</button>
-        </form>
+        <div class="form-inline pull-right">
+            <button class="btn btn-info" id="saveAgendaReference">Add</button>
+        </div>
 
     </div>
 </div>
@@ -47,13 +47,16 @@
         $('select[id="referenceType"]').change(function () {
             GetDocuments();
         });
+        $("#saveAgendaReference").on("click", function () {
+            SaveAgendaReference();
+        });
     });
 
     function InitialDocumentLoad() {
         if (initiatedGroups === true && initiatedTypes === true) {
             GetDocuments();
         } else {
-            setTimeout(InitialDocumentLoad, 100);
+            setTimeout(InitialDocumentLoad, 250);
         };
     };
 
@@ -89,6 +92,27 @@
                 var option = $('<option />').val(value.RevisionId).text(value.RevisionName);
                 $("#referenceDocuments").append(option);
             });
+        });
+    };
+
+    function SaveAgendaReference() {
+        var data = {
+            RevisionId: $('select[id="referenceDocuments"]').val(),
+            AgendaId: $('select[id="dropDownAgenda"]').val(),
+            Order: $("#referenceOrder").val(),
+            RevisionName: $('select[id="referenceDocuments"]').text(),
+        };
+
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("SaveAgendaReference","Agenda")",
+            data: data,
+            success: function () {
+                alert('success');
+            },
+            error: function () {
+                alert('failure');
+            }
         });
     };
 </script>

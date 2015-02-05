@@ -318,6 +318,10 @@
     <Compile Include="Migrations\201502031027463_AddAgendaReference.Designer.cs">
       <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs" />
+    <Compile Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.Designer.cs">
+      <DependentUpon>201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -748,6 +752,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502031027463_AddAgendaReference.resx">
       <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.resx">
+      <DependentUpon>201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

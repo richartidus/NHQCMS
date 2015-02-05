@@ -353,6 +353,7 @@ namespace Nato.Cms.App.Web.Controllers
                         RevisionId   = document.GetLatestRevision().Id,
                         RevisionName = document.GetLatestRevision().Name
                     });
+            matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
         }
 
@@ -399,20 +400,13 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public void SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            if (string.IsNullOrWhiteSpace(newReference.RevisionName))
+            var reference = new AgendaReferences
             {
-                throw new ArgumentException("Document Name was empty");
-            }
-            else
-            {
-                var reference = new AgendaReferences
-                {
-                    AgendaItemId = newReference.AgendaReferenceId,
-                    DocumentId = newReference.RevisionId,
-                    Order = newReference.Order
-                };
-                _repositoryFacade.AgendaReferenceRepository.Save(reference);
-            }
+                AgendaItemId = newReference.AgendaId,
+                DocumentId = newReference.RevisionId,
+                Order = newReference.Order
+            };
+            _repositoryFacade.AgendaReferenceRepository.Save(reference);
         }
     }
 }

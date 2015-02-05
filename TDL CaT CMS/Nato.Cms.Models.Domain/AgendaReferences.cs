@@ -8,11 +8,6 @@ namespace Nato.Cms.Models.Domain
     public class AgendaReferences : DataStoreEntityBase<AgendaReferences, int>
     {
         /// <summary>
-        /// Constructor used for loading from Entity Framework, this cannot be Private or lazy loading breaks.
-        /// </summary>
-        public AgendaReferences() { }
-
-        /// <summary>
         /// Order that the item should appear on the view.
         /// </summary>
         public int Order { get; set; }
@@ -37,6 +32,6 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Object Link for <see cref="DocumentId"/>.
         /// </summary>
-        public virtual Document Document { get; set; }
+        public virtual FileRevision Document { get; set; }
     }
 }
