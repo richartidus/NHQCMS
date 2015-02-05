@@ -195,6 +195,11 @@ namespace Nato.Cms.App.Web.Controllers
                 fieldsValid = RequestAccessValidationHelper.ValidateSubStatus(model, ModelState);
             }
 
+            if (model.OrganisationId != null)
+            {
+                fieldsValid = RequestAccessValidationHelper.ValidateNatoOrganisation(model, ModelState);
+            }
+
             return fieldsValid;
         }
 

@@ -289,6 +289,24 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Ensures correct fields are marked as required if the NATO Organisation field is set to NHQC3S.
+        /// </summary>
+        [TestMethod]
+        public void NatoOrganisationNhqc3sRequiredFields_Test()
+        {
+            var controller = GetController();
+            var postedModel = new RequestAccessViewModel
+            {
+                Status = User.Statuses.NATO,
+                OrganisationId = (int)User.NatoOrganisations.NHQC3S
+            };
+
+            var result = controller.Index(postedModel);
+
+            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.AssociatedBodyId));
+        }
+
+        /// <summary>
         /// Checks to make sure the model state has a field with an error that it is required.
         /// </summary>
         /// <typeparam name="TProperty">The data type the field stores.</typeparam>

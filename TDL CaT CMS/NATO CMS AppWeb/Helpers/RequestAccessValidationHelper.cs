@@ -216,5 +216,42 @@ namespace Nato.Cms.App.Web.Helpers
 
             return fieldsValid;
         }
+
+        /// <summary>
+        /// Validates fields related to the NATO Organisation field.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <param name="modelState">The model state to add error messages to.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        public static bool ValidateNatoOrganisation(RequestAccessViewModel model, ModelStateDictionary modelState)
+        {
+            var fieldsValid = false;
+
+            if (model.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            {
+                fieldsValid = ValidateNatoOrgNhqc3s(model, modelState);
+            }
+
+            return fieldsValid;
+        }
+
+        /// <summary>
+        /// Ensures that fields that become required when the NHQC3S NATO Organisation is chosen are filled in.
+        /// </summary>
+        /// <param name="model">Data to validate.</param>
+        /// <param name="modelState">The model state to add error messages to.</param>
+        /// <returns>True if required fields are filled in, false otherwise.</returns>
+        private static bool ValidateNatoOrgNhqc3s(RequestAccessViewModel model, ModelStateDictionary modelState)
+        {
+            var fieldsValid = true;
+
+            if (model.AssociatedBodyId == null)
+            {
+                modelState.AddModelError<RequestAccessViewModel, int?>(fields => fields.AssociatedBodyId, "Support Staff is required.");
+                fieldsValid = false;
+            }
+
+            return fieldsValid;
+        }
     }
 }
