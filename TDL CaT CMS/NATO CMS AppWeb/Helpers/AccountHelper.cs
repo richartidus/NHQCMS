@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="model">The model containing the Request Access form data.</param>
         /// <param name="requestingUser">The User requesting an account.</param>
         /// <returns>The pending account that is created for the user.</returns>
-        public static Account CreateAndStorePendingAccount(RequestAccountViewModel model, User requestingUser, RepositoryFacade m_repositoryFacade)
+        public static Account CreateAndStorePendingAccount(RequestAccountViewModel model, User requestingUser, RepositoryFacade m_repositoryFacade, bool isSupportStaffRequest = false)
         {
             var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
             var usersNationality = requestingUser.Nationality;
@@ -134,11 +134,15 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="group">The group the user is requesting access to.</param>
         /// <param name="nation">The users nationality.</param>
         /// <returns>The users initial account status.</returns>
-        private static Account.AccountStatus GetPendingStatus(Group group, Nation nation, IAccountRepository accountRepository)
+        private static Account.AccountStatus GetPendingStatus(Group group, Nation nation, IAccountRepository accountRepository, bool isSupportStaffRequest = false)
         {
             var pendingStatus = default(Account.AccountStatus);
 
-            if (CheckGroupForNationHoD(group, nation, accountRepository))
+            if (isSupportStaffRequest)
+            {
+                pendingStatus = Account.AccountStatus.AwaitingSupportStaffActivation;
+            }
+            else if (CheckGroupForNationHoD(group, nation, accountRepository))
             {
                 pendingStatus = Account.AccountStatus.AwaitingHoDApproval;
             }

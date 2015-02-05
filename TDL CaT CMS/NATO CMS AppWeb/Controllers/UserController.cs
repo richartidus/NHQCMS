@@ -170,7 +170,17 @@ namespace Nato.Cms.App.Web.Controllers
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Account.Roles.Manager);
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
 
-            var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts);
+            var pendingSupportStaffApprovals = default(List<Account>);
+            if(currentUser.AssociatedBody != null)
+            {
+                pendingSupportStaffApprovals = m_repositoryFacade.AccountRepository.Get().Where(account =>
+                account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
+                && account.User.AssociatedBody != null
+                && account.User.AssociatedBody.Id == currentUser.AssociatedBody.Id)
+                .ToList();
+            }
+
+            var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts, pendingSupportStaffApprovals);
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
@@ -268,6 +278,62 @@ namespace Nato.Cms.App.Web.Controllers
                                 NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
                                 systemUser, Notification.Categories.Information,
                                 String.Format("Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
+                                    targetAccount.Group.Name),
+                                "Group", "Manage/" + targetAccount.GroupId);
+
+                                targetAccount.Status = Account.AccountStatus.Activated;
+                            }
+
+                            m_repositoryFacade.AccountRepository.Save(targetAccount);
+                            transaction.Commit();
+                            TempData["ApprovalSuccess"] = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            TempData["ApprovalError"] = ex.Message;
+                            transaction.Rollback();
+                        }
+                    }
+                }
+                else if (targetAccount.Status == Account.AccountStatus.AwaitingSupportStaffActivation
+                    && currentUser.AssociatedBody != null
+                    && currentUser.AssociatedBody.Id == targetAccount.User.AssociatedBody.Id
+                    && model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                {
+                    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                    {
+                        try
+                        {
+                            targetAccount.ApprovedByManager = true;
+
+                            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
+                                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+
+                            if (!systemUser.HasLoginCredentials())
+                            {
+                                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+
+                                systemUser.CmsUser.CreationToken = creationToken;
+                                systemUser.SaveChanges();
+
+                                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
+                                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
+
+                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
+                                email.Subject = "Activate CMS Account";
+                                email.Body = String.Format(
+                                    "Your request for access to a support staff group has been activated. You can finish creating your account using the following link: {1}",
+                                    targetAccount.Group.Name, creationLink
+                                );
+                                EmailHelper.SendMessage(email);
+
+                                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
+                            }
+                            else
+                            {
+                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                                systemUser, Notification.Categories.Information,
+                                String.Format("Your request for access to a support staff group has been activated. You can now access the group in the CMS.",
                                     targetAccount.Group.Name),
                                 "Group", "Manage/" + targetAccount.GroupId);
 

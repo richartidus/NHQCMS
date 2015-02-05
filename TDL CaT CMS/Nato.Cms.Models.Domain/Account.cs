@@ -27,7 +27,9 @@ namespace Nato.Cms.Models.Domain
             AwaitingUserCreation = 2, //Used when user needs to create/verify their account via email link
             Activated = 3,
             Deactivated = 4,
-            Rejected = 5
+            Rejected = 5,
+            [Display(Name = "Awaiting Support Staff Activation")]
+            AwaitingSupportStaffActivation = 6,
         };
 
         /// <summary>
