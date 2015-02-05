@@ -1884,7 +1884,7 @@ BEGIN
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
-	SELECT c.DLCPCommentSheetID, REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),1,fm.NewStatusId,c.DateCreated,c.AcceptedDate
+	SELECT c.DLCPCommentSheetID, RTRIM(REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999))),1,fm.NewStatusId,c.DateCreated,c.AcceptedDate
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	JOIN [cms].[dbo].ChangeProposal d
 	ON c.DLCPID = d.Id
@@ -1904,7 +1904,7 @@ BEGIN
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
-	SELECT c.DLCPCommentSheetID,REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),2,fm.NewStatusId,c.DateCreated,c.AcceptedDate
+	SELECT c.DLCPCommentSheetID,RTRIM(REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999))),2,fm.NewStatusId,c.DateCreated,c.AcceptedDate
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	JOIN [cms].[dbo].ChangeProposal d
 	ON c.DLCPID = d.Id
@@ -1939,7 +1939,7 @@ BEGIN
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
 	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,rm.NewReleasabilityId,0,''
-		from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	join @tempFile tf
 	on c.DLCPCommentSheetID=tf.docId
 	join [cms].[dbo].[FileBase] fb
