@@ -18,7 +18,7 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("DocType")]
         public int DocTypeId { get; private set; }
 
-       
+
         [ForeignKey("Source")]
         public int OriginatorId { get; private set; }
 
@@ -34,12 +34,13 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docTypeId"></param>
         /// <param name="id">Datastore id of the file</param>
         /// <param name="nationId"></param>
-        public Document(int docTypeId, int nationId,  int id = default(int)): base(id)
+        public Document(int docTypeId, int nationId, int id = default(int))
+            : base(id)
         {
             DocTypeId = docTypeId;
-            OriginatorId = nationId;    
+            OriginatorId = nationId;
         }
-        
+
         public virtual DocumentType DocType { get; set; }
 
         public virtual ParticipatingEntity Source { get; set; }
@@ -49,7 +50,7 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<FileRevision> Revisions
         {
             get
-            { return m_revisions; }
+            { return m_revisions; }    
         }
 
         /// <summary>
@@ -63,24 +64,15 @@ namespace Nato.Cms.Models.Domain
 
         public Group SubmittedTo()
         {
-            if(Revisions.FirstOrDefault()!=null)
-            {
-                return Revisions.FirstOrDefault().Meeting.Group;
-            }
-            else
-            {
-                Debug.WriteLine(this.Id);
-                return new Group(0, "Whoops");
-            }
-
+            return Revisions.FirstOrDefault().Meeting.Group;
         }
 
 
         public FileRevision GetRevision(int revisionId)
         {
-            var matchingRevision = Revisions.Where(r=>r.Id == revisionId).FirstOrDefault();
+            var matchingRevision = Revisions.Where(r => r.Id == revisionId).FirstOrDefault();
 
-            if(matchingRevision==default(FileRevision))
+            if (matchingRevision == default(FileRevision))
             {
                 throw new ArgumentException("No revision matching Id found");
             }
@@ -88,7 +80,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         public FileRevision GetLatestRevision()
-        {          
+        {
             var latestRevisionNumber = GetPublishedRevisions().Max(r => r.RevisionNumber);
             return GetPublishedRevisions().Where(r => r.RevisionNumber == latestRevisionNumber).FirstOrDefault();
         }

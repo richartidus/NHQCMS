@@ -347,10 +347,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
         {
 
-            var publishedGroupDocuments = _repositoryFacade.DocumentRepository.Get(document=>document.DocTypeId == viewModel.TypeId);
-            publishedGroupDocuments = publishedGroupDocuments
-                .Where(document=> document.SubmittedTo().Id == viewModel.GroupId                  
-                && document.GetPublishedRevisions().Count() > 0);
+            var publishedGroupDocuments = _repositoryFacade.DocumentRepository.GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             
            var matchingReferences = publishedGroupDocuments.Select(d=> new AgendaReferenceViewModel(){RevisionId=d.GetLatestRevision().Id,RevisionName=d.GetLatestRevision().Name});
 
