@@ -390,5 +390,16 @@ namespace Nato.Cms.App.Web.Controllers
                    && document.GetPublishedRevisions().Count() > 0
                );
         }
+
+        /// <summary>
+        /// Save a Reference to an Agenda Item.
+        /// </summary>
+        /// <param name="newReference">The Reference pertaining to the Agenda Item.</param>
+        /// <returns>The successfulness of the Save operation in Json format.</returns>
+        [HttpPost]
+        public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

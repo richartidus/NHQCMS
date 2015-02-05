@@ -585,7 +585,19 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Save_New_Reference_To_An_Agneda()
         {
-            throw new NotImplementedException();
+            var json = new JavaScriptSerializer();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var newReference = new AgendaReferenceViewModel 
+            {
+                RevisionName = "Name of the document",
+                RevisionId = 1132,
+                Order = 2
+            };
+            var result = controller.SaveAgendaReference(newReference);
+            var expected = "{\"Success\":true,\"Exception\":null}";
+            var actual = json.Serialize(result);
+            Assert.AreEqual(expected, actual);
         }
 
         /// <summary>
