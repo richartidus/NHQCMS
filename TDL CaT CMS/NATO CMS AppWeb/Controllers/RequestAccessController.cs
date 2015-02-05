@@ -107,11 +107,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Model to use to create an account.</returns>
         private RequestAccountViewModel GetAccountViewModel(RequestAccessViewModel accessViewModel)
         {
-            var requestAccountViewModel = new RequestAccountViewModel
+            var requestAccountViewModel = new RequestAccountViewModel();
+
+            if (accessViewModel.OrganisationId == (int)CmsUser.NatoOrganisations.NHQC3S)
             {
-                GroupId = (int)accessViewModel.GroupId,
-                UserType = (Account.Roles)accessViewModel.UserType
-            };
+                requestAccountViewModel.GroupId = m_repositoryFacade.GroupRepository.Get(group => group.SupportStaffId == accessViewModel.AssociatedBodyId).First().Id;
+                requestAccountViewModel.UserType = Account.Roles.Manager;
+            }
+            else
+            {
+                requestAccountViewModel.GroupId = (int)accessViewModel.GroupId;
+                requestAccountViewModel.UserType = (Account.Roles)accessViewModel.UserType;
+            }
 
             return requestAccountViewModel;
         }
@@ -314,17 +321,20 @@ namespace Nato.Cms.App.Web.Controllers
             var nationality = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.NationId);
             var country = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.CountryId);
 
+            var associatedBody = GetAssociatedBody(model);
+
             var userModel = new CmsUser
             {
                 Status = model.Status.Value,
-                SubStatus = model.SubStatus,
+                SubStatus = GetSubStatus(model),
 
                 NatoRankTitle = rankOrTitle,
                 LastName = model.LastName,
                 FirstName = model.FirstName,
                 Nationality = nationality,
 
-                Organisation = model.Organisation,
+                AssociatedBody = GetAssociatedBody(model),
+                Organisation = GetOrganisation(model),
                 Position = model.Position,
 
                 Email = model.Email,
@@ -344,6 +354,79 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return userModel;
+        }
+
+        /// <summary>
+        /// Gets the organisation the user has selected or entered.
+        /// </summary>
+        /// <param name="model">View model to get the data from.</param>
+        /// <returns>String representation of the selected organisation.</returns>
+        private string GetOrganisation(RequestAccessViewModel model)
+        {
+            var organisation = string.Empty;
+
+            if (model.OrganisationId == (int)CmsUser.NatoOrganisations.NHQC3S)
+            {
+                var supportStaffGroup = m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>((int)model.AssociatedBodyId);
+                organisation = supportStaffGroup.Name;
+            }
+            else if (model.OrganisationId != null)
+            {
+                var natoBody = m_repositoryFacade.ParticipatingEntityRepository.Get<NatoBody>((int)model.OrganisationId);
+                organisation = natoBody.Name;
+            }
+            else
+            {
+                organisation = model.Organisation;
+            }
+
+            return organisation;
+        }
+
+        /// <summary>
+        /// Gets the SubStatus value from the passed request.
+        /// </summary>
+        /// <param name="model">Model to get SubStatus from.</param>
+        /// <returns>Chosen sub status if it is required, null otherwise.</returns>
+        private User.SubStatuses? GetSubStatus(RequestAccessViewModel model)
+        {
+            var subStatus = default(User.SubStatuses?);
+
+            if (model.Status == CmsUser.Statuses.Military || model.Status == CmsUser.Statuses.Industry)
+            {
+                subStatus = null;
+            }
+            else
+            {
+                subStatus = model.SubStatus;
+            }
+
+            return subStatus;
+        }
+
+        /// <summary>
+        /// Gets the associated body from the model request.
+        /// </summary>
+        /// <param name="model">The view model to get the data from.</param>
+        /// <returns>Associated body if user selected one, null otherwise.</returns>
+        private ParticipatingEntity GetAssociatedBody(RequestAccessViewModel model)
+        {
+            var associatedBody = default(ParticipatingEntity);
+
+            if (model.OrganisationId == null)
+            {
+                associatedBody = null;
+            }
+            else if (model.OrganisationId != (int)CmsUser.NatoOrganisations.NHQC3S)
+            {
+                associatedBody = m_repositoryFacade.ParticipatingEntityRepository.Get<NatoBody>((int)model.OrganisationId);
+            }
+            else if(model.OrganisationId == (int)CmsUser.NatoOrganisations.NHQC3S)
+            {
+                associatedBody = m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>((int)model.AssociatedBodyId);
+            }
+
+            return associatedBody;
         }
     }
 }
