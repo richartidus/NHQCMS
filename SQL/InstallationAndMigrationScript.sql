@@ -1877,6 +1877,8 @@ BEGIN
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
 	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
 	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
+	JOIN [cms].[dbo].ChangeProposal d
+	ON c.DLCPID = d.Id
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
@@ -1884,6 +1886,8 @@ BEGIN
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
 	SELECT c.DLCPCommentSheetID, REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),1,fm.NewStatusId,c.DateCreated,c.AcceptedDate
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	JOIN [cms].[dbo].ChangeProposal d
+	ON c.DLCPID = d.Id
 	join @FileStatusMatcher fm
 	on c.SubmissionStatusID=fm.OldStatusId
 	JOIN @TempNationMatching nm
@@ -1893,6 +1897,8 @@ BEGIN
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
 	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
 	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
+	JOIN [cms].[dbo].ChangeProposal d
+	ON c.DLCPID = d.Id
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
@@ -1900,6 +1906,8 @@ BEGIN
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
 	SELECT c.DLCPCommentSheetID,REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),2,fm.NewStatusId,c.DateCreated,c.AcceptedDate
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	JOIN [cms].[dbo].ChangeProposal d
+	ON c.DLCPID = d.Id
 	join @FileStatusMatcher fm
 	on c.SubmissionStatusID=fm.OldStatusId
 	JOIN @TempNationMatching nm
