@@ -162,6 +162,7 @@ namespace Nato.Cms.App.Web.Controllers
         private static NatoRankTitle ConvertToEntity(NatoRankTitleViewModel model)
         {
             var natoRankTitle = new NatoRankTitle(model.Name, model.Id);
+            natoRankTitle.RankOrTitle = model.RankOrTitle;
 
             return natoRankTitle;
         }
