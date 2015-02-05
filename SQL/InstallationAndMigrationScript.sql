@@ -573,6 +573,8 @@ BEGIN
 	on cp.SecurityClassification=cm.OldClassificationId
 	WHERE CP.ConfigurationItemID != -1
 	and cp.Active=1
+	AND cp.SponsoringNation NOT IN (22,23)
+	AND CP.DLCPID NOT IN (69069,69079,69081,69082,69086,69093,69106,69144,69164,69165,69166,69190,69217,69245,69246,69261,69369)
 
 	SET IDENTITY_INSERT [cms].[dbo].[Document] ON
 	INSERT INTO [cms].[dbo].[Document] (Id,DocTypeId,OriginatorId,Archived)
@@ -674,7 +676,7 @@ BEGIN
 	DELETE FROM @tempFile
 	DELETE FROM @tempRevision
 
-		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
 	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
@@ -751,7 +753,7 @@ BEGIN
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
 	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
