@@ -346,12 +346,14 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
         {
-
             var publishedGroupDocuments = _repositoryFacade.DocumentRepository.GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
-            
-           var matchingReferences = publishedGroupDocuments.Select(d=> new AgendaReferenceViewModel(){RevisionId=d.GetLatestRevision().Id,RevisionName=d.GetLatestRevision().Name});
-
-           return Json(matchingReferences, JsonRequestBehavior.AllowGet);
+            var matchingReferences = publishedGroupDocuments
+                .Select(document => new AgendaReferenceViewModel()
+                    {
+                        RevisionId   = document.GetLatestRevision().Id,
+                        RevisionName = document.GetLatestRevision().Name
+                    });
+            return Json(matchingReferences, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -371,16 +373,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>It is the <see cref="DocumentType"/> that contains the name of the document which is why this is returned.</returns>
         private IEnumerable<int> GetListOfDocumentIdsBasedOnDocumentType(int typeId)
         {
-            var meh = _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId);
-            
-            
-            return meh.Select(document => document.Id);
+            var documentsWithMatchingType = _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId);
+            return documentsWithMatchingType.Select(document => document.Id);
         }
 
 
         private IEnumerable<Document> GetListOfPublishedDocumentsBasedOnType(int typeId)
         {
-           return _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId && document.GetPublishedRevisions().Count()>0);
+           return _repositoryFacade.DocumentRepository.Get(document => document.DocTypeId == typeId && document.GetPublishedRevisions().Count() > 0);
         }
     }
 }
