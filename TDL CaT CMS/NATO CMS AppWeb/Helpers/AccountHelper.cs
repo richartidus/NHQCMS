@@ -47,11 +47,15 @@ namespace Nato.Cms.App.Web.Helpers
         /// Sends notifications to users who can approve the passed pending account.
         /// </summary>
         /// <param name="pendingAccount">The pending account that needs to be approved.</param>
-        public static void NotifyApprovalUsers(Account pendingAccount, IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
+        public static void NotifyApprovalUsers(Account pendingAccount, IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade, bool isSupportStaff = false)
         {
             var usersToNotify = new List<SystemUser>();
 
-            if (pendingAccount.Status == Account.AccountStatus.AwaitingHoDApproval)
+            if (isSupportStaff)
+            {
+                usersToNotify = GetGroupSupportStaffs(pendingAccount.Group, membershipService, profileService, repositoryFacade);
+            }
+            else if (pendingAccount.Status == Account.AccountStatus.AwaitingHoDApproval)
             {
                 usersToNotify = GetGroupNationHoDs(pendingAccount.Group, pendingAccount.User.Nationality, membershipService, profileService, repositoryFacade);
             }
@@ -102,6 +106,26 @@ namespace Nato.Cms.App.Web.Helpers
 
             var listOfHoDs = ConvertAccountEnumToSystemUserList(accountsOfHoD, membershipService, profileService, repositoryFacade);
             return listOfHoDs;
+        }
+
+        /// <summary>
+        /// Gets the support staff members for the passed group.
+        /// </summary>
+        /// <param name="group">The group the support staff belongs to.</param>
+        /// <returns>SystemUser containing the Support Staff accounts or null if Support Staff accounts are not found.</returns>
+        private static List<SystemUser> GetGroupSupportStaffs(Group group, IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
+        {
+            if(group.SupportStaffId == null){
+                throw new Exception("Group does not have a support staff group assigned to it.");
+            }
+
+            var accountsOfSupportStaff = repositoryFacade.AccountRepository.Get().Where(account =>
+                account.Status == Account.AccountStatus.Activated
+                && account.User.AssociatedBody != null
+                && account.User.AssociatedBody.Id == group.SupportStaffId);
+
+            var listOfSupportStaffs = ConvertAccountEnumToSystemUserList(accountsOfSupportStaff, membershipService, profileService, repositoryFacade);
+            return listOfSupportStaffs;
         }
 
         /// <summary>

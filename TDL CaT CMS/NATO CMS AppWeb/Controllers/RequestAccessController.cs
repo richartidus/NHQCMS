@@ -84,7 +84,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                         var requestAccountViewModel = GetAccountViewModel(model);
                         var pendingAccount = AccountHelper.CreateAndStorePendingAccount(requestAccountViewModel, requestingUser, m_repositoryFacade);
-                        AccountHelper.NotifyApprovalUsers(pendingAccount, m_membershipService, m_profileService, m_repositoryFacade);
+
+                        var isSupportStaffRequest = model.OrganisationId == (int)CmsUser.NatoOrganisations.NHQC3S;
+                        AccountHelper.NotifyApprovalUsers(pendingAccount, m_membershipService, m_profileService, m_repositoryFacade, isSupportStaffRequest);
 
                         transaction.Commit();
                         view = RedirectToLoginWithPendingSuccessMessage();
