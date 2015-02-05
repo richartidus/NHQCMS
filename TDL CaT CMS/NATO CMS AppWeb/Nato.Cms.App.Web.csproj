@@ -208,6 +208,7 @@
     <Compile Include="Models\ParticipantsViewModel.cs" />
     <Compile Include="Models\RequestAccessViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
+    <Compile Include="NTDLIP\Controllers\MainViewController.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />

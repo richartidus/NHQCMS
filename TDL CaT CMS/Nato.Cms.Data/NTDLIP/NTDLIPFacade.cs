@@ -1,4 +1,5 @@
 using Nato.Cms.Data.NTDLIP.Repositiories.Interfaces;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.Data.NTDLIP
 {
@@ -12,6 +13,7 @@ namespace Nato.Cms.Data.NTDLIP
         public ICategoryRepository CategoryRepository;
         public IDataLinkRepository DataLinkRepository;
         public IPlatformDataLinkPriorityRepository PlatformDataLinkPriorityRepository;
+        public IParticipatingEntityRepository ParticipatingEntityRepository;
 
         public NTDLIPFacade(IServiceRepository serviceRepository,
             IPlatformRepository platformRepository,
@@ -20,7 +22,8 @@ namespace Nato.Cms.Data.NTDLIP
             IPlatformVersionRepository platformVersionRepository,
             ICategoryRepository categoryRepository,
             IDataLinkRepository dataLinkRepository,
-            IPlatformDataLinkPriorityRepository platformDataLinkPriorityRepository)
+            IPlatformDataLinkPriorityRepository platformDataLinkPriorityRepository,
+            IParticipatingEntityRepository participatingEntityRepository)
         {
             ServiceRepository = serviceRepository;
             PlatformRepository = platformRepository;
@@ -30,6 +33,7 @@ namespace Nato.Cms.Data.NTDLIP
             CategoryRepository = categoryRepository;
             DataLinkRepository = dataLinkRepository;
             PlatformDataLinkPriorityRepository = platformDataLinkPriorityRepository;
+            ParticipatingEntityRepository = participatingEntityRepository;
         }
     }
 }
