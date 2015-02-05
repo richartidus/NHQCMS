@@ -387,19 +387,32 @@ namespace Nato.Cms.App.Web.Controllers
            return _repositoryFacade.DocumentRepository
                .Get(
                document => document.DocTypeId == typeId 
-                   && document.GetPublishedRevisions().Count() > 0
+                   && document.GetPublishedRevisions().Count() > uint.MinValue
                );
         }
 
         /// <summary>
         /// Save a Reference to an Agenda Item.
+        ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
         /// </summary>
         /// <param name="newReference">The Reference pertaining to the Agenda Item.</param>
-        /// <returns>The successfulness of the Save operation in Json format.</returns>
         [HttpPost]
-        public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
+        public void SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(newReference.RevisionName))
+            {
+                throw new ArgumentException("Document Name was empty");
+            }
+            else
+            {
+                var reference = new AgendaReferences
+                {
+                    AgendaItemId = newReference.AgendaReferenceId,
+                    DocumentId = newReference.RevisionId,
+                    Order = newReference.Order
+                };
+                _repositoryFacade.AgendaReferenceRepository.Save(reference);
+            }
         }
     }
 }

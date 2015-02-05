@@ -585,7 +585,6 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Save_New_Reference_To_An_Agneda()
         {
-            var json = new JavaScriptSerializer();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var controller = new AgendaController(mockFacade);
             var newReference = new AgendaReferenceViewModel 
@@ -594,10 +593,38 @@ namespace Nato.Cms.App.Web.Tests
                 RevisionId = 1132,
                 Order = 2
             };
-            var result = controller.SaveAgendaReference(newReference);
-            var expected = "{\"Success\":true,\"Exception\":null}";
-            var actual = json.Serialize(result);
-            Assert.AreEqual(expected, actual);
+            try
+            {
+                controller.SaveAgendaReference(newReference);
+            }
+            catch (Exception ex)
+            {
+                Assert.Fail(ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Do not save, return error if the Order is missing.
+        /// </summary>
+        [TestMethod]
+        public void Save_New_Reference_To_Agenda_With_No_Order_Throws_Exception()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var newReference = new AgendaReferenceViewModel
+            {
+                Order = 8,
+                RevisionId = 1132,
+            };
+            try 
+            {
+                controller.SaveAgendaReference(newReference);
+                Assert.Fail("A blank document name was saved.");
+            }
+            catch (ArgumentException)
+            {
+                // Nothing to do, expected behavior was observed. 
+            }
         }
 
         /// <summary>

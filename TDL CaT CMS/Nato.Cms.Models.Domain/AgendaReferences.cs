@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor used for loading from Entity Framework, this cannot be Private or lazy loading breaks.
         /// </summary>
-        protected AgendaReferences() { }
+        public AgendaReferences() { }
 
         /// <summary>
         /// Order that the item should appear on the view.
