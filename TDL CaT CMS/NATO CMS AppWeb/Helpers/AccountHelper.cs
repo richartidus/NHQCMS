@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Helpers
             var requestedGroup = m_repositoryFacade.GroupRepository.Get(model.GroupId);
             var usersNationality = requestingUser.Nationality;
 
-            var pendingStatus = GetPendingStatus(requestedGroup, usersNationality, m_repositoryFacade.AccountRepository);
+            var pendingStatus = GetPendingStatus(requestedGroup, usersNationality, m_repositoryFacade.AccountRepository, isSupportStaffRequest);
 
             var pendingAccount = new Account
             {
@@ -66,11 +66,22 @@ namespace Nato.Cms.App.Web.Helpers
 
             foreach (var userToNotify in usersToNotify)
             {
-                NotificationHelper.CreateNotification(repositoryFacade.NotificationRepository,
+                if (isSupportStaff)
+                {
+                    NotificationHelper.CreateNotification(repositoryFacade.NotificationRepository,
+                    userToNotify, Notification.Categories.Action,
+                    String.Format("A new access request to your support staff group has been submitted by {0} {1}.",
+                        pendingAccount.User.FirstName, pendingAccount.User.LastName),
+                    "User", "Pending");
+                }
+                else
+                {
+                    NotificationHelper.CreateNotification(repositoryFacade.NotificationRepository,
                     userToNotify, Notification.Categories.Action,
                     String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
                         pendingAccount.Group.Name, pendingAccount.User.FirstName, pendingAccount.User.LastName),
                     "User", "Pending");
+                }
             }
         }
 

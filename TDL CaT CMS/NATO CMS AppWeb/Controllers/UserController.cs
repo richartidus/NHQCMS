@@ -719,11 +719,10 @@ namespace Nato.Cms.App.Web.Controllers
                         TempData["RejectionSuccess"] = true;
                         result = RedirectToAction("Pending");
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         transaction.Rollback();
-                        ModelState.AddModelError("", ex.Message);
-                        result = View("PendingReject", model);
+                        throw;
                     }
                 }
             }
@@ -752,6 +751,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 canApproveRejectAccount = true;
             }
+            else if(account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
+                && currentUser.AssociatedBody != null
+                && currentUser.AssociatedBody.Id == account.Group.SupportStaffId)
+            {
+                canApproveRejectAccount = true;
+            }
 
             return canApproveRejectAccount;
         }
@@ -769,6 +774,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 case Account.AccountStatus.AwaitingHoDApproval:
                 case Account.AccountStatus.AwaitingManagerApproval:
+                case Account.AccountStatus.AwaitingSupportStaffActivation:
                     awaitingApproval = true;
                     break;
                 default:
