@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Tests
         private IMembershipService _membershipService;
         private IProfileService _profileService;
         private ILogger _logger;
-        private Mock<HttpContextBase> _mockContext;
+        private Mock<HttpContextBase> _mockHttpContext;
 
         [TestInitialize]
         public void Initialize()
@@ -61,18 +61,18 @@ namespace Nato.Cms.App.Web.Tests
                 Value = "77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48U1A+MCMuZnxleHR8bWFkZGVyc29uajAxLDAjLmZ8ZXh0fG1hZGRlcnNvbmowMSwxMzA2MzYzMTAwNjc2NTAxODAsVHJ1ZSx0NW1RbytsUWRGcHl4RjRBUkRnME9RbWtKbFFEbXFpMnVycTZ5dGt5REp3QmJzL2lWaHRwQXVFSm1TcnR3T0w1YVBrczJ5c2svMDBHUDFldVFWRTVNVU05NHo0bUsyR3orN2ZrQjZRUW9YUkpJN09zdXpSaUs2dlBmVzlydTVGRFpuajRjSzUwN0pEbnkxajAxVHI5a0tBRy83MUVTY2hWdlNvOHVJQ3hkcmxmallERTJiTEJKWUZ0ZkZ0M3JoTlJQNno1dHdkT0t4aE9qNmc3b1NraGxPZm41Q2EyVlJwbXJrNWlJRzBySUZ2RWpEZFZpUFFBWUpNZEMwbDBoTWlBSkF0aUg5OFhqUHQ0Y3BPbTJPRStyWk10em1uZXE2cG1PeUV0d1dNVEY3UmFtaEdZWjB5RC83SFBvalR5cTBtUlBpTWl2SUw3YXRKVjU3ZHkzL1JNY0E9PSxodHRwczovL3Nwc3J2LWJuOjgzL192dGlfYmluL2F1dGhlbnRpY2F0aW9uLmFzbXg8L1NQPg==",
                 Domain = "spsrv-bn"
             };
-            _mockContext = new Mock<HttpContextBase>();
+            _mockHttpContext = new Mock<HttpContextBase>();
 
-            _mockContext.Setup(c => c.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(mockCookie);
+            _mockHttpContext.Setup(c => c.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(mockCookie);
         }
 
         private void CompleteController()
         {
-            _mockContext.Setup(c => c.Session["model"]).Returns(_model);
+            _mockHttpContext.Setup(c => c.Session["model"]).Returns(_model);
 
             _controller = new DocumentGenerationController(_repositoryFacade, _membershipService, _profileService, _logger)
             {
-                ControllerContext = new ControllerContext(_mockContext.Object, new RouteData(), new Mock<ControllerBase>().Object)
+                ControllerContext = new ControllerContext(_mockHttpContext.Object, new RouteData(), new Mock<ControllerBase>().Object)
             };
         }
 
