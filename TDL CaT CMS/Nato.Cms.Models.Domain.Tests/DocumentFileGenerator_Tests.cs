@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain.Tests
     public class DocumentFileGenerator_Tests
     {
         [TestMethod]
-        [DeploymentItem(@"ProjectAssets\ChangeProposal_template.dotx", @"templates\")]
+        [DeploymentItem(@"ProjectAssets\ChangeProposal_template.dotx")]
         public void NewDocumentGenerated_Test()
         {
 

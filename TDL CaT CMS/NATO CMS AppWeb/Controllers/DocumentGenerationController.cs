@@ -23,8 +23,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// private vars for connecting to the repositories
         /// </summary>
         private readonly RepositoryFacade _repositoryFacade;
-        private readonly MembershipService _membershipService;
-        private readonly ProfileService _profileService;
+        private readonly IMembershipService _membershipService;
+        private readonly IProfileService _profileService;
 
         private readonly ILogger m_logger;
 
@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
         /// <param name="logger"></param>
-        public DocumentGenerationController(RepositoryFacade repositoryFacade,MembershipService membershipService,ProfileService profileService, ILogger logger)
+        public DocumentGenerationController(RepositoryFacade repositoryFacade,IMembershipService membershipService,IProfileService profileService, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
             _membershipService = membershipService;
@@ -125,24 +125,28 @@ namespace Nato.Cms.App.Web.Controllers
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
             int nationality = user.Nationality.Id;
-            FileRevision document = new FileRevision(meeting.Id,classifications.First().Id,releasabilities.First().Id,revision,"",0,"",1,user.Id){Doc = new Document(docTypeId,nationality)};
+            FileRevision document = new FileRevision(meeting.Id,classifications.First().Id,releasabilities.First().Id,revision,"",0,"",1,user.Id)
+                {Doc = new Document(docTypeId,nationality)};
+
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
             
             
             Nation nation = _repositoryFacade.UserRepository.Get()
-                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality;
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
+                .Nationality;
 
             if (docType.Tags.Contains("ConfigItem"))
             {
                 foreach (ConfigurationItem configItem in configItems)
                 {
                     ConfigurationItem item = configItem;
+
                     var lastDoc = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
                         join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
-                        where cp.ConfigItemId.Equals(item.Id)
-                        where fr.RevisionNumber.Equals(0)
-                        select cp).OrderBy(cp=>cp.ChangeProposalNumber).ToList();
+                        where cp.ConfigItemId.Equals(item.Id) where fr.RevisionNumber.Equals(0) select cp).OrderBy(cp => cp.ChangeProposalNumber);
+
                     int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().ChangeProposalNumber) : 0;
+
                     configNumbers.Add(configItem.Id, dlcpNumber + 1);
                 }
             }
@@ -154,13 +158,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Items = configItems,
                 Meeting = meeting,
                 Dnco = docOrdering,
-                Item = configItems.First(),
                 DocRelevancies = docRelevancies,
-                DocRelevancy = docRelevancies.First().Value,
                 Document = document,
                 Classifications = classifications,
-                Classification =classifications.First(),
-                Releasability = releasabilities.First(),
                 Releasabilities = releasabilities,
                 Nation = nation.Abbreviation
             };
@@ -168,13 +168,12 @@ namespace Nato.Cms.App.Web.Controllers
             if (docType.Tags.Contains("ConfigItem"))
             {
                 docGenerator.ConfigNumbers = configNumbers;
-                docGenerator.ConfigNumber = configNumbers.First().Value;
             }
             else
             {
                 docGenerator.ConfigNumber = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
-                    join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
-                    where fr.MeetingId.Equals(meeting.Id) select cp).Count(cp => cp.OriginatorId.Equals(nation.Id) && cp.DocTypeId.Equals(docTypeId))+1;
+                    join d in _repositoryFacade.DocumentRepository.Get() on fr.DocumentId equals d.Id
+                    where fr.MeetingId.Equals(meeting.Id) select d).Count(d => d.OriginatorId.Equals(nation.Id) && d.DocTypeId.Equals(docTypeId))+1;
             }
 
             if (Session["model"] != null)
@@ -391,6 +390,33 @@ namespace Nato.Cms.App.Web.Controllers
                 Session.Add("model", model);
 
             return View("NewDocument", model);
+        }
+
+        /// <summary>
+        /// validate the ViewModel
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        public string ValidateDocumentAttributes()
+        {
+            StringBuilder returnMessage= new StringBuilder();
+            var model = Session["model"] as DocumentGenerationViewModel;
+
+            if (model == null)
+                return "Session data expired";
+            if (model.Classification == null)
+                returnMessage.AppendLine("Select Classification");
+            if (model.Title == null)
+                returnMessage.AppendLine("Enter Title");
+            if (model.Dnco.Contains("ConfigurationItem") && model.Item == null)
+                returnMessage.AppendLine("Select Configuration Item");
+            if (model.Releasability == null)
+                returnMessage.AppendLine("Select Releasability");
+            if (model.Dnco.Contains("Relevancy") && model.DocRelevancy == null)
+                returnMessage.AppendLine("Select Document Relevancy");
+
+            string finalMessage = returnMessage.ToString();
+            return string.IsNullOrEmpty(finalMessage) ? "passed Validation" : finalMessage;
         }
 
         /// <summary>
