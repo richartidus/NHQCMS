@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
@@ -65,6 +66,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Whether the current item is a Rank or a Title.
         /// </summary>
+        [DisplayName("Rank / Title")]
         public RankTitle RankOrTitle
         {
             get
