@@ -270,7 +270,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
             model.SupportStaffs = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>()
-                .Where(supportStaff => m_repositoryFacade.UserRepository.Get().Any(user => user.AssociatedBody == supportStaff))
                 .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
 
             return model;

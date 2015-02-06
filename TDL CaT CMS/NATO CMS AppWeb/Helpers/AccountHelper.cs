@@ -126,16 +126,30 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>SystemUser containing the Support Staff accounts or null if Support Staff accounts are not found.</returns>
         private static List<SystemUser> GetGroupSupportStaffs(Group group, IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
         {
-            if(group.SupportStaffId == null){
+            if (group.SupportStaffId == null)
+            {
                 throw new Exception("Group does not have a support staff group assigned to it.");
             }
 
-            var accountsOfSupportStaff = repositoryFacade.AccountRepository.Get().Where(account =>
-                account.Status == Account.AccountStatus.Activated
-                && account.User.AssociatedBody != null
-                && account.User.AssociatedBody.Id == group.SupportStaffId);
+            var accountsToNotify = repositoryFacade.AccountRepository.Get()
+                .Where(account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && account.User.AssociatedBody != null
+                    && account.User.AssociatedBody.Id == group.SupportStaffId)
+                .Select(account => account.User)
+                .Distinct();
 
-            var listOfSupportStaffs = ConvertAccountEnumToSystemUserList(accountsOfSupportStaff, membershipService, profileService, repositoryFacade);
+            if (!accountsToNotify.Any())
+            {
+                accountsToNotify = repositoryFacade.AccountRepository.Get()
+                    .Where(account =>
+                        account.Status == Account.AccountStatus.Activated
+                        && account.User.SuperUser)
+                    .Select(account => account.User)
+                    .Distinct();
+            }
+
+            var listOfSupportStaffs = ConvertUserEnumToSystemUserList(accountsToNotify, membershipService, profileService, repositoryFacade);
             return listOfSupportStaffs;
         }
 
@@ -196,6 +210,26 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 var systemUser = SystemUser.GetByUser(
                     account.User, membershipService, profileService, repositoryFacade.UserRepository, repositoryFacade.AccountRepository);
+                userList.Add(systemUser);
+            }
+
+            return userList;
+        }
+
+        /// <summary>
+        /// Converts an IEnumerable of User to a List of SystemUser.
+        /// </summary>
+        /// <param name="users">The users to convert.</param>
+        /// <returns>List of SystemUser accounts.</returns>
+        private static List<SystemUser> ConvertUserEnumToSystemUserList(
+            IEnumerable<User> users, IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
+        {
+            var userList = new List<SystemUser>();
+
+            foreach (var user in users)
+            {
+                var systemUser = SystemUser.GetByUser(
+                    user, membershipService, profileService, repositoryFacade.UserRepository, repositoryFacade.AccountRepository);
                 userList.Add(systemUser);
             }
 

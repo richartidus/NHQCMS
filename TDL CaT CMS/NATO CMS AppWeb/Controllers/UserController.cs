@@ -170,19 +170,50 @@ namespace Nato.Cms.App.Web.Controllers
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Account.Roles.Manager);
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
 
-            var pendingSupportStaffApprovals = default(List<Account>);
-            if(currentUser.AssociatedBody != null)
-            {
-                pendingSupportStaffApprovals = m_repositoryFacade.AccountRepository.Get().Where(account =>
-                account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                && account.User.AssociatedBody != null
-                && account.User.AssociatedBody.Id == currentUser.AssociatedBody.Id)
-                .ToList();
-            }
+            var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
 
             var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts, pendingSupportStaffApprovals);
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
+        }
+
+        /// <summary>
+        /// Gets a list of pending support staff that the passed user can activate.
+        /// </summary>
+        /// <param name="currentUser">The user who can activate the requests.</param>
+        /// <returns>List of Support Staff manager accounts that are pending activation.</returns>
+        private List<Account> GetPendingSupportStaff(SystemUser currentUser)
+        {
+            var pendingSupportStaffApprovals = new List<Account>();
+
+            if (currentUser.AssociatedBody != null && !currentUser.SuperUser)
+            {
+                pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
+                    .Where(account =>
+                        account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
+                        && account.User.AssociatedBody != null
+                        && account.User.AssociatedBody.Id == currentUser.AssociatedBody.Id)
+                    .ToList());
+            }
+
+            if (currentUser.SuperUser)
+            {
+                pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
+                    .Where(account =>
+                        account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
+                        && account.User.AssociatedBody != null
+                        && !(m_repositoryFacade.AccountRepository.Get()
+                            .Where(acc =>
+                                acc.Status == Account.AccountStatus.Activated
+                                && acc.User.AssociatedBody != null
+                                && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
+                            .Select(acc => acc.User.AssociatedBody.Id)
+                            .Any()
+                        )
+                    ));
+            }
+
+            return pendingSupportStaffApprovals;
         }
 
         /// <summary>
@@ -295,10 +326,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
                 }
-                else if (targetAccount.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                    && currentUser.AssociatedBody != null
-                    && currentUser.AssociatedBody.Id == targetAccount.User.AssociatedBody.Id
-                    && model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                else if (GetPendingSupportStaff(currentUser).Contains(targetAccount))
                 {
                     using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
                     {
@@ -485,7 +513,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
-                    
+
                     //Prevent user from changing their own nationality by resetting it to their current nationality.
                     model.NationId = user.Nationality.Id;
 
@@ -751,9 +779,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 canApproveRejectAccount = true;
             }
-            else if(account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                && currentUser.AssociatedBody != null
-                && currentUser.AssociatedBody.Id == account.Group.SupportStaffId)
+            else if (GetPendingSupportStaff(currentUser).Contains(account))
             {
                 canApproveRejectAccount = true;
             }

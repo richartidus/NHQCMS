@@ -921,10 +921,19 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>Users role in group. Throws exception if the user is not in the group.</returns>
         public Account.Roles GetRoleInGroup(Group group)
         {
-            var roleInGroup = m_accountRepository.Get().Where(account =>
+            var roleInGroup = default(Account.Roles);
+
+            if (SuperUser)
+            {
+                roleInGroup = Account.Roles.Manager;
+            }
+            else
+            {
+                roleInGroup = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
                 && account.Status == Account.AccountStatus.Activated
                 && Equals(account.Group, group)).Select(account => account.Role).First();
+            }
 
             return roleInGroup;
         }
