@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
         [When(@"I click on the Voting Period Results Link")]
         public void WhenIClickOnTheVotingPeriodResultsLink()
         {
-            Click("Voting Period Results");
+            Click("Voting Information");
         }
 
         [Then(@"I Should see the Results page with no results")]

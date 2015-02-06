@@ -103,7 +103,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var model = new NatoRankTitleViewModel
                 {
                     Id = natoRankTitle.Id,
-                    Name = natoRankTitle.Name
+                    Name = natoRankTitle.Name,
+                    RankOrTitle = natoRankTitle.RankOrTitle
                 };
 
                 view = View(model);
@@ -141,6 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     existingNatoRankTitle.Name = model.Name;
+                    existingNatoRankTitle.RankOrTitle = model.RankOrTitle;
 
                     _repositoryFacade.NatoRankTitleRepository.Save(existingNatoRankTitle);
                     returnView = RedirectToAction("Index");
@@ -162,6 +164,7 @@ namespace Nato.Cms.App.Web.Controllers
         private static NatoRankTitle ConvertToEntity(NatoRankTitleViewModel model)
         {
             var natoRankTitle = new NatoRankTitle(model.Name, model.Id);
+            natoRankTitle.RankOrTitle = model.RankOrTitle;
 
             return natoRankTitle;
         }
