@@ -5,6 +5,17 @@
     .col-md-3 select {
         max-width: 100%;
     }
+    .col-md-3 {
+        border: solid black 1px;
+        border-left: none;
+        margin-left: -10px;
+    }
+    hr {
+        border-color: black;
+        margin-left: -18px;
+        margin-right: 0;
+        width: 108%;
+    }
 </style>
 <div class="col-md-3">
     <h3>Query</h3>
@@ -22,17 +33,19 @@
                 <br/>
                 @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}))
             </div>
+            <hr/>
             <div class="form-group">
                 <strong>Source Release</strong>
                 <br/>
                 From (YYYY/MM/DD)
                 <br/>
-                @Html.TextBoxFor(m => m.ReleaseFrom,"YYYY/MM/DD")
+                @Html.TextBoxFor(m => m.ReleaseFrom, "YYYY/MM/DD")
                 <br/>
                 To (YYYY/MM/DD)
                 <br/>
                 @Html.TextBoxFor(m => m.ReleaseTo, "YYYY/MM/DD")
             </div>
+            <hr />
             <div class="form-group">
                 <strong>Text Search</strong>
                 <br/>
@@ -40,16 +53,21 @@
                 <br/>
                 @Html.TextBoxFor(m => m.SearchText)
             </div>
+            <hr />
             <div class="form-group">
                 <strong>Data Link In Service</strong>
-                <br />
+                <br/>
                 From (YYYY/MM/DD)
-                <br />
+                <br/>
                 @Html.TextBoxFor(m => m.ServiceFrom, "YYYY/MM/DD")
                 <br/>
                 To (YYYY/MM/DD)
-                <br />
+                <br/>
                 @Html.TextBoxFor(m => m.ServiceTo, "YYYY/MM/DD")
+            </div>
+            <hr />
+            <div class="form-group">
+                <input type="submit" id="submit" value="Submit" class="btn btn-primary" />
             </div>
         </div>
     }
