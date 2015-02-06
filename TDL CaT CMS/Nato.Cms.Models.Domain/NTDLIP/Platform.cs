@@ -57,14 +57,14 @@ namespace Nato.Cms.Models.Domain.NTDLIP
             PlatformRoleId = roleId;
         }
 
-        public Service Service { get; set; }
+        public virtual Service Service { get; set; }
 
-        public ParticipatingEntity Nation { get; set; }
+        public virtual ParticipatingEntity Nation { get; set; }
 
-        public PlatformVersion Version { get; set; }
+        public virtual PlatformVersion Version { get; set; }
 
-        public User User { get; set; }
+        public virtual User User { get; set; }
 
-        public PlatformRole Role { get; set; }
+        public virtual PlatformRole Role { get; set; }
     }
 }

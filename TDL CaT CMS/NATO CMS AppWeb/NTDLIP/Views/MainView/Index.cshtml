@@ -1,10 +1,12 @@
 @using System.Web.Mvc.Html
-@model Nato.Cms.App.Web.NTDLIP.Models.MainViewModel
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model MainViewModel
 
 @{ ViewBag.Title = "NTDLIP"; }
 
 <h1>@ViewBag.Title</h1>
 
 <div class="row-fluid">
-    @{Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial",Model.SearchModel);}
+    @{Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial", Model.SearchModel);}
+    @{Html.RenderPartial("../../NTDLIP/Views/Shared/_PlatformDisplayTablePartial",Model.TableModels);}
 </div>

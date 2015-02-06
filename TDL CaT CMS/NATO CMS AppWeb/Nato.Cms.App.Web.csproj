@@ -220,6 +220,7 @@
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\MainViewController.cs" />
     <Compile Include="NTDLIP\Models\MainViewModel.cs" />
+    <Compile Include="NTDLIP\Models\PlatformDisplayTableViewModel.cs" />
     <Compile Include="NTDLIP\Models\SearchBarViewModel.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
@@ -420,6 +421,7 @@
     <Content Include="NTDLIP\Views\Shared\_SearchBarPartial.cshtml" />
     <Content Include="NTDLIP\Views\Web.config" />
     <Content Include="NTDLIP\Views\_ViewStart.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />

@@ -31,10 +31,10 @@ namespace Nato.Cms.Models.Domain.NTDLIP
             PriorityId = priorityId;
         }
 
-        public Platform Platform { get; set; }
+        public virtual Platform Platform { get; set; }
 
-        public DataLink DataLink { get; set; }
+        public virtual DataLink DataLink { get; set; }
 
-        public Priority Priority { get; set; }
+        public virtual Priority Priority { get; set; }
     }
 }
