@@ -1,10 +1,15 @@
 <div id="AgendaItems" style="display:none;">
 
-    <div class="panel panel-success">
+    <div class="panel">
         <div class="panel-heading">
-            <h3 class="panel-title">Agenda Items</h3>
+            <h3 class="panel-title">Agenda Item</h3>
         </div>
         <div class="panel-body">
+
+            <!--Error Message for Agenda Item-->
+            <div id="agendaMessage" class="pull-left">
+
+            </div>
 
             <div id="agendaDropdown" class="pull-left">
                 <select id="dropDownAgenda" class="form-control " name="Agenda_Items">
@@ -12,20 +17,20 @@
                 </select>
             </div>
 
-            <div class="pull-right">
+            <div class="pull-right ">
                 <span id="EditAgendaArea">
-                    <button class="btn btn-warning"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Agenda</button>
+                    <button class="btn btn-default"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit</button>
                 </span>
 
                 <span id="AddAgendaArea">
-                    <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add New Agenda</button>
+                    <button class="btn btn-primary" id="Add-Section-Header"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
                 </span>
             </div>
 
         </div>
 
 
-        <ul class="list-group">
+        <ul class="list-group"">
             <li class="list-group-item" id="EditAgenda">
                 <!--This section will be populated when the edit section button is pressed.-->
             </li>
@@ -70,14 +75,14 @@
         </div>
     </form>
     <button class="btn btn-info" id="UpdateAgendaItem"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-    <button class="btn btn-danger" id="DeleteAgendaItem"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</button>
+    <button class="btn btn-danger" id="DeleteAgendaItem"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
     <br />
     <br />
 </script>
 
 <!--Edit Section button template-->
 <script id="EditAgendaItemButton" type="application/html-template">
-    <button class="btn btn-warning" id="{{current-selected-agenda-item-id}}"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit Agenda</button>
+    <button class="btn btn-default" id="{{current-selected-agenda-item-id}}"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit</button>
 </script>
 
 <script id="AddNewAgenda" type="application/html-template">
@@ -86,7 +91,7 @@
         <button type="button" class="close" id="AddNewAgendaCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
     </section>
 
-    <h4><u>Add New Agenda:</u></h4>
+    <h4><u>Add New Agenda Item:</u></h4>
 
     <form class="form-horizontal" role="form">
         <div class="form-group">
@@ -123,10 +128,13 @@
 
         $('#EditAgenda').hide(); // Automatically hide the edit dropdown on the Agenda item panel.
         $('#AddAgenda').hide();  // Automatically hide the add new Agenda dropdown on the Agenda item panel.
+        console.log($("#dropDownAgenda").val());
+        
 
         $('#AddAgenda').on("click", "#AgendaItemButtonSave", function () {
             if ($("#agendaTitle").val()) {
                 AddNewAgenda();
+                $("#AddAgendaArea .btn").prop("disabled", false);
             }
             else {
                 $("#agendaTitle").addClass("has-error");
@@ -137,6 +145,9 @@
         $('select[name="Agenda_Items"]').change(function () {
             UpdateEditAgendaItemButton();   // Creates (and removes the old) button with the Id of the selected header.
             ShowEditAgendaDropdownWindow();
+            // Renders a partial view based on the Agenda items.
+            RenderAction($('select[name="Agenda_Items"]').val());
+
         });
 
         $('#EditAgenda').on("click", "#UpdateAgendaItem", function () {
@@ -167,6 +178,7 @@
             Id: $('#dropDownHeader').val() // We take the id of the Section Header
         };
         $("#dropDownAgenda").empty(); // Clear it first, then populate it.
+        $("#agendaMessage").empty();
         $.ajax({
             url: '@Url.Action("GetAgendaItems", "Agenda")',
             type: "POST",
@@ -174,6 +186,8 @@
             data: postData,
             success: function (data) {
                 if (data[0] != null) {
+                    $("#dropDownAgenda").show();
+                    $("#agendaMessage").empty();
                     var firstrun = false;
                     $.each(data, function (key, value) {
                         if (firstrun === false) {
@@ -184,15 +198,26 @@
                         var option = $('<option />').val(value.Id).text(value.Name).data('order', value.Position).data('useInNextMeetingAgenda', value.Use_Next_Agenda);
                         $("#dropDownAgenda").append(option);
                     })
+                    $("#AgendaItems .panel").removeClass("panel-warning");
+                    $("#AgendaItems .panel").addClass("panel-success");
+                    $('#ActionView').show();
                     if (theChosenOne) {
                         $("#dropDownAgenda").val(theChosenOne);
                     }
+                    $("#EditAgendaArea .btn").removeAttr("disabled");
                 }
                 else {
-                    var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
-                    $("#dropDownAgenda").append(defaultOption);
+                    // var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
+                    // $("#dropDownAgenda").append(defaultOption);
+                    $("#dropDownAgenda").hide();
+                    var msg = $('<p class="text-warning">No Pre-existing Section Headers</p>');
+                    $("#agendaMessage").append(msg);
                     $("#EditAgendaArea .btn").attr("disabled", "disabled");
+                    $("#AgendaItems .panel").removeClass("panel-success");
+                    $("#AgendaItems .panel").addClass("panel-warning");
+                    $('#ActionView').hide();
                 }
+                RenderAction($('select[name="Agenda_Items"]').val());
             }
         })
     };
@@ -213,9 +238,9 @@
             success: function (data) {
                 if (data.Success === true) {
                     GetListOfAgendas();
-                    $("#AgendaItemButtonSave").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Saved!');
                     UpdateSectionHeaderDropDown(postData.SectionHeaderId);
-                    $("#AddNewAgendaCloseButton").click();
+                    $("#AddNewAgendaCloseButton").trigger("click");
+                    $("#EditAgendaArea .btn").removeAttr("disabled");
                 }
                 else {
                     $("#AgendaItemButtonSave").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
@@ -269,14 +294,7 @@
                 $("#agendaItemTitleErrorMessage").empty();
 
                 if (data.Success === true) {
-                    $("#UpdateAgendaItem").addClass("btn-success").html('<span class="glyphicon glyphicon-ok"></span> Updated!');
-                    setTimeout(function () {
-                        $("#UpdateAgendaItem")
-                        .removeClass("btn-success")
-                        .addClass("btn-info")
-                        .removeAttr("disabled")
-                        .html('<span class="glyphicon glyphicon-ok"></span> Update');
-                    }, 2750);
+                    $("#EditAgendaCloseButton").trigger("click");
                 }
                 else{
                     $("#UpdateAgendaItem").addClass("btn-danger").html('<span class="glyphicon glyphicon-remove"></span> Failed!');
@@ -312,12 +330,15 @@
         $('#EditAgenda').show();
         $('#AddAgenda').hide();
         ShowEditAgendaDropdownWindow();
+        $("#editAgendaTitle").focus();
     });
 
     $('#AddAgendaArea').click(function () {
+        $("#AddAgendaArea .btn").prop("disabled", true);
         $('#AddAgenda').show();
         $('#EditAgenda').hide();
         ShowAddAgendaDropdownWindow();
+        $("#agendaTitle").focus();
     });
 
 
@@ -382,6 +403,7 @@
             .replace('{{Old-Agenda-Repeating-Value}}', isChecked)
         console.log(agendaName);
         $('#EditAgenda').append(html);
+        
     }
 
     function ShowAddAgendaDropdownWindow() {
@@ -398,6 +420,11 @@
     //For the close button on the new Agenda item.
     $('#AddAgenda').on("click", "#AddNewAgendaCloseButton", function () {
         $('#AddAgenda').hide();
+        $("#AddAgendaArea .btn").prop("disabled", false);
     })
 
+
+
 </script>
+
+<span id="ActionView"></span>
