@@ -209,6 +209,8 @@
     <Compile Include="Models\RequestAccessViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\MainViewController.cs" />
+    <Compile Include="NTDLIP\Models\MainViewModel.cs" />
+    <Compile Include="NTDLIP\Models\SearchBarViewModel.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
@@ -404,6 +406,7 @@
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="NTDLIP\Views\MainView\Index.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />

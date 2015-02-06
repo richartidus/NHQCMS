@@ -1,7 +1,7 @@
 using Moq;
 using Nato.Cms.Data.NTDLIP;
-using Nato.Cms.Data.NTDLIP.Repositiories;
-using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.NTDLIP.Repositiories.Interfaces;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
 {
@@ -9,15 +9,15 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
     {
         public static Mock<NTDLIPFacade> MockFacade()
         {
-            var mockService = new Mock<ServiceRepository>();
-            var mockPlatform = new Mock<PlatformRepository>();
-            var mockCategory = new Mock<CategoryRepository>();
-            var mockPriority = new Mock<PriorityRepository>();
-            var mockDataLink = new Mock<DataLinkRepository>();
-            var mockParticipatingEntity = new Mock<ParticipatingEntityRepository>();
-            var mockPlatformRole = new Mock<PlatformRoleRepository>();
-            var mockPlatformVersion = new Mock<PlatformVersionRepository>();
-            var mockPlatformDataPriority = new Mock<PlatformDataLinkPriorityRepository>();
+            var mockService = new Mock<IServiceRepository>();
+            var mockPlatform = new Mock<IPlatformRepository>();
+            var mockCategory = new Mock<ICategoryRepository>();
+            var mockPriority = new Mock<IPriorityRepository>();
+            var mockDataLink = new Mock<IDataLinkRepository>();
+            var mockParticipatingEntity = new Mock<IParticipatingEntityRepository>();
+            var mockPlatformRole = new Mock<IPlatformRoleRepository>();
+            var mockPlatformVersion = new Mock<IPlatformVersionRepository>();
+            var mockPlatformDataPriority = new Mock<IPlatformDataLinkPriorityRepository>();
 
             return new Mock<NTDLIPFacade>(mockService.Object,
                 mockPlatform.Object,

@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
         public ActionResult Index()
         {
-            
+            return View("../../NTDLIP/Views/MainView/Index");
         }
     }
 }

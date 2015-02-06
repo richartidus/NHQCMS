@@ -11,7 +11,11 @@
             <li><a href="@Url.Action("Index", "Documents", new { groupId = Model.GroupId })">Documents</a></li>
             <li><a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Information</a></li>
             <li><a href="@Url.Action("DocumentTypeChooser", "DocumentGeneration", new { groupId = Model.GroupId })">Create Document</a></li>
-            <li><a href="@Url.Action("Participants", "Group", new { id = Model.GroupId })">Authorised Users</a></li>
+            <li><a href="@Url.Action("Participants", "Group", new {id = Model.GroupId})">Authorised Users</a></li>
+            @if (Model.NtdlipActive)
+            {
+                <li><a href="@Url.Action("Index","MainView")"></a></li>
+            }
         </ul>
 
         switch (Model.GroupUserRole)
