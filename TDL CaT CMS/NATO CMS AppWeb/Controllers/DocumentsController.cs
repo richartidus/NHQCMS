@@ -57,14 +57,19 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (documents.Any())
             {
-                documents.First().Group = _repositoryFacade.FileBaseRepository.Get<FileRevision>().First(fr => fr.Meeting.GroupId.Equals(groupId)).Meeting.Group.Name;
+                documents.First().Group = _repositoryFacade.GroupRepository.Get(groupId).Name;
                 documents.First().GroupId = groupId;
                 documents.First().StartIndex = 0;
                 documents.First().MaxCount = fullDocList.Count();
             }
             else
             {
-                documents.Add(new DocumentsViewModel { Name = "No Documents in this group available for viewing." });
+                documents.Add(new DocumentsViewModel
+                {
+                    Name = "No Documents in this group available for viewing.",
+                    Group = _repositoryFacade.GroupRepository.Get(groupId).Name,
+                    GroupId = groupId
+                });
             }
             return View(documents);
         }

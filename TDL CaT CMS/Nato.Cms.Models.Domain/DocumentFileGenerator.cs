@@ -13,7 +13,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// constant position of the templates for documents
         /// </summary>
-        private const string TemplatesPath = "{0}/templates/{1}_template.dotx";
+        private const string TemplatesPath = "{0}/{1}_template.dotx";
 
         /// <summary>
         /// create new document
