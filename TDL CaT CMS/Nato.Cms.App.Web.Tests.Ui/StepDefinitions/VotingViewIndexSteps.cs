@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Tests.Ui.StepDefinitions
         [When(@"I click on the Voting Periods Link")]
         public void WhenIClickOnTheVotingPeriodsLink()
         {
-            Click("Voting Information");
+            Click("Voting Management");
         }
 
         [Then(@"I should see the Voting index page")]
