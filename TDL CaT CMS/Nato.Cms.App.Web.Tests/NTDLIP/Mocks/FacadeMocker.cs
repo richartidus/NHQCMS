@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using Moq;
 using Nato.Cms.Data.NTDLIP;
 using Nato.Cms.Data.NTDLIP.Repositiories.Interfaces;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
 {
@@ -28,6 +30,17 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
                 mockDataLink.Object,
                 mockPlatformDataPriority.Object,
                 mockParticipatingEntity.Object);
+        }
+
+        public static Mock<IDataLinkRepository> MockDataLinkSetup()
+        {
+            var mockDataLink = new Mock<IDataLinkRepository>();
+
+            DataLink link = new DataLink("test",null,1);
+
+            mockDataLink.Setup(d => d.Get(false)).Returns(new List<DataLink>{link});
+
+            return mockDataLink;
         }
     }
 }

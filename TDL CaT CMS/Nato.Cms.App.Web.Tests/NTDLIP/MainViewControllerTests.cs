@@ -1,6 +1,8 @@
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
+using Nato.Cms.App.Web.NTDLIP.Models;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.App.Web.Tests.NTDLIP.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP
@@ -16,6 +18,32 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             var result = controller.Index();
 
             Assert.IsInstanceOfType(result,typeof(ActionResult));
+        }
+
+        [TestMethod]
+        public void SearchModelPopulates()
+        {
+            var facade = FacadeMocker.MockFacade().Object;
+            facade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
+            facade.DataLinkRepository = FacadeMocker.MockDataLinkSetup().Object;
+
+            var controller = new MainViewController(facade);
+
+            var result = controller.Index() as ViewResult;
+
+            Assert.IsNotNull(result);
+
+            var model = result.Model as MainViewModel;
+
+            Assert.IsNotNull(model);
+
+            var nations = model.SearchModel.Nations;
+
+            Assert.AreEqual(1,nations.Count);
+
+            var datalinks = model.SearchModel.DataLinks;
+
+            Assert.AreEqual(1,datalinks.Count);
         }
     }
 }

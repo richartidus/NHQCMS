@@ -1,0 +1,56 @@
+@using System.Web.Mvc.Html
+@model Nato.Cms.App.Web.NTDLIP.Models.SearchBarViewModel
+
+<style>
+    .col-md-3 select {
+        max-width: 100%;
+    }
+</style>
+<div class="col-md-3">
+    <h3>Query</h3>
+    @using (Html.BeginForm("SearchBar", "MainView"))
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+            <div class="form-group">
+                <strong>Nation</strong>
+                <br/>
+                @Html.DropDownListFor(m => m.NationId, Model.Nations.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}))
+            </div>
+            <div class="form-group">
+                <strong>Data Link</strong>
+                <br/>
+                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}))
+            </div>
+            <div class="form-group">
+                <strong>Source Release</strong>
+                <br/>
+                From (YYYY/MM/DD)
+                <br/>
+                @Html.TextBoxFor(m => m.ReleaseFrom,"YYYY/MM/DD")
+                <br/>
+                To (YYYY/MM/DD)
+                <br/>
+                @Html.TextBoxFor(m => m.ReleaseTo, "YYYY/MM/DD")
+            </div>
+            <div class="form-group">
+                <strong>Text Search</strong>
+                <br/>
+                (Platform, role, version or comments)
+                <br/>
+                @Html.TextBoxFor(m => m.SearchText)
+            </div>
+            <div class="form-group">
+                <strong>Data Link In Service</strong>
+                <br />
+                From (YYYY/MM/DD)
+                <br />
+                @Html.TextBoxFor(m => m.ServiceFrom, "YYYY/MM/DD")
+                <br/>
+                To (YYYY/MM/DD)
+                <br />
+                @Html.TextBoxFor(m => m.ServiceTo, "YYYY/MM/DD")
+            </div>
+        </div>
+    }
+</div>

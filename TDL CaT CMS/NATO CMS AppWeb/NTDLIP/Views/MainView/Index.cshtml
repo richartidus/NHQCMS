@@ -1,0 +1,10 @@
+@using System.Web.Mvc.Html
+@model Nato.Cms.App.Web.NTDLIP.Models.MainViewModel
+
+@{ ViewBag.Title = "NTDLIP"; }
+
+<h1>@ViewBag.Title</h1>
+
+<div class="row-fluid">
+    @{Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial",Model.SearchModel);}
+</div>
