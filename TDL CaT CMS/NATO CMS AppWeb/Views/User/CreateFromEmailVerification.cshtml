@@ -5,9 +5,9 @@
 
 <div class="col-md-offset-4 col-md-4">
     <h2>@ViewBag.Title</h2>
-
+    <div class="alert alert-info">Your user name is shown below. Make a note of your user name before continuing.</div>
     @using (Html.BeginForm(null, null, new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "login-form" }))
-{
+    {
         @Html.AntiForgeryToken()
         @Html.HiddenFor(m => m.CreationToken)
         

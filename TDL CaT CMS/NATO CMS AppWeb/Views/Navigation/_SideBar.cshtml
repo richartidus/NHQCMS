@@ -9,11 +9,11 @@
             <li class="disabled">Meetings</li>
             <li><a href="@Url.Action("Index", "Documents", new { groupId = Model.GroupId })">Change Proposals</a></li>
             <li><a href="@Url.Action("Index", "Documents", new { groupId = Model.GroupId })">Documents</a></li>
-            <li><a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Period Results</a></li>
+            <li><a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Information</a></li>
             <li><a href="@Url.Action("DocumentTypeChooser", "DocumentGeneration", new { groupId = Model.GroupId })">Create Document</a></li>
             <li><a href="@Url.Action("Participants", "Group", new { id = Model.GroupId })">Authorised Users</a></li>
         </ul>
-        
+
         switch (Model.GroupUserRole)
         {
             case Nato.Cms.Models.Domain.Account.Roles.Manager:
@@ -21,7 +21,7 @@
                 <ul>
                     <li><a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Items</a></li>
                     <li><a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Manage Meetings</a></li>
-                    <li><a href="@Url.Action("Index", "Voting", new { groupId = Model.GroupId })">Voting Information</a></li>
+                    <li><a href="@Url.Action("Index", "Voting", new { groupId = Model.GroupId })">Voting Management</a></li>
                 </ul>
                 break;
             case Nato.Cms.Models.Domain.Account.Roles.HeadOfDelegation:
@@ -34,6 +34,14 @@
             default:
                 break;
         }
+
+        <span class="header">Current Meeting Items</span>
+        <ul>
+            <li class="disabled">Next Meeting Agenda</li>
+            <li class="disabled">Change Proposal Status Record</li>
+            <li class="disabled">Action Item Status List</li>
+            <li class="disabled">Meeting Submission Log</li>
+        </ul>
     }
 
     <span class="header">Information</span>
