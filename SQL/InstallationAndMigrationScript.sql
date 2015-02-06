@@ -447,6 +447,9 @@ SELECT NewNation.Id,OldNation.NationID
 FROM [DLWGCMDB].DBO.Nation OldNation
 INNER JOIN [cms].dbo.ParticipatingEntity NewNation
 ON OldNation.[3Character] COLLATE DATABASE_DEFAULT = NewNation.Abbreviation COLLATE DATABASE_DEFAULT
+
+INSERT INTO @TempNationMatching(newNationId,oldNationId)
+VALUES (107,23),(108,22)
 --------------------------------------------------------------------------------------------------------------------------
 
 ----- populate the file status matcher------------------------------------------------------------------------------------
