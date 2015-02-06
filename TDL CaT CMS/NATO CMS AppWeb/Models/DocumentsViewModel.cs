@@ -19,6 +19,7 @@ namespace Nato.Cms.App.Web.Models
         public string Title { get; set; }
         public int UserRole { get; set; }
         public bool Revisable { get; set; }
+        public bool FileExists { get; set; }
         public List<RevisionHistoryViewModel> Revisions { get; set; }
         public List<CommentSheetViewModel> CommentSheets { get; set; }
         public List<FileRevision> MlDocumentFiles { get; set; }

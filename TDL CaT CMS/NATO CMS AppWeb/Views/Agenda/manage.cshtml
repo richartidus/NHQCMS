@@ -3,17 +3,26 @@
     ViewBag.Title = "Manage Meeting Agenda";
 }
 
-
-
 <div class="row-fluid">
     <div id="ErrorMessage"></div>
 
     <h2>Manage Agenda for Meeting: @Model.Section_Header_Meeting_Number</h2>
     <br />
-    @{
-        //Html.RenderPartial("_QuickReports");
-        Html.RenderPartial("_SectionHeaders");
-        Html.RenderPartial("_AgendaItems");
-        //Html.RenderPartial("_Actions");
-    }
+@*
+      @{
+          Html.RenderPartial("_QuickReports");
+      }
+    <div class="col-sm-8">
+*@
+        @{
+            
+            Html.RenderPartial("_SectionHeaders");
+            Html.RenderPartial("_AgendaItems");
+        }
+
+    @*
+        </div>
+    <div class="col-sm-4">
+        This is where the preview will go.
+    </div>*@
 </div>

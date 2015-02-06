@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
@@ -13,6 +14,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -110,14 +112,34 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("docId", GroupSource.DocumentFileId)]
         public ActionResult Document(int docId)
         {
+            bool fileNotFound = false;
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
             FileRevision docFile = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
             DocumentsViewModel docView = ConvertToViewModel(docFile);
+            docView.FileExists = true;
             string fileName = string.Format("{0}{1}", docFile.Name, docFile.FileType.FileExtension);
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            docView.Available = SharePointFileHandler.CheckDocumentAvailability(fileName, docFile.Meeting.Group.Name,user.Email,cookie, m_logger);
-            docView.Revisable = docFile.Doc.OriginatorId.Equals(user.Nationality.Id) && docFile.Status.Equals(FileStatus.Accepted);
+            try
+            {
+                docView.Available = SharePointFileHandler.CheckDocumentAvailability(fileName, docFile.Meeting.Group.Name,
+                    user.Email, cookie, m_logger);
+            }
+            catch (ServerException ex)
+            {
+                if (ex.ServerErrorTypeName.Equals("System.IO.FileNotFoundException"))
+                {
+                    docView.Available = false;
+                    fileNotFound = true;
+                    docView.FileExists = false;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            docView.Revisable = !fileNotFound && (docFile.Doc.OriginatorId.Equals(user.Nationality.Id) && docFile.Status.Equals(FileStatus.Accepted));
             
             docView.Classification = _repositoryFacade.ClassificationRepository.Get(docFile.ClassificationId).Name;
             docView.Releasability = _repositoryFacade.ReleasabilityRepository.Get(docFile.ReleasabilityId).Name;
