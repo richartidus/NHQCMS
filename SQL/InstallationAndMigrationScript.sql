@@ -2123,6 +2123,8 @@ BEGIN
 	ON d.SubmissionStatusID = fm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
@@ -2138,6 +2140,8 @@ BEGIN
 	ON d.SubmissionStatusID = fm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
@@ -2151,6 +2155,8 @@ BEGIN
 	ON d.SubmittingNation = nm.oldNationId
 	JOIN @FileStatusMatcher fm
 	ON d.SubmissionStatusID = fm.OldStatusId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
@@ -2164,6 +2170,8 @@ BEGIN
 	ON d.SubmittingNation = nm.oldNationId
 	JOIN @FileStatusMatcher fm
 	ON d.SubmissionStatusID = fm.OldStatusId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
@@ -2180,6 +2188,8 @@ BEGIN
 	ON d.SubmissionStatusID = fm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
@@ -2195,6 +2205,8 @@ BEGIN
 	ON d.SubmissionStatusID = fm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL	
@@ -2208,6 +2220,8 @@ BEGIN
 	ON d.SubmittingNation = nm.oldNationId
 	JOIN @FileStatusMatcher fm
 	ON d.SubmissionStatusID = fm.OldStatusId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
@@ -2221,6 +2235,8 @@ BEGIN
 	ON d.SubmittingNation = nm.oldNationId
 	JOIN @FileStatusMatcher fm
 	ON d.SubmissionStatusID = fm.OldStatusId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
@@ -2252,6 +2268,8 @@ BEGIN
 	AND	tf.fileTypeId=fb.CurrentFileTypeId
 	AND	tf.subDate=fb.UploadedDate
 	AND tf.statusid=fb.[Status]	)
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.ReleasabilityID IS NULL
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
