@@ -102,6 +102,7 @@
     <Compile Include="ConfigurationItemEditionController_Tests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
+    <Compile Include="DocumentGenerationControllerTests.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
     <Compile Include="Helpers\EnumHelper_Tests.cs" />
