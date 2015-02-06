@@ -1881,7 +1881,12 @@ BEGIN
 	ON c.DLCPID = d.Id
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
+	JOIN @ClassificationMatcher cm
+	ON c.SecurityClassification=cm.OldClassificationId
+	join @ReleasabilityMatcher rm
+	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+	AND c.Active=1
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
 	SELECT c.DLCPCommentSheetID, RTRIM(REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999))),1,fm.NewStatusId,c.DateCreated,c.AcceptedDate
@@ -1892,7 +1897,12 @@ BEGIN
 	on c.SubmissionStatusID=fm.OldStatusId
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
+	JOIN @ClassificationMatcher cm
+	ON c.SecurityClassification=cm.OldClassificationId
+	join @ReleasabilityMatcher rm
+	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+	AND c.Active=1
 
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
 	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
@@ -1901,7 +1911,12 @@ BEGIN
 	ON c.DLCPID = d.Id
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
+	JOIN @ClassificationMatcher cm
+	ON c.SecurityClassification=cm.OldClassificationId
+	join @ReleasabilityMatcher rm
+	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
+	AND c.Active=1
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
 	SELECT c.DLCPCommentSheetID,RTRIM(REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999))),2,fm.NewStatusId,c.DateCreated,c.AcceptedDate
@@ -1912,7 +1927,12 @@ BEGIN
 	on c.SubmissionStatusID=fm.OldStatusId
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
+	JOIN @ClassificationMatcher cm
+	ON c.SecurityClassification=cm.OldClassificationId
+	join @ReleasabilityMatcher rm
+	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
+	AND c.Active=1
 
 	update @tempFile set subDate=@DefaultDate where subDate is null
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
@@ -1950,6 +1970,21 @@ BEGIN
 	and tf.fileTypeId=fb.CurrentFileTypeId)
 	join @ReleasabilityMatcher rm
 	on c.DistributionCaveat=rm.OldReleasabilityId
+	AND c.Active=1
+
+	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
+	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,5,0,''
+	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	join @tempFile tf
+	on c.DLCPCommentSheetID=tf.docId
+	join [cms].[dbo].[FileBase] fb
+	on (tf.name=fb.Name
+	and tf.approvedDate=fb.AcceptedDate
+	and tf.subDate=fb.UploadedDate
+	and tf.statusid=fb.[Status]
+	and tf.fileTypeId=fb.CurrentFileTypeId)
+	where c.DistributionCaveat is null
+	AND c.Active=1
 
 	ALTER TABLE [cms].[dbo].[FileRevision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 
