@@ -30,6 +30,7 @@ namespace Nato.Cms.Data
         public ISectionHeaderRepository SectionHeaderRepository;
 		public IFileBaseRepository FileBaseRepository;
         public IAgendaReferenceRepository AgendaReferenceRepository;
+        public IAgendaActionRepository AgendaActionRepository = default(IAgendaActionRepository);
 
         public RepositoryFacade(
             IGroupRepository grpRepo,
@@ -57,7 +58,8 @@ namespace Nato.Cms.Data
             IFileBaseRepository fileBaseRepository,
             ISectionHeaderRepository sectionHeaderRepository,
             IAgendaItemRepository agendaItemRepository,
-            IAgendaReferenceRepository agendaReferenceRepository)
+            IAgendaReferenceRepository agendaReferenceRepository,
+            IAgendaActionRepository agendaActionRepository)
         {
             ConfigItemRepository = configRepo;
             MeetingRepository = meetRepo;
@@ -85,6 +87,8 @@ namespace Nato.Cms.Data
             SectionHeaderRepository = sectionHeaderRepository;
             AgendaItemRepository = agendaItemRepository;
             AgendaReferenceRepository = agendaReferenceRepository;
+            AgendaActionRepository = agendaActionRepository;
+        
         }
     }
 }

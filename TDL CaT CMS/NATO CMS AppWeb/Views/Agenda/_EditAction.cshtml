@@ -1,0 +1,24 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
+
+<form class="form-horizontal col-lg-12">
+    <br />
+    @Html.ValidationSummary(true)
+    @Html.HiddenFor(model => model.FirstOrDefault().Id)
+    @Html.HiddenFor(model => model.FirstOrDefault().Agenda_Item_Id)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.FirstOrDefault().Order, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.FirstOrDefault().Order, new { @class = "form-control", @id = "actionOrderNew" })
+            @Html.ValidationMessageFor(model => model.FirstOrDefault().Order)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.FirstOrDefault().Description, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(model => model.FirstOrDefault().Description, new { @class = "form-control", id = "actionDescriptionNew" })
+            @Html.ValidationMessageFor(model => model.FirstOrDefault().Description)
+        </div>
+    </div>
+</form>

@@ -1,12 +1,223 @@
-<div id="Actions" style="display:none;">
-
-    <div class="panel panel-warning">
-
+@model IEnumerable<Nato.Cms.App.Web.Models.AgendaActionViewModel>
+<div id="Actions">
+    <div class="panel panel-success">
         <div class="panel-heading">
             <h3 class="panel-title">Actions</h3>
         </div>
         <div class="panel-body">
-            Panel Body.
+            <div class="pull-right" id="AddActionButtonContainer">
+                <button class="btn btn-primary" id="addAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+            </div>
+            <div class="pull-Left">
+                <p class="text-success">Actions for current selected Agenda:<span id="actionsFor"></span></p>
+            </div>
+        </div>
+       
+
+
+        <div class="addActionSection">
+            <ul class="list-group" id="addActionSection">
+                <li class="list-group-item" id="actionFooter">
+                    <button type="button" class="close" id="newActionClose"><span aria-hidden="true">×</span></button>
+                    <h4>
+                        <u>Add New Action</u>
+                    </h4>
+                    <div class="form-group">
+                        <form class="form-inline">
+                            @Html.ValidationSummary(true)
+                            @Html.LabelFor(modelItem => Model.FirstOrDefault().Order):
+                            @Html.TextBoxFor(modelItem => Model.FirstOrDefault().Order, new { @Value = "" })
+                            @Html.ValidationMessageFor(modelItem => Model.FirstOrDefault().Order)
+
+                            @Html.LabelFor(modelItem => Model.FirstOrDefault().Description):
+                            @Html.TextBoxFor(modelItem => Model.FirstOrDefault().Description, new { style = "width:100%;", @Value = "" })
+                            @Html.ValidationMessageFor(modelItem => Model.FirstOrDefault().Description)
+                        </form>
+                        <br />
+                        <button class="btn btn-primary" id="saveNewAction"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Save</button>
+
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!--Edit Action Item-->
+        <div class="modal fade" id="editActionItem" tabindex="-1" role="dialog" aria-labelledby="editActionItem" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title">Edit Action <span id="editActionItemTitle"></span></h4>
+                    </div>
+                    <div id="editActionItemBody">
+                        <!--This is where the partial view is to be loaded.-->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-info" id="saveAction"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Delete Action Item-->
+        <div class="modal fade" id="deleteActionItem" tabindex="-1" role="dialog" aria-labelledby="deleteActionItem" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title">Delete Action <span id="deleteActionItemTitle"></span></h4>
+                    </div>
+                    <div>
+                        <h4><mark>Are you sure you want to delete this item?</mark></h4>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-danger" id="deleteAction"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ActionTable">
+            <table class="table table-condensed">
+                <thead>
+                    <tr>
+                        <th>
+                            Order
+                        </th>
+                        <th>
+                            Description
+                        </th>
+                        <th>
+                            Edit
+                        </th>
+                        <th>
+                            Delete
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Order, new { HtmlId = "order" + @item.Id })
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Description)
+                            </td>
+                            <td>
+                                <button class="btn btn-default btn-xs EditAction" data-toggle="modal" data-target="#editActionItem" data-action-id="@item.Id" data-agenda-id="@item.Agenda_Item_Id"> Edit</button>
+                            </td>
+                            <td>
+                                <button class="btn btn-danger btn-xs DeleteAction" data-toggle="modal" data-target="#deleteActionItem" data-delete-action-id="@item.Id"> Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
+
+<script>
+    $(document).ready(function () {
+        $('#addActionSection').hide();
+        $('#AddActionButtonContainer').on("click", "#addAction", function () {
+            $("#AddActionButtonContainer .btn").prop("disabled", true);
+            $('#addActionSection').show();
+            $('#Description').focus();
+        });
+        $('#addActionSection').on("click", "#saveNewAction", function () {
+            SaveNewAction();
+        });
+        $('#actionFooter').on("click", "#newActionClose", function () {
+            $('#addActionSection').hide();
+            $("#AddActionButtonContainer .btn").prop("disabled", false);
+        });
+        $('.ActionTable').on("click", ".EditAction", function () {
+            EditAction($(this).attr('data-action-id'), $(this).attr('data-agenda-id'));
+        });
+        $('.ActionTable').on("click", ".DeleteAction", function () {
+            $("#deleteAction").attr("data-id-to-delete", $(this).attr('data-delete-action-id'));
+        });
+        $('.modal-content').on("click", "#saveAction", function () {
+            var postData = {
+                Id: $("#editActionItemTitle").attr('data-item-id'),
+                Agenda_Item_Id: $("#editActionItemTitle").attr('data-agenda-item-id'),
+                Order: $('#actionOrderNew').val(),
+                Description: $("#actionDescriptionNew").val()
+            };
+            $.post("@Url.Action("SaveAction", "Agenda")", postData, function (data){
+                if (data.Success) {
+                    $(".close").click();
+                    setTimeout(function () {
+                        RenderAction($('select[name="Agenda_Items"]').val());
+                    }, 1000)
+                }
+                else {
+
+                }
+            });
+        });
+        $('.modal-content').on("click", "#deleteAction", function () {
+            var id = $(this).attr('data-id-to-delete');
+            console.log("Got This Far! " + id);
+            var postData = {
+                Id: id
+            };
+            console.log(postData);
+            DeleteAction(postData);
+        });
+    });
+
+    function SaveNewAction() {
+        var postData = {
+            Agenda_Item_Id: $('select[name="Agenda_Items"]').val(),
+            Order: $('#Order').val(),
+            Description: $('#Description').val()
+        };
+
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("SaveAction", "Agenda")",
+            data: postData,
+            success: function (data) {
+                $("#AddActionButtonContainer .btn").prop("disabled", false);
+                RenderAction($('select[name="Agenda_Items"]').val());
+            }
+        })
+    };
+
+    // Passed the Id of the edit button which contains the
+    function EditAction(actionId, agendaItemId) {
+        var link = "@Url.Action("EditAction", "Agenda", new { id = "-1" })";
+        link = link.replace("-1", actionId);
+        $('#editActionItemTitle').attr('data-item-id', actionId);
+        $('#editActionItemTitle').attr('data-agenda-item-id', agendaItemId);
+        
+        $.ajax({
+            url: link,
+            dataType: "html",
+            success: function(data){
+                $('#editActionItemBody').html(data);
+            }
+        });
+    };
+
+    function DeleteAction(postData) {
+        $.post("@Url.Action("DeleteAction", "Agenda")", postData, function (data) {
+            if (data.Success) {
+                $(".close").click();
+                setTimeout(function () {
+                    RenderAction($('select[name="Agenda_Items"]').val());
+                }, 1000)
+            }
+            else {
+                console.log("fail");
+            }
+        });
+    }
+
+</script>
