@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Data.NTDLIP;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -26,18 +27,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
         {
-            MainViewModel model = new MainViewModel();
-            SearchBarViewModel searchModel = new SearchBarViewModel();
-            
-            Dictionary<int, string> dictionary = _facade.ParticipatingEntityRepository.Get<Nation>().ToDictionary(k => k.Id, v => v.Name);
+            MainViewModel model = new MainViewModel {SearchModel = PopulateSearchModel(new SearchBarViewModel())};
 
-            searchModel.Nations = dictionary;
-
-            dictionary = _facade.DataLinkRepository.Get().ToDictionary(k => k.Id, v => v.Name);
-
-            searchModel.DataLinks = dictionary;
-
-            model.SearchModel = searchModel;
             var platforms = _facade.PlatformRepository.Get();
             model.TableModels = platforms.Select(p =>
                 new PlatformDisplayTableViewModel
@@ -59,7 +50,102 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [GroupSideBar("groupId")]
         public ActionResult SearchBar(SearchBarViewModel model)
         {
-            return PartialView("../../NTDLIP/Views/Shared/_SearchBarPartial");
+            MainViewModel mainModel = new MainViewModel {SearchModel = PopulateSearchModel(model)};
+
+
+            var platforms = _facade.PlatformRepository.Get();
+
+            mainModel.TableModels = FilterPlatforms(platforms.ToList(), model).Select(p =>
+                new PlatformDisplayTableViewModel
+                {
+                    Nation = p.Nation != null ? p.Nation.Name : "",
+                    Platform = p.Name,
+                    Service = p.Service != null ? p.Service.Name : "",
+                    Version = p.Version != null ? p.Version.Name : "",
+                    Role = p.Role != null ? p.Role.Name : "",
+                    RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
+                }).ToList();
+
+            return View("../../NTDLIP/Views/MainView/Index",mainModel);
+        }
+
+        /// <summary>
+        /// filter the platforms by filter parameters provided by the ViewModel
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        private List<Platform> FilterPlatforms(List<Platform> platforms,SearchBarViewModel model)
+        {
+            List<Platform> tempPlatforms;
+            List<PlatformDataLinkPriority> platformDataLinkPriorities = _facade.PlatformDataLinkPriorityRepository.Get().ToList();
+
+            if (model.NationId != null)
+            {
+                tempPlatforms = platforms.Where(p => p.NationId.Equals(model.NationId)).ToList();
+                platforms = tempPlatforms;
+            }
+            if (model.SearchText != null)
+            {
+                tempPlatforms = new List<Platform>();
+
+                tempPlatforms.AddRange(platforms.Where(p=>p.Role.Name.Contains(model.SearchText)));
+                tempPlatforms.AddRange(platforms.Where(p=>p.Name.Contains(model.SearchText)));
+                tempPlatforms.AddRange(platforms.Where(p=>p.Version.Name.Contains(model.SearchText)));
+                tempPlatforms.AddRange(platforms.Where(p=>p.Version.Comment.Contains(model.SearchText)));
+
+                platforms = tempPlatforms.Distinct().ToList();
+            }
+            if (model.ServiceFrom != null)
+            {
+                tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
+                        .Where(p => p.StartDate <= model.ServiceFrom).Select(p=>p.Platform).ToList();
+
+                platforms = tempPlatforms;
+            }
+            if (model.ServiceTo != null)
+            {
+                tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
+                        .Where(p => p.EndDate >= model.ServiceTo).Select(p => p.Platform).ToList();
+
+                platforms = tempPlatforms;
+            }
+            if (model.ReleaseFrom != null)
+            {
+                tempPlatforms = platforms.Where(p => p.SourceReleaseDate >= model.ReleaseFrom).ToList();
+
+                platforms = tempPlatforms;
+            }
+            if (model.ReleaseTo != null)
+            {
+                tempPlatforms = platforms.Where(p => p.SourceReleaseDate <= model.ReleaseTo).ToList();
+
+                platforms = tempPlatforms;
+            }
+            if (model.DataLinkId != null)
+            {
+                tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
+                        .Where(p => p.DataLinkId.Equals(model.DataLinkId)).Select(p => p.Platform).ToList();
+
+                platforms = tempPlatforms;
+            }
+
+            return platforms;
+        }
+
+        private SearchBarViewModel PopulateSearchModel(SearchBarViewModel model)
+        {
+            SearchBarViewModel searchModel = model;
+
+            Dictionary<int, string> dictionary = _facade.ParticipatingEntityRepository.Get<Nation>().ToDictionary(k => k.Id, v => v.Name);
+
+            searchModel.Nations = dictionary;
+
+            dictionary = _facade.DataLinkRepository.Get().ToDictionary(k => k.Id, v => v.Name);
+
+            searchModel.DataLinks = dictionary;
+
+            return searchModel;
         }
     }
 }

@@ -2,22 +2,22 @@
 @model Nato.Cms.App.Web.NTDLIP.Models.SearchBarViewModel
 
 <style>
-    .col-md-3 select {
+    .col-md-2 select {
         max-width: 100%;
     }
-    .col-md-3 {
+    .col-md-2 {
         border: solid black 1px;
         border-left: none;
         margin-left: -10px;
     }
     hr {
         border-color: black;
-        margin-left: -18px;
+        margin-left: -17px;
         margin-right: 0;
-        width: 108%;
+        width: 113%;
     }
 </style>
-<div class="col-md-3">
+<div class="col-md-2">
     <h3>Query</h3>
     @using (Html.BeginForm("SearchBar", "MainView"))
     {
@@ -26,12 +26,12 @@
             <div class="form-group">
                 <strong>Nation</strong>
                 <br/>
-                @Html.DropDownListFor(m => m.NationId, Model.Nations.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}))
+                @Html.DropDownListFor(m => m.NationId, Model.Nations.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}),string.Empty)
             </div>
             <div class="form-group">
                 <strong>Data Link</strong>
                 <br/>
-                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}))
+                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}),string.Empty)
             </div>
             <hr/>
             <div class="form-group">
