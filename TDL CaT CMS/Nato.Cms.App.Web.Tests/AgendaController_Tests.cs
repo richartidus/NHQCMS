@@ -604,30 +604,6 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Do not save, return error if the Order is missing.
-        /// </summary>
-        [TestMethod]
-        public void Save_New_Reference_To_Agenda_With_No_Order_Throws_Exception()
-        {
-            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var controller = new AgendaController(mockFacade);
-            var newReference = new AgendaReferenceViewModel
-            {
-                Order = 8,
-                RevisionId = 1132,
-            };
-            try 
-            {
-                controller.SaveAgendaReference(newReference);
-                Assert.Fail("A blank document name was saved.");
-            }
-            catch (ArgumentException)
-            {
-                // Nothing to do, expected behavior was observed. 
-            }
-        }
-
-        /// <summary>
         /// Removes a Reference from the agenda.
         /// </summary>
         [TestMethod]
