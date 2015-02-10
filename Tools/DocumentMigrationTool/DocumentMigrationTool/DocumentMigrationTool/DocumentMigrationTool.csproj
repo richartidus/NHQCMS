@@ -32,7 +32,32 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Nato.Cms.Common, Version=1.0.0.16843, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Debug\Nato.Cms.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Nato.Cms.Data">
+      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Debug\Nato.Cms.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Nato.Cms.Models.Domain">
+      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Debug\Nato.Cms.Models.Domain.dll</HintPath>
+    </Reference>
+    <Reference Include="Nato.Cms.SharePoint">
+      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Debug\Nato.Cms.SharePoint.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=3.2.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\NLog.3.2.0.0\lib\net45\NLog.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -46,6 +71,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
