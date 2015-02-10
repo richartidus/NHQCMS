@@ -1,3 +1,4 @@
+using System;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
@@ -82,7 +83,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         [TestMethod]
         public void SearchReturnsCorrectValuesFromDataLinkFilter()
         {
-             var facade = FacadeMocker.MockFacade().Object;
+            var facade = FacadeMocker.MockFacade().Object;
             facade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
             facade.PlatformRepository = FacadeMocker.MockPlatformSetup().Object;
             facade.ServiceRepository = FacadeMocker.MockServiceSetup().Object;
@@ -111,6 +112,39 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
 
             Assert.AreEqual(5,model.TableModels.Count);
         
+        }
+
+        [TestMethod]
+        public void SearchReturnsCorrectValuesFromServiceFromFilter()
+        {
+            var facade = FacadeMocker.MockFacade().Object;
+            facade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
+            facade.PlatformRepository = FacadeMocker.MockPlatformSetup().Object;
+            facade.ServiceRepository = FacadeMocker.MockServiceSetup().Object;
+            facade.PlatformRoleRepository = FacadeMocker.MockRoleSetup().Object;
+            facade.PlatformDataLinkPriorityRepository = FacadeMocker.MockPlatformDataPrioritySetup().Object;
+
+            var searchModel = new SearchBarViewModel()
+            {
+                DataLinkId = null,
+                NationId = null,
+                SearchText = null,
+                ReleaseFrom = null,
+                ServiceFrom = DateTime.Parse("2011/01/01"),
+                ReleaseTo = null,
+                ServiceTo = null
+            };
+
+            var controller = new MainViewController(facade);
+
+            var results = controller.Index(searchModel, 3) as ViewResult;
+
+            Assert.IsNotNull(results);
+
+            var model = results.Model as MainViewModel;
+            Assert.IsNotNull(model);
+
+            Assert.AreEqual(3, model.TableModels.Count);
         }
     }
 }
