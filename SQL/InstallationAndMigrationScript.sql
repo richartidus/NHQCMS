@@ -601,8 +601,31 @@ END
 -- collect revision and file data on DLCP's and migrate-------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[FileRevision])
 BEGIN
+INSERT INTO @IgnoreList
+	SELECT d.DLCPRevisionID
+	FROM [DLWGCMDB].[dbo].[DLCPRevision] d
+	WHERE RevisionNumber=0
+	AND  (d.ElectronicDocument LIKE '%R3%'
+	OR d.ElectronicDocument LIKE '%R1%'
+	OR d.ElectronicDocument LIKE '%R2%'
+	OR d.ElectronicDocument LIKE '%R4%'
+	OR d.ElectronicDocument LIKE '%R5%'
+	OR d.ElectronicDocument LIKE '%R6%'
+	OR d.ElectronicDocument LIKE '%R7%'
+	OR d.ElectronicDocument LIKE '%R8%'
+	OR d.ElectronicDocument LIKE '%R9%'
+	OR d.ElectronicDocument LIKE '%R10%'
+	OR d.ElectronicDocument LIKE '%R11%'
+	OR d.ElectronicDocument LIKE '%R12%'
+	OR d.ElectronicDocument LIKE '%R13%'
+	OR d.ElectronicDocument LIKE '%R14%'
+	OR d.ElectronicDocument LIKE '%R15%')
+
+	insert into @IgnoreList values (79562),(80703),(81702),(81781),(81998),(82413),(82636),(82637),(82683),(82744),(83048),(83060),(83064),(83044),(82686),(82742),(82863),(82867),(82875),(82498),
+	(82593),(82799),(82831)
+
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -614,6 +637,26 @@ BEGIN
 	WHERE DR.RevisionNumber=0
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
 	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND dr.ElectronicDocument NOT LIKE ''
+	AND DR.ElectronicDocument IS NOT NULL
+	AND dr.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=0
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
@@ -627,8 +670,9 @@ BEGIN
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=0
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
+	AND dr.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 	ORDER BY D.DLCPID
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
@@ -679,8 +723,10 @@ BEGIN
 	DELETE FROM @tempFile
 	DELETE FROM @tempRevision
 
+	INSERT INTO @IgnoreList VALUES (80703),(81702),(81781),(81998),(82413),(82683),(82744),(82686),(82742),(82498)
+
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -691,6 +737,24 @@ BEGIN
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=1
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=1
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -705,7 +769,7 @@ BEGIN
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=1
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -756,8 +820,12 @@ BEGIN
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
+DELETE FROM @IgnoreList
+	
+	INSERT INTO @IgnoreList VALUES (82047),(80703),(81702),(81781),(81998),(82413),(82683),(82744),(82686),(82742)
+
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -768,6 +836,24 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=2
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	AND dr.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=2
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -782,7 +868,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=2
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -854,8 +940,10 @@ DELETE FROM @tempRevision
 	OR d.ElectronicDocument LIKE '%R14%'
 	OR d.ElectronicDocument LIKE '%R15%')
 
+	INSERT INTO @IgnoreList VALUES (80703),(81702),(81781),(81998),(82413)
+
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -866,6 +954,24 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=3
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	AND dr.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=3
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -880,7 +986,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=3
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -932,8 +1038,11 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	
+	INSERT INTO @IgnoreList VALUES (80703),(81702),(81781),(81998),(82413)
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -944,6 +1053,24 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=4
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	AND dr.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=4
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -958,7 +1085,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=4
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1009,8 +1136,12 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+DELETE FROM @IgnoreList
+	
+	INSERT INTO @IgnoreList VALUES (80703),(81702),(81781),(81998),(82413),(82068),(81823)
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1021,6 +1152,24 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=5
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	AND dr.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=5
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1035,7 +1184,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=5
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1086,8 +1235,8 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1098,6 +1247,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=6
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=6
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1112,7 +1278,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=6
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1163,8 +1329,8 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1175,6 +1341,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=7
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=7
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1189,7 +1372,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=7
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1240,8 +1423,8 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1252,6 +1435,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=8
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=8
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1266,7 +1466,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=8
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1317,8 +1517,8 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1329,6 +1529,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=9
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=9
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1343,7 +1560,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=9
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1395,7 +1612,7 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1406,6 +1623,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=10
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=10
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1420,7 +1654,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=10
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1472,7 +1706,7 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1483,6 +1717,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=11
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=11
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1497,7 +1748,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=11
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1549,7 +1800,7 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1560,6 +1811,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=12
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=12
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1574,7 +1842,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=12
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1626,7 +1894,7 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1637,6 +1905,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=13
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=13
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1651,7 +1936,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=13
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1703,7 +1988,7 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1714,6 +1999,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=14
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=14
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1728,7 +2030,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=14
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1780,7 +2082,7 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
 	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
@@ -1791,6 +2093,23 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=15
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	AND dr.ElectronicDocument NOT LIKE 'null'
+	AND DR.ElectronicDocument IS NOT NULL
+	ORDER BY D.DLCPID
+
+	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT RTRIM(REVERSE(SUBSTRING(REVERSE(dr.ElectronicDocument),CHARINDEX('.',REVERSE(dr.ElectronicDocument))+1,999))),2,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
+	FROM [DLWGCMDB].[dbo].[DLCP] d
+	JOIN [cms].[dbo].[Document] doc
+	ON d.DLCPID=doc.Id
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @FileStatusMatcher fm
+	ON dr.SubmissionStatusID=fm.OldStatusId
+	WHERE DR.RevisionNumber=15
+	AND DR.ElectronicDocument LIKE '%.PDF'
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
@@ -1805,7 +2124,7 @@ DELETE FROM @tempRevision
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=15
-	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND (DR.ElectronicDocument IS NULL OR dr.ElectronicDocument LIKE '')
 	AND DR.Active=1
 	ORDER BY D.DLCPID
 
