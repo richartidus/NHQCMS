@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Data.NTDLIP;
@@ -75,7 +76,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platforms"></param>
         /// <param name="model"></param>
         /// <returns></returns>
-        private List<Platform> FilterPlatforms(List<Platform> platforms,SearchBarViewModel model)
+        private IEnumerable<Platform> FilterPlatforms(List<Platform> platforms,SearchBarViewModel model)
         {
             List<Platform> tempPlatforms;
             List<PlatformDataLinkPriority> platformDataLinkPriorities = _facade.PlatformDataLinkPriorityRepository.Get().ToList();
@@ -94,21 +95,21 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 tempPlatforms.AddRange(platforms.Where(p=>p.Version.Name.Contains(model.SearchText)));
                 tempPlatforms.AddRange(platforms.Where(p=>p.Version.Comment.Contains(model.SearchText)));
 
-                platforms = tempPlatforms.Distinct().ToList();
+                platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }
             if (model.ServiceFrom != null)
             {
                 tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
                         .Where(p => p.StartDate <= model.ServiceFrom).Select(p=>p.Platform).ToList();
 
-                platforms = tempPlatforms;
+                platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }
             if (model.ServiceTo != null)
             {
                 tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
                         .Where(p => p.EndDate >= model.ServiceTo).Select(p => p.Platform).ToList();
 
-                platforms = tempPlatforms;
+                platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }
             if (model.ReleaseFrom != null)
             {
@@ -127,7 +128,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
                         .Where(p => p.DataLinkId.Equals(model.DataLinkId)).Select(p => p.Platform).ToList();
 
-                platforms = tempPlatforms;
+                platforms = tempPlatforms.DistinctBy(p=>p.Id).ToList();
             }
 
             return platforms;
