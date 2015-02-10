@@ -28,9 +28,9 @@ namespace Nato.Cms.Data
         public IVotingHistoryRepository VotingHistoryRepository;
         public IAgendaItemRepository AgendaItemRepository;
         public ISectionHeaderRepository SectionHeaderRepository;
-		public IFileBaseRepository FileBaseRepository;
-        public IAgendaReferenceRepository AgendaReferenceRepository;
+        public IFileBaseRepository FileBaseRepository;
         public IAgendaActionRepository AgendaActionRepository = default(IAgendaActionRepository);
+        public IAgendaReferenceRepository AgendaReferenceRepository;
 
         public RepositoryFacade(
             IGroupRepository grpRepo,
@@ -58,21 +58,21 @@ namespace Nato.Cms.Data
             IFileBaseRepository fileBaseRepository,
             ISectionHeaderRepository sectionHeaderRepository,
             IAgendaItemRepository agendaItemRepository,
-            IAgendaReferenceRepository agendaReferenceRepository,
-            IAgendaActionRepository agendaActionRepository)
+            IAgendaItemRepository agendaItemRepository2,
+            IAgendaActionRepository agendaActionRepository,
+            IAgendaReferenceRepository agendaReferenceRepository)
         {
-            ConfigItemRepository = configRepo;
-            MeetingRepository = meetRepo;
-            DncoRepository = dncoRepo;
             GroupRepository = grpRepo;
-            DocTypeRepository = docTypeRepository;
+            MeetingRepository = meetRepo;
             DocumentRepository = documentRepository;
             ClassificationRepository = classificationRepository;
+            DncoRepository = dncoRepo;
+            ConfigItemRepository = configRepo;
+            DocTypeRepository = docTypeRepository;
             ReleasabilityRepository = releasabilityRepository;
             UserRepository = userRepository;
             MovementHistoryRepository = movementHistoryRepository;
             MovementRepository = movementRepository;
-            ParticipatingEntityRepository = participatingEntityRepository;
             NatoRankTitleRepository = natoRankTitleRepository;
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
@@ -83,12 +83,14 @@ namespace Nato.Cms.Data
             DocumentVotingLinkRepository = docVotingLinkRepository;
             AccountRejectionRepository = accountRejectionRepository;
             VotingHistoryRepository = votingHistoryRepository;
+            ParticipatingEntityRepository = participatingEntityRepository;
             FileBaseRepository = fileBaseRepository;
             SectionHeaderRepository = sectionHeaderRepository;
             AgendaItemRepository = agendaItemRepository;
-            AgendaReferenceRepository = agendaReferenceRepository;
+            AgendaItemRepository = agendaItemRepository2;
             AgendaActionRepository = agendaActionRepository;
-        
+            
+            AgendaReferenceRepository = agendaReferenceRepository;
         }
     }
 }

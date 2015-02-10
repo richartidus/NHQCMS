@@ -201,6 +201,7 @@
                     $("#AgendaItems .panel").removeClass("panel-warning");
                     $("#AgendaItems .panel").addClass("panel-success");
                     $('#ActionView').show();
+                    $('#ReferenceView').show();
                     if (theChosenOne) {
                         $("#dropDownAgenda").val(theChosenOne);
                     }
@@ -216,6 +217,7 @@
                     $("#AgendaItems .panel").removeClass("panel-success");
                     $("#AgendaItems .panel").addClass("panel-warning");
                     $('#ActionView').hide();
+                    $('#ReferenceView').hide();
                 }
                 RenderAction($('select[name="Agenda_Items"]').val());
             }
