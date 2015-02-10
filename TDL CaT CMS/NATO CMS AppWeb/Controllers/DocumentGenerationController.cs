@@ -441,8 +441,10 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<string,string> metaTags = GenerateMetaTags(model, file);
             string result = LocalAndSharePointFileManager.NewDocument(file, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             if (result.Equals(LocalAndSharePointFileManager.Success))
-                id=SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy,model.MlNumber,model.Item.Id);
-
+            {
+                int? itemId = model.Item!=null?(int?)model.Item.Id:null;
+                id=SaveDocumentToDatabase(file,model.DocumentLink,model.DocRelevancy,model.MlNumber,itemId);
+            }
             return result;
         }
 
