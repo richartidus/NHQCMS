@@ -19,7 +19,7 @@
 </style>
 <div class="col-md-2">
     <h3>Query</h3>
-    @using (Html.BeginForm("SearchBar", "MainView"))
+    @using (Html.BeginForm("Index", "MainView",new{groupId=3}))
     {
         @Html.AntiForgeryToken()
         <div class="form-horizontal">

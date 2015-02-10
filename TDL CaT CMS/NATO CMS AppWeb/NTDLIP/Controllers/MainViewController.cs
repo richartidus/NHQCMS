@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAntiForgeryToken]
         [RequireUserInGroup(3)]
         [GroupSideBar("groupId")]
-        public ActionResult SearchBar(SearchBarViewModel model)
+        public ActionResult Index(SearchBarViewModel model,int groupId)
         {
             MainViewModel mainModel = new MainViewModel {SearchModel = PopulateSearchModel(model)};
 

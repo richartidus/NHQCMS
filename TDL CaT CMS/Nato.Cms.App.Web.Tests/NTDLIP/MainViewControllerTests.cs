@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         {
             var facade = FacadeMocker.MockFacade();
             var controller = new MainViewController(facade.Object);
-            var result = controller.Index();
+            var result = controller.Index(3);
 
             Assert.IsInstanceOfType(result,typeof(ActionResult));
         }
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
 
             var controller = new MainViewController(facade);
 
-            var result = controller.Index() as ViewResult;
+            var result = controller.Index(3) as ViewResult;
 
             Assert.IsNotNull(result);
 
