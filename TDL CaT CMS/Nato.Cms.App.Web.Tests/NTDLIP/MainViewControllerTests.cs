@@ -45,5 +45,15 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
 
             Assert.AreEqual(1,datalinks.Count);
         }
+
+        [TestMethod]
+        public void SearchReturnsCorrectValues()
+        {
+            var facade = FacadeMocker.MockFacade().Object;
+            facade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
+            facade.PlatformRepository = FacadeMocker.MockPlatformSetup().Object;
+            facade.ServiceRepository = FacadeMocker.MockServiceSetup().Object;
+            facade.PlatformRoleRepository = FacadeMocker.MockRoleSetup().Object;
+        }
     }
 }
