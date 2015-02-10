@@ -62,14 +62,16 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
                 {
                     Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
                     Service = MockServiceSetup().Object.Get(1),
-                    Role = MockRoleSetup().Object.Get(91)
+                    Role = MockRoleSetup().Object.Get(91),
+                    Version = MockPlatformVersionSetup().Object.Get(8)
                 },
                 new Platform("MASE/CSI", 1, 1,10, DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
                     DateTime.Parse("2010-11-01 00:00:00.000"), 34,3)
                 {
                     Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
                     Service = MockServiceSetup().Object.Get(1),
-                    Role = MockRoleSetup().Object.Get(34)
+                    Role = MockRoleSetup().Object.Get(34),
+                    Version = MockPlatformVersionSetup().Object.Get(10)
                 },
                 new Platform("HERIKKS", 3, 1, null, DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
                     DateTime.Parse("2010-11-01 00:00:00.000"), 37,4)
@@ -83,14 +85,16 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
                 {
                     Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
                     Service = MockServiceSetup().Object.Get(1),
-                    Role = MockRoleSetup().Object.Get(95)
+                    Role = MockRoleSetup().Object.Get(95),
+                    Version = MockPlatformVersionSetup().Object.Get(16)
                 },
                 new Platform("PEACE EAGLE", 1, 1, 34, DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
                     DateTime.Parse("2010-11-01 00:00:00.000"), 46,6)
                 {
                     Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
                     Service = MockServiceSetup().Object.Get(1),
-                    Role = MockRoleSetup().Object.Get(46)
+                    Role = MockRoleSetup().Object.Get(46),
+                    Version = MockPlatformVersionSetup().Object.Get(34)
                 }
             };
 
@@ -201,6 +205,27 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
             mockPlatformDataLink.Setup(p => p.Get(false)).Returns(platformDataLinks);
 
             return mockPlatformDataLink;
+        }
+
+        public static Mock<IPlatformVersionRepository> MockPlatformVersionSetup()
+        {
+            List<PlatformVersion> versions=new List<PlatformVersion>
+            {
+                new PlatformVersion("N/A","test1",null,null,8),
+                new PlatformVersion("N/A","test2",null,null,10),
+                new PlatformVersion("N/A","test3",null,null,16),
+                new PlatformVersion("N/A","test4",null,null,34)
+            };
+
+            var mockVersionRepository = new Mock<IPlatformVersionRepository>();
+
+            mockVersionRepository.Setup(v => v.Get(false)).Returns(versions);
+            mockVersionRepository.Setup(v => v.Get(8)).Returns(versions[0]);
+            mockVersionRepository.Setup(v => v.Get(10)).Returns(versions[1]);
+            mockVersionRepository.Setup(v => v.Get(16)).Returns(versions[2]);
+            mockVersionRepository.Setup(v => v.Get(34)).Returns(versions[3]);
+
+            return mockVersionRepository;
         }
     }
 }

@@ -92,8 +92,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
                 tempPlatforms.AddRange(platforms.Where(p=>p.Role.Name.Contains(model.SearchText)));
                 tempPlatforms.AddRange(platforms.Where(p=>p.Name.Contains(model.SearchText)));
-                tempPlatforms.AddRange(platforms.Where(p=>p.Version.Name.Contains(model.SearchText)));
-                tempPlatforms.AddRange(platforms.Where(p=>p.Version.Comment.Contains(model.SearchText)));
+
+                List<Platform> platformsWithVersions = platforms.Where(p => p.VersionId != null).ToList();
+                tempPlatforms.AddRange(platformsWithVersions.Where(p=>p.Version.Name.Contains(model.SearchText)));
+                tempPlatforms.AddRange(platformsWithVersions.Where(p=>p.Version.Comment.Contains(model.SearchText)));
 
                 platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }
