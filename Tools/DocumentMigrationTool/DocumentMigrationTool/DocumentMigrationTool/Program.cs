@@ -5,6 +5,7 @@ using Nato.Cms.SharePoint;
 using System;
 using System.Linq;
 using System.Configuration;
+using System.Diagnostics;
 
 namespace DocumentMigrationTool
 {
@@ -48,11 +49,20 @@ namespace DocumentMigrationTool
             var spAuthCookie = SharePointHelper.GetAuthCookie("CMS_System", "B0rw3ll!", logger);
 
             var connection = ConfigurationManager.AppSettings["FileDirectoryPath"];
-
+            Stopwatch timer = new Stopwatch();
+            timer.Start();
+            int i = 0;
+            Console.Write(string.Format("\r{0} documents out of {1} Completed", i,fileNames.Count()));
             foreach (string name in fileNames)
             {
                 SharePointFileHandler.CreateNewFile(name, "TDL CaT", connection, spAuthCookie, logger);
+                i++;
+                Console.Write(string.Format("\r{0} documents out of {1} Completed", i, fileNames.Count()));
             }
+            timer.Stop();
+
+            Console.WriteLine(string.Format("\n\nTotal time taken: {0}", timer.ToString()));
+            Console.ReadLine();
         }
     }
 }
