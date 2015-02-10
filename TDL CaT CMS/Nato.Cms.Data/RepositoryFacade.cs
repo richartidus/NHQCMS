@@ -58,7 +58,6 @@ namespace Nato.Cms.Data
             IFileBaseRepository fileBaseRepository,
             ISectionHeaderRepository sectionHeaderRepository,
             IAgendaItemRepository agendaItemRepository,
-            IAgendaItemRepository agendaItemRepository2,
             IAgendaActionRepository agendaActionRepository,
             IAgendaReferenceRepository agendaReferenceRepository)
         {
@@ -87,7 +86,6 @@ namespace Nato.Cms.Data
             FileBaseRepository = fileBaseRepository;
             SectionHeaderRepository = sectionHeaderRepository;
             AgendaItemRepository = agendaItemRepository;
-            AgendaItemRepository = agendaItemRepository2;
             AgendaActionRepository = agendaActionRepository;
             
             AgendaReferenceRepository = agendaReferenceRepository;

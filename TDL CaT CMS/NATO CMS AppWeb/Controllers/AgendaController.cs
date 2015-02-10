@@ -511,7 +511,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="typeId">The unique Identity of the type which documents should be returned for.</param>
         /// <returns>A list of published documents (where the file status is Accepted) based on the type given.</returns>
-        private IEnumerable<Document> GetListOfPublishedDocumentsBasedOnType(int typeId)
+        private IEnumerable<Document> PublishedDocumentsBasedOnType(int typeId)
         {
            return _repositoryFacade.DocumentRepository
                .Get(
@@ -535,6 +535,53 @@ namespace Nato.Cms.App.Web.Controllers
                 Order = newReference.Order
             };
             _repositoryFacade.AgendaReferenceRepository.Save(reference);
+        }
+
+        /// <summary>
+        /// Return all the References for an Agenda Item.
+        /// </summary>
+        /// <param name="AgendaId">The unique Identifier for the Agenda Item.</param>
+        /// <returns>JSON representation of a list of <see cref="AgendaReferenceViewModel"/>.</returns>
+        [HttpPost]
+        public JsonResult GetExistingReferences(AgendaReferenceViewModel viewModel)
+        {
+            var references = ReferencesBasedOnAgendaId(viewModel.AgendaId);
+            var referencesConvertedToViewModel = ConvertReferencesToViewModel(references);
+
+            return Json(referencesConvertedToViewModel, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Get References from database and filter to only those References that match the parameter.
+        /// </summary>
+        /// <param name="AgendaId">Only show References belonging to a certain Agenda Item.</param>
+        /// <returns>List of models from the database.</returns>
+        private IEnumerable<AgendaReferences> ReferencesBasedOnAgendaId(int AgendaId)
+        {
+            return _repositoryFacade.AgendaReferenceRepository
+                .Get(reference => reference.AgendaItemId == AgendaId);
+        }
+
+        /// <summary>
+        /// Converts the database model to the view model.
+        /// </summary>
+        /// <param name="references">Model from the database.</param>
+        /// <returns>The Order, the Document Id and the Document Name.</returns>
+        private IEnumerable<AgendaReferenceViewModel> ConvertReferencesToViewModel(IEnumerable<AgendaReferences> references)
+        {
+            var sortedReferenceViewModel = new List<AgendaReferenceViewModel>();
+            foreach (var reference in references)
+            {
+                sortedReferenceViewModel.Add(new AgendaReferenceViewModel
+                {
+                    Id = reference.Id,
+                    Order = reference.Order,
+                    RevisionId = reference.DocumentId,
+                    RevisionName = reference.Document.Name
+                });
+            }
+
+            return sortedReferenceViewModel;
         }
     }
 }

@@ -67,7 +67,6 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockFileBase.Object,
                 mockSectionHeader.Object,
                 mockAgendaItems.Object,
-                mockAgendaItems.Object,
                 mockActionItem.Object,
                 mockAgendaReference.Object);
         }

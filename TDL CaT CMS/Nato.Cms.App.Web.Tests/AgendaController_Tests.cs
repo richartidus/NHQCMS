@@ -602,7 +602,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Get_References_Based_On_Agenda_Item_Id()
         {
-            throw new NotImplementedException();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result = controller.GetExistingReferences(new AgendaReferenceViewModel());
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
 
         /// <summary>
