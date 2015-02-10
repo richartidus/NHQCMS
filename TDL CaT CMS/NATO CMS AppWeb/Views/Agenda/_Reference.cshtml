@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.AgendaViewModel
 
-<script>
-
+<script id="addedReferenceTemplate" type="application/html-template">
+    
 </script>
 
 <div id="ReferenceView">
@@ -34,11 +34,27 @@
             <div class="form-inline pull-right">
                 <button class="btn btn-primary" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
             </div>
-
+            
+        </div>
+        <div id="referenceNotFound"></div>
+        <div id="referenceTable">
+            <table class="table table-bordered table-condensed">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Group</th>
+                        <th>Type</th>
+                        <th>Document Name</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
         </div>
     </div>
+</div>
 
-    <script>
+<script>
         var initiatedGroups = false;
         var initiatedTypes = false;
 
@@ -123,5 +139,4 @@
                 }
             });
         };
-    </script>
-</div>
+</script>
