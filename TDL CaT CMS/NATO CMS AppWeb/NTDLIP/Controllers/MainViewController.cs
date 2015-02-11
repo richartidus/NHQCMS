@@ -140,7 +140,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             SearchBarViewModel searchModel = model;
 
-            Dictionary<int, string> dictionary = _facade.ParticipatingEntityRepository.Get<Nation>().ToDictionary(k => k.Id, v => v.Name);
+            Dictionary<int, string> dictionary = _facade.ParticipatingEntityRepository.Get<Nation>().OrderBy(n=>n.Name).ToDictionary(k => k.Id, v => v.Name);
 
             searchModel.Nations = dictionary;
 
