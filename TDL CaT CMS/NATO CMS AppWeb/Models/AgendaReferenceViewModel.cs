@@ -16,5 +16,6 @@ namespace Nato.Cms.App.Web.Models
         // Below elements are used for saving a reference.
         public int Order { get; set; }
         public int AgendaId { get; set; }
+        public int DocumentId { get; set; }
     }
 }

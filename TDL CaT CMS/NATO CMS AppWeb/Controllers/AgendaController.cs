@@ -534,7 +534,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 AgendaItemId = newReference.AgendaId,
                 DocumentId = newReference.RevisionId,
-                Order = newReference.Order
+                Order = newReference.Order,
+                DocumentTypeId = newReference.DocumentId
             };
             _repositoryFacade.AgendaReferenceRepository.Save(reference);
         }
@@ -574,7 +575,6 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<AgendaReferenceViewModel> ConvertReferencesToViewModel(IEnumerable<AgendaReferences> references)
         {
             var sortedReferenceViewModel = new List<AgendaReferenceViewModel>();
-            var listOfDocumentTypes = _repositoryFacade.DocTypeRepository.Get();
 
             foreach (var reference in references)
             {
@@ -585,6 +585,7 @@ namespace Nato.Cms.App.Web.Controllers
                     RevisionId = reference.DocumentId,
                     RevisionName = reference.Document.Name,
                     Group = reference.Document.Meeting.Group.Name,
+                    Type = reference.DocumentType.Title,
                 });
             }
 

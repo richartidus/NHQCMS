@@ -84,7 +84,11 @@
         $("#saveAgendaReference").on("click", function () {
             SaveAgendaReference();
         });
-        
+
+        //When the Agenda Item drop down box is changed.
+        $('select[name="Agenda_Items"]').change(function () {
+            GetAgendaReferences();
+        });
 
         function InitialDocumentLoad() {
             if (initiatedGroups === true && initiatedTypes === true) {
@@ -160,7 +164,8 @@
                     .replace('{{order}}', value.Order)
                     .replace('{{group}}', value.Group)
                     .replace('{{type}}', value.Type)
-                    .replace('{{documentname}}', value.RevisionName);
+                    .replace('{{documentname}}', value.RevisionName)
+                    .replace('{{delete}}', value.Id);
                 $("#addedReference").append(html);
             });
             
@@ -172,7 +177,7 @@
                 AgendaId: $('select[id="dropDownAgenda"]').val(),
                 Order: $("#referenceOrder").val(),
                 RevisionName: $('select[id="referenceDocuments"]').text(),
-                DocumentTypeId: $('select[id="referenceType"]').val(),
+                DocumentId: $('select[id="referenceType"]').val(),
             };
 
             $.ajax({
