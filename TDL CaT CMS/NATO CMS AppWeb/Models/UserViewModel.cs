@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The users NSN or DSN number.
         /// </summary>
-        [MaxLength(User.NSN_MAX_LENGTH)]
+        [MaxLength(User.PHONE_MAX_LENGTH)]
         [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "NATO / National Communications Network can only contain numbers and spaces.")]
         [DisplayName("NATO / National Communications Network")]
         public string NsnDsn { get; set; }
@@ -125,14 +125,14 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(User.VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Phone numbers should be in an international format, excluding the + symbol.")]
+        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "Phone numbers should be in an international format, excluding the + symbol.")]
         public string Phone { get; set; }
 
         /// <summary>
         /// The users Fax number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
-        [RegularExpression(User.VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "Fax numbers should be in an international format, excluding the + symbol.")]
+        [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "Fax numbers should be in an international format, excluding the + symbol.")]
         public string Fax { get; set; }
 
         /// <summary>

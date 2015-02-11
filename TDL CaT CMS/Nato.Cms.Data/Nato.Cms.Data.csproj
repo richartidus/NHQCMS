@@ -331,6 +331,10 @@
     <Compile Include="Migrations\201502030954021_UserUpdateAddress.Designer.cs">
       <DependentUpon>201502030954021_UserUpdateAddress.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502101605369_UpdatedPhoneLength.cs" />
+    <Compile Include="Migrations\201502101605369_UpdatedPhoneLength.Designer.cs">
+      <DependentUpon>201502101605369_UpdatedPhoneLength.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -771,6 +775,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502030954021_UserUpdateAddress.resx">
       <DependentUpon>201502030954021_UserUpdateAddress.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502101605369_UpdatedPhoneLength.resx">
+      <DependentUpon>201502101605369_UpdatedPhoneLength.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

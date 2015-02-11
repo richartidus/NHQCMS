@@ -47,7 +47,7 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(User.PHONE_MAX_LENGTH);
 
             Property(user => user.NsnDsn)
-                .HasMaxLength(User.NSN_MAX_LENGTH);
+                .HasMaxLength(User.PHONE_MAX_LENGTH);
 
             Property(user => user.Fax)
                 .HasMaxLength(User.PHONE_MAX_LENGTH);

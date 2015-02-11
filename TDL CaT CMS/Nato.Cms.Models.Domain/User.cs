@@ -47,12 +47,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Maximum length for fields that store phone numbers.
         /// </summary>
-        public const int PHONE_MAX_LENGTH = 14;
-
-        /// <summary>
-        /// Maximum length for fields that store NSN/DSN numbers.
-        /// </summary>
-        public const int NSN_MAX_LENGTH = 20;
+        public const int PHONE_MAX_LENGTH = 20;
 
         /// <summary>
         /// Maximum length for fields that store address information.
@@ -78,12 +73,6 @@ namespace Nato.Cms.Models.Domain
         /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
         /// </summary>
         private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
-
-        /// <summary>
-        /// Regular expression for international phone numbers, using format from:
-        /// https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9781449327453/ch04s03.html
-        /// </summary>
-        public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
 
         /// <summary>
         /// Regular expression for removing whitespace.
@@ -409,7 +398,7 @@ namespace Nato.Cms.Models.Domain
 
                 value = value.Replace(" ", "").Replace("+", "");
 
-                var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
+                var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Phone contains invalid characters.");
@@ -435,15 +424,15 @@ namespace Nato.Cms.Models.Domain
                     var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
                     whitespaceRegex.Replace(value, "");
 
-                    if (value.Length > NSN_MAX_LENGTH)
+                    if (value.Length > PHONE_MAX_LENGTH)
                     {
-                        throw new ArgumentException("NSN / DSN cannot exceed " + NSN_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("NATO Communications Network cannot exceed " + PHONE_MAX_LENGTH + " characters.");
                     }
 
                     var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
-                        throw new ArgumentException("NSN / DSN contains invalid characters.");
+                        throw new ArgumentException("NATO Communications Network contains invalid characters.");
                     }
                 }
                 else
@@ -477,7 +466,7 @@ namespace Nato.Cms.Models.Domain
                         throw new ArgumentException("Fax cannot exceed " + PHONE_MAX_LENGTH + " characters.");
                     }
 
-                    var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
+                    var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("Fax contains invalid characters.");
