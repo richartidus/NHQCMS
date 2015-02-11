@@ -1,4 +1,3 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
@@ -26,21 +25,49 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         }
 
         /// <summary>
+        /// Ensures the GetWorkflow method throws an exception if the UserType is not set to a valid option.
+        /// </summary>
+        [TestMethod]
+        public void GetWorkflowNoUserTypeThrows_Test()
+        {
+            var model = GetValidCommonModel();
+
+            try
+            {
+                RequestAccessFactory.GetWorkflow(model);
+                Assert.Fail("Exception was not thrown.");
+            }
+            catch (NoUserTypeException) { }
+        }
+
+        /// <summary>
         /// Gets a valid view model with a request for a standard user.
         /// </summary>
         /// <returns>A valid request access view model for a standard user request.</returns>
         private RequestAccessViewModel GetValidUserRequest()
         {
+            var model = GetValidCommonModel();
+
+            model.Status = User.Statuses.Industry;
+            model.TitleId = 1;
+            model.Organisation = "borwell Ltd.";
+            model.GroupId = 1;
+            model.UserType = Account.Roles.User;
+
+            return model;
+        }
+
+        /// <summary>
+        /// Gets a request access view model with common fields already set.
+        /// </summary>
+        /// <returns>RequestAccessViewModel with common fields set.</returns>
+        private RequestAccessViewModel GetValidCommonModel()
+        {
             var model = new RequestAccessViewModel
             {
-                Status = User.Statuses.Industry,
-                TitleId = 1,
                 LastName = "Newman",
                 FirstName = "Ben",
                 NationId = 1,
-                Organisation = "borwell Ltd.",
-                GroupId = 1,
-                UserType = Account.Roles.User,
                 Position = "Software Engineer",
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",
