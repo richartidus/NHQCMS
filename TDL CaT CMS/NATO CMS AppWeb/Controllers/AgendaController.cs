@@ -575,7 +575,6 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<AgendaReferenceViewModel> ConvertReferencesToViewModel(IEnumerable<AgendaReferences> references)
         {
             var sortedReferenceViewModel = new List<AgendaReferenceViewModel>();
-
             foreach (var reference in references)
             {
                 sortedReferenceViewModel.Add(new AgendaReferenceViewModel
@@ -588,6 +587,9 @@ namespace Nato.Cms.App.Web.Controllers
                     Type = reference.DocumentType.Title,
                 });
             }
+            sortedReferenceViewModel = sortedReferenceViewModel
+                .OrderBy(s => s.Order)
+                .ToList();
 
             return sortedReferenceViewModel;
         }

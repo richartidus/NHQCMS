@@ -11,7 +11,7 @@
 </script>
 
 <div id="ReferenceView">
-    <div class="panel panel-default">
+    <div class="panel panel-success">
         <div class="panel-heading">
             <h3 class="panel-title">References</h3>
         </div>
@@ -28,19 +28,22 @@
                     </select>
                 </form>
             </div>
-            <form class="form-inline pull-left">
-                <label for="referenceDocuments">Document: </label>
-                <select id="referenceDocuments" class="form-control">
-                    <!--Populated by the GetDocuments JS method.-->
-                </select>
-                <label for="referenceOrder">Order: </label>
-                <input id="referenceOrder" type="text" class="form-control">
-            </form>
+            <div id="selectDocumentFormError"></div>
+            <div id="selectDocumentForm">
+                <form class="form-inline pull-left">
+                    <label for="referenceDocuments">Document: </label>
+                    <select id="referenceDocuments" class="form-control">
+                        <!--Populated by the GetDocuments JS method.-->
+                    </select>
+                    <label for="referenceOrder">Order: </label>
+                    <input id="referenceOrder" type="text" class="form-control">
+                </form>
 
-            <div class="form-inline pull-right">
-                <button class="btn btn-primary" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
+                <div class="form-inline">
+                    <button class="btn btn-primary" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
+                </div>
             </div>
-        </div>
+            </div>
         <div id="referenceNotFound"></div>
         <div id="referenceTable">
             <table class="table table-condensed">
@@ -61,9 +64,10 @@
 
 <script>
     (function () {
-        
         // Run this only when the page has fully loaded.
         $(window).load(function () {
+            $("#referenceNotFound").hide();
+            $("#referenceTable").hide();
             setTimeout(GetAgendaReferences, 2000);
         });
 
@@ -75,11 +79,9 @@
         InitialDocumentLoad();
         $('select[id="referenceGroup"]').change(function () {
             GetDocuments();
-            GetAgendaReferences();
         });
         $('select[id="referenceType"]').change(function () {
             GetDocuments();
-            GetAgendaReferences();
         });
         $("#saveAgendaReference").on("click", function () {
             SaveAgendaReference();
@@ -127,10 +129,19 @@
                 GroupId: $("#referenceGroup").val()
             };
             $.get("@Url.Action("GetListOfDocuments", "Agenda")", query, function (data) {
-                $.each(data, function (key, value) {
-                    var option = $('<option />').val(value.RevisionId).text(value.RevisionName);
-                    $("#referenceDocuments").append(option);
+                if (data == "") {
+                    $("#selectDocumentForm").hide();
+                    $("#selectDocumentFormError").show();
+                    $("#selectDocumentFormError").empty();
+                    $("#selectDocumentFormError").append("<p align='center' class='bg-warning'>No Documents Found!</p>");
+                } else {
+                    $.each(data, function (key, value) {
+                        $("#selectDocumentForm").show();
+                        $("#selectDocumentFormError").hide();
+                        var option = $('<option />').val(value.RevisionId).text(value.RevisionName);
+                        $("#referenceDocuments").append(option);
                 });
+                }
             });
         };
 
@@ -147,17 +158,31 @@
                 url: "@Url.Action("GetExistingReferences", "Agenda")",
                 data: viewModel,
                 success: function (data) {
-                    console.log("success");
-                    DisplayReferenceItems(data);
+                    if (data == "") {
+                        $("#referenceTable").hide();
+                        $("#referenceNotFound").show();
+                        EmptyDisplayReferences();
+                        $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
+                        $("#referenceNotFound").append("<p align='center' class='bg-warning'>No References Found!</p>");
+                    } else {
+                        $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
+                        DisplayReferenceItems(data);
+                    }
                 },
-                error: function() {
-                    console.log("fail");
+                error: function () {
+
                 }
             });
         };
 
-        function DisplayReferenceItems(data) {
+        function EmptyDisplayReferences() {
             $("#addedReference").empty();
+            $("#referenceNotFound").empty();
+        };
+
+        function DisplayReferenceItems(data) {
+            $("#referenceTable").show();
+            EmptyDisplayReferences();
             $.each(data, function (index, value) {
                 var templateCopy = $("#addedReferenceTemplate").clone().html();
                 var html = templateCopy
@@ -168,7 +193,6 @@
                     .replace('{{delete}}', value.Id);
                 $("#addedReference").append(html);
             });
-            
         };
 
         function SaveAgendaReference() {
