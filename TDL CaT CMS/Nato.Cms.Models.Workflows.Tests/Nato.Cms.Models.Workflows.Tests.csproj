@@ -50,9 +50,10 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
-    <Compile Include="RequestAccess\RequestAccessUserHandler_Tests.cs" />
+    <Compile Include="RequestAccess\RequestAccessUserWorkflow_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RequestAccess\RequestAccessValidationResult_Tests.cs" />
+    <Compile Include="RequestAccess\RequestAccessFactory_Tests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">

@@ -7,7 +7,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
 {
     [TestClass]
-    public class RequestAccessUserHandler_Tests
+    public class RequestAccessUserWorkflow_Tests
     {
         
     }

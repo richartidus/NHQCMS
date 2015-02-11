@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Workflows.RequestAccess
 {
-    interface IRequestAccessHandler
+    public interface IRequestAccessWorkflow
     {
         RequestAccessValidationResult Validate(RequestAccessViewModel model);
     }
