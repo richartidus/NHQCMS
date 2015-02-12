@@ -44,9 +44,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = new AgendaViewModel
             {
-               Section_Header_Meeting_Number = meetingForGroup.Number,
-               Section_Header_Meeting_Id = meetingForGroup.Id,
-               Group_Id = meetingForGroup.GroupId
+                Section_Header_Meeting_Number = meetingForGroup.Number,
+                Section_Header_Meeting_Id = meetingForGroup.Id,
+                Group_Id = meetingForGroup.GroupId
             };
 
             return View(viewModel);
@@ -65,11 +65,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var item in sectionHeaders)
             {
-                FormattedSectionHeaders.Add(new GetSectionHeadersViewModel 
-                { 
-                    Section_Header_Id   = item.Id,
+                FormattedSectionHeaders.Add(new GetSectionHeadersViewModel
+                {
+                    Section_Header_Id = item.Id,
                     Section_Header_Name = item.Name,
-                    Position            = item.Position,
+                    Position = item.Position,
                     Use_In_Next_Meeting = item.Use_Next_Agenda
                 });
             }
@@ -193,14 +193,14 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult SaveAgendaItem(AgendaItemSaveViewModel newAgendaItem)
         {
-            var success   = default(Boolean);
+            var success = default(Boolean);
             var exception = default(String);
 
             var agendaItem = new AgendaItem
             {
                 SectionHeaderId = newAgendaItem.SectionHeaderId,
-                Name            = newAgendaItem.Name,
-                Position        = newAgendaItem.Position,
+                Name = newAgendaItem.Name,
+                Position = newAgendaItem.Position,
                 Use_Next_Agenda = newAgendaItem.Use_Next_Agenda
             };
 
@@ -479,7 +479,7 @@ namespace Nato.Cms.App.Web.Controllers
             var matchingReferences = publishedGroupDocuments
                 .Select(document => new AgendaReferenceViewModel()
                     {
-                        RevisionId   = document.GetLatestRevision().Id,
+                        RevisionId = document.GetLatestRevision().Id,
                         RevisionName = document.GetLatestRevision().Name
                     });
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
@@ -515,11 +515,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A list of published documents (where the file status is Accepted) based on the type given.</returns>
         private IEnumerable<Document> PublishedDocumentsBasedOnType(int typeId)
         {
-           return _repositoryFacade.DocumentRepository
-               .Get(
-               document => document.DocTypeId == typeId 
-                   && document.GetPublishedRevisions().Count() > uint.MinValue
-               );
+            return _repositoryFacade.DocumentRepository
+                .Get(
+                document => document.DocTypeId == typeId
+                    && document.GetPublishedRevisions().Count() > uint.MinValue
+                );
         }
 
         /// <summary>
@@ -528,16 +528,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="newReference">The Reference pertaining to the Agenda Item.</param>
         [HttpPost]
-        public void SaveAgendaReference(AgendaReferenceViewModel newReference)
+        public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            var reference = new AgendaReferences
+            var elementAlreadyExists = _repositoryFacade.AgendaReferenceRepository.Get(r => r.DocumentId == newReference.RevisionId);
+            if (elementAlreadyExists.Count() == uint.MinValue)
             {
-                AgendaItemId = newReference.AgendaId,
-                DocumentId = newReference.RevisionId,
-                Order = newReference.Order,
-                DocumentTypeId = newReference.DocumentId
-            };
-            _repositoryFacade.AgendaReferenceRepository.Save(reference);
+                var reference = new AgendaReferences
+                {
+                    AgendaItemId = newReference.AgendaId,
+                    DocumentId = newReference.RevisionId,
+                    Order = newReference.Order,
+                    DocumentTypeId = newReference.DocumentId
+                };
+                _repositoryFacade.AgendaReferenceRepository.Save(reference);
+            }
+            return Json(new { exists = elementAlreadyExists.Count() }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -593,5 +598,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return sortedReferenceViewModel;
         }
+
+
     }
 }

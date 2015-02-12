@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.AgendaViewModel
 
 <script id="addedReferenceTemplate" type="application/html-template">
-    <tr>
+    <tr data-document-revision='{{unique-id}}'>
         <td>{{order}}</td>
         <td>{{group}}</td>
         <td>{{type}}</td>
@@ -30,18 +30,16 @@
             </div>
             <div id="selectDocumentFormError"></div>
             <div id="selectDocumentForm">
-                <form class="form-inline pull-left">
+                <form class="form-inline">
                     <label for="referenceDocuments">Document: </label>
                     <select id="referenceDocuments" class="form-control">
                         <!--Populated by the GetDocuments JS method.-->
                     </select>
                     <label for="referenceOrder">Order: </label>
-                    <input id="referenceOrder" type="text" class="form-control">
-                </form>
+                    <input required id="referenceOrder" type="text" class="form-control">
 
-                <div class="form-inline">
-                    <button class="btn btn-primary" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
-                </div>
+                </form>
+                <button class="btn btn-primary pull-right" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
             </div>
             </div>
         <div id="referenceNotFound"></div>
@@ -88,9 +86,15 @@
         });
 
         //When the Agenda Item drop down box is changed.
-        $('select[name="Agenda_Items"]').change(function () {
-            GetAgendaReferences();
+        $('select[id="referenceDocuments"]').change(function () {
+            console.log("element changed");
+            console.log($(this).val());
+            var id = $(this).val();
+            $('#referenceTable tr').removeClass('warning');
+            $('#referenceTable tr[data-document-revision=' + id + ']').toggleClass('warning');
         });
+
+
 
         function InitialDocumentLoad() {
             if (initiatedGroups === true && initiatedTypes === true) {
@@ -140,7 +144,7 @@
                         $("#selectDocumentFormError").hide();
                         var option = $('<option />').val(value.RevisionId).text(value.RevisionName);
                         $("#referenceDocuments").append(option);
-                });
+                    });
                 }
             });
         };
@@ -163,14 +167,15 @@
                         $("#referenceNotFound").show();
                         EmptyDisplayReferences();
                         $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
-                        $("#referenceNotFound").append("<p align='center' class='bg-warning'>No References Found!</p>");
+                        $("#referenceNotFound").append("<p align='center' class='bg-warning'>The current selected Agenda Item has no References.</p>");
                     } else {
                         $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
                         DisplayReferenceItems(data);
                     }
                 },
-                error: function () {
-
+                error: function (data) {
+                    console.log(data);
+                    console.log("Unable to get agenda references");
                 }
             });
         };
@@ -186,6 +191,7 @@
             $.each(data, function (index, value) {
                 var templateCopy = $("#addedReferenceTemplate").clone().html();
                 var html = templateCopy
+                    .replace('{{unique-id}}', value.RevisionId)
                     .replace('{{order}}', value.Order)
                     .replace('{{group}}', value.Group)
                     .replace('{{type}}', value.Type)
@@ -209,8 +215,12 @@
                 url: "@Url.Action("SaveAgendaReference","Agenda")",
                 data: data,
                 success: function (data) {
-                    console.log('successfully saved elements');
-                    GetAgendaReferences();
+                    if (data.exists > 0) {
+                        console.log("Error: Already exists");
+                    } else {
+                        console.log('successfully saved elements');
+                        GetAgendaReferences();
+                    };
                 },
                 error: function () {
                     $("#saveAgendaReference").removeClass("btn-primary").addclass("btn-danger");
