@@ -392,7 +392,8 @@ INSERT INTO [cms].[dbo].[Nation] ("Id","ShortAbbreviation","CommunityId") VALUES
 
 	INSERT INTO [cms].[dbo].[FileTypes] ("Id","FileExtension", "TemplateExtension", "TypeName") VALUES
 	(1,'.docx','.dotx','WordDoc'),
-	(2,'.pdf','.pdf','PDF');
+	(2,'.pdf','.pdf','PDF'),
+	(3,'.doc','.doc','OldDoc');
 
 	SET IDENTITY_INSERT [cms].[dbo].[FileTypes] OFF
 
@@ -636,6 +637,7 @@ INSERT INTO @IgnoreList
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=0
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND dr.ElectronicDocument NOT LIKE ''
@@ -737,6 +739,7 @@ INSERT INTO @IgnoreList
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=1
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -836,6 +839,7 @@ DELETE FROM @IgnoreList
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=2
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -954,6 +958,7 @@ DELETE FROM @IgnoreList
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=3
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1053,6 +1058,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=4
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1152,6 +1158,7 @@ DELETE FROM @IgnoreList
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=5
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1247,6 +1254,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=6
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1341,6 +1349,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=7
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1435,6 +1444,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=8
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1529,6 +1539,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=9
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1623,6 +1634,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=10
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1717,6 +1729,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=11
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1811,6 +1824,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=12
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1905,6 +1919,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=13
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -1999,6 +2014,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=14
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -2093,6 +2109,7 @@ DELETE FROM @tempRevision
 	ON dr.SubmissionStatusID=fm.OldStatusId
 	WHERE DR.RevisionNumber=15
 	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.ElectronicDocument NOT LIKE '%.doc'
 	AND DR.Active=1
 	AND dr.ElectronicDocument NOT LIKE 'null'
 	AND DR.ElectronicDocument IS NOT NULL
@@ -2208,6 +2225,7 @@ BEGIN
 	join @ReleasabilityMatcher rm
 	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+	AND c.ElectronicDocument NOT LIKE '%.doc'
 	AND c.Active=1
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
@@ -2224,6 +2242,7 @@ BEGIN
 	join @ReleasabilityMatcher rm
 	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+	AND c.ElectronicDocument NOT LIKE '%.doc'
 	AND c.Active=1
 
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
@@ -2451,6 +2470,7 @@ BEGIN
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
 	AND D.[Filename] NOT LIKE '%.pdf'
+	AND d.[Filename] NOT LIKE '%.doc'
 	AND d.DocumentID != 20636
 
 	INSERT INTO @TempDocument ("docId","doctypeId","originator")
@@ -2468,6 +2488,7 @@ BEGIN
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
 	AND D.[Filename] NOT LIKE '%.pdf'
+	AND d.[Filename] NOT LIKE '%.doc'
 	AND d.DocumentID != 20636
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
@@ -2484,6 +2505,7 @@ BEGIN
 	AND d.ReleasabilityID IS NULL
 	AND d.DocumentID != 20636
 	AND D.[Filename] NOT LIKE '%.pdf'
+	AND d.[Filename] NOT LIKE '%.doc'
 
 	INSERT INTO @TempDocument ("docId","doctypeId","originator")
 	SELECT d.DocumentID,1,nm.newNationId
@@ -2499,6 +2521,7 @@ BEGIN
 	AND d.ReleasabilityID IS NULL
 	AND d.DocumentID != 20636
 	AND D.[Filename] NOT LIKE '%.pdf'
+	AND d.[Filename] NOT LIKE '%.doc'
 
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
@@ -2644,6 +2667,7 @@ BEGIN
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
 	AND D.[Filename] NOT LIKE '%.pdf'
+	AND d.[Filename] NOT LIKE '%.doc'
 	AND d.DocumentID != 647
 
 	INSERT INTO @TempDocument ("docId","doctypeId","originator")
@@ -2659,6 +2683,7 @@ BEGIN
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
 	AND D.[Filename] NOT LIKE '%.pdf'
+	AND d.[Filename] NOT LIKE '%.doc'
 	AND d.DocumentID != 647
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
@@ -2672,6 +2697,7 @@ BEGIN
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
 	AND D.[Filename] NOT LIKE '%.pdf'
+	AND d.[Filename] NOT LIKE '%.doc'
 	AND d.DocumentID != 647
 
 	INSERT INTO @TempDocument ("docId","doctypeId","originator")
@@ -2685,6 +2711,7 @@ BEGIN
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
 	AND D.[Filename] NOT LIKE '%.pdf'
+	AND d.[Filename] NOT LIKE '%.doc'
 	AND d.DocumentID != 647
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
