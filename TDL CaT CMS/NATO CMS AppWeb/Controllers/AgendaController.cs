@@ -603,7 +603,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Removes an Agenda Document Reference.
         /// </summary>
         /// <param name="ReferenceIdToDelete">The Unique Id of the Reference within the Reference table in the database.</param>
-        public JsonResult DeleteReference(int ReferenceIdToDelete)
+        [HttpPost]
+        public JsonResult DeleteAgendaReference(int ReferenceIdToDelete)
         {
             var deleteWasSuccessful = false;
             var exceptionMessage = default(string);

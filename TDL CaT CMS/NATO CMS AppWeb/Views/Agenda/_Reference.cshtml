@@ -6,9 +6,27 @@
         <td>{{group}}</td>
         <td>{{type}}</td>
         <td>{{documentname}}</td>
-        <td><button class="btn btn-xs btn-danger" data-reference-id="{{delete}}">Delete</button></td>
+        <td><button class="deleteReference btn btn-xs btn-danger" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">Delete</button></td>
     </tr>
 </script>
+
+<div class="modal fade" id="deleteReferenceItem" tabindex="-1" role="dialog" aria-labelledby="deleteReferenceItem" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">Delete Action <span id="deleteReferenceItemTitle"></span></h4>
+            </div>
+            <div>
+                <h4><mark>Are you sure you want to delete this item?</mark></h4>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" id="deleteReference"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <div id="ReferenceView">
     <div class="panel panel-success">
@@ -29,7 +47,7 @@
                 </form>
             </div>
             <div id="selectDocumentFormError"></div>
-            <div id="selectDocumentForm" >
+            <div id="selectDocumentForm">
                 <form class="form-inline">
                     <label for="referenceDocuments">Document: </label>
                     <select id="referenceDocuments" class="form-control">
@@ -40,7 +58,7 @@
                     <button class="btn btn-primary" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
                 </form>
             </div>
-            </div>
+        </div>
         <div id="referenceNotFound"></div>
         <div id="referenceTable">
             <table class="table table-condensed">
@@ -74,8 +92,8 @@
         GetGroups();
         GetTypes();
         InitialDocumentLoad();
-        $('select[id="referenceGroup"]').change(function () {
-            GetDocuments();
+        $('select[id="dropDownAgenda"]').change(function () {
+            GetAgendaReferences();
         });
         $('select[id="referenceType"]').change(function () {
             GetDocuments();
@@ -84,11 +102,20 @@
             event.preventDefault();
             SaveAgendaReference();
         });
+        $('#referenceTable').on("click", ".deleteReference", function () {
+            var id = $(this).attr('data-reference-id');
+            $("#deleteReference").on("click", function () {
+                console.log("button pressed!");
+                DeleteReference(id);
+                $(".close").click();
+            });
+        });
+        $('select[id="referenceGroup"]').change(function () {
+            GetDocuments();
+        });
 
         //When the Agenda Item drop down box is changed.
         $('select[id="referenceDocuments"]').change(function () {
-            console.log("element changed");
-            console.log($(this).val());
             var id = $(this).val();
             $('#referenceTable tr').removeClass('warning');
             $('#referenceTable tr[data-document-revision=' + id + ']').toggleClass('warning');
@@ -212,11 +239,10 @@
                 type: "POST",
                 url: "@Url.Action("SaveAgendaReference","Agenda")",
                 data: data,
-                success: function (data) {
-                    if (data.exists > 0) {
+                success: function (response) {
+                    if (response.exists > 0) {
                         console.log("Error: Already exists");
                     } else {
-                        console.log('successfully saved elements');
                         GetAgendaReferences();
                     };
                 },
@@ -225,6 +251,26 @@
                     setTimeout(function () {
                         $("#saveAgendaReference").removeClass("btn-primary").addclass("btn-danger");
                     }, 2750);
+                }
+            });
+        };
+
+        function DeleteReference(referenceId) {
+            console.log("Delete Reference method was entered");
+            var data = {
+                ReferenceIdToDelete: referenceId
+            };
+            console.log(data);
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("DeleteAgendaReference", "Agenda")",
+                data: data,
+                success: function (response) {
+                    GetAgendaReferences();
+                },
+                error: function (response) {
+                    console.log("failed");
+                    $('#referenceTable tr[data-document-revision=' + referenceId + ']').addClass("warning");
                 }
             });
         };

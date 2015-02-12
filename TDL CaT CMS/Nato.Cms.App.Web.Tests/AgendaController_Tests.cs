@@ -745,7 +745,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.AgendaReferenceRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
 
-            controller.DeleteReference(8);
+            controller.DeleteAgendaReference(8);
 
             Assert.AreEqual(expected, result);
         }
@@ -761,7 +761,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.AgendaReferenceRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
 
-            var result = controller.DeleteReference(8);
+            var result = controller.DeleteAgendaReference(8);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
@@ -778,7 +778,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.AgendaReferenceRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
 
-            var result = controller.DeleteReference(8);
+            var result = controller.DeleteAgendaReference(8);
             var expectedJsonData = "{\"Success\":true,\"Exception\":null}";
 
             Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
@@ -798,7 +798,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.AgendaReferenceRepository = mockContext.Object;
             var controller = new AgendaController(mockFacade);
 
-            var result = controller.DeleteReference(8);
+            var result = controller.DeleteAgendaReference(8);
             var expectedJsonData = "{\"Success\":false,\"Exception\":\"The Reference could not be deleted\"}";
 
             Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
