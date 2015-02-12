@@ -52,6 +52,7 @@ namespace DocumentMigrationTool
             var connection = ConfigurationManager.AppSettings["FileDirectoryPath"];
             var goodfile = new StreamWriter(new FileStream("C:\\Logs\\CompletedFiles.txt",FileMode.OpenOrCreate,FileAccess.Write));
             var badFile = new StreamWriter(new FileStream("C:\\Logs\\MissingFiles.txt",FileMode.OpenOrCreate,FileAccess.Write));
+            var missingfile = new StreamWriter(new FileStream("C:\\Logs\\extraFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
             int i = 0;
             int goodFiles=0;
             int badFiles=0;
@@ -74,6 +75,8 @@ namespace DocumentMigrationTool
                         SharePointFileHandler.CreateNewFile(name, "TDL CaT", dir, spAuthCookie, logger);
                         goodFiles++;
                         notGood = false;
+
+                        File.Delete(string.Format("{0}/{1}", dir, name));
                     }
                 }
                 if (notGood)
@@ -83,9 +86,19 @@ namespace DocumentMigrationTool
                 }
                 i++;
                 Console.Write(string.Format("\r{0} documents out of {1} Completed", i, fileNames.Count()));
+                notGood = true;
+            }
+            foreach (var dir in dirs)
+            {
+                var files = Directory.GetFiles(dir).ToList();
+                foreach (string file in files)
+                {
+                    missingfile.WriteLine(file);
+                }
             }
             goodfile.Close();
             badFile.Close();
+            missingfile.Close();
             timer.Stop();
 
             Console.WriteLine(string.Format("\n\nTotal time taken: {0}", timer.Elapsed.ToString()));
