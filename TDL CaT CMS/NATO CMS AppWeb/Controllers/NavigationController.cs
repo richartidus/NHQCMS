@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
                     NtdlipActive = false
                 };
 
-                if (group.Name.Equals("TDL CaT"))
+                if (group.Id.Equals(3))
                     viewModel.NtdlipActive = true;
 
                 view = PartialView("_SideBar", viewModel);
