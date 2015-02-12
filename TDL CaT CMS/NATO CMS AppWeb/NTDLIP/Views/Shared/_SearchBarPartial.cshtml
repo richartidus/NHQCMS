@@ -39,11 +39,11 @@
                 <br/>
                 From (YYYY/MM/DD)
                 <br/>
-                @Html.TextBoxFor(m => m.ReleaseFrom, "YYYY/MM/DD")
+                @Html.TextBoxFor(m => m.ReleaseFrom, "YYYY/MM/DD",new{@class="datepicker"})
                 <br/>
                 To (YYYY/MM/DD)
                 <br/>
-                @Html.TextBoxFor(m => m.ReleaseTo, "YYYY/MM/DD")
+                @Html.TextBoxFor(m => m.ReleaseTo, "YYYY/MM/DD", new { @class = "datepicker" })
             </div>
             <hr />
             <div class="form-group">
