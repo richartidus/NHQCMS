@@ -767,33 +767,6 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Check that any exceptions are handled when the repository is told to Delete the item and fails.
-        /// OperationCanceledException is thrown to prevent Assert.Fail from being caught by Exception.
-        /// </summary>
-        [TestMethod]
-        public void Delete_Reference_Throws_Exception_On_Error()
-        {
-            var mockContext = new Mock<IAgendaReferenceRepository>();
-            var exception = new Exception("Delete not in try/catch");
-
-            mockContext.Setup(s => s.Delete(8)).Throws(exception);
-
-            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            mockFacade.AgendaReferenceRepository = mockContext.Object;
-            var controller = new AgendaController(mockFacade);
-
-            try
-            {
-                controller.DeleteReference(8);
-                Assert.Fail();
-            }
-            catch (OperationCanceledException)
-            {
-                // Nothing to do here, expected behavior was observed.
-            }
-        }
-
-        /// <summary>
         /// Check that returned JSON is as expected.
         /// </summary>
         [TestMethod]
