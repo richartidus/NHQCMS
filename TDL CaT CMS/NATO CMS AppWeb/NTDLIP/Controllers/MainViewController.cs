@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             MainViewModel model = new MainViewModel {SearchModel = PopulateSearchModel(new SearchBarViewModel())};
 
-            var platforms = _facade.PlatformRepository.Get();
+            var platforms = _facade.PlatformRepository.Get().OrderBy(p=>p.Nation.Name);
             model.TableModels = platforms.Select(p =>
                 new PlatformDisplayTableViewModel
                 {
