@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -30,7 +31,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             MainViewModel model = new MainViewModel {SearchModel = PopulateSearchModel(new SearchBarViewModel())};
 
-            var platforms = _facade.PlatformRepository.Get().OrderBy(p=>p.Nation.Name);
+            var platforms = _facade.PlatformRepository.Get();
             model.TableModels = platforms.Select(p =>
                 new PlatformDisplayTableViewModel
                 {
@@ -40,7 +41,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Version = p.Version != null ? p.Version.Name : "",
                     Role = p.Role != null ? p.Role.Name : "",
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
-                }).ToList();
+                }).OrderBy(p=>p.Nation).ToList();
 
             return View("../../NTDLIP/Views/MainView/Index",model);
         }
@@ -65,7 +66,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Version = p.Version != null ? p.Version.Name : "",
                     Role = p.Role != null ? p.Role.Name : "",
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
-                }).ToList();
+                }).OrderBy(p=>p.Nation).ToList();
 
             return View("../../NTDLIP/Views/MainView/Index",mainModel);
         }
@@ -104,14 +105,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             if (model.ServiceFrom != null)
             {
                 tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
-                        .Where(p => p.StartDate <= model.ServiceFrom).Select(p=>p.Platform).ToList();
+                        .Where(p => p.StartDate <= DateTime.Parse(string.Format("01/01/{0}", model.ServiceFrom))).Select(p => p.Platform).ToList();
 
                 platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }
             if (model.ServiceTo != null)
             {
                 tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
-                        .Where(p => p.EndDate >= model.ServiceTo).Select(p => p.Platform).ToList();
+                        .Where(p => p.EndDate >= DateTime.Parse(string.Format("01/01/{0}", model.ServiceTo))).Select(p => p.Platform).ToList();
 
                 platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }

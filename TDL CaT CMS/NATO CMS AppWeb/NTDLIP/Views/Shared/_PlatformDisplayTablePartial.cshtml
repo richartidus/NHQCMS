@@ -1,28 +1,31 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
-@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.PlatformDisplayTableViewModel>
+@model IEnumerable<PlatformDisplayTableViewModel>
 
-    <div class="col-md-10">
-        <table class="table table-bordered table-striped">
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(m => m.Nation)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(m => m.Service)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(m => m.Platform)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(m => m.Version)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(m => m.Role)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(m => m.RetirementYear)
-                </th>
-            </tr>
+<div class="col-md-10">
+    <table class="table table-bordered table-striped sortable-table">
+        <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(m => m.Nation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.Service)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.Platform)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.Version)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.Role)
+            </th>
+            <th>
+                @Html.DisplayNameFor(m => m.RetirementYear)
+            </th>
+        </tr>
+        </thead>
+        <tbody>
             @foreach (PlatformDisplayTableViewModel platform in Model)
             {
                 <tr>
@@ -46,5 +49,7 @@
                     </td>
                 </tr>
             }
-        </table>
-    </div>
+        </tbody>
+    </table>
+</div>
+

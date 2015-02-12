@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public DateTime? ReleaseFrom { get; set; }
         public DateTime? ReleaseTo { get; set; }
         public string SearchText { get; set; }
-        public DateTime? ServiceFrom { get; set; }
-        public DateTime? ServiceTo { get; set; }
+        public int? ServiceFrom { get; set; }
+        public int? ServiceTo { get; set; }
     }
 }
