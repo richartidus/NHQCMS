@@ -810,5 +810,25 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
         }
+
+        /// <summary>
+        /// Check that returned JSON is as expected.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Returns_Correct_Data_On_Fail()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            mockContext.Setup(s => s.Delete(8))
+                .Throws(new Exception());
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DeleteReference(8);
+            var expectedJsonData = "{\"Success\":false,\"Exception\":\"The Reference could not be deleted\"}";
+
+            Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
+        }
     }
 }
