@@ -2,15 +2,14 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data.Repositories;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Script.Serialization;
-using Nato.Cms.App.Web.Tests.Mocks;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -728,6 +727,88 @@ namespace Nato.Cms.App.Web.Tests
             var result = controller.DeleteAction(1);
 
             Assert.AreEqual(result.GetType(), typeof(JsonResult));
+        }
+
+        /// <summary>
+        /// Test that the Delete method is being called and that the Id for deletion is
+        /// being passed in to it.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Deletes_Reference_Based_On_Id()
+        {
+            int expected = 8;
+            var result = default(int);
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockContext.Setup(s => s.Delete(expected))
+                .Callback(() => result = expected);
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            controller.DeleteReference(8);
+
+            Assert.AreEqual(expected, result);
+        }
+
+        /// <summary>
+        /// Ensure that we return JSON to the view as a means to communicating the success of the action.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Returns_JSON()
+        {
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DeleteReference(8);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        /// <summary>
+        /// Check that any exceptions are handled when the repository is told to Delete the item and fails.
+        /// OperationCanceledException is thrown to prevent Assert.Fail from being caught by Exception.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Throws_Exception_On_Error()
+        {
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            var exception = new Exception("Delete not in try/catch");
+
+            mockContext.Setup(s => s.Delete(8)).Throws(exception);
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            try
+            {
+                controller.DeleteReference(8);
+                Assert.Fail();
+            }
+            catch (OperationCanceledException)
+            {
+                // Nothing to do here, expected behavior was observed.
+            }
+        }
+
+        /// <summary>
+        /// Check that returned JSON is as expected.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Returns_Correct_Data_On_Success()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DeleteReference(8);
+            var expectedJsonData = "{\"Success\":true,\"Exception\":null}";
+
+            Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
         }
     }
 }

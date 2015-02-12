@@ -29,7 +29,7 @@
                 </form>
             </div>
             <div id="selectDocumentFormError"></div>
-            <div id="selectDocumentForm">
+            <div id="selectDocumentForm" >
                 <form class="form-inline">
                     <label for="referenceDocuments">Document: </label>
                     <select id="referenceDocuments" class="form-control">
@@ -37,9 +37,8 @@
                     </select>
                     <label for="referenceOrder">Order: </label>
                     <input required id="referenceOrder" type="text" class="form-control">
-
+                    <button class="btn btn-primary" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
                 </form>
-                <button class="btn btn-primary pull-right" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
             </div>
             </div>
         <div id="referenceNotFound"></div>
@@ -81,7 +80,8 @@
         $('select[id="referenceType"]').change(function () {
             GetDocuments();
         });
-        $("#saveAgendaReference").on("click", function () {
+        $("#saveAgendaReference").on("click", function (even) {
+            event.preventDefault();
             SaveAgendaReference();
         });
 
@@ -93,8 +93,6 @@
             $('#referenceTable tr').removeClass('warning');
             $('#referenceTable tr[data-document-revision=' + id + ']').toggleClass('warning');
         });
-
-
 
         function InitialDocumentLoad() {
             if (initiatedGroups === true && initiatedTypes === true) {

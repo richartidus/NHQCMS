@@ -599,6 +599,32 @@ namespace Nato.Cms.App.Web.Controllers
             return sortedReferenceViewModel;
         }
 
+        /// <summary>
+        /// Removes an Agenda Document Reference.
+        /// </summary>
+        /// <param name="ReferenceIdToDelete">The Unique Id of the Reference within the Reference table in the database.</param>
+        public JsonResult DeleteReference(int ReferenceIdToDelete)
+        {
+            var deleteWasSuccessful = false;
+            var exceptionMessage = default(string);
+            try
+            {
+                try
+                {
+                    _repositoryFacade.AgendaReferenceRepository.Delete(ReferenceIdToDelete);
+                    deleteWasSuccessful = true;
+                }
+                catch (Exception) // Unable to access EF exceptions.
+                {
+                    throw new OperationCanceledException("The Reference could not be deleted");
+                }
+            }
+            catch (OperationCanceledException ex)
+            {
+                exceptionMessage = ex.Message;
+            }
 
+            return Json(new { Success = deleteWasSuccessful, Exception = exceptionMessage }, JsonRequestBehavior.AllowGet);
+        }
     }
 }
