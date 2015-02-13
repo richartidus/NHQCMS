@@ -8,6 +8,8 @@ using System.Configuration;
 using System.Diagnostics;
 using System.IO;
 using System.Collections.Generic;
+using System.Web.Security;
+using Nato.Cms.Models.Domain;
 
 namespace DocumentMigrationTool
 {
@@ -18,6 +20,10 @@ namespace DocumentMigrationTool
         static void Main(string[] args)
         {
             GetRepositories();
+
+            WriteTitle("Creating initial user");
+            CreateInitialUser();
+            WriteTitle("Finished creating initial user");
 
             WriteTitle("Creating group sites");
             CreateSites();
@@ -92,6 +98,43 @@ namespace DocumentMigrationTool
             Console.WriteLine(string.Format("\n\nDocument time taken: {0}", timer.Elapsed.ToString()));
             Console.WriteLine(string.Format("\n\n{0} Files successfully transferred", goodFiles));
             Console.WriteLine(string.Format("\n\n{0} Files failed to transfer", badFiles));
+        }
+
+        static void CreateInitialUser()
+        {
+            var nationality = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(10);
+            var country = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(3);
+
+            var aspUser = Membership.GetUser("KernchenA01");
+
+            if (aspUser == null)
+            {
+                aspUser = Membership.CreateUser("KernchenA01", "xY047X6u", "kernchen.andreas@hq.nato.int");
+            }
+            var cmsUser = new User
+            {
+                AspNetMembershipId = Guid.Parse(aspUser.ProviderUserKey.ToString()),
+                SuperUser = true,
+                Organisation = "Data Link Support Staff",
+                Position = "DLSS",
+                FirstName = "Andreas",
+                LastName = "Kernchen",
+                Email = "kernchen.andreas@hq.nato.int",
+                AdditionalEmail = "andreaskernchen@yahoo.de",
+                Phone = "3227075433",
+                NsnDsn = "255 5433",
+                AdditionalAddressInfo = "NATO HQ",
+                Street = "Boulevard Leopold III",
+                City = "Brussels",
+                ZipCode = "3080",
+                State = "Flanders",
+                Country = country,
+                Nationality = nationality,
+                Status = User.Statuses.NATO,
+                SubStatus = User.SubStatuses.Military
+            };
+
+            m_repositoryFacade.UserRepository.Save(cmsUser);
         }
 
         static void CreateSites()
