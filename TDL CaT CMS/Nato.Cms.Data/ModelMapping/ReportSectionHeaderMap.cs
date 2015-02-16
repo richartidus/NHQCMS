@@ -1,0 +1,25 @@
+using Nato.Cms.Models.Domain;
+using System.Data.Entity.ModelConfiguration;
+
+namespace Nato.Cms.Data.ModelMapping
+{
+    class ReportSectionHeaderMap : EntityTypeConfiguration<ReportSectionHeader>
+    {
+        public ReportSectionHeaderMap()
+        {
+            ToTable("ReportSectionHeader");
+            HasKey(reportSectionHeader => reportSectionHeader.Id);
+
+            Property(reportSectonHeader => reportSectonHeader.Name)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            Property(reportSectionHeader => reportSectionHeader.Position)
+                .IsRequired();
+
+            Property(reportSectionHeader => reportSectionHeader.IsDeleted)
+                .IsRequired();
+
+        }
+    }
+}
