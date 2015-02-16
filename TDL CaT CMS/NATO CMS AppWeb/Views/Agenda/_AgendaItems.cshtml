@@ -102,13 +102,6 @@
                 <input class="form-control" id="agendaPosition" placeholder="Enter Agenda Position Here">
             </div>
         </div>
-
-        <div class="form-group">
-            <label for="useAgendaNextMeeting" class="col-sm-2 control-label">Add to next Meeting?:</label>
-            <div class="col-sm-10">
-                <input type="checkbox" id="nextMeetingAgendaPresent">
-            </div>
-        </div>
     </form>
 
     <button class="btn btn-primary" id="AgendaItemButtonSave"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Save</button>
@@ -221,7 +214,6 @@
         postData = {
             Name: $("#agendaTitle").val(),
             Position: $("#agendaPosition").val(),
-            Use_Next_Agenda: $('#nextMeetingAgendaPresent').is(':checked'),
             SectionHeaderId: $("#dropDownHeader").val()
         }
         console.log(postData);

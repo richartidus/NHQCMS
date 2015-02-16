@@ -70,7 +70,6 @@ namespace Nato.Cms.App.Web.Controllers
                     Section_Header_Id = item.Id,
                     Section_Header_Name = item.Name,
                     Position = item.Position,
-                    Use_In_Next_Meeting = item.Use_Next_Agenda
                 });
             }
 
@@ -104,7 +103,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
-                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
                     MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
@@ -133,7 +131,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
-                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
                     MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
@@ -169,7 +166,6 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = item.Id,
                     Name = item.Name,
                     Position = item.Position,
-                    Use_Next_Agenda = item.Use_Next_Agenda
                 });
             }
 
@@ -201,7 +197,6 @@ namespace Nato.Cms.App.Web.Controllers
                 SectionHeaderId = newAgendaItem.SectionHeaderId,
                 Name = newAgendaItem.Name,
                 Position = newAgendaItem.Position,
-                Use_Next_Agenda = newAgendaItem.Use_Next_Agenda
             };
 
             try
@@ -235,7 +230,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = updatedAgendaItem.Name,
                     Position = updatedAgendaItem.Position,
-                    Use_Next_Agenda = updatedAgendaItem.Use_Next_Agenda,
                     SectionHeaderId = updatedAgendaItem.SectionHeaderId
                 };
 

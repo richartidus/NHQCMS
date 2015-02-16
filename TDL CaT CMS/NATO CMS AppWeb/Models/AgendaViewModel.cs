@@ -30,9 +30,6 @@ namespace Nato.Cms.App.Web.Models
 
         public Int32 Section_Header_Meeting_Number { get; set; }
 
-        [Required]
-        public Boolean Section_Header_Next_Agenda { get; set; }
-
         public int Group_Id { get; set; }
     }
 }
