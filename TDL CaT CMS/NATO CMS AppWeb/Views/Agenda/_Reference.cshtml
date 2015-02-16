@@ -85,7 +85,7 @@
 </div>
 
 <script>
-    (function () {
+
         // Run this only when the page has fully loaded.
         $(window).load(function () {
             $("#referenceNotFound").hide();
@@ -122,10 +122,13 @@
         });
 
         //When the Agenda Item drop down box is changed.
-        $('select[id="referenceDocuments"]').change(function () {
-            var id = $(this).val();
-            $('#referenceTable tr').removeClass('warning');
-            $('#referenceTable tr[data-document-revision=' + id + ']').toggleClass('warning');
+        $('select[name="Section_Header_Items"]').change(function () {
+            InitialDocumentLoad();
+        });
+
+        // When the Section Header drop down box is changed.
+        $('select[id="referenceType"]').change(function () {
+            InitialDocumentLoad();
         });
 
         function InitialDocumentLoad() {
@@ -182,6 +185,7 @@
         };
 
         // Returns the list of References that already exist for an Agenda Item.
+        
         function GetAgendaReferences() {
             var viewModel = {
                 AgendaId: $('select[id="dropDownAgenda"]').val(),
@@ -281,6 +285,6 @@
                 }
             });
         };
-    }());
+
 
 </script>

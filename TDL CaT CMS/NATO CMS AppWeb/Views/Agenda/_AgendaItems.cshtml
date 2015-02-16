@@ -115,9 +115,6 @@
 
         $('#EditAgenda').hide(); // Automatically hide the edit dropdown on the Agenda item panel.
         $('#AddAgenda').hide();  // Automatically hide the add new Agenda dropdown on the Agenda item panel.
-        console.log($("#dropDownAgenda").val());
-        
-
         $('#AddAgenda').on("click", "#AgendaItemButtonSave", function () {
             if ($("#agendaTitle").val()) {
                 AddNewAgenda();
@@ -154,8 +151,6 @@
         var templateCopy = $('#EditAgendaItemButton').clone().html();
         var html = templateCopy.replace('{{current-selected-agenda-item-id}}', $('select[name = "Agenda_Items"]').val());
         $('#EditAgendaArea').append(html);
-        console.log("THIS VALUE");
-        console.log($('select[name = "Agenda_Items"]').val());
     };
 
     function GetListOfAgendas(selectedVal) {
@@ -194,6 +189,7 @@
                         $("#dropDownAgenda").val(theChosenOne);
                     }
                     $("#EditAgendaArea .btn").removeAttr("disabled");
+                    InitialDocumentLoad();
                 }
                 else {
                     // var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
@@ -208,6 +204,7 @@
                     $('#ReferenceView').hide();
                 }
                 RenderAction($('select[name="Agenda_Items"]').val());
+                
             }
         })
     };
@@ -250,7 +247,6 @@
                 $('#AgendaItemButtonSave').addClass(".btn-danger");
                 $('#AgendaItemButtonSave').text("Save Failed!");
                 $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning!</strong> " + data.Exception + "</div>");
-                console.log(data);
             }
         });
     }
@@ -264,18 +260,12 @@
             $("#agendaItemTitleErrorMessage").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
         }
         else {
-            console.log($('select[name="Agenda_Items"]').val());
-            console.log($('select[name="Section_Header_Items"]').val());
-
             var query = {
-                
                 AgendaItemId: $('select[name="Agenda_Items"]').val(),
                 Name: $("#editAgendaTitle").val(),
                 Position: $("#agendaPosition").val(),
                 SectionHeaderId: $('select[name="Section_Header_Items"]').val(),
             };
-
-            console.log(query);
 
             $.ajax({
                 type: "POST",
@@ -377,14 +367,13 @@
     });
     }
 
-    // Shows the edit dropdown.
-    // Uses the template file "EditAgenda" to populate the dropdown.
+    // Shows the edit drop down.
+    // Uses the template file "EditAgenda" to populate the drop down.
     function ShowEditAgendaDropdownWindow() {
         $('#EditAgenda').empty();
         var agendaName = $("#dropDownAgenda option:selected").text();
         var agendaPosition = $("#dropDownAgenda option:selected").data('order');
         var oldRepeatingValue = $("#dropDownAgenda option:selected").data('useInNextMeetingAgenda');
-        console.log(oldRepeatingValue);
         var isChecked = "";
         if (oldRepeatingValue === true) {
             isChecked = "checked = 'checked'";
