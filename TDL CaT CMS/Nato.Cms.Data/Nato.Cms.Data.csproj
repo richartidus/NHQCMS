@@ -444,6 +444,8 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Repositories\ReportAgendaItemRepository.cs" />
+    <Compile Include="Repositories\ReportSectionHeaderRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\FileBaseRepository.cs" />
@@ -469,6 +471,8 @@
     <Compile Include="Repositories\RepositoryInterfaces\IParticipatingEntityRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INotificationRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IReportAgendaItemRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IReportSectionHeaderRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IUserRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReleasabilityRepository.cs" />
