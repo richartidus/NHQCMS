@@ -19,19 +19,29 @@ namespace DocumentMigrationTool
 
         static void Main(string[] args)
         {
-            GetRepositories();
+            try
+            {
+                GetRepositories();
 
-            WriteTitle("Creating initial user");
-            CreateInitialUser();
-            WriteTitle("Finished creating initial user");
+                WriteTitle("Creating group sites");
+                CreateSites();
+                WriteTitle("Finished creating group sites");
 
-            WriteTitle("Creating group sites");
-            CreateSites();
-            WriteTitle("Finished creating group sites");
+                WriteTitle("Migrating documents");
+                MigrateDocuments();
+                WriteTitle("Finished migrating documents");
 
-            WriteTitle("Migrating documents");
-            MigrateDocuments();
-            WriteTitle("Finished migrating documents");
+                WriteTitle("Creating initial user");
+                CreateInitialUser();
+                WriteTitle("Finished creating initial user");
+            }
+            catch (Exception exception)
+            {
+                Console.BackgroundColor = ConsoleColor.Red;
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine(exception.Message);
+                Console.ResetColor();
+            }
 
             Console.Write("Press enter to exit.");
             Console.ReadLine();
@@ -109,32 +119,81 @@ namespace DocumentMigrationTool
 
             if (aspUser == null)
             {
+                Console.Write("Creating user in Extranet Database... ");
+                
                 aspUser = Membership.CreateUser("KernchenA01", "xY047X6u", "kernchen.andreas@hq.nato.int");
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("Done");
+                Console.ResetColor();
             }
-            var cmsUser = new User
+            else
             {
-                AspNetMembershipId = Guid.Parse(aspUser.ProviderUserKey.ToString()),
-                SuperUser = true,
-                Organisation = "Data Link Support Staff",
-                Position = "DLSS",
-                FirstName = "Andreas",
-                LastName = "Kernchen",
-                Email = "kernchen.andreas@hq.nato.int",
-                AdditionalEmail = "andreaskernchen@yahoo.de",
-                Phone = "3227075433",
-                NsnDsn = "255 5433",
-                AdditionalAddressInfo = "NATO HQ",
-                Street = "Boulevard Leopold III",
-                City = "Brussels",
-                ZipCode = "3080",
-                State = "Flanders",
-                Country = country,
-                Nationality = nationality,
-                Status = User.Statuses.NATO,
-                SubStatus = User.SubStatuses.Military
-            };
+                Console.WriteLine("Extranet user exists, skipping creation.");
+            }
 
-            m_repositoryFacade.UserRepository.Save(cmsUser);
+            var cmsUser = m_repositoryFacade.UserRepository.Get(user => user.Email == "kernchen.andreas@hq.nato.int").FirstOrDefault();
+            if (cmsUser == null)
+            {
+                Console.Write("Creating user in CMS database... ");
+                cmsUser = new User
+                {
+                    AspNetMembershipId = Guid.Parse(aspUser.ProviderUserKey.ToString()),
+                    SuperUser = true,
+                    Organisation = "Data Link Support Staff",
+                    Position = "DLSS",
+                    FirstName = "Andreas",
+                    LastName = "Kernchen",
+                    Email = "kernchen.andreas@hq.nato.int",
+                    AdditionalEmail = "andreaskernchen@yahoo.de",
+                    Phone = "3227075433",
+                    NsnDsn = "255 5433",
+                    AdditionalAddressInfo = "NATO HQ",
+                    Street = "Boulevard Leopold III",
+                    City = "Brussels",
+                    ZipCode = "3080",
+                    State = "Flanders",
+                    Country = country,
+                    Nationality = nationality,
+                    Status = User.Statuses.NATO,
+                    SubStatus = User.SubStatuses.Military
+                };
+                m_repositoryFacade.UserRepository.Save(cmsUser);
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("Done");
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.WriteLine("CMS user exists, skipping creation.");
+            }
+
+            if (m_repositoryFacade.AccountRepository.Get(account => account.UserId == cmsUser.Id).Count() == 0)
+            {
+                Console.Write("Adding new user to TDL CaT... ");
+                var account = new Account
+                {
+                    ApprovedByHoD = true,
+                    ApprovedByManager = true,
+                    User = cmsUser,
+                    Group = m_repositoryFacade.GroupRepository.Get(group => group.Name == "TDL CaT").First(),
+                    Role = Account.Roles.Manager,
+                    Status = Account.AccountStatus.Activated
+                };
+                m_repositoryFacade.AccountRepository.Save(account);
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("Done");
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.WriteLine("User exists in TDL CaT, skipping addition.");
+            }
+
+            Console.Write("Granting new user SharePoint permissions... ");
+            SharePointAdmin.AddUserToSiteAsOwner("KernchenA01");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Done");
+            Console.ResetColor();
         }
 
         static void CreateSites()
