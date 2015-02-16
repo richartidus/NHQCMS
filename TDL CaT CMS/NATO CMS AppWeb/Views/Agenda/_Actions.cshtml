@@ -64,13 +64,16 @@
         <div class="modal fade" id="deleteActionItem" tabindex="-1" role="dialog" aria-labelledby="deleteActionItem" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
+
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                        <h4 class="modal-title">Delete Action <span id="deleteActionItemTitle"></span></h4>
+                        <h4 class="modal-title" id="myModalLabel">Confirm Removal</h4>
                     </div>
-                    <div>
-                        <h4><mark>Are you sure you want to delete this item?</mark></h4>
+
+                    <div class="modal-body">
+                        <p>Are you sure you want to remove this item?<span class="item-to-remove"></span></p>
                     </div>
+
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                         <button type="button" class="btn btn-danger" id="deleteAction"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
@@ -78,6 +81,9 @@
                 </div>
             </div>
         </div>
+
+
+
 
         <div class="ActionTable">
             <table class="table table-condensed">
