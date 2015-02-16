@@ -626,6 +626,7 @@
     <Content Include="Views\SupportStaff\New.cshtml" />
     <Content Include="Views\SupportStaff\Update.cshtml" />
     <Content Include="Views\Agenda\_Reference.cshtml" />
+    <Content Include="Views\Agenda\_ActionItems.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

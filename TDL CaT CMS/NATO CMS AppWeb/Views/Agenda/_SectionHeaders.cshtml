@@ -498,7 +498,6 @@
                     url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
                     data: query,
                 success: function (data) {
-                    console.log("Getting this far?");
                     $("#ActionView").empty();
                     $("#ActionView").html(data);
                 }
