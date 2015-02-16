@@ -19,7 +19,9 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// <returns>RequestAccessValidationResult containing the outcome of the validation.</returns>
         public RequestAccessValidationResult Validate(RequestAccessViewModel model)
         {
-            throw new NotImplementedException();
+            var validationResult = new RequestAccessValidationResult();
+
+            return validationResult;
         }
     }
 }

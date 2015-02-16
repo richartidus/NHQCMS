@@ -22,9 +22,6 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("User Type")]
         public Account.Roles? UserType { get; set; }
 
-        [DisplayName("I do not have a NATO / National Communications Network number.")]
-        public bool NsnDsnOptOut { get; set; }
-
         /// <summary>
         /// List of groups for group dropdown.
         /// </summary>
