@@ -67,12 +67,6 @@
             </div>
         </div>
 
-        <div class="form-group">
-            <label for="useAgendaInNextMeeting" class="col-sm-2 control-label">Add to next Meeting?:</label>
-            <div class="col-sm-10">
-                <input type="checkbox" id="useAgendaItemNextMeeting-AgendaItem" {{Old-Agenda-Repeating-Value}} />
-            </div>
-        </div>
     </form>
     <button class="btn btn-info" id="UpdateAgendaItem"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
     <button class="btn btn-danger" id="DeleteAgendaItem"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
@@ -280,7 +274,6 @@
                 AgendaItemId: $("#EditAgendaArea .btn").attr('id'),
                 Name: $("#editAgendaTitle").val(),
                 Position: $("#agendaPosition").val(),
-                Use_Next_Agenda: $('#useAgendaItemNextMeeting-AgendaItem').is(':checked'),
                 SectionHeaderId: $("#EditSectionHeaderArea .btn").attr('id')
             };
 
