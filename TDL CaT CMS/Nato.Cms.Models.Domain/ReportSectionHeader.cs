@@ -1,7 +1,7 @@
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Model extends the SectionHeader Model as functionality is added to the model in the Report.
+    /// This Model extends the SectionHeader Model as functionality is added to the model in the Report.
     /// </summary>
     public class ReportSectionHeader : SectionHeader
     {
