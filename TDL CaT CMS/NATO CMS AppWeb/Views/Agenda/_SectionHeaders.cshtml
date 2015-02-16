@@ -299,7 +299,6 @@
                     $("#sectionHeaderContainer .panel").addClass("panel-success");
                 }
                 else{
-                    //var defaultOption = $('<option selected="true" style="display:none;">No Preexisting Section Headers</option>')
                     $("#sectionHeaderContainer .panel").removeClass("panel-success");
                     $("#sectionHeaderContainer .panel").addClass("panel-warning");
                     //$("#dropDownHeader").append(defaultOption);
@@ -307,6 +306,7 @@
                     $("#headerMessage").append(msg);
                     $("#dropDownHeader").hide();
                     $("#AgendaItems").hide();
+                    $("#ReferenceView").hide();
                     $("#EditSectionHeaderArea .btn").attr("disabled", "disabled");
                 }
             }
@@ -385,7 +385,6 @@
                 url: "@Url.Action("UpdateSectionHeader", "Agenda")",
                 data: query,
                 success: function (data) {
-                    console.log(query.Section_Header_Id);
                     UpdateSectionHeaderDropDown(query.Section_Header_Id); // Update the drop down list.
 
                     $("#EditSectionTitleFormGroup").removeClass("has-error");
@@ -464,7 +463,6 @@
 
     function UpdateSectionHeaderDropDown(param){
         $("#dropDownHeader").empty(); // Clear out the old section headers.
-        console.log(param);
         GetListOfSectionHeaders(param);    // Update the list of Section Headers to include the new Section Header.
     }
 
@@ -473,7 +471,6 @@
         var query = {
             AgendaItemId: id
         }
-        console.log(query);
         $.ajax({
             type: "POST",
             url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",

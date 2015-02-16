@@ -154,6 +154,8 @@
         var templateCopy = $('#EditAgendaItemButton').clone().html();
         var html = templateCopy.replace('{{current-selected-agenda-item-id}}', $('select[name = "Agenda_Items"]').val());
         $('#EditAgendaArea').append(html);
+        console.log("THIS VALUE");
+        console.log($('select[name = "Agenda_Items"]').val());
     };
 
     function GetListOfAgendas(selectedVal) {
@@ -261,20 +263,26 @@
             $("#EditAgendaItemTitleFormGroup").addClass("has-error");
             $("#agendaItemTitleErrorMessage").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
         }
-        else{
+        else {
+            console.log($('select[name="Agenda_Items"]').val());
+            console.log($('select[name="Section_Header_Items"]').val());
+
             var query = {
-                AgendaItemId: $("#EditAgendaArea .btn").attr('id'),
+                
+                AgendaItemId: $('select[name="Agenda_Items"]').val(),
                 Name: $("#editAgendaTitle").val(),
                 Position: $("#agendaPosition").val(),
-                SectionHeaderId: $("#EditSectionHeaderArea .btn").attr('id')
+                SectionHeaderId: $('select[name="Section_Header_Items"]').val(),
             };
+
+            console.log(query);
 
             $.ajax({
                 type: "POST",
                 url: "@Url.Action("UpdateAgendaItems", "Agenda")",
                 data: query,
             success: function (data) {
-                GetListOfAgendas(query.AgendaItemId);                 // Update the dropdown list.
+                GetListOfAgendas(query.AgendaItemId); // Update the drop down list.
                         
                 $("#EditAgendaItemTitleFormGroup").removeClass("has-error");
                 $("#agendaItemTitleErrorMessage").empty();
