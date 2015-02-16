@@ -39,6 +39,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockSectionHeader = new Mock<ISectionHeaderRepository>();
             var mockFileBase = new Mock<IFileBaseRepository>();
             var mockActionItem = new Mock<IAgendaActionRepository>();
+            var mockReportSectionHeader = new Mock<IReportSectionHeaderRepository>();
+            var mockReportAgendaItem = new Mock<IReportAgendaItemRepository>();
 
             return new Mock<RepositoryFacade>(
                 mockGroup.Object,
@@ -66,7 +68,9 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockFileBase.Object,
                 mockSectionHeader.Object,
                 mockAgendaItems.Object,
-                mockActionItem.Object);
+                mockActionItem.Object,
+                mockReportSectionHeader.Object,
+                mockReportAgendaItem.Object);
         }
 
         public static Mock<IGroupRepository> MockGroupSetup()
