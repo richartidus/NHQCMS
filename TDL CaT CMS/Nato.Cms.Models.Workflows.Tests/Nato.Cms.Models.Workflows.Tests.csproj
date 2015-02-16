@@ -54,6 +54,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RequestAccess\RequestAccessValidationResult_Tests.cs" />
     <Compile Include="RequestAccess\RequestAccessFactory_Tests.cs" />
+    <Compile Include="RequestAccess\RequestAccessValidationCommon_Tests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
