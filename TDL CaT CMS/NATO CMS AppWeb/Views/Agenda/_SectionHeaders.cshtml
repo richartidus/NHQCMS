@@ -39,7 +39,7 @@
 
             </div>
 
-            <!--Header dropdown -->
+            <!--Header drop down -->
 
             <div id="headerDropdown" class="pull-left">
                 <select id="dropDownHeader" class="form-control " name="Section_Header_Items">
@@ -51,7 +51,7 @@
                 <span id="EditSectionHeaderArea">
                     <button class="btn btn-default" disabled><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> Edit</button>
                     <!--
-                    This section is populated when the Section Header Items dropdown is changed.
+                    This section is populated when the Section Header Items drop down is changed.
                     A JavaScript Template is used to update the ID of the button which, when clicked
                     will be used as the reference to which Header Item requires updating.
                     -->
@@ -235,7 +235,7 @@
         $(".close").click();
     }
 
-    // Updates the Header edit button Id with the Id of the header element in the selected dropdown box.
+    // Updates the Header edit button Id with the Id of the header element in the selected drop down box.
     function UpdateEditHeaderButton() {
         $('#EditSectionHeaderArea').empty();
         var templateCopy = $('#EditSectionHeaderButton').clone().html();
@@ -271,7 +271,7 @@
         $('#AddSectionHeader').append(templateCopy);
     };
 
-    // A cool nifty way of getting Json from the controller to populate the dropdown list!
+    // A cool nifty way of getting JSON from the controller to populate the drop down list!
     function GetListOfSectionHeaders(selectedVal) {
 
         var theChosenOne = selectedVal;
@@ -280,7 +280,7 @@
             type: "GET",
             url: "@Url.Action("GetSectionHeaders", "Agenda")",
             data: { meetingId: @Model.Section_Header_Meeting_Id },
-            dataType: "json",
+            dataType: "JSON",
             error: function(xhr, status, error){
                 console.log(xhr);
                 console.log(status);
@@ -312,11 +312,11 @@
                     $("#sectionHeaderContainer .panel").addClass("panel-success");
                 }
                 else{
-                    //var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Section Headers</option>')
+                    //var defaultOption = $('<option selected="true" style="display:none;">No Preexisting Section Headers</option>')
                     $("#sectionHeaderContainer .panel").removeClass("panel-success");
                     $("#sectionHeaderContainer .panel").addClass("panel-warning");
                     //$("#dropDownHeader").append(defaultOption);
-                    var msg = $('<p class="text-warning">No Pre-existing Section Headers</p>');
+                    var msg = $('<p class="text-warning">No Preexisting Section Headers</p>');
                     $("#headerMessage").append(msg);
                     $("#dropDownHeader").hide();
                     $("#AgendaItems").hide();
@@ -401,7 +401,7 @@
                 data: query,
                 success: function (data) {
                     console.log(query.Section_Header_Id);
-                    UpdateSectionHeaderDropDown(query.Section_Header_Id); // Update the dropdown list.
+                    UpdateSectionHeaderDropDown(query.Section_Header_Id); // Update the drop down list.
 
                     $("#EditSectionTitleFormGroup").removeClass("has-error");
                     $("#sectionTitleErrorMessage").empty();
