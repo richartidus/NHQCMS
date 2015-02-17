@@ -159,11 +159,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             var modelStateValid = ModelState.IsValid;
             var addressFieldsValid = RequestAccessValidationHelper.ValidateAddressLineFields(model, ModelState);
-            var additionalRequiredFieldsValid = ValidateAdditionalFields(model);
+            //var additionalRequiredFieldsValid = ValidateAdditionalFields(model);
 
             if (modelStateValid
-                && addressFieldsValid
-                && additionalRequiredFieldsValid)
+                && addressFieldsValid)
+                //&& additionalRequiredFieldsValid)
             {
                 isValid = true;
             }
@@ -171,46 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
             return isValid;
         }
 
-        /// <summary>
-        /// Checks to see if additional required fields are filled in (e.g. fields that appear when Status is changed).
-        /// </summary>
-        /// <param name="model">The data to check for required fields.</param>
-        /// <returns>True if required fields are valid, false otherwise.</returns>
-        private bool ValidateAdditionalFields(RequestAccessViewModel model)
-        {
-            var fieldsValid = false;
-
-            switch (model.Status)
-            {
-                case CmsUser.Statuses.Military:
-                    fieldsValid = RequestAccessValidationHelper.ValidateMilitaryFields(model, ModelState);
-                    break;
-                case CmsUser.Statuses.Government:
-                    fieldsValid = RequestAccessValidationHelper.ValidateGovernmentFields(model, ModelState);
-                    break;
-                case CmsUser.Statuses.NATO:
-                    fieldsValid = RequestAccessValidationHelper.ValidateNatoFields(model, ModelState);
-                    break;
-                case CmsUser.Statuses.Industry:
-                    fieldsValid = RequestAccessValidationHelper.ValidateIndustryFields(model, ModelState);
-                    break;
-                default:
-                    fieldsValid = true;
-                    break;
-            }
-
-            if (model.SubStatus != null)
-            {
-                fieldsValid = RequestAccessValidationHelper.ValidateSubStatus(model, ModelState);
-            }
-
-            if (model.OrganisationId != null)
-            {
-                fieldsValid = RequestAccessValidationHelper.ValidateNatoOrganisation(model, ModelState);
-            }
-
-            return fieldsValid;
-        }
+        
 
         /// <summary>
         /// Checks the role the user selected as their User Type to see if it was a valid selection for requesting access.

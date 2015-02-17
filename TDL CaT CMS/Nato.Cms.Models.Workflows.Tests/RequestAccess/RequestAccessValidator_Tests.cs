@@ -18,6 +18,58 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void ValidViewModel_Test()
         {
+            var validModel = GetValidViewModel();
+            var validator = new RequestAccessValidator(validModel);
+
+            var validationResult = validator.Validate();
+
+            Assert.IsTrue(validationResult.IsValid);
+            Assert.AreEqual(0, validationResult.GlobalErrors.Count);
+            Assert.AreEqual(0, validationResult.InvalidFields.Count);
+        }
+
+        /// <summary>
+        /// Ensures invalid addresses return an invalid result.
+        /// </summary>
+        [TestMethod]
+        public void InvalidAddressLine_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.AddressLine1 = null;
+            invalidModel.AddressLine2 = string.Empty;
+            invalidModel.AddressLine3 = "    ";
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var validationResult = validator.Validate();
+
+            Assert.IsFalse(validationResult.IsValid);
+            Assert.IsTrue(validationResult.GlobalErrors.Contains(RequestAccessValidator.ERROR_ADDRESS_LINE_REQUIRED));
+        }
+
+        /// <summary>
+        /// Ensures that if an invalid Status is passed it throws an exception.
+        /// </summary>
+        [TestMethod]
+        public void InvalidStatusThrows_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            try
+            {
+                validator.Validate();
+                Assert.Fail("Exception not thrown.");
+            }
+            catch (ArgumentException) { }
+        }
+
+        /// <summary>
+        /// Gets a valid RequestAccessViewModel for use in testing.
+        /// </summary>
+        /// <returns>Valid RequestAccessViewModel.</returns>
+        private RequestAccessViewModel GetValidViewModel()
+        {
             var validModel = new RequestAccessViewModel
             {
                 TitleId = 1,
@@ -39,32 +91,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
                 Phone = "441684377980"
             };
 
-            var validator = new RequestAccessValidator(validModel);
-            var validationResult = validator.Validate();
-
-            Assert.IsTrue(validationResult.IsValid);
-            Assert.AreEqual(0, validationResult.GlobalErrors.Count);
-            Assert.AreEqual(0, validationResult.InvalidFields.Count);
-        }
-
-        /// <summary>
-        /// Ensures ValidateAddressLineFields returns an invalid result if no address line fields have been filled in.
-        /// </summary>
-        [TestMethod]
-        public void InvalidAddressLine_Test()
-        {
-            var invalidModel = new RequestAccessViewModel
-            {
-                AddressLine1 = null,
-                AddressLine2 = string.Empty,
-                AddressLine3 = "    "
-            };
-            var validator = new RequestAccessValidator(invalidModel);
-
-            var validationResult = validator.Validate();
-
-            Assert.IsFalse(validationResult.IsValid);
-            Assert.IsTrue(validationResult.GlobalErrors.Contains(RequestAccessValidator.ERROR_ADDRESS_LINE_REQUIRED));
+            return validModel;
         }
     }
 }

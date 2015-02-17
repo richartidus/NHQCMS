@@ -1,4 +1,6 @@
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
+using System;
 
 namespace Nato.Cms.Models.Workflows.RequestAccess
 {
@@ -39,6 +41,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         public RequestAccessValidationResult Validate()
         {
             ValidateAddressLineFields();
+            ValidateStatusFields();
 
             return m_result;
         }
@@ -54,6 +57,40 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
             {
                 m_result.AddGlobalError(RequestAccessValidator.ERROR_ADDRESS_LINE_REQUIRED);
             }
+        }
+
+        /// <summary>
+        /// Validates fields related to the choice of the Status field.
+        /// </summary>
+        private void ValidateStatusFields()
+        {
+            switch (m_viewModel.Status)
+            {
+                case User.Statuses.Military:
+                    //fieldsValid = RequestAccessValidationHelper.ValidateMilitaryFields(model, ModelState);
+                    break;
+                case User.Statuses.Government:
+                    //fieldsValid = RequestAccessValidationHelper.ValidateGovernmentFields(model, ModelState);
+                    break;
+                case User.Statuses.NATO:
+                    //fieldsValid = RequestAccessValidationHelper.ValidateNatoFields(model, ModelState);
+                    break;
+                case User.Statuses.Industry:
+                    //fieldsValid = RequestAccessValidationHelper.ValidateIndustryFields(model, ModelState);
+                    break;
+                default:
+                    throw new ArgumentException("Invalid status.");
+            }
+
+            //if (model.SubStatus != null)
+            //{
+            //    fieldsValid = RequestAccessValidationHelper.ValidateSubStatus(model, ModelState);
+            //}
+
+            //if (model.OrganisationId != null)
+            //{
+            //    fieldsValid = RequestAccessValidationHelper.ValidateNatoOrganisation(model, ModelState);
+            //}
         }
     }
 }
