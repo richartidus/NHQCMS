@@ -1,3 +1,6 @@
+using System;
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
@@ -11,52 +14,51 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public bool IsDeleted { get; set; }
 
+        /// <summary>
+        /// Member variable for <see cref="Name"/>
+        /// </summary>
+        private string m_Name = string.Empty;
+
+        /// <summary>
+        /// The name of the Section Header(s) as visible in the drop down menu on the view.
+        /// Throws: 
+        ///         ArgumentNullException on null values of m_Name.
+        ///         ArgumentException on empty string values of m_Name.
+        /// </summary>
         public string Name
         {
             get
             {
-                throw new System.NotImplementedException();
+                return m_Name;             // Fetch the private member and return it.
             }
             set
             {
-                throw new System.NotImplementedException();
+                if (value == null)         // Make sure that we are actually being passed a value.
+                    throw new ArgumentNullException("Section Header null");
+
+                if (String.IsNullOrWhiteSpace(value)) // Check If the string is being accessed without first being set.
+                    throw new ArgumentException("Section Header Blank");
+
+                value = value.Trim();      // Get rid of the white space from the start and end of the input data.
+
+                m_Name = value;            // If all is good, return the value.
             }
         }
 
-        public int Position
-        {
-            get
-            {
-                throw new System.NotImplementedException();
-            }
-            set
-            {
-                throw new System.NotImplementedException();
-            }
-        }
+        /// <summary>
+        /// The reiterative position of a Section Header when displayed on the view.
+        /// </summary>
+        public int Position { get; set; }
 
-        public SectionHeader Section_Header
-        {
-            get
-            {
-                throw new System.NotImplementedException();
-            }
-            set
-            {
-                throw new System.NotImplementedException();
-            }
-        }
+        /// <summary>
+        /// The FK relating to a Section Header.
+        /// </summary>
+        [ForeignKey("Section_Header")]
+        public int SectionHeaderId { get; set; }
 
-        public int SectionHeaderId
-        {
-            get
-            {
-                throw new System.NotImplementedException();
-            }
-            set
-            {
-                throw new System.NotImplementedException();
-            }
-        }
+        /// <summary>
+        /// An Agenda Item has many Section Headers.
+        /// </summary>
+        public virtual SectionHeader Section_Header { get; set; }
     }
 }
