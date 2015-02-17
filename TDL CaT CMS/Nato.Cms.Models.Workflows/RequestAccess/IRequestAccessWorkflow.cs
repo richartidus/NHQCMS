@@ -1,4 +1,4 @@
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +9,6 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
 {
     public interface IRequestAccessWorkflow
     {
-        RequestAccessValidationResult Validate(RequestAccessViewModel model);
+        RequestAccessValidationResult Validate(AccessRequest model);
     }
 }

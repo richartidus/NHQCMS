@@ -182,6 +182,7 @@
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
+    <Compile Include="Models\Converters\RequestAccessModelConverter.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
@@ -636,6 +637,10 @@
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Models.Workflows\Nato.Cms.Models.Workflows.csproj">
+      <Project>{8e4f4ae6-f590-4b0a-8cf8-9594a04f2eba}</Project>
+      <Name>Nato.Cms.Models.Workflows</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
       <Project>{fc8f83c4-443b-4665-acb8-935b1066e8aa}</Project>

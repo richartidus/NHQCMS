@@ -1,4 +1,4 @@
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// </summary>
         /// <param name="model">View model to validate.</param>
         /// <returns>RequestAccessValidationResult containing the outcome of the validation.</returns>
-        public RequestAccessValidationResult Validate(RequestAccessViewModel model)
+        public RequestAccessValidationResult Validate(AccessRequest model)
         {
             var validator = new RequestAccessValidator(model);
             return validator.Validate();

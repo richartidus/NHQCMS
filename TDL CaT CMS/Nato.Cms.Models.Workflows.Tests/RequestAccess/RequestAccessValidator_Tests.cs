@@ -85,9 +85,9 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// Gets a valid RequestAccessViewModel for use in testing.
         /// </summary>
         /// <returns>Valid RequestAccessViewModel.</returns>
-        private RequestAccessViewModel GetValidViewModel()
+        private AccessRequest GetValidViewModel()
         {
-            var validModel = new RequestAccessViewModel
+            var validModel = new AccessRequest
             {
                 TitleId = 1,
                 LastName = "Newman",

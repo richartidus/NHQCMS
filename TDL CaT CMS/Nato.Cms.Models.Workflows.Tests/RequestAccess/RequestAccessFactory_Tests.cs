@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void GetWorkflowUserRequestReturnsUserWorkflow_Test()
         {
-            var model = GetValidUserRequest();
+            var model = GetValidRequest();
 
             var workflow = RequestAccessFactory.GetWorkflow(model);
 
@@ -44,7 +44,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// Gets a valid view model with a request for a standard user.
         /// </summary>
         /// <returns>A valid request access view model for a standard user request.</returns>
-        private RequestAccessViewModel GetValidUserRequest()
+        private AccessRequest GetValidRequest()
         {
             var model = GetValidCommonModel();
 
@@ -61,9 +61,9 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// Gets a request access view model with common fields already set.
         /// </summary>
         /// <returns>RequestAccessViewModel with common fields set.</returns>
-        private RequestAccessViewModel GetValidCommonModel()
+        private AccessRequest GetValidCommonModel()
         {
-            var model = new RequestAccessViewModel
+            var model = new AccessRequest
             {
                 LastName = "Newman",
                 FirstName = "Ben",

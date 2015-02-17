@@ -1,4 +1,3 @@
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
 using System;
 
@@ -17,7 +16,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// <summary>
         /// The view model to be validated.
         /// </summary>
-        private RequestAccessViewModel m_viewModel;
+        private AccessRequest m_viewModel;
 
         /// <summary>
         /// The result of the validation.
@@ -28,7 +27,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// Creates a new validator for Request Access view models.
         /// </summary>
         /// <param name="viewModel">The RequestAccessViewModel to be validated.</param>
-        public RequestAccessValidator(RequestAccessViewModel viewModel)
+        public RequestAccessValidator(AccessRequest viewModel)
         {
             m_viewModel = viewModel;
             m_result = new RequestAccessValidationResult();

@@ -1,4 +1,3 @@
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
@@ -33,7 +32,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// </summary>
         /// <param name="model">The RequestAccessViewModel to get the work flow for.</param>
         /// <returns>Work flow for the passed model.</returns>
-        public static IRequestAccessWorkflow GetWorkflow(RequestAccessViewModel model)
+        public static IRequestAccessWorkflow GetWorkflow(AccessRequest model)
         {
             var workflow = default(IRequestAccessWorkflow);
 

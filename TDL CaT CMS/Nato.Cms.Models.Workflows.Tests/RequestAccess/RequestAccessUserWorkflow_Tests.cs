@@ -18,7 +18,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void ValidateValidModel_Test()
         {
-            var validModel = GetValidRequestAccessViewModel();
+            var validModel = GetValidAccessRequestViewModel();
             var workflow = new RequestAccessUserWorkflow();
 
             var result = workflow.Validate(validModel);
@@ -32,9 +32,9 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// Gets a valid request access view model for a standard industry user.
         /// </summary>
         /// <returns>Valid request access view model.</returns>
-        private RequestAccessViewModel GetValidRequestAccessViewModel()
+        private AccessRequest GetValidAccessRequestViewModel()
         {
-            var viewModel = new RequestAccessViewModel
+            var viewModel = new AccessRequest
             {
                 TitleId = 1,
                 LastName = "Newman",
