@@ -1,3 +1,6 @@
+using System;
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
@@ -11,52 +14,61 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public bool IsDeleted { get; set; }
 
-        public Meeting Meeting
-        {
-            get
-            {
-                throw new System.NotImplementedException();
-            }
-            set
-            {
-                throw new System.NotImplementedException();
-            }
-        }
+        
+        /// <summary>
+        /// Overloaded when we want to update an existing entity in the database.
+        /// </summary>
+        /// <param name="Id">The Id of the entity that we want to update within the database.</param>
+        public ReportSectionHeader(int Id = default(int)) : base(Id) { }
 
-        public int MeetingId
-        {
-            get
-            {
-                throw new System.NotImplementedException();
-            }
-            set
-            {
-                throw new System.NotImplementedException();
-            }
-        }
+        /// <summary>
+        /// Member variable for <see cref="Name"/>
+        /// </summary>
+        private string m_Name = string.Empty;
 
+        [ForeignKey("Meeting")]
+        public int MeetingId { get; set; }
+
+        /// <summary>
+        /// The name of the Section Header(s) as visible in the dropdown menu on the view.
+        /// Throws: 
+        ///         ArgumentNullException on null values of m_Name.
+        ///         ArgumentException on empty string values of m_Name.
+        /// </summary>
         public string Name
         {
             get
             {
-                throw new System.NotImplementedException();
+                return m_Name;             // Fetch the private member and return it.
             }
             set
             {
-                throw new System.NotImplementedException();
+                if (value == null)         // Make sure that we are actually being passed a value.
+                    throw new ArgumentNullException("Section Header Null");
+
+                if (string.IsNullOrWhiteSpace(value)) // Check If the string is being accessed without first being set.
+                    throw new ArgumentException("Section Header Blank");
+
+                value = value.Trim();      // Get rid of the white space from the start and end of the input data.
+
+                m_Name = value;            // If all is good, return the value.
             }
         }
 
-        public int Position
-        {
-            get
-            {
-                throw new System.NotImplementedException();
-            }
-            set
-            {
-                throw new System.NotImplementedException();
-            }
-        }
+        /// <summary>
+        /// The relative positon that the <see cref="Name"/> will appear in the dropdown list on the view.
+        /// </summary>
+        public int Position { get; set; }
+
+        /// <summary>
+        /// If true, then the item is to be used in the next Agenda.
+        /// </summary>
+        public bool Use_Next_Agenda { get; set; }
+
+        /// <summary>
+        /// A Meeting can have many section headers.
+        /// A Section Header belongs to one Meeting.
+        /// </summary>
+        public virtual Meeting Meeting { get; set; }
     }
 }
