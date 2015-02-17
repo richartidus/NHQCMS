@@ -65,6 +65,23 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         }
 
         /// <summary>
+        /// Ensures a missing rank when the Military status is chosen marks model as invalid.
+        /// </summary>
+        [TestMethod]
+        public void EnsureRankOnMilitary_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.Military;
+            invalidModel.RankId = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue("Rank is required."));
+        }
+
+        /// <summary>
         /// Gets a valid RequestAccessViewModel for use in testing.
         /// </summary>
         /// <returns>Valid RequestAccessViewModel.</returns>
