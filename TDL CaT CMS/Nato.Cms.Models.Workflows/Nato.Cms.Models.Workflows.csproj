@@ -43,7 +43,7 @@
     <Compile Include="RequestAccess\IRequestAccessWorkflow.cs" />
     <Compile Include="RequestAccess\RequestAccessFactory.cs" />
     <Compile Include="RequestAccess\RequestAccessUserWorkflow.cs" />
-    <Compile Include="RequestAccess\RequestAccessValidationCommon.cs" />
+    <Compile Include="RequestAccess\RequestAccessValidator.cs" />
     <Compile Include="RequestAccess\RequestAccessValidationResult.cs" />
   </ItemGroup>
   <ItemGroup>
