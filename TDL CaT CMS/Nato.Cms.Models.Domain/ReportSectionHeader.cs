@@ -14,7 +14,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public bool IsDeleted { get; set; }
 
-        
         /// <summary>
         /// Overloaded when we want to update an existing entity in the database.
         /// </summary>
