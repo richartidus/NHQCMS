@@ -73,23 +73,5 @@ namespace Nato.Cms.Models.Domain
         /// A Meeting can have many section headers. A Section Header belongs to one Meeting.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
-
-
-
-
-        /// <summary>
-        /// Required to return an Agenda Item that belongs to a Section Header.
-        /// </summary>
-        public List<ReportAgendaItem> ReportAgendaItems { get; set; }
-
-        /// <summary>
-        /// Gets the Report version of an Agenda Item belonging to a Section Header.
-        /// </summary>
-        /// <param name="id">The Id of the Agenda Item required</param>
-        /// <returns>An Agenda Item which has the ability to return Report References and Report Actions.</returns>
-        public ReportAgendaItem GetReportAgendaItem(int id)
-        {
-            return ReportAgendaItems.FirstOrDefault(ai => ai.Id == id);
-        }
     }
 }
