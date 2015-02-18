@@ -66,6 +66,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new SupportStaffMap());
             modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
             modelBuilder.Configurations.Add(new ReportAgendaItemMap());
+            modelBuilder.Configurations.Add(new ReportReferencesMap());
+            modelBuilder.Configurations.Add(new ReportActionsMap());
         }
 
         /// <summary>
