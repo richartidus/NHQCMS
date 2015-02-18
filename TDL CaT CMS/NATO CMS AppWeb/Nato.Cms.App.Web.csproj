@@ -188,7 +188,10 @@
     <Compile Include="Models\SupportStaffViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\ReportActionsDependancyResolver.cs" />
     <Compile Include="Ninject\ReportAgendaItemDependancyResolver.cs" />
+    <Compile Include="Ninject\ReportDependancyResolver.cs" />
+    <Compile Include="Ninject\ReportReferencesDependancyResolver.cs" />
     <Compile Include="Ninject\ReportSectionHeaderDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
