@@ -10,6 +10,14 @@ namespace Nato.Cms.Data.ModelMapping
             ToTable("ReportReference");
             HasKey(reference => reference.Id);
 
+            Property(reference => reference.DocumentId)
+                .IsRequired();
+
+            Property(reference => reference.DocumentTypeId)
+                .IsRequired();
+
+            Property(reference => reference.ReportAgendaItemId)
+                .IsRequired();
         }
         
     }
