@@ -1,7 +1,30 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace Nato.Cms.Models.Domain
 {
     public class ReportActions : DataStoreEntityBase<ReportActions, int>
     {
         protected ReportActions() { }
+
+        /// <summary>
+        /// The order in which the action should appear relative to the other Action items.
+        /// </summary>
+        public int Order { get; set; }
+
+        /// <summary>
+        /// Long description of the action as shown on the view.
+        /// </summary>
+        public string Description { get; set; }
+
+        /// <summary>
+        /// Foreign key - Action belongs to a Report Agenda Item.
+        /// </summary>
+        [ForeignKey("ReportAgendaItem")]
+        public int ReportAgendaItemId { get; set; }
+
+        /// <summary>
+        /// Object link for <see cref="ReportAgendaItemId"/>
+        /// </summary>
+        public virtual ReportAgendaItem ReportAgendaItem { get; set; }
     }
 }

@@ -22,10 +22,10 @@ namespace Nato.Cms.Models.Domain
         public bool IsDeleted { get; set; }
 
         /// <summary>
-        /// An Agenda Reference belongs to a section header.
+        /// An Agenda Reference belongs to a agenda item.
         /// </summary>
-        [ForeignKey("AgendaItem")]
-        public int AgendaItemId { get; set; }
+        [ForeignKey("ReportAgendaItem")]
+        public int ReportAgendaItemId { get; set; }
 
         /// <summary>
         /// The Id of the document that we want to reference.
@@ -41,9 +41,9 @@ namespace Nato.Cms.Models.Domain
         public int DocumentTypeId { get; set; }
 
         /// <summary>
-        /// Object Link for <see cref="AgendaItemId"/>.
+        /// Object Link for <see cref="ReportAgendaItemId"/>.
         /// </summary>
-        public virtual AgendaItem AgendaItem { get; set; }
+        public virtual ReportAgendaItem ReportAgendaItem { get; set; }
 
         /// <summary>
         /// Object Link for <see cref="DocumentId"/>.
