@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
             DataLink dataLink = new DataLink("test", null, 1);
             Priority priority=new Priority("test",1);
 
-            PlatformDataLinkPriority test = new PlatformDataLinkPriority(start,end,RAGStatus.G, platform.Id,dataLink.Id,priority.Id,1);
+            PlatformDataLinkPriority test = new PlatformDataLinkPriority(start,end,DataLinkImplementationStatus.Green, platform.Id,dataLink.Id,priority.Id,1);
 
             Assert.AreEqual(start,test.StartDate);
         }

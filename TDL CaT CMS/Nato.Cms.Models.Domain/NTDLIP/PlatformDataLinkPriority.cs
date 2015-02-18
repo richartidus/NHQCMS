@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     {
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
-        public RAGStatus Status { get; private set; }
+        public DataLinkImplementationStatus Status { get; private set; }
 
         [ForeignKey("Platform")]
         public int PlatformId { get; private set; }
@@ -20,7 +20,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
 
         protected PlatformDataLinkPriority() { }
 
-        public PlatformDataLinkPriority(DateTime start, DateTime end, RAGStatus status, int platformId, int dataLinkId,
+        public PlatformDataLinkPriority(DateTime start, DateTime end, DataLinkImplementationStatus status, int platformId, int dataLinkId,
             int priorityId, int id = default(int)) : base(id)
         {
             StartDate = start;

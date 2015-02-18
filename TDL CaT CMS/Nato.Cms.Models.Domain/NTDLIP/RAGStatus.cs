@@ -1,9 +1,12 @@
 namespace Nato.Cms.Models.Domain.NTDLIP
 {
-    public enum RAGStatus
+    /// <summary>
+    /// Status of platform data link implementation
+    /// </summary>
+    public enum DataLinkImplementationStatus
     {
-        G=1,
-        Y=2,
-        R=3
+        Green=1,
+        Yellow=2,
+        Red=3
     }
 }
