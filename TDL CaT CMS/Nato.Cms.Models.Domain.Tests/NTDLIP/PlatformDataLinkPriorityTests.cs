@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         {
             DateTime start = DateTime.UtcNow;
             DateTime end = DateTime.UtcNow.AddDays(2);
-            Platform platform = new Platform("test", 1, 1, 1, null, start, 1, end, 1, 1);
+            Platform platform = new Platform("test", 1, 1, null, start, 1, end, 1, 1);
             DataLink dataLink = new DataLink("test", null, 1);
             Priority priority=new Priority("test",1);
 

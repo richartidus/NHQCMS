@@ -14,7 +14,6 @@ namespace Nato.Cms.Data.NTDLIP.ModelMapping
             Property(p => p.NationId).IsRequired();
             Property(p => p.ServiceId).IsRequired();
             Property(p => p.PlatformRoleId).IsOptional();
-            Property(p => p.VersionId).IsOptional();
             Property(p => p.RetirementDate).IsOptional();
             Property(p => p.ReviewDate).IsRequired();
         }

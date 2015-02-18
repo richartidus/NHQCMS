@@ -255,7 +255,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             facade.ServiceRepository = FacadeMocker.MockServiceSetup().Object;
             facade.PlatformRoleRepository = FacadeMocker.MockRoleSetup().Object;
             facade.PlatformDataLinkPriorityRepository = FacadeMocker.MockPlatformDataPrioritySetup().Object;
-            facade.PlatformVersionRepository = FacadeMocker.MockPlatformVersionSetup().Object;
 
             var searchModel = new SearchBarViewModel()
             {

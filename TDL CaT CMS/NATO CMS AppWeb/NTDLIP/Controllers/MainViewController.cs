@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Nation = p.Nation != null ? p.Nation.Name : "",
                     Platform = p.Name,
                     Service = p.Service != null ? p.Service.Name : "",
-                    Version = p.Version != null ? p.Version.Name : "",
+                    Version = p.Version ?? "",
                     Role = p.Role != null ? p.Role.Name : "",
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
                 }).OrderBy(p=>p.Nation).ToList();
@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Nation = p.Nation != null ? p.Nation.Name : "",
                     Platform = p.Name,
                     Service = p.Service != null ? p.Service.Name : "",
-                    Version = p.Version != null ? p.Version.Name : "",
+                    Version = p.Version ?? "",
                     Role = p.Role != null ? p.Role.Name : "",
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
                 }).OrderBy(p=>p.Nation).ToList();
@@ -96,9 +96,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
                 tempPlatforms.AddRange(platforms.Where(p=>p.Name.Contains(model.SearchText)));
 
-                List<Platform> platformsWithVersions = platforms.Where(p => p.VersionId != null).ToList();
-                tempPlatforms.AddRange(platformsWithVersions.Where(p=>p.Version.Name.Contains(model.SearchText)));
-                tempPlatforms.AddRange(platformsWithVersions.Where(p=>p.Version.Comment.Contains(model.SearchText)));
+                List<Platform> platformsWithVersions = platforms.Where(p => p.Version != null).ToList();
+                tempPlatforms.AddRange(platformsWithVersions.Where(p=>p.Version.Contains(model.SearchText)));
+                tempPlatforms.AddRange(platformsWithVersions.Where(p=>p.Comment.Contains(model.SearchText)));
 
                 platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }

@@ -442,7 +442,6 @@
     <Compile Include="NTDLIP\ModelMapping\PlatformDataLinkPriorityMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformRoleMap.cs" />
-    <Compile Include="NTDLIP\ModelMapping\PlatformVersionMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PriorityMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\ServiceMap.cs" />
     <Compile Include="NTDLIP\NTDLIPFacade.cs" />
@@ -453,13 +452,11 @@
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformDataLinkPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRoleRepository.cs" />
-    <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformVersionRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IServiceRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformDataLinkPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformRoleRepository.cs" />
-    <Compile Include="NTDLIP\Repositiories\PlatformVersionRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\ServiceRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
