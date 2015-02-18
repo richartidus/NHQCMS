@@ -78,9 +78,26 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
-            Assert.IsTrue(result.InvalidFields.ContainsValue("Rank is required."));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_RANK_REQUIRED));
         }
 
+        /// <summary>
+        /// Ensures a missing title when the Industry status is chosen marks model as invalid.
+        /// </summary>
+        [TestMethod]
+        public void EnsureTitleOnIndustry_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.Industry;
+            invalidModel.TitleId = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_TITLE_REQUIRED));
+        }
+        
         /// <summary>
         /// Gets a valid RequestAccessViewModel for use in testing.
         /// </summary>
