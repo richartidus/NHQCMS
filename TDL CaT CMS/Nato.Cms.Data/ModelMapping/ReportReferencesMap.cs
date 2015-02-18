@@ -10,7 +10,6 @@ namespace Nato.Cms.Data.ModelMapping
             ToTable("ReportReference");
             HasKey(reference => reference.Id);
 
-            Property(reference => reference.)
         }
         
     }
