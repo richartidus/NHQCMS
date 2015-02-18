@@ -95,7 +95,9 @@
     <Compile Include="MultiLinkDocument.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="CommonRegex.cs" />
+    <Compile Include="ReportActions.cs" />
     <Compile Include="ReportAgendaItem.cs" />
+    <Compile Include="ReportReferences.cs" />
     <Compile Include="ReportSectionHeader.cs" />
     <Compile Include="SectionHeader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
