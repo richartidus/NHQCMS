@@ -78,17 +78,13 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
             {
                 case User.Statuses.Military:
                     ValidateRankField();
-                    //fieldsValid = RequestAccessValidationHelper.ValidateMilitaryFields(model, ModelState);
-                    break;
-                case User.Statuses.Government:
-                    //fieldsValid = RequestAccessValidationHelper.ValidateGovernmentFields(model, ModelState);
-                    break;
-                case User.Statuses.NATO:
-                    //fieldsValid = RequestAccessValidationHelper.ValidateNatoFields(model, ModelState);
                     break;
                 case User.Statuses.Industry:
                     ValidateTitleField();
-                    //fieldsValid = RequestAccessValidationHelper.ValidateIndustryFields(model, ModelState);
+                    break;
+                case User.Statuses.Government:
+                case User.Statuses.NATO:
+                    ValidateSubStatusField();
                     break;
                 default:
                     throw new ArgumentException("Invalid status.");
@@ -103,6 +99,24 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
             //{
             //    fieldsValid = RequestAccessValidationHelper.ValidateNatoOrganisation(model, ModelState);
             //}
+        }
+
+        /// <summary>
+        /// Validates the sub status field and fields related to its value.
+        /// </summary>
+        private void ValidateSubStatusField()
+        {
+            switch (m_accessRequest.SubStatus)
+            {
+                case User.SubStatuses.Civilian:
+                    ValidateTitleField();
+                    break;
+                case User.SubStatuses.Military:
+                    ValidateRankField();
+                    break;
+                default:
+                    throw new ArgumentException("Invalid sub status.");
+            }
         }
 
         /// <summary>

@@ -1,8 +1,7 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Workflows.RequestAccess;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Workflows.RequestAccess;
 
 namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
 {
@@ -97,7 +96,62 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             Assert.IsFalse(result.IsValid);
             Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_TITLE_REQUIRED));
         }
-        
+
+        /// <summary>
+        /// Ensures a missing title when the sub status is Civilian marks model as invalid.
+        /// </summary>
+        [TestMethod]
+        public void EnsureTitleOnCivilianSubStatus_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.TitleId = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_TITLE_REQUIRED));
+        }
+
+        /// <summary>
+        /// Ensures a missing rank when the sub status is Civilian marks model as invalid.
+        /// </summary>
+        [TestMethod]
+        public void EnsureRankOnMilitarySubStatus_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Military;
+            invalidModel.RankId = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_RANK_REQUIRED));
+        }
+
+        /// <summary>
+        /// Ensures that if an invalid Status is passed it throws an exception.
+        /// </summary>
+        [TestMethod]
+        public void InvalidSubStatusThrows_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            try
+            {
+                validator.Validate();
+                Assert.Fail("Exception not thrown.");
+            }
+            catch (ArgumentException) { }
+        }
+
         /// <summary>
         /// Gets a valid RequestAccessViewModel for use in testing.
         /// </summary>
