@@ -20,9 +20,22 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         public const string ERROR_RANK_REQUIRED = "Rank is required.";
 
         /// <summary>
-        /// Error shown when rank is required but not selected.
+        /// Error shown when title is required but not selected.
         /// </summary>
         public const string ERROR_TITLE_REQUIRED = "Title is required.";
+
+        /// <summary>
+        /// Error shown when organisation is required but missing.
+        /// </summary>
+        public const string ERROR_ORGANISATION_REQUIRED = "Organisation is required.";
+
+        public const string ERROR_GROUP_REQUIRED = "Group is required.";
+
+        public const string ERROR_USERTYPE_REQUIRED = "Group is required.";
+
+        public const string ERROR_SUBSTATUS_REQUIRED = "Sub status is required.";
+
+        public const string ERROR_NATOORGANISATION_REQUIRED = "NATO Organisation is required.";
 
         /// <summary>
         /// The request to be validated.
@@ -52,6 +65,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         {
             ValidateAddressLineFields();
             ValidateStatusFields();
+            ValidateOrganisationFields();
 
             return m_result;
         }
@@ -66,6 +80,60 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
                 && string.IsNullOrWhiteSpace(m_accessRequest.AddressLine3))
             {
                 m_result.AddGlobalError(ERROR_ADDRESS_LINE_REQUIRED);
+            }
+        }
+        
+        /// <summary>
+        /// Validates organisation fields depending on if NATO was chosen or not.
+        /// </summary>
+        private void ValidateOrganisationFields()
+        {
+            if (m_accessRequest.Status == User.Statuses.NATO)
+            {
+                ValidateNatoOrganisationField();
+            }
+            else
+            {
+                ValidateOrganisationField();
+                ValidateGroupUserTypeFields();
+            }
+        }
+
+        /// <summary>
+        /// Validates the NATO Organisation field to make sure it is required.
+        /// </summary>
+        private void ValidateNatoOrganisationField()
+        {
+            if (m_accessRequest.OrganisationId == null)
+            {
+                m_result.AddFieldError(GetFieldName<IRequestAccess, int?>(field => field.OrganisationId), ERROR_NATOORGANISATION_REQUIRED);
+            }
+        }
+
+        /// <summary>
+        /// Validates the group and user type fields to make sure they are required.
+        /// </summary>
+        private void ValidateGroupUserTypeFields()
+        {
+            if (m_accessRequest.GroupId == null)
+            {
+                m_result.AddFieldError(GetFieldName<IRequestAccess, int?>(field => field.GroupId), ERROR_GROUP_REQUIRED);
+            }
+
+            if (m_accessRequest.UserType == null)
+            {
+                m_result.AddFieldError(GetFieldName<IRequestAccess, Account.Roles?>(field => field.UserType), ERROR_USERTYPE_REQUIRED);
+            }
+        }
+
+        /// <summary>
+        /// Validate the organisation field to make sure it is required.
+        /// </summary>
+        private void ValidateOrganisationField()
+        {
+            if (string.IsNullOrWhiteSpace(m_accessRequest.Organisation))
+            {
+                m_result.AddFieldError(GetFieldName<IRequestAccess, string>(field => field.Organisation), ERROR_ORGANISATION_REQUIRED);
             }
         }
 
@@ -89,16 +157,6 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
                 default:
                     throw new ArgumentException("Invalid status.");
             }
-
-            //if (model.SubStatus != null)
-            //{
-            //    fieldsValid = RequestAccessValidationHelper.ValidateSubStatus(model, ModelState);
-            //}
-
-            //if (model.OrganisationId != null)
-            //{
-            //    fieldsValid = RequestAccessValidationHelper.ValidateNatoOrganisation(model, ModelState);
-            //}
         }
 
         /// <summary>
@@ -113,6 +171,9 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
                     break;
                 case User.SubStatuses.Military:
                     ValidateRankField();
+                    break;
+                case null:
+                    m_result.AddFieldError(GetFieldName<IRequestAccess, User.SubStatuses?>(field => field.SubStatus), ERROR_SUBSTATUS_REQUIRED);
                     break;
                 default:
                     throw new ArgumentException("Invalid sub status.");

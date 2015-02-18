@@ -42,6 +42,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var validationResult = validator.Validate();
 
             Assert.IsFalse(validationResult.IsValid);
+            Assert.AreEqual(1, validationResult.GlobalErrors.Count);
             Assert.IsTrue(validationResult.GlobalErrors.Contains(RequestAccessValidator.ERROR_ADDRESS_LINE_REQUIRED));
         }
 
@@ -67,7 +68,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// Ensures a missing rank when the Military status is chosen marks model as invalid.
         /// </summary>
         [TestMethod]
-        public void EnsureRankOnMilitary_Test()
+        public void RequireRankOnMilitary_Test()
         {
             var invalidModel = GetValidViewModel();
             invalidModel.Status = User.Statuses.Military;
@@ -77,6 +78,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_RANK_REQUIRED));
         }
 
@@ -84,7 +86,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// Ensures a missing title when the Industry status is chosen marks model as invalid.
         /// </summary>
         [TestMethod]
-        public void EnsureTitleOnIndustry_Test()
+        public void RequireTitleOnIndustry_Test()
         {
             var invalidModel = GetValidViewModel();
             invalidModel.Status = User.Statuses.Industry;
@@ -94,17 +96,56 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_TITLE_REQUIRED));
+        }
+
+        /// <summary>
+        /// Ensures that sub status is required when status is set to NATO.
+        /// </summary>
+        [TestMethod]
+        public void RequireSubStatusOnNato_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.OrganisationId = 1;
+            invalidModel.SubStatus = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_SUBSTATUS_REQUIRED));
+        }
+
+        /// <summary>
+        /// Ensures that sub status is required when status is set to Government.
+        /// </summary>
+        [TestMethod]
+        public void RequireSubStatusOnGovernment_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.Government;
+            invalidModel.SubStatus = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_SUBSTATUS_REQUIRED));
         }
 
         /// <summary>
         /// Ensures a missing title when the sub status is Civilian marks model as invalid.
         /// </summary>
         [TestMethod]
-        public void EnsureTitleOnCivilianSubStatus_Test()
+        public void RequireTitleOnCivilianSubStatus_Test()
         {
             var invalidModel = GetValidViewModel();
             invalidModel.Status = User.Statuses.NATO;
+            invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
             invalidModel.TitleId = null;
             var validator = new RequestAccessValidator(invalidModel);
@@ -112,6 +153,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_TITLE_REQUIRED));
         }
 
@@ -119,10 +161,11 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// Ensures a missing rank when the sub status is Civilian marks model as invalid.
         /// </summary>
         [TestMethod]
-        public void EnsureRankOnMilitarySubStatus_Test()
+        public void RequireRankOnMilitarySubStatus_Test()
         {
             var invalidModel = GetValidViewModel();
             invalidModel.Status = User.Statuses.NATO;
+            invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = User.SubStatuses.Military;
             invalidModel.RankId = null;
             var validator = new RequestAccessValidator(invalidModel);
@@ -130,6 +173,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_RANK_REQUIRED));
         }
 
@@ -141,7 +185,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         {
             var invalidModel = GetValidViewModel();
             invalidModel.Status = User.Statuses.NATO;
-            invalidModel.SubStatus = null;
+            invalidModel.SubStatus = (User.SubStatuses)3;
             var validator = new RequestAccessValidator(invalidModel);
 
             try
@@ -150,6 +194,61 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
                 Assert.Fail("Exception not thrown.");
             }
             catch (ArgumentException) { }
+        }
+
+        /// <summary>
+        /// Ensures that organisation is required when a non-NATO status is chosen.
+        /// </summary>
+        [TestMethod]
+        public void RequireOrganisationOnNonNato_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Organisation = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_ORGANISATION_REQUIRED));
+        }
+
+        /// <summary>
+        /// Ensures group and user type are required when a non-NATO status is chosen.
+        /// </summary>
+        [TestMethod]
+        public void RequireGroupUserTypeOnNonNato_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.GroupId = null;
+            invalidModel.UserType = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(2, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_GROUP_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_USERTYPE_REQUIRED));
+        }
+
+        /// <summary>
+        /// Ensures that a NATO Organisation is selected if the NATO status is chosen.
+        /// </summary>
+        [TestMethod]
+        public void RequireNatoOrganisationOnNatoStatus_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.OrganisationId = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_NATOORGANISATION_REQUIRED));
         }
 
         /// <summary>
