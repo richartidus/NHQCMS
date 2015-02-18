@@ -272,6 +272,28 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         }
 
         /// <summary>
+        /// Ensures group and user type are required when a non-NHQC3S NATO organisation is chosen.
+        /// </summary>
+        [TestMethod]
+        public void RequireGroupUserTypeOnNonNhqc3s_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.OrganisationId = 1;
+            invalidModel.GroupId = null;
+            invalidModel.UserType = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(2, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_GROUP_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_USERTYPE_REQUIRED));
+        }
+
+        /// <summary>
         /// Gets a valid RequestAccessViewModel for use in testing.
         /// </summary>
         /// <returns>Valid RequestAccessViewModel.</returns>

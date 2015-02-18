@@ -29,25 +29,40 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// </summary>
         public const string ERROR_ORGANISATION_REQUIRED = "Organisation is required.";
 
+        /// <summary>
+        /// Error shown when group is required but missing.
+        /// </summary>
         public const string ERROR_GROUP_REQUIRED = "Group is required.";
 
-        public const string ERROR_USERTYPE_REQUIRED = "Group is required.";
+        /// <summary>
+        /// Error shown when user type is required but missing.
+        /// </summary>
+        public const string ERROR_USERTYPE_REQUIRED = "User type is required.";
 
+        /// <summary>
+        /// Error shown when sub status is required but missing.
+        /// </summary>
         public const string ERROR_SUBSTATUS_REQUIRED = "Sub status is required.";
 
+        /// <summary>
+        /// Error shown when NATO organisation is required but missing.
+        /// </summary>
         public const string ERROR_NATOORGANISATION_REQUIRED = "NATO Organisation is required.";
 
+        /// <summary>
+        /// Error shown when Support Staff is required but missing.
+        /// </summary>
         public const string ERROR_SUPPORTSTAFF_REQUIRED = "Support Staff is required.";
 
         /// <summary>
         /// The request to be validated.
         /// </summary>
-        private IRequestAccess m_accessRequest;
+        private readonly IRequestAccess m_accessRequest;
 
         /// <summary>
         /// The result of the validation.
         /// </summary>
-        private RequestAccessValidationResult m_result;
+        private readonly RequestAccessValidationResult m_result;
 
         /// <summary>
         /// Creates a new validator for Request Access view models.
@@ -115,6 +130,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
                     ValidateSupportStaffField();
                     break;
                 default:
+                    ValidateGroupUserTypeFields();
                     break;
             }
         }
@@ -230,7 +246,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// <typeparam name="TDataType">The data type of the property to get the name for.</typeparam>
         /// <param name="field">Expression of the property.</param>
         /// <returns>String representation of the fields name, otherwise null.</returns>
-        private string GetFieldName<TModel, TDataType>(Expression<Func<TModel, TDataType>> field)
+        private static string GetFieldName<TModel, TDataType>(Expression<Func<TModel, TDataType>> field)
         {
             var me = field.Body as MemberExpression;
             if (me != null)
