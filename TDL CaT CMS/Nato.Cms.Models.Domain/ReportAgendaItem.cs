@@ -6,7 +6,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// This Model extends the AgendaItem Model as functionality is added to the model in the Report.
     /// </summary>
-    public class ReportAgendaItem : DataStoreEntityBase<ReportAgendaItem, int>, IAgendaItem
+    public class ReportAgendaItem : DataStoreEntityBase<ReportAgendaItem, int>
     {
         /// <summary>
         /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
@@ -53,12 +53,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The FK relating to a Section Header.
         /// </summary>
-        [ForeignKey("Section_Header")]
-        public int SectionHeaderId { get; set; }
+        [ForeignKey("Report_Section_Header")]
+        public int ReportSectionHeaderId { get; set; }
 
         /// <summary>
         /// An Agenda Item has many Section Headers.
         /// </summary>
-        public virtual SectionHeader Section_Header { get; set; }
+        public virtual ReportSectionHeader Report_Section_Header { get; set; }
     }
 }

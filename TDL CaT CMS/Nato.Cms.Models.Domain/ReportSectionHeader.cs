@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -6,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// This Model extends the SectionHeader Model as functionality is added to the model in the Report.
     /// </summary>
-    public class ReportSectionHeader : DataStoreEntityBase<ReportSectionHeader, int>, ISectionHeader
+    public class ReportSectionHeader : DataStoreEntityBase<ReportSectionHeader, int>
     {
         /// <summary>
         /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
@@ -24,9 +26,6 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="Name"/>
         /// </summary>
         private string m_Name = string.Empty;
-
-        [ForeignKey("Meeting")]
-        public int MeetingId { get; set; }
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.
@@ -65,9 +64,32 @@ namespace Nato.Cms.Models.Domain
         public bool Use_Next_Agenda { get; set; }
 
         /// <summary>
-        /// A Meeting can have many section headers.
-        /// A Section Header belongs to one Meeting.
+        /// The PK of the meeting.
+        /// </summary>
+        [ForeignKey("Meeting")]
+        public int MeetingId { get; set; }
+
+        /// <summary>
+        /// A Meeting can have many section headers. A Section Header belongs to one Meeting.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
+
+
+
+
+        /// <summary>
+        /// Required to return an Agenda Item that belongs to a Section Header.
+        /// </summary>
+        public List<ReportAgendaItem> ReportAgendaItems { get; set; }
+
+        /// <summary>
+        /// Gets the Report version of an Agenda Item belonging to a Section Header.
+        /// </summary>
+        /// <param name="id">The Id of the Agenda Item required</param>
+        /// <returns>An Agenda Item which has the ability to return Report References and Report Actions.</returns>
+        public ReportAgendaItem GetReportAgendaItem(int id)
+        {
+            return ReportAgendaItems.FirstOrDefault(ai => ai.Id == id);
+        }
     }
 }

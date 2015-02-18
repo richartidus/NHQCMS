@@ -77,8 +77,6 @@
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="FileBase.cs" />
     <Compile Include="FileRevision.cs" />
-    <Compile Include="Interfaces\IAgendaItem.cs" />
-    <Compile Include="Interfaces\ISectionHeader.cs" />
     <Compile Include="NatoBody.cs" />
     <Compile Include="ParticipatingEntity.cs" />
     <Compile Include="FileType.cs" />
