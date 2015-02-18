@@ -2,6 +2,10 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
+    /// <summary>
+    /// Object representation of an Acton for the Report.
+    /// A ReportAction belongs to an Agenda Item.
+    /// </summary>
     public class ReportActions : DataStoreEntityBase<ReportActions, int>
     {
         protected ReportActions() { }
