@@ -3,7 +3,7 @@ namespace Nato.Cms.Data.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class CreateNTDLIP : DbMigration
+    public partial class NtdlipDataModelCreation : DbMigration
     {
         public override void Up()
         {
@@ -39,23 +39,24 @@ namespace Nato.Cms.Data.Migrations
                         RetirementDate = c.DateTime(),
                         ReviewDate = c.DateTime(nullable: false),
                         SourceReleaseDate = c.DateTime(nullable: false),
+                        Version = c.String(),
+                        Comment = c.String(),
+                        StartDate = c.DateTime(),
+                        EndDate = c.DateTime(),
                         ServiceId = c.Int(nullable: false),
                         NationId = c.Int(nullable: false),
-                        VersionId = c.Int(),
-                        LastModifiedBy = c.Int(nullable: false),
+                        LastModifiedById = c.Int(nullable: false),
                         PlatformRoleId = c.Int(),
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.User", t => t.LastModifiedById, cascadeDelete: true)
                 .ForeignKey("dbo.ParticipatingEntity", t => t.NationId, cascadeDelete: true)
                 .ForeignKey("dbo.PlatformRole", t => t.PlatformRoleId)
                 .ForeignKey("dbo.Service", t => t.ServiceId, cascadeDelete: true)
-                .ForeignKey("dbo.User", t => t.LastModifiedBy, cascadeDelete: true)
-                .ForeignKey("dbo.PlatformVersion", t => t.VersionId)
                 .Index(t => t.ServiceId)
                 .Index(t => t.NationId)
-                .Index(t => t.VersionId)
-                .Index(t => t.LastModifiedBy)
+                .Index(t => t.LastModifiedById)
                 .Index(t => t.PlatformRoleId);
             
             CreateTable(
@@ -74,19 +75,6 @@ namespace Nato.Cms.Data.Migrations
                     {
                         Id = c.Int(nullable: false, identity: true),
                         Name = c.String(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id);
-            
-            CreateTable(
-                "dbo.PlatformVersion",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Name = c.String(),
-                        Comment = c.String(),
-                        StartDate = c.DateTime(),
-                        EndDate = c.DateTime(),
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id);
@@ -129,24 +117,21 @@ namespace Nato.Cms.Data.Migrations
             DropForeignKey("dbo.PlatformDataLinkPriority", "PriorityId", "dbo.Priority");
             DropForeignKey("dbo.PlatformDataLinkPriority", "PlatformId", "dbo.Platform");
             DropForeignKey("dbo.PlatformDataLinkPriority", "DataLinkId", "dbo.DataLink");
-            DropForeignKey("dbo.Platform", "VersionId", "dbo.PlatformVersion");
-            DropForeignKey("dbo.Platform", "LastModifiedBy", "dbo.User");
             DropForeignKey("dbo.Platform", "ServiceId", "dbo.Service");
             DropForeignKey("dbo.Platform", "PlatformRoleId", "dbo.PlatformRole");
             DropForeignKey("dbo.Platform", "NationId", "dbo.ParticipatingEntity");
+            DropForeignKey("dbo.Platform", "LastModifiedById", "dbo.User");
             DropForeignKey("dbo.DataLink", "CategoryId", "dbo.Category");
             DropIndex("dbo.PlatformDataLinkPriority", new[] { "PriorityId" });
             DropIndex("dbo.PlatformDataLinkPriority", new[] { "DataLinkId" });
             DropIndex("dbo.PlatformDataLinkPriority", new[] { "PlatformId" });
             DropIndex("dbo.Platform", new[] { "PlatformRoleId" });
-            DropIndex("dbo.Platform", new[] { "LastModifiedBy" });
-            DropIndex("dbo.Platform", new[] { "VersionId" });
+            DropIndex("dbo.Platform", new[] { "LastModifiedById" });
             DropIndex("dbo.Platform", new[] { "NationId" });
             DropIndex("dbo.Platform", new[] { "ServiceId" });
             DropIndex("dbo.DataLink", new[] { "CategoryId" });
             DropTable("dbo.Priority");
             DropTable("dbo.PlatformDataLinkPriority");
-            DropTable("dbo.PlatformVersion");
             DropTable("dbo.Service");
             DropTable("dbo.PlatformRole");
             DropTable("dbo.Platform");

@@ -322,9 +322,9 @@
     <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.Designer.cs">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201502041402058_CreateNTDLIP.cs" />
-    <Compile Include="Migrations\201502041402058_CreateNTDLIP.Designer.cs">
-      <DependentUpon>201502041402058_CreateNTDLIP.cs</DependentUpon>
+    <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.cs" />
+    <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.Designer.cs">
+      <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -782,8 +782,8 @@
     <EmbeddedResource Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.resx">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201502041402058_CreateNTDLIP.resx">
-      <DependentUpon>201502041402058_CreateNTDLIP.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201502181630092_NtdlipDataModelCreation.resx">
+      <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

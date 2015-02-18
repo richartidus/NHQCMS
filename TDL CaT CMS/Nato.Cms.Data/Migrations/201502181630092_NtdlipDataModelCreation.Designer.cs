@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class CreateNTDLIP : IMigrationMetadata
+    public sealed partial class NtdlipDataModelCreation : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(CreateNTDLIP));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(NtdlipDataModelCreation));
         
         string IMigrationMetadata.Id
         {
-            get { return "201502041402058_CreateNTDLIP"; }
+            get { return "201502181630092_NtdlipDataModelCreation"; }
         }
         
         string IMigrationMetadata.Source
