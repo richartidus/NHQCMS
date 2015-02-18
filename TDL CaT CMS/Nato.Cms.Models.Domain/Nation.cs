@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -94,19 +95,15 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         /// </summary>
-        protected Nation()
-            : base(ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.Nation, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION)
-        {
-
-        }
+        protected Nation():this(string.Empty)
+        {}
         
         /// <summary>
         /// Constructor for Nation
         /// </summary>
         /// <param name="name">Name of Nation</param>
-        public Nation(string name,int id =default(int)):base(id,name,ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.Nation, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION)
-        {
-            Name = name;
-        }
+        /// <param name="id">database id of the nation</param>
+        public Nation(string name,int id= default(int)):base(name,ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,id)
+        {}
     }
 }
