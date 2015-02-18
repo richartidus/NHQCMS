@@ -32,7 +32,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// </summary>
         /// <param name="model">The RequestAccessViewModel to get the work flow for.</param>
         /// <returns>Work flow for the passed model.</returns>
-        public static IRequestAccessWorkflow GetWorkflow(AccessRequest model)
+        public static IRequestAccessWorkflow GetWorkflow(IRequestAccess model)
         {
             var workflow = default(IRequestAccessWorkflow);
 

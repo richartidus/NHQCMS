@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Models.Workflows.RequestAccess;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class AccessRequest
+    public class AccessRequest : IRequestAccess
     {
         /// <summary>
         /// The ID of the group the user is requesting an account in.

@@ -182,7 +182,6 @@
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
-    <Compile Include="Models\Converters\RequestAccessModelConverter.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />

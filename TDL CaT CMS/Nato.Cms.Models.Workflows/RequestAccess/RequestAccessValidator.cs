@@ -8,15 +8,13 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
     /// </summary>
     public class RequestAccessValidator
     {
-        /// <summary>
-        /// Error message for when at least one address line is required.
-        /// </summary>
         public const string ERROR_ADDRESS_LINE_REQUIRED = "At least one address line is required.";
+        public const string ERROR_RANK_REQUIRED = "Rank is required.";
 
         /// <summary>
         /// The view model to be validated.
         /// </summary>
-        private AccessRequest m_viewModel;
+        private IRequestAccess m_accessRequest;
 
         /// <summary>
         /// The result of the validation.
@@ -27,9 +25,9 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// Creates a new validator for Request Access view models.
         /// </summary>
         /// <param name="viewModel">The RequestAccessViewModel to be validated.</param>
-        public RequestAccessValidator(AccessRequest viewModel)
+        public RequestAccessValidator(IRequestAccess viewModel)
         {
-            m_viewModel = viewModel;
+            m_accessRequest = viewModel;
             m_result = new RequestAccessValidationResult();
         }
 
@@ -50,11 +48,11 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// </summary>
         private void ValidateAddressLineFields()
         {
-            if (string.IsNullOrWhiteSpace(m_viewModel.AddressLine1)
-                && string.IsNullOrWhiteSpace(m_viewModel.AddressLine2)
-                && string.IsNullOrWhiteSpace(m_viewModel.AddressLine3))
+            if (string.IsNullOrWhiteSpace(m_accessRequest.AddressLine1)
+                && string.IsNullOrWhiteSpace(m_accessRequest.AddressLine2)
+                && string.IsNullOrWhiteSpace(m_accessRequest.AddressLine3))
             {
-                m_result.AddGlobalError(RequestAccessValidator.ERROR_ADDRESS_LINE_REQUIRED);
+                m_result.AddGlobalError(ERROR_ADDRESS_LINE_REQUIRED);
             }
         }
 
@@ -63,9 +61,10 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// </summary>
         private void ValidateStatusFields()
         {
-            switch (m_viewModel.Status)
+            switch (m_accessRequest.Status)
             {
                 case User.Statuses.Military:
+                    ValidateRankField();
                     //fieldsValid = RequestAccessValidationHelper.ValidateMilitaryFields(model, ModelState);
                     break;
                 case User.Statuses.Government:
@@ -90,6 +89,14 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
             //{
             //    fieldsValid = RequestAccessValidationHelper.ValidateNatoOrganisation(model, ModelState);
             //}
+        }
+
+        private void ValidateRankField()
+        {
+            if (m_accessRequest.RankId == null)
+            {
+                m_result.AddFieldError(Convert.ToString(m_accessRequest.RankId), ERROR_RANK_REQUIRED);
+            }
         }
     }
 }

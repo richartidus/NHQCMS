@@ -9,6 +9,6 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
 {
     public interface IRequestAccessWorkflow
     {
-        RequestAccessValidationResult Validate(AccessRequest model);
+        RequestAccessValidationResult Validate(IRequestAccess model);
     }
 }
