@@ -9,7 +9,7 @@ namespace Nato.Cms.Data.NTDLIP.ModelMapping
         {
             ToTable("Platform");
             HasKey(p => p.Id);
-            Property(p => p.LastModifiedBy).IsRequired();
+            Property(p => p.LastModifiedById).IsRequired();
             Property(p => p.Name).IsRequired();
             Property(p => p.NationId).IsRequired();
             Property(p => p.ServiceId).IsRequired();

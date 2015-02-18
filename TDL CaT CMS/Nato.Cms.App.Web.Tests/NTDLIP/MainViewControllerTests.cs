@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 NationId = null,
                 SearchText = null,
                 ReleaseFrom = null,
-                ServiceFrom = DateTime.Parse("2011/01/01"),
+                ServiceFrom = 2011,
                 ReleaseTo = null,
                 ServiceTo = null
             };
@@ -165,7 +165,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 ReleaseFrom = null,
                 ServiceFrom = null,
                 ReleaseTo = null,
-                ServiceTo = DateTime.Parse("2050/01/01")
+                ServiceTo = 2050
             };
 
             var controller = new MainViewController(facade);
