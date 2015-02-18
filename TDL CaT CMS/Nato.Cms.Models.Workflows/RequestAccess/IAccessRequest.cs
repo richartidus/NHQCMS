@@ -7,7 +7,10 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Workflows.RequestAccess
 {
-    public interface IRequestAccess
+    /// <summary>
+    /// Interface for classes that handle access request data.
+    /// </summary>
+    public interface IAccessRequest
     {
         int? GroupId { get; set; }
         Account.Roles? UserType { get; set; }

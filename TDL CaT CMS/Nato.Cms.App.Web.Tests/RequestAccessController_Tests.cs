@@ -8,7 +8,6 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System;
-using System.Linq.Expressions;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests
@@ -29,8 +28,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var result = controller.Index() as ViewResult;
 
+            Assert.IsNotNull(result);
             Assert.AreEqual("Index", result.ViewName);
-            Assert.IsInstanceOfType(result.Model, typeof(RequestAccessViewModel));
+            Assert.IsInstanceOfType(result.Model, typeof(AccessRequestViewModel));
         }
 
         /// <summary>
@@ -51,6 +51,7 @@ namespace Nato.Cms.App.Web.Tests
 
             mockUserRepo.Verify(userRepo => userRepo.Save(It.IsAny<User>()));
             mockTransaction.Verify(transaction => transaction.Commit());
+            Assert.IsNotNull(result);
             Assert.AreEqual("User", result.RouteValues["controller"]);
             Assert.AreEqual("Login", result.RouteValues["action"]);
         }
@@ -90,33 +91,14 @@ namespace Nato.Cms.App.Web.Tests
         {
             var controller = GetController();
             controller.ModelState.AddModelError("TestError", "Test Error");
-            var model = new RequestAccessViewModel();
+            var model = new AccessRequestViewModel();
 
             var result = controller.Index(model) as ViewResult;
 
             Assert.IsFalse(controller.ModelState.IsValid);
+            Assert.IsNotNull(result);
             Assert.AreEqual("Index", result.ViewName);
-            Assert.IsInstanceOfType(result.Model, typeof(RequestAccessViewModel));
-        }
-
-        /// <summary>
-        /// Makes sure that if all address lines are blank a model error is added and the form returned to the user.
-        /// </summary>
-        [TestMethod]
-        public void MissingAddressReturnsModelError_Test()
-        {
-            var controller = GetController();
-            var model = GetValidModel();
-            model.AddressLine1 = null;
-            model.AddressLine2 = "";
-            model.AddressLine3 = string.Empty;
-            
-            var viewResult = controller.Index(model) as ViewResult;
-
-            Assert.IsFalse(controller.ModelState.IsValid);
-            Assert.IsTrue(CheckModelStateContainsErrorMessage(controller.ModelState, "At least one address line is required."));
-            Assert.AreEqual("Index", viewResult.ViewName);
-            Assert.IsInstanceOfType(viewResult.Model, typeof(RequestAccessViewModel));
+            Assert.IsInstanceOfType(result.Model, typeof(AccessRequestViewModel));
         }
 
         /// <summary>
@@ -174,194 +156,7 @@ namespace Nato.Cms.App.Web.Tests
             mockRankTitleRepo.Verify(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>()));
         }
 
-        /// <summary>
-        /// Ensures correct fields are marked as required if the Status field is set to Military.
-        /// </summary>
-        [TestMethod]
-        public void StatusMilitaryRequiredFields_Test()
-        {
-            var controller = GetController();
-            var postedModel = new RequestAccessViewModel
-            {
-                Status = User.Statuses.Military
-            };
 
-            var result = controller.Index(postedModel);
-
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.RankId));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<string>(controller.ModelState, model => model.Organisation));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.GroupId));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<Account.Roles?>(controller.ModelState, model => model.UserType));
-        }
-
-        /// <summary>
-        /// Ensures correct fields are marked as required if the Status field is set to Government.
-        /// </summary>
-        [TestMethod]
-        public void StatusGovernmentRequiredFields_Test()
-        {
-            var controller = GetController();
-            var postedModel = new RequestAccessViewModel
-            {
-                Status = User.Statuses.Government
-            };
-
-            var result = controller.Index(postedModel);
-
-            Assert.IsTrue(CheckModelStateContainsRequiredField<User.SubStatuses?>(controller.ModelState, model => model.SubStatus));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<string>(controller.ModelState, model => model.Organisation));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.GroupId));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<Account.Roles?>(controller.ModelState, model => model.UserType));
-        }
-
-        /// <summary>
-        /// Ensures correct fields are marked as required if the Status field is set to NATO.
-        /// </summary>
-        [TestMethod]
-        public void StatusNatoRequiredFields_Test()
-        {
-            var controller = GetController();
-            var postedModel = new RequestAccessViewModel
-            {
-                Status = User.Statuses.NATO
-            };
-
-            var result = controller.Index(postedModel);
-
-            Assert.IsTrue(CheckModelStateContainsRequiredField<User.SubStatuses?>(controller.ModelState, model => model.SubStatus));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.OrganisationId));
-        }
-
-        /// <summary>
-        /// Ensures correct fields are marked as required if the Status field is set to Industry.
-        /// </summary>
-        [TestMethod]
-        public void StatusIndustryRequiredFields_Test()
-        {
-            var controller = GetController();
-            var postedModel = new RequestAccessViewModel
-            {
-                Status = User.Statuses.Industry
-            };
-
-            var result = controller.Index(postedModel);
-
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.TitleId));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<string>(controller.ModelState, model => model.Organisation));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.GroupId));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<Account.Roles?>(controller.ModelState, model => model.UserType));
-        }
-
-        /// <summary>
-        /// Ensures correct fields are marked as required if the SubStatus field is set to Military.
-        /// </summary>
-        [TestMethod]
-        public void SubStatusMilitaryRequiredFields_Test()
-        {
-            var controller = GetController();
-            var postedModel = new RequestAccessViewModel
-            {
-                Status = User.Statuses.Government,
-                SubStatus = User.SubStatuses.Military
-            };
-
-            var result = controller.Index(postedModel);
-
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.RankId));
-        }
-
-        /// <summary>
-        /// Ensures correct fields are marked as required if the SubStatus field is set to Civilian.
-        /// </summary>
-        [TestMethod]
-        public void SubStatusCivilianRequiredFields_Test()
-        {
-            var controller = GetController();
-            var postedModel = new RequestAccessViewModel
-            {
-                Status = User.Statuses.Government,
-                SubStatus = User.SubStatuses.Civilian
-            };
-
-            var result = controller.Index(postedModel);
-
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.TitleId));
-        }
-
-        /// <summary>
-        /// Ensures correct fields are marked as required if the NATO Organisation field is set to NHQC3S.
-        /// </summary>
-        [TestMethod]
-        public void NatoOrganisationNhqc3sRequiredFields_Test()
-        {
-            var controller = GetController();
-            var postedModel = new RequestAccessViewModel
-            {
-                Status = User.Statuses.NATO,
-                OrganisationId = (int)User.NatoOrganisations.NHQC3S
-            };
-
-            var result = controller.Index(postedModel);
-
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.AssociatedBodyId));
-        }
-
-        /// <summary>
-        /// Ensures correct fields are marked as required if the NATO Organisation field is set to a value other than NHQC3S.
-        /// </summary>
-        [TestMethod]
-        public void NatoOrganisationOtherRequiredFields_Test()
-        {
-            var controller = GetController();
-            var postedModel = new RequestAccessViewModel
-            {
-                Status = User.Statuses.NATO,
-                OrganisationId = (int)User.NatoOrganisations.Other
-            };
-
-            var result = controller.Index(postedModel);
-
-            Assert.IsTrue(CheckModelStateContainsRequiredField<int?>(controller.ModelState, model => model.GroupId));
-            Assert.IsTrue(CheckModelStateContainsRequiredField<Account.Roles?>(controller.ModelState, model => model.UserType));
-        }
-
-        /// <summary>
-        /// Checks to make sure the model state has a field with an error that it is required.
-        /// </summary>
-        /// <typeparam name="TProperty">The data type the field stores.</typeparam>
-        /// <param name="fieldExpression">Expression to the field.</param>
-        /// <returns>True if field has a required error on it, false otherwise.</returns>
-        private bool CheckModelStateContainsRequiredField<TProperty>(ModelStateDictionary modelState,
-            Expression<Func<RequestAccessViewModel, TProperty>> fieldExpression)
-        {
-            var containsRequiredField = false;
-
-            var fieldModelState = modelState[GetFieldKeyName<TProperty>(fieldExpression)];
-
-            if (fieldModelState != null)
-            {
-                foreach (var error in fieldModelState.Errors)
-                {
-                    if (error.ErrorMessage.Contains("is required."))
-                    {
-                        containsRequiredField = true;
-                    }
-                }
-            }
-
-            return containsRequiredField;
-        }
-
-        /// <summary>
-        /// Gets the string used as the key for a field.
-        /// </summary>
-        /// <typeparam name="TProperty">The type of variable the field stores.</typeparam>
-        /// <param name="expression">Expression of the field to get the key for.</param>
-        /// <returns>String of the name used as the key for a field.</returns>
-        private string GetFieldKeyName<TProperty>(Expression<Func<RequestAccessViewModel, TProperty>> expression)
-        {
-            return ExpressionHelper.GetExpressionText(expression);
-        }
 
         /// <summary>
         /// Gets a mocked user repository with a mocked transaction in it.
@@ -378,45 +173,12 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Checks to see if the passed error message exists in the passed model state.
+        /// Gets a valid AccessRequestViewModel for use in tests.
         /// </summary>
-        /// <param name="modelState">The model state to search for the error message in.</param>
-        /// <param name="errorMessage">The error message to search for.</param>
-        /// <returns>True if the model state contains the error, false otherwise.</returns>
-        private bool CheckModelStateContainsErrorMessage(ModelStateDictionary modelState, string errorMessage)
+        /// <returns>AccessRequestViewModel with valid data.</returns>
+        private AccessRequestViewModel GetValidModel()
         {
-            foreach (var modelStateValue in modelState.Values)
-            {
-                foreach (var modelError in modelStateValue.Errors)
-                {
-                    if (modelError.ErrorMessage == errorMessage)
-                    {
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// Checks to see if the passed key exists in the passed model state.
-        /// </summary>
-        /// <param name="modelState">The model state to search in.</param>
-        /// <param name="key">The key to look for in the model state.</param>
-        /// <returns>True if the key is in the model state, false otherwise.</returns>
-        private bool CheckModelStateContainsErrorKey(ModelStateDictionary modelState, string key)
-        {
-            return modelState.Keys.Contains(key);
-        }
-
-        /// <summary>
-        /// Gets a valid RequestAccessViewModel for use in tests.
-        /// </summary>
-        /// <returns>RequestAccessViewModel with valid data.</returns>
-        private RequestAccessViewModel GetValidModel()
-        {
-            var model = new RequestAccessViewModel
+            var model = new AccessRequestViewModel
             {
                 Status = User.Statuses.Industry,
                 TitleId = 1,

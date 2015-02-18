@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Models.Workflows.RequestAccess;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -54,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var model = GetModelWithPopulatedSelectLists(new RequestAccessViewModel());
+            var model = GetModelWithPopulatedSelectLists(new AccessRequestViewModel());
             return View("Index", model);
         }
 
@@ -65,13 +66,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to login on success or same form on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Index(RequestAccessViewModel model)
+        public ActionResult Index(AccessRequestViewModel model)
         {
             var view = default(ActionResult);
 
-            if (!ValidateRequestAccessModel(model))
+            var validationResult = new RequestAccessValidator(model).Validate();
+
+            if (!ModelState.IsValid || !validationResult.IsValid)
             {
                 ModelState.AddModelError(string.Empty, "One or more fields have errors. Correct them and send the request again.");
+                AddValidationResultErrorsToModelState(validationResult);
+
                 view = GetRequestAccessViewWithPopulatedModel(model);
             }
             else
@@ -103,23 +108,39 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Adds errors within a RequestAccessValidationResult to the controllers ModelState.
+        /// </summary>
+        /// <param name="result">The validation result containing errors to add to the ModelState.</param>
+        private void AddValidationResultErrorsToModelState(RequestAccessValidationResult result)
+        {
+            foreach (var error in result.GlobalErrors)
+            {
+                ModelState.AddModelError(string.Empty, error);
+            }
+            foreach (var error in result.InvalidFields)
+            {
+                ModelState.AddModelError(error.Key, error.Value);
+            }
+        }
+
+        /// <summary>
         /// Gets an account view model.
         /// </summary>
-        /// <param name="accessViewModel">The access view model to convert from.</param>
+        /// <param name="viewModelwModel">The access view model to convert from.</param>
         /// <returns>Model to use to create an account.</returns>
-        private RequestAccountViewModel GetAccountViewModel(RequestAccessViewModel accessViewModel)
+        private RequestAccountViewModel GetAccountViewModel(AccessRequestViewModel viewModel)
         {
             var requestAccountViewModel = new RequestAccountViewModel();
 
-            if (accessViewModel.OrganisationId == (int)CmsUser.NatoOrganisations.NHQC3S)
+            if (viewModel.OrganisationId == (int)CmsUser.NatoOrganisations.NHQC3S)
             {
-                requestAccountViewModel.GroupId = m_repositoryFacade.GroupRepository.Get(group => group.SupportStaffId == accessViewModel.AssociatedBodyId).First().Id;
+                requestAccountViewModel.GroupId = m_repositoryFacade.GroupRepository.Get(group => group.SupportStaffId == viewModel.AssociatedBodyId).First().Id;
                 requestAccountViewModel.UserType = Account.Roles.Manager;
             }
             else
             {
-                requestAccountViewModel.GroupId = (int)accessViewModel.GroupId;
-                requestAccountViewModel.UserType = (Account.Roles)accessViewModel.UserType;
+                requestAccountViewModel.GroupId = (int)viewModel.GroupId;
+                requestAccountViewModel.UserType = (Account.Roles)viewModel.UserType;
             }
 
             return requestAccountViewModel;
@@ -140,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The Request Access view model to create the user from.</param>
         /// <returns>The created user model.</returns>
-        private CmsUser CreateAndStoreUser(RequestAccessViewModel model)
+        private CmsUser CreateAndStoreUser(AccessRequestViewModel model)
         {
             var requestingUser = GetUserModel(model);
             m_repositoryFacade.UserRepository.Save(requestingUser);
@@ -149,53 +170,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Performs validation on the Request Access view model.
-        /// </summary>
-        /// <param name="model">The Request Access view model to validate.</param>
-        /// <returns>True if the model passes validation, false otherwise.</returns>
-        private bool ValidateRequestAccessModel(RequestAccessViewModel model)
-        {
-            var isValid = false;
-
-            var modelStateValid = ModelState.IsValid;
-            var addressFieldsValid = RequestAccessValidationHelper.ValidateAddressLineFields(model, ModelState);
-            //var additionalRequiredFieldsValid = ValidateAdditionalFields(model);
-
-            if (modelStateValid
-                && addressFieldsValid)
-                //&& additionalRequiredFieldsValid)
-            {
-                isValid = true;
-            }
-
-            return isValid;
-        }
-
-        
-
-        /// <summary>
-        /// Checks the role the user selected as their User Type to see if it was a valid selection for requesting access.
-        /// </summary>
-        /// <param name="selectedType">The type the user selected.</param>
-        /// <returns>True if the selected type is allowed during registration, false otherwise.</returns>
-        private bool ValidateUserType(Account.Roles selectedType)
-        {
-            var roleIsAllowed = EnumHelper.CheckIfAttributeExistsOnValue<Account.Roles>(selectedType, typeof(ShowOnRequestAccessPageAttribute));
-
-            if (!roleIsAllowed)
-            {
-                ModelState.AddModelError<RequestAccessViewModel, Account.Roles?>(ex => ex.UserType, "Invalid User Type.");
-            }
-
-            return roleIsAllowed;
-        }
-
-        /// <summary>
         /// Populates the passed models SelectLists and returns the Request Access form view using the model.
         /// </summary>
         /// <param name="model">The model to populate.</param>
         /// <returns>View of the Request Access form using the passed model.</returns>
-        private ActionResult GetRequestAccessViewWithPopulatedModel(RequestAccessViewModel model)
+        private ActionResult GetRequestAccessViewWithPopulatedModel(AccessRequestViewModel model)
         {
             model = GetModelWithPopulatedSelectLists(model);
             return View("Index", model);
@@ -214,8 +193,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the RequestAccess view model with the SelectLists filled with database data.
         /// </summary>
         /// <param name="model">The view model containing SelectLists to populate.</param>
-        /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
-        private RequestAccessViewModel GetModelWithPopulatedSelectLists(RequestAccessViewModel model)
+        /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
+        private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
             model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
@@ -254,7 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Request Access data to get the ID from.</param>
         /// <returns>The RankTitleId from the passed view model.</returns>
-        private int GetRankTitleId(RequestAccessViewModel model)
+        private int GetRankTitleId(AccessRequestViewModel model)
         {
             var rankTitleId = default(int);
 
@@ -275,15 +254,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to get the user data from.</param>
         /// <returns>User model from the passed data.</returns>
-        private CmsUser GetUserModel(RequestAccessViewModel model)
+        private CmsUser GetUserModel(AccessRequestViewModel model)
         {
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
 
             var nationality = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.NationId);
             var country = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.CountryId);
-
-            var associatedBody = GetAssociatedBody(model);
 
             var userModel = new CmsUser
             {
@@ -323,7 +300,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">View model to get the data from.</param>
         /// <returns>String representation of the selected organisation.</returns>
-        private string GetOrganisation(RequestAccessViewModel model)
+        private string GetOrganisation(AccessRequestViewModel model)
         {
             var organisation = string.Empty;
 
@@ -350,7 +327,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to get SubStatus from.</param>
         /// <returns>Chosen sub status if it is required, null otherwise.</returns>
-        private User.SubStatuses? GetSubStatus(RequestAccessViewModel model)
+        private User.SubStatuses? GetSubStatus(AccessRequestViewModel model)
         {
             var subStatus = default(User.SubStatuses?);
 
@@ -371,7 +348,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model to get the data from.</param>
         /// <returns>Associated body if user selected one, null otherwise.</returns>
-        private ParticipatingEntity GetAssociatedBody(RequestAccessViewModel model)
+        private ParticipatingEntity GetAssociatedBody(AccessRequestViewModel model)
         {
             var associatedBody = default(ParticipatingEntity);
 

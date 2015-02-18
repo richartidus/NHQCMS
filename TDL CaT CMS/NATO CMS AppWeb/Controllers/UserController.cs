@@ -393,7 +393,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the RequestAccess view model with the SelectLists filled with database data.
         /// </summary>
         /// <param name="model">The view model containing SelectLists to populate.</param>
-        /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
+        /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
             model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()

@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// View model used for users that are requesting access.
     /// </summary>
-    public class RequestAccessViewModel : IRequestAccess
+    public class AccessRequestViewModel : IAccessRequest
     {
         /// <summary>
         /// The ID of the group the user is requesting an account in.

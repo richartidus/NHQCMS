@@ -60,7 +60,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// <summary>
         /// Gets a request access view model with common fields already set.
         /// </summary>
-        /// <returns>RequestAccessViewModel with common fields set.</returns>
+        /// <returns>AccessRequestViewModel with common fields set.</returns>
         private AccessRequest GetValidCommonModel()
         {
             var model = new AccessRequest

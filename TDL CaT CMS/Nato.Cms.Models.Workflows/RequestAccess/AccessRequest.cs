@@ -1,13 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Nato.Cms.Models.Workflows.RequestAccess;
+using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Models.Workflows.RequestAccess
 {
-    public class AccessRequest : IRequestAccess
+    public class AccessRequest : IAccessRequest
     {
         /// <summary>
         /// The ID of the group the user is requesting an account in.

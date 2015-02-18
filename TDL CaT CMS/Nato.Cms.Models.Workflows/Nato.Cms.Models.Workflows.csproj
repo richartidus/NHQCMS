@@ -41,7 +41,7 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RequestAccess\AccessRequest.cs" />
-    <Compile Include="RequestAccess\IRequestAccess.cs" />
+    <Compile Include="RequestAccess\IAccessRequest.cs" />
     <Compile Include="RequestAccess\IRequestAccessWorkflow.cs" />
     <Compile Include="RequestAccess\RequestAccessFactory.cs" />
     <Compile Include="RequestAccess\RequestAccessUserWorkflow.cs" />

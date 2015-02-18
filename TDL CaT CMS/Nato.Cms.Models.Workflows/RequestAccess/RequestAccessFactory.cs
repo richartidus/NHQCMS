@@ -1,9 +1,6 @@
-using Nato.Cms.Models.Domain;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Runtime.Serialization;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Models.Workflows.RequestAccess
 {
@@ -17,8 +14,8 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         public NoUserTypeException(string message) : base(message) { }
         public NoUserTypeException(string message, Exception inner) : base(message, inner) { }
         protected NoUserTypeException(
-          System.Runtime.Serialization.SerializationInfo info,
-          System.Runtime.Serialization.StreamingContext context)
+          SerializationInfo info,
+          StreamingContext context)
             : base(info, context) { }
     }
 
@@ -32,7 +29,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// </summary>
         /// <param name="model">The RequestAccessViewModel to get the work flow for.</param>
         /// <returns>Work flow for the passed model.</returns>
-        public static IRequestAccessWorkflow GetWorkflow(IRequestAccess model)
+        public static IRequestAccessWorkflow GetWorkflow(IAccessRequest model)
         {
             var workflow = default(IRequestAccessWorkflow);
 

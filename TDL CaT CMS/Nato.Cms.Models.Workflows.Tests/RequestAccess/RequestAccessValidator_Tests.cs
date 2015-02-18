@@ -1,4 +1,3 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Workflows.RequestAccess;
@@ -47,21 +46,20 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         }
 
         /// <summary>
-        /// Ensures that if an invalid Status is passed it throws an exception.
+        /// Ensures that if an invalid Status is passed the model is made invalid.
         /// </summary>
         [TestMethod]
-        public void InvalidStatusThrows_Test()
+        public void InvalidStatus_Test()
         {
             var invalidModel = GetValidViewModel();
             invalidModel.Status = null;
             var validator = new RequestAccessValidator(invalidModel);
 
-            try
-            {
-                validator.Validate();
-                Assert.Fail("Exception not thrown.");
-            }
-            catch (ArgumentException) { }
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_STATUS_INVALID));
         }
 
         /// <summary>
@@ -181,19 +179,19 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         /// Ensures that if an invalid Status is passed it throws an exception.
         /// </summary>
         [TestMethod]
-        public void InvalidSubStatusThrows_Test()
+        public void InvalidSubStatus_Test()
         {
             var invalidModel = GetValidViewModel();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = (User.SubStatuses)3;
+            invalidModel.OrganisationId = 1;
             var validator = new RequestAccessValidator(invalidModel);
 
-            try
-            {
-                validator.Validate();
-                Assert.Fail("Exception not thrown.");
-            }
-            catch (ArgumentException) { }
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_SUBSTATUS_INVALID));
         }
 
         /// <summary>
@@ -294,9 +292,9 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         }
 
         /// <summary>
-        /// Gets a valid RequestAccessViewModel for use in testing.
+        /// Gets a valid AccessRequestViewModel for use in testing.
         /// </summary>
-        /// <returns>Valid RequestAccessViewModel.</returns>
+        /// <returns>Valid AccessRequestViewModel.</returns>
         private AccessRequest GetValidViewModel()
         {
             var validModel = new AccessRequest
