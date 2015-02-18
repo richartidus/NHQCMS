@@ -5,7 +5,7 @@ using Ninject.Modules;
 namespace Nato.Cms.App.Web.Ninject
 {
     /// <summary>
-    /// Resolves dependency injection for the Classification repository.
+    /// Resolves dependancy injection for the Classification repository.
     /// </summary>
     public class ClassificationRepositoryDependancyResolver : NinjectModule
     {
