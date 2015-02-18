@@ -1,6 +1,6 @@
-using Nato.Cms.Models.Domain;
 using System;
 using System.Linq.Expressions;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Models.Workflows.RequestAccess
 {
@@ -36,6 +36,8 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         public const string ERROR_SUBSTATUS_REQUIRED = "Sub status is required.";
 
         public const string ERROR_NATOORGANISATION_REQUIRED = "NATO Organisation is required.";
+
+        public const string ERROR_SUPPORTSTAFF_REQUIRED = "Support Staff is required.";
 
         /// <summary>
         /// The request to be validated.
@@ -104,9 +106,27 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// </summary>
         private void ValidateNatoOrganisationField()
         {
-            if (m_accessRequest.OrganisationId == null)
+            switch (m_accessRequest.OrganisationId)
             {
-                m_result.AddFieldError(GetFieldName<IRequestAccess, int?>(field => field.OrganisationId), ERROR_NATOORGANISATION_REQUIRED);
+                case null:
+                    m_result.AddFieldError(GetFieldName<IRequestAccess, int?>(field => field.OrganisationId), ERROR_NATOORGANISATION_REQUIRED);
+                    break;
+                case (int)User.NatoOrganisations.NHQC3S:
+                    ValidateSupportStaffField();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Validates the Support Staff field to make sure it is required.
+        /// </summary>
+        private void ValidateSupportStaffField()
+        {
+            if (m_accessRequest.AssociatedBodyId == null)
+            {
+                m_result.AddFieldError(GetFieldName<IRequestAccess, int?>(field => field.AssociatedBodyId), ERROR_SUPPORTSTAFF_REQUIRED);
             }
         }
 

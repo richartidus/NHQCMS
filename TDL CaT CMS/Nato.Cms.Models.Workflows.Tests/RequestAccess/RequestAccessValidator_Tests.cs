@@ -252,6 +252,26 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         }
 
         /// <summary>
+        /// Ensures that a support staff group has been chosen if NATO Organisation is NHQC3S.
+        /// </summary>
+        [TestMethod]
+        public void RequireSupportStaffOnNhqc3s_Test()
+        {
+            var invalidModel = GetValidViewModel();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.AssociatedBodyId = null;
+            var validator = new RequestAccessValidator(invalidModel);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_SUPPORTSTAFF_REQUIRED));
+        }
+
+        /// <summary>
         /// Gets a valid RequestAccessViewModel for use in testing.
         /// </summary>
         /// <returns>Valid RequestAccessViewModel.</returns>
