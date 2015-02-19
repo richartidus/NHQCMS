@@ -21,6 +21,12 @@ namespace Nato.Cms.Models.Domain
         protected Report() { }
 
         /// <summary>
+        /// Used for creating a Report object.
+        /// </summary>
+        /// <param name="Id"></param>
+        public Report(int Id = default(int)) : base(Id) { }
+
+        /// <summary>
         /// The FK relating to a Meeting.
         /// </summary>
         [ForeignKey("Meeting")]
