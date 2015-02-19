@@ -322,9 +322,9 @@
     <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.Designer.cs">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201502190933030_AddedMeetingReportModels.cs" />
-    <Compile Include="Migrations\201502190933030_AddedMeetingReportModels.Designer.cs">
-      <DependentUpon>201502190933030_AddedMeetingReportModels.cs</DependentUpon>
+    <Compile Include="Migrations\201502191036012_AddedMeetingReportModels.cs" />
+    <Compile Include="Migrations\201502191036012_AddedMeetingReportModels.Designer.cs">
+      <DependentUpon>201502191036012_AddedMeetingReportModels.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -775,8 +775,8 @@
     <EmbeddedResource Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.resx">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201502190933030_AddedMeetingReportModels.resx">
-      <DependentUpon>201502190933030_AddedMeetingReportModels.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201502191036012_AddedMeetingReportModels.resx">
+      <DependentUpon>201502191036012_AddedMeetingReportModels.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

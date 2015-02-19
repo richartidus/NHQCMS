@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
     /// A Report contains Section Headers with all other aspects of a Report
     /// being contained within each of these Section Headers.
     /// IMPORTANT: Use the <see cref="GetSectionHeaderBasedOnMeeting"/> method to access and 
-    /// modify the data within a Report. For Example, to access a Report Reference:
+    /// modify the data within a Report.
     /// </summary>
     public class Report : DataStoreEntityBase<Report, int>
     {
@@ -31,23 +31,23 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual Meeting Meeting { get; set; }
 
+        
+        ///// Methods and members for accessing data: /////
+
         /// <summary>
         /// A meeting can have many Section Headers. This is also needed for the 
         /// <see cref="GetSectionHeaderBasedOnMeeting"/> method.
         /// </summary>
-        public virtual IEnumerable<ReportSectionHeader> ReportSectionHeader { get; set; }
-
-        
-        // Methods for accessing data:
+        public virtual ICollection<ReportSectionHeader> ReportSectionHeader { get; set; }
 
         /// <summary>
-        /// 
+        /// Returns all the Section Headers that belong to a specific meeting.
         /// </summary>
-        /// <param name="meetingId"></param>
-        /// <returns></returns>
-        public ReportSectionHeader GetSectionHeadersBasedOnMeeting(int meetingId)
+        /// <param name="meetingId">The Id of the meeting that the Report belongs to.</param>
+        /// <returns>A list of all the Report Section Headers for a given Report.</returns>
+        public IEnumerable<ReportSectionHeader> GetSectionHeadersBasedOnReport(int reportId)
         {
-            return ReportSectionHeader.FirstOrDefault(reportSectionHeader => reportSectionHeader.MeetingId == meetingId);
+            return ReportSectionHeader.Where(reportSectionHeader => reportSectionHeader.ReportId == reportId);
         }
     }
 }

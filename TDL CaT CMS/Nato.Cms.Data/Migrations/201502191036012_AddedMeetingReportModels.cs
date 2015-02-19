@@ -16,6 +16,18 @@ namespace Nato.Cms.Data.Migrations
                         Name = c.String(nullable: false, maxLength: 100),
                         Position = c.Int(nullable: false),
                         Use_Next_Agenda = c.Boolean(nullable: false),
+                        ReportId = c.Int(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.Report", t => t.ReportId, cascadeDelete: true)
+                .Index(t => t.ReportId);
+            
+            CreateTable(
+                "dbo.Report",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
                         MeetingId = c.Int(nullable: false),
                         Archived = c.Boolean(nullable: false),
                     })
@@ -72,40 +84,28 @@ namespace Nato.Cms.Data.Migrations
                 .ForeignKey("dbo.ReportAgendaItem", t => t.ReportAgendaItemId, cascadeDelete: true)
                 .Index(t => t.ReportAgendaItemId);
             
-            CreateTable(
-                "dbo.Report",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        MeetingId = c.Int(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.Meeting", t => t.MeetingId, cascadeDelete: true)
-                .Index(t => t.MeetingId);
-            
         }
         
         public override void Down()
         {
-            DropForeignKey("dbo.Report", "MeetingId", "dbo.Meeting");
             DropForeignKey("dbo.ReportAction", "ReportAgendaItemId", "dbo.ReportAgendaItem");
             DropForeignKey("dbo.ReportReference", "ReportAgendaItemId", "dbo.ReportAgendaItem");
             DropForeignKey("dbo.ReportReference", "DocumentTypeId", "dbo.DocumentType");
             DropForeignKey("dbo.ReportReference", "DocumentId", "dbo.FileRevision");
             DropForeignKey("dbo.ReportAgendaItem", "ReportSectionHeaderId", "dbo.ReportSectionHeader");
-            DropForeignKey("dbo.ReportSectionHeader", "MeetingId", "dbo.Meeting");
-            DropIndex("dbo.Report", new[] { "MeetingId" });
+            DropForeignKey("dbo.ReportSectionHeader", "ReportId", "dbo.Report");
+            DropForeignKey("dbo.Report", "MeetingId", "dbo.Meeting");
             DropIndex("dbo.ReportAction", new[] { "ReportAgendaItemId" });
             DropIndex("dbo.ReportReference", new[] { "DocumentTypeId" });
             DropIndex("dbo.ReportReference", new[] { "DocumentId" });
             DropIndex("dbo.ReportReference", new[] { "ReportAgendaItemId" });
             DropIndex("dbo.ReportAgendaItem", new[] { "ReportSectionHeaderId" });
-            DropIndex("dbo.ReportSectionHeader", new[] { "MeetingId" });
-            DropTable("dbo.Report");
+            DropIndex("dbo.Report", new[] { "MeetingId" });
+            DropIndex("dbo.ReportSectionHeader", new[] { "ReportId" });
             DropTable("dbo.ReportAction");
             DropTable("dbo.ReportReference");
             DropTable("dbo.ReportAgendaItem");
+            DropTable("dbo.Report");
             DropTable("dbo.ReportSectionHeader");
         }
     }

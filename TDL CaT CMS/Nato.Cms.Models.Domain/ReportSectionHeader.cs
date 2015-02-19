@@ -64,14 +64,32 @@ namespace Nato.Cms.Models.Domain
         public bool Use_Next_Agenda { get; set; }
 
         /// <summary>
-        /// The PK of the meeting.
+        /// The PK of the Report.
         /// </summary>
-        [ForeignKey("Meeting")]
-        public int MeetingId { get; set; }
+        [ForeignKey("Report")]
+        public int ReportId { get; set; }
 
         /// <summary>
-        /// A Meeting can have many section headers. A Section Header belongs to one Meeting.
+        /// A Section Header belongs to a Report. A report can have many Section Headers.
         /// </summary>
-        public virtual Meeting Meeting { get; set; }
+        public virtual Report Report { get; set; }
+
+        ///// Methods and members for access data below: /////
+
+        /// <summary>
+        /// A Report Agenda Item belongs to a Report Section Header.
+        /// A Section Header can have many Agenda Items.
+        /// </summary>
+        public virtual ICollection<ReportAgendaItem> ReportAgendaItems { get; set; }
+
+        /// <summary>
+        /// Returns all the Report Agenda Items for a given Report Section Header.
+        /// </summary>
+        /// <param name="sectionHeaderId">The Id of the Reports Section Header.</param>
+        /// <returns>A list of Report Agenda Items for a given Report.</returns>
+        public IEnumerable<ReportAgendaItem> GetReportAgendaItemBasedOnReportSectionHeader(int reportSectionHeaderId)
+        {
+            return ReportAgendaItems.Where(agenda => agenda.ReportSectionHeaderId == reportSectionHeaderId);
+        }
     }
 }
