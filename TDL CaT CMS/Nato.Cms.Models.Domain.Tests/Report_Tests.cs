@@ -1,4 +1,5 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -47,6 +48,51 @@ namespace Nato.Cms.Models.Domain.Tests
             var result = report.GetSectionHeadersBasedOnReport(report.Id).First();
 
             Assert.AreEqual(result.ReportId, 123);
+        }
+
+        /// <summary>
+        /// If no results were found, an ArgumentException should be thrown indicating such result.
+        /// </summary>
+        [TestMethod]
+        public void Report_Throws_ArgumentException_On_No_Results_For_Report_Id_Get_Section_Headers()
+        {
+            var report = new Report();
+
+            try
+            {
+                report.GetSectionHeadersBasedOnReport(report.Id);
+                Assert.Fail();
+            }
+            catch (ArgumentException)
+            {
+                // Nothing to do here, expected behavior was observed.
+            }
+        }
+
+        /// <summary>
+        /// If the Enumeration from GetSectionHeadersBasedOnReport yield no results, then an ArgumentException is 
+        /// thrown with a matching message. This test check that the message exists by causing this Exception to be thrown.
+        /// </summary>
+        [TestMethod]
+        public void Report_Argument_Exception_On_Get_Section_Headers_Message_Is_As_Expected()
+        {
+            var report = new Report 
+            { 
+                ReportSectionHeader = new List<ReportSectionHeader>()
+            };
+            var actual = default(string);
+            var expected = "No Report Section Headers Found For Id 123";
+
+            try
+            {
+                report.GetSectionHeadersBasedOnReport(123);
+            }
+            catch (ArgumentException ex)
+            {
+                actual = ex.Message;
+            }
+
+            Assert.AreEqual(expected, actual);
         }
     }
 }

@@ -1,6 +1,7 @@
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -53,7 +54,13 @@ namespace Nato.Cms.Models.Domain
         /// <returns>A list of all the Report Section Headers for a given Report.</returns>
         public IEnumerable<ReportSectionHeader> GetSectionHeadersBasedOnReport(int reportId)
         {
-            return ReportSectionHeader.Where(reportSectionHeader => reportSectionHeader.ReportId == reportId);
+            var reportSectionHeaderList = ReportSectionHeader
+                .Where(reportSectionHeader => reportSectionHeader.ReportId == reportId);
+            if (reportSectionHeaderList.Count() <= uint.MinValue)
+            {
+                throw new ArgumentException("No Report Section Headers Found For Id " + reportId);
+            }
+            return reportSectionHeaderList;
         }
     }
 }
