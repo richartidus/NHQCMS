@@ -91,5 +91,7 @@ namespace Nato.Cms.Models.Domain
         {
             return ReportAgendaItems.Where(agenda => agenda.ReportSectionHeaderId == reportSectionHeaderId);
         }
+
+
     }
 }

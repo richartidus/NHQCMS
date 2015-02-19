@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -60,5 +62,33 @@ namespace Nato.Cms.Models.Domain
         /// An Agenda Item has many Section Headers.
         /// </summary>
         public virtual ReportSectionHeader Report_Section_Header { get; set; }
+
+        
+        ///// Methods and members for accessing data: /////
+
+        /// <summary>
+        /// An Agenda Item can have many Report References.
+        /// </summary>
+        public virtual ICollection<ReportReferences> ReportReferences { get; set; }
+
+        /// <summary>
+        /// An Agenda Item can have many Report Actions.
+        /// </summary>
+        public virtual ICollection<ReportActions> ReportActions { get; set; }
+
+        /// <summary>
+        /// Get References for a given Report Agenda Item.
+        /// </summary>
+        /// <param name="reportAgendaItem">The Id of the Report Agenda Item that you want to return a Reference for.</param>
+        /// <returns>A list of Report References for a given Report Agenda Item.</returns>
+        public IEnumerable<ReportReferences> GetReportReferencesBasedOnReportAgendaItem(int reportAgendaItem)
+        {
+            return ReportReferences.Where(reportReferences => reportReferences.ReportAgendaItemId == reportAgendaItem);
+        }
+
+        public IEnumerable<ReportActions> GetReportActionsBasedOnReportAgendaItem(int reportAgendaItem)
+        {
+            return ReportActions.Where(reportAction => reportAction.ReportAgendaItemId == reportAgendaItem);
+        }
     }
 }
