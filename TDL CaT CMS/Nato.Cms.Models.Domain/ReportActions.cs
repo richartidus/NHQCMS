@@ -10,6 +10,8 @@ namespace Nato.Cms.Models.Domain
     {
         protected ReportActions() { }
 
+        public ReportActions(int Id = default(int)) : base(Id) { }
+
         /// <summary>
         /// The order in which the action should appear relative to the other Action items.
         /// </summary>

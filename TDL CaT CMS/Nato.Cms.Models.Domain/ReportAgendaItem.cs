@@ -10,6 +10,10 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ReportAgendaItem : DataStoreEntityBase<ReportAgendaItem, int>
     {
+        protected ReportAgendaItem() { }
+
+        public ReportAgendaItem (int Id = default(int)) : base(Id) { }
+
         /// <summary>
         /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
         /// the item will still appear on the view in the Report (but shown as striked through).
@@ -83,7 +87,12 @@ namespace Nato.Cms.Models.Domain
         /// <returns>A list of Report References for a given Report Agenda Item.</returns>
         public IEnumerable<ReportReferences> GetReportReferencesBasedOnReportAgendaItem(int reportAgendaItem)
         {
-            return ReportReferences.Where(reportReferences => reportReferences.ReportAgendaItemId == reportAgendaItem);
+            var reportReference = ReportReferences.Where(reportReferences => reportReferences.ReportAgendaItemId == reportAgendaItem);
+            if (reportReference.Count() <= uint.MinValue)
+            {
+                throw new ArgumentException("No Report References were found for Id " + reportAgendaItem);
+            }
+            return reportReference;
         }
 
         /// <summary>
@@ -93,7 +102,12 @@ namespace Nato.Cms.Models.Domain
         /// <returns>A Report Action for a given Report Agenda Item.</returns>
         public IEnumerable<ReportActions> GetReportActionsBasedOnReportAgendaItem(int reportAgendaItem)
         {
-            return ReportActions.Where(reportAction => reportAction.ReportAgendaItemId == reportAgendaItem);
+            var reportAction = ReportActions.Where(reportActions => reportActions.ReportAgendaItemId == reportAgendaItem);
+            if (reportAction.Count() <= uint.MinValue)
+            {
+                throw new ArgumentException("No Report Actions were found for Id " + reportAgendaItem);
+            }
+            return reportAction;
         }
     }
 }

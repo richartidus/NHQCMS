@@ -57,11 +57,17 @@ namespace Nato.Cms.Models.Domain.Tests
         public void Report_Throws_ArgumentException_On_No_Results_For_Report_Id_Get_Section_Headers()
         {
             var report = new Report();
+            var reportSectionHeader = new List<ReportSectionHeader>
+            {
+                new ReportSectionHeader{ ReportId = 123}
+            };
+            // Populate the ReportSectionHeader to prevent null from throwing an ArgumentException.
+            report.ReportSectionHeader = reportSectionHeader;
 
             try
             {
                 report.GetSectionHeadersBasedOnReport(report.Id);
-                Assert.Fail();
+                Assert.Fail("No Argument Exception was thrown when the Section Header returned a count of 0");
             }
             catch (ArgumentException)
             {

@@ -57,12 +57,18 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ReportSectionHeader_Throws_ArgumentException_On_No_Results_Found()
         {
-            var reportSectionHeader = new ReportSectionHeader();
+            var reportSectionHeader = new ReportSectionHeader(); // Pass nothing in because we don't want to find a match.
+            var reportAgendaItems = new List<ReportAgendaItem>
+            {
+                new ReportAgendaItem { ReportSectionHeaderId = 123 }
+            };
+            // Populate the ReportAgendaItems to prevent null from throwing an ArgumentException.
+            reportSectionHeader.ReportAgendaItems = reportAgendaItems;
 
             try
             {
                 reportSectionHeader.GetReportAgendaItemBasedOnReportSectionHeader(reportSectionHeader.Id);
-                Assert.Fail();
+                Assert.Fail("No Argument Exception was thrown when the Report Agenda Item return a count of 0");
             }
             catch (ArgumentException)
             {

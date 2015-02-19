@@ -10,6 +10,8 @@ namespace Nato.Cms.Models.Domain
     {
         protected ReportReferences() { }
 
+        public ReportReferences (int Id = default(int)) : base(Id) { }
+
         /// <summary>
         /// Order that the item should appear on the view.
         /// </summary>
