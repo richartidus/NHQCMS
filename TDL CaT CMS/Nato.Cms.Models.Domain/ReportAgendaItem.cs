@@ -77,7 +77,7 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<ReportActions> ReportActions { get; set; }
 
         /// <summary>
-        /// Get References for a given Report Agenda Item.
+        /// Get Report References for a given Report Agenda Item.
         /// </summary>
         /// <param name="reportAgendaItem">The Id of the Report Agenda Item that you want to return a Reference for.</param>
         /// <returns>A list of Report References for a given Report Agenda Item.</returns>
@@ -86,6 +86,11 @@ namespace Nato.Cms.Models.Domain
             return ReportReferences.Where(reportReferences => reportReferences.ReportAgendaItemId == reportAgendaItem);
         }
 
+        /// <summary>
+        /// Get Report Actions for a given Report Agenda Item.
+        /// </summary>
+        /// <param name="reportAgendaItem">The Id of the Report Agenda Item to get Report Actions for.</param>
+        /// <returns>A Report Action for a given Report Agenda Item.</returns>
         public IEnumerable<ReportActions> GetReportActionsBasedOnReportAgendaItem(int reportAgendaItem)
         {
             return ReportActions.Where(reportAction => reportAction.ReportAgendaItemId == reportAgendaItem);
