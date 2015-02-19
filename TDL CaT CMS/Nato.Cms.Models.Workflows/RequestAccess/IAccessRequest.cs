@@ -1,9 +1,4 @@
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Workflows.RequestAccess
 {
@@ -12,34 +7,129 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
     /// </summary>
     public interface IAccessRequest
     {
-        int? GroupId { get; set; }
-        Account.Roles? UserType { get; set; }
-        int Id { get; set; }
-        User.Statuses? Status { get; set; }
+        /// <summary>
+        /// Status of the user (e.g. NATO, Government).
+        /// </summary>
+        User.Statuses Status { get; set; }
+
+        /// <summary>
+        /// Status of the user within their primary status (e.g. Military, Civilian).
+        /// </summary>
         User.SubStatuses? SubStatus { get; set; }
-        int? RankId { get; set; }
-        int? TitleId { get; set; }
-        int RankTitleId { get; set; }
-        string RankTitle { get; set; }
-        string Nationality { get; set; }
-        string LastName { get; set; }
-        string FirstName { get; set; }
-        int NationId { get; set; }
-        string Organisation { get; set; }
-        string Position { get; set; }
-        string Email { get; set; }
-        string AdditionalEmail { get; set; }
-        string NsnDsn { get; set; }
-        string Phone { get; set; }
-        string Fax { get; set; }
-        string AddressLine1 { get; set; }
-        string AddressLine2 { get; set; }
-        string AddressLine3 { get; set; }
-        string City { get; set; }
-        string State { get; set; }
-        string ZipCode { get; set; }
-        int CountryId { get; set; }
+
+        /// <summary>
+        /// Database ID of the NATO Organisation the request is for.
+        /// </summary>
         int? OrganisationId { get; set; }
+
+        /// <summary>
+        /// Database ID of the Support Staff group the request is for.
+        /// </summary>
         int? AssociatedBodyId { get; set; }
+
+        /// <summary>
+        /// Database ID of the group the request to join is for.
+        /// </summary>
+        int? GroupId { get; set; }
+
+        /// <summary>
+        /// Role the user is requesting within the group.
+        /// </summary>
+        Account.Roles? UserType { get; set; }
+
+        /// <summary>
+        /// Database ID of the users rank.
+        /// </summary>
+        int? RankId { get; set; }
+
+        /// <summary>
+        /// Database ID of the users title.
+        /// </summary>
+        int? TitleId { get; set; }
+
+        /// <summary>
+        /// Users last name.
+        /// </summary>
+        string LastName { get; set; }
+
+        /// <summary>
+        /// Users first name.
+        /// </summary>
+        string FirstName { get; set; }
+
+        /// <summary>
+        /// Database ID of the users nationality.
+        /// </summary>
+        int NationId { get; set; }
+
+        /// <summary>
+        /// Organisation/company the user belongs to.
+        /// </summary>
+        string Organisation { get; set; }
+
+        /// <summary>
+        /// Users position within their organisation/company.
+        /// </summary>
+        string Position { get; set; }
+
+        /// <summary>
+        /// Users primary email address.
+        /// </summary>
+        string Email { get; set; }
+
+        /// <summary>
+        /// Users secondary email address.
+        /// </summary>
+        string AdditionalEmail { get; set; }
+
+        /// <summary>
+        /// Users NATO / National Communications Network number.
+        /// </summary>
+        string NsnDsn { get; set; }
+
+        /// <summary>
+        /// Users phone number.
+        /// </summary>
+        string Phone { get; set; }
+
+        /// <summary>
+        /// Users fax number.
+        /// </summary>
+        string Fax { get; set; }
+
+        /// <summary>
+        /// 1st line of the users address.
+        /// </summary>
+        string AddressLine1 { get; set; }
+
+        /// <summary>
+        /// 2nd line of the users address.
+        /// </summary>
+        string AddressLine2 { get; set; }
+
+        /// <summary>
+        /// 3rd line of the users address.
+        /// </summary>
+        string AddressLine3 { get; set; }
+
+        /// <summary>
+        /// City user is in.
+        /// </summary>
+        string City { get; set; }
+
+        /// <summary>
+        /// State/country user is in.
+        /// </summary>
+        string State { get; set; }
+
+        /// <summary>
+        /// Zip/post code user is in.
+        /// </summary>
+        string ZipCode { get; set; }
+
+        /// <summary>
+        /// Country user is in.
+        /// </summary>
+        int CountryId { get; set; }
     }
 }

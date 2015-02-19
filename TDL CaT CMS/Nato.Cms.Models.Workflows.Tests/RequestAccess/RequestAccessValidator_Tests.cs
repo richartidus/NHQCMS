@@ -52,7 +52,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         public void InvalidStatus_Test()
         {
             var invalidModel = GetValidViewModel();
-            invalidModel.Status = null;
+            invalidModel.Status = (User.Statuses)9999;
             var validator = new RequestAccessValidator(invalidModel);
 
             var result = validator.Validate();

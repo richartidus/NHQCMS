@@ -1,5 +1,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Workflows.RequestAccess;
 
@@ -17,11 +19,14 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void GetWorkflowUserRequestReturnsUserWorkflow_Test()
         {
+            var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
+            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
+            var userRepo = new Mock<IUserRepository>().Object;
             var model = GetValidRequest();
 
-            var workflow = RequestAccessFactory.GetWorkflow(model);
+            var workflow = RequestAccessFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo);
 
-            Assert.IsInstanceOfType(workflow, typeof(RequestAccessUserWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserWorkflow));
         }
 
         /// <summary>
@@ -30,11 +35,14 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void GetWorkflowNoUserTypeThrows_Test()
         {
+            var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
+            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
+            var userRepo = new Mock<IUserRepository>().Object;
             var model = GetValidCommonModel();
 
             try
             {
-                RequestAccessFactory.GetWorkflow(model);
+                RequestAccessFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo);
                 Assert.Fail("Exception was not thrown.");
             }
             catch (NoUserTypeException) { }

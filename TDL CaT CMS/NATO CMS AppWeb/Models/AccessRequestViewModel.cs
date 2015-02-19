@@ -25,15 +25,10 @@ namespace Nato.Cms.App.Web.Models
         public Account.Roles? UserType { get; set; }
 
         /// <summary>
-        /// The ID of the user within the CMS database.
-        /// </summary>
-        public int Id { get; set; }
-
-        /// <summary>
         /// The status the user belongs to.
         /// </summary>
         [Required]
-        public User.Statuses? Status { get; set; }
+        public User.Statuses Status { get; set; }
 
         /// <summary>
         /// The users sub-status within their status (e.g. Military, Civilian).
@@ -53,23 +48,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Title")]
         public int? TitleId { get; set; }
-
-        /// <summary>
-        /// The Id of the users rank or title.
-        /// </summary>
-        [Required]
-        public int RankTitleId { get; set; }
-
-        /// <summary>
-        /// The rank/title of the user as a string. Used for views.
-        /// </summary>
-        [DisplayName("Rank / Title")]
-        public string RankTitle { get; set; }
-
-        /// <summary>
-        /// The nationality of the user as a string. Used for views.
-        /// </summary>
-        public string Nationality { get; set; }
 
         /// <summary>
         /// The last name of the user.
@@ -126,7 +104,7 @@ namespace Nato.Cms.App.Web.Models
         public string AdditionalEmail { get; set; }
 
         /// <summary>
-        /// The users NSN or DSN number.
+        /// The users NATO / National Communications Network number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
         [RegularExpression(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION, ErrorMessage = "NATO / National Communications Network can only contain numbers and spaces.")]
