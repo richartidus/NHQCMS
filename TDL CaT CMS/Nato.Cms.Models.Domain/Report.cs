@@ -62,5 +62,21 @@ namespace Nato.Cms.Models.Domain
             }
             return reportSectionHeaderList;
         }
+
+        /// <summary>
+        /// Calling this method creates a Report based on a <see cref="ReportViewModel"/>.
+        /// </summary>
+        /// <param name="reportViewModel">Contains all the information for the report.</param>
+        /// <returns>A new report object with the View Model data.</returns>
+        public Report CreateNewReport(ReportViewModel reportViewModel)
+        {
+            // IMPLEMENT SOME WAY TO RETURN AN ENTIRE MEETING AGENDA AS A REPORT.
+            // NEED THE CREATE ON ALL THE OTHER MEMBERS OF A REPORT
+            // FOREACH, POSSIBLY IN OTHER METHODS.... HMMM TOMORROWS TASK!
+            return new Report
+            {
+                MeetingId = reportViewModel.MeetingId,
+            };
+        }
     }
 }

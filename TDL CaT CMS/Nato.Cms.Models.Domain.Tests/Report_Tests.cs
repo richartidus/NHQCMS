@@ -100,5 +100,38 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.AreEqual(expected, actual);
         }
+
+        /// <summary>
+        /// The report model should be able to take a pertaining view model <see cref="ReportViewModel"/>
+        /// and populate itself with the values as a means to creating a new "Meeting Report" document.
+        /// </summary>
+        [TestMethod]
+        public void Report_Able_To_Create_New_Report()
+        {
+            var report = new Report();
+            var reportViewModel = new ReportViewModel
+            {
+                MeetingId = 1234
+            };
+
+            var actual = report.CreateNewReport(reportViewModel);
+
+            Assert.AreEqual(1234, actual.MeetingId);
+        }
+
+        /// <summary>
+        /// When we create a new Report, we should return a new Report.
+        /// More sanity check than anything else!
+        /// </summary>
+        [TestMethod]
+        public void Report_Create_New_Report_Returns_Type_Report()
+        {
+            var report = new Report();
+            var reportViewModel = new ReportViewModel();
+
+            var actual = report.CreateNewReport(reportViewModel);
+
+            Assert.IsInstanceOfType(actual, typeof(Report));
+        }
     }
 }

@@ -110,6 +110,7 @@
     <Compile Include="User.cs" />
     <Compile Include="Notification.cs" />
     <Compile Include="Account.cs" />
+    <Compile Include="ViewModels\ReportViewModel.cs" />
     <Compile Include="VotingHistory.cs" />
     <Compile Include="VotingPeriod.cs" />
   </ItemGroup>
