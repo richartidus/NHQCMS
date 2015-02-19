@@ -8,9 +8,9 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
     public interface IAccessRequest
     {
         /// <summary>
-        /// Status of the user (e.g. NATO, Government).
+        /// Status of the user (e.g. NATO, Government). Nullable so select lists can default to blank.
         /// </summary>
-        User.Statuses Status { get; set; }
+        User.Statuses? Status { get; set; }
 
         /// <summary>
         /// Status of the user within their primary status (e.g. Military, Civilian).

@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void ValidViewModel_Test()
         {
-            var validModel = GetValidViewModel();
+            var validModel = AccessRequestTestShared.GetValidAccessRequest();
             var validator = new RequestAccessValidator(validModel);
 
             var validationResult = validator.Validate();
@@ -32,7 +32,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void InvalidAddressLine_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.AddressLine1 = null;
             invalidModel.AddressLine2 = string.Empty;
             invalidModel.AddressLine3 = "    ";
@@ -51,7 +51,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void InvalidStatus_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = (User.Statuses)9999;
             var validator = new RequestAccessValidator(invalidModel);
 
@@ -68,7 +68,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireRankOnMilitary_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.Military;
             invalidModel.RankId = null;
             var validator = new RequestAccessValidator(invalidModel);
@@ -86,7 +86,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireTitleOnIndustry_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.Industry;
             invalidModel.TitleId = null;
             var validator = new RequestAccessValidator(invalidModel);
@@ -104,7 +104,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireSubStatusOnNato_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = null;
@@ -123,7 +123,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireSubStatusOnGovernment_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.Government;
             invalidModel.SubStatus = null;
             var validator = new RequestAccessValidator(invalidModel);
@@ -141,7 +141,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireTitleOnCivilianSubStatus_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
@@ -161,7 +161,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireRankOnMilitarySubStatus_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = User.SubStatuses.Military;
@@ -181,7 +181,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void InvalidSubStatus_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = (User.SubStatuses)3;
             invalidModel.OrganisationId = 1;
@@ -200,7 +200,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireOrganisationOnNonNato_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Organisation = null;
             var validator = new RequestAccessValidator(invalidModel);
 
@@ -217,7 +217,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireGroupUserTypeOnNonNato_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.GroupId = null;
             invalidModel.UserType = null;
             var validator = new RequestAccessValidator(invalidModel);
@@ -236,7 +236,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireNatoOrganisationOnNatoStatus_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
             invalidModel.OrganisationId = null;
@@ -255,7 +255,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireSupportStaffOnNhqc3s_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
             invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
@@ -275,7 +275,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void RequireGroupUserTypeOnNonNhqc3s_Test()
         {
-            var invalidModel = GetValidViewModel();
+            var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
             invalidModel.OrganisationId = 1;
@@ -289,36 +289,6 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             Assert.AreEqual(2, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_GROUP_REQUIRED));
             Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_USERTYPE_REQUIRED));
-        }
-
-        /// <summary>
-        /// Gets a valid AccessRequestViewModel for use in testing.
-        /// </summary>
-        /// <returns>Valid AccessRequestViewModel.</returns>
-        private AccessRequest GetValidViewModel()
-        {
-            var validModel = new AccessRequest
-            {
-                TitleId = 1,
-                LastName = "Newman",
-                FirstName = "Ben",
-                NationId = 1,
-                Status = User.Statuses.Industry,
-                Organisation = "borwell Ltd.",
-                Position = "Software Engineer",
-                AddressLine1 = "Unit 32",
-                AddressLine2 = "Malvern Hills Science Park",
-                City = "Malvern",
-                State = "Worcestershire",
-                ZipCode = "WR14 3SZ",
-                CountryId = 1,
-                UserType = Account.Roles.User,
-                GroupId = 1,
-                Email = "Ben.Newman@borwell.com",
-                Phone = "441684377980"
-            };
-
-            return validModel;
         }
     }
 }

@@ -1,9 +1,4 @@
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.Models.Workflows.RequestAccess
@@ -13,14 +8,33 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
     /// </summary>
     public class AccessRequestUserWorkflow : IAccessRequestWorkflow
     {
-        private IAccessRequest m_request;
+        /// <summary>
+        /// The access request to use in work flow actions.
+        /// </summary>
+        private readonly IAccessRequest m_request;
 
-        private INatoRankTitleRepository m_rankTitleRepository;
+        /// <summary>
+        /// Repository to access Rank/Title data.
+        /// </summary>
+        private readonly INatoRankTitleRepository m_rankTitleRepository;
 
-        private IParticipatingEntityRepository m_participatingEntityRepository;
+        /// <summary>
+        /// Repository to access Participating Entities data.
+        /// </summary>
+        private readonly IParticipatingEntityRepository m_participatingEntityRepository;
 
-        private IUserRepository m_userRepository;
+        /// <summary>
+        /// Repository to access user data.
+        /// </summary>
+        private readonly IUserRepository m_userRepository;
 
+        /// <summary>
+        /// Creates a new work flow to handle access requests for standard users.
+        /// </summary>
+        /// <param name="request">The access request to work from.</param>
+        /// <param name="rankTitleRepository">Repository to access rank/title data.</param>
+        /// <param name="participatingEntityRepository">Repository to access participating entity data.</param>
+        /// <param name="userRepository">Repository to access user data.</param>
         public AccessRequestUserWorkflow(IAccessRequest request,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository)
@@ -30,21 +44,21 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
             m_participatingEntityRepository = participatingEntityRepository;
             m_userRepository = userRepository;
         }
-
+        
+        /// <summary>
+        /// Stores an access request in the database ready for approval.
+        /// </summary>
         public void StoreRequest()
         {
-            var requestingUser = GetUserModel();
+            var requestingUser = GetUserFromRequest();
             m_userRepository.Save(requestingUser);
-
-
         }
 
         /// <summary>
-        /// Creates a User model using data from a Request Access view model.
+        /// Creates a User object using data in the work flows access request.
         /// </summary>
-        /// <param name="model">The model to get the user data from.</param>
-        /// <returns>User model from the passed data.</returns>
-        private User GetUserModel()
+        /// <returns>User created from access request data.</returns>
+        private User GetUserFromRequest()
         {
             var rankTitleId = GetRankTitleId();
             var rankOrTitle = m_rankTitleRepository.Get(rankTitleId);
@@ -54,9 +68,9 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
 
             var userModel = new User
             {
-                Status = m_request.Status,
+                Status = (User.Statuses)m_request.Status,
                 SubStatus = GetSubStatus(),
-
+                
                 NatoRankTitle = rankOrTitle,
                 LastName = m_request.LastName,
                 FirstName = m_request.FirstName,
@@ -86,10 +100,9 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         }
 
         /// <summary>
-        /// Gets the RankTitleId from RankId or TitleId, depending on which was selected.
+        /// Gets the RankTitleId from RankId or TitleId, depending on which is not null.
         /// </summary>
-        /// <param name="model">Request Access data to get the ID from.</param>
-        /// <returns>The RankTitleId from the passed view model.</returns>
+        /// <returns>The RankTitleId from the work flows access request.</returns>
         private int GetRankTitleId()
         {
             var rankTitleId = default(int);
@@ -98,7 +111,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
             {
                 rankTitleId = m_request.RankId.Value;
             }
-            else
+            else if(m_request.TitleId != null)
             {
                 rankTitleId = m_request.TitleId.Value;
             }
@@ -107,45 +120,50 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         }
 
         /// <summary>
-        /// Gets the organisation the user has selected or entered.
+        /// Gets the organisation for the access request.
         /// </summary>
-        /// <param name="model">View model to get the data from.</param>
-        /// <returns>String representation of the selected organisation.</returns>
+        /// <returns>String representation of the organisation in the request.</returns>
         private string GetOrganisation()
         {
             var organisation = string.Empty;
 
-            if (m_request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            switch (m_request.OrganisationId)
             {
-                var supportStaffGroup = m_participatingEntityRepository.Get<SupportStaff>((int)m_request.AssociatedBodyId);
-                organisation = supportStaffGroup.Name;
-            }
-            else if (m_request.OrganisationId != null)
-            {
-                var natoBody = m_participatingEntityRepository.Get<NatoBody>((int)m_request.OrganisationId);
-                organisation = natoBody.Name;
-            }
-            else
-            {
-                organisation = m_request.Organisation;
+                case null: //Not a NATO organisation, use user input.
+                    organisation = m_request.Organisation;
+                    break;
+                case (int)User.NatoOrganisations.NHQC3S:
+                    organisation = GetParticipatingEntityName<SupportStaff>((int)m_request.AssociatedBodyId);
+                    break;
+                default: //Non NHQC3S NATO organisation
+                    organisation = GetParticipatingEntityName<NatoBody>((int)m_request.AssociatedBodyId);
+                    break;
             }
 
             return organisation;
         }
 
         /// <summary>
-        /// Gets the SubStatus value from the passed request.
+        /// Gets a support staff name from the database based on the passed ID.
         /// </summary>
-        /// <returns>Chosen sub status if it is required, null otherwise.</returns>
+        /// <typeparam name="TEntityType">The type of participating entity to get the name of.</typeparam>
+        /// <param name="participatingEntityId">Database ID of the support staff group.</param>
+        /// <returns>Name of the support staff from the DB.</returns>
+        private string GetParticipatingEntityName<TEntityType>(int participatingEntityId) where TEntityType : ParticipatingEntity
+        {
+            var supportStaffGroup = m_participatingEntityRepository.Get<TEntityType>(participatingEntityId);
+            return supportStaffGroup.Name;
+        }
+
+        /// <summary>
+        /// Gets the Sub Status value from the work flow request.
+        /// </summary>
+        /// <returns>Chosen sub status if it is required by status, null otherwise.</returns>
         private User.SubStatuses? GetSubStatus()
         {
             var subStatus = default(User.SubStatuses?);
 
-            if (m_request.Status == User.Statuses.Military || m_request.Status == User.Statuses.Industry)
-            {
-                subStatus = null;
-            }
-            else
+            if (m_request.Status == User.Statuses.NATO || m_request.Status == User.Statuses.Government)
             {
                 subStatus = m_request.SubStatus;
             }
@@ -154,25 +172,21 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         }
 
         /// <summary>
-        /// Gets the associated body from the model request.
+        /// Gets the associated body from the work flows request.
         /// </summary>
-        /// <param name="model">The view model to get the data from.</param>
-        /// <returns>Associated body if user selected one, null otherwise.</returns>
+        /// <returns>Associated body if user needed to select one, null otherwise.</returns>
         private ParticipatingEntity GetAssociatedBody()
         {
             var associatedBody = default(ParticipatingEntity);
 
-            if (m_request.OrganisationId == null)
-            {
-                associatedBody = null;
-            }
-            else if (m_request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
-            {
-                associatedBody = m_participatingEntityRepository.Get<NatoBody>((int)m_request.OrganisationId);
-            }
-            else if (m_request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (m_request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
             {
                 associatedBody = m_participatingEntityRepository.Get<SupportStaff>((int)m_request.AssociatedBodyId);
+            }
+            else if (m_request.OrganisationId != null
+                && m_request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+            {
+                associatedBody = m_participatingEntityRepository.Get<NatoBody>((int)m_request.OrganisationId);
             }
 
             return associatedBody;

@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models
         /// The status the user belongs to.
         /// </summary>
         [Required]
-        public User.Statuses Status { get; set; }
+        public User.Statuses? Status { get; set; }
 
         /// <summary>
         /// The users sub-status within their status (e.g. Military, Civilian).

@@ -201,7 +201,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
                     ValidateSubStatusField();
                     break;
                 default:
-                    m_result.AddFieldError(GetFieldName<IAccessRequest, User.Statuses>(field => field.Status), ERROR_STATUS_INVALID);
+                    m_result.AddFieldError(GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status), ERROR_STATUS_INVALID);
                     break;
             }
         }

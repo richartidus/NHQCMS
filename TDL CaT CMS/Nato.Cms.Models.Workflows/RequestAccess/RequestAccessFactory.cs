@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
                     workflow = new AccessRequestUserWorkflow(accessRequest, rankTitleRepository, participatingEntityRepository, userRepository);
                     break;
                 default:
-                    throw new NoUserTypeException("User type is required.");
+                    throw new NoUserTypeException("User type is invalid.");
             }
 
             return workflow;

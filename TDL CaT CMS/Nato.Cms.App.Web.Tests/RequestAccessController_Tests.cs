@@ -34,29 +34,6 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Ensures that an access request is created when a valid view model is passed to the controller.
-        /// </summary>
-        [TestMethod]
-        public void ValidRequestAccessViewModel_Test()
-        {
-            var mockFacade = default(Mock<RepositoryFacade>);
-            var controller = GetController(out mockFacade);
-
-            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
-            var mockTransaction = new Mock<ITransaction>();
-            mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
-            mockFacade.Object.UserRepository = mockUserRepo.Object;
-
-            var result = controller.Index(GetValidModel()) as RedirectToRouteResult;
-
-            mockUserRepo.Verify(userRepo => userRepo.Save(It.IsAny<User>()));
-            mockTransaction.Verify(transaction => transaction.Commit());
-            Assert.IsNotNull(result);
-            Assert.AreEqual("User", result.RouteValues["controller"]);
-            Assert.AreEqual("Login", result.RouteValues["action"]);
-        }
-
-        /// <summary>
         /// Ensures that any DB changes are rolled back and that an exception is thrown should something go wrong.
         /// </summary>
         [TestMethod]
@@ -100,63 +77,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual("Index", result.ViewName);
             Assert.IsInstanceOfType(result.Model, typeof(AccessRequestViewModel));
         }
-
-        /// <summary>
-        /// Ensures that the rank id is used to get the RankTitle if a rank has been selected.
-        /// </summary>
-        [TestMethod]
-        public void RankIdStoresInRankTitleId_Test()
-        {
-            var testRankId = 1;
-
-            var mockFacade = default(Mock<RepositoryFacade>);
-            var controller = GetController(out mockFacade);
-
-            var mockRankTitleRepo = RepositoryFacadeMocker.MockRankTitleSetup();
-            mockRankTitleRepo.Setup(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>())).Callback<int>(passedId =>
-            {
-                Assert.AreEqual(testRankId, passedId);
-            });
-            mockFacade.Object.NatoRankTitleRepository = mockRankTitleRepo.Object;
-
-            var model = GetValidModel();
-            model.Status = User.Statuses.Military;
-            model.RankId = testRankId;
-            model.TitleId = null;
-
-            controller.Index(model);
-
-            mockRankTitleRepo.Verify(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>()));
-        }
-
-        /// <summary>
-        /// Ensures that the title id is used to get the RankTitle if a title has been selected.
-        /// </summary>
-        [TestMethod]
-        public void TitleIdStoresInRankTitleId_Test()
-        {
-            var testTitleId = 1;
-
-            var mockFacade = default(Mock<RepositoryFacade>);
-            var controller = GetController(out mockFacade);
-
-            var mockRankTitleRepo = RepositoryFacadeMocker.MockRankTitleSetup();
-            mockRankTitleRepo.Setup(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>())).Callback<int>(passedId =>
-            {
-                Assert.AreEqual(testTitleId, passedId);
-            });
-            mockFacade.Object.NatoRankTitleRepository = mockRankTitleRepo.Object;
-
-            var model = GetValidModel();
-            model.RankId = null;
-            model.TitleId = testTitleId;
-
-            controller.Index(model);
-
-            mockRankTitleRepo.Verify(rankTitleRepo => rankTitleRepo.Get(It.IsAny<int>()));
-        }
-
-
 
         /// <summary>
         /// Gets a mocked user repository with a mocked transaction in it.

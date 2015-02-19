@@ -22,10 +22,10 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// <summary>
         /// The status the user belongs to.
         /// </summary>
-        public User.Statuses Status { get; set; }
+        public User.Statuses? Status { get; set; }
 
         /// <summary>
-        /// The users substatus within their status (e.g. Military, Civilian).
+        /// The users sub status within their status (e.g. Military, Civilian).
         /// </summary>
         public User.SubStatuses? SubStatus { get; set; }
 
