@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// display document details
+        /// Display document details
         /// </summary>
         /// <param name="docId"></param>
         /// <returns></returns>

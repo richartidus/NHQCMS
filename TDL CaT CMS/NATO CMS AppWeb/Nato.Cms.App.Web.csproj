@@ -217,7 +217,7 @@
     <Compile Include="Models\ParticipantsViewModel.cs" />
     <Compile Include="Models\RequestAccessViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
-    <Compile Include="NTDLIP\Controllers\MainViewController.cs" />
+    <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
     <Compile Include="NTDLIP\Models\MainViewModel.cs" />
     <Compile Include="NTDLIP\Models\PlatformDisplayTableViewModel.cs" />
     <Compile Include="NTDLIP\Models\SearchBarViewModel.cs" />
@@ -416,7 +416,7 @@
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
-    <Content Include="NTDLIP\Views\MainView\Index.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\Index.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_SearchBarPartial.cshtml" />
     <Content Include="NTDLIP\Views\Web.config" />
     <Content Include="NTDLIP\Views\_ViewStart.cshtml" />

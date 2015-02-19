@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
 {
     class FacadeMocker
     {
-        public static Mock<NTDLIPFacade> MockFacade()
+        public static Mock<NtdlipFacade> MockFacade()
         {
             var mockService = new Mock<IServiceRepository>();
             var mockPlatform = new Mock<IPlatformRepository>();
@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
             var mockPlatformRole = new Mock<IPlatformRoleRepository>();
             var mockPlatformDataPriority = new Mock<IPlatformDataLinkPriorityRepository>();
 
-            return new Mock<NTDLIPFacade>(mockService.Object,
+            return new Mock<NtdlipFacade>(mockService.Object,
                 mockPlatform.Object,
                 mockPlatformRole.Object,
                 mockPriority.Object,

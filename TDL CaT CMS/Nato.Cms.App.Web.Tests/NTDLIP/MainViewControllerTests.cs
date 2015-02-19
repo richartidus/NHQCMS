@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         public void IndexExists()
         {
             var facade = FacadeMocker.MockFacade();
-            var controller = new MainViewController(facade.Object);
+            var controller = new PlatformController(facade.Object);
             var result = controller.Index(3);
 
             Assert.IsInstanceOfType(result,typeof(ActionResult));
@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             facade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
             facade.DataLinkRepository = FacadeMocker.MockDataLinkSetup().Object;
 
-            var controller = new MainViewController(facade);
+            var controller = new PlatformController(facade);
 
             var result = controller.Index(3) as ViewResult;
 
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 ServiceTo = null
             };
 
-            var controller = new MainViewController(facade);
+            var controller = new PlatformController(facade);
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 
@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 ServiceTo = null
             };
 
-            var controller = new MainViewController(facade);
+            var controller = new PlatformController(facade);
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 ServiceTo = null
             };
 
-            var controller = new MainViewController(facade);
+            var controller = new PlatformController(facade);
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 
@@ -168,7 +168,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 ServiceTo = 2050
             };
 
-            var controller = new MainViewController(facade);
+            var controller = new PlatformController(facade);
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 
@@ -201,7 +201,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 ServiceTo = null
             };
 
-            var controller = new MainViewController(facade);
+            var controller = new PlatformController(facade);
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 
@@ -234,7 +234,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 ServiceTo = null
             };
 
-            var controller = new MainViewController(facade);
+            var controller = new PlatformController(facade);
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 
@@ -267,7 +267,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 ServiceTo = null
             };
 
-            var controller = new MainViewController(facade);
+            var controller = new PlatformController(facade);
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 

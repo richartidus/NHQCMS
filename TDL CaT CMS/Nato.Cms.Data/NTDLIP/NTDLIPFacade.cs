@@ -3,7 +3,7 @@ using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.Data.NTDLIP
 {
-    public class NTDLIPFacade
+    public class NtdlipFacade
     {
         public IServiceRepository ServiceRepository;
         public IPlatformRepository PlatformRepository;
@@ -14,7 +14,7 @@ namespace Nato.Cms.Data.NTDLIP
         public IPlatformDataLinkPriorityRepository PlatformDataLinkPriorityRepository;
         public IParticipatingEntityRepository ParticipatingEntityRepository;
 
-        public NTDLIPFacade(IServiceRepository serviceRepository,
+        public NtdlipFacade(IServiceRepository serviceRepository,
             IPlatformRepository platformRepository,
             IPlatformRoleRepository platformRoleRepository,
             IPriorityRepository priorityRepository,

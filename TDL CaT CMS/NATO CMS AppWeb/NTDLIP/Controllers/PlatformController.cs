@@ -11,20 +11,27 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
-    public class MainViewController : Controller
+    /// <summary>
+    /// Controller responsible NTDLIP main view
+    /// </summary>
+    public class PlatformController : Controller
     {
-        private readonly NTDLIPFacade _facade;
+        private readonly NtdlipFacade _facade;
 
-        public MainViewController(NTDLIPFacade facade)
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="facade">The facade this controller will use to interact with the database</param>
+        public PlatformController(NtdlipFacade facade)
         {
             _facade = facade;
         }
 
         /// <summary>
-        /// 
+        /// Index action for the controller
         /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
+        /// <param name="groupId">Id of the group </param>
+        /// <returns>Action result appropriate for the carried out action</returns>
         [RequireUserInGroup(3)]
         [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
@@ -43,9 +50,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
                 }).OrderBy(p=>p.Nation).ToList();
 
-            return View("../../NTDLIP/Views/MainView/Index",model);
+            return View("../../NTDLIP/Views/Platform/Index",model);
         }
 
+        /// <summary>
+        /// Returns action 
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireUserInGroup(3)]
@@ -68,7 +81,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
                 }).OrderBy(p=>p.Nation).ToList();
 
-            return View("../../NTDLIP/Views/MainView/Index",mainModel);
+            return View("../../NTDLIP/Views/Platform/Index", mainModel);
         }
 
         /// <summary>
