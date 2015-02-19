@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -90,19 +91,40 @@ namespace Nato.Cms.App.Web.Tests
         public void VotingResultsTest()
         {
             var view = _controller.VotingResults(1) as ViewResult;
-
             Assert.IsNotNull(view);
             Assert.AreEqual("VotingResults",view.ViewName);
         }
 
-        [TestMethod]
-        public void NewVotingPeriodGetTest()
-        {
-            var view = _controller.NewVotingPeriod(1) as ViewResult;
 
-            Assert.IsNotNull(view);
-            Assert.AreEqual("NewVotingPeriod",view.ViewName);
+        /// <summary>
+        /// Tests providing a group ID that does not exist to the controller
+        /// Expected behaviour is that a HTTP Not Found error is shown
+        /// </summary>
+        [TestMethod]
+        public void VotingResultsNoGroupTest()
+        {
+            var repositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
+
+            var groupRepo =new  Mock<IGroupRepository>();
+            groupRepo.Setup(repo => repo.Get(It.IsAny<int>()))
+                .Throws(new EntityNotFoundException("Could not find group"));
+
+            repositoryFacade.GroupRepository = groupRepo.Object;
+
+            var controller = new VotingController(repositoryFacade,_membershipService,_profileService);
+            var httpResult = controller.VotingResults(4000) as HttpStatusCodeResult;
+
+            Assert.IsNotNull(httpResult);
+            Assert.AreEqual(HttpStatusCode.NotFound, httpResult.StatusCode);
+
+
+            
+           
+                     
+
         }
+       
+
 
         [TestMethod]
         public void EditPeriodGetTest()
