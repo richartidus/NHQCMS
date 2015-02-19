@@ -26,12 +26,12 @@
             <div class="form-group">
                 <strong>Nation</strong>
                 <br/>
-                @Html.DropDownListFor(m => m.NationId, Model.Nations.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}), string.Empty)
+                @Html.DropDownListFor(m => m.NationId, Model.Nations, string.Empty)
             </div>
             <div class="form-group">
                 <strong>Data Link</strong>
                 <br/>
-                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks.Select(n => new SelectListItem {Text = n.Value, Value = n.Key.ToString()}), string.Empty)
+                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks, string.Empty)
             </div>
             <hr/>
             <div class="form-group">
@@ -39,11 +39,11 @@
                 <br/>
                 From (YYYY/MM/DD)
                 <br/>
-                @Html.TextBoxFor(m => m.ReleaseFrom, "{0:yyyy/mm/dd}", new {@class = "datepicker"})
+                @Html.TextBoxFor(m => m.SourceReleaseFrom, "{0:yyyy/mm/dd}", new {@class = "datepicker"})
                 <br/>
                 To (YYYY/MM/DD)
                 <br/>
-                @Html.TextBoxFor(m => m.ReleaseTo, "{0:yyyy/mm/dd}", new {@class = "datepicker"})
+                @Html.TextBoxFor(m => m.SourceReleaseTo, "{0:yyyy/mm/dd}", new {@class = "datepicker"})
             </div>
             <hr/>
             <div class="form-group">
@@ -59,11 +59,11 @@
                 <br/>
                 From (YYYY)
                 <br/>
-                @Html.TextBoxFor(m => m.ServiceFrom, "YYYY")
+                @Html.TextBoxFor(m => m.DataLinkServiceFrom, "YYYY")
                 <br/>
                 To (YYYY)
                 <br/>
-                @Html.TextBoxFor(m => m.ServiceTo, "YYYY")
+                @Html.TextBoxFor(m => m.DataLinkServiceTo, "YYYY")
             </div>
             <hr/>
             <div class="form-group">

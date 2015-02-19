@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
@@ -12,12 +13,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Nations for drop down list
         /// </summary>
-        public Dictionary<int, string> Nations { get; set; }
+        public SelectList Nations { get; set; }
         
         /// <summary>
         /// Datalinks for drop down list
         /// </summary>
-        public Dictionary<int, string> DataLinks { get; set; }
+        public SelectList DataLinks { get; set; }
 
         /// <summary>
         /// Id of the selected nation

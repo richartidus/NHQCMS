@@ -36,7 +36,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
         {
-            MainViewModel model = new MainViewModel {SearchModel = PopulateSearchModel(new SearchBarViewModel())};
+
+            MainViewModel model = CreateMainViewModel();
 
             var platforms = _facade.PlatformRepository.Get();
             model.TableModels = platforms.Select(p =>
@@ -65,7 +66,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [GroupSideBar("groupId")]
         public ActionResult Index(SearchBarViewModel model,int groupId)
         {
-            MainViewModel mainModel = new MainViewModel {SearchModel = PopulateSearchModel(model)};
+            MainViewModel mainModel = CreateMainViewModel(model);
 
 
             var platforms = _facade.PlatformRepository.Get();
@@ -82,6 +83,32 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 }).OrderBy(p=>p.Nation).ToList();
 
             return View("../../NTDLIP/Views/Platform/Index", mainModel);
+        }
+
+
+        /// <summary>
+        /// Creates the main model used in the view model
+        /// </summary>
+        /// <param name="searchBarModel">Search bar model</param>
+        /// <returns>Created main view model</returns>
+        private MainViewModel CreateMainViewModel()
+        {
+           return CreateMainViewModel(new SearchBarViewModel());
+        }
+        
+        /// <summary>
+        /// Creates the main model used in the view model
+        /// </summary>
+        /// <param name="searchBarModel">Search bar model</param>
+        /// <returns>Created main view model</returns>
+        private MainViewModel CreateMainViewModel(SearchBarViewModel searchBarModel)
+        {
+            AddSelectListDataToSearchModel(searchBarModel);
+            MainViewModel mainModel = new MainViewModel()
+            {
+                SearchModel = searchBarModel
+            };
+            return mainModel;
         }
 
         /// <summary>
@@ -152,19 +179,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return platforms;
         }
 
-        private SearchBarViewModel PopulateSearchModel(SearchBarViewModel model)
+        /// <summary>
+        /// Adds the data required for the select lists of the search bar to its view model
+        /// </summary>
+        /// <param name="searchModel">Model to populate</param>
+        private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
-            SearchBarViewModel searchModel = model;
+            
+            var nations = _facade.ParticipatingEntityRepository.Get<Nation>().OrderBy(n=>n.Name);
+            searchModel.Nations = new SelectList(nations, "Id", "Name");
 
-            Dictionary<int, string> dictionary = _facade.ParticipatingEntityRepository.Get<Nation>().OrderBy(n=>n.Name).ToDictionary(k => k.Id, v => v.Name);
-
-            searchModel.Nations = dictionary;
-
-            dictionary = _facade.DataLinkRepository.Get().ToDictionary(k => k.Id, v => v.Name);
-
-            searchModel.DataLinks = dictionary;
-
-            return searchModel;
+            var datalinks = _facade.DataLinkRepository.Get().OrderBy(dl=>dl.Name);
+            searchModel.DataLinks = new SelectList(datalinks,"Id","Name"); 
         }
     }
 }
