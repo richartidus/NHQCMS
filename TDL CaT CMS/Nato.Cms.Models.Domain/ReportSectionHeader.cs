@@ -91,7 +91,12 @@ namespace Nato.Cms.Models.Domain
         /// <returns>A list of Report Agenda Items for a given Report.</returns>
         public IEnumerable<ReportAgendaItem> GetReportAgendaItemBasedOnReportSectionHeader(int reportSectionHeaderId)
         {
-            return ReportAgendaItems.Where(agenda => agenda.ReportSectionHeaderId == reportSectionHeaderId);
+            var reportAgendaItemList = ReportAgendaItems.Where(agenda => agenda.ReportSectionHeaderId == reportSectionHeaderId);
+            if (reportAgendaItemList.Count() <= uint.MinValue)
+            {
+                throw new ArgumentException("No Report Agenda Items Found For Id " + reportSectionHeaderId);
+            }
+            return reportAgendaItemList;
         }
 
 

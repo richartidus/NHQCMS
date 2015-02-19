@@ -47,7 +47,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var result = report.GetSectionHeadersBasedOnReport(report.Id).First();
 
-            Assert.AreEqual(result.ReportId, 123);
+            Assert.AreEqual(123, result.ReportId);
         }
 
         /// <summary>
