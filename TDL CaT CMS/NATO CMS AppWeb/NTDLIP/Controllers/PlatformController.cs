@@ -115,29 +115,29 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
                 platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }
-            if (model.ServiceFrom != null)
+            if (model.DataLinkServiceFrom != null)
             {
                 tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
-                        .Where(p => p.StartDate <= DateTime.Parse(string.Format("01/01/{0}", model.ServiceFrom))).Select(p => p.Platform).ToList();
+                        .Where(p => p.StartDate <= DateTime.Parse(string.Format("01/01/{0}", model.DataLinkServiceFrom))).Select(p => p.Platform).ToList();
 
                 platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }
-            if (model.ServiceTo != null)
+            if (model.DataLinkServiceTo != null)
             {
                 tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
-                        .Where(p => p.EndDate >= DateTime.Parse(string.Format("01/01/{0}", model.ServiceTo))).Select(p => p.Platform).ToList();
+                        .Where(p => p.EndDate >= DateTime.Parse(string.Format("01/01/{0}", model.DataLinkServiceTo))).Select(p => p.Platform).ToList();
 
                 platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
             }
-            if (model.ReleaseFrom != null)
+            if (model.SourceReleaseFrom != null)
             {
-                tempPlatforms = platforms.Where(p => p.SourceReleaseDate >= model.ReleaseFrom).ToList();
+                tempPlatforms = platforms.Where(p => p.SourceReleaseDate >= model.SourceReleaseFrom).ToList();
 
                 platforms = tempPlatforms;
             }
-            if (model.ReleaseTo != null)
+            if (model.SourceReleaseTo != null)
             {
-                tempPlatforms = platforms.Where(p => p.SourceReleaseDate <= model.ReleaseTo).ToList();
+                tempPlatforms = platforms.Where(p => p.SourceReleaseDate <= model.SourceReleaseTo).ToList();
 
                 platforms = tempPlatforms;
             }

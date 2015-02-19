@@ -62,10 +62,10 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkId = null,
                 NationId = 1,
                 SearchText = null,
-                ReleaseFrom = null,
-                ServiceFrom = null,
-                ReleaseTo = null,
-                ServiceTo = null
+                SourceReleaseFrom = null,
+                DataLinkServiceFrom = null,
+                SourceReleaseTo = null,
+                DataLinkServiceTo = null
             };
 
             var controller = new PlatformController(facade);
@@ -95,10 +95,10 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkId = 1,
                 NationId = null,
                 SearchText = null,
-                ReleaseFrom = null,
-                ServiceFrom = null,
-                ReleaseTo = null,
-                ServiceTo = null
+                SourceReleaseFrom = null,
+                DataLinkServiceFrom = null,
+                SourceReleaseTo = null,
+                DataLinkServiceTo = null
             };
 
             var controller = new PlatformController(facade);
@@ -129,10 +129,10 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkId = null,
                 NationId = null,
                 SearchText = null,
-                ReleaseFrom = null,
-                ServiceFrom = 2011,
-                ReleaseTo = null,
-                ServiceTo = null
+                SourceReleaseFrom = null,
+                DataLinkServiceFrom = 2011,
+                SourceReleaseTo = null,
+                DataLinkServiceTo = null
             };
 
             var controller = new PlatformController(facade);
@@ -162,10 +162,10 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkId = null,
                 NationId = null,
                 SearchText = null,
-                ReleaseFrom = null,
-                ServiceFrom = null,
-                ReleaseTo = null,
-                ServiceTo = 2050
+                SourceReleaseFrom = null,
+                DataLinkServiceFrom = null,
+                SourceReleaseTo = null,
+                DataLinkServiceTo = 2050
             };
 
             var controller = new PlatformController(facade);
@@ -195,10 +195,10 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkId = null,
                 NationId = null,
                 SearchText = null,
-                ReleaseFrom = null,
-                ServiceFrom = null,
-                ReleaseTo = DateTime.Parse("2009/01/01"),
-                ServiceTo = null
+                SourceReleaseFrom = null,
+                DataLinkServiceFrom = null,
+                SourceReleaseTo = DateTime.Parse("2009/01/01"),
+                DataLinkServiceTo = null
             };
 
             var controller = new PlatformController(facade);
@@ -228,10 +228,10 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkId = null,
                 NationId = null,
                 SearchText = null,
-                ReleaseFrom = DateTime.Parse("2010/01/01"),
-                ServiceFrom = null,
-                ReleaseTo = null,
-                ServiceTo = null
+                SourceReleaseFrom = DateTime.Parse("2010/01/01"),
+                DataLinkServiceFrom = null,
+                SourceReleaseTo = null,
+                DataLinkServiceTo = null
             };
 
             var controller = new PlatformController(facade);
@@ -261,10 +261,10 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkId = null,
                 NationId = null,
                 SearchText = "N/A",
-                ReleaseFrom = null,
-                ServiceFrom = null,
-                ReleaseTo = null,
-                ServiceTo = null
+                SourceReleaseFrom = null,
+                DataLinkServiceFrom = null,
+                SourceReleaseTo = null,
+                DataLinkServiceTo = null
             };
 
             var controller = new PlatformController(facade);

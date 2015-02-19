@@ -3,18 +3,55 @@ using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
+    /// <summary>
+    /// View model for the search bar
+    /// </summary>
     public class SearchBarViewModel
     {
+
+        /// <summary>
+        /// Nations for drop down list
+        /// </summary>
         public Dictionary<int, string> Nations { get; set; }
+        
+        /// <summary>
+        /// Datalinks for drop down list
+        /// </summary>
         public Dictionary<int, string> DataLinks { get; set; }
 
-        //return data
+        /// <summary>
+        /// Id of the selected nation
+        /// </summary>
         public int? NationId { get; set; }
+        
+        /// <summary>
+        /// Id of the data link to use
+        /// </summary>
         public int? DataLinkId { get; set; }
-        public DateTime? ReleaseFrom { get; set; }
-        public DateTime? ReleaseTo { get; set; }
+        
+        /// <summary>
+        /// Match only platforms with a source release greater than this date
+        /// </summary>
+        public DateTime? SourceReleaseFrom { get; set; }
+        
+        /// <summary>
+        /// Match only platforms with a source release lower than this date
+        /// </summary>
+        public DateTime? SourceReleaseTo { get; set; }
+        
+        /// <summary>
+        /// Free text search value
+        /// </summary>
         public string SearchText { get; set; }
-        public int? ServiceFrom { get; set; }
-        public int? ServiceTo { get; set; }
+
+        /// <summary>
+        /// Match only data links with a service date from the year specified
+        /// </summary>
+        public int? DataLinkServiceFrom { get; set; }
+        
+        /// <summary>
+        /// Match only data links with a service date less than the year specified
+        /// </summary>
+        public int? DataLinkServiceTo { get; set; }
     }
 }
