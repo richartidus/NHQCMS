@@ -18,15 +18,15 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ReportAgendaItem_Returns_List_Of_References_For_AgendaItemId()
         {
             var reportAgendaItem = new ReportAgendaItem(123);
-            var reportReferences = new List<ReportReferences>
+            var reportReferences = new List<ReportReference>
             {
-                new ReportReferences { ReportAgendaItemId = 123 }
+                new ReportReference { ReportAgendaItemId = 123 }
             };
             reportAgendaItem.ReportReferences = reportReferences;
 
             var result = reportAgendaItem.GetReportReferencesBasedOnReportAgendaItem(reportAgendaItem.Id);
 
-            Assert.IsInstanceOfType(result, typeof(IEnumerable<ReportReferences>));
+            Assert.IsInstanceOfType(result, typeof(IEnumerable<ReportReference>));
         }
 
         /// <summary>
@@ -36,15 +36,15 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ReportAgendaItem_Returns_List_Of_Actions_For_AgendaItemId()
         {
             var reportAgendaItem = new ReportAgendaItem(123);
-            var reportActions = new List<ReportActions>
+            var reportActions = new List<ReportAction>
             {
-                new ReportActions { ReportAgendaItemId = 123 }
+                new ReportAction { ReportAgendaItemId = 123 }
             };
             reportAgendaItem.ReportActions = reportActions;
 
             var result = reportAgendaItem.GetReportActionsBasedOnReportAgendaItem(reportAgendaItem.Id);
 
-            Assert.IsInstanceOfType(result, typeof(IEnumerable<ReportActions>));
+            Assert.IsInstanceOfType(result, typeof(IEnumerable<ReportAction>));
         }
 
         /// <summary>
@@ -55,11 +55,11 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ReportAgendaItem_Returns_List_Of_ReportReferences_Correct_Value()
         {
             var reportAgendaItem = new ReportAgendaItem(123);
-            var reportReferences = new List<ReportReferences>
+            var reportReferences = new List<ReportReference>
             {
-                new ReportReferences { ReportAgendaItemId = 456 },
-                new ReportReferences { ReportAgendaItemId = 123 },
-                new ReportReferences { ReportAgendaItemId = 789 }
+                new ReportReference { ReportAgendaItemId = 456 },
+                new ReportReference { ReportAgendaItemId = 123 },
+                new ReportReference { ReportAgendaItemId = 789 }
             };
             reportAgendaItem.ReportReferences = reportReferences;
 
@@ -76,11 +76,11 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ReportAgendaItem_Returns_List_Of_ReportAction_Correct_Value()
         {
             var reportAgendaItem = new ReportAgendaItem(123);
-            var reportActions = new List<ReportActions>
+            var reportActions = new List<ReportAction>
             {
-                new ReportActions { ReportAgendaItemId = 456 },
-                new ReportActions { ReportAgendaItemId = 123 },
-                new ReportActions { ReportAgendaItemId = 789 }
+                new ReportAction { ReportAgendaItemId = 456 },
+                new ReportAction { ReportAgendaItemId = 123 },
+                new ReportAction { ReportAgendaItemId = 789 }
             };
             reportAgendaItem.ReportActions = reportActions;
 
@@ -96,9 +96,9 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ReportAgendaItem_Throws_ArgumentException_On_No_Results_Found_ReportReferences()
         {
             var reportAgendaItem = new ReportAgendaItem();
-            var reportActions = new List<ReportActions>
+            var reportActions = new List<ReportAction>
             {
-                new ReportActions { ReportAgendaItemId = 123 }
+                new ReportAction { ReportAgendaItemId = 123 }
             };
             reportAgendaItem.ReportActions = reportActions;
 
@@ -121,7 +121,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var reportAgendaItem = new ReportAgendaItem
             {
-                ReportActions = new List<ReportActions>()
+                ReportActions = new List<ReportAction>()
             };
 
             try
@@ -144,9 +144,9 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ReportAgendaItem_ArgumentException_Message_As_Expected_Reference()
         {
             var reportAgendaItem = new ReportAgendaItem();
-            var reportReference = new List<ReportReferences>
+            var reportReference = new List<ReportReference>
             {
-                new ReportReferences { ReportAgendaItemId = 456 }
+                new ReportReference { ReportAgendaItemId = 456 }
             };
             reportAgendaItem.ReportReferences = reportReference;
             var actual = default(string);
@@ -173,9 +173,9 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ReportAgendaItem_ArgumentException_Message_As_Expected_Action()
         {
             var reportAgendaItem = new ReportAgendaItem();
-            var reportAction = new List<ReportActions>
+            var reportAction = new List<ReportAction>
             {
-                new ReportActions { ReportAgendaItemId = 456 }
+                new ReportAction { ReportAgendaItemId = 456 }
             };
             reportAgendaItem.ReportActions = reportAction;
             var actual = default(string);

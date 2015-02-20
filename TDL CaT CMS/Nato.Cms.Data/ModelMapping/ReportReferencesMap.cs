@@ -3,7 +3,7 @@ using System.Data.Entity.ModelConfiguration;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    public class ReportReferencesMap : EntityTypeConfiguration<ReportReferences>
+    public class ReportReferencesMap : EntityTypeConfiguration<ReportReference>
     {
         public ReportReferencesMap()
         {

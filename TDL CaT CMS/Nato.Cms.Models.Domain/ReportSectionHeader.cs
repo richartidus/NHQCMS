@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using Nato.Cms.Models.Domain.ViewModels;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -94,6 +95,21 @@ namespace Nato.Cms.Models.Domain
             return reportAgendaItemList;
         }
 
-
+        public ICollection<ReportSectionHeader> CreateReportSectionHeaders(IEnumerable<ReportSectionHeaderViewModel> reportSectionHeadersViewModel)
+        {
+            var reportAgendaItem = new ReportAgendaItem();
+            var reportSectionHeaders = new List<ReportSectionHeader>();
+            foreach (var item in reportSectionHeadersViewModel)
+            {
+                var sectionHeader = new ReportSectionHeader
+                {
+                    Position = item.Position,
+                    Name = item.Name,
+                    ReportAgendaItems = reportAgendaItem.CreateReportAgendaItems(item.ReportAgendaItem)
+                };
+                reportSectionHeaders.Add(sectionHeader);
+            }
+            return reportSectionHeaders;
+        }
     }
 }

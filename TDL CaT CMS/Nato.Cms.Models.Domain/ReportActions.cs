@@ -1,3 +1,5 @@
+using Nato.Cms.Models.Domain.ViewModels;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -6,11 +8,11 @@ namespace Nato.Cms.Models.Domain
     /// Object representation of an Acton for the Report.
     /// A ReportAction belongs to an Agenda Item.
     /// </summary>
-    public class ReportActions : DataStoreEntityBase<ReportActions, int>
+    public class ReportAction : DataStoreEntityBase<ReportAction, int>
     {
-        protected ReportActions() { }
+        protected ReportAction() { }
 
-        public ReportActions(int Id = default(int)) : base(Id) { }
+        public ReportAction(int Id = default(int)) : base(Id) { }
 
         /// <summary>
         /// The order in which the action should appear relative to the other Action items.
@@ -32,5 +34,21 @@ namespace Nato.Cms.Models.Domain
         /// Object link for <see cref="ReportAgendaItemId"/>
         /// </summary>
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
+
+        /// Methods for modifying a Report Reference ///
+
+        internal ICollection<ReportAction> CreateReportActions(IEnumerable<ReportActionsViewModel> reportActionsViewModel)
+        {
+            var reportActions = new List<ReportAction>();
+            foreach (var item in reportActionsViewModel)
+            {
+                var reportAction = new ReportAction
+                {
+                    Order = item.Order,
+                    Description = item.Description
+                };
+            }
+            return reportActions;
+        }
     }
 }

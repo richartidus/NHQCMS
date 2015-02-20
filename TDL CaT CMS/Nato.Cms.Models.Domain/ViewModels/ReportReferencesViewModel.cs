@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain.ViewModels
     /// </summary>
     public class ReportReferencesViewModel
     {
-        public int Position { get; set; }
+        public int Order { get; set; }
 
         /// <summary>
         /// The Id of the document that is being referenced.

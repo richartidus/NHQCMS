@@ -1,3 +1,5 @@
+using Nato.Cms.Models.Domain.ViewModels;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -6,11 +8,11 @@ namespace Nato.Cms.Models.Domain
     /// Object representation of a Reference.
     /// A Reference belongs to an Agenda Item.
     /// </summary>
-    public class ReportReferences : DataStoreEntityBase<ReportReferences, int>
+    public class ReportReference : DataStoreEntityBase<ReportReference, int>
     {
-        protected ReportReferences() { }
+        protected ReportReference() { }
 
-        public ReportReferences (int Id = default(int)) : base(Id) { }
+        public ReportReference (int Id = default(int)) : base(Id) { }
 
         /// <summary>
         /// Order that the item should appear on the view.
@@ -56,5 +58,23 @@ namespace Nato.Cms.Models.Domain
         /// Object Link for <see cref="DocumentTypeId"/>
         /// </summary>
         public virtual DocumentType DocumentType { get; set; }
+
+        /// Methods for modifying a Report Reference ///
+        
+        public ICollection<ReportReference> CreateReportReferences(IEnumerable<ReportReferencesViewModel> reportReferencesViewModel)
+        {
+            var reportReferences = new List<ReportReference>();
+            foreach (var item in reportReferencesViewModel)
+            {
+                var reportReference = new ReportReference
+                {
+                    Order = item.Order,
+                    DocumentId = item.DocumentId,
+                    DocumentTypeId = item.DocumentTypeId
+                };
+                reportReferences.Add(reportReference);
+            }
+            return reportReferences;
+        }
     }
 }

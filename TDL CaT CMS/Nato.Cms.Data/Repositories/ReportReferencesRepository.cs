@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class ReportReferencesRepository : EntityFrameworkRepositoryBase<ReportReferences, int>, IReportReferencesRepository
+    public class ReportReferencesRepository : EntityFrameworkRepositoryBase<ReportReference, int>, IReportReferencesRepository
     {
         /// <summary>
         /// Constructor

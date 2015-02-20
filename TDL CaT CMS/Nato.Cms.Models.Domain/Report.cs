@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
     ///     Section Headers <see cref="ReportSectionHeaders"/>,
     ///     Agenda Items <see cref="ReportAgendaItems"/>,
     ///         Agenda References <see cref="ReportReferneces"/> and
-    ///         Agenda Actions <see cref="ReportActions"/>.
+    ///         Agenda Actions <see cref="ReportAction"/>.
     /// A Report contains Section Headers with all other aspects of a Report
     /// being contained within each of these Section Headers.
     /// IMPORTANT: Use the <see cref="GetSectionHeaderBasedOnMeeting"/> method to access and 
@@ -71,10 +71,13 @@ namespace Nato.Cms.Models.Domain
         /// <returns>A new report object with the View Model data.</returns>
         public Report CreateNewReport(ReportViewModel reportViewModel)
         {
+            var reportSectionHeader = new ReportSectionHeader();
             var report = new Report
             {
                 MeetingId = reportViewModel.MeetingId,
+                ReportSectionHeader = reportSectionHeader.CreateReportSectionHeaders(reportViewModel.ReportSectionHeaders)
             };
+
             return report;
         }
     }

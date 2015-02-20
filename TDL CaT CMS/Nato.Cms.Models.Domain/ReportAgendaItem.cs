@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using Nato.Cms.Models.Domain.ViewModels;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -73,19 +74,19 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// An Agenda Item can have many Report References.
         /// </summary>
-        public virtual ICollection<ReportReferences> ReportReferences { get; set; }
+        public virtual ICollection<ReportReference> ReportReferences { get; set; }
 
         /// <summary>
         /// An Agenda Item can have many Report Actions.
         /// </summary>
-        public virtual ICollection<ReportActions> ReportActions { get; set; }
+        public virtual ICollection<ReportAction> ReportActions { get; set; }
 
         /// <summary>
         /// Get Report References for a given Report Agenda Item.
         /// </summary>
         /// <param name="reportAgendaItem">The Id of the Report Agenda Item that you want to return a Reference for.</param>
         /// <returns>A list of Report References for a given Report Agenda Item.</returns>
-        public IEnumerable<ReportReferences> GetReportReferencesBasedOnReportAgendaItem(int reportAgendaItem)
+        public IEnumerable<ReportReference> GetReportReferencesBasedOnReportAgendaItem(int reportAgendaItem)
         {
             var reportReference = ReportReferences.Where(reportReferences => reportReferences.ReportAgendaItemId == reportAgendaItem);
             if (reportReference.Count() <= uint.MinValue)
@@ -100,7 +101,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="reportAgendaItem">The Id of the Report Agenda Item to get Report Actions for.</param>
         /// <returns>A Report Action for a given Report Agenda Item.</returns>
-        public IEnumerable<ReportActions> GetReportActionsBasedOnReportAgendaItem(int reportAgendaItem)
+        public IEnumerable<ReportAction> GetReportActionsBasedOnReportAgendaItem(int reportAgendaItem)
         {
             var reportAction = ReportActions.Where(reportActions => reportActions.ReportAgendaItemId == reportAgendaItem);
             if (reportAction.Count() <= uint.MinValue)
@@ -108,6 +109,25 @@ namespace Nato.Cms.Models.Domain
                 throw new ArgumentException("No Report Actions were found for Id " + reportAgendaItem);
             }
             return reportAction;
+        }
+
+        public ICollection<ReportAgendaItem> CreateReportAgendaItems(IEnumerable<ReportAgendaItemViewModel> reportAgendaItemsViewModel)
+        {
+            var reportReference = new ReportReference();
+            var reportAction = new ReportAction();
+            var reportAgendaItems = new List<ReportAgendaItem>();
+            foreach (var item in reportAgendaItemsViewModel)
+            {
+                var agendaItem = new ReportAgendaItem
+                {
+                    Name = item.Name,
+                    Position = item.Position,
+                    ReportReferences = reportReference.CreateReportReferences(item.ReportReference),
+                    ReportActions = reportAction.CreateReportActions(item.ReportActions)
+                };
+                reportAgendaItems.Add(agendaItem);
+            }
+            return reportAgendaItems;
         }
     }
 }
