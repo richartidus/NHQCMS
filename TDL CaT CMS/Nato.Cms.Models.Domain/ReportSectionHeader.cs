@@ -19,6 +19,11 @@ namespace Nato.Cms.Models.Domain
         /// <param name="Id">The Id of the entity that we want to update within the database.</param>
         public ReportSectionHeader (int Id = default(int)) : base(Id) { }
 
+        public ReportSectionHeader(IEnumerable<ReportSectionHeaderViewModel> reportSectionHeaderViewModel)
+        {
+            CreateReportSectionHeaders(reportSectionHeaderViewModel);
+        }
+
         /// <summary>
         /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
         /// the item will still appear on the view in the Report (but shown as striked through).
@@ -29,6 +34,7 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="Name"/>
         /// </summary>
         private string m_Name = string.Empty;
+        private IEnumerable<ReportSectionHeaderViewModel> enumerable;
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.

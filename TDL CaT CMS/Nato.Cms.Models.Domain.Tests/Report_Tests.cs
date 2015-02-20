@@ -109,13 +109,12 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void Report_Able_To_Create_New_Report()
         {
-            var report = new Report();
             var reportViewModel = new ReportViewModel
             {
                 MeetingId = 1234
             };
 
-            var actual = report.CreateNewReport(reportViewModel);
+            var actual = new Report(reportViewModel);
 
             Assert.AreEqual(1234, actual.MeetingId);
         }
@@ -127,12 +126,84 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void Report_Create_New_Report_Returns_Type_Report()
         {
-            var report = new Report();
             var reportViewModel = new ReportViewModel();
 
-            var actual = report.CreateNewReport(reportViewModel);
+            var actual = new Report(reportViewModel);
 
             Assert.IsInstanceOfType(actual, typeof(Report));
+        }
+
+        /// <summary>
+        /// Basic test to ensure that the flow of constructing a report via a factory is as expected.
+        /// This creates an entire Report * View Model structure and then passes it into a Report model
+        /// as a means to creating a 
+        /// </summary>
+        [TestMethod]
+        public void Report_Create_Returns_ViewModel_Content()
+        {
+            var reportReferences = new List<ReportReferencesViewModel>
+            {
+                new ReportReferencesViewModel 
+                { 
+                    DocumentId = 5,
+                    DocumentTypeId = 6,
+                    Order = 7
+                }
+            };
+
+            var reportActions = new List<ReportActionsViewModel>
+            {
+                new ReportActionsViewModel 
+                {
+                    Description = "Report Action Description",
+                    Order = 4
+                },
+            };
+
+            var reportAgendaItems = new List<ReportAgendaItemViewModel>
+            {
+                new ReportAgendaItemViewModel 
+                {
+                    Name = "Report Agenda Item View Model",
+                    Position = 3,
+                    ReportActions = reportActions,
+                    ReportReference = reportReferences
+                }
+            };
+
+            var reportSectionHeaders = new List<ReportSectionHeaderViewModel>
+            {
+                new ReportSectionHeaderViewModel 
+                {
+                    Name = "Report Section Header View Model",
+                    Position = 2,
+                    ReportAgendaItem = reportAgendaItems
+                },
+            };
+
+            var reportViewModel = new ReportViewModel
+            {
+                MeetingId = 123,
+                ReportSectionHeaders = reportSectionHeaders
+            };
+
+            var actual = new Report(reportViewModel); // Act.
+
+            var sectionHeader = actual.ReportSectionHeader.First();
+            var agendaItem = sectionHeader.ReportAgendaItems.First();
+            var action = agendaItem.ReportActions.First();
+            var reference = agendaItem.ReportReferences.First();
+
+            Assert.AreEqual(123, actual.MeetingId);
+            Assert.AreEqual("Report Section Header View Model", sectionHeader.Name);
+            Assert.AreEqual(2, sectionHeader.Position);
+            Assert.AreEqual("Report Agenda Item View Model", agendaItem.Name);
+            Assert.AreEqual(3, agendaItem.Position);
+            Assert.AreEqual("Report Action Description", action.Description);
+            Assert.AreEqual(4, action.Position);
+            Assert.AreEqual(5, reference.DocumentId);
+            Assert.AreEqual(6, reference.DocumentTypeId);
+            Assert.AreEqual(7, reference.Order);
         }
     }
 }

@@ -60,7 +60,7 @@ namespace Nato.Cms.Models.Domain
         public virtual DocumentType DocumentType { get; set; }
 
         /// Methods for modifying a Report Reference ///
-        
+
         public ICollection<ReportReference> CreateReportReferences(IEnumerable<ReportReferencesViewModel> reportReferencesViewModel)
         {
             var reportReferences = new List<ReportReference>();

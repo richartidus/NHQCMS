@@ -29,6 +29,14 @@ namespace Nato.Cms.Models.Domain
         public Report(int Id = default(int)) : base(Id) { }
 
         /// <summary>
+        /// When supplied a reportViewModel, creates a Report 
+        /// </summary>
+        public Report(ReportViewModel reportViewModel)
+        {
+            CreateReport(reportViewModel);
+        }
+
+        /// <summary>
         /// The FK relating to a Meeting.
         /// </summary>
         [ForeignKey("Meeting")]
@@ -69,16 +77,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="reportViewModel">Contains all the information for the report.</param>
         /// <returns>A new report object with the View Model data.</returns>
-        public Report CreateNewReport(ReportViewModel reportViewModel)
+        private void CreateReport(ReportViewModel reportViewModel)
         {
             var reportSectionHeader = new ReportSectionHeader();
-            var report = new Report
-            {
-                MeetingId = reportViewModel.MeetingId,
-                ReportSectionHeader = reportSectionHeader.CreateReportSectionHeaders(reportViewModel.ReportSectionHeaders)
-            };
-
-            return report;
+            MeetingId = reportViewModel.MeetingId;
+            ReportSectionHeader = reportSectionHeader.CreateReportSectionHeaders(reportViewModel.ReportSectionHeaders);
         }
     }
 }

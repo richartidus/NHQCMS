@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The order in which the action should appear relative to the other Action items.
         /// </summary>
-        public int Order { get; set; }
+        public int Position { get; set; }
 
         /// <summary>
         /// Long description of the action as shown on the view.
@@ -37,16 +37,17 @@ namespace Nato.Cms.Models.Domain
 
         /// Methods for modifying a Report Reference ///
 
-        internal ICollection<ReportAction> CreateReportActions(IEnumerable<ReportActionsViewModel> reportActionsViewModel)
+        public ICollection<ReportAction> CreateReportActions(IEnumerable<ReportActionsViewModel> reportActionsViewModel)
         {
             var reportActions = new List<ReportAction>();
             foreach (var item in reportActionsViewModel)
             {
                 var reportAction = new ReportAction
                 {
-                    Order = item.Order,
+                    Position = item.Order,
                     Description = item.Description
                 };
+                reportActions.Add(reportAction);
             }
             return reportActions;
         }

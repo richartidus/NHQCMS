@@ -111,6 +111,11 @@ namespace Nato.Cms.Models.Domain
             return reportAction;
         }
 
+        /// <summary>
+        /// Creates an entire 
+        /// </summary>
+        /// <param name="reportAgendaItemsViewModel"></param>
+        /// <returns></returns>
         public ICollection<ReportAgendaItem> CreateReportAgendaItems(IEnumerable<ReportAgendaItemViewModel> reportAgendaItemsViewModel)
         {
             var reportReference = new ReportReference();
