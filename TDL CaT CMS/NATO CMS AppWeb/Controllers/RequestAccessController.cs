@@ -90,10 +90,6 @@ namespace Nato.Cms.App.Web.Controllers
                             m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
                         workflow.StoreRequest();
 
-                        //var requestAccountViewModel = GetAccountViewModel(model);
-
-                        //var isSupportStaffRequest = model.OrganisationId == (int)CmsUser.NatoOrganisations.NHQC3S;
-                        //var pendingAccount = AccountHelper.CreateAndStorePendingAccount(requestAccountViewModel, requestingUser, m_repositoryFacade, isSupportStaffRequest);
                         //AccountHelper.NotifyApprovalUsers(pendingAccount, m_membershipService, m_profileService, m_repositoryFacade, isSupportStaffRequest);
 
                         transaction.Commit();

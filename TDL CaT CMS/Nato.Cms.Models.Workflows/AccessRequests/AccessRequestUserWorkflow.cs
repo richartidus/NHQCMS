@@ -1,6 +1,4 @@
-using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
@@ -67,6 +65,10 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
             m_accountRepository.Save(account);
         }
 
+        /// <summary>
+        /// Creates a Account object for a standard user using data in the work flows access request.
+        /// </summary>
+        /// <returns>Account with User role created from access request data.</returns>
         private Account GetAccountFromRequest(User requestingUser)
         {
             var account = new Account
@@ -80,6 +82,12 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
             return account;
         }
 
+        /// <summary>
+        /// Gets the pending status to use for the passed group and nation ID.
+        /// </summary>
+        /// <param name="groupId">ID of the group the account is for.</param>
+        /// <param name="nationId">ID of the nationality of the user the account is for.</param>
+        /// <returns>AwaitingHoDApproval if a HoD can approve the pending account, AwaitingMananger approval otherwise.</returns>
         private Account.AccountStatus GetPendingStatus(int groupId, int nationId)
         {
             var status = Account.AccountStatus.AwaitingHoDApproval;
@@ -93,11 +101,11 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Checks a group to see if it has any 
+        /// Checks a group to see if it has any HoDs for the passed nation.
         /// </summary>
-        /// <param name="groupId"></param>
-        /// <param name="nationality"></param>
-        /// <returns></returns>
+        /// <param name="groupId">The group to check for HoDs.</param>
+        /// <param name="nationId">The nationality of HoDs to look for.</param>
+        /// <returns>True if a HoD for the group/nationality passed can approve an account, false otherwise.</returns>
         private bool CheckHodAvailability(int groupId, int nationId)
         {
             var containsActiveHod = m_accountRepository
@@ -182,7 +190,7 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// <returns>String representation of the organisation in the request.</returns>
         private string GetOrganisation()
         {
-            var organisation = string.Empty;
+            string organisation;
 
             switch (m_request.OrganisationId)
             {
