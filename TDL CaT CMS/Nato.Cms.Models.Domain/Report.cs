@@ -33,7 +33,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public Report(ReportViewModel reportViewModel)
         {
-            CreateReport(reportViewModel);
+            BuildReport(reportViewModel);
         }
 
         /// <summary>
@@ -77,7 +77,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="reportViewModel">Contains all the information for the report.</param>
         /// <returns>A new report object with the View Model data.</returns>
-        private void CreateReport(ReportViewModel reportViewModel)
+        private void BuildReport(ReportViewModel reportViewModel)
         {
             var reportSectionHeader = new ReportSectionHeader();
             MeetingId = reportViewModel.MeetingId;
