@@ -24,17 +24,18 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
         /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
         /// <param name="userRepository">Repository for working with users.</param>
+        /// <param name="accountRepository">Repository for working with accounts.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflow(IAccessRequest accessRequest,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository)
+            IUserRepository userRepository, IAccountRepository accountRepository)
         {
             var workflow = default(IAccessRequestWorkflow);
 
             switch (accessRequest.UserType)
             {
                 case Account.Roles.User:
-                    workflow = new AccessRequestUserWorkflow(accessRequest, rankTitleRepository, participatingEntityRepository, userRepository);
+                    workflow = new AccessRequestUserWorkflow(accessRequest, rankTitleRepository, participatingEntityRepository, userRepository, accountRepository);
                     break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");

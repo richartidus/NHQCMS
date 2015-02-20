@@ -86,10 +86,9 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         var workflow = AccessRequestFactory.GetWorkflow(model,
-                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository, m_repositoryFacade.UserRepository);
+                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
+                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
                         workflow.StoreRequest();
-
-                        //var requestingUser = CreateAndStoreUser(model);
 
                         //var requestAccountViewModel = GetAccountViewModel(model);
 

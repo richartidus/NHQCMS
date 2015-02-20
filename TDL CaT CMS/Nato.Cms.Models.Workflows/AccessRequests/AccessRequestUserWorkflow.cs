@@ -1,3 +1,6 @@
+using System;
+using System.Linq;
+using System.Runtime.InteropServices;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
@@ -29,20 +32,27 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         private readonly IUserRepository m_userRepository;
 
         /// <summary>
+        /// Repository to access account data.
+        /// </summary>
+        private readonly IAccountRepository m_accountRepository;
+
+        /// <summary>
         /// Creates a new work flow to handle access requests for standard users.
         /// </summary>
         /// <param name="request">The access request to work from.</param>
         /// <param name="rankTitleRepository">Repository to access rank/title data.</param>
         /// <param name="participatingEntityRepository">Repository to access participating entity data.</param>
         /// <param name="userRepository">Repository to access user data.</param>
+        /// <param name="accountRepository">Repository to access account data.</param>
         public AccessRequestUserWorkflow(IAccessRequest request,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository)
+            IUserRepository userRepository, IAccountRepository accountRepository)
         {
             m_request = request;
             m_rankTitleRepository = rankTitleRepository;
             m_participatingEntityRepository = participatingEntityRepository;
             m_userRepository = userRepository;
+            m_accountRepository = accountRepository;
         }
         
         /// <summary>
@@ -52,6 +62,53 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         {
             var requestingUser = GetUserFromRequest();
             m_userRepository.Save(requestingUser);
+
+            var account = GetAccountFromRequest(requestingUser);
+            m_accountRepository.Save(account);
+        }
+
+        private Account GetAccountFromRequest(User requestingUser)
+        {
+            var account = new Account
+            {
+                User = requestingUser,
+                GroupId = (int)m_request.GroupId,
+                Role = Account.Roles.User,
+                Status = GetPendingStatus((int)m_request.GroupId, requestingUser.Nationality.Id)
+            };
+
+            return account;
+        }
+
+        private Account.AccountStatus GetPendingStatus(int groupId, int nationId)
+        {
+            var status = Account.AccountStatus.AwaitingHoDApproval;
+
+            if (!CheckHodAvailability(groupId, nationId))
+            {
+                status = Account.AccountStatus.AwaitingManagerApproval;
+            }
+
+            return status;
+        }
+
+        /// <summary>
+        /// Checks a group to see if it has any 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <param name="nationality"></param>
+        /// <returns></returns>
+        private bool CheckHodAvailability(int groupId, int nationId)
+        {
+            var containsActiveHod = m_accountRepository
+                .Get(account =>
+                    account.GroupId == groupId
+                    && account.Role == Account.Roles.HeadOfDelegation
+                    && account.User.Nationality.Id == nationId
+                    && account.Status == Account.AccountStatus.Activated)
+                .Any();
+
+            return containsActiveHod;
         }
 
         /// <summary>
