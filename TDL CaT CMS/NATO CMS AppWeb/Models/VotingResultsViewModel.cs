@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models
 
         public int GroupId { get; set; }
 
-        [DisplayName("Selected Voting Dates")]
+        [DisplayName("Select Voting Period")]
         public List<VotingPeriodViewModel> Periods { get; set; }
 
         public List<VoteResultsViewModel> Results { get; set; }
