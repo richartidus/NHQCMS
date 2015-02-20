@@ -62,6 +62,13 @@
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
+    <Compile Include="NTDLIP\CategoryTests.cs" />
+    <Compile Include="NTDLIP\DataLinkTests.cs" />
+    <Compile Include="NTDLIP\PlatformDataLinkPriorityTests.cs" />
+    <Compile Include="NTDLIP\PlatformRoleTests.cs" />
+    <Compile Include="NTDLIP\PlatformTests.cs" />
+    <Compile Include="NTDLIP\PriorityTests.cs" />
+    <Compile Include="NTDLIP\ServiceTests.cs" />
     <Compile Include="SupportStaff_Tests.cs" />
     <Compile Include="Nation_Tests.cs" />
     <Compile Include="Account_Tests.cs" />

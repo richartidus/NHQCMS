@@ -118,6 +118,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
 
             nationRepo.Setup(n => n.Get<Nation>(nation.Id)).Returns(nation);
 
+            nationRepo.Setup(n => n.Get<Nation>(false)).Returns(new List<Nation> {nation});
+
             return nationRepo;
         }
 
