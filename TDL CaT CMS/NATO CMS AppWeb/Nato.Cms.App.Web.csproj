@@ -178,15 +178,19 @@
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\AgendaActionViewModel.cs" />
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
+    <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
+    <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
     <Compile Include="Models\SupportStaffViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\AgendaReferencesRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\CategoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\DataLinkRepositoryDependancyResolver.cs" />
@@ -637,6 +641,8 @@
     <Content Include="Views\SupportStaff\Index.cshtml" />
     <Content Include="Views\SupportStaff\New.cshtml" />
     <Content Include="Views\SupportStaff\Update.cshtml" />
+    <Content Include="Views\Agenda\_Reference.cshtml" />
+    <Content Include="Views\Agenda\_ActionItems.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

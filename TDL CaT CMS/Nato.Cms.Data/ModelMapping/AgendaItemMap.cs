@@ -16,9 +16,6 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(agenda => agenda.Position)
                 .IsRequired();
-
-            Property(agenda => agenda.Use_Next_Agenda)
-                .IsRequired();
         }
     }
 }

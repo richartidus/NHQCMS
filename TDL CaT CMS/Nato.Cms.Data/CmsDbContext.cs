@@ -74,6 +74,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new ServiceMap());
             modelBuilder.Configurations.Add(new PriorityMap());
             modelBuilder.Configurations.Add(new PlatformRoleMap());
+            modelBuilder.Configurations.Add(new AgendaReferenceMap());
         }
 
         /// <summary>
