@@ -5,6 +5,7 @@ using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.NTDLIP.Models;
+using Nato.Cms.Data;
 using Nato.Cms.Data.NTDLIP;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
@@ -69,9 +70,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             MainViewModel mainModel = CreateMainViewModel(model);
 
 
-            var platforms = _facade.PlatformRepository.Get();
+            var platforms = PlatformsMatchingSearchCriteria(model);
 
-            mainModel.TableModels = FilterPlatforms(platforms.ToList(), model).Select(p =>
+            mainModel.TableModels = platforms.Select(p =>
                 new PlatformDisplayTableViewModel
                 {
                     Nation = p.Nation != null ? p.Nation.Name : "",
@@ -117,66 +118,87 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platforms"></param>
         /// <param name="model"></param>
         /// <returns></returns>
-        private IEnumerable<Platform> FilterPlatforms(List<Platform> platforms,SearchBarViewModel model)
+        private IEnumerable<Platform> PlatformsMatchingSearchCriteria(SearchBarViewModel model)
         {
-            List<Platform> tempPlatforms;
-            List<PlatformDataLinkPriority> platformDataLinkPriorities = _facade.PlatformDataLinkPriorityRepository.Get().ToList();
+            var searchCriteria = BuildSearchCriteria(model);
 
+            IEnumerable<Platform> platforms = default (IEnumerable<Platform>);
+
+            if (searchCriteria==default(Specification<Platform>))
+            {
+                platforms = _facade.PlatformRepository.Get();
+            }
+            else
+            {
+               platforms =  _facade.PlatformRepository.Get(searchCriteria.Predicate);
+            }
+            return platforms;
+        }
+
+        private Specification<Platform> BuildSearchCriteria(SearchBarViewModel model)
+        {
+            var searchCriteriaBuilder = new SpecificationBuilder<Platform>();
             if (model.NationId != null)
             {
-                tempPlatforms = platforms.Where(p => p.NationId.Equals(model.NationId)).ToList();
-                platforms = tempPlatforms;
+                searchCriteriaBuilder.AddAnd(p=>p.Nation.Id == model.NationId);
             }
             if (model.SearchText != null)
             {
+                //TODO resolve this mess
+                /*
                 tempPlatforms = new List<Platform>();
 
                 List<Platform> platformsWithRoles = platforms.Where(p => p.PlatformRoleId != null).ToList();
                 tempPlatforms.AddRange(platformsWithRoles.Where(p => p.Role.Name.Contains(model.SearchText)));
 
-                tempPlatforms.AddRange(platforms.Where(p=>p.Name.Contains(model.SearchText)));
+                tempPlatforms.AddRange(platforms.Where(p => p.Name.Contains(model.SearchText)));
 
                 List<Platform> platformsWithVersions = platforms.Where(p => p.Version != null).ToList();
-                tempPlatforms.AddRange(platformsWithVersions.Where(p=>p.Version.Contains(model.SearchText)));
-                tempPlatforms.AddRange(platformsWithVersions.Where(p=>p.Comment.Contains(model.SearchText)));
+                tempPlatforms.AddRange(platformsWithVersions.Where(p => p.Version.Contains(model.SearchText)));
+                tempPlatforms.AddRange(platformsWithVersions.Where(p => p.Comment.Contains(model.SearchText)));
 
-                platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
+                platforms = AjaxMinExtensions.DistinctBy<Platform, int>(tempPlatforms, p => p.Id).ToList();
+                 */ 
             }
             if (model.DataLinkServiceFrom != null)
             {
-                tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
-                        .Where(p => p.StartDate <= DateTime.Parse(string.Format("01/01/{0}", model.DataLinkServiceFrom))).Select(p => p.Platform).ToList();
-
-                platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
+                //TODO Add once implementation details are stored correctly
+                /*
+                var dataLinkServiceFrom = new DateTime(model.DataLinkServiceFrom.Value, 1, 1);
+                searchCriteriaBuilder.AddAnd(p=>p.StartDate>=dataLinkServiceFrom);
+                 */ 
             }
             if (model.DataLinkServiceTo != null)
             {
-                tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
-                        .Where(p => p.EndDate >= DateTime.Parse(string.Format("01/01/{0}", model.DataLinkServiceTo))).Select(p => p.Platform).ToList();
-
-                platforms = tempPlatforms.DistinctBy(p => p.Id).ToList();
+                //TODO Add once implementation details are stored correctly
+                /*
+                var dataLinkServiceTo = new DateTime(model.DataLinkServiceTo.Value, 1, 1);
+                searchCriteriaBuilder.AddAnd(p=>p.EndDate<=dataLinkServiceTo);                
+                 */ 
             }
             if (model.SourceReleaseFrom != null)
             {
-                tempPlatforms = platforms.Where(p => p.SourceReleaseDate >= model.SourceReleaseFrom).ToList();
-
-                platforms = tempPlatforms;
+                searchCriteriaBuilder.AddAnd(p=>p.SourceReleaseDate>= model.SourceReleaseFrom);
             }
             if (model.SourceReleaseTo != null)
             {
-                tempPlatforms = platforms.Where(p => p.SourceReleaseDate <= model.SourceReleaseTo).ToList();
-
-                platforms = tempPlatforms;
+                searchCriteriaBuilder.AddAnd(p => p.SourceReleaseDate <= model.SourceReleaseTo);            
             }
             if (model.DataLinkId != null)
             {
+                var dataLinkPrioritiesForPlatform =
+                    _facade.PlatformDataLinkPriorityRepository.Get(priority => priority.DataLink.Id == model.DataLinkId);
+                //TODO And this mess!
+                /*
+                searchCriteriaBuilder.AddAnd(p=>p.);
                 tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
-                        .Where(p => p.DataLinkId.Equals(model.DataLinkId)).Select(p => p.Platform).ToList();
+                    .Where(p => p.DataLinkId.Equals(model.DataLinkId)).Select(p => p.Platform).ToList();
 
-                platforms = tempPlatforms.DistinctBy(p=>p.Id).ToList();
+                platforms = AjaxMinExtensions.DistinctBy<Platform, int>(tempPlatforms, p => p.Id).ToList();
+                 * */
             }
 
-            return platforms;
+            return searchCriteriaBuilder.ToSpecification();
         }
 
         /// <summary>

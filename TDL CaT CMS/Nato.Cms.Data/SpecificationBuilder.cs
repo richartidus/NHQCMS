@@ -17,7 +17,7 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Specification being constructed
         /// </summary>
-        private Specification<T> specification = default(Specification<T>) ; 
+        private Specification<T> specification = default(Specification<T>) ;
 
         /// <summary>
         /// Constructor
@@ -61,10 +61,6 @@ namespace Nato.Cms.Data
         /// <exception cref="NoSpecificationConstraintsProvidedException">Thrown if no expressions have been provided</exception>
         public Specification<T> ToSpecification()
         {
-            if (specification == default(Specification<T>))
-            {
-                throw new NoSpecificationConstraintsProvidedException();
-            }
             return specification;            
         }
 
