@@ -70,13 +70,11 @@ namespace Nato.Cms.Models.Domain
         /// <returns>A new report object with the View Model data.</returns>
         public Report CreateNewReport(ReportViewModel reportViewModel)
         {
-            // IMPLEMENT SOME WAY TO RETURN AN ENTIRE MEETING AGENDA AS A REPORT.
-            // NEED THE CREATE ON ALL THE OTHER MEMBERS OF A REPORT
-            // FOREACH, POSSIBLY IN OTHER METHODS.... HMMM TOMORROWS TASK!
-            return new Report
+            var report = new Report
             {
                 MeetingId = reportViewModel.MeetingId,
             };
+            
         }
     }
 }

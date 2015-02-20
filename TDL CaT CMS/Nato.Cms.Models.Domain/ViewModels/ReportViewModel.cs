@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 namespace Nato.Cms.Models.Domain
 {
@@ -12,5 +13,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         [Required]
         public int MeetingId { get; set; }
+
+        /// <summary>
+        /// The Report Section Headers all belong to a meeting. Thus, all the Section Headers
+        /// for a particular Agenda Meeting will end up in here.
+        /// </summary>
+        public IEnumerable<ReportSectionHeader> ReportSectionHeaders { get; set; }
     }
 }
