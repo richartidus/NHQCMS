@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
@@ -40,11 +41,11 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
 
             var nations = model.SearchModel.Nations;
 
-            Assert.AreEqual(1,nations.Count);
+            Assert.AreEqual(1,nations.Count());
 
             var datalinks = model.SearchModel.DataLinks;
 
-            Assert.AreEqual(1,datalinks.Count);
+            Assert.AreEqual(1,datalinks.Count());
         }
 
         [TestMethod]
@@ -260,7 +261,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             {
                 DataLinkId = null,
                 NationId = null,
-                SearchText = "N/A",
+                SearchText = null,
                 SourceReleaseFrom = null,
                 DataLinkServiceFrom = null,
                 SourceReleaseTo = null,
@@ -276,7 +277,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             var model = results.Model as MainViewModel;
             Assert.IsNotNull(model);
 
-            Assert.AreEqual(4, model.TableModels.Count);
+            Assert.AreEqual(6, model.TableModels.Count);
         }
     }
 }
