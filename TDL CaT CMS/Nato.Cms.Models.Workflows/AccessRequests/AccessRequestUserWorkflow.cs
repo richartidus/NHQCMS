@@ -136,7 +136,7 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
                     organisation = GetParticipatingEntityName<SupportStaff>((int)m_request.AssociatedBodyId);
                     break;
                 default: //Non NHQC3S NATO organisation
-                    organisation = GetParticipatingEntityName<NatoBody>((int)m_request.AssociatedBodyId);
+                    organisation = GetParticipatingEntityName<NatoBody>((int)m_request.OrganisationId);
                     break;
             }
 
