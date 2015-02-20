@@ -62,6 +62,7 @@
     <Compile Include="AccountRejection.cs" />
     <Compile Include="AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
+    <Compile Include="AgendaReferences.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CommentSheet.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
