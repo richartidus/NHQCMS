@@ -1,14 +1,14 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Workflows.RequestAccess;
+using Nato.Cms.Models.Workflows.AccessRequests;
 
-namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
+namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
 {
     /// <summary>
-    /// Tests for the RequestAccessValidator.
+    /// Tests for the AccessRequestValidator.
     /// </summary>
     [TestClass]
-    public class RequestAccessValidator_Tests
+    public class AccessRequestValidator_Tests
     {
         /// <summary>
         /// Ensures no errors are set if a valid view model is passed.
@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         public void ValidViewModel_Test()
         {
             var validModel = AccessRequestTestShared.GetValidAccessRequest();
-            var validator = new RequestAccessValidator(validModel);
+            var validator = new AccessRequestValidator(validModel);
 
             var validationResult = validator.Validate();
 
@@ -36,13 +36,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             invalidModel.AddressLine1 = null;
             invalidModel.AddressLine2 = string.Empty;
             invalidModel.AddressLine3 = "    ";
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var validationResult = validator.Validate();
 
             Assert.IsFalse(validationResult.IsValid);
             Assert.AreEqual(1, validationResult.GlobalErrors.Count);
-            Assert.IsTrue(validationResult.GlobalErrors.Contains(RequestAccessValidator.ERROR_ADDRESS_LINE_REQUIRED));
+            Assert.IsTrue(validationResult.GlobalErrors.Contains(AccessRequestValidator.ERROR_ADDRESS_LINE_REQUIRED));
         }
 
         /// <summary>
@@ -53,13 +53,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         {
             var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = (User.Statuses)9999;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_STATUS_INVALID));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_STATUS_INVALID));
         }
 
         /// <summary>
@@ -71,13 +71,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.Military;
             invalidModel.RankId = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_RANK_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_RANK_REQUIRED));
         }
 
         /// <summary>
@@ -89,13 +89,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.Industry;
             invalidModel.TitleId = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_TITLE_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_TITLE_REQUIRED));
         }
 
         /// <summary>
@@ -108,13 +108,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_SUBSTATUS_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_SUBSTATUS_REQUIRED));
         }
 
         /// <summary>
@@ -126,13 +126,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Status = User.Statuses.Government;
             invalidModel.SubStatus = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_SUBSTATUS_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_SUBSTATUS_REQUIRED));
         }
 
         /// <summary>
@@ -146,13 +146,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
             invalidModel.TitleId = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_TITLE_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_TITLE_REQUIRED));
         }
 
         /// <summary>
@@ -166,13 +166,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = User.SubStatuses.Military;
             invalidModel.RankId = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_RANK_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_RANK_REQUIRED));
         }
 
         /// <summary>
@@ -185,13 +185,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = (User.SubStatuses)3;
             invalidModel.OrganisationId = 1;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_SUBSTATUS_INVALID));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_SUBSTATUS_INVALID));
         }
 
         /// <summary>
@@ -202,13 +202,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         {
             var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.Organisation = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_ORGANISATION_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_ORGANISATION_REQUIRED));
         }
 
         /// <summary>
@@ -220,14 +220,14 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             var invalidModel = AccessRequestTestShared.GetValidAccessRequest();
             invalidModel.GroupId = null;
             invalidModel.UserType = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(2, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_GROUP_REQUIRED));
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_USERTYPE_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_GROUP_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_USERTYPE_REQUIRED));
         }
 
         /// <summary>
@@ -240,13 +240,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
             invalidModel.OrganisationId = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_NATOORGANISATION_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_NATOORGANISATION_REQUIRED));
         }
 
         /// <summary>
@@ -260,13 +260,13 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             invalidModel.SubStatus = User.SubStatuses.Civilian;
             invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_SUPPORTSTAFF_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_SUPPORTSTAFF_REQUIRED));
         }
 
         /// <summary>
@@ -281,14 +281,14 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
             invalidModel.OrganisationId = 1;
             invalidModel.GroupId = null;
             invalidModel.UserType = null;
-            var validator = new RequestAccessValidator(invalidModel);
+            var validator = new AccessRequestValidator(invalidModel);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(2, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_GROUP_REQUIRED));
-            Assert.IsTrue(result.InvalidFields.ContainsValue(RequestAccessValidator.ERROR_USERTYPE_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_GROUP_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_USERTYPE_REQUIRED));
         }
     }
 }

@@ -1,13 +1,13 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Workflows.RequestAccess;
+using Nato.Cms.Models.Workflows.AccessRequests;
 
-namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
+namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
 {
     /// <summary>
-    /// Tests for the RequestAccessValidationResult class.
+    /// Tests for the AccessRequestValidationResult class.
     /// </summary>
     [TestClass]
-    public class RequestAccessValidationResult_Tests
+    public class AccessRequestValidationResult_Tests
     {
         /// <summary>
         /// Ensures a new validation result returns a result which is valid.
@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void NewValidationResult_Test()
         {
-            var result = new RequestAccessValidationResult();
+            var result = new AccessRequestValidationResult();
 
             Assert.IsTrue(result.IsValid);
         }
@@ -27,7 +27,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         public void AddGlobalError_Test()
         {
             const string TEST_FIELD_ERROR = "Test Error";
-            var result = new RequestAccessValidationResult();
+            var result = new AccessRequestValidationResult();
 
             result.AddGlobalError(TEST_FIELD_ERROR);
 
@@ -41,7 +41,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void GlobalErrorMakesResultInvalid_Test()
         {
-            var result = new RequestAccessValidationResult();
+            var result = new AccessRequestValidationResult();
 
             result.AddGlobalError("Test Error");
 
@@ -56,7 +56,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         {
             const string TEST_FIELD_KEY = "TestKey";
             const string TEST_FIELD_ERROR = "Test Error";
-            var result = new RequestAccessValidationResult();
+            var result = new AccessRequestValidationResult();
 
             result.AddFieldError(TEST_FIELD_KEY, TEST_FIELD_ERROR);
 
@@ -70,7 +70,7 @@ namespace Nato.Cms.Models.Workflows.Tests.RequestAccess
         [TestMethod]
         public void FieldErrorMakesResultInvalid_Test()
         {
-            var result = new RequestAccessValidationResult();
+            var result = new AccessRequestValidationResult();
 
             result.AddFieldError("TestKey", "Test Error");
 

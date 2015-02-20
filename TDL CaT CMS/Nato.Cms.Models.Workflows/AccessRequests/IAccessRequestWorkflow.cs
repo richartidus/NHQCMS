@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Workflows.RequestAccess
+namespace Nato.Cms.Models.Workflows.AccessRequests
 {
     /// <summary>
     /// Interfaces for access request work flows.

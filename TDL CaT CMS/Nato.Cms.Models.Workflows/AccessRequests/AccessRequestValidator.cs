@@ -2,12 +2,12 @@ using System;
 using System.Linq.Expressions;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Workflows.RequestAccess
+namespace Nato.Cms.Models.Workflows.AccessRequests
 {
     /// <summary>
     /// Class for validating additional data requirements that cannot be validated via MVCs ModelState and attributes.
     /// </summary>
-    public class RequestAccessValidator
+    public class AccessRequestValidator
     {
         /// <summary>
         /// Error shown when all address line fields are left blank.
@@ -72,23 +72,23 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// <summary>
         /// The result of the validation.
         /// </summary>
-        private readonly RequestAccessValidationResult m_result;
+        private readonly AccessRequestValidationResult m_result;
 
         /// <summary>
         /// Creates a new validator for Request Access view models.
         /// </summary>
         /// <param name="viewModel">The access request to be validated.</param>
-        public RequestAccessValidator(IAccessRequest viewModel)
+        public AccessRequestValidator(IAccessRequest viewModel)
         {
             m_accessRequest = viewModel;
-            m_result = new RequestAccessValidationResult();
+            m_result = new AccessRequestValidationResult();
         }
 
         /// <summary>
         /// Runs the validation logic and returns the result.
         /// </summary>
         /// <returns>Results of the validation.</returns>
-        public RequestAccessValidationResult Validate()
+        public AccessRequestValidationResult Validate()
         {
             ValidateAddressLineFields();
             ValidateStatusFields();

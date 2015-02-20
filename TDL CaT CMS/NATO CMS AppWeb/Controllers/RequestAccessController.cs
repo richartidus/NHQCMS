@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.Models.Workflows.RequestAccess;
+using Nato.Cms.Models.Workflows.AccessRequests;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var view = default(ActionResult);
 
-            var validationResult = new RequestAccessValidator(model).Validate();
+            var validationResult = new AccessRequestValidator(model).Validate();
 
             if (!ModelState.IsValid || !validationResult.IsValid)
             {
@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var workflow = RequestAccessFactory.GetWorkflow(model,
+                        var workflow = AccessRequestFactory.GetWorkflow(model,
                             m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository, m_repositoryFacade.UserRepository);
                         workflow.StoreRequest();
 
@@ -112,10 +112,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Adds errors within a RequestAccessValidationResult to the controllers ModelState.
+        /// Adds errors within a AccessRequestValidationResult to the controllers ModelState.
         /// </summary>
         /// <param name="result">The validation result containing errors to add to the ModelState.</param>
-        private void AddValidationResultErrorsToModelState(RequestAccessValidationResult result)
+        private void AddValidationResultErrorsToModelState(AccessRequestValidationResult result)
         {
             foreach (var error in result.GlobalErrors)
             {

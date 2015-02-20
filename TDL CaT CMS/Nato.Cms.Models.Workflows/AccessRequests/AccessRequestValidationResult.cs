@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 
-namespace Nato.Cms.Models.Workflows.RequestAccess
+namespace Nato.Cms.Models.Workflows.AccessRequests
 {
     /// <summary>
     /// Represents the results of a Request Access validation.
     /// </summary>
-    public class RequestAccessValidationResult
+    public class AccessRequestValidationResult
     {
         /// <summary>
         /// Member variable for <see cref="IsValid"/>.
@@ -40,7 +40,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
         /// <summary>
         /// Creates a new request validation result. Object is created assuming the result was valid.
         /// </summary>
-        public RequestAccessValidationResult()
+        public AccessRequestValidationResult()
         {
             m_isValid = true;
             m_globalErrors = new List<string>();

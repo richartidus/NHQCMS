@@ -1,6 +1,6 @@
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Workflows.RequestAccess
+namespace Nato.Cms.Models.Workflows.AccessRequests
 {
     /// <summary>
     /// Interface for classes that handle access request data.

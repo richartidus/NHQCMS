@@ -2,7 +2,7 @@ using System;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Workflows.RequestAccess
+namespace Nato.Cms.Models.Workflows.AccessRequests
 {
     /// <summary>
     /// Exception thrown when no user type is specified in an access request.
@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Workflows.RequestAccess
     /// <summary>
     /// Factory for getting the appropriate work flows for passed access requests.
     /// </summary>
-    public static class RequestAccessFactory
+    public static class AccessRequestFactory
     {
         /// <summary>
         /// Returns an appropriate work flow for the passed access request model.
