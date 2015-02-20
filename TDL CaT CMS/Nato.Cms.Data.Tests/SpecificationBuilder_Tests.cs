@@ -22,26 +22,6 @@ namespace Nato.Cms.Data.Tests
         }
 
         /// <summary>
-        /// Ensure that if a user calls the builders parameterless constructor and then the to specification method the builder throws an error
-        /// </summary>
-        [TestMethod]
-        public void
-            SpecificationBuilderConstructor_ToSpecificationCalledAfterParamterlessConstructorUsedThrowsError_Test()
-        {
-            var specificationBuilder = new SpecificationBuilder<int>();
-
-            try
-            {
-                specificationBuilder.ToSpecification();
-                Assert.Fail();
-            }
-            catch (NoSpecificationConstraintsProvidedException)
-            { 
-                //Pass
-            }
-        }
-
-        /// <summary>
         /// Simple test to ensure And functionality for Specification works
         /// </summary>
         [TestMethod]
