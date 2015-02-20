@@ -328,6 +328,7 @@
     <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.cs" />
     <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.Designer.cs">
       <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
+      </Compile>
     <Compile Include="Migrations\201502031027463_AddAgendaReference.cs" />
     <Compile Include="Migrations\201502031027463_AddAgendaReference.Designer.cs">
       <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
@@ -807,6 +808,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502181630092_NtdlipDataModelCreation.resx">
       <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502031027463_AddAgendaReference.resx">
       <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
     </EmbeddedResource>
