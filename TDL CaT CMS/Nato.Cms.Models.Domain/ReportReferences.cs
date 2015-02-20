@@ -36,8 +36,8 @@ namespace Nato.Cms.Models.Domain
         public int DocumentId { get; set; }
 
         /// <summary>
-        /// The Document Type (working paper etc) foreign key is stored as usually a reference to <see cref="Document"/>
-        /// would stores this. <see cref="DocumentType"/> does not store this reference.
+        /// The DocumentType (working paper etc) is being stored because access to the type is needed,
+        /// but this cannot be access through <see cref="Document"/>.
         /// </summary>
         [ForeignKey("DocumentType")]
         public int DocumentTypeId { get; set; }

@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -74,7 +75,7 @@ namespace Nato.Cms.Models.Domain
             {
                 MeetingId = reportViewModel.MeetingId,
             };
-            
+            return report;
         }
     }
 }

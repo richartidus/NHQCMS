@@ -61,11 +61,6 @@ namespace Nato.Cms.Models.Domain
         public int Position { get; set; }
 
         /// <summary>
-        /// If true, then the item is to be used in the next Agenda.
-        /// </summary>
-        public bool Use_Next_Agenda { get; set; }
-
-        /// <summary>
         /// The PK of the Report.
         /// </summary>
         [ForeignKey("Report")]

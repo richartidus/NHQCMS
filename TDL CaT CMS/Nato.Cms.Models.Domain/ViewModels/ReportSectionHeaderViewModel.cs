@@ -1,0 +1,28 @@
+using System.Collections.Generic;
+namespace Nato.Cms.Models.Domain.ViewModels
+{
+    /// <summary>
+    /// This View-Model is used when transferring data from one model to another.
+    /// Specifically, an Agenda Meeting to a Meeting Report.
+    /// 
+    /// This View-Model is contained within the <see cref="ReportViewModel"/>.
+    /// </summary>
+    public class ReportSectionHeaderViewModel
+    {
+        /// <summary>
+        /// The main title of the document for example: 
+        ///     1. Meeting Introduction
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// The retaliative position within a list on the view that this item should appear.
+        /// </summary>
+        public int Position { get; set; }
+
+        /// <summary>
+        /// A list of all the Agenda Items that belong to this given Section Header.
+        /// </summary>
+        public IEnumerable<ReportAgendaItemViewModel> ReportAgendaItem { get; set; }
+    }
+}

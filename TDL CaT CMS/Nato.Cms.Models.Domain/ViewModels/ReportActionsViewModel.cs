@@ -1,0 +1,21 @@
+namespace Nato.Cms.Models.Domain.ViewModels
+{
+    /// <summary>
+    /// This View-Model is used when transferring data from one model to another.
+    /// Specifically, An Agenda Meeting to a Meeting Report.
+    /// 
+    /// This View model is contained within the <see cref="AgendaItemViewModel"/>.
+    /// </summary>
+    public class ReportActionsViewModel
+    {
+        /// <summary>
+        /// The order in which the action should appear relative to the other Action items.
+        /// </summary>
+        public int Order { get; set; }
+
+        /// <summary>
+        /// Long description of the action as shown on the view.
+        /// </summary>
+        public string Description { get; set; }
+    }
+}

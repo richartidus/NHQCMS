@@ -1,0 +1,24 @@
+namespace Nato.Cms.Models.Domain.ViewModels
+{
+    /// <summary>
+    /// This View-Model is used when transferring data from one model to another.
+    /// Specifically, An Agenda Meeting to a Meeting Report.
+    /// 
+    /// This View model is contained within the <see cref="AgendaItemViewModel"/>.
+    /// </summary>
+    public class ReportReferencesViewModel
+    {
+        public int Position { get; set; }
+
+        /// <summary>
+        /// The Id of the document that is being referenced.
+        /// </summary>
+        public int DocumentId { get; set; }
+
+        /// <summary>
+        /// The DocumentType (working paper etc) is being stored because access to the type is needed,
+        /// but this cannot be access through <see cref="Document"/>.
+        /// </summary>
+        public int DocumentTypeId { get; set; }
+    }
+}
