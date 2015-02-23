@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             model.TableModels = platforms.Select(p =>
                 new PlatformDisplayTableViewModel
                 {
-                    Nation = p.Nation != null ? p.Nation.Name : "",
+                    Nation = p.Owner != null ? p.Owner.Name : "",
                     Platform = p.Name,
                     Service = p.Service != null ? p.Service.Name : "",
                     Version = p.Version ?? "",
@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             mainModel.TableModels = platforms.Select(p =>
                 new PlatformDisplayTableViewModel
                 {
-                    Nation = p.Nation != null ? p.Nation.Name : "",
+                    Nation = p.Owner != null ? p.Owner.Name : "",
                     Platform = p.Name,
                     Service = p.Service != null ? p.Service.Name : "",
                     Version = p.Version ?? "",
@@ -140,7 +140,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var searchCriteriaBuilder = new SpecificationBuilder<Platform>();
             if (model.NationId != null)
             {
-                searchCriteriaBuilder.AddAnd(p=>p.Nation.Id == model.NationId);
+                searchCriteriaBuilder.AddAnd(p=>p.Owner.Id == model.NationId);
             }
             if (model.SearchText != null)
             {

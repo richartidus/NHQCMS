@@ -10,9 +10,9 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         [TestMethod]
         public void TestNewPlatformDataLinkPriority()
         {
-            DateTime start = DateTime.UtcNow;
-            DateTime end = DateTime.UtcNow.AddDays(2);
-            Platform platform = new Platform("test", 1, 1, null, start, 1, end, 1, 1);
+            var nation = new Nation("United Kingdom",28);
+            var service = new Service("Navy", 1);
+            Platform platform = new Platform("F-16",nation,service,1);
             DataLink dataLink = new DataLink("test", null, 1);
             DataLinkImplementationPriority dataLinkImplementationPriority=new DataLinkImplementationPriority("test",1);
 

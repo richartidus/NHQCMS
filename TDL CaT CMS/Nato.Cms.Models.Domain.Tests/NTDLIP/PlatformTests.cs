@@ -17,10 +17,10 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
             Nation testNation = new Nation(name,1);
             User user= new User(1);
 
-            Platform platform= new Platform(name,testService.Id,testNation.Id,null,review,user.Id,release,null,1);
+            Platform platform= new Platform(name,testNation,testService,1);
 
             Assert.AreEqual(name,platform.Name);
-            Assert.AreEqual(testService.Id,platform.ServiceId);
+            Assert.AreEqual(testService,platform.Service);
         }
     }
 }

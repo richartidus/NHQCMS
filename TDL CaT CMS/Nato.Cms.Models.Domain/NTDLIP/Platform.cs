@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain.NTDLIP
@@ -36,7 +38,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <summary>
         /// Entity that owns the platform
         /// </summary>
-        public virtual ParticipatingEntity Nation { get; set; }
+        public virtual ParticipatingEntity Owner { get; set; }
 
         /// <summary>
         /// User to last modify the platform
@@ -47,6 +49,11 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// Role of the platform
         /// </summary>
         public virtual PlatformRole Role { get; set; }
+
+        /// <summary>
+        /// Data links implemented on this platform
+        /// </summary>
+        public virtual ICollection<DataLinkImplementationDetail> DataLinks { get; private set; }
 
         /// <summary>
         /// Version of the property
@@ -74,21 +81,20 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// </summary>
         protected Platform() { }
 
-        
-        public Platform(string name, int serviceId, int nationId, DateTime? retirementDate, DateTime reviewDate, 
-            int lastModifiedBy,DateTime sourceReleaseDate, int? roleId, int id = default(int)) : base(id)
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name">Name of the platform</param>
+        /// <param name="owner">Owner of the platform</param>
+        /// <param name="service">Service</param>
+        /// <param name="id">Id of the platform</param>
+        public Platform(string name,ParticipatingEntity owner, Service service,int id = default(int)) : base(id)
         {
             Name = name;
-            ServiceId = serviceId;
-            NationId = nationId;
-            RetirementDate = retirementDate;
-            ReviewDate = reviewDate;
-            LastModifiedById = lastModifiedBy;
-            SourceReleaseDate = sourceReleaseDate;
-            PlatformRoleId = roleId;
+            Service = service;
+            Owner = owner;
+            DataLinks = new List<DataLinkImplementationDetail>();
         }
-
-        
 
         [ForeignKey("Service")]
         public int ServiceId { get; private set; }

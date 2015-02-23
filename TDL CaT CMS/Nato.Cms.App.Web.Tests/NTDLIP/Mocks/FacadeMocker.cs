@@ -48,48 +48,28 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
         {
             List<Platform> mockPlatforms = new List<Platform>
             {
-                new Platform("SSSB", 1, 1,DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
-                    DateTime.Parse("2010-11-01 00:00:00.000"), 114,1)
+                new Platform("SSSB",RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),MockServiceSetup().Object.Get(1),1)
                 {
-                    Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
-                    Service = MockServiceSetup().Object.Get(1),
                     Role = MockRoleSetup().Object.Get(114)
                 },
-                new Platform("ARS", 1, 1, DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
-                    DateTime.Parse("2010-11-01 00:00:00.000"), 91,2)
+                new Platform("ARS", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),MockServiceSetup().Object.Get(1),2)
                 {
-                    Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
-                    Service = MockServiceSetup().Object.Get(1),
                     Role = MockRoleSetup().Object.Get(91),
                 },
-                new Platform("MASE/CSI", 1, 1,DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
-                    DateTime.Parse("2010-11-01 00:00:00.000"), 34,3)
+                new Platform("MASE/CSI", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1), MockServiceSetup().Object.Get(1),3)
                 {
-                    Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
-                    Service = MockServiceSetup().Object.Get(1),
                     Role = MockRoleSetup().Object.Get(34),
-
                 },
-                new Platform("HERIKKS", 3, 1, DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
-                    DateTime.Parse("2010-11-01 00:00:00.000"), 37,4)
+                new Platform("HERIKKS", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1), MockServiceSetup().Object.Get(3),4)
                 {
-                    Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
-                    Service = MockServiceSetup().Object.Get(3),
                     Role = MockRoleSetup().Object.Get(37)
                 },
-                new Platform("TMRC", 1, 1, DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
-                    DateTime.Parse("2010-11-01 00:00:00.000"), 95,5)
+                new Platform("TMRC", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1), MockServiceSetup().Object.Get(1),5)
                 {
-                    Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
-                    Service = MockServiceSetup().Object.Get(1),
                     Role = MockRoleSetup().Object.Get(95),
-
                 },
-                new Platform("PEACE EAGLE", 1, 1, DateTime.Parse("2099-01-01 00:00:00.000"), DateTime.Parse("2012-11-07 00:00:00.000"), 1,
-                    DateTime.Parse("2010-11-01 00:00:00.000"), 46,6)
+                new Platform("PEACE EAGLE", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1), MockServiceSetup().Object.Get(1),6)
                 {
-                    Nation = RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),
-                    Service = MockServiceSetup().Object.Get(1),
                     Role = MockRoleSetup().Object.Get(46),
                 }
             };
