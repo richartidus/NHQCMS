@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         [TestMethod]
         public void TestNewDataLink()
         {
-            Category cat = new Category("test",1);
+            DataLinkCategory cat = new DataLinkCategory("test",1);
             const string name = "test";
 
             DataLink dataLink1 = new DataLink(name, null, 1);

@@ -17,6 +17,6 @@ namespace Nato.Cms.Models.Domain.NTDLIP
             CategoryId = catId;
         }
 
-        public Category Category { get; set; }
+        public DataLinkCategory Category { get; set; }
     }
 }
