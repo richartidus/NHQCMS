@@ -13,7 +13,7 @@ namespace Nato.Cms.Models.Domain
 
         #region object links
         /// <summary>
-        /// Foriegn key - Action belongs to an Agenda Item.
+        /// Foreign key - Action belongs to an Agenda Item.
         /// </summary>
         public virtual AgendaItem Agenda_Item { get; set; }
 

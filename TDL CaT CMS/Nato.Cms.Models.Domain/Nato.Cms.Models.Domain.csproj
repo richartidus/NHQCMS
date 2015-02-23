@@ -62,6 +62,7 @@
     <Compile Include="AccountRejection.cs" />
     <Compile Include="AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
+    <Compile Include="AgendaReferences.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CommentSheet.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
@@ -78,6 +79,14 @@
     <Compile Include="FileBase.cs" />
     <Compile Include="FileRevision.cs" />
     <Compile Include="NatoBody.cs" />
+    <Compile Include="NTDLIP\Category.cs" />
+    <Compile Include="NTDLIP\DataLink.cs" />
+    <Compile Include="NTDLIP\Platform.cs" />
+    <Compile Include="NTDLIP\PlatformDataLinkPriority.cs" />
+    <Compile Include="NTDLIP\PlatformRole.cs" />
+    <Compile Include="NTDLIP\Priority.cs" />
+    <Compile Include="NTDLIP\RAGStatus.cs" />
+    <Compile Include="NTDLIP\Service.cs" />
     <Compile Include="ParticipatingEntity.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />

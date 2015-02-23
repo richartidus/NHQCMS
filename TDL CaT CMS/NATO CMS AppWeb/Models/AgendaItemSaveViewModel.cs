@@ -14,7 +14,5 @@ namespace Nato.Cms.App.Web.Models
         public String Name { get; set; }
 
         public Int32 Position { get; set; }
-
-        public Boolean Use_Next_Agenda { get; set; }
     }
 }

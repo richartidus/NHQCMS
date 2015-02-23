@@ -1,0 +1,28 @@
+@using System.Web.Mvc.Html
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model MainViewModel
+
+@{ ViewBag.Title = "NTDLIP"; }
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+    @Styles.Render("~/Content/jquery-ui")
+}
+
+<h1>@ViewBag.Title</h1>
+
+<div class="row-fluid">
+    @{Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial", Model.SearchModel);}
+    @{Html.RenderPartial("../../NTDLIP/Views/Shared/_PlatformDisplayTablePartial", Model.TableModels);}
+</div>
+
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+
+    @Scripts.Render("~/bundles/jquery-ui")
+    <script type="text/javascript">
+        $(document).ready((function () {
+            $(".datepicker").datepicker({ dateFormat: 'yy/mm/dd' });
+        }));
+    </script>
+}

@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsNotNull(viewModel);
 
-            var isModelEmpty = viewModel.HostId == default(int) && viewModel.Id == default(int);
+            var isModelEmpty = viewModel.HostId == null && viewModel.Id == default(int);
 
             Assert.IsTrue(isModelEmpty);
             Assert.AreEqual(viewModel.GroupId, m_SampleGroup.Id);
@@ -94,8 +94,6 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
-
-
 
             var viewModel = new MeetingViewModel() { GroupId = m_SampleGroup.Id, Start = DateTime.Parse("13/10/2014"), End = DateTime.Parse("17/10/2014") };
             var controller = new MeetingController(MockRepositoryFacade);

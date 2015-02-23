@@ -1,6 +1,7 @@
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
+using Nato.Cms.Data.NTDLIP.ModelMapping;
 
 namespace Nato.Cms.Data
 {
@@ -64,6 +65,16 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new FileRevisionMap());
             modelBuilder.Configurations.Add(new ActionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
+
+            // NTDLIP specific mappings
+            modelBuilder.Configurations.Add(new CategoryMap());
+            modelBuilder.Configurations.Add(new DataLinkMap());
+            modelBuilder.Configurations.Add(new PlatformMap());
+            modelBuilder.Configurations.Add(new PlatformDataLinkPriorityMap());
+            modelBuilder.Configurations.Add(new ServiceMap());
+            modelBuilder.Configurations.Add(new PriorityMap());
+            modelBuilder.Configurations.Add(new PlatformRoleMap());
+            modelBuilder.Configurations.Add(new AgendaReferenceMap());
         }
 
         /// <summary>
