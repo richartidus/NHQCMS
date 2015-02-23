@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         public string Name { get; set; }
 
         /// <summary>
-        /// Retriement date of the platform
+        /// Retirement date of the platform
         /// </summary>
         public DateTime? RetirementDate { get; set; }
 
