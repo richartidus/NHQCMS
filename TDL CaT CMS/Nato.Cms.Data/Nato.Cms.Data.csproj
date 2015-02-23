@@ -328,7 +328,7 @@
     <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.cs" />
     <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.Designer.cs">
       <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
-      </Compile>
+    </Compile>
     <Compile Include="Migrations\201502031027463_AddAgendaReference.cs" />
     <Compile Include="Migrations\201502031027463_AddAgendaReference.Designer.cs">
       <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
@@ -457,7 +457,7 @@
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
-    <Compile Include="NTDLIP\ModelMapping\CategoryMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkCategoryMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\DataLinkMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformDataLinkPriorityMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformMap.cs" />

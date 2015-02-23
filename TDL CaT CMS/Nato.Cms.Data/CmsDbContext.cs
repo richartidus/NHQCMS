@@ -67,7 +67,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new SupportStaffMap());
 
             // NTDLIP specific mappings
-            modelBuilder.Configurations.Add(new CategoryMap());
+            modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
             modelBuilder.Configurations.Add(new PlatformDataLinkPriorityMap());
