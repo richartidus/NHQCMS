@@ -9,5 +9,10 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// Stores a user and account request in the database ready of approval.
         /// </summary>
         void StoreRequest();
+
+        /// <summary>
+        /// Notifies relevant users that a new access request has been submitted.
+        /// </summary>
+        void NotifySubmission();
     }
 }

@@ -1,5 +1,7 @@
+using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Workflows.AccessRequests;
@@ -318,6 +320,28 @@ namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that a nations HoDs in a group are notified of a new access
+        /// request when a HoD exists for the nation/group in the access request.
+        /// </summary>
+        [TestMethod]
+        public void NotifyHodsIfExist_Test()
+        {
+            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var passedMessage = default(MailMessage);
+            workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
+                mailMessage =>
+                {
+                    passedMessage = mailMessage;
+                });
+
+            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.NotifySubmission();
+
+            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(accessRequest.Email)));
+        }
+
+        /// <summary>
         /// Gets a work flow with mocked repositories.
         /// </summary>
         /// <param name="request">Request to construct the work flow with.</param>
@@ -328,9 +352,10 @@ namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
             var mockParticipatingEntityRepo = GetPreparedMockParticipatingEntityRepo();
             var mockUserRepo = new Mock<IUserRepository>();
             var mockAccountRepo = new Mock<IAccountRepository>();
+            var mockMailHandler = new Mock<IMailHandler>();
 
             var workflow = new AccessRequestUserWorkflow(request, mockRankTitleRepo.Object,
-                mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object);
+                mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object, mockMailHandler.Object);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {
@@ -338,6 +363,7 @@ namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
                 MockParticipatingEntityRepo = mockParticipatingEntityRepo,
                 MockUserRepo = mockUserRepo,
                 MockAccountRepo = mockAccountRepo,
+                MockMailHandler = mockMailHandler,
                 Workflow = workflow
             };
 
@@ -444,6 +470,11 @@ namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
             /// The account repository used in the work flow.
             /// </summary>
             public Mock<IAccountRepository> MockAccountRepo { get; set; }
+
+            /// <summary>
+            /// The mail handler used in the work flow.
+            /// </summary>
+            public Mock<IMailHandler> MockMailHandler { get; set; }
 
             /// <summary>
             /// The work flow that has been created with mock repositories.

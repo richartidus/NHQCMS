@@ -1,4 +1,5 @@
 using System.Linq;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
@@ -34,6 +35,9 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// </summary>
         private readonly IAccountRepository m_accountRepository;
 
+
+        private readonly IMailHandler m_mailHandler;
+
         /// <summary>
         /// Creates a new work flow to handle access requests for standard users.
         /// </summary>
@@ -44,13 +48,14 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// <param name="accountRepository">Repository to access account data.</param>
         public AccessRequestUserWorkflow(IAccessRequest request,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository)
+            IUserRepository userRepository, IAccountRepository accountRepository, IMailHandler mailHandler)
         {
             m_request = request;
             m_rankTitleRepository = rankTitleRepository;
             m_participatingEntityRepository = participatingEntityRepository;
             m_userRepository = userRepository;
             m_accountRepository = accountRepository;
+            m_mailHandler = mailHandler;
         }
         
         /// <summary>
@@ -255,6 +260,14 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
             }
 
             return associatedBody;
+        }
+
+        /// <summary>
+        /// Notifies relevant users of a new access request submission.
+        /// </summary>
+        public void NotifySubmission()
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

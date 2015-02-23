@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Models.Workflows.AccessRequests;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
@@ -36,16 +37,22 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IProfileService m_profileService = default(IProfileService);
 
         /// <summary>
+        /// Handler to use for sending emails.
+        /// </summary>
+        private readonly IMailHandler m_mailHandler = default(IMailHandler);
+
+        /// <summary>
         /// Create a new RequestAccessController and set repository members.
         /// </summary>
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public RequestAccessController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
+        public RequestAccessController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IMailHandler mailHandler)
         {
             m_repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_mailHandler = mailHandler;
         }
 
         /// <summary>
@@ -87,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var workflow = AccessRequestFactory.GetWorkflow(model,
                             m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
-                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_mailHandler);
                         workflow.StoreRequest();
 
                         //AccountHelper.NotifyApprovalUsers(pendingAccount, m_membershipService, m_profileService, m_repositoryFacade, isSupportStaffRequest);
