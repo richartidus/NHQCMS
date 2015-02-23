@@ -7,7 +7,7 @@ namespace Nato.Cms.Data
         public IGroupRepository GroupRepository;
         public IConfigurationItemRepository ConfigItemRepository;
         public IMeetingRepository MeetingRepository;
-        public IDocumentNumberComponentOrderingRepository DncoRepository;
+        public IDocumentNumberComponentOrderingRepository DocumentNumberComponentOrderingRepository;
         public IDocumentTypeRepository DocTypeRepository;
         public IDocumentRepository DocumentRepository;
         public IClassificationRepository ClassificationRepository;
@@ -37,13 +37,13 @@ namespace Nato.Cms.Data
         public IReportActionsRepository ReportActionsRepository;
 
         public RepositoryFacade(
-            IGroupRepository grpRepo,
-            IMeetingRepository meetRepo,
+            IGroupRepository groupRepository,
+            IMeetingRepository meetingRepository,
             IDocumentRepository documentRepository,
             IClassificationRepository classificationRepository,
-            IDocumentNumberComponentOrderingRepository dncoRepo,
-            IConfigurationItemRepository configRepo,
-            IDocumentTypeRepository docTypeRepository,
+            IDocumentNumberComponentOrderingRepository documentNumberComponentOrderingRepository,
+            IConfigurationItemRepository configurationItemRepository,
+            IDocumentTypeRepository documentTypeRepository,
             IReleasabilityRepository releasabilityRepository,
             IUserRepository userRepository,
             IMovementHistoryRepository movementHistoryRepository,
@@ -69,22 +69,17 @@ namespace Nato.Cms.Data
             IReportReferencesRepository reportReferencesRepository,
             IReportActionsRepository reportActionsRepository)
         {
-            ConfigItemRepository = configRepo;
-            MeetingRepository = meetRepo;
-            DncoRepository = dncoRepo;
-            GroupRepository = grpRepo;
-            MeetingRepository = meetRepo;
-            DocTypeRepository = docTypeRepository;
+            GroupRepository = groupRepository;
+            MeetingRepository = meetingRepository;
             DocumentRepository = documentRepository;
             ClassificationRepository = classificationRepository;
-            DncoRepository = dncoRepo;
-            ConfigItemRepository = configRepo;
-            DocTypeRepository = docTypeRepository;
+            DocumentNumberComponentOrderingRepository = documentNumberComponentOrderingRepository;
+            ConfigItemRepository = configurationItemRepository;
+            DocTypeRepository = documentTypeRepository;
             ReleasabilityRepository = releasabilityRepository;
             UserRepository = userRepository;
             MovementHistoryRepository = movementHistoryRepository;
             MovementRepository = movementRepository;
-            ParticipatingEntityRepository = participatingEntityRepository;
             NatoRankTitleRepository = natoRankTitleRepository;
             CommunityRepository = communityRepository;
             ConfigurationItemEditionRepository = configurationItemEditionRepository;
@@ -100,9 +95,9 @@ namespace Nato.Cms.Data
             SectionHeaderRepository = sectionHeaderRepository;
             AgendaItemRepository = agendaItemRepository;
             AgendaActionRepository = agendaActionRepository;
+            AgendaReferenceRepository = agendaReferenceRepository;
             ReportSectionHeaderRepository = reportSectionHeaderRepository;
             ReportAgendaItemRepository = reportAgendaItemRepository;
-            AgendaReferenceRepository = agendaReferenceRepository;
             ReportReferencesRepository = reportReferencesRepository;
             ReportActionsRepository = reportActionsRepository;
         }
