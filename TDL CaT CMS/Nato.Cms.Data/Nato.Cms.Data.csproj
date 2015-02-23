@@ -345,6 +345,10 @@
     <Compile Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.Designer.cs">
       <DependentUpon>201502161033219_RemovedAddToNextAgendaElement.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.cs" />
+    <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.Designer.cs">
+      <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -820,6 +824,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.resx">
       <DependentUpon>201502161033219_RemovedAddToNextAgendaElement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.resx">
+      <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
