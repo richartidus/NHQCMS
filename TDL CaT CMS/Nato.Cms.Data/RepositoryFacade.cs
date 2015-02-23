@@ -8,7 +8,7 @@ namespace Nato.Cms.Data
         public IConfigurationItemRepository ConfigItemRepository;
         public IMeetingRepository MeetingRepository;
         public IDocumentNumberComponentOrderingRepository DocumentNumberComponentOrderingRepository;
-        public IDocumentTypeRepository DocTypeRepository;
+        public IDocumentTypeRepository DocumentTypeRepository;
         public IDocumentRepository DocumentRepository;
         public IClassificationRepository ClassificationRepository;
         public IReleasabilityRepository ReleasabilityRepository;
@@ -35,6 +35,7 @@ namespace Nato.Cms.Data
         public IReportAgendaItemRepository ReportAgendaItemRepository;
         public IReportReferencesRepository ReportReferencesRepository;
         public IReportActionsRepository ReportActionsRepository;
+        public IReportRepository ReportRepository;
 
         public RepositoryFacade(
             IGroupRepository groupRepository,
@@ -67,7 +68,8 @@ namespace Nato.Cms.Data
             IReportSectionHeaderRepository reportSectionHeaderRepository,
             IReportAgendaItemRepository reportAgendaItemRepository,
             IReportReferencesRepository reportReferencesRepository,
-            IReportActionsRepository reportActionsRepository)
+            IReportActionsRepository reportActionsRepository,
+            IReportRepository reportRepository)
         {
             GroupRepository = groupRepository;
             MeetingRepository = meetingRepository;
@@ -75,7 +77,7 @@ namespace Nato.Cms.Data
             ClassificationRepository = classificationRepository;
             DocumentNumberComponentOrderingRepository = documentNumberComponentOrderingRepository;
             ConfigItemRepository = configurationItemRepository;
-            DocTypeRepository = documentTypeRepository;
+            DocumentTypeRepository = documentTypeRepository;
             ReleasabilityRepository = releasabilityRepository;
             UserRepository = userRepository;
             MovementHistoryRepository = movementHistoryRepository;
@@ -100,6 +102,7 @@ namespace Nato.Cms.Data
             ReportAgendaItemRepository = reportAgendaItemRepository;
             ReportReferencesRepository = reportReferencesRepository;
             ReportActionsRepository = reportActionsRepository;
+            ReportRepository = reportRepository;
         }
     }
 }

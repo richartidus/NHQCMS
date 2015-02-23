@@ -450,7 +450,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfDocumentTypes()
         {
-            var documentTypes = _repositoryFacade.DocTypeRepository.Get();
+            var documentTypes = _repositoryFacade.DocumentTypeRepository.Get();
             var documentTypeViewModel = new List<DocumentTypeViewModel>();
             foreach (var item in documentTypes)
             {
