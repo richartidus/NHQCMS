@@ -184,6 +184,7 @@
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
     <Compile Include="Models\SupportStaffViewModel.cs" />
@@ -232,7 +233,6 @@
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Controllers\StandardMvcControllerBase.cs" />
     <Compile Include="Controllers\UserController.cs" />
-    <Compile Include="Helpers\EmailHelper.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>

@@ -16,6 +16,7 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
+using Nato.Cms.Common.Mail;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -47,6 +48,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IProfileService m_profileService = default(IProfileService);
 
         /// <summary>
+        /// MailHandler to use to send mail messages.
+        /// </summary>
+        private IMailHandler m_mailHandler = default(IMailHandler);
+
+        /// <summary>
         /// Logger to write messages to.
         /// </summary>
         private readonly ILogger m_logger = default(ILogger);
@@ -57,12 +63,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public UserController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, ILogger logger)
+        public UserController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IMailHandler mailHandler, ILogger logger)
             : base(repositoryFacade.UserRepository)
         {
             m_repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_mailHandler = mailHandler;
             m_logger = logger;
         }
 
@@ -249,7 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
                             var usersToNotify = GetGroupManagers(targetAccount.Group);
                             foreach (var userToNotify in usersToNotify)
                             {
-                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler,
                                 userToNotify, Notification.Categories.Action,
                                 String.Format("A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now approve or reject the access request.",
                                     targetAccount.User.FirstName, targetAccount.User.LastName, targetAccount.Group.Name),
@@ -294,19 +301,19 @@ namespace Nato.Cms.App.Web.Controllers
                                 var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
                                 var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
 
-                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
+                                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
                                 email.Subject = "Activate CMS Account";
                                 email.Body = String.Format(
                                     "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
                                     targetAccount.Group.Name, creationLink
                                 );
-                                EmailHelper.SendMessage(email);
+                                m_mailHandler.SendMessage(email);
 
                                 targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
                             }
                             else
                             {
-                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler,
                                 systemUser, Notification.Categories.Information,
                                 String.Format("Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
                                     targetAccount.Group.Name),
@@ -347,19 +354,19 @@ namespace Nato.Cms.App.Web.Controllers
                                 var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
                                 var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
 
-                                var email = EmailHelper.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
+                                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
                                 email.Subject = "Activate CMS Account";
                                 email.Body = String.Format(
                                     "Your request for access to a support staff group has been activated. You can finish creating your account using the following link: {1}",
                                     targetAccount.Group.Name, creationLink
                                 );
-                                EmailHelper.SendMessage(email);
+                                m_mailHandler.SendMessage(email);
 
                                 targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
                             }
                             else
                             {
-                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository,
+                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler,
                                 systemUser, Notification.Categories.Information,
                                 String.Format("Your request for access to a support staff group has been activated. You can now access the group in the CMS.",
                                     targetAccount.Group.Name),
@@ -734,13 +741,13 @@ namespace Nato.Cms.App.Web.Controllers
                         account.AccountRejection = accountRejection;
                         m_repositoryFacade.AccountRepository.Save(account);
 
-                        var email = EmailHelper.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
+                        var email = m_mailHandler.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
                         email.Subject = "CMS Account Rejected";
                         email.Body = String.Format(
                             "Your request for access to the {0} group has been rejected by a group {1}. The reason was:" + Environment.NewLine + "{2}",
                             account.Group.Name, accountRejection.RejectorRole, accountRejection.Reason
                         );
-                        EmailHelper.SendMessage(email);
+                        m_mailHandler.SendMessage(email);
 
                         transaction.Commit();
 

@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -47,7 +48,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// Sends notifications to users who can approve the passed pending account.
         /// </summary>
         /// <param name="pendingAccount">The pending account that needs to be approved.</param>
-        public static void NotifyApprovalUsers(Account pendingAccount, IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade, bool isSupportStaff = false)
+        public static void NotifyApprovalUsers(Account pendingAccount, IMembershipService membershipService, IProfileService profileService, IMailHandler mailHandler, RepositoryFacade repositoryFacade, bool isSupportStaff = false)
         {
             var usersToNotify = new List<SystemUser>();
 
@@ -68,7 +69,7 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 if (isSupportStaff)
                 {
-                    NotificationHelper.CreateNotification(repositoryFacade.NotificationRepository,
+                    NotificationHelper.CreateNotification(repositoryFacade.NotificationRepository, mailHandler,
                     userToNotify, Notification.Categories.Action,
                     String.Format("A new access request to your support staff group has been submitted by {0} {1}.",
                         pendingAccount.User.FirstName, pendingAccount.User.LastName),
@@ -76,7 +77,7 @@ namespace Nato.Cms.App.Web.Helpers
                 }
                 else
                 {
-                    NotificationHelper.CreateNotification(repositoryFacade.NotificationRepository,
+                    NotificationHelper.CreateNotification(repositoryFacade.NotificationRepository, mailHandler,
                     userToNotify, Notification.Categories.Action,
                     String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
                         pendingAccount.Group.Name, pendingAccount.User.FirstName, pendingAccount.User.LastName),

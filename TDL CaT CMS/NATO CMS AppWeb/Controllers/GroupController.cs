@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.Common.Mail;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -45,6 +46,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IProfileService m_profileService = default(IProfileService);
 
         /// <summary>
+        /// Mail handler to use to send emails.
+        /// </summary>
+        private readonly IMailHandler m_mailHandler = default(IMailHandler);
+
+        /// <summary>
         /// Logger to write messages to.
         /// </summary>
         private readonly ILogger m_logger = default(ILogger);
@@ -53,11 +59,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Group controller constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, ILogger logger)
+        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IMailHandler mailHandler, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_mailHandler = mailHandler;
             m_logger = logger;
         }
 
@@ -479,7 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
                     var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, _repositoryFacade);
-                    AccountHelper.NotifyApprovalUsers(newAccount, m_membershipService, m_profileService, _repositoryFacade);
+                    AccountHelper.NotifyApprovalUsers(newAccount, m_membershipService, m_profileService, m_mailHandler, _repositoryFacade);
 
                     result = RedirectToAction("JoinList");
                 }

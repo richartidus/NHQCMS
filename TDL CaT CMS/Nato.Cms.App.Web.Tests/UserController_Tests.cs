@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
@@ -108,6 +109,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
+            var mockMailHandler = new Mock<IMailHandler>();
 
             var userRepository = new Mock<IUserRepository>();
             userRepository.Setup(a => a.Get(It.IsAny<int>())).Returns(new Mock<User> { DefaultValue = DefaultValue.Mock }.Object);
@@ -116,7 +118,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new UserController(mock.Object, mockMembershipService.Object, mockProfileService.Object, mockLogger.Object);
+            var controller = new UserController(mock.Object, mockMembershipService.Object, mockProfileService.Object, mockMailHandler.Object, mockLogger.Object);
             return controller;
         }
     }
