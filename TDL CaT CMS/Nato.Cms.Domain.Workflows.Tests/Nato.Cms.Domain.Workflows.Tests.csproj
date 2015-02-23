@@ -6,8 +6,8 @@
     <ProjectGuid>{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Nato.Cms.Models.Workflows.Tests</RootNamespace>
-    <AssemblyName>Nato.Cms.Models.Workflows.Tests</AssemblyName>
+    <RootNamespace>Nato.Cms.Domain.Workflows.Tests</RootNamespace>
+    <AssemblyName>Nato.Cms.Domain.Workflows.Tests</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -79,9 +79,9 @@
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Models.Workflows\Nato.Cms.Models.Workflows.csproj">
+    <ProjectReference Include="..\Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj">
       <Project>{8e4f4ae6-f590-4b0a-8cf8-9594a04f2eba}</Project>
-      <Name>Nato.Cms.Models.Workflows</Name>
+      <Name>Nato.Cms.Domain.Workflows</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

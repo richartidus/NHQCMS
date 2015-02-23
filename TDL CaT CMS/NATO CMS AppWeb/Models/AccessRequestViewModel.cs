@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Common;
-using Nato.Cms.Models.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Models
 {

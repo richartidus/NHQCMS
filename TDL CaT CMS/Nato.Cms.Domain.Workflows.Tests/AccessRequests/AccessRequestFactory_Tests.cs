@@ -2,10 +2,10 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Workflows.AccessRequests;
 
-namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
+namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
     /// <summary>
     /// Tests for the AccessRequestFactory class.

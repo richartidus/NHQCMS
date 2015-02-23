@@ -1,7 +1,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 
-namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
+namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
     /// <summary>
     /// Tests for the AccessRequestValidationResult class.

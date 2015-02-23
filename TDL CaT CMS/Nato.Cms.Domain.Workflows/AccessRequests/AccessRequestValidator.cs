@@ -2,7 +2,7 @@ using System;
 using System.Linq.Expressions;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     /// <summary>
     /// Class for validating additional data requirements that cannot be validated via MVCs ModelState and attributes.

@@ -3,7 +3,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     /// <summary>
     /// Exception thrown when no user type is specified in an access request.

@@ -1,7 +1,7 @@
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Workflows.AccessRequests;
 
-namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
+namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
     /// <summary>
     /// Methods that are used throughout access request tests.

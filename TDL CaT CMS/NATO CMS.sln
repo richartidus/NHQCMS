@@ -34,9 +34,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{5BE8F1
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Data.Tests", "Nato.Cms.Data.Tests\Nato.Cms.Data.Tests.csproj", "{29DE14D7-C848-459F-9E70-81066E2E9813}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Models.Workflows", "Nato.Cms.Models.Workflows\Nato.Cms.Models.Workflows.csproj", "{8E4F4AE6-F590-4B0A-8CF8-9594A04F2EBA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Workflows", "Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj", "{8E4F4AE6-F590-4B0A-8CF8-9594A04F2EBA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Models.Workflows.Tests", "Nato.Cms.Models.Workflows.Tests\Nato.Cms.Models.Workflows.Tests.csproj", "{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Workflows.Tests", "Nato.Cms.Domain.Workflows.Tests\Nato.Cms.Domain.Workflows.Tests.csproj", "{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

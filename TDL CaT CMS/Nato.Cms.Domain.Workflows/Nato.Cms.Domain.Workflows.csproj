@@ -7,8 +7,8 @@
     <ProjectGuid>{8E4F4AE6-F590-4B0A-8CF8-9594A04F2EBA}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Nato.Cms.Models.Workflows</RootNamespace>
-    <AssemblyName>Nato.Cms.Models.Workflows</AssemblyName>
+    <RootNamespace>Nato.Cms.Domain.Workflows</RootNamespace>
+    <AssemblyName>Nato.Cms.Domain.Workflows</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>

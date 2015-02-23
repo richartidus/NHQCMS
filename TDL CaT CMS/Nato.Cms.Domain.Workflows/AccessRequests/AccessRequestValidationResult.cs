@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Nato.Cms.Models.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     /// <summary>
     /// Represents the results of a Request Access validation.
