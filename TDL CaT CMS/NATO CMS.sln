@@ -38,6 +38,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Workflows",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Workflows.Tests", "Nato.Cms.Domain.Workflows.Tests\Nato.Cms.Domain.Workflows.Tests.csproj", "{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Services", "Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj", "{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Services.Tests", "Nato.Cms.Domain.Services.Tests\Nato.Cms.Domain.Services.Tests.csproj", "{BE64CC46-9662-44D3-96B1-E4CCACC6DD0C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -102,6 +106,14 @@ Global
 		{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BE64CC46-9662-44D3-96B1-E4CCACC6DD0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE64CC46-9662-44D3-96B1-E4CCACC6DD0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE64CC46-9662-44D3-96B1-E4CCACC6DD0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE64CC46-9662-44D3-96B1-E4CCACC6DD0C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
