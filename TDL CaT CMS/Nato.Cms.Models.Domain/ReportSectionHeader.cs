@@ -34,7 +34,6 @@ namespace Nato.Cms.Models.Domain
         /// Member variable for <see cref="Name"/>
         /// </summary>
         private string m_Name = string.Empty;
-        private IEnumerable<ReportSectionHeaderViewModel> enumerable;
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.

@@ -827,6 +827,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502191036012_AddedMeetingReportModels.resx">
       <DependentUpon>201502191036012_AddedMeetingReportModels.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502181630092_NtdlipDataModelCreation.resx">
       <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
     </EmbeddedResource>

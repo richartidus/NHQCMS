@@ -63,7 +63,7 @@ namespace Nato.Cms.Data
             ISectionHeaderRepository sectionHeaderRepository,
             IAgendaItemRepository agendaItemRepository,
             IAgendaActionRepository agendaActionRepository,
-            IAgendaReferenceRepository agendaReferenceRepository)
+            IAgendaReferenceRepository agendaReferenceRepository,
             IReportSectionHeaderRepository reportSectionHeaderRepository,
             IReportAgendaItemRepository reportAgendaItemRepository,
             IReportReferencesRepository reportReferencesRepository,
