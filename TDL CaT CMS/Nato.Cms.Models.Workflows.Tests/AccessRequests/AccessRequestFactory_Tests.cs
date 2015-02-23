@@ -23,10 +23,11 @@ namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
             var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
             var userRepo = new Mock<IUserRepository>().Object;
             var accountRepo = new Mock<IAccountRepository>().Object;
+            var notificationRepo = new Mock<INotificationRepository>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
             var model = GetValidRequest();
 
-            var workflow = AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, mailHandler);
+            var workflow = AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mailHandler);
 
             Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserWorkflow));
         }
@@ -41,12 +42,13 @@ namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
             var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
             var userRepo = new Mock<IUserRepository>().Object;
             var accountRepo = new Mock<IAccountRepository>().Object;
+            var notificationRepo = new Mock<INotificationRepository>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
             var model = GetValidCommonModel();
 
             try
             {
-                AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, mailHandler);
+                AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mailHandler);
                 Assert.Fail("Exception was not thrown.");
             }
             catch (NoUserTypeException) { }

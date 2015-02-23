@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var workflow = AccessRequestFactory.GetWorkflow(model,
                             m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
-                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_mailHandler);
+                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_repositoryFacade.NotificationRepository, m_mailHandler);
                         workflow.StoreRequest();
 
                         //AccountHelper.NotifyApprovalUsers(pendingAccount, m_membershipService, m_profileService, m_repositoryFacade, isSupportStaffRequest);

@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
@@ -14,6 +16,10 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// The access request to use in work flow actions.
         /// </summary>
         private readonly IAccessRequest m_request;
+
+        private Account m_account;
+
+        private User m_user;
 
         /// <summary>
         /// Repository to access Rank/Title data.
@@ -35,7 +41,14 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// </summary>
         private readonly IAccountRepository m_accountRepository;
 
+        /// <summary>
+        /// Repository to access notification data.
+        /// </summary>
+        private readonly INotificationRepository m_notificationRepository;
 
+        /// <summary>
+        /// Handler to use to send mail messages.
+        /// </summary>
         private readonly IMailHandler m_mailHandler;
 
         /// <summary>
@@ -46,15 +59,18 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// <param name="participatingEntityRepository">Repository to access participating entity data.</param>
         /// <param name="userRepository">Repository to access user data.</param>
         /// <param name="accountRepository">Repository to access account data.</param>
+        /// <param name="notificationRepository">Repository to access notification data.</param>
+        /// <param name="mailHandler">Handler to use to send email.</param>
         public AccessRequestUserWorkflow(IAccessRequest request,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository, IMailHandler mailHandler)
+            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IMailHandler mailHandler)
         {
             m_request = request;
             m_rankTitleRepository = rankTitleRepository;
             m_participatingEntityRepository = participatingEntityRepository;
             m_userRepository = userRepository;
             m_accountRepository = accountRepository;
+            m_notificationRepository = notificationRepository;
             m_mailHandler = mailHandler;
         }
         
@@ -63,25 +79,25 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// </summary>
         public void StoreRequest()
         {
-            var requestingUser = GetUserFromRequest();
-            m_userRepository.Save(requestingUser);
+            m_user = GetUserFromRequest();
+            m_userRepository.Save(m_user);
 
-            var account = GetAccountFromRequest(requestingUser);
-            m_accountRepository.Save(account);
+            m_account = GetAccountFromUser();
+            m_accountRepository.Save(m_account);
         }
 
         /// <summary>
         /// Creates a Account object for a standard user using data in the work flows access request.
         /// </summary>
         /// <returns>Account with User role created from access request data.</returns>
-        private Account GetAccountFromRequest(User requestingUser)
+        private Account GetAccountFromUser()
         {
             var account = new Account
             {
-                User = requestingUser,
+                User = m_user,
                 GroupId = (int)m_request.GroupId,
                 Role = Account.Roles.User,
-                Status = GetPendingStatus((int)m_request.GroupId, requestingUser.Nationality.Id)
+                Status = GetPendingStatus((int)m_request.GroupId, m_user.Nationality.Id)
             };
 
             return account;
@@ -267,7 +283,35 @@ namespace Nato.Cms.Models.Workflows.AccessRequests
         /// </summary>
         public void NotifySubmission()
         {
-            throw new System.NotImplementedException();
+            var usersToNotify = default(IEnumerable<User>);
+
+            switch (m_account.Status)
+            {
+                case Account.AccountStatus.AwaitingHoDApproval:
+                    usersToNotify = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.GroupId,
+                        m_user.Nationality.Id).Select(account => account.User);
+                    break;
+            }
+
+            foreach (var user in usersToNotify)
+            {
+                
+            }
+        }
+
+        private IEnumerable<Account> GetApprovalAccounts(Account.Roles userType, int groupId, int? nationId = null)
+        {
+            var accounts = m_accountRepository.Get(account =>
+                account.GroupId == groupId
+                && account.Role == userType
+                && account.Status == Account.AccountStatus.Activated);
+
+            if (userType == Account.Roles.HeadOfDelegation)
+            {
+                accounts = accounts.Where(account => account.User.Nationality.Id == nationId);
+            }
+
+            return accounts;
         }
     }
 }

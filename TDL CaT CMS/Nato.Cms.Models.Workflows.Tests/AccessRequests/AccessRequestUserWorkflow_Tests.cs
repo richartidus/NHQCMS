@@ -352,10 +352,12 @@ namespace Nato.Cms.Models.Workflows.Tests.AccessRequests
             var mockParticipatingEntityRepo = GetPreparedMockParticipatingEntityRepo();
             var mockUserRepo = new Mock<IUserRepository>();
             var mockAccountRepo = new Mock<IAccountRepository>();
+            var mockNotificationRepo = new Mock<INotificationRepository>();
             var mockMailHandler = new Mock<IMailHandler>();
 
             var workflow = new AccessRequestUserWorkflow(request, mockRankTitleRepo.Object,
-                mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object, mockMailHandler.Object);
+                mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
+                mockNotificationRepo.Object, mockMailHandler.Object);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {
