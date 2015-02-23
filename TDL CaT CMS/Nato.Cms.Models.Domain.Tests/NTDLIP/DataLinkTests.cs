@@ -13,11 +13,11 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
             const string name = "test";
 
             DataLink dataLink1 = new DataLink(name, null, 1);
-            DataLink dataLink2 = new DataLink(name,cat.Id,2);
+            DataLink dataLink2 = new DataLink(name,cat,2);
 
             Assert.AreEqual(name,dataLink1.Name);
-            Assert.IsNull(dataLink1.CategoryId);
-            Assert.IsNotNull(dataLink2.CategoryId);
+            Assert.IsNull(dataLink1.Category);
+            Assert.IsNotNull(dataLink2.Category);
         }
     }
 }
