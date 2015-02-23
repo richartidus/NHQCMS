@@ -349,6 +349,10 @@
     <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.Designer.cs">
       <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs" />
+    <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.Designer.cs">
+      <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -827,6 +831,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.resx">
       <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.resx">
+      <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

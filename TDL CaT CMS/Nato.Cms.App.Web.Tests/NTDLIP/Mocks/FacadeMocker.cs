@@ -150,49 +150,81 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
             return mockRoleSetup;
         }
 
+      
+    
         public static Mock<IPlatformDataLinkPriorityRepository> MockPlatformDataPrioritySetup()
         {
-            List<PlatformDataLinkPriority> platformDataLinks = new List<PlatformDataLinkPriority>
+
+            var priorityOne = new DataLinkImplementationPriority("Primary", 1);
+            var priorityTwo = new DataLinkImplementationPriority("Secondary", 2);
+            var priorityThree = new DataLinkImplementationPriority("Tertiary", 3);
+            
+            
+            
+            
+            List<DataLinkImplementationDetail> platformDataLinks = new List<DataLinkImplementationDetail>
             {
-                new PlatformDataLinkPriority(DateTime.Parse("2015-01-01 00:00:00.000"), DateTime.Parse("2029-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 1, 1, 2, 18)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(1),MockDataLinkSetup().Object.Get(1), priorityTwo, 18)
                 {
-                    Platform = MockPlatformSetup().Object.Get(1)
+                    StartDate =DateTime.Parse("2015-01-01 00:00:00.000") ,
+                    EndDate=DateTime.Parse("2029-01-01 00:00:00.000"),
+                    Status = DataLinkImplementationStatus.Yellow,
+
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2010-01-01 00:00:00.000"), DateTime.Parse("2014-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 1, 1, 1, 20)
-                {
-                    Platform = MockPlatformSetup().Object.Get(1)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(1),MockDataLinkSetup().Object.Get(1), priorityOne, 20)
+                {                
+                    StartDate=DateTime.Parse("2010-01-01 00:00:00.000"),
+                    EndDate = DateTime.Parse("2014-01-01 00:00:00.000"),
+                    Status = DataLinkImplementationStatus.Yellow,
+
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2013-01-01 00:00:00.000"), DateTime.Parse("2029-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 2, 1, 3, 26)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(2),MockDataLinkSetup().Object.Get(1), priorityThree, 26)
                 {
-                    Platform = MockPlatformSetup().Object.Get(2)
+                    StartDate=DateTime.Parse("2013-01-01 00:00:00.000"),
+                    EndDate =DateTime.Parse("2029-01-01 00:00:00.000") ,
+                    Status =DataLinkImplementationStatus.Yellow ,
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2015-01-01 00:00:00.000"), DateTime.Parse("2099-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 3, 1, 3, 28)
-                {
-                    Platform = MockPlatformSetup().Object.Get(3)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(3), MockDataLinkSetup().Object.Get(1), priorityThree, 28)
+                {                    
+                    StartDate=DateTime.Parse("2015-01-01 00:00:00.000"),
+                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
+                    Status = DataLinkImplementationStatus.Yellow,
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2016-01-01 00:00:00.000"), DateTime.Parse("2099-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 4, 1, 3, 32)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(4), MockDataLinkSetup().Object.Get(1), priorityThree, 32)
                 {
-                    Platform = MockPlatformSetup().Object.Get(4)
+                    StartDate=DateTime.Parse("2016-01-01 00:00:00.000"),
+                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
+                    Status = DataLinkImplementationStatus.Yellow,
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2013-01-01 00:00:00.000"), DateTime.Parse("2014-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 3, 1, 2, 50)
-                {
-                    Platform = MockPlatformSetup().Object.Get(3)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(3), MockDataLinkSetup().Object.Get(1), priorityTwo, 50)
+                {                
+                    StartDate=DateTime.Parse("2013-01-01 00:00:00.000"),
+                    EndDate =DateTime.Parse("2014-01-01 00:00:00.000") ,
+                    Status =  DataLinkImplementationStatus.Yellow,
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2016-01-01 00:00:00.000"), DateTime.Parse("2099-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 5, 1, 2, 51)
-                {
-                    Platform = MockPlatformSetup().Object.Get(5)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(5), MockDataLinkSetup().Object.Get(1), priorityTwo, 51)
+                {                 
+                    StartDate=DateTime.Parse("2016-01-01 00:00:00.000"),
+                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
+                    Status = DataLinkImplementationStatus.Yellow,
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2012-01-01 00:00:00.000"), DateTime.Parse("2015-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 4, 1, 2, 59)
-                {
-                    Platform = MockPlatformSetup().Object.Get(4)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(4), MockDataLinkSetup().Object.Get(1), priorityTwo, 59)
+                {                    
+                    StartDate=DateTime.Parse("2012-01-01 00:00:00.000"),
+                    EndDate = DateTime.Parse("2015-01-01 00:00:00.000"),
+                    Status = DataLinkImplementationStatus.Yellow,
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2010-01-01 00:00:00.000"), DateTime.Parse("2012-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 3, 1, 1, 68)
-                {
-                    Platform = MockPlatformSetup().Object.Get(3)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(3), MockDataLinkSetup().Object.Get(1), priorityOne, 68)
+                {  
+                    StartDate=DateTime.Parse("2010-01-01 00:00:00.000"),
+                    EndDate = DateTime.Parse("2012-01-01 00:00:00.000"),
+                    Status = DataLinkImplementationStatus.Yellow,
                 },
-                new PlatformDataLinkPriority(DateTime.Parse("2010-01-01 00:00:00.000"), DateTime.Parse("2011-01-01 00:00:00.000"), DataLinkImplementationStatus.Yellow, 6, 2, 1, 129)
+                new DataLinkImplementationDetail(MockPlatformSetup().Object.Get(6),MockDataLinkSetup().Object.Get(1), priorityOne, 129)
                 {
-                    Platform = MockPlatformSetup().Object.Get(6)
+                    StartDate=DateTime.Parse("2010-01-01 00:00:00.000"),
+                    EndDate =  DateTime.Parse("2011-01-01 00:00:00.000"),
+                    Status = DataLinkImplementationStatus.Yellow,
                 }
             };
 

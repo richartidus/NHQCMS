@@ -82,7 +82,7 @@
     <Compile Include="NTDLIP\DataLinkCategory.cs" />
     <Compile Include="NTDLIP\DataLink.cs" />
     <Compile Include="NTDLIP\Platform.cs" />
-    <Compile Include="NTDLIP\PlatformDataLinkPriority.cs" />
+    <Compile Include="NTDLIP\DataLinkImplementationDetail.cs" />
     <Compile Include="NTDLIP\PlatformRole.cs" />
     <Compile Include="NTDLIP\DataLinkImplementationPriority.cs" />
     <Compile Include="NTDLIP\DataLinkImplementationStatus.cs" />
