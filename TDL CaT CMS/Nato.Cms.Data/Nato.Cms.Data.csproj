@@ -353,6 +353,10 @@
     <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.Designer.cs">
       <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.cs" />
+    <Compile Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.Designer.cs">
+      <DependentUpon>201502231602277_RenamenNationToOwnerInPlatform.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -834,6 +838,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.resx">
       <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.resx">
+      <DependentUpon>201502231602277_RenamenNationToOwnerInPlatform.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -99,8 +99,8 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         [ForeignKey("Service")]
         public int ServiceId { get; private set; }
 
-        [ForeignKey("Nation")]
-        public int NationId { get; private set; }
+        [ForeignKey("Owner")]
+        public int OwnerId { get; private set; }
 
         [ForeignKey("LastModifiedBy")]
         public int LastModifiedById { get; private set; }

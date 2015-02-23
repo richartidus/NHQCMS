@@ -11,12 +11,9 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         public void TestNewPlatform()
         {
             const string name = "test";
-            DateTime review = DateTime.UtcNow.AddYears(2);
-            DateTime release=DateTime.UtcNow;
+           
             Service testService = new Service(name,1);
             Nation testNation = new Nation(name,1);
-            User user= new User(1);
-
             Platform platform= new Platform(name,testNation,testService,1);
 
             Assert.AreEqual(name,platform.Name);
