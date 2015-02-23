@@ -38,6 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockAgendaItems = new Mock<IAgendaItemRepository>();
             var mockSectionHeader = new Mock<ISectionHeaderRepository>();
             var mockFileBase = new Mock<IFileBaseRepository>();
+            var mockAgendaReference = new Mock<IAgendaReferenceRepository>();
             var mockActionItem = new Mock<IAgendaActionRepository>();
             var mockReportSectionHeader = new Mock<IReportSectionHeaderRepository>();
             var mockReportAgendaItem = new Mock<IReportAgendaItemRepository>();
@@ -72,6 +73,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockSectionHeader.Object,
                 mockAgendaItems.Object,
                 mockActionItem.Object,
+                mockAgendaReference.Object);
                 mockReportSectionHeader.Object,
                 mockReportAgendaItem.Object,
                 mockReportReference.Object,
@@ -125,6 +127,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var nationRepo = new Mock<IParticipatingEntityRepository>();
 
             nationRepo.Setup(n => n.Get<Nation>(nation.Id)).Returns(nation);
+
+            nationRepo.Setup(n => n.Get<Nation>(false)).Returns(new List<Nation> {nation});
 
             return nationRepo;
         }

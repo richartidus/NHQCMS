@@ -34,12 +34,12 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Meeting")]
         public int MeetingId { get; private set; }
 
-        [ForeignKey("Doc")]
+        [ForeignKey("Document")]
         public int DocumentId { get; private set; }
 
         public void SetDocId(int id)
         {
-            Doc = null;
+            Document = null;
             DocumentId = id;
         }
 
@@ -75,6 +75,6 @@ namespace Nato.Cms.Models.Domain
 
         public virtual Releasability Releasability { get; set; }
 
-        public virtual Document Doc { get; set; }
+        public virtual Document Document { get; set; }
     }
 }

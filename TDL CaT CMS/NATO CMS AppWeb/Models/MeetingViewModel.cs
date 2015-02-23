@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Host")]
         [Required]
-        public int HostId { get; set; }
+        public int? HostId { get; set; }
 
         /// <summary>
         /// Display name of the host

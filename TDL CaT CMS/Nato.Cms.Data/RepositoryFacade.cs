@@ -28,9 +28,10 @@ namespace Nato.Cms.Data
         public IVotingHistoryRepository VotingHistoryRepository;
         public IAgendaItemRepository AgendaItemRepository;
         public ISectionHeaderRepository SectionHeaderRepository;
-		public IFileBaseRepository FileBaseRepository;
+        public IFileBaseRepository FileBaseRepository;
         public IAgendaActionRepository AgendaActionRepository = default(IAgendaActionRepository);
         public IReportSectionHeaderRepository ReportSectionHeaderRepository;
+        public IAgendaReferenceRepository AgendaReferenceRepository;
         public IReportAgendaItemRepository ReportAgendaItemRepository;
         public IReportReferencesRepository ReportReferencesRepository;
         public IReportActionsRepository ReportActionsRepository;
@@ -62,6 +63,7 @@ namespace Nato.Cms.Data
             ISectionHeaderRepository sectionHeaderRepository,
             IAgendaItemRepository agendaItemRepository,
             IAgendaActionRepository agendaActionRepository,
+            IAgendaReferenceRepository agendaReferenceRepository)
             IReportSectionHeaderRepository reportSectionHeaderRepository,
             IReportAgendaItemRepository reportAgendaItemRepository,
             IReportReferencesRepository reportReferencesRepository,
@@ -71,9 +73,13 @@ namespace Nato.Cms.Data
             MeetingRepository = meetRepo;
             DncoRepository = dncoRepo;
             GroupRepository = grpRepo;
+            MeetingRepository = meetRepo;
             DocTypeRepository = docTypeRepository;
             DocumentRepository = documentRepository;
             ClassificationRepository = classificationRepository;
+            DncoRepository = dncoRepo;
+            ConfigItemRepository = configRepo;
+            DocTypeRepository = docTypeRepository;
             ReleasabilityRepository = releasabilityRepository;
             UserRepository = userRepository;
             MovementHistoryRepository = movementHistoryRepository;
@@ -89,12 +95,14 @@ namespace Nato.Cms.Data
             DocumentVotingLinkRepository = docVotingLinkRepository;
             AccountRejectionRepository = accountRejectionRepository;
             VotingHistoryRepository = votingHistoryRepository;
+            ParticipatingEntityRepository = participatingEntityRepository;
             FileBaseRepository = fileBaseRepository;
             SectionHeaderRepository = sectionHeaderRepository;
             AgendaItemRepository = agendaItemRepository;
             AgendaActionRepository = agendaActionRepository;
             ReportSectionHeaderRepository = reportSectionHeaderRepository;
             ReportAgendaItemRepository = reportAgendaItemRepository;
+            AgendaReferenceRepository = agendaReferenceRepository;
             ReportReferencesRepository = reportReferencesRepository;
             ReportActionsRepository = reportActionsRepository;
         }

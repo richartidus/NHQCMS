@@ -94,7 +94,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Database id of the host
         /// </summary>
-        public int HostId { get; set; }
+        public int? HostId { get; set; }
 
         /// <summary>
         /// Hosts of the meeting

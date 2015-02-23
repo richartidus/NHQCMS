@@ -59,11 +59,6 @@ namespace Nato.Cms.Models.Domain
         public int Position { get; set; }
 
         /// <summary>
-        /// If true, then the item is to be used in the next Agenda.
-        /// </summary>
-        public Boolean Use_Next_Agenda { get; set; }
-
-        /// <summary>
         /// A Meeting can have many section headers.
         /// A Section Header belongs to one Meeting.
         /// </summary>

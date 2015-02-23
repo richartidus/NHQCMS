@@ -178,21 +178,32 @@
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\AgendaActionViewModel.cs" />
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
+    <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
+    <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
     <Compile Include="Models\SupportStaffViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\AgendaReferencesRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ReportActionsDependancyResolver.cs" />
     <Compile Include="Ninject\ReportAgendaItemDependancyResolver.cs" />
     <Compile Include="Ninject\ReportDependancyResolver.cs" />
     <Compile Include="Ninject\ReportReferencesDependancyResolver.cs" />
     <Compile Include="Ninject\ReportSectionHeaderDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\CategoryRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\DataLinkRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\PlatformDataPriorityRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\PlatformRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\PlatformRoleRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\PriorityRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
@@ -215,6 +226,10 @@
     <Compile Include="Models\ParticipantsViewModel.cs" />
     <Compile Include="Models\RequestAccessViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
+    <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
+    <Compile Include="NTDLIP\Models\MainViewModel.cs" />
+    <Compile Include="NTDLIP\Models\PlatformDisplayTableViewModel.cs" />
+    <Compile Include="NTDLIP\Models\SearchBarViewModel.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
@@ -410,6 +425,11 @@
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="NTDLIP\Views\Platform\Index.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_SearchBarPartial.cshtml" />
+    <Content Include="NTDLIP\Views\Web.config" />
+    <Content Include="NTDLIP\Views\_ViewStart.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -626,6 +646,8 @@
     <Content Include="Views\SupportStaff\Index.cshtml" />
     <Content Include="Views\SupportStaff\New.cshtml" />
     <Content Include="Views\SupportStaff\Update.cshtml" />
+    <Content Include="Views\Agenda\_Reference.cshtml" />
+    <Content Include="Views\Agenda\_ActionItems.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

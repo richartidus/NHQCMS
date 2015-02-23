@@ -90,8 +90,12 @@ namespace Nato.Cms.App.Web.Controllers
                     GroupId = group.Id,
                     GroupName = group.Name,
                     GroupLogo = "C3_Staff.png",
-                    GroupUserRole = currentUser.GetRoleInGroup(group)
+                    GroupUserRole = currentUser.GetRoleInGroup(group),
+                    NtdlipActive = false
                 };
+
+                if (group.Id.Equals(3))
+                    viewModel.NtdlipActive = true;
 
                 view = PartialView("_SideBar", viewModel);
             }
