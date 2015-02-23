@@ -15,7 +15,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         [ForeignKey("DataLink")]
         public int DataLinkId { get; private set; }
 
-        [ForeignKey("Priority")]
+        [ForeignKey("DataLinkImplementation")]
         public int PriorityId { get; private set; }
 
         protected PlatformDataLinkPriority() { }
@@ -35,6 +35,6 @@ namespace Nato.Cms.Models.Domain.NTDLIP
 
         public virtual DataLink DataLink { get; set; }
 
-        public virtual Priority Priority { get; set; }
+        public virtual DataLinkImplementationPriority DataLinkImplementationPriority { get; set; }
     }
 }

@@ -8,7 +8,7 @@ namespace Nato.Cms.Data.NTDLIP
         public IServiceRepository ServiceRepository;
         public IPlatformRepository PlatformRepository;
         public IPlatformRoleRepository PlatformRoleRepository;
-        public IPriorityRepository PriorityRepository;
+        public IDataLinkImplementationPriorityRepository DataLinkImplementationPriorityRepository;
         public ICategoryRepository CategoryRepository;
         public IDataLinkRepository DataLinkRepository;
         public IPlatformDataLinkPriorityRepository PlatformDataLinkPriorityRepository;
@@ -17,7 +17,7 @@ namespace Nato.Cms.Data.NTDLIP
         public NtdlipFacade(IServiceRepository serviceRepository,
             IPlatformRepository platformRepository,
             IPlatformRoleRepository platformRoleRepository,
-            IPriorityRepository priorityRepository,
+            IDataLinkImplementationPriorityRepository dataLinkImplementationPriorityRepository,
             ICategoryRepository categoryRepository,
             IDataLinkRepository dataLinkRepository,
             IPlatformDataLinkPriorityRepository platformDataLinkPriorityRepository,
@@ -26,7 +26,7 @@ namespace Nato.Cms.Data.NTDLIP
             ServiceRepository = serviceRepository;
             PlatformRepository = platformRepository;
             PlatformRoleRepository = platformRoleRepository;
-            PriorityRepository = priorityRepository;
+            DataLinkImplementationPriorityRepository = dataLinkImplementationPriorityRepository;
             CategoryRepository = categoryRepository;
             DataLinkRepository = dataLinkRepository;
             PlatformDataLinkPriorityRepository = platformDataLinkPriorityRepository;

@@ -84,8 +84,8 @@
     <Compile Include="NTDLIP\Platform.cs" />
     <Compile Include="NTDLIP\PlatformDataLinkPriority.cs" />
     <Compile Include="NTDLIP\PlatformRole.cs" />
-    <Compile Include="NTDLIP\Priority.cs" />
-    <Compile Include="NTDLIP\RAGStatus.cs" />
+    <Compile Include="NTDLIP\DataLinkImplementationPriority.cs" />
+    <Compile Include="NTDLIP\DataLinkImplementationStatus.cs" />
     <Compile Include="NTDLIP\Service.cs" />
     <Compile Include="ParticipatingEntity.cs" />
     <Compile Include="FileType.cs" />
