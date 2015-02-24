@@ -1,55 +1,40 @@
-<!--Template for the Section Header-->
-<script id="reportSectionHeaderTemplate" type="application/html-template">
-    <div class="panel panel-default">
-        <div class="panel-heading">
-            <h3 class="panel-title">Section Header</h3>
-        </div>
-        <div class="panel-body">
-            <div id="headerMessage" class="text-warning">{{report-section-header-message}}</div>
-            <div id="reportSectionHeaderDropDown" class="pull-left">
-                <select id="dropDownHeader" class="form-control " name="Section_Header_Items">
-                    {{report-section-header-dropdown-elements}} <!--Takes <option> elements.-->
-                </select>
-            </div>
-            <div id="reportSectionHeaderButtons" class="pull-right">
-                <button id="reportSectionHeaderAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
-                <button id="reportSectionHeaderEditButton" class="btn btn-warning" data-section-header-edit-id="{{report-section-header-edit-id}}"><span class="glyphicon glyphicon-edit" aria-hidden="true"></span> Edit</button>
-            </div>
-        </div>
-        <div id="sectionHeaderEditSection" hidden>
-            <section>
-                <button type="button" class="close" id="EditSectionHeaderCloseButton" data-dismiss="alert"><span aria-hidden="true">×</span></button>
-            </section>
-            <h4><u>Edit {{report-section-header-title}}:</u></h4>
+<style type="text/css">
+    strong {
+        color: red;
+        font-size: 1.5em;
+    }
+</style>
 
-            <form class="form-horizontal" role="form">
-                <div class="form-group" id="sectionHeaderFormGroup">
-                    <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
-                    <div class="col-sm-10">
-                        <div id="sectionTitleErrorMessage"></div>
-                        <input class="form-control" id="sectionTitle" value="{{report-section-header-current-title}}">
-                    </div>
-                </div>
+<!--The Ajax warning message-->
+<div id="message" class="alert alert-danger" role="alert" aria-hidden="true">
+    <span class="glyphicon glyphicon glyphicon-warning-sign"></span>
+    <!--Any Ajax messages will appear here.-->
+</div>
 
-                <div class="form-group">
-                    <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
-                    <div class="col-sm-10">
-                        <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
-                    </div>
-                </div>
 
-            </form>
-            <button class="btn btn-info" id="updateSectionHeader"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-            <button class="btn btn-danger" id="deleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
-            <br>
-            <br>
-        </div>
-    </div>
+
+<!--Templates for the Section Header-->
+<script id="reportSectionHeaderMessageTemplate" type="application/html-template">
+    <p class="text-warning">{{report-section-header-message}}</p>
 </script>
+<script id="reportSectionHeaderDropDownTemplate" type="application/html-template">
+    <option>{{report-section-header-dropdown-elements}}</option>
+</script>
+<script id="reportSectionHeaderTitleTemplate" type="application/html-template">
+    <h4><u>Edit {{report-section-header-title}}:</u></h4>
+</script>
+<script id="reportSectionHeaderEditTitleTemplate" type="application/html-template">
+    <input class="form-control" id="sectionTitle" value="{{report-section-header-current-title}}">
+</script>
+<script id="reportSectionHeaderEditPositionTemplate" type="application/html-template">
+    <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
+</script>
+
+
 
 <!--Template for the Agenda Item-->
 <script id="reportAgendaItemTemplate" type="application/html-template">
-
+    <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
 </script>
 
 <!--Template for the References-->
@@ -63,33 +48,217 @@
 </script>
 
 
-<div id="reportSectionHeader">
+
+<div id="reportSectionHeaders" class="panel panel-default panel-warning">
+    <div class="panel-heading">
+        <h3 class="panel-title">Section Header</h3>
+    </div>
+    <div class="panel-body">
+        <div id="headerMessage">
+            <!--{Populated by the reportSectionHeaderTemplate}-->
+        </div>
+        <div id="reportSectionHeaderDropDown" class="pull-left" hidden>
+            <select id="dropDownHeader" class="form-control ">
+                <!--{Populated by the reportSectionHeaderDropDownTemplate}-->
+            </select>
+        </div>
+        <div id="reportSectionHeaderButtons" class="pull-right">
+            <span id="reportSectionHeaderEditButton">
+                <button id="reportSectionHeaderEditButton" class="btn btn-default" disabled="disabled"><span class="glyphicon glyphicon-wr" aria-hidden="true"></span> Edit</button>
+            </span>
+            <span id="reportSectionHeaderAddButton">
+                <button id="reportSectionHeaderAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+            </span>
+        </div>
+    </div>
+
+    <ul class="list-group" id="sectionHeaderEditSection" hidden>
+        <li class="list-group-item" style="display: block">
+            <section>
+                <button type="button" class="close" id="editSectionHeaderCloseButton"><strong>×</strong></button>
+            </section>
+            <div id="sectionHeaderTitle">
+                <!--{Edited by the reportSectionHeaderTitleTemplate}-->
+            </div>
+
+            <form class="form-horizontal" role="form">
+                <div class="form-group" id="sectionHeaderFormGroup">
+                    <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
+                    <div class="col-sm-10">
+                        <div id="editSectionHeaderTitle">
+                            <!--{Edited by the reportSectionHeaderEditTitleTemplate}-->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
+                    <div class="col-sm-10">
+                        <div id="editSectionHeaderPosition">
+                            <!--{Edited by the reportSectionHeaderEditPositionTemplate}-->
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+            <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
+            <button class="btn btn-danger" id="deleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+            <br>
+            <br>
+        </li>
+    </ul>
+
+    <ul class="list-group" id="sectionHeaderAddSection" hidden>
+        <li class="list-group-item" style="display: block">
+            <section>
+                <button type="button" class="close" id="addSectionHeaderCloseButton"><strong>×</strong></button>
+            </section>
+            <div id="addSectionHeaderTitle">
+                <h4>
+                    <u>Add New Section Header:</u>
+                </h4>
+            </div>
+
+            <form class="form-horizontal" role="form">
+                <div class="form-group" id="addSectionHeaderFormGroup">
+                    <label for="addSectionTitle" class="col-sm-2 control-label">Section Title:</label>
+                    <div class="col-sm-10">
+                        <input id="addSectionTitle" class="form-control" placeholder="Enter Section Title"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
+                    <div class="col-sm-10">
+                        <input id="addSectionPosition" class="form-control" placeholder="Enter Agenda Position"/>
+                    </div>
+                </div>
+
+            </form>
+            <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
+            <button class="btn btn-danger" id="deleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+            <br>
+            <br>
+        </li>
+    </ul>
 
 </div>
 
-<div id="reportSectionHeader">
+
+<div id="reportAgendaItems">
 
 </div>
 
-<div id="reportSectionHeader">
+<div id="reportReferences">
 
 </div>
 
-<div id="reportSectionHeader">
+<div id="reportActions">
 
 </div>
 
 <script>
     (function () {
 
-        function UpdateSectionHeaderDisplay(data) {
-            $("#reportSectionHeader").empty();
-            var templateCopy = $("#reportSectionHeaderTemplate").clone().html();
-            var sectionHeader = templateCopy
-                .replace('{{report-section-header-message}}', data.sectionHeaderMessage)
-                .replace('{{report-section-header-dropdown-elements}}', data.sectionHeaderList)
-                .replace('{{}}')
-                };
+        $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
+            console.log("There was an error with the Ajax call! Is Ajax calling the correct URL and is the Server Accessible?");
+            $("#message").append("Error requesting item " + settings.url);
+        });
+
+        /// Methods for Report Section Header. ////////////////////////////////////////////////////////////////////////////////////////
+
+        $(document).ready(function () {
+            // Initial load (fetches the list of drop down headers and then populates the drop-down box if successful.
+            UpdateSectionHeaderDropDown();
+        });
+
+        $("#editSectionHeaderCloseButton").on("click", function () {
+            $("#sectionHeaderEditSection").attr("hidden", true);
+        });
+
+        $("#addSectionHeaderCloseButton").on("click", function () {
+            $("#addSectionTitle").val('');
+            $("#addSectionPosition").val('');
+            $("#sectionHeaderAddSection").attr("hidden", true);
+        });
+
+        $("#reportSectionHeaderEditButton").on('click', function () {
+            console.log("The Report Section Header edit button was clicked.");
+            $("#sectionHeaderEditSection").removeAttr("hidden");
+        });
+
+        $("#reportSectionHeaderAddButton").on('click', function () {
+            console.log("The Report Section Header add button was clicked.");
+            $("#sectionHeaderAddSection").removeAttr("hidden");
+            $("#addSectionTitle").focus();
+        });
+
+        $("#reportSectionHeaderAddButton").on('click', function () {
+            console.log("The Report Section Header add button was clicked.");
+        });
+
+        $('select[id="dropDownHeader"]').change(function () {
+            var id = $(this).val();
+            $("#updateSectionHeader").data("agenda-item-id", id);
+        });
+
+        function UpdateSectionHeaderDropDown() {
+            console.log("Update Section Header Drop Down Started");
+            $.ajax({
+                url: '@Url.Action("GetReportSectionHeaders", "Report")',
+                datatype: 'json',
+                success: function (response) {
+                    console.log("Update Section Header Drop-Down ajax function entered Success");
+                    if (response[0] != null) {
+                        console.log("Section Headers Found");
+                        SectionHeadersExist();
+                        var firstRun = false;
+                        $.each(response, function (key, value) {
+                            if (firstRun === false) {
+                                var id = value.Id;
+                                $("#updateSectionHeader").data("agenda-item-id", id);
+                                firstRun = true;
+                            }
+                            var option = $('<option/>').val(value.Id).text(value.Text).data('order', value.Position);
+                            $("#dropDownHeader").append(option);
+                        });
+                    } else {
+                        console.log("No Section Headers Found!");
+                        var message = "No Section Headers Found!";
+                        SectionHeadersNonexistent(message);
+                    }
+                },
+                fail: function (response) {
+                    console.log("Update Section Header Drop-Down ajax function entered Fail");
+                    console.log("Failed to get the list of Report Section Headers");
+                    var message = "Failed to load Section Headers!";
+                    SectionHeadersNonexistent(message);
+                }
+            });
+        };
+
+        function SectionHeadersNonexistent(message) {
+            $("#headerMessage").empty();
+            $("#dropDownHeader").empty();
+            $("#reportSectionHeaders").removeClass("panel-success");
+            $("#reportSectionHeaders").addClass("panel-warning");
+            $("#reportSectionHeaderEditButton").prop("disabled", true);
+            $("#reportSectionHeaderDropDown").attr("hidden");
+            var templateMessage = $("#reportSectionHeaderMessageTemplate").clone().html();
+            var sectionHeaderMessage = templateMessage
+                .replace("{{report-section-header-message}}", message);
+            $("#headerMessage").append(sectionHeaderMessage);
+        };
+
+        function SectionHeadersExist() {
+            $("#reportSectionHeaders").removeClass("panel-warning");
+            $("#reportSectionHeaders").addClass("panel-success");
+            $("#reportSectionHeaderEditButton").prop("disabled", false);
+            $("#reportSectionHeaderDropDown").removeAttr("hidden");
+            $("#headerMessage").empty();
+            $("#dropDownHeader").empty();
+        };
+
 
     }());
 </script>
