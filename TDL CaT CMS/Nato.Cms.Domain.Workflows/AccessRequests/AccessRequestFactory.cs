@@ -32,14 +32,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflow(IAccessRequest accessRequest,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IUrlService urlService, IMailHandler mailHandler)
+            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler)
         {
             var workflow = default(IAccessRequestWorkflow);
 
             switch (accessRequest.UserType)
             {
                 case Account.Roles.User:
-                    workflow = new AccessRequestUserWorkflow(accessRequest, rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, urlService, mailHandler);
+                    workflow = new AccessRequestUserWorkflow(accessRequest, rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler);
                     break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");

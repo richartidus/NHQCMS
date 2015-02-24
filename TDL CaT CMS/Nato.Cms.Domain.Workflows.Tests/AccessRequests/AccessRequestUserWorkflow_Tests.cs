@@ -317,7 +317,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowWithMocks.Workflow.StoreRequest();
 
             Assert.AreEqual(passedUser, passedAccount.User);
-            Assert.AreEqual(accessRequest.GroupId, passedAccount.GroupId);
+            Assert.AreEqual(accessRequest.GroupId, passedAccount.Group.Id);
             Assert.AreEqual(Account.Roles.User, passedAccount.Role);
             Assert.AreEqual(false, passedAccount.ApprovedByHoD);
             Assert.AreEqual(false, passedAccount.ApprovedByManager);
@@ -405,12 +405,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockUserRepo = new Mock<IUserRepository>();
             var mockAccountRepo = GetPreparedMockAccountRepository();
             var mockNotificationRepo = new Mock<INotificationRepository>();
+            var mockGroupRepo = GetPreparedMockGroupRepository();
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
 
             var workflow = new AccessRequestUserWorkflow(request, mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
-                mockNotificationRepo.Object, mockUrlService.Object, mockMailHandler.Object);
+                mockNotificationRepo.Object, mockGroupRepo.Object, mockUrlService.Object, mockMailHandler.Object);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {
@@ -423,6 +424,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             return workflowTestObject;
+        }
+
+        private Mock<IGroupRepository> GetPreparedMockGroupRepository()
+        {
+            var groupRepository = new Mock<IGroupRepository>();
+
+            groupRepository.Setup(repo => repo.Get(It.IsAny<int>())).Returns(new Group(1, "Test Group"));
+
+            return groupRepository;
         }
 
         /// <summary>

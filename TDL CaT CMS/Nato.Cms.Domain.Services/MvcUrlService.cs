@@ -8,7 +8,7 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.Domain.Services
 {
-    class MvcUrlService : IUrlService
+    public class MvcUrlService : IUrlService
     {
         private UrlHelper m_urlHelper;
 

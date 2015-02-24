@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel.Channels;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Models.Domain;
@@ -43,6 +44,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private readonly IAccountRepository m_accountRepository;
 
+        private readonly IGroupRepository m_groupRepository;
+
         /// <summary>
         /// Repository to access notification data.
         /// </summary>
@@ -67,7 +70,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use to send email.</param>
         public AccessRequestUserWorkflow(IAccessRequest request,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IUrlService urlService, IMailHandler mailHandler)
+            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository,
+            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler)
         {
             m_request = request;
             m_rankTitleRepository = rankTitleRepository;
@@ -75,6 +79,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             m_userRepository = userRepository;
             m_accountRepository = accountRepository;
             m_notificationRepository = notificationRepository;
+            m_groupRepository = groupRepository;
             m_urlService = urlService;
             m_mailHandler = mailHandler;
         }
@@ -97,10 +102,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Account with User role created from access request data.</returns>
         private Account GetAccountFromUser()
         {
+            var requestedGroup = m_groupRepository.Get((int)m_request.GroupId);
+
             var account = new Account
             {
                 User = m_user,
-                GroupId = (int)m_request.GroupId,
+                Group = requestedGroup,
                 Role = Account.Roles.User,
                 Status = GetPendingStatus((int)m_request.GroupId, m_user.Nationality.Id)
             };
@@ -293,11 +300,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (m_account.Status)
             {
                 case Account.AccountStatus.AwaitingHoDApproval:
-                    usersToNotify = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.GroupId, m_user.Nationality.Id)
+                    usersToNotify = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.Group.Id, m_user.Nationality.Id)
                         .Select(account => account.User);
                     break;
                 case Account.AccountStatus.AwaitingManagerApproval:
-                    usersToNotify = GetApprovalAccounts(Account.Roles.Manager, m_account.GroupId)
+                    usersToNotify = GetApprovalAccounts(Account.Roles.Manager, m_account.Group.Id)
                         .Select(account => account.User);
                     break;
                 default:
