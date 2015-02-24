@@ -471,7 +471,7 @@
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\DataLinkCategoryMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\DataLinkMap.cs" />
-    <Compile Include="NTDLIP\ModelMapping\PlatformDataLinkPriorityMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkImplementationMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformRoleMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\DataLinkImplementationPriorityMap.cs" />
