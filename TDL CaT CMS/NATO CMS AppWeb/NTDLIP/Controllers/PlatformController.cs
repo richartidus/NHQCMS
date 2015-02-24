@@ -51,9 +51,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Version = p.Version ?? "",
                     Role = p.Role != null ? p.Role.Name : "",
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
-                }).OrderBy(p=>p.Nation).ToList();
+                }).OrderBy(p => p.Nation).ToList();
 
-            return View("../../NTDLIP/Views/Platform/Index",model);
+            return View("../../NTDLIP/Views/Platform/Index", model);
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAntiForgeryToken]
         [RequireUserInGroup(3)]
         [GroupSideBar("groupId")]
-        public ActionResult Index(SearchBarViewModel model,int groupId)
+        public ActionResult Index(SearchBarViewModel model, int groupId)
         {
             MainViewModel mainModel = CreateMainViewModel(model);
 
@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Version = p.Version ?? "",
                     Role = p.Role != null ? p.Role.Name : "",
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
-                }).OrderBy(p=>p.Nation).ToList();
+                }).OrderBy(p => p.Nation).ToList();
 
             return View("../../NTDLIP/Views/Platform/Index", mainModel);
         }
@@ -95,9 +95,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Created main view model</returns>
         private MainViewModel CreateMainViewModel()
         {
-           return CreateMainViewModel(new SearchBarViewModel());
+            return CreateMainViewModel(new SearchBarViewModel());
         }
-        
+
         /// <summary>
         /// Creates the main model used in the view model
         /// </summary>
@@ -123,15 +123,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var searchCriteria = BuildSearchCriteria(model);
 
-            IEnumerable<Platform> platforms = default (IEnumerable<Platform>);
+            IEnumerable<Platform> platforms = default(IEnumerable<Platform>);
 
-            if (searchCriteria==default(Specification<Platform>))
+            if (searchCriteria == default(Specification<Platform>))
             {
                 platforms = _facade.PlatformRepository.Get();
             }
             else
             {
-               platforms =  _facade.PlatformRepository.Get(searchCriteria.Predicate);
+                platforms = _facade.PlatformRepository.Get(searchCriteria.Predicate);
             }
             return platforms;
         }
@@ -141,56 +141,72 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var searchCriteriaBuilder = new SpecificationBuilder<Platform>();
             if (model.NationId != null)
             {
-                searchCriteriaBuilder.AddAnd(p=>p.Owner.Id == model.NationId);
+                searchCriteriaBuilder.AddAnd(p => p.Owner.Id == model.NationId);
             }
             if (model.SearchText != null)
             {
                 /*
-             var searchTextLowered = model.SearchText.ToLower();
+                     var searchTextLowered = model.SearchText.ToLower();
                 
-             var searchTextSpecificationBuilder = new SpecificationBuilder<Platform>();
-             searchTextSpecificationBuilder.AddOr(
-                 p => p.Role.Name.ToLower().Contains(searchTextLowered));
+                     var searchTextSpecificationBuilder = new SpecificationBuilder<Platform>();
+                     searchTextSpecificationBuilder.AddOr(
+                         p => p.Role.Name.ToLower().Contains(searchTextLowered));
 
-          searchTextSpecificationBuilder.AddOr(
-              p => p.Version.ToLower().Contains(searchTextLowered));
+                  searchTextSpecificationBuilder.AddOr(
+                      p => p.Version.ToLower().Contains(searchTextLowered));
           
-searchTextSpecificationBuilder.AddOr(
-p => p.Name.ToLower().Contains(searchTextLowered));
+                    searchTextSpecificationBuilder.AddOr(
+                    p => p.Name.ToLower().Contains(searchTextLowered));
              
-searchTextSpecificationBuilder.AddOr(
-p => p.Comment.ToLower().Contains(searchTextLowered));
+                    searchTextSpecificationBuilder.AddOr(
+                    p => p.Comment.ToLower().Contains(searchTextLowered));
 
                 searchCriteriaBuilder.AddAnd(searchTextSpecificationBuilder.ToSpecification());
                 */
             }
             if (model.DataLinkServiceFrom != null)
             {
-                //TODO Add once implementation details are stored correctly
-                /*
                 var dataLinkServiceFrom = new DateTime(model.DataLinkServiceFrom.Value, 1, 1);
-                searchCriteriaBuilder.AddAnd(p=>p.StartDate>=dataLinkServiceFrom);
-                 */ 
+
+                //TODO Research need for this embedded IF.  Currently required as otherwise search returns platforms because other Data Links they implement
+                if (model.DataLinkId == null)
+                {
+                    searchCriteriaBuilder.AddAnd(
+                        p => p.DataLinks.Count(implementation => implementation.StartDate >= dataLinkServiceFrom) > 0);
+                }
+                else
+                {
+                    searchCriteriaBuilder.AddAnd(
+                        p => p.DataLinks.Count(implementation => implementation.StartDate >= dataLinkServiceFrom && implementation.DataLink.Id ==model.DataLinkId) > 0);
+                }
             }
             if (model.DataLinkServiceTo != null)
             {
-                //TODO Add once implementation details are stored correctly
-                /*
                 var dataLinkServiceTo = new DateTime(model.DataLinkServiceTo.Value, 1, 1);
-                searchCriteriaBuilder.AddAnd(p=>p.EndDate<=dataLinkServiceTo);                
-                 */ 
+                
+                //TODO Research need for this embedded IF.  Currently required as otherwise search returns platforms because other Data Links they implement
+                if (model.DataLinkId==null)
+                {
+                    searchCriteriaBuilder.AddAnd(
+                        p => p.DataLinks.Count(implementation => implementation.EndDate <= dataLinkServiceTo) > 0);
+                }
+                else
+                {
+                    searchCriteriaBuilder.AddAnd(
+                        p => p.DataLinks.Count(implementation => implementation.EndDate <= dataLinkServiceTo && implementation.DataLink.Id == model.DataLinkId) > 0);
+                }
             }
             if (model.SourceReleaseFrom != null)
             {
-                searchCriteriaBuilder.AddAnd(p=>p.SourceReleaseDate>= model.SourceReleaseFrom);
+                searchCriteriaBuilder.AddAnd(p => p.SourceReleaseDate >= model.SourceReleaseFrom);
             }
             if (model.SourceReleaseTo != null)
             {
-                searchCriteriaBuilder.AddAnd(p => p.SourceReleaseDate <= model.SourceReleaseTo);            
+                searchCriteriaBuilder.AddAnd(p => p.SourceReleaseDate <= model.SourceReleaseTo);
             }
             if (model.DataLinkId != null)
             {
-                searchCriteriaBuilder.AddAnd(p=>p.DataLinks.Count(implementation=>implementation.DataLink.Id ==model.DataLinkId)>0);
+                searchCriteriaBuilder.AddAnd(p => p.DataLinks.Count(implementation => implementation.DataLink.Id == model.DataLinkId) > 0);
             }
 
             return searchCriteriaBuilder.ToSpecification();
@@ -202,12 +218,12 @@ p => p.Comment.ToLower().Contains(searchTextLowered));
         /// <param name="searchModel">Model to populate</param>
         private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
-            
-            var nations = _facade.ParticipatingEntityRepository.Get<Nation>().OrderBy(n=>n.Name);
+
+            var nations = _facade.ParticipatingEntityRepository.Get<Nation>().OrderBy(n => n.Name);
             searchModel.Nations = new SelectList(nations, "Id", "Name");
 
-            var datalinks = _facade.DataLinkRepository.Get().OrderBy(dl=>dl.Name);
-            searchModel.DataLinks = new SelectList(datalinks,"Id","Name"); 
+            var datalinks = _facade.DataLinkRepository.Get().OrderBy(dl => dl.Name);
+            searchModel.DataLinks = new SelectList(datalinks, "Id", "Name");
         }
     }
 }
