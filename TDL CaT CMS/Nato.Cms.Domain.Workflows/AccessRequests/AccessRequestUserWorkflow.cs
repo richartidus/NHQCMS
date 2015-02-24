@@ -136,7 +136,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var containsActiveHod = m_accountRepository
                 .Get(account =>
-                    account.GroupId == groupId
+                    account.Group.Id == groupId
                     && account.Role == Account.Roles.HeadOfDelegation
                     && account.User.Nationality.Id == nationId
                     && account.Status == Account.AccountStatus.Activated)
@@ -293,9 +293,20 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (m_account.Status)
             {
                 case Account.AccountStatus.AwaitingHoDApproval:
-                    usersToNotify = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.GroupId,
-                        m_user.Nationality.Id).Select(account => account.User);
+                    usersToNotify = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.GroupId, m_user.Nationality.Id)
+                        .Select(account => account.User);
                     break;
+                case Account.AccountStatus.AwaitingManagerApproval:
+                    usersToNotify = GetApprovalAccounts(Account.Roles.Manager, m_account.GroupId)
+                        .Select(account => account.User);
+                    break;
+                default:
+                    throw new Exception("Invalid account status.");
+            }
+
+            if (usersToNotify == null)
+            {
+                throw new Exception("No users to notify.");
             }
 
             foreach (var user in usersToNotify)
@@ -311,7 +322,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private IEnumerable<Account> GetApprovalAccounts(Account.Roles userType, int groupId, int? nationId = null)
         {
             var accounts = m_accountRepository.Get(account =>
-                account.GroupId == groupId
+                account.Group.Id == groupId
                 && account.Role == userType
                 && account.Status == Account.AccountStatus.Activated);
 

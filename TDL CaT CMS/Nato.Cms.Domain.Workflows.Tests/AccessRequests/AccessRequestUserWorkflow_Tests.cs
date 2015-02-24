@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -353,6 +354,43 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var expectedUsers = GetTestUsers();
             Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
+            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[1].Email)));
+            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[2].Email)));
+        }
+
+        /// <summary>
+        /// Ensures that a groups managers in a group are notified of a new access
+        /// request when no HoD exists for the nation/group in the access request.
+        /// </summary>
+        [TestMethod]
+        public void NotifyManagersIfNoHods_Test()
+        {
+            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            accessRequest.GroupId = 2;
+            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var passedMessage = default(MailMessage);
+            workflowWithMocks.MockMailHandler.Setup(
+                mailHandler => mailHandler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns((string primaryAddress, string additionalAddress) =>
+                    new MailMessage("cms-support@borwell.com", primaryAddress));
+            workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
+                mailMessage =>
+                {
+                    passedMessage = mailMessage;
+                });
+            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
+                account =>
+                {
+                    account.Group = new Group(2, "Test Group Name");
+                });
+
+            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.NotifySubmission();
+
+            var expectedUsers = GetTestUsers();
+            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
+            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[1].Email)));
+            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[2].Email)));
         }
 
         /// <summary>
@@ -410,20 +448,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 {
                     Role = Account.Roles.Manager,
                     Group = new Group(1, "TestGroup"),
-                    User = users[0],
+                    User = users[1],
                     Status = Account.AccountStatus.Activated
                 },
                 new Account(3)
                 {
                     Role = Account.Roles.Manager,
-                    Group = new Group(1, "TestGroup"),
-                    User = users[0],
+                    Group = new Group(2, "TestGroup2"),
+                    User = users[2],
                     Status = Account.AccountStatus.Activated
                 }
             };
 
             accountRepository.Setup(v => v.Get(It.IsAny<Expression<Func<Account, bool>>>(),false))
-                .Returns<Expression<Func<Account, bool>>, bool>((expression, b) => accounts);
+                .Returns<Expression<Func<Account, bool>>, bool>((expression, b) => accounts.Where(expression.Compile()));
 
             return accountRepository;
         }
