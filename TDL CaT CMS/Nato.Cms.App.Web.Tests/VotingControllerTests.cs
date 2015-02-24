@@ -115,8 +115,7 @@ namespace Nato.Cms.App.Web.Tests
             var httpResult = controller.VotingResults(4000) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpResult);
-            Assert.AreEqual(HttpStatusCode.NotFound, httpResult.StatusCode);
-
+            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpResult.StatusCode);
 
             
            
