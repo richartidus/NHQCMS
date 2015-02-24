@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Net.Mail;
 using Moq;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Workflows.AccessRequests;
@@ -248,6 +250,32 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             }
 
             return repository;
+        }
+
+        /// <summary>
+        /// Gets a mocked mail handler which mocks NewMailMessageFromSystem().
+        /// </summary>
+        /// <returns>Mocked mail handler.</returns>
+        public static Mock<IMailHandler> GetMockedMailHandler()
+        {
+            const string NO_REPLY_ADDRESS = "cms-support@borwell.com";
+
+            var mockMailHandler = new Mock<IMailHandler>();
+            
+            mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns((string primaryAddress, string additionalAddress) =>
+                {
+                    var mailMessage = new MailMessage(NO_REPLY_ADDRESS, primaryAddress);
+
+                    if (additionalAddress != null)
+                    {
+                        mailMessage.To.Add(additionalAddress);
+                    }
+
+                    return mailMessage;
+                });
+
+            return mockMailHandler;
         }
     }
 }

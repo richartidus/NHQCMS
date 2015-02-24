@@ -330,10 +330,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedMessage = default(MailMessage);
-            workflowWithMocks.MockMailHandler.Setup(
-                mailHandler => mailHandler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
-                .Returns((string primaryAddress, string additionalAddress) => 
-                    new MailMessage("cms-support@borwell.com", primaryAddress));
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
                 mailMessage =>
                 {
@@ -365,10 +361,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.GroupId = 2;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedMessage = default(MailMessage);
-            workflowWithMocks.MockMailHandler.Setup(
-                mailHandler => mailHandler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
-                .Returns((string primaryAddress, string additionalAddress) =>
-                    new MailMessage("cms-support@borwell.com", primaryAddress));
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
                 mailMessage =>
                 {
@@ -396,13 +388,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
         private WorkflowWithMockedRepos GetWorkflowWithMockedRepositories(IAccessRequest request)
         {
+            var mockUrlService = new Mock<IUrlService>();
+            var mockMailHandler = AccessRequestTestShared.GetMockedMailHandler();
             var mockRankTitleRepo = AccessRequestTestShared.GetPreparedMockNatoRankTitleRepository();
             var mockParticipatingEntityRepo = AccessRequestTestShared.GetPreparedMockParticipatingEntityRepo();
             var mockAccountRepo = AccessRequestTestShared.GetPreparedMockAccountRepository();
             var mockGroupRepo = AccessRequestTestShared.GetPreparedMockGroupRepository();
             var mockUserRepo = new Mock<IUserRepository>();
-            var mockUrlService = new Mock<IUrlService>();
-            var mockMailHandler = new Mock<IMailHandler>();
             var mockNotificationRepo = new Mock<INotificationRepository>();
 
             var workflow = new AccessRequestUserWorkflow(request, mockRankTitleRepo.Object,
