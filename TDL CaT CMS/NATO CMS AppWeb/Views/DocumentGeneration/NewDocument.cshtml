@@ -1,84 +1,88 @@
 @using System.Text.RegularExpressions
 @using System.Web.Mvc.Html
 @using Nato.Cms.App.Web.Models
-@model DocumentGenerationViewModel
+@section Styles {
 
+    @Styles.Render("~/Content/BootstrapExtensions");
+}
+@model DocumentGenerationViewModel
 @{
     ViewBag.Title = string.Format("New {0} Document for {1}", Model.DocType.Title, Model.Group.Name);
 }
-<div class="form-horizontal">
-    <h2>@ViewBag.Title</h2>
-    <div class="form-group">
-        <label for="classification" class="col-sm-3 control-label">Classification:</label>
-        <div class="col-sm-9">
-            <select id="Classification" class="Classification form-control">
-                <option></option>
-                @foreach (var c in Model.Classifications)
-                {
-                    <option>@c.Name</option>
-                    <option class="hidden">@c.Name</option>
-                }
-            </select>
-        </div>
-    </div>
-    <div class="form-group">
-        <label for="Releaseability" class="col-sm-3 control-label">Releasability:</label>
-        <div class="col-sm-9">
-            <select id="Releaseability" class="Releaseability form-control">
-                <option></option>
-                @foreach (var r in Model.Releasabilities)
-                {
-                    <option>@r.Name</option>
-                    <option class="hidden">@r.Name</option>
-                }
-            </select>
-        </div>
-    </div>
 
-    @if (Model.Dnco.Contains("Relevancy"))
-    {  <div class="form-group">
-        <label for="DocRelevancy" class="col-sm-3 control-label">Document Relevancy:</label>
-        <div class="col-sm-9">
-            <select id="DocRelevancy" class="DocRelevancy form-control">
-                <option></option>
-                @foreach (var rel in Model.DocRelevancies)
-                {
-                    <option>@rel.Key</option>
-                    <option class="hidden">@rel.Value</option>
-                }
-            </select>
-        </div>
-    </div>
-    }
-
-    @if (Model.Dnco.Contains("ConfigurationItem"))
-    {
+<h2>@ViewBag.Title</h2>
+    <div class="form-horizontal">
         <div class="form-group">
-            <label for="ConfigItem" class="col-sm-3 control-label">Configuration Item:</label>
+            <label for="classification" class="col-sm-3 control-label">Classification:</label>
             <div class="col-sm-9">
-            <select id="ConfigItem" class="ConfigItem form-control">
-                <option></option>
-                @foreach (var item in Model.Items)
-                {
-                    <option>@item.Name</option>
-                    <option class="hidden">@item.Abbreviation</option>
-                }
-            </select>
+                <select id="Classification" class="Classification form-control">
+                    <option></option>
+                    @foreach (var c in Model.Classifications)
+                    {
+                        <option>@c.Name</option>
+                        <option class="hidden">@c.Name</option>
+                    }
+                </select>
+            </div>
         </div>
+        <div class="form-group">
+            <label for="Releaseability" class="col-sm-3 control-label">Releasability:</label>
+            <div class="col-sm-9">
+                <select id="Releaseability" class="Releaseability form-control">
+                    <option></option>
+                    @foreach (var r in Model.Releasabilities)
+                    {
+                        <option>@r.Name</option>
+                        <option class="hidden">@r.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        @if (Model.Dnco.Contains("Relevancy"))
+        {  <div class="form-group">
+            <label for="DocRelevancy" class="col-sm-3 control-label">Document Relevancy:</label>
+            <div class="col-sm-9">
+                <select id="DocRelevancy" class="DocRelevancy form-control">
+                    <option></option>
+                    @foreach (var rel in Model.DocRelevancies)
+                    {
+                        <option>@rel.Key</option>
+                        <option class="hidden">@rel.Value</option>
+                    }
+                </select>
+            </div>
+        </div>
+        }
+
+        @if (Model.Dnco.Contains("ConfigurationItem"))
+        {
+            <div class="form-group">
+                <label for="ConfigItem" class="col-sm-3 control-label">Configuration Item:</label>
+                <div class="col-sm-9">
+                    <select id="ConfigItem" class="ConfigItem form-control">
+                        <option></option>
+                        @foreach (var item in Model.Items)
+                        {
+                            <option>@item.Name</option>
+                            <option class="hidden">@item.Abbreviation</option>
+                        }
+                    </select>
+                </div>
             </div>
 
-    }
+        }
 
-    @{
-        <div class="form-group">
-            <label for="Title" class="col-sm-3 control-label">Title:</label>
-            <div class="col-sm-9">
+        @{
+            <div class="form-group">
+                <label for="Title" class="col-sm-3 control-label">Title:</label>
+                <div class="col-sm-9">
                     @Html.TextBoxFor(m => m.Title, new { id = "DocNumberInput", @class = "form-control" })
+                </div>
             </div>
-        </div>
-    }
+        }
 
-</div>
+    </div>
 
 
     <div id="docNumber" class="row-fluid">
@@ -139,12 +143,14 @@
                             <span class="Title">@Model.Title</span>
                                 break;
                             case "Number":
-                            <span class="number">@if (Model.ConfigNumber > 0)
-                            {@Model.ConfigNumber}</span>
-                            break;
+                            <span class="number">
+                                @if (Model.ConfigNumber > 0)
+                                {@Model.ConfigNumber}
+                            </span>
+                                break;
                             case "CPNumber":
                             <span>@Model.DocumentLink.First().Name</span>
-                            break;
+                                break;
                         }
                     }
                 }
@@ -152,9 +158,9 @@
         </p>
     </div>
 
-    <div class="row-fluid">
-        <button class="btn btn-danger" id="submit">Create Document</button>
-    </div>
+<div class="row-fluid">
+    <button class="btn btn-danger" id="submit">Create Document</button>
+</div>
 <div class="span6" id="MultiLinksPartial" style="display: none">
     @{
         Html.RenderPartial("_MultiLinkDocumentSelectionPartial", new MultiLinkDocumentsViewModel());
@@ -169,6 +175,7 @@
 
 @Scripts.Render("~/bundles/jquery-ui")
 @Styles.Render("~/Content/jquery-ui")
+
 <script type="text/javascript">
 
     $(document).ready(function() {
@@ -214,7 +221,7 @@
             } else {
                 update(val, id);
             }
-            
+
         });
 
         $('#submit').click(function() {
