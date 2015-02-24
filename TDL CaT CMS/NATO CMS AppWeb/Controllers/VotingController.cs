@@ -84,6 +84,12 @@ namespace Nato.Cms.App.Web.Controllers
             return View("VotingPeriodDocumentsIndex", model);
         }
 
+        /// <summary>
+        /// Return a list of voting results for a specific group.
+        /// If the group does not exist, a HttpNotFound is delivered
+        /// </summary>
+        /// <param name="groupId">Group to show voting results for</param>
+        /// <returns></returns>
         [GroupSideBar("groupId")]
         public ActionResult VotingResults(int groupId)
         {
