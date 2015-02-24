@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
             var mockDataLink = new Mock<IDataLinkRepository>();
             var mockParticipatingEntity = new Mock<IParticipatingEntityRepository>();
             var mockPlatformRole = new Mock<IPlatformRoleRepository>();
-            var mockPlatformDataPriority = new Mock<IPlatformDataLinkPriorityRepository>();
+          
 
             return new Mock<NtdlipFacade>(mockService.Object,
                 mockPlatform.Object,
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
                 mockPriority.Object,
                 mockCategory.Object,
                 mockDataLink.Object,
-                mockPlatformDataPriority.Object,
+          
                 mockParticipatingEntity.Object);
         }
 
@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
 
       
     
-        public static Mock<IPlatformDataLinkPriorityRepository> MockPlatformDataPrioritySetup()
+        public static IEnumerable<DataLinkImplementationDetail> MockPlatformDataPrioritySetup()
         {
 
             var priorityOne = new DataLinkImplementationPriority("Primary", 1);
@@ -208,11 +208,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
                 }
             };
 
-            var mockPlatformDataLink = new Mock<IPlatformDataLinkPriorityRepository>();
 
-            mockPlatformDataLink.Setup(p => p.Get(false)).Returns(platformDataLinks);
 
-            return mockPlatformDataLink;
+            return platformDataLinks;
         }
 
         

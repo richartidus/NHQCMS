@@ -481,12 +481,10 @@
     <Compile Include="NTDLIP\Repositiories\DataLinkRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\ICategoryRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IDataLinkRepository.cs" />
-    <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformDataLinkPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRoleRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IDataLinkImplementationPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IServiceRepository.cs" />
-    <Compile Include="NTDLIP\Repositiories\PlatformDataLinkPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformRoleRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\DataLinkImplementationPriorityRepository.cs" />

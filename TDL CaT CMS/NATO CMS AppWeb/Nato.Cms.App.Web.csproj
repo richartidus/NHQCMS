@@ -194,7 +194,6 @@
     <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\CategoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\DataLinkRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\PlatformDataPriorityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\PlatformRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\PlatformRoleRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\DataLinkImplementationPriorityRepositoryDependancyResolver.cs" />
