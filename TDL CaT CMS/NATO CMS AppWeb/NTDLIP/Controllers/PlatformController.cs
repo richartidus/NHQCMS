@@ -145,24 +145,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             if (model.SearchText != null)
             {
-                /*
-                     var searchTextLowered = model.SearchText.ToLower();
-                
-                     var searchTextSpecificationBuilder = new SpecificationBuilder<Platform>();
-                     searchTextSpecificationBuilder.AddOr(
-                         p => p.Role.Name.ToLower().Contains(searchTextLowered));
+                //TODO determine why the embedded specification predicates do not work with EF. 
+                var searchTextLowered = model.SearchText.ToLower();
 
-                  searchTextSpecificationBuilder.AddOr(
-                      p => p.Version.ToLower().Contains(searchTextLowered));
-          
-                    searchTextSpecificationBuilder.AddOr(
-                    p => p.Name.ToLower().Contains(searchTextLowered));
-             
-                    searchTextSpecificationBuilder.AddOr(
-                    p => p.Comment.ToLower().Contains(searchTextLowered));
+                searchCriteriaBuilder.AddAnd(p =>
+                    p.Role.Name.ToLower().Contains(searchTextLowered) ||
+                    p.Version.ToLower().Contains(searchTextLowered) ||
+                    p.Name.ToLower().Contains(searchTextLowered) ||
+                    p.Comment.ToLower().Contains(searchTextLowered)
 
-                searchCriteriaBuilder.AddAnd(searchTextSpecificationBuilder.ToSpecification());
-                */
+                    );
             }
             if (model.DataLinkServiceFrom != null)
             {
@@ -177,15 +169,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 else
                 {
                     searchCriteriaBuilder.AddAnd(
-                        p => p.DataLinks.Count(implementation => implementation.StartDate >= dataLinkServiceFrom && implementation.DataLink.Id ==model.DataLinkId) > 0);
+                        p => p.DataLinks.Count(implementation => implementation.StartDate >= dataLinkServiceFrom && implementation.DataLink.Id == model.DataLinkId) > 0);
                 }
             }
             if (model.DataLinkServiceTo != null)
             {
                 var dataLinkServiceTo = new DateTime(model.DataLinkServiceTo.Value, 1, 1);
-                
+
                 //TODO Research need for this embedded IF.  Currently required as otherwise search returns platforms because other Data Links they implement
-                if (model.DataLinkId==null)
+                if (model.DataLinkId == null)
                 {
                     searchCriteriaBuilder.AddAnd(
                         p => p.DataLinks.Count(implementation => implementation.EndDate <= dataLinkServiceTo) > 0);
