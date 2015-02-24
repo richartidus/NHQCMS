@@ -17,6 +17,7 @@ using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Services;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -47,6 +48,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IProfileService m_profileService = default(IProfileService);
 
+        private IUrlService m_urlService = default(IUrlService);
+
         /// <summary>
         /// MailHandler to use to send mail messages.
         /// </summary>
@@ -63,12 +66,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public UserController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IMailHandler mailHandler, ILogger logger)
+        public UserController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
             : base(repositoryFacade.UserRepository)
         {
             m_repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_urlService = urlService;
             m_mailHandler = mailHandler;
             m_logger = logger;
         }
@@ -256,8 +260,8 @@ namespace Nato.Cms.App.Web.Controllers
                             var usersToNotify = GetGroupManagers(targetAccount.Group);
                             foreach (var userToNotify in usersToNotify)
                             {
-                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler,
-                                userToNotify, Notification.Categories.Action,
+                                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
+                                userToNotify.CmsUser, Notification.Categories.Action,
                                 String.Format("A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now approve or reject the access request.",
                                     targetAccount.User.FirstName, targetAccount.User.LastName, targetAccount.Group.Name),
                                 "User", "Pending");
@@ -313,8 +317,8 @@ namespace Nato.Cms.App.Web.Controllers
                             }
                             else
                             {
-                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler,
-                                systemUser, Notification.Categories.Information,
+                                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
+                                systemUser.CmsUser, Notification.Categories.Information,
                                 String.Format("Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
                                     targetAccount.Group.Name),
                                 "Group", "Manage/" + targetAccount.GroupId);
@@ -366,8 +370,8 @@ namespace Nato.Cms.App.Web.Controllers
                             }
                             else
                             {
-                                NotificationHelper.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler,
-                                systemUser, Notification.Categories.Information,
+                                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
+                                systemUser.CmsUser, Notification.Categories.Information,
                                 String.Format("Your request for access to a support staff group has been activated. You can now access the group in the CMS.",
                                     targetAccount.Group.Name),
                                 "Group", "Manage/" + targetAccount.GroupId);

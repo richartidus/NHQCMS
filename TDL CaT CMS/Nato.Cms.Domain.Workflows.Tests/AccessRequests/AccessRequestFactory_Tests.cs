@@ -2,6 +2,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 
@@ -24,10 +25,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var userRepo = new Mock<IUserRepository>().Object;
             var accountRepo = new Mock<IAccountRepository>().Object;
             var notificationRepo = new Mock<INotificationRepository>().Object;
+            var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
             var model = GetValidRequest();
 
-            var workflow = AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mailHandler);
+            var workflow = AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockUrlService, mailHandler);
 
             Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserWorkflow));
         }
@@ -44,11 +46,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accountRepo = new Mock<IAccountRepository>().Object;
             var notificationRepo = new Mock<INotificationRepository>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
+            var mockUrlService = new Mock<IUrlService>().Object;
             var model = GetValidCommonModel();
 
             try
             {
-                AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mailHandler);
+                AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockUrlService, mailHandler);
                 Assert.Fail("Exception was not thrown.");
             }
             catch (NoUserTypeException) { }

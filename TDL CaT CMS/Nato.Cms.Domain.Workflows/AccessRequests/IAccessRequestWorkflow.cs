@@ -1,3 +1,5 @@
+using System.ServiceModel.Channels;
+
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     /// <summary>

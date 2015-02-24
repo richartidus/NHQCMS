@@ -1,7 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.ServiceModel.Channels;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -45,6 +48,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private readonly INotificationRepository m_notificationRepository;
 
+        private readonly IUrlService m_urlService;
+
         /// <summary>
         /// Handler to use to send mail messages.
         /// </summary>
@@ -62,7 +67,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use to send email.</param>
         public AccessRequestUserWorkflow(IAccessRequest request,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IMailHandler mailHandler)
+            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IUrlService urlService, IMailHandler mailHandler)
         {
             m_request = request;
             m_rankTitleRepository = rankTitleRepository;
@@ -70,6 +75,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             m_userRepository = userRepository;
             m_accountRepository = accountRepository;
             m_notificationRepository = notificationRepository;
+            m_urlService = urlService;
             m_mailHandler = mailHandler;
         }
         
@@ -294,7 +300,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             foreach (var user in usersToNotify)
             {
-                
+                NotificationService.CreateNotification(m_notificationRepository, m_mailHandler, m_urlService,
+                    user, Notification.Categories.Action,
+                    String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
+                        m_account.Group.Name, m_user.FirstName, m_user.LastName),
+                    "User", "Pending");
             }
         }
 

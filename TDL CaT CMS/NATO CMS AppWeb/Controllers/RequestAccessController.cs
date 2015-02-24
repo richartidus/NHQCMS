@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
@@ -36,6 +37,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IProfileService m_profileService = default(IProfileService);
 
+        private readonly IUrlService m_urlService = default(IUrlService);
+
         /// <summary>
         /// Handler to use for sending emails.
         /// </summary>
@@ -47,11 +50,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public RequestAccessController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IMailHandler mailHandler)
+        public RequestAccessController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler)
         {
             m_repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_urlService = urlService;
             m_mailHandler = mailHandler;
         }
 
@@ -94,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var workflow = AccessRequestFactory.GetWorkflow(model,
                             m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
-                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_repositoryFacade.NotificationRepository, m_mailHandler);
+                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_repositoryFacade.NotificationRepository, m_urlService, m_mailHandler);
                         workflow.StoreRequest();
 
                         //AccountHelper.NotifyApprovalUsers(pendingAccount, m_membershipService, m_profileService, m_repositoryFacade, isSupportStaffRequest);

@@ -1,6 +1,7 @@
 using System;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -31,14 +32,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflow(IAccessRequest accessRequest,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IMailHandler mailHandler)
+            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IUrlService urlService, IMailHandler mailHandler)
         {
             var workflow = default(IAccessRequestWorkflow);
 
             switch (accessRequest.UserType)
             {
                 case Account.Roles.User:
-                    workflow = new AccessRequestUserWorkflow(accessRequest, rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, mailHandler);
+                    workflow = new AccessRequestUserWorkflow(accessRequest, rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, urlService, mailHandler);
                     break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");

@@ -13,6 +13,7 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Services;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -45,6 +46,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IProfileService m_profileService = default(IProfileService);
 
+        private readonly IUrlService m_urlService = default(IUrlService);
+
         /// <summary>
         /// Mail handler to use to send emails.
         /// </summary>
@@ -59,11 +62,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Group controller constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IMailHandler mailHandler, ILogger logger)
+        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
+            m_urlService = urlService;
             m_mailHandler = mailHandler;
             m_logger = logger;
         }
@@ -486,7 +490,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
                     var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, _repositoryFacade);
-                    AccountHelper.NotifyApprovalUsers(newAccount, m_membershipService, m_profileService, m_mailHandler, _repositoryFacade);
+                    AccountHelper.NotifyApprovalUsers(newAccount, m_membershipService, m_profileService, m_urlService, m_mailHandler, _repositoryFacade);
 
                     result = RedirectToAction("JoinList");
                 }

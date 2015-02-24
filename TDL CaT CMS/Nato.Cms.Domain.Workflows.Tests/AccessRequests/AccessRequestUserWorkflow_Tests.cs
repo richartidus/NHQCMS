@@ -1,8 +1,12 @@
+using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 
@@ -329,16 +333,26 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedMessage = default(MailMessage);
+            workflowWithMocks.MockMailHandler.Setup(
+                mailHandler => mailHandler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns((string primaryAddress, string additionalAddress) => 
+                    new MailMessage("cms-support@borwell.com", primaryAddress));
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
                 mailMessage =>
                 {
                     passedMessage = mailMessage;
                 });
+            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
+                account =>
+                {
+                    account.Group = new Group(1, "Test Group Name");
+                });
 
             workflowWithMocks.Workflow.StoreRequest();
             workflowWithMocks.Workflow.NotifySubmission();
 
-            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(accessRequest.Email)));
+            var expectedUsers = GetTestUsers();
+            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
         }
 
         /// <summary>
@@ -351,13 +365,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockRankTitleRepo = GetPreparedMockNatoRankTitleRepository();
             var mockParticipatingEntityRepo = GetPreparedMockParticipatingEntityRepo();
             var mockUserRepo = new Mock<IUserRepository>();
-            var mockAccountRepo = new Mock<IAccountRepository>();
+            var mockAccountRepo = GetPreparedMockAccountRepository();
             var mockNotificationRepo = new Mock<INotificationRepository>();
+            var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
 
             var workflow = new AccessRequestUserWorkflow(request, mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
-                mockNotificationRepo.Object, mockMailHandler.Object);
+                mockNotificationRepo.Object, mockUrlService.Object, mockMailHandler.Object);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {
@@ -370,6 +385,71 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             return workflowTestObject;
+        }
+
+        /// <summary>
+        /// Gets a mocked account repository which contains test objects for certain IDs.
+        /// </summary>
+        /// <returns>Mocked Account repository with test data.</returns>
+        private Mock<IAccountRepository> GetPreparedMockAccountRepository()
+        {
+            var accountRepository = new Mock<IAccountRepository>();
+
+            var users = GetTestUsers();
+
+            var accounts = new List<Account>
+            {
+                new Account(1)
+                {
+                    Role = Account.Roles.HeadOfDelegation,
+                    Group = new Group(1, "TestGroup"),
+                    User = users[0],
+                    Status = Account.AccountStatus.Activated
+                },
+                new Account(2)
+                {
+                    Role = Account.Roles.Manager,
+                    Group = new Group(1, "TestGroup"),
+                    User = users[0],
+                    Status = Account.AccountStatus.Activated
+                },
+                new Account(3)
+                {
+                    Role = Account.Roles.Manager,
+                    Group = new Group(1, "TestGroup"),
+                    User = users[0],
+                    Status = Account.AccountStatus.Activated
+                }
+            };
+
+            accountRepository.Setup(v => v.Get(It.IsAny<Expression<Func<Account, bool>>>(),false))
+                .Returns<Expression<Func<Account, bool>>, bool>((expression, b) => accounts);
+
+            return accountRepository;
+        }
+
+        private List<User> GetTestUsers()
+        {
+            var users = new List<User>
+            {
+                new User(1)
+                {
+                    Email = "TestUser1@borwell.com",
+                    Nationality = GetTestNation()
+                },
+                new User(2)
+                {
+                    Email = "TestUser2@borwell.com",
+                    Nationality = GetTestNation()
+                },
+                new User(3)
+                {
+                    Email = "TestUser3@borwell.com",
+                    Nationality = GetTestNation()
+                }
+            };
+
+            return users;
         }
 
         /// <summary>
