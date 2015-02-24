@@ -346,7 +346,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
                 account =>
                 {
-                    account.Group = new Group(1, "Test Group Name");
+                    account.Group = GetSampleGroup();
                 });
 
             workflowWithMocks.Workflow.StoreRequest();
@@ -430,9 +430,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var groupRepository = new Mock<IGroupRepository>();
 
-            groupRepository.Setup(repo => repo.Get(It.IsAny<int>())).Returns(new Group(1, "Test Group"));
+            groupRepository.Setup(repo => repo.Get(1)).Returns(GetSampleGroup());
+            groupRepository.Setup(repo => repo.Get(2)).Returns(new Group(2, "Test Group Name"));
 
             return groupRepository;
+        }
+
+        private Group GetSampleGroup()
+        {
+            return new Group(1, "Test Group");
         }
 
         /// <summary>
@@ -450,21 +456,21 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 new Account(1)
                 {
                     Role = Account.Roles.HeadOfDelegation,
-                    Group = new Group(1, "TestGroup"),
+                    Group = GetSampleGroup(),
                     User = users[0],
                     Status = Account.AccountStatus.Activated
                 },
                 new Account(2)
                 {
                     Role = Account.Roles.Manager,
-                    Group = new Group(1, "TestGroup"),
+                    Group = GetSampleGroup(),
                     User = users[1],
                     Status = Account.AccountStatus.Activated
                 },
                 new Account(3)
                 {
                     Role = Account.Roles.Manager,
-                    Group = new Group(2, "TestGroup2"),
+                    Group = new Group(2, "Test Group Name"),
                     User = users[2],
                     Status = Account.AccountStatus.Activated
                 }

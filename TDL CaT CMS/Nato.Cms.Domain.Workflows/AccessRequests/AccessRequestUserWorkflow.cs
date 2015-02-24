@@ -20,8 +20,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private readonly IAccessRequest m_request;
 
+        /// <summary>
+        /// The account that belongs to the access request.
+        /// </summary>
         private Account m_account;
 
+        /// <summary>
+        /// The user that the access request is for.
+        /// </summary>
         private User m_user;
 
         /// <summary>
@@ -44,6 +50,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private readonly IAccountRepository m_accountRepository;
 
+        /// <summary>
+        /// Repository to access group data.
+        /// </summary>
         private readonly IGroupRepository m_groupRepository;
 
         /// <summary>
@@ -51,6 +60,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private readonly INotificationRepository m_notificationRepository;
 
+        /// <summary>
+        /// Service for working with URLs.
+        /// </summary>
         private readonly IUrlService m_urlService;
 
         /// <summary>
@@ -67,6 +79,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="userRepository">Repository to access user data.</param>
         /// <param name="accountRepository">Repository to access account data.</param>
         /// <param name="notificationRepository">Repository to access notification data.</param>
+        /// <param name="groupRepository">Repository to access group data.</param>
+        /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         public AccessRequestUserWorkflow(IAccessRequest request,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
@@ -102,6 +116,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Account with User role created from access request data.</returns>
         private Account GetAccountFromUser()
         {
+            if (m_request.GroupId == null)
+            {
+                throw new Exception("Missing group ID.");
+            }
             var requestedGroup = m_groupRepository.Get((int)m_request.GroupId);
 
             var account = new Account
@@ -109,7 +127,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 User = m_user,
                 Group = requestedGroup,
                 Role = Account.Roles.User,
-                Status = GetPendingStatus((int)m_request.GroupId, m_user.Nationality.Id)
+                Status = GetPendingStatus(requestedGroup, m_user.Nationality)
             };
 
             return account;
@@ -121,11 +139,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupId">ID of the group the account is for.</param>
         /// <param name="nationId">ID of the nationality of the user the account is for.</param>
         /// <returns>AwaitingHoDApproval if a HoD can approve the pending account, AwaitingMananger approval otherwise.</returns>
-        private Account.AccountStatus GetPendingStatus(int groupId, int nationId)
+        private Account.AccountStatus GetPendingStatus(Group group, Nation nationality)
         {
             var status = Account.AccountStatus.AwaitingHoDApproval;
 
-            if (!CheckHodAvailability(groupId, nationId))
+            if (!CheckHodAvailability(group, nationality))
             {
                 status = Account.AccountStatus.AwaitingManagerApproval;
             }
@@ -139,13 +157,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupId">The group to check for HoDs.</param>
         /// <param name="nationId">The nationality of HoDs to look for.</param>
         /// <returns>True if a HoD for the group/nationality passed can approve an account, false otherwise.</returns>
-        private bool CheckHodAvailability(int groupId, int nationId)
+        private bool CheckHodAvailability(Group group, Nation nationality)
         {
             var containsActiveHod = m_accountRepository
                 .Get(account =>
-                    account.Group.Id == groupId
+                    account.Group.Equals(group)
                     && account.Role == Account.Roles.HeadOfDelegation
-                    && account.User.Nationality.Id == nationId
+                    && account.User.Nationality.Equals(nationality)
                     && account.Status == Account.AccountStatus.Activated)
                 .Any();
 
