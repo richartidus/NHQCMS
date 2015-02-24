@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -27,7 +23,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             const int TEST_RANK_ID = 1;
 
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.RankId = TEST_RANK_ID;
             accessRequest.TitleId = null;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
@@ -50,7 +46,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             const int TEST_TITLE_ID = 1;
 
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.RankId = null;
             accessRequest.TitleId = TEST_TITLE_ID;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
@@ -73,7 +69,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             const string TEST_ORGANISATION_NAME = "borwell Ltd.";
 
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = null;
             accessRequest.Organisation = TEST_ORGANISATION_NAME;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
@@ -94,9 +90,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void OrganisationOnNhqc3s_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
-            accessRequest.AssociatedBodyId = GetTestSupportStaff().Id;
+            accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
             accessRequest.Organisation = null;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedUser = default(User);
@@ -107,7 +103,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.StoreRequest();
 
-            Assert.AreEqual(GetTestSupportStaff().Name, passedUser.Organisation);
+            Assert.AreEqual(AccessRequestTestShared.GetSampleSupportStaff().Name, passedUser.Organisation);
         }
 
         /// <summary>
@@ -116,8 +112,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void OrganisationOnNonNhqc3s_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
-            accessRequest.OrganisationId = GetTestNatoOrganisation().Id;
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoOrganisation().Id;
             accessRequest.AssociatedBodyId = null;
             accessRequest.Organisation = null;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
@@ -129,7 +125,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.StoreRequest();
 
-            Assert.AreEqual(GetTestNatoOrganisation().Name, passedUser.Organisation);
+            Assert.AreEqual(AccessRequestTestShared.GetSampleNatoOrganisation().Name, passedUser.Organisation);
         }
 
         /// <summary>
@@ -138,7 +134,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void AssociatedBodyOnNonNatoOrganisation_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = null;
             accessRequest.AssociatedBodyId = null;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
@@ -159,9 +155,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void AssociatedBodyOnNhqc3sOrganisation_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
-            accessRequest.AssociatedBodyId = GetTestSupportStaff().Id;
+            accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
@@ -171,7 +167,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.StoreRequest();
 
-            Assert.AreEqual(GetTestSupportStaff(), passedUser.AssociatedBody);
+            Assert.AreEqual(AccessRequestTestShared.GetSampleSupportStaff(), passedUser.AssociatedBody);
         }
 
         /// <summary>
@@ -180,8 +176,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void AssociatedBodyOnNonNhqc3sOrganisation_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
-            accessRequest.OrganisationId = GetTestNatoOrganisation().Id;
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoOrganisation().Id;
             accessRequest.AssociatedBodyId = null;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedUser = default(User);
@@ -192,7 +188,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.StoreRequest();
 
-            Assert.AreEqual(GetTestNatoOrganisation(), passedUser.AssociatedBody);
+            Assert.AreEqual(AccessRequestTestShared.GetSampleNatoOrganisation(), passedUser.AssociatedBody);
         }
 
         /// <summary>
@@ -203,7 +199,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             const User.SubStatuses TEST_SUB_STATUSES = User.SubStatuses.Civilian;
 
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.NATO;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
@@ -226,7 +222,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             const User.SubStatuses TEST_SUB_STATUSES = User.SubStatuses.Civilian;
 
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.Government;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
@@ -247,7 +243,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void SubStatusOnNonNatoGovernment_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.Industry;
             accessRequest.SubStatus = null;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
@@ -268,7 +264,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void RequestMapsToUser_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
@@ -301,7 +297,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void RequestMapsToAccount_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
@@ -331,7 +327,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void NotifyHodsIfExist_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(
@@ -346,13 +342,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
                 account =>
                 {
-                    account.Group = GetSampleGroup();
+                    account.Group = AccessRequestTestShared.GetSampleGroups()[0];
                 });
 
             workflowWithMocks.Workflow.StoreRequest();
             workflowWithMocks.Workflow.NotifySubmission();
 
-            var expectedUsers = GetTestUsers();
+            var expectedUsers = AccessRequestTestShared.GetSampleUsers();
             Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
             Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[1].Email)));
             Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[2].Email)));
@@ -365,7 +361,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void NotifyManagersIfNoHods_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetValidAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.GroupId = 2;
             var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
             var passedMessage = default(MailMessage);
@@ -381,13 +377,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
                 account =>
                 {
-                    account.Group = new Group(2, "Test Group Name");
+                    account.Group = AccessRequestTestShared.GetSampleGroups()[1];
                 });
 
             workflowWithMocks.Workflow.StoreRequest();
             workflowWithMocks.Workflow.NotifySubmission();
 
-            var expectedUsers = GetTestUsers();
+            var expectedUsers = AccessRequestTestShared.GetSampleUsers();
             Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
             Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[1].Email)));
             Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[2].Email)));
@@ -400,14 +396,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
         private WorkflowWithMockedRepos GetWorkflowWithMockedRepositories(IAccessRequest request)
         {
-            var mockRankTitleRepo = GetPreparedMockNatoRankTitleRepository();
-            var mockParticipatingEntityRepo = GetPreparedMockParticipatingEntityRepo();
+            var mockRankTitleRepo = AccessRequestTestShared.GetPreparedMockNatoRankTitleRepository();
+            var mockParticipatingEntityRepo = AccessRequestTestShared.GetPreparedMockParticipatingEntityRepo();
+            var mockAccountRepo = AccessRequestTestShared.GetPreparedMockAccountRepository();
+            var mockGroupRepo = AccessRequestTestShared.GetPreparedMockGroupRepository();
             var mockUserRepo = new Mock<IUserRepository>();
-            var mockAccountRepo = GetPreparedMockAccountRepository();
-            var mockNotificationRepo = new Mock<INotificationRepository>();
-            var mockGroupRepo = GetPreparedMockGroupRepository();
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
+            var mockNotificationRepo = new Mock<INotificationRepository>();
 
             var workflow = new AccessRequestUserWorkflow(request, mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
@@ -424,162 +420,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             return workflowTestObject;
-        }
-
-        private Mock<IGroupRepository> GetPreparedMockGroupRepository()
-        {
-            var groupRepository = new Mock<IGroupRepository>();
-
-            groupRepository.Setup(repo => repo.Get(1)).Returns(GetSampleGroup());
-            groupRepository.Setup(repo => repo.Get(2)).Returns(new Group(2, "Test Group Name"));
-
-            return groupRepository;
-        }
-
-        private Group GetSampleGroup()
-        {
-            return new Group(1, "Test Group");
-        }
-
-        /// <summary>
-        /// Gets a mocked account repository which contains test objects for certain IDs.
-        /// </summary>
-        /// <returns>Mocked Account repository with test data.</returns>
-        private Mock<IAccountRepository> GetPreparedMockAccountRepository()
-        {
-            var accountRepository = new Mock<IAccountRepository>();
-
-            var users = GetTestUsers();
-
-            var accounts = new List<Account>
-            {
-                new Account(1)
-                {
-                    Role = Account.Roles.HeadOfDelegation,
-                    Group = GetSampleGroup(),
-                    User = users[0],
-                    Status = Account.AccountStatus.Activated
-                },
-                new Account(2)
-                {
-                    Role = Account.Roles.Manager,
-                    Group = GetSampleGroup(),
-                    User = users[1],
-                    Status = Account.AccountStatus.Activated
-                },
-                new Account(3)
-                {
-                    Role = Account.Roles.Manager,
-                    Group = new Group(2, "Test Group Name"),
-                    User = users[2],
-                    Status = Account.AccountStatus.Activated
-                }
-            };
-
-            accountRepository.Setup(v => v.Get(It.IsAny<Expression<Func<Account, bool>>>(),false))
-                .Returns<Expression<Func<Account, bool>>, bool>((expression, b) => accounts.Where(expression.Compile()));
-
-            return accountRepository;
-        }
-
-        private List<User> GetTestUsers()
-        {
-            var users = new List<User>
-            {
-                new User(1)
-                {
-                    Email = "TestUser1@borwell.com",
-                    Nationality = GetTestNation()
-                },
-                new User(2)
-                {
-                    Email = "TestUser2@borwell.com",
-                    Nationality = GetTestNation()
-                },
-                new User(3)
-                {
-                    Email = "TestUser3@borwell.com",
-                    Nationality = GetTestNation()
-                }
-            };
-
-            return users;
-        }
-
-        /// <summary>
-        /// Gets a mocked rank/title repository which contains test objects for certain IDs.
-        /// </summary>
-        /// <returns>Mocked NatoRankTitle repository with test data.</returns>
-        private Mock<INatoRankTitleRepository> GetPreparedMockNatoRankTitleRepository()
-        {
-            var mockRankTitleRepo = new Mock<INatoRankTitleRepository>();
-            
-            mockRankTitleRepo.Setup(repo => repo.Get(1)).Returns(new NatoRankTitle("Mr", 1));
-
-            return mockRankTitleRepo;
-        }
-
-        /// <summary>
-        /// Gets a mocked participating entity repository which contains test objects for certain IDs.
-        /// </summary>
-        /// <returns>Mocked Participating Entity repository with test data.</returns>
-        private Mock<IParticipatingEntityRepository> GetPreparedMockParticipatingEntityRepo()
-        {
-            var mockParticipatingEntityRepo = new Mock<IParticipatingEntityRepository>();
-
-            var testSupportStaff = GetTestSupportStaff();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get<SupportStaff>(testSupportStaff.Id)).Returns(testSupportStaff);
-
-            var testNatoOrganisation = GetTestNatoOrganisation();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get<NatoBody>(testNatoOrganisation.Id)).Returns(testNatoOrganisation);
-
-            var testNation = GetTestNation();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get<Nation>(testNation.Id)).Returns(testNation);
-
-            return mockParticipatingEntityRepo;
-        }
-
-        /// <summary>
-        /// Gets a valid test Nation.
-        /// </summary>
-        /// <returns>Valid Nation.</returns>
-        private Nation GetTestNation()
-        {
-            var nation = new Nation("United Kingdom", 1)
-            {
-                Abbreviation = "GBR",
-                ShortAbbreviation = "UK"
-            };
-
-            return nation;
-        }
-
-        /// <summary>
-        /// Gets a valid test Support Staff.
-        /// </summary>
-        /// <returns>Valid Support Staff.</returns>
-        private SupportStaff GetTestSupportStaff()
-        {
-            var supportStaff = new SupportStaff("Data Link Support Staff", 1)
-            {
-                Abbreviation = "DLSS"
-            };
-
-            return supportStaff;
-        }
-
-        /// <summary>
-        /// Gets a valid test NATO Organisation.
-        /// </summary>
-        /// <returns>Valid NATO Organisation.</returns>
-        private NatoBody GetTestNatoOrganisation()
-        {
-            var natoOrganisation = new NatoBody("Allied Command Operations", 2)
-            {
-                Abbreviation = "ACO"
-            };
-
-            return natoOrganisation;
         }
 
         /// <summary>
