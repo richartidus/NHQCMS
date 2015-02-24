@@ -9,6 +9,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.NTDLIP;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -144,21 +145,24 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             if (model.SearchText != null)
             {
-                //TODO resolve this mess
                 /*
-                tempPlatforms = new List<Platform>();
+             var searchTextLowered = model.SearchText.ToLower();
+                
+             var searchTextSpecificationBuilder = new SpecificationBuilder<Platform>();
+             searchTextSpecificationBuilder.AddOr(
+                 p => p.Role.Name.ToLower().Contains(searchTextLowered));
 
-                List<Platform> platformsWithRoles = platforms.Where(p => p.PlatformRoleId != null).ToList();
-                tempPlatforms.AddRange(platformsWithRoles.Where(p => p.Role.Name.Contains(model.SearchText)));
+          searchTextSpecificationBuilder.AddOr(
+              p => p.Version.ToLower().Contains(searchTextLowered));
+          
+searchTextSpecificationBuilder.AddOr(
+p => p.Name.ToLower().Contains(searchTextLowered));
+             
+searchTextSpecificationBuilder.AddOr(
+p => p.Comment.ToLower().Contains(searchTextLowered));
 
-                tempPlatforms.AddRange(platforms.Where(p => p.Name.Contains(model.SearchText)));
-
-                List<Platform> platformsWithVersions = platforms.Where(p => p.Version != null).ToList();
-                tempPlatforms.AddRange(platformsWithVersions.Where(p => p.Version.Contains(model.SearchText)));
-                tempPlatforms.AddRange(platformsWithVersions.Where(p => p.Comment.Contains(model.SearchText)));
-
-                platforms = AjaxMinExtensions.DistinctBy<Platform, int>(tempPlatforms, p => p.Id).ToList();
-                 */ 
+                searchCriteriaBuilder.AddAnd(searchTextSpecificationBuilder.ToSpecification());
+                */
             }
             if (model.DataLinkServiceFrom != null)
             {
@@ -186,16 +190,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             if (model.DataLinkId != null)
             {
-                var dataLinkPrioritiesForPlatform =
-                    _facade.PlatformDataLinkPriorityRepository.Get(priority => priority.DataLink.Id == model.DataLinkId);
-                //TODO And this mess!
-                /*
-                searchCriteriaBuilder.AddAnd(p=>p.);
-                tempPlatforms = platformDataLinkPriorities.Where(p => platforms.Select(pl => pl.Id).Contains(p.PlatformId))
-                    .Where(p => p.DataLinkId.Equals(model.DataLinkId)).Select(p => p.Platform).ToList();
-
-                platforms = AjaxMinExtensions.DistinctBy<Platform, int>(tempPlatforms, p => p.Id).ToList();
-                 * */
+                searchCriteriaBuilder.AddAnd(p=>p.DataLinks.Count(implementation=>implementation.DataLink.Id ==model.DataLinkId)>0);
             }
 
             return searchCriteriaBuilder.ToSpecification();
