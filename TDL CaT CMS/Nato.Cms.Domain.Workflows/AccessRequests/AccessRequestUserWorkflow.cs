@@ -494,7 +494,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>True if user has login credentials or not.</returns>
         private bool UserHasMembershipAccount()
         {
-            return m_user.AspNetMembershipId != Guid.Empty;
+            return (m_user.AspNetMembershipId != null);
         }
 
         /// <summary>
@@ -521,7 +521,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
             m_user.CreationToken = creationToken;
 
-            var creationLink = m_urlService.GetAbsoluteUrl("CreateFromEmailVerification", "User", new { token = creationToken });
+            var creationLink = m_urlService.GetAbsoluteUrl("User", "CreateFromEmailVerification", new { token = creationToken });
             var email = m_mailHandler.NewMailMessageFromSystem(m_user.Email, m_user.AdditionalEmail);
             email.Subject = "Activate CMS Account";
             email.Body = String.Format(

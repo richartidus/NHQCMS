@@ -1009,7 +1009,11 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>SystemUser for the user if found, null otherwise.</returns>
         public static SystemUser GetByUser(User user, IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
         {
-            var membershipUser = membershipService.GetUser(user.AspNetMembershipId);
+            var membershipUser = default(MembershipUser);
+            if (user.AspNetMembershipId != null)
+            {
+                membershipUser = membershipService.GetUser(user.AspNetMembershipId);
+            }    
 
             UserProfile profile = null;
             if (membershipUser != null)

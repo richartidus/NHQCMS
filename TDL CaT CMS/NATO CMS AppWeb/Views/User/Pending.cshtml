@@ -309,7 +309,7 @@ else
                                 @if (account.Approved)
                                 {
                                     <div class="input-group" style="max-width: 450px;">
-                                        <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                        <button name="Action" value="Activate" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
                                     </div>
                                 }
                                 else
@@ -318,7 +318,7 @@ else
                                         <span class="input-group-addon">Actual User Type</span>
                                         @Html.DropDownListFor(model => model.ActualRole, Model.UserTypes, string.Empty, new { @class = "form-control" })
                                         <span class="input-group-btn">
-                                            <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                            <button name="Action" value="Activate" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
                                         </span>
                                     </div>
                                 }
@@ -450,7 +450,7 @@ else
                         <div class="panel-footer">
                             <div class="btn-toolbar pull-right">
                                 <div class="btn-group">
-                                    <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                    <button name="Action" value="Activate" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
                                 </div>
 
                                 <div class="btn-group">

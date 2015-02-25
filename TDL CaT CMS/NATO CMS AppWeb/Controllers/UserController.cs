@@ -261,6 +261,11 @@ namespace Nato.Cms.App.Web.Controllers
                             case PendingAccountActionViewModel.PendingAction.Approve:
                                 workflow.Approve(currentUser.CmsUser, model.ActualRole);
                                 break;
+                            case PendingAccountActionViewModel.PendingAction.Activate:
+                                workflow.Activate(currentUser.CmsUser, model.ActualRole);
+                                break;
+                            default:
+                                throw new Exception("Invalid action.");
                         }
 
                         transaction.Commit();
@@ -273,66 +278,6 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
 
-                //else if (targetAccount.Status == Account.AccountStatus.AwaitingManagerApproval
-                //         && currentUser.UserHasRoleInGroup(Account.Roles.Manager, targetAccount.Group)
-                //         && model.Action == PendingAccountActionViewModel.PendingAction.Approve)
-                //{
-                //    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
-                //    {
-                //        try
-                //        {
-                //            targetAccount.ApprovedByManager = true;
-
-                //            if (targetAccount.ApprovedByHoD == false)
-                //            {
-                //                targetAccount.Role = model.ActualRole;
-                //            }
-
-                //            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
-                //                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
-
-                //            if (!systemUser.HasLoginCredentials())
-                //            {
-                //                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-
-                //                systemUser.CmsUser.CreationToken = creationToken;
-                //                systemUser.SaveChanges();
-
-                //                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
-                //                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
-
-                //                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
-                //                email.Subject = "Activate CMS Account";
-                //                email.Body = String.Format(
-                //                    "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
-                //                    targetAccount.Group.Name, creationLink
-                //                );
-                //                m_mailHandler.SendMessage(email);
-
-                //                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
-                //            }
-                //            else
-                //            {
-                //                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
-                //                systemUser.CmsUser, Notification.Categories.Information,
-                //                String.Format("Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
-                //                    targetAccount.Group.Name),
-                //                "Group", "Manage/" + targetAccount.GroupId);
-
-                //                targetAccount.Status = Account.AccountStatus.Activated;
-                //            }
-
-                //            m_repositoryFacade.AccountRepository.Save(targetAccount);
-                //            transaction.Commit();
-                //            TempData["ApprovalSuccess"] = true;
-                //        }
-                //        catch (Exception ex)
-                //        {
-                //            TempData["ApprovalError"] = ex.Message;
-                //            transaction.Rollback();
-                //        }
-                //    }
-                //}
                 //else if (GetPendingSupportStaff(currentUser).Contains(targetAccount))
                 //{
                 //    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
