@@ -183,9 +183,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var containsActiveHod = m_accountRepository
                 .Get(account =>
-                    account.Group.Equals(group)
+                    account.Group.Id == group.Id
                     && account.Role == Account.Roles.HeadOfDelegation
-                    && account.User.Nationality.Equals(nationality)
+                    && account.User.Nationality.Id == nationality.Id
                     && account.Status == Account.AccountStatus.Activated)
                 .Any();
 
@@ -397,7 +397,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             CheckAccountHasStatus(Account.AccountStatus.AwaitingHoDApproval);
 
             m_account.Role = actualRole;
-            m_account.ApprovedByHoD = true;
+            m_account.Approved = true;
             m_account.Status = Account.AccountStatus.AwaitingManagerActivation;
             m_accountRepository.Save(m_account);
 
@@ -473,47 +473,65 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             CheckAccountHasStatus(Account.AccountStatus.AwaitingManagerActivation);
 
             ManagerUpdateAccountUserType(actualRole);
-            m_account.ApprovedByManager = true;
+            m_account.Activated = true;
 
-            
+            if (!UserHasMembershipAccount())
+            {
+                CreateCreationToken();
+            }
+            else
+            {
+                ActivateAccount();
+            }
 
-            //            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
-            //                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+            m_userRepository.Save(m_user);
+            m_accountRepository.Save(m_account);
+        }
 
-            //            if (!systemUser.HasLoginCredentials())
-            //            {
-            //                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+        /// <summary>
+        /// Checks if the user has Membership login credentials or not.
+        /// </summary>
+        /// <returns>True if user has login credentials or not.</returns>
+        private bool UserHasMembershipAccount()
+        {
+            return m_user.AspNetMembershipId != Guid.Empty;
+        }
 
-            //                systemUser.CmsUser.CreationToken = creationToken;
-            //                systemUser.SaveChanges();
+        /// <summary>
+        /// Sets an accounts status to activated and creates a notification for the user of the account.
+        /// </summary>
+        private void ActivateAccount()
+        {
+            NotificationService.CreateNotification(m_notificationRepository, m_mailHandler, m_urlService,
+                m_user, Notification.Categories.Information,
+                String.Format("Your request for access to the {0} group has been approved and activated. " +
+                    "You can now access the group in the CMS.",
+                    m_account.Group.Name),
+                "Group", "Manage/" + m_account.GroupId);
 
-            //                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
-            //                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
+            m_account.Status = Account.AccountStatus.Activated;
+        }
 
-            //                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
-            //                email.Subject = "Activate CMS Account";
-            //                email.Body = String.Format(
-            //                    "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
-            //                    targetAccount.Group.Name, creationLink
-            //                );
-            //                m_mailHandler.SendMessage(email);
+        /// <summary>
+        /// Generates a token the user can use to create a Membership account and emails it to them.
+        /// Also updates account status to awaiting user creation.
+        /// </summary>
+        private void CreateCreationToken()
+        {
+            var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+            m_user.CreationToken = creationToken;
 
-            //                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
-            //            }
-            //            else
-            //            {
-            //                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
-            //                systemUser.CmsUser, Notification.Categories.Information,
-            //                String.Format("Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
-            //                    targetAccount.Group.Name),
-            //                "Group", "Manage/" + targetAccount.GroupId);
+            var creationLink = m_urlService.GetAbsoluteUrl("CreateFromEmailVerification", "User", new { token = creationToken });
+            var email = m_mailHandler.NewMailMessageFromSystem(m_user.Email, m_user.AdditionalEmail);
+            email.Subject = "Activate CMS Account";
+            email.Body = String.Format(
+                "Your request for access to the {0} group has been activated. " +
+                "You can finish creating your account using the following link: {1}",
+                m_account.Group.Name, creationLink
+            );
+            m_mailHandler.SendMessage(email);
 
-            //                targetAccount.Status = Account.AccountStatus.Activated;
-            //            }
-
-            //            m_repositoryFacade.AccountRepository.Save(targetAccount);
-            //            transaction.Commit();
-            //            TempData["ApprovalSuccess"] = true;
+            m_account.Status = Account.AccountStatus.AwaitingUserCreation;
         }
 
         /// <summary>
@@ -539,7 +557,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>True if a manager needs to set a user type, false if a HoD set a user type.</returns>
         private bool ManagerNeedsToSetActualUserType()
         {
-            return m_account.ApprovedByHoD == false;
+            return m_account.Approved == false;
         }
     }
 }

@@ -320,8 +320,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             Assert.AreEqual(passedUser, passedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, passedAccount.Group.Id);
             Assert.AreEqual(Account.Roles.User, passedAccount.Role);
-            Assert.AreEqual(false, passedAccount.ApprovedByHoD);
-            Assert.AreEqual(false, passedAccount.ApprovedByManager);
+            Assert.AreEqual(false, passedAccount.Approved);
+            Assert.AreEqual(false, passedAccount.Activated);
             Assert.IsNull(passedAccount.AccountRejection);
         }
 
@@ -535,7 +535,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 User = new User { Nationality = AccessRequestTestShared.GetSampleNation() },
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
                 Status = Account.AccountStatus.AwaitingHoDApproval,
-                ApprovedByHoD = false
+                Approved = false
             };
 
             return account;

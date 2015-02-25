@@ -842,8 +842,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Group = account.Group.Name,
                     Status = account.Status,
                     Role = account.Role,
-                    ApprovedByHeadOfDelegation = account.ApprovedByHoD,
-                    ApprovedByManager = account.ApprovedByManager
+                    ApprovedByHeadOfDelegation = account.Approved,
+                    ApprovedByManager = account.Activated
                 });
 
             var detailsViewModel = new UserViewModel

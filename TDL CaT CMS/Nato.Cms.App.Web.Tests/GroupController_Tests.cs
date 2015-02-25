@@ -422,8 +422,8 @@ namespace Nato.Cms.App.Web.Tests
             var mockAccount = new Account(1)
             {
                 User = GetMockUser(),
-                ApprovedByHoD = true,
-                ApprovedByManager = true
+                Approved = true,
+                Activated = true
             };
 
             var mockGroup = GetMockGroup();

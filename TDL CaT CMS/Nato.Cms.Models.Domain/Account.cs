@@ -61,14 +61,14 @@ namespace Nato.Cms.Models.Domain
         private Roles m_Role = default(Roles);
 
         /// <summary>
-        /// Member variable for <see cref="ApprovedByHoD"/> property.
+        /// Member variable for <see cref="Approved"/> property.
         /// </summary>
-        private bool m_ApprovedByHoD = false;
+        private bool m_approved = false;
 
         /// <summary>
-        /// Member variable for <see cref="ApprovedByManager"/> property.
+        /// Member variable for <see cref="Activated"/> property.
         /// </summary>
-        private bool m_ApprovedByManager = false;
+        private bool m_activated = false;
 
         /// <summary>
         /// Reason for the accounts rejection (if rejected).
@@ -116,19 +116,19 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Whether this account has been approved by the group Head of Delegation.
         /// </summary>
-        public bool ApprovedByHoD
+        public bool Approved
         {
-            get { return m_ApprovedByHoD; }
-            set { m_ApprovedByHoD = value; }
+            get { return m_approved; }
+            set { m_approved = value; }
         }
 
         /// <summary>
         /// Whether this account has been approved by a group manager.
         /// </summary>
-        public bool ApprovedByManager
+        public bool Activated
         {
-            get { return m_ApprovedByManager; }
-            set { m_ApprovedByManager = value; }
+            get { return m_activated; }
+            set { m_activated = value; }
         }
 
         /// <summary>

@@ -75,8 +75,8 @@ namespace Nato.Cms.App.Web.Tests
                 Group = sampleGroup,
                 Role = Account.Roles.Manager,
                 User = RepositoryFacadeMocker.MockUserSetup().Object.Get(1),
-                ApprovedByHoD = true,
-                ApprovedByManager = true,
+                Approved = true,
+                Activated = true,
                 Status = Account.AccountStatus.Activated
             };
 

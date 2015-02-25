@@ -95,8 +95,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 Group = MockGroupSetup().Object.Get(1),
                 Role = Account.Roles.Manager,
                 User = MockUserSetup().Object.Get(1),
-                ApprovedByHoD = true,
-                ApprovedByManager = true,
+                Approved = true,
+                Activated = true,
                 Status = Account.AccountStatus.Activated
             };
 

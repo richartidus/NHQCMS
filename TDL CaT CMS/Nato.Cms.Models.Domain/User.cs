@@ -82,7 +82,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="AspNetMembershipId"/> property
         /// </summary>
-        private Guid m_AspNetMembershipId;
+        private Guid? m_AspNetMembershipId;
 
         /// <summary>
         /// Member variable for <see cref="LastName"/> property
@@ -182,7 +182,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
         /// </summary>
-        public Guid AspNetMembershipId
+        public Guid? AspNetMembershipId
         {
             get { return m_AspNetMembershipId; }
             set { m_AspNetMembershipId = value; }
