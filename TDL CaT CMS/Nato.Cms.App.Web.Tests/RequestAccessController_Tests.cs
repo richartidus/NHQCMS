@@ -12,6 +12,8 @@ using System.Web.Mvc;
 using System.Web.UI;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.App.Web.Tests
 {

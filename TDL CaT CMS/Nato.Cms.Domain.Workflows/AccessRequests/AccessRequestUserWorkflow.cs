@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests

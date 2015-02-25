@@ -1,6 +1,6 @@
 using System.Web.Security;
 
-namespace Nato.Cms.App.Web.Services
+namespace Nato.Cms.Domain.Services.MembershipService
 {
     /// <summary>
     /// Interface for the MembershipService.

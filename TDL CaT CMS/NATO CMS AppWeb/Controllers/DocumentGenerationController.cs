@@ -14,6 +14,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {

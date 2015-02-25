@@ -10,6 +10,8 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using CmsUser = Nato.Cms.Models.Domain.User;
 

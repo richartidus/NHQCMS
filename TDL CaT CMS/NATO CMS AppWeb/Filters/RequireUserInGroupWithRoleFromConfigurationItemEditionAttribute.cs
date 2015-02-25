@@ -9,6 +9,7 @@ using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters

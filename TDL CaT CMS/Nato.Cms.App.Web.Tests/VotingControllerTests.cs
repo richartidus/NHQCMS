@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Tests

@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Models.Domain;
 using System;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Tests
 {

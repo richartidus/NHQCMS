@@ -3,6 +3,7 @@ using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using System;
 using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services

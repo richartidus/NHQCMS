@@ -5,6 +5,7 @@ using Moq;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests.Mocks

@@ -18,6 +18,8 @@ using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;

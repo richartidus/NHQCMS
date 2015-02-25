@@ -1,16 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 
-namespace Nato.Cms.Domain.Services
+namespace Nato.Cms.Domain.Services.UrlService
 {
     public class MvcUrlService : IUrlService
     {
-        private UrlHelper m_urlHelper;
+        private readonly UrlHelper m_urlHelper;
 
         public MvcUrlService(HttpContext context)
         {
