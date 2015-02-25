@@ -242,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var targetAccount = m_repositoryFacade.AccountRepository.Get(model.AccountId);
-                var workflow = AccessRequestFactory.GetWorkflowForUserType(targetAccount.Role,
+                var workflow = AccessRequestFactory.GetWorkflowForAccount(targetAccount,
                     m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
                     m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
                     m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
