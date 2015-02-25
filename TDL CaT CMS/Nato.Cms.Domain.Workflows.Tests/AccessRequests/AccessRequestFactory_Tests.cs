@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockGroupRepo = new Mock<IGroupRepository>().Object;
             var model = GetValidRequest();
 
-            var workflow = AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
+            var workflow = AccessRequestFactory.GetWorkflowFromUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
 
             Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserWorkflow));
         }
@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             try
             {
-                AccessRequestFactory.GetWorkflow(model, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
+                AccessRequestFactory.GetWorkflowFromUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
                 Assert.Fail("Exception was not thrown.");
             }
             catch (NoUserTypeException) { }

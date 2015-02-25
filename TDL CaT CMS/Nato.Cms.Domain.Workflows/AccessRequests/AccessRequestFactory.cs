@@ -20,9 +20,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public static class AccessRequestFactory
     {
         /// <summary>
-        /// Returns an appropriate work flow for the passed access request model.
+        /// Returns an appropriate work flow for the passed user type.
         /// </summary>
-        /// <param name="accessRequest">The access request to get the work flow for.</param>
+        /// <param name="userType">The type of user request the work flow is for.</param>
         /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
         /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
         /// <param name="userRepository">Repository for working with users.</param>
@@ -30,16 +30,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="notificationRepository">Repository for working with notifications.</param>
         /// <param name="mailHandler">Handler to use when send mail messages.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        public static IAccessRequestWorkflow GetWorkflow(IAccessRequest accessRequest,
+        public static IAccessRequestWorkflow GetWorkflowFromUserType(Account.Roles? userType,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler)
         {
             var workflow = default(IAccessRequestWorkflow);
 
-            switch (accessRequest.UserType)
+            switch (userType)
             {
                 case Account.Roles.User:
-                    workflow = new AccessRequestUserWorkflow(accessRequest, rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler);
+                    workflow = new AccessRequestUserWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler);
                     break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");

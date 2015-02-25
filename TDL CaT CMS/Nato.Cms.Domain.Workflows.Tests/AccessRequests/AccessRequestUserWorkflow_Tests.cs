@@ -26,14 +26,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.RankId = TEST_RANK_ID;
             accessRequest.TitleId = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(TEST_RANK_ID, passedUser.NatoRankTitle.Id);
         }
@@ -49,14 +49,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.RankId = null;
             accessRequest.TitleId = TEST_TITLE_ID;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(TEST_TITLE_ID, passedUser.NatoRankTitle.Id);
         }
@@ -72,14 +72,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = null;
             accessRequest.Organisation = TEST_ORGANISATION_NAME;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(TEST_ORGANISATION_NAME, passedUser.Organisation);
         }
@@ -94,14 +94,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
             accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
             accessRequest.Organisation = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(AccessRequestTestShared.GetSampleSupportStaff().Name, passedUser.Organisation);
         }
@@ -116,14 +116,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoOrganisation().Id;
             accessRequest.AssociatedBodyId = null;
             accessRequest.Organisation = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(AccessRequestTestShared.GetSampleNatoOrganisation().Name, passedUser.Organisation);
         }
@@ -137,14 +137,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = null;
             accessRequest.AssociatedBodyId = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.IsNull(passedUser.AssociatedBody);
         }
@@ -158,14 +158,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
             accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(AccessRequestTestShared.GetSampleSupportStaff(), passedUser.AssociatedBody);
         }
@@ -179,14 +179,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoOrganisation().Id;
             accessRequest.AssociatedBodyId = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(AccessRequestTestShared.GetSampleNatoOrganisation(), passedUser.AssociatedBody);
         }
@@ -202,14 +202,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.NATO;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(TEST_SUB_STATUSES, passedUser.SubStatus);
         }
@@ -225,14 +225,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.Government;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(TEST_SUB_STATUSES, passedUser.SubStatus);
         }
@@ -246,14 +246,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.Industry;
             accessRequest.SubStatus = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.IsNull(passedUser.SubStatus);
         }
@@ -265,14 +265,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void RequestMapsToUser_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
                 passedUser = user;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
             
             Assert.AreEqual(accessRequest.TitleId, passedUser.NatoRankTitle.Id);
             Assert.AreEqual(accessRequest.LastName, passedUser.LastName);
@@ -298,7 +298,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void RequestMapsToAccount_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -310,7 +310,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 passedAccount = account;
             });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(passedUser, passedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, passedAccount.Group.Id);
@@ -328,7 +328,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void NotifyHodsIfExist_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
                 mailMessage =>
@@ -341,7 +341,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     account.Group = AccessRequestTestShared.GetSampleGroups()[0];
                 });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
             workflowWithMocks.Workflow.NotifySubmission();
 
             var expectedUsers = AccessRequestTestShared.GetSampleUsers();
@@ -359,7 +359,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.GroupId = 2;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories(accessRequest);
+            var workflowWithMocks = GetWorkflowWithMockedRepositories();
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
                 mailMessage =>
@@ -372,7 +372,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     account.Group = AccessRequestTestShared.GetSampleGroups()[1];
                 });
 
-            workflowWithMocks.Workflow.StoreRequest();
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
             workflowWithMocks.Workflow.NotifySubmission();
 
             var expectedUsers = AccessRequestTestShared.GetSampleUsers();
@@ -384,9 +384,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <summary>
         /// Gets a work flow with mocked repositories.
         /// </summary>
-        /// <param name="request">Request to construct the work flow with.</param>
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
-        private WorkflowWithMockedRepos GetWorkflowWithMockedRepositories(IAccessRequest request)
+        private WorkflowWithMockedRepos GetWorkflowWithMockedRepositories()
         {
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = AccessRequestTestShared.GetMockedMailHandler();
@@ -397,7 +396,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockUserRepo = new Mock<IUserRepository>();
             var mockNotificationRepo = new Mock<INotificationRepository>();
 
-            var workflow = new AccessRequestUserWorkflow(request, mockRankTitleRepo.Object,
+            var workflow = new AccessRequestUserWorkflow(mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
                 mockNotificationRepo.Object, mockGroupRepo.Object, mockUrlService.Object, mockMailHandler.Object);
 

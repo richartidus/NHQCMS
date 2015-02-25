@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.ServiceModel.Channels;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Models.Domain;
@@ -15,11 +13,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     /// </summary>
     public class AccessRequestUserWorkflow : IAccessRequestWorkflow
     {
-        /// <summary>
-        /// The access request to use in work flow actions.
-        /// </summary>
-        private readonly IAccessRequest m_request;
-
         /// <summary>
         /// The account that belongs to the access request.
         /// </summary>
@@ -73,7 +66,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Creates a new work flow to handle access requests for standard users.
         /// </summary>
-        /// <param name="request">The access request to work from.</param>
         /// <param name="rankTitleRepository">Repository to access rank/title data.</param>
         /// <param name="participatingEntityRepository">Repository to access participating entity data.</param>
         /// <param name="userRepository">Repository to access user data.</param>
@@ -82,12 +74,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupRepository">Repository to access group data.</param>
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
-        public AccessRequestUserWorkflow(IAccessRequest request,
-            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+        public AccessRequestUserWorkflow(INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository,
             IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler)
         {
-            m_request = request;
             m_rankTitleRepository = rankTitleRepository;
             m_participatingEntityRepository = participatingEntityRepository;
             m_userRepository = userRepository;
@@ -97,16 +87,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             m_urlService = urlService;
             m_mailHandler = mailHandler;
         }
-        
+
+        public AccessRequestUserWorkflow(Account account, INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository,
+            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler)
+            : this(rankTitleRepository, participatingEntityRepository,
+                userRepository, accountRepository, notificationRepository,
+                groupRepository, urlService, mailHandler)
+        {
+            m_account = account;
+            m_user = m_account.User;
+        }
+
         /// <summary>
         /// Stores an access request in the database ready for approval.
         /// </summary>
-        public void StoreRequest()
+        public void CreateRequest(IAccessRequest request)
         {
-            m_user = GetUserFromRequest();
+            m_user = GetUserFromRequest(request);
             m_userRepository.Save(m_user);
 
-            m_account = GetAccountFromUser();
+            m_account = GetAccountFromRequestAndUser(request);
             m_accountRepository.Save(m_account);
         }
 
@@ -114,13 +115,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Creates a Account object for a standard user using data in the work flows access request.
         /// </summary>
         /// <returns>Account with User role created from access request data.</returns>
-        private Account GetAccountFromUser()
+        private Account GetAccountFromRequestAndUser(IAccessRequest request)
         {
-            if (m_request.GroupId == null)
+            if (request.GroupId == null)
             {
                 throw new Exception("Missing group ID.");
             }
-            var requestedGroup = m_groupRepository.Get((int)m_request.GroupId);
+            var requestedGroup = m_groupRepository.Get((int)request.GroupId);
 
             var account = new Account
             {
@@ -136,8 +137,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets the pending status to use for the passed group and nation ID.
         /// </summary>
-        /// <param name="groupId">ID of the group the account is for.</param>
-        /// <param name="nationId">ID of the nationality of the user the account is for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <param name="nationality">The nationality of the user the account is for.</param>
         /// <returns>AwaitingHoDApproval if a HoD can approve the pending account, AwaitingMananger approval otherwise.</returns>
         private Account.AccountStatus GetPendingStatus(Group group, Nation nationality)
         {
@@ -154,8 +155,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Checks a group to see if it has any HoDs for the passed nation.
         /// </summary>
-        /// <param name="groupId">The group to check for HoDs.</param>
-        /// <param name="nationId">The nationality of HoDs to look for.</param>
+        /// <param name="group">The group to check for HoDs.</param>
+        /// <param name="nationality">The nationality of HoDs to look for.</param>
         /// <returns>True if a HoD for the group/nationality passed can approve an account, false otherwise.</returns>
         private bool CheckHodAvailability(Group group, Nation nationality)
         {
@@ -174,41 +175,41 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Creates a User object using data in the work flows access request.
         /// </summary>
         /// <returns>User created from access request data.</returns>
-        private User GetUserFromRequest()
+        private User GetUserFromRequest(IAccessRequest request)
         {
-            var rankTitleId = GetRankTitleId();
+            var rankTitleId = GetRankTitleId(request);
             var rankOrTitle = m_rankTitleRepository.Get(rankTitleId);
 
-            var nationality = m_participatingEntityRepository.Get<Nation>(m_request.NationId);
-            var country = m_participatingEntityRepository.Get<Nation>(m_request.CountryId);
+            var nationality = m_participatingEntityRepository.Get<Nation>(request.NationId);
+            var country = m_participatingEntityRepository.Get<Nation>(request.CountryId);
 
             var userModel = new User
             {
-                Status = (User.Statuses)m_request.Status,
-                SubStatus = GetSubStatus(),
-                
+                Status = (User.Statuses)request.Status,
+                SubStatus = GetSubStatus(request),
+
                 NatoRankTitle = rankOrTitle,
-                LastName = m_request.LastName,
-                FirstName = m_request.FirstName,
+                LastName = request.LastName,
+                FirstName = request.FirstName,
                 Nationality = nationality,
 
-                AssociatedBody = GetAssociatedBody(),
-                Organisation = GetOrganisation(),
-                Position = m_request.Position,
+                AssociatedBody = GetAssociatedBody(request),
+                Organisation = GetOrganisation(request),
+                Position = request.Position,
 
-                Email = m_request.Email,
-                AdditionalEmail = m_request.AdditionalEmail,
+                Email = request.Email,
+                AdditionalEmail = request.AdditionalEmail,
 
-                NsnDsn = m_request.NsnDsn,
-                Phone = m_request.Phone,
-                Fax = m_request.Fax,
+                NsnDsn = request.NsnDsn,
+                Phone = request.Phone,
+                Fax = request.Fax,
 
-                AddressLine1 = m_request.AddressLine1,
-                AddressLine2 = m_request.AddressLine2,
-                AddressLine3 = m_request.AddressLine3,
-                City = m_request.City,
-                State = m_request.State,
-                ZipCode = m_request.ZipCode,
+                AddressLine1 = request.AddressLine1,
+                AddressLine2 = request.AddressLine2,
+                AddressLine3 = request.AddressLine3,
+                City = request.City,
+                State = request.State,
+                ZipCode = request.ZipCode,
                 Country = country
             };
 
@@ -219,17 +220,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets the RankTitleId from RankId or TitleId, depending on which is not null.
         /// </summary>
         /// <returns>The RankTitleId from the work flows access request.</returns>
-        private int GetRankTitleId()
+        private int GetRankTitleId(IAccessRequest request)
         {
             var rankTitleId = default(int);
 
-            if (m_request.RankId != null)
+            if (request.RankId != null)
             {
-                rankTitleId = m_request.RankId.Value;
+                rankTitleId = request.RankId.Value;
             }
-            else if(m_request.TitleId != null)
+            else if (request.TitleId != null)
             {
-                rankTitleId = m_request.TitleId.Value;
+                rankTitleId = request.TitleId.Value;
             }
 
             return rankTitleId;
@@ -239,20 +240,20 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets the organisation for the access request.
         /// </summary>
         /// <returns>String representation of the organisation in the request.</returns>
-        private string GetOrganisation()
+        private string GetOrganisation(IAccessRequest request)
         {
             string organisation;
 
-            switch (m_request.OrganisationId)
+            switch (request.OrganisationId)
             {
                 case null: //Not a NATO organisation, use user input.
-                    organisation = m_request.Organisation;
+                    organisation = request.Organisation;
                     break;
                 case (int)User.NatoOrganisations.NHQC3S:
-                    organisation = GetParticipatingEntityName<SupportStaff>((int)m_request.AssociatedBodyId);
+                    organisation = GetParticipatingEntityName<SupportStaff>((int)request.AssociatedBodyId);
                     break;
                 default: //Non NHQC3S NATO organisation
-                    organisation = GetParticipatingEntityName<NatoBody>((int)m_request.OrganisationId);
+                    organisation = GetParticipatingEntityName<NatoBody>((int)request.OrganisationId);
                     break;
             }
 
@@ -275,13 +276,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets the Sub Status value from the work flow request.
         /// </summary>
         /// <returns>Chosen sub status if it is required by status, null otherwise.</returns>
-        private User.SubStatuses? GetSubStatus()
+        private User.SubStatuses? GetSubStatus(IAccessRequest request)
         {
             var subStatus = default(User.SubStatuses?);
 
-            if (m_request.Status == User.Statuses.NATO || m_request.Status == User.Statuses.Government)
+            if (request.Status == User.Statuses.NATO || request.Status == User.Statuses.Government)
             {
-                subStatus = m_request.SubStatus;
+                subStatus = request.SubStatus;
             }
 
             return subStatus;
@@ -291,18 +292,18 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets the associated body from the work flows request.
         /// </summary>
         /// <returns>Associated body if user needed to select one, null otherwise.</returns>
-        private ParticipatingEntity GetAssociatedBody()
+        private ParticipatingEntity GetAssociatedBody(IAccessRequest request)
         {
             var associatedBody = default(ParticipatingEntity);
 
-            if (m_request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
             {
-                associatedBody = m_participatingEntityRepository.Get<SupportStaff>((int)m_request.AssociatedBodyId);
+                associatedBody = m_participatingEntityRepository.Get<SupportStaff>((int)request.AssociatedBodyId);
             }
-            else if (m_request.OrganisationId != null
-                && m_request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+            else if (request.OrganisationId != null
+                && request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
             {
-                associatedBody = m_participatingEntityRepository.Get<NatoBody>((int)m_request.OrganisationId);
+                associatedBody = m_participatingEntityRepository.Get<NatoBody>((int)request.OrganisationId);
             }
 
             return associatedBody;
@@ -357,6 +358,29 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
 
             return accounts;
+        }
+
+        /// <summary>
+        /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
+        /// </summary>
+        public void Approve(Account.Roles actualRole)
+        {
+            m_account.Role = actualRole;
+            m_account.ApprovedByHoD = true;
+            m_account.Status = Account.AccountStatus.AwaitingManagerApproval;
+            m_accountRepository.Save(m_account);
+
+            var usersToNotify = GetApprovalAccounts(Account.Roles.Manager, m_account.Group.Id)
+                .Select(account => account.User);
+            foreach (var userToNotify in usersToNotify)
+            {
+                NotificationService.CreateNotification(m_notificationRepository, m_mailHandler, m_urlService,
+                    userToNotify, Notification.Categories.Action,
+                    String.Format(
+                        "A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now activate or reject the access request.",
+                        m_user.FirstName, m_user.LastName, m_account.Group.Name),
+                    "User", "Pending");
+            }
         }
     }
 }
