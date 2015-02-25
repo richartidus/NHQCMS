@@ -72,6 +72,11 @@ namespace Nato.Cms.Models.Domain
             return reportSectionHeaderList;
         }
 
+        public IEnumerable<ReportSectionHeader> GetReportSectionHeaders()
+        {
+            return ReportSectionHeader;
+        }
+
         /// <summary>
         /// Calling this method creates a Report based on a <see cref="ReportViewModel"/>.
         /// </summary>

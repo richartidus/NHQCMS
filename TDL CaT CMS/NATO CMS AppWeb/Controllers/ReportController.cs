@@ -1,5 +1,9 @@
 using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.ViewModels;
+using System.Collections.Generic;
 using System.Web.Mvc;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -37,10 +41,33 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
         /// <returns>A JSON object representation of the related section headers.</returns>
         [HttpPost]
-        public JsonResult GetReportSectionHeaders(int meetingId)
+        public JsonResult GetReportSectionHeaders(ReportViewModel reportViewModel)
         {
-            var listOfSectionHeaders = repository.ReportRepository.Get(rr => rr.MeetingId == meetingId);
-            return Json(listOfSectionHeaders, JsonRequestBehavior.AllowGet);
+            var report = repository.ReportRepository
+                .Get((reports) => reports.Id == reportViewModel.Id)
+                .FirstOrDefault();
+
+            report.ReportSectionHeader = repository.ReportSectionHeaderRepository
+                .Get(sh => sh.ReportId == report.Id)
+                .ToList();
+
+            var sectionHeaders = report.GetReportSectionHeaders();
+
+            var sectionHeaderViewModel = new List<ReportSectionHeaderViewModel>();
+
+            foreach (var sectionheader in sectionHeaders)
+            {
+                sectionHeaderViewModel.Add(
+                    new ReportSectionHeaderViewModel
+                    {
+                        Id = sectionheader.Id,
+                        Name = sectionheader.Name,
+                        Position = sectionheader.Position,
+                    }
+                );
+            }
+
+            return Json(sectionHeaderViewModel, JsonRequestBehavior.AllowGet);
         }
 	}
 }

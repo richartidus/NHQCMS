@@ -204,12 +204,18 @@
 
         function UpdateSectionHeaderDropDown() {
             console.log("Update Section Header Drop Down Started");
+            reportViewModel = {
+                Id: 4
+            };
             $.ajax({
+                type: "POST",
                 url: '@Url.Action("GetReportSectionHeaders", "Report")',
-                datatype: 'json',
+                data: reportViewModel,
                 success: function (response) {
+                    $("#message").hide();
                     console.log("Update Section Header Drop-Down ajax function entered Success");
                     if (response[0] != null) {
+                        $("#reportSectionHeaderButtons").hide();
                         console.log("Section Headers Found");
                         SectionHeadersExist();
                         var firstRun = false;
@@ -219,7 +225,7 @@
                                 $("#updateSectionHeader").data("agenda-item-id", id);
                                 firstRun = true;
                             }
-                            var option = $('<option/>').val(value.Id).text(value.Text).data('order', value.Position);
+                            var option = $('<option/>').val(value.Id).text(value.Name).data('order', value.Position);
                             $("#dropDownHeader").append(option);
                         });
                     } else {

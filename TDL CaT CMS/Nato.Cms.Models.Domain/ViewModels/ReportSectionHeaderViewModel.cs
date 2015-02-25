@@ -10,6 +10,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
     public class ReportSectionHeaderViewModel
     {
         /// <summary>
+        /// The Id of a given Section Header.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// The main title of the document for example: 
         ///     1. Meeting Introduction
         /// </summary>

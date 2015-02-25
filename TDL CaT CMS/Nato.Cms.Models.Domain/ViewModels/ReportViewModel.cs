@@ -10,6 +10,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
     public class ReportViewModel
     {
         /// <summary>
+        /// Id of a Report.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// This Report will belong to the following Meeting.
         /// </summary>
         [Required]

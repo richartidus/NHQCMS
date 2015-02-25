@@ -1,0 +1,87 @@
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.Models.Domain.ViewModels;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
+using Nato.Cms.Data;
+using System.Linq.Expressions;
+using System.Linq;
+
+namespace Nato.Cms.App.Web.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="ReportController"/>.
+    /// </summary>
+    [TestClass]
+    public class ReportController_Tests
+    {
+        /// <summary>
+        /// Mocks the Get() part of the repository based on the Repository Interface, the Model to be mocked
+        /// and the sample model passed into the arguments. Example usage is as follows:
+        ///     var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+        ///     var mockReportRepository = GetMockedRepositoryWithSamples<IReportRepository, Report>(listOfReports);
+        ///     mockFacade.ReportRepository = mockReportRepository.Object;
+        /// </summary>
+        /// <typeparam name="TRepository">The type of repository to mock.</typeparam>
+        /// <typeparam name="TModel">The model to use in the mock repository.</typeparam>
+        /// <param name="samples">List of sample models that the repository will return.</param>
+        /// <returns>Mocked repository containing passed samples.</returns>
+        private static Mock<TRepository> GetMockedRepositoryWithSamples<TRepository, TModel>(List<TModel> samples)
+            where TRepository : class, IBasicRepository<TModel, int>
+            where TModel : DataStoreEntityBase<TModel, int>
+        {
+            var repository = new Mock<TRepository>();
+
+            repository.Setup(repo => repo.Get(false)).Returns(samples);
+            repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false))
+                .Returns<Expression<Func<TModel, bool>>, bool>((expression, includeArchived) => 
+                    samples.Where(expression.Compile()));
+
+            foreach (var sample in samples)
+            {
+                repository.Setup(repo => repo.Get(sample.Id)).Returns(sample);
+            }
+
+            return repository;
+        }
+
+        /// <summary>
+        /// There should be a method that returns a JSON representation of all the 
+        /// Section Headers for a given report.
+        /// </summary>
+        [TestMethod]
+        public void Report_Returns_List_Of_Section_Headers_Based_On_Report_Id()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+
+            var listOfReports = new List<Report>()
+            {
+                new Report(1) { MeetingId = 8 } 
+            };
+
+            var listOfReportSectionHeaders = new List<ReportSectionHeader>
+            {
+                new ReportSectionHeader(2) { ReportId = 1 }
+            };
+
+            var mockReportRepository = GetMockedRepositoryWithSamples<IReportRepository, Report>(listOfReports);
+            var mockReportSectionHeader = GetMockedRepositoryWithSamples<IReportSectionHeaderRepository, ReportSectionHeader>(listOfReportSectionHeaders);
+
+            mockFacade.ReportRepository = mockReportRepository.Object;
+            mockFacade.ReportSectionHeaderRepository = mockReportSectionHeader.Object;
+
+            var controller = new ReportController(mockFacade);
+
+            // This must be the same as the id within the mockReportRepository.
+            var reportViewModel = new ReportViewModel { Id = 1 };
+
+            var result = controller.GetReportSectionHeaders(reportViewModel);
+
+
+        }
+    }
+}
