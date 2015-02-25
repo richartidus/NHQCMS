@@ -1,15 +1,16 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.Models.Domain.ViewModels;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.ViewModels;
+using System;
 using System.Collections.Generic;
-using Nato.Cms.Data;
-using System.Linq.Expressions;
 using System.Linq;
+using System.Linq.Expressions;
+using System.Web.Script.Serialization;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -38,7 +39,7 @@ namespace Nato.Cms.App.Web.Tests
 
             repository.Setup(repo => repo.Get(false)).Returns(samples);
             repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false))
-                .Returns<Expression<Func<TModel, bool>>, bool>((expression, includeArchived) => 
+                .Returns<Expression<Func<TModel, bool>>, bool>((expression, includeArchived) =>
                     samples.Where(expression.Compile()));
 
             foreach (var sample in samples)
@@ -56,32 +57,37 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Report_Returns_List_Of_Section_Headers_Based_On_Report_Id()
         {
+            var json = new JavaScriptSerializer();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-
             var listOfReports = new List<Report>()
             {
-                new Report(1) { MeetingId = 8 } 
+                new Report(1) 
+                {
+                    MeetingId = 8
+                } 
             };
-
             var listOfReportSectionHeaders = new List<ReportSectionHeader>
             {
-                new ReportSectionHeader(2) { ReportId = 1 }
+                new ReportSectionHeader(2) 
+                { 
+                    ReportId = 1,
+                    Name = "Section Header",
+                    Position = 2
+                }
             };
-
-            var mockReportRepository = GetMockedRepositoryWithSamples<IReportRepository, Report>(listOfReports);
-            var mockReportSectionHeader = GetMockedRepositoryWithSamples<IReportSectionHeaderRepository, ReportSectionHeader>(listOfReportSectionHeaders);
-
-            mockFacade.ReportRepository = mockReportRepository.Object;
-            mockFacade.ReportSectionHeaderRepository = mockReportSectionHeader.Object;
-
-            var controller = new ReportController(mockFacade);
-
             // This must be the same as the id within the mockReportRepository.
             var reportViewModel = new ReportViewModel { Id = 1 };
+            // Mock items within the Facade.
+            var mockReportRepository = GetMockedRepositoryWithSamples<IReportRepository, Report>(listOfReports);
+            var mockReportSectionHeader = GetMockedRepositoryWithSamples<IReportSectionHeaderRepository, ReportSectionHeader>(listOfReportSectionHeaders);
+            mockFacade.ReportRepository = mockReportRepository.Object;
+            mockFacade.ReportSectionHeaderRepository = mockReportSectionHeader.Object;
+            var controller = new ReportController(mockFacade);
 
-            var result = controller.GetReportSectionHeaders(reportViewModel);
+            var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
+            var expected = "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"ReportAgendaItem\":null}]";
 
-
+            Assert.AreEqual(expected, actual);
         }
     }
 }

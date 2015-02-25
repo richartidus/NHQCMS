@@ -1,9 +1,10 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.ViewModels;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using System.Linq;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -30,6 +31,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Navigate to /Report to get the default Index result.
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
         public ActionResult Index()
         {
             return View();
@@ -41,33 +44,57 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
         /// <returns>A JSON object representation of the related section headers.</returns>
         [HttpPost]
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
         public JsonResult GetReportSectionHeaders(ReportViewModel reportViewModel)
         {
+            var report                    = GetReportWithSectionHeaders(reportViewModel.Id);
+            var sectionHeadersAsViewModel = ConvertReportSectionHeadersToViewModel(report);
+            return Json(sectionHeadersAsViewModel, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Based on a Report Id, return that given Report from the Database with the associated
+        /// Report Section Headers. The Report Section Headers can be accessed using the 
+        /// <see cref="GetReportSectionHeaders()"/> on the Report.
+        /// </summary>
+        /// <param name="reportId">The known Id of the report you want to return from the Database.</param>
+        /// <returns>A single report with the Report Section Headers populated.</returns>
+        private Report GetReportWithSectionHeaders(int reportId)
+        {
             var report = repository.ReportRepository
-                .Get((reports) => reports.Id == reportViewModel.Id)
+                .Get((reports) => reports.Id == reportId)
                 .FirstOrDefault();
 
             report.ReportSectionHeader = repository.ReportSectionHeaderRepository
                 .Get(sh => sh.ReportId == report.Id)
                 .ToList();
 
+            return report;
+        }
+
+        /// <summary>
+        /// Given a Report with a populated ReportSectionHeader list, return the ReportSectionHeader list
+        /// as a view model containing just the Id, Name and Position of each Report Section Header.
+        /// </summary>
+        /// <param name="report">A Report with the Section Header property populated.</param>
+        /// <returns>The Report Section Headers in View Model format (containing Id, Name and Position).</returns>
+        private IEnumerable<ReportSectionHeaderViewModel> ConvertReportSectionHeadersToViewModel(Report report)
+        {
+            var reportSectionHeaderViewModel = new List<ReportSectionHeaderViewModel>();
             var sectionHeaders = report.GetReportSectionHeaders();
-
-            var sectionHeaderViewModel = new List<ReportSectionHeaderViewModel>();
-
             foreach (var sectionheader in sectionHeaders)
             {
-                sectionHeaderViewModel.Add(
+                reportSectionHeaderViewModel.Add(
                     new ReportSectionHeaderViewModel
                     {
-                        Id = sectionheader.Id,
-                        Name = sectionheader.Name,
+                        Id       = sectionheader.Id,
+                        Name     = sectionheader.Name,
                         Position = sectionheader.Position,
                     }
                 );
             }
 
-            return Json(sectionHeaderViewModel, JsonRequestBehavior.AllowGet);
+            return reportSectionHeaderViewModel;
         }
-	}
+    }
 }
