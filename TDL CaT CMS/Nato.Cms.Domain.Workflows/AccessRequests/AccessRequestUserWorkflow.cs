@@ -384,7 +384,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         public void Approve(User invoker, Account.Roles actualRole)
         {
-            CheckInvokerCanApprove(invoker);
+            CheckInvokerCanPerformAction(invoker, Account.Roles.HeadOfDelegation);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingHoDApproval);
 
             m_account.Role = actualRole;
@@ -407,19 +407,37 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Checks if the passed user can approve the request.
+        /// Checks if the passed user can approve or activate the request.
         /// </summary>
         /// <param name="invoker">The user performing the action.</param>
+        /// <param name="requiredRole">The role the invoker needs to have.</param>
         /// <returns>True if user can perform action, false otherwise.</returns>
-        private void CheckInvokerCanApprove(User invoker)
+        private void CheckInvokerCanPerformAction(User invoker, Account.Roles requiredRole)
         {
-            var hasAccount = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.Group.Id,
-                m_user.Nationality.Id).Select(account => account.User).Contains(invoker);
+            var requiredNationalityId = GetInvokerRequiredNationalityId(requiredRole);
 
-            if (!hasAccount)
+            var hasValidRole = GetApprovalAccounts(requiredRole, m_account.Group.Id,
+                requiredNationalityId).Select(account => account.User).Contains(invoker);
+            if (!hasValidRole)
             {
                 throw new UnauthorizedAccessException("Invoker does not have the required role.");
             }
+        }
+
+        /// <summary>
+        /// Gets the nationality an invoker needs to perform an action.
+        /// </summary>
+        /// <param name="requiredRole">The role that the invoker needs to have.</param>
+        /// <returns>ID of the nationality the invoker needs or null if the invoker does not require a nationality.</returns>
+        private int? GetInvokerRequiredNationalityId(Account.Roles requiredRole)
+        {
+            var requiredNationalityId = (int?)m_user.Nationality.Id;
+            if (requiredRole == Account.Roles.Manager)
+            {
+                requiredNationalityId = null;
+            }
+
+            return requiredNationalityId;
         }
 
         /// <summary>
@@ -433,6 +451,86 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 throw new InvalidAccountStatusException("Account does not have the required status.");
             }
+        }
+
+        /// <summary>
+        /// Activates a users account.
+        /// </summary>
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
+        public void Activate(User invoker, Account.Roles? actualRole = null)
+        {
+            CheckInvokerCanPerformAction(invoker, Account.Roles.Manager);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingManagerActivation);
+
+            ManagerUpdateAccountUserType(actualRole);
+            m_account.ApprovedByManager = true;
+
+            
+
+            //            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
+            //                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+
+            //            if (!systemUser.HasLoginCredentials())
+            //            {
+            //                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+
+            //                systemUser.CmsUser.CreationToken = creationToken;
+            //                systemUser.SaveChanges();
+
+            //                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
+            //                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
+
+            //                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
+            //                email.Subject = "Activate CMS Account";
+            //                email.Body = String.Format(
+            //                    "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
+            //                    targetAccount.Group.Name, creationLink
+            //                );
+            //                m_mailHandler.SendMessage(email);
+
+            //                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
+            //            }
+            //            else
+            //            {
+            //                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
+            //                systemUser.CmsUser, Notification.Categories.Information,
+            //                String.Format("Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
+            //                    targetAccount.Group.Name),
+            //                "Group", "Manage/" + targetAccount.GroupId);
+
+            //                targetAccount.Status = Account.AccountStatus.Activated;
+            //            }
+
+            //            m_repositoryFacade.AccountRepository.Save(targetAccount);
+            //            transaction.Commit();
+            //            TempData["ApprovalSuccess"] = true;
+        }
+
+        /// <summary>
+        /// Checks if a manager needs to set an actual user type and updates it if necessary.
+        /// </summary>
+        /// <param name="actualUserType"></param>
+        private void ManagerUpdateAccountUserType(Account.Roles? actualUserType)
+        {
+            if (ManagerNeedsToSetActualUserType())
+            {
+                if (actualUserType == null)
+                {
+                    throw new Exception("Actual role needs to be defined.");
+                }
+
+                m_account.Role = (Account.Roles)actualUserType;
+            }
+        }
+
+        /// <summary>
+        /// Checks to see if a HoD approved the request to verify that they were able to set an actual user type.
+        /// </summary>
+        /// <returns>True if a manager needs to set a user type, false if a HoD set a user type.</returns>
+        private bool ManagerNeedsToSetActualUserType()
+        {
+            return m_account.ApprovedByHoD == false;
         }
     }
 }

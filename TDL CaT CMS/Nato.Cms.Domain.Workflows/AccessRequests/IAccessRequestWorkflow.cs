@@ -22,5 +22,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
         /// </summary>
         void Approve(User invoker, Account.Roles actualRole);
+
+        void Activate(User invoker, Account.Roles? actualRole = null);
     }
 }
