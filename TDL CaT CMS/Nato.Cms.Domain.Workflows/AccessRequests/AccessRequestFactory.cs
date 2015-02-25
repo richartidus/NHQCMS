@@ -28,18 +28,75 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="userRepository">Repository for working with users.</param>
         /// <param name="accountRepository">Repository for working with accounts.</param>
         /// <param name="notificationRepository">Repository for working with notifications.</param>
+        /// <param name="urlService">Service for getting system URLs.</param>
         /// <param name="mailHandler">Handler to use when send mail messages.</param>
+        /// <param name="groupRepository">Repository for working with groups.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        public static IAccessRequestWorkflow GetWorkflowFromUserType(Account.Roles? userType,
+        public static IAccessRequestWorkflow GetWorkflowForUserType(Account.Roles? userType,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler)
+            IUserRepository userRepository, IAccountRepository accountRepository,
+            INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService,
+            IMailHandler mailHandler)
+        {
+            return GetWorkflow(userType,
+                rankTitleRepository, participatingEntityRepository,
+                userRepository, accountRepository,
+                notificationRepository, groupRepository, urlService,
+                mailHandler);
+        }
+
+        /// <summary>
+        /// Returns an appropriate work flow for the passed account.
+        /// </summary>
+        /// <param name="account">The account to get the work flow for.</param>
+        /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
+        /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
+        /// <param name="userRepository">Repository for working with users.</param>
+        /// <param name="accountRepository">Repository for working with accounts.</param>
+        /// <param name="notificationRepository">Repository for working with notifications.</param>
+        /// <param name="urlService">Service for getting system URLs.</param>
+        /// <param name="mailHandler">Handler to use when send mail messages.</param>
+        /// <param name="groupRepository">Repository for working with groups.</param>
+        /// <returns>Work flow for the passed accessRequest.</returns>
+        public static IAccessRequestWorkflow GetWorkflowForAccount(Account account,
+            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            IUserRepository userRepository, IAccountRepository accountRepository,
+            INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService,
+            IMailHandler mailHandler)
+        {
+            return GetWorkflow(account.Role,
+                rankTitleRepository, participatingEntityRepository,
+                userRepository, accountRepository,
+                notificationRepository, groupRepository, urlService,
+                mailHandler, account);
+        }
+
+        /// <summary>
+        /// Returns an appropriate work flow for the passed user type. Optionally gets a work flow for an account.
+        /// </summary>
+        /// <param name="userType">The type of user request the work flow is for.</param>
+        /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
+        /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
+        /// <param name="userRepository">Repository for working with users.</param>
+        /// <param name="accountRepository">Repository for working with accounts.</param>
+        /// <param name="notificationRepository">Repository for working with notifications.</param>
+        /// <param name="urlService">Service for getting system URLs.</param>
+        /// <param name="mailHandler">Handler to use when send mail messages.</param>
+        /// <param name="groupRepository">Repository for working with groups.</param>
+        /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
+        /// <returns>Work flow for the passed accessRequest.</returns>
+        private static IAccessRequestWorkflow GetWorkflow(Account.Roles? userType,
+            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            IUserRepository userRepository, IAccountRepository accountRepository,
+            INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService,
+            IMailHandler mailHandler, Account account = null)
         {
             var workflow = default(IAccessRequestWorkflow);
 
             switch (userType)
             {
                 case Account.Roles.User:
-                    workflow = new AccessRequestUserWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler);
+                    workflow = new AccessRequestUserWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler, account);
                     break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");

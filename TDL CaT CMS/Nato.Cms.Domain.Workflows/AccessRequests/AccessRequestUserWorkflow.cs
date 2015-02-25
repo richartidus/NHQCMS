@@ -8,6 +8,22 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
+    public class InvalidAccountStatusException : Exception
+    {
+        /// <summary>
+        /// Exception thrown when an account is not the correct status for the action being performed.
+        /// </summary>
+        public InvalidAccountStatusException(string message) : base(message) { }
+    }
+
+    public class NoNotificationUsersException : Exception
+    {
+        /// <summary>
+        /// Exception thrown if there are no users to notify.
+        /// </summary>
+        public NoNotificationUsersException(string message) : base(message) { }
+    }
+
     /// <summary>
     /// Work flow for dealing with access requests for standard users.
     /// </summary>
@@ -74,9 +90,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupRepository">Repository to access group data.</param>
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
+        /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         public AccessRequestUserWorkflow(INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository,
-            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler)
+            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler, Account account = null)
         {
             m_rankTitleRepository = rankTitleRepository;
             m_participatingEntityRepository = participatingEntityRepository;
@@ -86,17 +103,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             m_groupRepository = groupRepository;
             m_urlService = urlService;
             m_mailHandler = mailHandler;
-        }
 
-        public AccessRequestUserWorkflow(Account account, INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository,
-            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler)
-            : this(rankTitleRepository, participatingEntityRepository,
-                userRepository, accountRepository, notificationRepository,
-                groupRepository, urlService, mailHandler)
-        {
-            m_account = account;
-            m_user = m_account.User;
+            if (account != null)
+            {
+                m_account = account;
+                m_user = m_account.User;
+            }
         }
 
         /// <summary>
@@ -119,7 +131,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (request.GroupId == null)
             {
-                throw new Exception("Missing group ID.");
+                throw new ArgumentException("Missing group ID.");
             }
             var requestedGroup = m_groupRepository.Get((int)request.GroupId);
 
@@ -146,7 +158,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (!CheckHodAvailability(group, nationality))
             {
-                status = Account.AccountStatus.AwaitingManagerApproval;
+                status = Account.AccountStatus.AwaitingManagerActivation;
             }
 
             return status;
@@ -314,25 +326,25 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         public void NotifySubmission()
         {
-            var usersToNotify = default(IEnumerable<User>);
+            var usersToNotify = default(List<User>);
 
             switch (m_account.Status)
             {
                 case Account.AccountStatus.AwaitingHoDApproval:
                     usersToNotify = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.Group.Id, m_user.Nationality.Id)
-                        .Select(account => account.User);
+                        .Select(account => account.User).ToList();
                     break;
-                case Account.AccountStatus.AwaitingManagerApproval:
+                case Account.AccountStatus.AwaitingManagerActivation:
                     usersToNotify = GetApprovalAccounts(Account.Roles.Manager, m_account.Group.Id)
-                        .Select(account => account.User);
+                        .Select(account => account.User).ToList();
                     break;
                 default:
-                    throw new Exception("Invalid account status.");
+                    throw new InvalidAccountStatusException("Account is not in the required state.");
             }
 
-            if (usersToNotify == null)
+            if (!usersToNotify.Any())
             {
-                throw new Exception("No users to notify.");
+                throw new NoNotificationUsersException("No users to notify.");
             }
 
             foreach (var user in usersToNotify)
@@ -345,6 +357,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
         }
 
+        /// <summary>
+        /// Gets accounts that can approve/activate a request.
+        /// </summary>
+        /// <param name="userType">The role the user needs to be able to approve this request.</param>
+        /// <param name="groupId">ID of the group the user needs to be in.</param>
+        /// <param name="nationId">ID of nation the user needs to be within (if any).</param>
+        /// <returns>List of accounts that meet the passed criteria.</returns>
         private IEnumerable<Account> GetApprovalAccounts(Account.Roles userType, int groupId, int? nationId = null)
         {
             var accounts = m_accountRepository.Get(account =>
@@ -363,11 +382,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
         /// </summary>
-        public void Approve(Account.Roles actualRole)
+        public void Approve(User invoker, Account.Roles actualRole)
         {
+            CheckInvokerCanApprove(invoker);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingHoDApproval);
+
             m_account.Role = actualRole;
             m_account.ApprovedByHoD = true;
-            m_account.Status = Account.AccountStatus.AwaitingManagerApproval;
+            m_account.Status = Account.AccountStatus.AwaitingManagerActivation;
             m_accountRepository.Save(m_account);
 
             var usersToNotify = GetApprovalAccounts(Account.Roles.Manager, m_account.Group.Id)
@@ -377,9 +399,39 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 NotificationService.CreateNotification(m_notificationRepository, m_mailHandler, m_urlService,
                     userToNotify, Notification.Categories.Action,
                     String.Format(
-                        "A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now activate or reject the access request.",
+                        "A Head of Delegation has approved {0} {1}'s access request for the group {2}. " +
+                        "A manager must now activate or reject the access request.",
                         m_user.FirstName, m_user.LastName, m_account.Group.Name),
                     "User", "Pending");
+            }
+        }
+
+        /// <summary>
+        /// Checks if the passed user can approve the request.
+        /// </summary>
+        /// <param name="invoker">The user performing the action.</param>
+        /// <returns>True if user can perform action, false otherwise.</returns>
+        private void CheckInvokerCanApprove(User invoker)
+        {
+            var hasAccount = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.Group.Id,
+                m_user.Nationality.Id).Select(account => account.User).Contains(invoker);
+
+            if (!hasAccount)
+            {
+                throw new UnauthorizedAccessException("Invoker does not have the required role.");
+            }
+        }
+
+        /// <summary>
+        /// Checks if the request account has the passed status.
+        /// </summary>
+        /// <param name="requiredStatus">The status the account needs to have.</param>
+        /// <returns>True if account has status, false otherwise.</returns>
+        private void CheckAccountHasStatus(Account.AccountStatus requiredStatus)
+        {
+            if (m_account.Status != requiredStatus)
+            {
+                throw new InvalidAccountStatusException("Account does not have the required status.");
             }
         }
     }

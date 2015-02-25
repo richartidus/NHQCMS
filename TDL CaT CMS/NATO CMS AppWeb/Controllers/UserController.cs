@@ -18,6 +18,7 @@ using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -179,7 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingHoDApproval, currentUser.Nationality);
 
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Account.Roles.Manager);
-            var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerApproval);
+            var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerActivation);
 
             var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
 
@@ -241,155 +242,148 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var targetAccount = m_repositoryFacade.AccountRepository.Get(model.AccountId);
+                var workflow = AccessRequestFactory.GetWorkflowForUserType(targetAccount.Role,
+                    m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
+                    m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
+                    m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
+                    m_urlService, m_mailHandler);
 
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
-                if (targetAccount.Status == Account.AccountStatus.AwaitingHoDApproval
-                    && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, targetAccount.Group)
-                    && model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
                 {
-                    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                    try
                     {
-                        try
+                        switch (model.Action)
                         {
-                            targetAccount.Role = model.ActualRole;
-                            targetAccount.ApprovedByHoD = true;
-                            targetAccount.Status = Account.AccountStatus.AwaitingManagerApproval;
-                            m_repositoryFacade.AccountRepository.Save(targetAccount);
-
-                            var usersToNotify = GetGroupManagers(targetAccount.Group);
-                            foreach (var userToNotify in usersToNotify)
-                            {
-                                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
-                                userToNotify.CmsUser, Notification.Categories.Action,
-                                String.Format("A Head of Delegation has approved {0} {1}'s access request for the group {2}. A manager must now approve or reject the access request.",
-                                    targetAccount.User.FirstName, targetAccount.User.LastName, targetAccount.Group.Name),
-                                "User", "Pending");
-                            }
-
-                            transaction.Commit();
-                            TempData["ApprovalSuccess"] = true;
+                            case PendingAccountActionViewModel.PendingAction.Approve:
+                                workflow.Approve(currentUser.CmsUser, model.ActualRole);
+                                break;
                         }
-                        catch (Exception ex)
-                        {
-                            TempData["ApprovalError"] = ex.Message;
-                            transaction.Rollback();
-                        }
+
+                        transaction.Commit();
+                        TempData["ApprovalSuccess"] = true;
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
                     }
                 }
-                else if (targetAccount.Status == Account.AccountStatus.AwaitingManagerApproval
-                         && currentUser.UserHasRoleInGroup(Account.Roles.Manager, targetAccount.Group)
-                         && model.Action == PendingAccountActionViewModel.PendingAction.Approve)
-                {
-                    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
-                    {
-                        try
-                        {
-                            targetAccount.ApprovedByManager = true;
 
-                            if (targetAccount.ApprovedByHoD == false)
-                            {
-                                targetAccount.Role = model.ActualRole;
-                            }
+                //else if (targetAccount.Status == Account.AccountStatus.AwaitingManagerApproval
+                //         && currentUser.UserHasRoleInGroup(Account.Roles.Manager, targetAccount.Group)
+                //         && model.Action == PendingAccountActionViewModel.PendingAction.Approve)
+                //{
+                //    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                //    {
+                //        try
+                //        {
+                //            targetAccount.ApprovedByManager = true;
 
-                            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
-                                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                //            if (targetAccount.ApprovedByHoD == false)
+                //            {
+                //                targetAccount.Role = model.ActualRole;
+                //            }
 
-                            if (!systemUser.HasLoginCredentials())
-                            {
-                                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+                //            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
+                //                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
-                                systemUser.CmsUser.CreationToken = creationToken;
-                                systemUser.SaveChanges();
+                //            if (!systemUser.HasLoginCredentials())
+                //            {
+                //                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
 
-                                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
-                                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
+                //                systemUser.CmsUser.CreationToken = creationToken;
+                //                systemUser.SaveChanges();
 
-                                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
-                                email.Subject = "Activate CMS Account";
-                                email.Body = String.Format(
-                                    "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
-                                    targetAccount.Group.Name, creationLink
-                                );
-                                m_mailHandler.SendMessage(email);
+                //                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
+                //                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
 
-                                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
-                            }
-                            else
-                            {
-                                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
-                                systemUser.CmsUser, Notification.Categories.Information,
-                                String.Format("Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
-                                    targetAccount.Group.Name),
-                                "Group", "Manage/" + targetAccount.GroupId);
+                //                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
+                //                email.Subject = "Activate CMS Account";
+                //                email.Body = String.Format(
+                //                    "Your request for access to the {0} group has been approved. You can finish creating your account using the following link: {1}",
+                //                    targetAccount.Group.Name, creationLink
+                //                );
+                //                m_mailHandler.SendMessage(email);
 
-                                targetAccount.Status = Account.AccountStatus.Activated;
-                            }
+                //                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
+                //            }
+                //            else
+                //            {
+                //                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
+                //                systemUser.CmsUser, Notification.Categories.Information,
+                //                String.Format("Your request for access to the {0} group has been approved and activated. You can now access the group in the CMS.",
+                //                    targetAccount.Group.Name),
+                //                "Group", "Manage/" + targetAccount.GroupId);
 
-                            m_repositoryFacade.AccountRepository.Save(targetAccount);
-                            transaction.Commit();
-                            TempData["ApprovalSuccess"] = true;
-                        }
-                        catch (Exception ex)
-                        {
-                            TempData["ApprovalError"] = ex.Message;
-                            transaction.Rollback();
-                        }
-                    }
-                }
-                else if (GetPendingSupportStaff(currentUser).Contains(targetAccount))
-                {
-                    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
-                    {
-                        try
-                        {
-                            targetAccount.ApprovedByManager = true;
+                //                targetAccount.Status = Account.AccountStatus.Activated;
+                //            }
 
-                            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
-                                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                //            m_repositoryFacade.AccountRepository.Save(targetAccount);
+                //            transaction.Commit();
+                //            TempData["ApprovalSuccess"] = true;
+                //        }
+                //        catch (Exception ex)
+                //        {
+                //            TempData["ApprovalError"] = ex.Message;
+                //            transaction.Rollback();
+                //        }
+                //    }
+                //}
+                //else if (GetPendingSupportStaff(currentUser).Contains(targetAccount))
+                //{
+                //    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                //    {
+                //        try
+                //        {
+                //            targetAccount.ApprovedByManager = true;
 
-                            if (!systemUser.HasLoginCredentials())
-                            {
-                                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
+                //            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
+                //                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
-                                systemUser.CmsUser.CreationToken = creationToken;
-                                systemUser.SaveChanges();
+                //            if (!systemUser.HasLoginCredentials())
+                //            {
+                //                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
 
-                                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
-                                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
+                //                systemUser.CmsUser.CreationToken = creationToken;
+                //                systemUser.SaveChanges();
 
-                                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
-                                email.Subject = "Activate CMS Account";
-                                email.Body = String.Format(
-                                    "Your request for access to a support staff group has been activated. You can finish creating your account using the following link: {1}",
-                                    targetAccount.Group.Name, creationLink
-                                );
-                                m_mailHandler.SendMessage(email);
+                //                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
+                //                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
 
-                                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
-                            }
-                            else
-                            {
-                                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
-                                systemUser.CmsUser, Notification.Categories.Information,
-                                String.Format("Your request for access to a support staff group has been activated. You can now access the group in the CMS.",
-                                    targetAccount.Group.Name),
-                                "Group", "Manage/" + targetAccount.GroupId);
+                //                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
+                //                email.Subject = "Activate CMS Account";
+                //                email.Body = String.Format(
+                //                    "Your request for access to a support staff group has been activated. You can finish creating your account using the following link: {1}",
+                //                    targetAccount.Group.Name, creationLink
+                //                );
+                //                m_mailHandler.SendMessage(email);
 
-                                targetAccount.Status = Account.AccountStatus.Activated;
-                            }
+                //                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
+                //            }
+                //            else
+                //            {
+                //                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
+                //                systemUser.CmsUser, Notification.Categories.Information,
+                //                String.Format("Your request for access to a support staff group has been activated. You can now access the group in the CMS.",
+                //                    targetAccount.Group.Name),
+                //                "Group", "Manage/" + targetAccount.GroupId);
 
-                            m_repositoryFacade.AccountRepository.Save(targetAccount);
-                            transaction.Commit();
-                            TempData["ApprovalSuccess"] = true;
-                        }
-                        catch (Exception ex)
-                        {
-                            TempData["ApprovalError"] = ex.Message;
-                            transaction.Rollback();
-                        }
-                    }
-                }
+                //                targetAccount.Status = Account.AccountStatus.Activated;
+                //            }
+
+                //            m_repositoryFacade.AccountRepository.Save(targetAccount);
+                //            transaction.Commit();
+                //            TempData["ApprovalSuccess"] = true;
+                //        }
+                //        catch (Exception ex)
+                //        {
+                //            TempData["ApprovalError"] = ex.Message;
+                //            transaction.Rollback();
+                //        }
+                //    }
+                //}
             }
             else
             {
@@ -785,7 +779,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 canApproveRejectAccount = true;
             }
-            else if (account.Status == Account.AccountStatus.AwaitingManagerApproval
+            else if (account.Status == Account.AccountStatus.AwaitingManagerActivation
                 && currentUser.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
             {
                 canApproveRejectAccount = true;
@@ -810,7 +804,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (account.Status)
             {
                 case Account.AccountStatus.AwaitingHoDApproval:
-                case Account.AccountStatus.AwaitingManagerApproval:
+                case Account.AccountStatus.AwaitingManagerActivation:
                 case Account.AccountStatus.AwaitingSupportStaffActivation:
                     awaitingApproval = true;
                     break;

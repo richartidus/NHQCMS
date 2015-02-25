@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -26,7 +29,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.RankId = TEST_RANK_ID;
             accessRequest.TitleId = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -49,7 +52,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.RankId = null;
             accessRequest.TitleId = TEST_TITLE_ID;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -72,7 +75,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = null;
             accessRequest.Organisation = TEST_ORGANISATION_NAME;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -94,7 +97,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
             accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
             accessRequest.Organisation = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -116,7 +119,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoOrganisation().Id;
             accessRequest.AssociatedBodyId = null;
             accessRequest.Organisation = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -137,7 +140,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = null;
             accessRequest.AssociatedBodyId = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -158,7 +161,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
             accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -179,7 +182,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoOrganisation().Id;
             accessRequest.AssociatedBodyId = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -202,7 +205,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.NATO;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -225,7 +228,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.Government;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -246,7 +249,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = User.Statuses.Industry;
             accessRequest.SubStatus = null;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -265,7 +268,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void RequestMapsToUser_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -298,7 +301,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void RequestMapsToAccount_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedUser = default(User);
             workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
             {
@@ -321,6 +324,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that an invalid Group ID in an access request throws an exception.
+        /// </summary>
+        [TestMethod]
+        public void InvalidGroupIdInAccessRequestThrows_Test()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.GroupId = null;
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
+
+            try
+            {
+                workflowWithMocks.Workflow.CreateRequest(accessRequest);
+                Assert.Fail("Exception not thrown.");
+            }
+            catch (ArgumentException) { }
+        }
+
+        /// <summary>
         /// Ensures that a nations HoDs in a group are notified of a new access
         /// request when a HoD exists for the nation/group in the access request.
         /// </summary>
@@ -328,7 +349,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void NotifyHodsIfExist_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
                 mailMessage =>
@@ -359,7 +380,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.GroupId = 2;
-            var workflowWithMocks = GetWorkflowWithMockedRepositories();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
                 mailMessage =>
@@ -382,10 +403,147 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that the notify method throws an exception if no there are no users to notify.
+        /// </summary>
+        [TestMethod]
+        public void NotifyThrowsIfNoUsers_Test()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
+            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
+                account =>
+                {
+                    account.Group = AccessRequestTestShared.GetSampleGroups()[0];
+                });
+            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Get(It.IsAny<Expression<Func<Account, bool>>>(), false))
+                .Returns(new List<Account>());
+
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
+            try
+            {
+                workflowWithMocks.Workflow.NotifySubmission();
+                Assert.Fail("Exception not thrown.");
+            }
+            catch (NoNotificationUsersException) { }
+        }
+
+        /// <summary>
+        /// Ensures that the notify method throws an exception if the account is in an invalid status.
+        /// </summary>
+        [TestMethod]
+        public void NotifyThrowsIfInvalidStatus_Test()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
+            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
+                account =>
+                {
+                    account.Status = Account.AccountStatus.Deactivated;
+                });
+
+            workflowWithMocks.Workflow.CreateRequest(accessRequest);
+            try
+            {
+                workflowWithMocks.Workflow.NotifySubmission();
+                Assert.Fail("Exception not thrown.");
+            }
+            catch (InvalidAccountStatusException) { }
+        }
+
+        /// <summary>
+        /// Ensures that approving an account updates the status to awaiting manager activation.
+        /// </summary>
+        [TestMethod]
+        public void ApproveAccountSetsStatus_Test()
+        {
+            var account = GetSampleAccountAwaitingHodApproval();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+
+            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Account.Roles.User);
+
+            Assert.AreEqual(Account.AccountStatus.AwaitingManagerActivation, account.Status);
+        }
+
+        /// <summary>
+        /// Ensures that approving an account notifies managers that they need to action the account.
+        /// </summary>
+        [TestMethod]
+        public void ApproveAccountNotifiesManagers_Test()
+        {
+            var account = GetSampleAccountAwaitingHodApproval();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+            var passedMessage = default(MailMessage);
+            workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(
+                mailMessage =>
+                {
+                    passedMessage = mailMessage;
+                });
+
+            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Account.Roles.User);
+
+            var expectedUsers = AccessRequestTestShared.GetSampleUsers();
+            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
+            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[1].Email)));
+            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[2].Email)));
+        }
+
+        /// <summary>
+        /// Ensures that invalid invokers throw an exception when attempting to approve.
+        /// </summary>
+        [TestMethod]
+        public void ApproveAccountThrowsOnInvalidInvoker_Test()
+        {
+            var account = GetSampleAccountAwaitingHodApproval();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+
+            try
+            {
+                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[2], Account.Roles.User);
+                Assert.Fail("Exception not thrown.");
+            }
+            catch (UnauthorizedAccessException) { }
+        }
+
+        /// <summary>
+        /// Ensures that an exception is thrown if the account is not awaiting approval.
+        /// </summary>
+        [TestMethod]
+        public void ApproveAccountThrowsOnInvalidStatus_Test()
+        {
+            var account = GetSampleAccountAwaitingHodApproval();
+            account.Status = Account.AccountStatus.AwaitingManagerActivation;
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+
+            try
+            {
+                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Account.Roles.User);
+                Assert.Fail("Exception not thrown.");
+            }
+            catch (InvalidAccountStatusException) { }
+        }
+
+        /// <summary>
+        /// Gets a sample account which is waiting for a HoD to approve it.
+        /// </summary>
+        /// <returns></returns>
+        private Account GetSampleAccountAwaitingHodApproval()
+        {
+            var account = new Account(10)
+            {
+                User = new User { Nationality = AccessRequestTestShared.GetSampleNation() },
+                Group = AccessRequestTestShared.GetSampleGroups()[0],
+                Status = Account.AccountStatus.AwaitingHoDApproval,
+                ApprovedByHoD = false
+            };
+
+            return account;
+        }
+
+        /// <summary>
         /// Gets a work flow with mocked repositories.
         /// </summary>
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
-        private WorkflowWithMockedRepos GetWorkflowWithMockedRepositories()
+        private WorkflowWithMockedRepos GetWorkflowForNewRequestWithMockedRepositories(Account account = null)
         {
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = AccessRequestTestShared.GetMockedMailHandler();
@@ -398,7 +556,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = new AccessRequestUserWorkflow(mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
-                mockNotificationRepo.Object, mockGroupRepo.Object, mockUrlService.Object, mockMailHandler.Object);
+                mockNotificationRepo.Object, mockGroupRepo.Object, mockUrlService.Object, mockMailHandler.Object, account);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {

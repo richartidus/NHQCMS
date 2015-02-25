@@ -175,7 +175,7 @@ namespace Nato.Cms.App.Web.Helpers
             }
             else
             {
-                pendingStatus = Account.AccountStatus.AwaitingManagerApproval;
+                pendingStatus = Account.AccountStatus.AwaitingManagerActivation;
             }
 
             return pendingStatus;

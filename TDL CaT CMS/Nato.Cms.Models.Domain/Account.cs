@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain
             [Display(Name="Awaiting Head of Delegation Approval")]
             AwaitingHoDApproval = 0,
             [Display(Name="Awaiting Manager Activation")]
-            AwaitingManagerApproval = 1,
+            AwaitingManagerActivation = 1,
             [Display(Name="Awaiting User Registration")]
             AwaitingUserCreation = 2, //Used when user needs to create/verify their account via email link
             Activated = 3,

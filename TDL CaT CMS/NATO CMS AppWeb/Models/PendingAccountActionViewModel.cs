@@ -10,7 +10,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public enum PendingAction
         {
-            Reject,
             Approve
         }
 
