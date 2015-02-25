@@ -2,6 +2,7 @@ using System;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
@@ -36,13 +37,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public static IAccessRequestWorkflow GetWorkflowForUserType(Account.Roles? userType,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
-            INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService,
-            IMailHandler mailHandler)
+            INotificationRepository notificationRepository, IGroupRepository groupRepository, IMembershipService membershipService,
+            IUrlService urlService, IMailHandler mailHandler)
         {
             return GetWorkflow(userType,
                 rankTitleRepository, participatingEntityRepository,
                 userRepository, accountRepository,
-                notificationRepository, groupRepository, urlService,
+                notificationRepository, groupRepository, membershipService, urlService,
                 mailHandler);
         }
 
@@ -62,13 +63,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public static IAccessRequestWorkflow GetWorkflowForAccount(Account account,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
-            INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService,
-            IMailHandler mailHandler)
+            INotificationRepository notificationRepository, IGroupRepository groupRepository, IMembershipService membershipService,
+            IUrlService urlService, IMailHandler mailHandler)
         {
             return GetWorkflow(account.Role,
                 rankTitleRepository, participatingEntityRepository,
                 userRepository, accountRepository,
-                notificationRepository, groupRepository, urlService,
+                notificationRepository, groupRepository, membershipService, urlService,
                 mailHandler, account);
         }
 
@@ -89,15 +90,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private static IAccessRequestWorkflow GetWorkflow(Account.Roles? userType,
             INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
-            INotificationRepository notificationRepository, IGroupRepository groupRepository, IUrlService urlService,
-            IMailHandler mailHandler, Account account = null)
+            INotificationRepository notificationRepository, IGroupRepository groupRepository, IMembershipService membershipService,
+            IUrlService urlService, IMailHandler mailHandler, Account account = null)
         {
             var workflow = default(IAccessRequestWorkflow);
 
             switch (userType)
             {
                 case Account.Roles.User:
-                    workflow = new AccessRequestUserWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler, account);
+                    workflow = new AccessRequestUserWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, membershipService, urlService, mailHandler, account);
                     break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");

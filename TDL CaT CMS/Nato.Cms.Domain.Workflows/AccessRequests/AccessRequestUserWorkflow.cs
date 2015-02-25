@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
@@ -71,6 +72,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private readonly INotificationRepository m_notificationRepository;
 
         /// <summary>
+        /// Service for working with Membership providers.
+        /// </summary>
+        private readonly IMembershipService m_membershipService;
+
+        /// <summary>
         /// Service for working with URLs.
         /// </summary>
         private readonly IUrlService m_urlService;
@@ -94,7 +100,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         public AccessRequestUserWorkflow(INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository,
-            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler, Account account = null)
+            IGroupRepository groupRepository, IMembershipService membershipService, IUrlService urlService, IMailHandler mailHandler,
+            Account account = null)
         {
             m_rankTitleRepository = rankTitleRepository;
             m_participatingEntityRepository = participatingEntityRepository;
@@ -102,6 +109,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             m_accountRepository = accountRepository;
             m_notificationRepository = notificationRepository;
             m_groupRepository = groupRepository;
+            m_membershipService = membershipService;
             m_urlService = urlService;
             m_mailHandler = mailHandler;
 

@@ -7,6 +7,7 @@ using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
@@ -546,6 +547,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
         private WorkflowWithMockedRepos GetWorkflowForNewRequestWithMockedRepositories(Account account = null)
         {
+            var mockMembershipService = new Mock<IMembershipService>();
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = AccessRequestTestShared.GetMockedMailHandler();
             var mockRankTitleRepo = AccessRequestTestShared.GetPreparedMockNatoRankTitleRepository();
@@ -557,7 +559,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = new AccessRequestUserWorkflow(mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
-                mockNotificationRepo.Object, mockGroupRepo.Object, mockUrlService.Object, mockMailHandler.Object, account);
+                mockNotificationRepo.Object, mockGroupRepo.Object, mockMembershipService.Object,
+                mockUrlService.Object, mockMailHandler.Object, account);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {

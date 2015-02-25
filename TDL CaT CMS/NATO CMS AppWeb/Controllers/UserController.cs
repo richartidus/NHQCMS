@@ -248,7 +248,7 @@ namespace Nato.Cms.App.Web.Controllers
                     m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
                     m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
                     m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
-                    m_urlService, m_mailHandler);
+                    m_membershipService, m_urlService, m_mailHandler);
 
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
