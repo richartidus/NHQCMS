@@ -90,17 +90,23 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(expected, actual);
         }
 
+        /// <summary>
+        /// Ensure that when we are passed a report with no section headers, that the systems returns an empty
+        /// JSON string representing that there are no section headers. This is then handled by the view, where
+        /// the view sees that there are no element in the JSON and formats the view accordingly.
+        /// </summary>
         [TestMethod]
         public void Report_Deals_With_No_Report_Found()
         {
             var json = new JavaScriptSerializer();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-
+            var expected = "[]";
             var reportViewModel = new ReportViewModel { Id = 123456789 };
-
             var controller = new ReportController(mockFacade);
             
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
+
+            Assert.AreEqual(expected, actual);
         }
     }
 }
