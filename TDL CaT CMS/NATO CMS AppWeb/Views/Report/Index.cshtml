@@ -1,3 +1,5 @@
+@model Nato.Cms.Models.Domain.ViewModels.ReportViewModel
+
 <style type="text/css">
     strong {
         color: red;
@@ -6,7 +8,7 @@
 </style>
 
 <!--The Ajax warning message-->
-<div id="message" class="alert alert-danger" role="alert" aria-hidden="true">
+<div id="message" class="alert alert-danger" role="alert" hidden>
     <span class="glyphicon glyphicon glyphicon-warning-sign"></span>
     <!--Any Ajax messages will appear here.-->
 </div>
@@ -23,9 +25,7 @@
 <script id="reportSectionHeaderTitleTemplate" type="application/html-template">
     <h4><u>Edit {{report-section-header-title}}:</u></h4>
 </script>
-<script id="reportSectionHeaderEditTitleTemplate" type="application/html-template">
-    <input class="form-control" id="sectionTitle" value="{{report-section-header-current-title}}">
-</script>
+
 <script id="reportSectionHeaderEditPositionTemplate" type="application/html-template">
     <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
 </script>
@@ -63,12 +63,8 @@
             </select>
         </div>
         <div id="reportSectionHeaderButtons" class="pull-right">
-            <span id="reportSectionHeaderEditButton">
-                <button id="reportSectionHeaderEditButton" class="btn btn-default" disabled="disabled"><span class="glyphicon glyphicon-wr" aria-hidden="true"></span> Edit</button>
-            </span>
-            <span id="reportSectionHeaderAddButton">
-                <button id="reportSectionHeaderAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
-            </span>
+            <button id="reportSectionHeaderEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
+            <button id="reportSectionHeaderAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
         </div>
     </div>
 
@@ -84,19 +80,15 @@
             <form class="form-horizontal" role="form">
                 <div class="form-group" id="sectionHeaderFormGroup">
                     <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
-                    <div class="col-sm-10">
-                        <div id="editSectionHeaderTitle">
-                            <!--{Edited by the reportSectionHeaderEditTitleTemplate}-->
-                        </div>
+                    <div class="col-sm-8">
+                        <input class="form-control" id="sectionTitle">
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
-                    <div class="col-sm-10">
-                        <div id="editSectionHeaderPosition">
-                            <!--{Edited by the reportSectionHeaderEditPositionTemplate}-->
-                        </div>
+                    <div class="col-sm-2">
+                        <input class="form-control" id="sectionTitleOrder">
                     </div>
                 </div>
 
@@ -160,9 +152,17 @@
 <script>
     (function () {
 
+        // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
-            console.log("There was an error with the Ajax call! Is Ajax calling the correct URL and is the Server Accessible?");
+            console.warn("There was an error with the Ajax call! Is Ajax calling the correct URL and is the Server Accessible?");
+            $("#message").removeAttr("hidden");
             $("#message").append("Error requesting item " + settings.url);
+        });
+
+        // If Ajax fails (i.e. network failure) but somehow a second attempt works, remove any errors.
+        $(document).ajaxSuccess(function(){
+            $("#message").empty();
+            $("#message").attr("hidden");
         });
 
         /// Methods for Report Section Header. ////////////////////////////////////////////////////////////////////////////////////////
@@ -183,29 +183,38 @@
         });
 
         $("#reportSectionHeaderEditButton").on('click', function () {
-            console.log("The Report Section Header edit button was clicked.");
+            console.info("The Report Section Header edit button was clicked.");
+            $("#sectionHeaderAddSection").attr("hidden", true);
             $("#sectionHeaderEditSection").removeAttr("hidden");
+            UpdateEditSectionHeaderTextBoxes();
         });
 
+        function UpdateEditSectionHeaderTextBoxes(){
+            $("#sectionTitle").val($("#dropDownHeader :selected").text());
+            $("#sectionTitleOrder").val($("#dropDownHeader :selected").data("section-header-order"));
+        };
+
         $("#reportSectionHeaderAddButton").on('click', function () {
-            console.log("The Report Section Header add button was clicked.");
+            console.info("The Report Section Header add button was clicked.");
+            $("#sectionHeaderEditSection").attr("hidden", true);
             $("#sectionHeaderAddSection").removeAttr("hidden");
             $("#addSectionTitle").focus();
         });
 
         $("#reportSectionHeaderAddButton").on('click', function () {
-            console.log("The Report Section Header add button was clicked.");
+            console.info("The Report Section Header add button was clicked.");
         });
 
         $('select[id="dropDownHeader"]').change(function () {
             var id = $(this).val();
             $("#updateSectionHeader").data("agenda-item-id", id);
+            UpdateEditSectionHeaderTextBoxes();
         });
 
         function UpdateSectionHeaderDropDown() {
-            console.log("Update Section Header Drop Down Started");
+            console.info("Update Section Header Drop Down Started");
             reportViewModel = {
-                Id: 4
+                Id: @Model.Id
             };
             $.ajax({
                 type: "POST",
@@ -213,10 +222,9 @@
                 data: reportViewModel,
                 success: function (response) {
                     $("#message").hide();
-                    console.log("Update Section Header Drop-Down ajax function entered Success");
+                    console.info("Update Section Header Drop-Down ajax function entered Success");
                     if (response[0] != null) {
-                        $("#reportSectionHeaderButtons").hide();
-                        console.log("Section Headers Found");
+                        console.info("Section Headers Found");
                         SectionHeadersExist();
                         var firstRun = false;
                         $.each(response, function (key, value) {
@@ -225,18 +233,18 @@
                                 $("#updateSectionHeader").data("agenda-item-id", id);
                                 firstRun = true;
                             }
-                            var option = $('<option/>').val(value.Id).text(value.Name).data('order', value.Position);
+                            var option = $('<option/>').val(value.Id).text(value.Name).data('section-header-order', value.Position);
                             $("#dropDownHeader").append(option);
                         });
                     } else {
-                        console.log("No Section Headers Found!");
+                        console.warn("No Section Headers Found!");
                         var message = "No Section Headers Found!";
                         SectionHeadersNonexistent(message);
                     }
                 },
                 fail: function (response) {
-                    console.log("Update Section Header Drop-Down ajax function entered Fail");
-                    console.log("Failed to get the list of Report Section Headers");
+                    console.warn("Update Section Header Drop-Down ajax function entered Fail");
+                    console.warn("Failed to get the list of Report Section Headers");
                     var message = "Failed to load Section Headers!";
                     SectionHeadersNonexistent(message);
                 }
@@ -248,7 +256,7 @@
             $("#dropDownHeader").empty();
             $("#reportSectionHeaders").removeClass("panel-success");
             $("#reportSectionHeaders").addClass("panel-warning");
-            $("#reportSectionHeaderEditButton").prop("disabled", true);
+            $("#reportSectionHeaderEditButton").attr("disabled", "disabled");
             $("#reportSectionHeaderDropDown").attr("hidden");
             var templateMessage = $("#reportSectionHeaderMessageTemplate").clone().html();
             var sectionHeaderMessage = templateMessage
@@ -259,12 +267,10 @@
         function SectionHeadersExist() {
             $("#reportSectionHeaders").removeClass("panel-warning");
             $("#reportSectionHeaders").addClass("panel-success");
-            $("#reportSectionHeaderEditButton").prop("disabled", false);
+            $("#reportSectionHeaderEditButton").removeAttr("disabled");
             $("#reportSectionHeaderDropDown").removeAttr("hidden");
             $("#headerMessage").empty();
             $("#dropDownHeader").empty();
         };
-
-
     }());
 </script>

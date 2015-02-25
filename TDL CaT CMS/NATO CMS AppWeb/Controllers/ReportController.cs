@@ -32,11 +32,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Navigate to /Report to get the default Index result.
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
-        public ActionResult Index()
+        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
+        //[GroupSideBar("id", GroupSource.MeetingId)]
+        public ActionResult Index(int id)
         {
-            return View();
+            var viewModel = new ReportViewModel
+            {
+                Id = id
+            };
+            return View(viewModel);
         }
 
         /// <summary>
@@ -45,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
         /// <returns>A JSON object representation of the related section headers.</returns>
         [HttpPost]
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
+        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
         public JsonResult GetReportSectionHeaders(ReportViewModel reportViewModel)
         {
             var report = GetReportWithSectionHeaders(reportViewModel.Id);
