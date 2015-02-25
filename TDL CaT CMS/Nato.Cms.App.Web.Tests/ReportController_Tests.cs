@@ -89,5 +89,18 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.AreEqual(expected, actual);
         }
+
+        [TestMethod]
+        public void Report_Deals_With_No_Report_Found()
+        {
+            var json = new JavaScriptSerializer();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+
+            var reportViewModel = new ReportViewModel { Id = 123456789 };
+
+            var controller = new ReportController(mockFacade);
+            
+            var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
+        }
     }
 }

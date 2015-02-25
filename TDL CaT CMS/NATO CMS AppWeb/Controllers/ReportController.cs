@@ -2,6 +2,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -47,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
         public JsonResult GetReportSectionHeaders(ReportViewModel reportViewModel)
         {
-            var report                    = GetReportWithSectionHeaders(reportViewModel.Id);
+            var report = GetReportWithSectionHeaders(reportViewModel.Id);
             var sectionHeadersAsViewModel = ConvertReportSectionHeadersToViewModel(report);
             return Json(sectionHeadersAsViewModel, JsonRequestBehavior.AllowGet);
         }
@@ -65,9 +66,12 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get((reports) => reports.Id == reportId)
                 .FirstOrDefault();
 
-            report.ReportSectionHeader = repository.ReportSectionHeaderRepository
-                .Get(sh => sh.ReportId == report.Id)
-                .ToList();
+            if (report != null)
+            {
+                report.ReportSectionHeader = repository.ReportSectionHeaderRepository
+                    .Get(sh => sh.ReportId == report.Id)
+                    .ToList();
+            }
 
             return report;
         }
@@ -81,17 +85,21 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<ReportSectionHeaderViewModel> ConvertReportSectionHeadersToViewModel(Report report)
         {
             var reportSectionHeaderViewModel = new List<ReportSectionHeaderViewModel>();
-            var sectionHeaders = report.GetReportSectionHeaders();
-            foreach (var sectionheader in sectionHeaders)
+            if (report != null)
             {
-                reportSectionHeaderViewModel.Add(
-                    new ReportSectionHeaderViewModel
-                    {
-                        Id       = sectionheader.Id,
-                        Name     = sectionheader.Name,
-                        Position = sectionheader.Position,
-                    }
-                );
+                var sectionHeaders = default(IEnumerable<ReportSectionHeader>);
+                sectionHeaders = report.GetReportSectionHeaders();
+                foreach (var sectionheader in sectionHeaders)
+                {
+                    reportSectionHeaderViewModel.Add(
+                        new ReportSectionHeaderViewModel
+                        {
+                            Id = sectionheader.Id,
+                            Name = sectionheader.Name,
+                            Position = sectionheader.Position,
+                        }
+                    );
+                }
             }
 
             return reportSectionHeaderViewModel;

@@ -74,7 +74,12 @@ namespace Nato.Cms.Models.Domain
 
         public IEnumerable<ReportSectionHeader> GetReportSectionHeaders()
         {
-            return ReportSectionHeader;
+            var reportSectionHeaders = new List<ReportSectionHeader>();
+            if (ReportSectionHeader != null)
+            {
+                reportSectionHeaders = ReportSectionHeader.ToList();
+            }
+            return reportSectionHeaders;
         }
 
         /// <summary>
@@ -86,7 +91,10 @@ namespace Nato.Cms.Models.Domain
         {
             var reportSectionHeader = new ReportSectionHeader();
             MeetingId = reportViewModel.MeetingId;
-            ReportSectionHeader = reportSectionHeader.CreateReportSectionHeaders(reportViewModel.ReportSectionHeaders);
+            if (reportViewModel.ReportSectionHeaders != null)
+            {
+                ReportSectionHeader = reportSectionHeader.CreateReportSectionHeaders(reportViewModel.ReportSectionHeaders);
+            }
         }
     }
 }
