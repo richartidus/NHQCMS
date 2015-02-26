@@ -15,8 +15,7 @@ namespace Nato.Cms.App.Web.Ninject
         public override void Load()
         {
             Bind<IUrlService>()
-                .To<MvcUrlService>()
-                .WithConstructorArgument(HttpContext.Current);
+                .ToMethod(context => new MvcUrlService(HttpContext.Current));
         }
     }
 }

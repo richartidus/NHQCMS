@@ -1,8 +1,6 @@
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using System;
-using System.Web;
-using System.Web.Mvc;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
@@ -44,6 +42,7 @@ namespace Nato.Cms.Domain.Services
         /// Sends an email about a notification to the user the notification is for.
         /// </summary>
         /// <param name="notification">The notification to email.</param>
+        /// <param name="urlService">Service to get URLs.</param>
         /// <param name="mailHandler">Mail handler to use to send notification messages.</param>
         private static void SendNotificationEmail(Notification notification, IUrlService urlService, IMailHandler mailHandler)
         {
@@ -52,7 +51,7 @@ namespace Nato.Cms.Domain.Services
             email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine
                          + "Use the following link to open this notification in the CMS:  "
-                         + urlService.GetAbsoluteUrl("Open", "Notification", new { id = notification.Id });
+                         + urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
 
             mailHandler.SendMessage(email);
         }
