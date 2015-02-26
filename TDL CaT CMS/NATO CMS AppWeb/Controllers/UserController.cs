@@ -179,10 +179,10 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
             var groupsWithHoDRole = currentUser.GetGroupsWithRole(Account.Roles.HeadOfDelegation);
-            var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingHoDApproval, currentUser.Nationality);
+            var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingApproval, currentUser.Nationality);
 
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Account.Roles.Manager);
-            var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingManagerActivation);
+            var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingActivation);
 
             var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
 
@@ -248,7 +248,7 @@ namespace Nato.Cms.App.Web.Controllers
                     m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
                     m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
                     m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
-                    m_membershipService, m_urlService, m_mailHandler);
+                    m_urlService, m_mailHandler);
 
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
@@ -721,12 +721,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
 
-            if (account.Status == Account.AccountStatus.AwaitingHoDApproval
+            if (account.Status == Account.AccountStatus.AwaitingApproval
                 && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
             {
                 canApproveRejectAccount = true;
             }
-            else if (account.Status == Account.AccountStatus.AwaitingManagerActivation
+            else if (account.Status == Account.AccountStatus.AwaitingActivation
                 && currentUser.UserHasRoleInGroup(Account.Roles.Manager, account.Group))
             {
                 canApproveRejectAccount = true;
@@ -750,8 +750,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             switch (account.Status)
             {
-                case Account.AccountStatus.AwaitingHoDApproval:
-                case Account.AccountStatus.AwaitingManagerActivation:
+                case Account.AccountStatus.AwaitingApproval:
+                case Account.AccountStatus.AwaitingActivation:
                 case Account.AccountStatus.AwaitingSupportStaffActivation:
                     awaitingApproval = true;
                     break;

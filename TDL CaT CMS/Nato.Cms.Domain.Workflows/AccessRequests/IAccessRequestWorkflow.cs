@@ -23,6 +23,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         void Approve(User invoker, Account.Roles actualRole);
 
+        /// <summary>
+        /// Activates a users account.
+        /// </summary>
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
         void Activate(User invoker, Account.Roles? actualRole = null);
     }
 }

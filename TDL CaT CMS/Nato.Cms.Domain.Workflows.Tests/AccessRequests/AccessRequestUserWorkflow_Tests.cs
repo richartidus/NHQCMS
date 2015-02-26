@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Net.Mail;
+using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
@@ -463,7 +464,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Account.Roles.User);
 
-            Assert.AreEqual(Account.AccountStatus.AwaitingManagerActivation, account.Status);
+            Assert.AreEqual(Account.AccountStatus.AwaitingActivation, account.Status);
         }
 
         /// <summary>
@@ -513,7 +514,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void ApproveAccountThrowsOnInvalidStatus_Test()
         {
             var account = GetSampleAccountAwaitingHodApproval();
-            account.Status = Account.AccountStatus.AwaitingManagerActivation;
+            account.Status = Account.AccountStatus.AwaitingActivation;
             var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
 
             try
@@ -525,17 +526,127 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that activating an account without a membership user updates the status to awaiting user creation.
+        /// </summary>
+        [TestMethod]
+        public void ActivateAccountSetsStatus_Test()
+        {
+            var account = GetSampleAccountAwaitingActivation();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+
+            workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
+
+            Assert.AreEqual(Account.AccountStatus.AwaitingUserCreation, account.Status);
+        }
+
+        /// <summary>
+        /// Ensures that activating an account without a membership user sends the creation link to the user.
+        /// </summary>
+        [TestMethod]
+        public void ActivateAccountSendsTokenToUserOnNoMembership_Test()
+        {
+            var account = GetSampleAccountAwaitingActivation();
+            account.User.AspNetMembershipId = null;
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+            var passedMessage = default(MailMessage);
+            workflowWithMocks.MockMailHandler.Setup(handler => handler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(message =>
+            {
+                passedMessage = message;
+            });
+
+            workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
+
+            Assert.IsTrue(passedMessage.Body.Contains(account.User.CreationToken));
+        }
+
+        /// <summary>
+        /// Ensures that activating an account with a membership user sends a notification to the user.
+        /// </summary>
+        [TestMethod]
+        public void ActivateAccountNotifiesUserOnMembership_Test()
+        {
+            var account = GetSampleAccountAwaitingActivation();
+            account.User.AspNetMembershipId = Guid.NewGuid();
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+            var passedMessage = default(MailMessage);
+            workflowWithMocks.MockMailHandler.Setup(handler => handler.SendMessage(It.IsAny<MailMessage>())).Callback<MailMessage>(message =>
+            {
+                passedMessage = message;
+            });
+
+            workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
+
+            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(account.User.Email)));
+        }
+
+        /// <summary>
+        /// Ensures an exception is thrown if no user type is defined when a HoD was unable to set one.
+        /// </summary>
+        [TestMethod]
+        public void ActivateThrowsOnNullUserTypeIfNoHodApproval_Test()
+        {
+            var account = GetSampleAccountAwaitingActivation();
+            account.Approved = false;
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+
+            try
+            {
+                workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
+                Assert.Fail("Exception not thrown.");
+            }
+            catch (ArgumentException) { }
+        }
+
+        /// <summary>
+        /// Ensures that a manager can set the user type if required.
+        /// </summary>
+        [TestMethod]
+        public void ActivateSetsUserTypeIfRequired_Test()
+        {
+            const Account.Roles TARGET_ROLE = Account.Roles.HeadOfDelegation;
+
+            var account = GetSampleAccountAwaitingActivation();
+            account.Approved = false;
+            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories(account);
+
+            workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1], TARGET_ROLE);
+
+            Assert.AreEqual(TARGET_ROLE, account.Role);
+        }
+
+        /// <summary>
         /// Gets a sample account which is waiting for a HoD to approve it.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Gets a sample account that is awaiting approval from a head of delegation.</returns>
         private Account GetSampleAccountAwaitingHodApproval()
         {
             var account = new Account(10)
             {
                 User = new User { Nationality = AccessRequestTestShared.GetSampleNation() },
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
-                Status = Account.AccountStatus.AwaitingHoDApproval,
+                Status = Account.AccountStatus.AwaitingApproval,
                 Approved = false
+            };
+
+            return account;
+        }
+
+        /// <summary>
+        /// Gets a sample account which is waiting for a manager to activate it.
+        /// </summary>
+        /// <returns>Sample account awaiting manager activation.</returns>
+        private Account GetSampleAccountAwaitingActivation()
+        {
+            var account = new Account(10)
+            {
+                User = new User
+                {
+                    Nationality = AccessRequestTestShared.GetSampleNation(),
+                    Email = "test@email.com"
+                },
+                Group = AccessRequestTestShared.GetSampleGroups()[0],
+                Status = Account.AccountStatus.AwaitingActivation,
+                Approved = true
             };
 
             return account;
@@ -547,8 +658,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
         private WorkflowWithMockedRepos GetWorkflowForNewRequestWithMockedRepositories(Account account = null)
         {
-            var mockMembershipService = new Mock<IMembershipService>();
-            var mockUrlService = new Mock<IUrlService>();
+            var mockUrlService = GetMockedUrlService();
             var mockMailHandler = AccessRequestTestShared.GetMockedMailHandler();
             var mockRankTitleRepo = AccessRequestTestShared.GetPreparedMockNatoRankTitleRepository();
             var mockParticipatingEntityRepo = AccessRequestTestShared.GetPreparedMockParticipatingEntityRepo();
@@ -559,7 +669,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = new AccessRequestUserWorkflow(mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
-                mockNotificationRepo.Object, mockGroupRepo.Object, mockMembershipService.Object,
+                mockNotificationRepo.Object, mockGroupRepo.Object,
                 mockUrlService.Object, mockMailHandler.Object, account);
 
             var workflowTestObject = new WorkflowWithMockedRepos
@@ -573,6 +683,36 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             return workflowTestObject;
+        }
+
+        /// <summary>
+        /// Gets a mocked URL service that returns URLs.
+        /// </summary>
+        /// <returns>Mocked URL service.</returns>
+        private Mock<IUrlService> GetMockedUrlService()
+        {
+            var mockUrlService = new Mock<IUrlService>();
+            mockUrlService.Setup(
+                service => service.GetAbsoluteUrl(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<object>()))
+                .Returns((string controller, string action, object routeValues) =>
+                {
+                    var queryValues = string.Empty;
+
+                    var routeValuesType = routeValues.GetType();
+                    var routeValueProperties = new List<PropertyInfo>(routeValuesType.GetProperties());
+
+                    foreach (var property in routeValueProperties)
+                    {
+                        var value = Convert.ToString(property.GetValue(routeValues, null));
+                        queryValues += property.Name + "=" + value + "&";
+                    }
+
+                    queryValues = queryValues.TrimEnd('&');
+
+                    return string.Format("http://testdomain.local/{0}/{1}?{2}", controller, action, queryValues);
+                });
+
+            return mockUrlService;
         }
 
         /// <summary>

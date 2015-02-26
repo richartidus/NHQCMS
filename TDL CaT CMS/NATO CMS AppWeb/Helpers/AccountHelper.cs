@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 usersToNotify = GetGroupSupportStaffs(pendingAccount.Group, membershipService, profileService, repositoryFacade);
             }
-            else if (pendingAccount.Status == Account.AccountStatus.AwaitingHoDApproval)
+            else if (pendingAccount.Status == Account.AccountStatus.AwaitingApproval)
             {
                 usersToNotify = GetGroupNationHoDs(pendingAccount.Group, pendingAccount.User.Nationality, membershipService, profileService, repositoryFacade);
             }
@@ -173,11 +173,11 @@ namespace Nato.Cms.App.Web.Helpers
             }
             else if (CheckGroupForNationHoD(group, nation, accountRepository))
             {
-                pendingStatus = Account.AccountStatus.AwaitingHoDApproval;
+                pendingStatus = Account.AccountStatus.AwaitingApproval;
             }
             else
             {
-                pendingStatus = Account.AccountStatus.AwaitingManagerActivation;
+                pendingStatus = Account.AccountStatus.AwaitingActivation;
             }
 
             return pendingStatus;

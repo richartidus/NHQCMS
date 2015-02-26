@@ -72,11 +72,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private readonly INotificationRepository m_notificationRepository;
 
         /// <summary>
-        /// Service for working with Membership providers.
-        /// </summary>
-        private readonly IMembershipService m_membershipService;
-
-        /// <summary>
         /// Service for working with URLs.
         /// </summary>
         private readonly IUrlService m_urlService;
@@ -100,7 +95,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         public AccessRequestUserWorkflow(INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
             IUserRepository userRepository, IAccountRepository accountRepository, INotificationRepository notificationRepository,
-            IGroupRepository groupRepository, IMembershipService membershipService, IUrlService urlService, IMailHandler mailHandler,
+            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler,
             Account account = null)
         {
             m_rankTitleRepository = rankTitleRepository;
@@ -109,7 +104,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             m_accountRepository = accountRepository;
             m_notificationRepository = notificationRepository;
             m_groupRepository = groupRepository;
-            m_membershipService = membershipService;
             m_urlService = urlService;
             m_mailHandler = mailHandler;
 
@@ -163,11 +157,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>AwaitingHoDApproval if a HoD can approve the pending account, AwaitingMananger approval otherwise.</returns>
         private Account.AccountStatus GetPendingStatus(Group group, Nation nationality)
         {
-            var status = Account.AccountStatus.AwaitingHoDApproval;
+            var status = Account.AccountStatus.AwaitingApproval;
 
             if (!CheckHodAvailability(group, nationality))
             {
-                status = Account.AccountStatus.AwaitingManagerActivation;
+                status = Account.AccountStatus.AwaitingActivation;
             }
 
             return status;
@@ -339,11 +333,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             switch (m_account.Status)
             {
-                case Account.AccountStatus.AwaitingHoDApproval:
+                case Account.AccountStatus.AwaitingApproval:
                     usersToNotify = GetApprovalAccounts(Account.Roles.HeadOfDelegation, m_account.Group.Id, m_user.Nationality.Id)
                         .Select(account => account.User).ToList();
                     break;
-                case Account.AccountStatus.AwaitingManagerActivation:
+                case Account.AccountStatus.AwaitingActivation:
                     usersToNotify = GetApprovalAccounts(Account.Roles.Manager, m_account.Group.Id)
                         .Select(account => account.User).ToList();
                     break;
@@ -391,14 +385,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
         /// </summary>
+        /// <param name="invoker">The user performing the approval.</param>
+        /// <param name="actualRole">The actual role of the access request.</param>
         public void Approve(User invoker, Account.Roles actualRole)
         {
             CheckInvokerCanPerformAction(invoker, Account.Roles.HeadOfDelegation);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingHoDApproval);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
 
             m_account.Role = actualRole;
             m_account.Approved = true;
-            m_account.Status = Account.AccountStatus.AwaitingManagerActivation;
+            m_account.Status = Account.AccountStatus.AwaitingActivation;
             m_accountRepository.Save(m_account);
 
             var usersToNotify = GetApprovalAccounts(Account.Roles.Manager, m_account.Group.Id)
@@ -470,7 +466,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public void Activate(User invoker, Account.Roles? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker, Account.Roles.Manager);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingManagerActivation);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
             ManagerUpdateAccountUserType(actualRole);
             m_account.Activated = true;
@@ -544,7 +540,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 if (actualUserType == null)
                 {
-                    throw new Exception("Actual role needs to be defined.");
+                    throw new ArgumentException("Actual role needs to be defined.");
                 }
 
                 m_account.Role = (Account.Roles)actualUserType;

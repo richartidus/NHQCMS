@@ -27,13 +27,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var userRepo = new Mock<IUserRepository>().Object;
             var accountRepo = new Mock<IAccountRepository>().Object;
             var notificationRepo = new Mock<INotificationRepository>().Object;
-            var mockMembershipService = new Mock<IMembershipService>().Object;
             var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
             var mockGroupRepo = new Mock<IGroupRepository>().Object;
             var model = GetValidRequest();
 
-            var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockMembershipService, mockUrlService, mailHandler);
+            var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
 
             Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserWorkflow));
         }
@@ -50,14 +49,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accountRepo = new Mock<IAccountRepository>().Object;
             var notificationRepo = new Mock<INotificationRepository>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
-            var mockMembershipSerivce = new Mock<IMembershipService>().Object;
             var mockUrlService = new Mock<IUrlService>().Object;
             var mockGroupRepo = new Mock<IGroupRepository>().Object;
             var model = GetValidCommonModel();
 
             try
             {
-                AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockMembershipSerivce, mockUrlService, mailHandler);
+                AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
                 Assert.Fail("Exception was not thrown.");
             }
             catch (NoUserTypeException) { }
