@@ -45,6 +45,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             model.TableModels = platforms.Select(p =>
                 new PlatformDisplayTableViewModel
                 {
+                    PlatformId = p.Id,
                     Nation = p.Owner != null ? p.Owner.Name : "",
                     Platform = p.Name,
                     Service = p.Service != null ? p.Service.Name : "",

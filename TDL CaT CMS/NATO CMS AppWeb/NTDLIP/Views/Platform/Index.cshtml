@@ -16,6 +16,7 @@
     @{Html.RenderPartial("../../NTDLIP/Views/Shared/_PlatformDisplayTablePartial", Model.TableModels);}
 </div>
 
+
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
 
@@ -24,5 +25,30 @@
         $(document).ready((function () {
             $(".datepicker").datepicker({ dateFormat: 'yy/mm/dd' });
         }));
+
+   
+        $('button').click(function(){
+            if (this.id === "detailsButton") 
+            { 
+                var postData = { platformId: this.id};
+                DisplayDetailsView(postData);
+            }
+            
+        });
+        
+        function GetDetailsView(postData) {
+            $.ajax({
+                url: '@Url.Action("View", "PlatformDetails")',
+                datatype: 'json',
+                type: "GET",
+                data: postData,
+                success: DisplayPartial(returnData)
+            })
+        };
+        function DisplayPartial(data) {
+            $('#details').html(data);
+        };
     </script>
+
+
 }
