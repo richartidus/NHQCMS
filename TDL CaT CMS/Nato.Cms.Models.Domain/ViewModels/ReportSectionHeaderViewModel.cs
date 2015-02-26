@@ -26,6 +26,12 @@ namespace Nato.Cms.Models.Domain.ViewModels
         public int Position { get; set; }
 
         /// <summary>
+        /// A Section Header belongs to a Report, thus when adding a new section header to the 
+        /// Report, we need to identify which Report the section header belongs to.
+        /// </summary>
+        public int ReportId { get; set; }
+
+        /// <summary>
         /// A list of all the Agenda Items that belong to this given Section Header.
         /// </summary>
         public IEnumerable<ReportAgendaItemViewModel> ReportAgendaItem { get; set; }

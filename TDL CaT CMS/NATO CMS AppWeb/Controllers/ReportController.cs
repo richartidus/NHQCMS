@@ -4,6 +4,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 
@@ -107,6 +108,34 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return reportSectionHeaderViewModel;
+        }
+
+        /// <summary>
+        /// Takes a new Section Header from the View and stores this inside of the Database.
+        /// </summary>
+        /// <param name="reportSectionHeaderViewModel">Data from the view containing the new Section Header</param>
+        /// <returns>JSON success/fail.</returns>
+        [HttpPost]
+        public JsonResult AddReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        {
+            var returnable = new SaveResultViewModel
+            {
+                Success = false,
+                ExceptionMessage = ""
+            };
+            var sectionHeader = new ReportSectionHeader();
+            sectionHeader.AddSectionHeader(reportSectionHeaderViewModel);
+            try
+            {
+                repository.ReportSectionHeaderRepository.Save(sectionHeader);
+                returnable.Success = true;
+            }
+            catch (EntityException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+
+            return Json(returnable, JsonRequestBehavior.AllowGet);
         }
     }
 }
