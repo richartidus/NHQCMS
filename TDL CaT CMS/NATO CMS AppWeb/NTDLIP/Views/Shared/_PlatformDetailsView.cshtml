@@ -1,16 +1,49 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
 @model PlatformDetailsViewModel 
 
-<div class="container dialog">
-    <div class="form-inline">
+@using(Html.BeginForm("", "", FormMethod.Post, new { @class = "form-horizontal" })){
+<div class="row">
+    <div class="col-md-6">
         <div class="form-group">
-            <label for="nation">Nation</label>
-            @Html.TextAreaFor(m => m.Nations, new { id = "nation", @readonly = "readonly" })
+            @Html.LabelFor(m => m.Nation, new { @class = "col-sm-2 control-label" })
+            <div class="col-sm-10">
+                @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "nation", @readonly = "readonly" })
+            </div>
         </div>
+    </div>
+    <div class="col-md-6">
         <div class="form-group">
-            <label for="platformName">Platform Name</label>
-            @Html.TextAreaFor(m => m.Name, new { id = "platformName", @readonly = "readonly" })
+            @Html.LabelFor(m => m.Name, new { @class = "col-sm-2 control-label" })
+            <div class="col-sm-10">
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "platformName", @readonly = "readonly" })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(m => m.Service, new {@class = "col-sm-2 control-label"})
+            <div class="col-sm-10">
+                @Html.TextBoxFor(m => m.Service, new { @class = "form-control", id = "services", @readonly = "readonly" })         
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(m => m.Version, new {@class = "col-sm-2 control-label"})
+            <div class="col-sm-10">
+                @Html.TextBoxFor(m => m.Version, new{@class="form-control", id="version", @readonly="readonly"})
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            @Html.LabelFor(m => m.RoleName, new {@class = "col-sm-1 control-label"})
+            <div class="col-sm-10">
+                @Html.TextBoxFor(m => m.RoleName, new{@class="form-control", id="role", @readonly="readonly"})
+            </div>
         </div>
     </div>
 </div>
+}
+    
 

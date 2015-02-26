@@ -130,9 +130,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private PlatformDetailsViewModel CreateDetailsViewModel(int platformID)
         {
             var platform = _facade.PlatformRepository.Get(platformID);
+          
                 var model = new PlatformDetailsViewModel()
                 {
-                    Name = platform.Name
+                    Name = platform.Name,
+                    Nation = platform.Owner.Name,
+                    Version = platform.Version,
+                    Service = platform.Service.Name,
+                    RoleName = platform.Role.Name
+
                 };
 
             return model;

@@ -16,19 +16,18 @@
     @{Html.RenderPartial("../../NTDLIP/Views/Shared/_PlatformDisplayTablePartial", Model.TableModels);}
 </div>
 <div id="platformModal" class="modal fade">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">View Platform</h4>
             </div>
             <div id="platformDetailsBody" class="modal-body">
-                
+
             </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
-           
+        </div>
+    </div>
+</div>
 
                 @section scripts{
                     @Scripts.Render("~/bundles/DataTables-Generic")
