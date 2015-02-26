@@ -134,14 +134,12 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>RequestAccessController with mocked facades and services.</returns>
         private RequestAccessController GetController(out Mock<RepositoryFacade> mockFacade)
         {
-            var mockMembershipService = new Mock<IMembershipService>();
-            var mockProfileService = new Mock<IProfileService>();
             mockFacade = RepositoryFacadeMocker.MockFacade();
             mockFacade.Object.UserRepository = GetMockUserRepoWithMockTransaction().Object;
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
 
-            var controller = new RequestAccessController(mockFacade.Object, mockMembershipService.Object, mockProfileService.Object, mockUrlService.Object, mockMailHandler.Object);
+            var controller = new RequestAccessController(mockFacade.Object, mockUrlService.Object, mockMailHandler.Object);
 
             return controller;
         }
