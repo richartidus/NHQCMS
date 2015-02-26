@@ -537,7 +537,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Checks if a manager needs to set an actual user type and updates it if necessary.
         /// </summary>
-        /// <param name="actualUserType"></param>
+        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
         private void ManagerUpdateAccountUserType(Account.Roles? actualUserType)
         {
             if (ManagerNeedsToSetActualUserType())
