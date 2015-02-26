@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain
         public Int32 MeetingId { get; set; }
 
         /// <summary>
-        /// The name of the Section Header(s) as visible in the dropdown menu on the view.
+        /// The name of the Section Header(s) as visible in the drop down menu on the view.
         /// Throws: 
         ///         ArgumentNullException on null values of m_Name.
         ///         ArgumentException on empty string values of m_Name.
@@ -56,14 +56,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The relative positon that the <see cref="Name"/> will appear in the dropdown list on the view.
+        /// The relative position that the <see cref="Name"/> will appear in the drop down list on the view.
         /// </summary>
         public Int32 Position { get; set; }
-
-        /// <summary>
-        /// If true, then the item is to be used in the next Agenda.
-        /// </summary>
-        public Boolean Use_Next_Agenda { get; set; }
 
         #region object links
         /// <summary>

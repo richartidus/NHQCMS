@@ -15,5 +15,7 @@ namespace Nato.Cms.App.Web.Models
         public string GroupLogo { get; set; }
 
         public Account.Roles GroupUserRole { get; set; }
+
+        public bool NtdlipActive { get; set; }
     }
 }

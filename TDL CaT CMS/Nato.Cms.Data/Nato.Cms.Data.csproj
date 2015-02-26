@@ -40,6 +40,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="LinqKit">
+      <HintPath>..\packages\LINQKit.1.1.1\lib\net45\LinqKit.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
@@ -322,6 +325,42 @@
     <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.Designer.cs">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.cs" />
+    <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.Designer.cs">
+      <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502031027463_AddAgendaReference.cs" />
+    <Compile Include="Migrations\201502031027463_AddAgendaReference.Designer.cs">
+      <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs" />
+    <Compile Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.Designer.cs">
+      <DependentUpon>201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.cs" />
+    <Compile Include="Migrations\201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.Designer.cs">
+      <DependentUpon>201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.cs" />
+    <Compile Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.Designer.cs">
+      <DependentUpon>201502161033219_RemovedAddToNextAgendaElement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.cs" />
+    <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.Designer.cs">
+      <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs" />
+    <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.Designer.cs">
+      <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.cs" />
+    <Compile Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.Designer.cs">
+      <DependentUpon>201502231602277_RenamenNationToOwnerInPlatform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.cs" />
+    <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.Designer.cs">
+      <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -392,6 +431,7 @@
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
     <Compile Include="ModelMapping\ActionMap.cs" />
+    <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\FileBaseMap.cs" />
     <Compile Include="ModelMapping\FileRevisionMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
@@ -433,9 +473,30 @@
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkCategoryMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkImplementationMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\PlatformMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\PlatformRoleMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkImplementationPriorityMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\ServiceMap.cs" />
+    <Compile Include="NTDLIP\NTDLIPFacade.cs" />
+    <Compile Include="NTDLIP\Repositiories\CategoryRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\DataLinkRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\ICategoryRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\IDataLinkRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRoleRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\IDataLinkImplementationPriorityRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\IServiceRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\PlatformRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\PlatformRoleRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\DataLinkImplementationPriorityRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\ServiceRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\AgendaActionRepository.cs" />
+    <Compile Include="Repositories\AgendaReferenceRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentRepository.cs" />
@@ -445,6 +506,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\FileBaseRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IAgendaReferenceRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IFileBaseRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\ICommunityRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
@@ -487,6 +549,8 @@
     <Compile Include="Repositories\VotingHistoryRepository.cs" />
     <Compile Include="Repositories\VotingPeriodRepository.cs" />
     <Compile Include="RepositoryFacade.cs" />
+    <Compile Include="Specification.cs" />
+    <Compile Include="SpecificationBuilder.cs" />
     <Compile Include="SqlErrorHandler.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -755,6 +819,33 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.resx">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502181630092_NtdlipDataModelCreation.resx">
+      <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502031027463_AddAgendaReference.resx">
+      <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.resx">
+      <DependentUpon>201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.resx">
+      <DependentUpon>201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.resx">
+      <DependentUpon>201502161033219_RemovedAddToNextAgendaElement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.resx">
+      <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.resx">
+      <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.resx">
+      <DependentUpon>201502231602277_RenamenNationToOwnerInPlatform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.resx">
+      <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
