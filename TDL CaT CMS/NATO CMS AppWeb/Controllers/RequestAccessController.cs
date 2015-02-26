@@ -30,15 +30,8 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RepositoryFacade m_repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
-        /// MembershipService to use for working with ASP.NET memberships.
+        /// Service for working with URLs.
         /// </summary>
-        private readonly IMembershipService m_membershipService = default(IMembershipService);
-
-        /// <summary>
-        /// ProfileService to use for working with ASP.NET profiles.
-        /// </summary>
-        private readonly IProfileService m_profileService = default(IProfileService);
-
         private readonly IUrlService m_urlService = default(IUrlService);
 
         /// <summary>
@@ -50,13 +43,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Create a new RequestAccessController and set repository members.
         /// </summary>
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
-        /// <param name="membershipService">Service to access ASP.NET membership data.</param>
-        /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public RequestAccessController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler)
+        /// <param name="urlService">Service to create system specific URLs.</param>
+        /// <param name="mailHandler">Service for sending messages to users.</param>
+        public RequestAccessController(RepositoryFacade repositoryFacade, IUrlService urlService, IMailHandler mailHandler)
         {
             m_repositoryFacade = repositoryFacade;
-            m_membershipService = membershipService;
-            m_profileService = profileService;
             m_urlService = urlService;
             m_mailHandler = mailHandler;
         }
@@ -98,6 +89,18 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
+                        //TODO: Remove this IF block once other user type work flows have been implemented.
+                        if (model.OrganisationId != null || (model.UserType != Account.Roles.User && model.UserType != Account.Roles.HeadOfDelegation))
+                        {
+                            var error = new ErrorAlertView
+                            {
+                                Title = "Not yet implemented",
+                                Message = "Selected user type is not yet implemented."
+                            };
+
+                            return error.ErrorViewResult;
+                        }
+
                         var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType,
                             m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
                             m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository, m_urlService, m_mailHandler);

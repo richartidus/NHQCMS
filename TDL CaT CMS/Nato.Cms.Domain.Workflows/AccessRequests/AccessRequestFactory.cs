@@ -6,11 +6,11 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
-    /// <summary>
-    /// Exception thrown when no user type is specified in an access request.
-    /// </summary>
     public class NoUserTypeException : Exception
     {
+        /// <summary>
+        /// Exception thrown when no user type is specified in an access request.
+        /// </summary>
         public NoUserTypeException(string message) : base(message) { }
     }
 
@@ -96,7 +96,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (userType)
             {
                 case Account.Roles.User:
-                    workflow = new AccessRequestUserWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler, account);
+                case Account.Roles.HeadOfDelegation:
+                    workflow = new AccessRequestUserHodWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler, account);
                     break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");

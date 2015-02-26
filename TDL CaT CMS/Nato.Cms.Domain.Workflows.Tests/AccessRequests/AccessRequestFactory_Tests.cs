@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
         }
 
         /// <summary>

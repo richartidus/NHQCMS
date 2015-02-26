@@ -7,8 +7,6 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
@@ -19,7 +17,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     /// Tests for the request access User work flow.
     /// </summary>
     [TestClass]
-    public class AccessRequestUserWorkflow_Tests
+    public class AccessRequestUserHodWorkflow_Tests
     {
         /// <summary>
         /// Ensures that an access request with a rank ID stores the rank in the NatoRankTitle field of the User model.
@@ -667,7 +665,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockUserRepo = new Mock<IUserRepository>();
             var mockNotificationRepo = new Mock<INotificationRepository>();
 
-            var workflow = new AccessRequestUserWorkflow(mockRankTitleRepo.Object,
+            var workflow = new AccessRequestUserHodWorkflow(mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
                 mockNotificationRepo.Object, mockGroupRepo.Object,
                 mockUrlService.Object, mockMailHandler.Object, account);
@@ -748,7 +746,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             /// <summary>
             /// The work flow that has been created with mock repositories.
             /// </summary>
-            public AccessRequestUserWorkflow Workflow { get; set; }
+            public AccessRequestUserHodWorkflow Workflow { get; set; }
         }
     }
 }
