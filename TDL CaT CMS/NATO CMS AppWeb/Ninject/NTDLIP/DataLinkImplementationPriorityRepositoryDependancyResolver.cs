@@ -4,11 +4,11 @@ using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject.NTDLIP
 {
-    public class PriorityRepositoryDependancyResolver:NinjectModule
+    public class DataLinkImplementationPriorityRepositoryDependancyResolver:NinjectModule
     {
         public override void Load()
         {
-            Bind<IPriorityRepository>().To<PriorityRepository>();
+            Bind<IDataLinkImplementationPriorityRepository>().To<DataLinkImplementationPriorityRepository>();
         }
     }
 }

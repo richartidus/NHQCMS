@@ -11,7 +11,7 @@ namespace Nato.Cms.Data.NTDLIP.ModelMapping
             HasKey(p => p.Id);
             Property(p => p.LastModifiedById).IsRequired();
             Property(p => p.Name).IsRequired();
-            Property(p => p.NationId).IsRequired();
+            Property(p => p.OwnerId).IsRequired();
             Property(p => p.ServiceId).IsRequired();
             Property(p => p.PlatformRoleId).IsOptional();
             Property(p => p.RetirementDate).IsOptional();

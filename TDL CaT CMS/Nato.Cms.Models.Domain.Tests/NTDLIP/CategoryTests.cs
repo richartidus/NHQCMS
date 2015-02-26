@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         {
             const string name = "test";
 
-            Category category=new Category(name,1);
+            DataLinkCategory category=new DataLinkCategory(name,1);
 
             Assert.AreEqual(name,category.Name);
         }

@@ -362,9 +362,25 @@
     <Compile Include="Migrations\201502251614258_MakeAspMembershipIdNullable.Designer.cs">
       <DependentUpon>201502251614258_MakeAspMembershipIdNullable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.cs" />
+    <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.Designer.cs">
+      <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201502251629428_UpdateApprovalActivationNames.cs" />
     <Compile Include="Migrations\201502251629428_UpdateApprovalActivationNames.Designer.cs">
       <DependentUpon>201502251629428_UpdateApprovalActivationNames.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs" />
+    <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.Designer.cs">
+      <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.cs" />
+    <Compile Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.Designer.cs">
+      <DependentUpon>201502231602277_RenamenNationToOwnerInPlatform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.cs" />
+    <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.Designer.cs">
+      <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -478,27 +494,25 @@
     <Compile Include="ModelMapping\NationMap.cs" />
     <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
-    <Compile Include="NTDLIP\ModelMapping\CategoryMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkCategoryMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\DataLinkMap.cs" />
-    <Compile Include="NTDLIP\ModelMapping\PlatformDataLinkPriorityMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkImplementationMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\PlatformRoleMap.cs" />
-    <Compile Include="NTDLIP\ModelMapping\PriorityMap.cs" />
+    <Compile Include="NTDLIP\ModelMapping\DataLinkImplementationPriorityMap.cs" />
     <Compile Include="NTDLIP\ModelMapping\ServiceMap.cs" />
     <Compile Include="NTDLIP\NTDLIPFacade.cs" />
     <Compile Include="NTDLIP\Repositiories\CategoryRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\DataLinkRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\ICategoryRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IDataLinkRepository.cs" />
-    <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformDataLinkPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IPlatformRoleRepository.cs" />
-    <Compile Include="NTDLIP\Repositiories\Interfaces\IPriorityRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\Interfaces\IDataLinkImplementationPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\Interfaces\IServiceRepository.cs" />
-    <Compile Include="NTDLIP\Repositiories\PlatformDataLinkPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\PlatformRoleRepository.cs" />
-    <Compile Include="NTDLIP\Repositiories\PriorityRepository.cs" />
+    <Compile Include="NTDLIP\Repositiories\DataLinkImplementationPriorityRepository.cs" />
     <Compile Include="NTDLIP\Repositiories\ServiceRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
@@ -855,8 +869,20 @@
     <EmbeddedResource Include="Migrations\201502251614258_MakeAspMembershipIdNullable.resx">
       <DependentUpon>201502251614258_MakeAspMembershipIdNullable.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.resx">
+      <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502251629428_UpdateApprovalActivationNames.resx">
       <DependentUpon>201502251629428_UpdateApprovalActivationNames.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.resx">
+      <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.resx">
+      <DependentUpon>201502231602277_RenamenNationToOwnerInPlatform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.resx">
+      <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
