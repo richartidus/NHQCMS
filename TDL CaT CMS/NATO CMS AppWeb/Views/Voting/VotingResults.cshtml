@@ -27,21 +27,30 @@
 <script type="text/javascript">
     $(document).ready(function() {
         $('#periods').change(function() {
-            $('#waitingModalTrigger').click();
-            var postData = {
-                periodId: $('#periods option:selected').attr("id")
-            };
-
-            $.ajax({
-                url: '@Url.Action("VotingResultsCollector")',
-                type: 'POST',
-                datatype: 'json',
-                data: postData,
-                success: function(returnData) {
-                    $('#results').html(returnData);
-                    $('#waitingModalTrigger').click();
-                }
-            });
+            LoadVotingInformation();
         });
+
+        LoadVotingInformation();
+
     });
+
+
+    function LoadVotingInformation() {
+        $('#waitingModalTrigger').click();
+        var postData = {
+            periodId: $('#periods option:selected').attr("id")
+        };
+
+        $.ajax({
+            url: '@Url.Action("VotingResultsCollector")',
+            type: 'POST',
+            datatype: 'json',
+            data: postData,
+            success: function (returnData) {
+                $('#results').html(returnData);
+                $('#waitingModalTrigger').click();
+            }
+        });
+    }
+
 </script>
