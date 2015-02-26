@@ -15,40 +15,54 @@
     @{Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial", Model.SearchModel);}
     @{Html.RenderPartial("../../NTDLIP/Views/Shared/_PlatformDisplayTablePartial", Model.TableModels);}
 </div>
+<div id="platformModal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">View Platform</h4>
+            </div>
+            <div id="platformDetailsBody" class="modal-body">
+                
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+           
+
+                @section scripts{
+                    @Scripts.Render("~/bundles/DataTables-Generic")
+
+                    @Scripts.Render("~/bundles/jquery-ui")
+                    <script type="text/javascript">
+                        $(document).ready((function () {
+                            $(".datepicker").datepicker({ dateFormat: 'yy/mm/dd' });
+                        }));
 
 
-@section scripts{
-    @Scripts.Render("~/bundles/DataTables-Generic")
+                        $('button').click(function () {
+                            if (this.id === "detailsButton") {
+                                var postData = { platformId: this.value };
+                                GetDetailsView(postData);
+                            }
 
-    @Scripts.Render("~/bundles/jquery-ui")
-    <script type="text/javascript">
-        $(document).ready((function () {
-            $(".datepicker").datepicker({ dateFormat: 'yy/mm/dd' });
-        }));
+                        });
 
-   
-        $('button').click(function(){
-            if (this.id === "detailsButton") 
-            { 
-                var postData = { platformId: this.id};
-                DisplayDetailsView(postData);
-            }
-            
-        });
-        
-        function GetDetailsView(postData) {
-            $.ajax({
-                url: '@Url.Action("View", "PlatformDetails")',
-                datatype: 'json',
-                type: "GET",
-                data: postData,
-                success: DisplayPartial(returnData)
-            })
-        };
-        function DisplayPartial(data) {
-            $('#details').html(data);
-        };
-    </script>
+                        function GetDetailsView(postData) {
+                            $.ajax({
+                                url: '@Url.Action("View", "Platform")',
+                                datatype: 'json',
+                                type: "GET",
+                                data: postData,
+                                success: function (returnData) {
+                                    $('#platformDetailsBody').html(returnData);
+                                    $('#platformModal').modal('show');
+                                }
+                            })
+                        };
 
 
-}
+
+
+                    </script>
+                }
