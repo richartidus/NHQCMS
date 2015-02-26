@@ -40,6 +40,16 @@ namespace Nato.Cms.Data
         }
 
         /// <summary>
+        /// New specification where candidates must satisfy this AND the new specification
+        /// </summary>
+        /// <param name="other">Other specification</param>
+        /// <returns>New Specification</returns>
+        public Specification<T> And(Specification<T> other)
+        {
+            return And(other.Predicate);
+        }
+
+        /// <summary>
         /// Builds new specification where candidates must satisfy this OR the new specification
         /// </summary>
         /// <param name="other">Other Specification</param>
@@ -49,6 +59,16 @@ namespace Nato.Cms.Data
             return new Specification<T>(Predicate.Or(other));
         }
 
+        /// <summary>
+        /// Builds new specification where candidates must satisfy this OR the new specification
+        /// </summary>
+        /// <param name="other">Other specification</param>
+        /// <returns></returns>
+        public Specification<T> Or(Specification<T> other)
+        {
+            return Or(other.Predicate);
+        }
+        
         /// <summary>
         /// Determines if candidate meets the specified criteria
         /// </summary>
