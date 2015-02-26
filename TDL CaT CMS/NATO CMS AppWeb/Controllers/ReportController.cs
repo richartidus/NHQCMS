@@ -118,11 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult AddReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
-            var returnable = new SaveResultViewModel
-            {
-                Success = false,
-                ExceptionMessage = ""
-            };
+            var returnable = new SaveResultViewModel();
             var sectionHeader = new ReportSectionHeader();
             sectionHeader.AddSectionHeader(reportSectionHeaderViewModel);
             try
