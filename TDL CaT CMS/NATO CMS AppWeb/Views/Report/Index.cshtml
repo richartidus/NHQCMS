@@ -74,10 +74,10 @@
                 <button type="button" class="close" id="editSectionHeaderCloseButton"><strong>×</strong></button>
             </section>
             <div id="sectionHeaderTitle">
-                <!--{Edited by the reportSectionHeaderTitleTemplate}-->
+                
             </div>
 
-            <form class="form-horizontal" role="form">
+            <form id="reportSectionHeaderEditForm" class="form-horizontal" role="form">
                 <div class="form-group" id="sectionHeaderFormGroup">
                     <label for="sectionTitle" class="col-sm-2 control-label">Section Title:</label>
                     <div class="col-sm-8">
@@ -87,7 +87,7 @@
 
                 <div class="form-group">
                     <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
-                    <div class="col-sm-2">
+                    <div class="col-sm-4">
                         <input class="form-control" id="sectionTitleOrder">
                     </div>
                 </div>
@@ -186,12 +186,17 @@
             console.info("The Report Section Header edit button was clicked.");
             $("#sectionHeaderAddSection").attr("hidden", true);
             $("#sectionHeaderEditSection").removeAttr("hidden");
-            UpdateEditSectionHeaderTextBoxes();
+            UpdateEditSectionHeaderData();
+
         });
 
-        function UpdateEditSectionHeaderTextBoxes(){
-            $("#sectionTitle").val($("#dropDownHeader :selected").text());
+        function UpdateEditSectionHeaderData(){
+            $("#sectionHeaderTitle").empty();
+            var title = $("#dropDownHeader :selected").text();
+            $("#sectionHeaderTitle").append("<h4><u>Edit: " + title + "</u></h4>");
+            $("#sectionTitle").val(title);
             $("#sectionTitleOrder").val($("#dropDownHeader :selected").data("section-header-order"));
+            $("#sectionTitle").focus();
         };
 
         $("#reportSectionHeaderAddButton").on('click', function () {
@@ -208,7 +213,7 @@
         $('select[id="dropDownHeader"]').change(function () {
             var id = $(this).val();
             $("#updateSectionHeader").data("agenda-item-id", id);
-            UpdateEditSectionHeaderTextBoxes();
+            UpdateEditSectionHeaderData();
         });
 
         function UpdateSectionHeaderDropDown() {
@@ -272,5 +277,14 @@
             $("#headerMessage").empty();
             $("#dropDownHeader").empty();
         };
+
+        $( "#myform" ).validate({
+            rules: {
+                field: {
+                    required: true,
+                    number: true
+                }
+            }
+        });
     }());
 </script>
