@@ -72,12 +72,12 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new ReportMap());
 
             // NTDLIP specific mappings
-            modelBuilder.Configurations.Add(new CategoryMap());
+            modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
-            modelBuilder.Configurations.Add(new PlatformDataLinkPriorityMap());
+            modelBuilder.Configurations.Add(new DataLinkImplementationMap());
             modelBuilder.Configurations.Add(new ServiceMap());
-            modelBuilder.Configurations.Add(new PriorityMap());
+            modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
             modelBuilder.Configurations.Add(new PlatformRoleMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
         }

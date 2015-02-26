@@ -200,10 +200,9 @@
     <Compile Include="Ninject\ReportSectionHeaderDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\CategoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\DataLinkRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\PlatformDataPriorityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\PlatformRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\PlatformRoleRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\PriorityRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\DataLinkImplementationPriorityRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />

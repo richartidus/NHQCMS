@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Data;
 
@@ -78,6 +79,67 @@ namespace Nato.Cms.Data.Tests
             Assert.IsFalse(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringThree));
             Assert.IsFalse(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringFour));
             Assert.IsFalse(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringFive));
+        }
+
+        /// <summary>
+        /// Ensure the overload for the Or method works
+        /// </summary>
+        [TestMethod]
+        public void OrMethodOverload_Test()
+        {
+            var stringMustBeginWithSAndBeTenLong = new Specification<string>(s => s[0] == 'S')
+                .And(s => s.Count() == 10);
+
+            var stringMustBeginWithRAndBeFiveLong = new Specification<string>(s => s[0] == 'R')
+            .And(s => s.Count() == 5);
+
+            var beginWithSTenLongOrBeginWithRFiveLong =
+                stringMustBeginWithSAndBeTenLong.Or(stringMustBeginWithRAndBeFiveLong);
+
+            var stringOne = "SteakTasty";
+            var stringTwo = "RigsFloats";
+            var stringThree = "Reals";
+            var stringFour = "Seals";
+
+            Assert.IsTrue(beginWithSTenLongOrBeginWithRFiveLong.IsSatisfiedBy(stringOne));
+            Assert.IsFalse(beginWithSTenLongOrBeginWithRFiveLong.IsSatisfiedBy(stringTwo));
+            Assert.IsTrue(beginWithSTenLongOrBeginWithRFiveLong.IsSatisfiedBy(stringThree));
+            Assert.IsFalse(beginWithSTenLongOrBeginWithRFiveLong.IsSatisfiedBy(stringFour));
+
+
+
+        }
+
+        /// <summary>
+        /// Ensure the overload for the And method works
+        /// </summary>
+        [TestMethod]
+        public void AndMethodOverload_Test()
+        {
+            var beginWithSOrR = new Specification<string>(s => s[0] == 'R')
+                .Or(s => s[0] == 'S');
+
+            var lengthFiveOrTen = new Specification<string>(s => s.Count() == 10)
+                .Or(s => s.Count() == 5);
+
+            var mustBeginWithSOrRAndBeFiveOrTenLong = beginWithSOrR.And(lengthFiveOrTen);
+
+            var stringOne = "SteakTasty";
+            var stringTwo = "RigsFloats";
+            var stringThree = "Reals";
+            var stringFour = "Seals";
+            var stringFive = "Feels";
+            var stringSix = "FeelsWeird";
+            var stringSeven = "KillBill";
+
+            Assert.IsTrue(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringOne));
+            Assert.IsTrue(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringTwo));
+            Assert.IsTrue(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringThree));
+            Assert.IsTrue(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringFour));
+            Assert.IsFalse(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringFive));
+            Assert.IsFalse(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringSix));
+            Assert.IsFalse(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringSeven));
+           
         }
 
 

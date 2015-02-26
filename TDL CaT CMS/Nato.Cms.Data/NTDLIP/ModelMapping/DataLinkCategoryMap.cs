@@ -3,11 +3,13 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.NTDLIP.ModelMapping
 {
-    class CategoryMap:EntityTypeConfiguration<Category>
+    /// <summary>
+    /// Mapping to db tables for <see cref="DataLinkCategory"/>
+    /// </summary>
+    class DataLinkCategoryMap:EntityTypeConfiguration<DataLinkCategory>
     {
-        public CategoryMap()
+        public DataLinkCategoryMap()
         {
-            ToTable("Category");
             HasKey(c => c.Id);
             Property(c => c.Name).IsRequired();
         }
