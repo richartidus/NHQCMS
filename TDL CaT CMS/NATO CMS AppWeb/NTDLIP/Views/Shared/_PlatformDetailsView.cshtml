@@ -1,0 +1,16 @@
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model PlatformDetailsViewModel 
+
+<div class="container dialog">
+    <div class="form-inline">
+        <div class="form-group">
+            <label for="nation">Nation</label>
+            @Html.TextAreaFor(m => m.Nations, new { id = "nation", @readonly = "readonly" })
+        </div>
+        <div class="form-group">
+            <label for="platformName">Platform Name</label>
+            @Html.TextAreaFor(m => m.Name, new { id = "platformName", @readonly = "readonly" })
+        </div>
+    </div>
+</div>
+

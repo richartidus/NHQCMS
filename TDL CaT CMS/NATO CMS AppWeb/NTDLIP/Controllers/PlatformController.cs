@@ -57,6 +57,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return View("../../NTDLIP/Views/Platform/Index", model);
         }
 
+
+        public ActionResult View(int platformId)
+        {
+           PlatformDetailsViewModel model = CreateDetailsViewModel(platformId);
+           return PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
+
+        }
+
         /// <summary>
         /// Returns action 
         /// </summary>
@@ -112,6 +120,24 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 SearchModel = searchBarModel
             };
             return mainModel;
+        }
+
+        /// <summary>
+        /// Create a new Platform Details model for use in the Details View
+        /// </summary>
+        /// <param name="platformID">Id of the platform to retrieve</param>
+        /// <returns></returns>
+        private PlatformDetailsViewModel CreateDetailsViewModel(int platformID)
+        {
+            var platform = _facade.PlatformRepository.Get(platformID);
+                var model = new PlatformDetailsViewModel()
+                {
+                    Name = platform.Name
+                };
+
+            return model;
+
+
         }
 
         /// <summary>
