@@ -31,7 +31,7 @@
             <div class="form-group">
                 <strong>Data Link</strong>
                 <br/>
-                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks,string.Empty, new{@disabled="disabled"} )
+                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks,string.Empty )
             </div>
             <hr/>
             <div class="form-group">
@@ -51,7 +51,7 @@
                 <br/>
                 (Platform, role, version or comments)
                 <br/>
-                @Html.TextBoxFor(m => m.SearchText, new { @disabled = "disabled" })
+                @Html.TextBoxFor(m => m.SearchText)
             </div>
             <hr/>
             <div class="form-group">
@@ -59,11 +59,11 @@
                 <br/>
                 From (YYYY)
                 <br/>
-                @Html.TextBoxFor(m => m.DataLinkServiceFrom, "YYYY", new { @disabled = "disabled" })
+                @Html.TextBoxFor(m => m.DataLinkServiceFrom, "YYYY")
                 <br/>
                 To (YYYY)
                 <br/>
-                @Html.TextBoxFor(m => m.DataLinkServiceTo, "YYYY", new { @disabled = "disabled" })
+                @Html.TextBoxFor(m => m.DataLinkServiceTo, "YYYY")
             </div>
             <hr/>
             <div class="form-group">

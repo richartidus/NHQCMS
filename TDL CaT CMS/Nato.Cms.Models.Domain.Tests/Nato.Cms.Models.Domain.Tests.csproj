@@ -67,7 +67,7 @@
     <Compile Include="NTDLIP\PlatformDataLinkPriorityTests.cs" />
     <Compile Include="NTDLIP\PlatformRoleTests.cs" />
     <Compile Include="NTDLIP\PlatformTests.cs" />
-    <Compile Include="NTDLIP\PriorityTests.cs" />
+    <Compile Include="NTDLIP\DataLinkImplementationPriorityTests.cs" />
     <Compile Include="NTDLIP\ServiceTests.cs" />
     <Compile Include="SupportStaff_Tests.cs" />
     <Compile Include="Nation_Tests.cs" />
