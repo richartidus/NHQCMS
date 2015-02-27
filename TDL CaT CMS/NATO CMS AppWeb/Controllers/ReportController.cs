@@ -102,8 +102,21 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     );
                 }
+                reportSectionHeaderViewModel = OrderSectionHeaders(reportSectionHeaderViewModel);
             }
             return reportSectionHeaderViewModel;
+        }
+
+        /// <summary>
+        /// Order the Section Headers based on the position.
+        /// </summary>
+        /// <param name="unorderedSectionHeaders"></param>
+        /// <returns></returns>
+        private List<ReportSectionHeaderViewModel> OrderSectionHeaders(IEnumerable<ReportSectionHeaderViewModel> unorderedSectionHeaders)
+        {
+            var orderedSectionHeaders = unorderedSectionHeaders
+                .OrderBy(sh => sh.Position);
+            return orderedSectionHeaders.ToList();
         }
 
         /// <summary>
