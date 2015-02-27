@@ -32,6 +32,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
         public int ReportId { get; set; }
 
         /// <summary>
+        /// Marks this element and child elements as "Deleted".
+        /// </summary>
+        public bool IsDeleted { get; set; }
+
+        /// <summary>
         /// A list of all the Agenda Items that belong to this given Section Header.
         /// </summary>
         public IEnumerable<ReportAgendaItemViewModel> ReportAgendaItem { get; set; }

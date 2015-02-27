@@ -158,6 +158,11 @@ namespace Nato.Cms.App.Web.Controllers
             return orderedSectionHeaders.ToList();
         }
 
+        /// <summary>
+        /// Takes Section Header data from the view (view-model) and produces the actual model.
+        /// </summary>
+        /// <param name="reportSectionHeaderViewModel"></param>
+        /// <returns></returns>
         private ReportSectionHeader ConvertSectionHeaderToDomainModel(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             var sectionHeader = new ReportSectionHeader(reportSectionHeaderViewModel.Id)
