@@ -177,7 +177,7 @@
         });
 
         // If Ajax fails (i.e. network failure) but somehow a second attempt works, remove any errors.
-        $(document).ajaxSuccess(function(){
+        $(document).ajaxSuccess(function () {
             $("#message").empty();
             $("#message").attr("hidden");
         });
@@ -190,10 +190,10 @@
         $(document).ready(function () {
             // Initial load (fetches the list of drop down headers and then populates the drop-down box if successful.
             UpdateSectionHeaderDropDown();
-            
+
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
             // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $( "#addNewSectionHeaderForm" ).validate({
+            $("#addNewSectionHeaderForm").validate({
                 rules: {
                     newSectionTitle: {
                         required: true,
@@ -208,23 +208,23 @@
                     newSectionTitle: {
                         required: "A Section Header Title is required!",
                         maxlength: "Section Title cannot be longer than 256 characters!",
-                    }, 
+                    },
                     newSectionTitlePosition: {
                         required: "A Position for the Section Header is required!",
                         number: "Please enter a valid position (number)",
                     },
-                }, highlight: function(element) {
+                }, highlight: function (element) {
                     $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function(element) {
+                }, unhighlight: function (element) {
                     $(element).parent().removeClass('has-error has-feedback');
                 },
             });
 
-            
+
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
             // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $( "#reportSectionHeaderEditForm" ).validate({
+            $("#reportSectionHeaderEditForm").validate({
                 rules: {
                     modifySectionHeaderTitle: {
                         required: true,
@@ -239,14 +239,14 @@
                     modifySectionHeaderTitle: {
                         required: "A Section Header Title is required!",
                         maxlength: "Section Title cannot be longer than 256 characters!",
-                    }, 
+                    },
                     modifySectionHeaderPosition: {
                         required: "A Position for the Section Header is required!",
                         number: "Please enter a valid position (number)",
                     },
-                }, highlight: function(element) {
+                }, highlight: function (element) {
                     $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function(element) {
+                }, unhighlight: function (element) {
                     $(element).parent().removeClass('has-error has-feedback');
                 },
             });
@@ -275,7 +275,7 @@
         // [Add Section Header Close]
         // When the red "X" is closed on the "Add" window, the Title and the Position text boxes
         // are cleared and the add section becomes hidden. The button press is also logged to the console.
-        $("#addSectionHeaderCloseButton").on('click', function(){
+        $("#addSectionHeaderCloseButton").on('click', function () {
             console.info("The Add Section Header close button was clicked");
             $("#newSectionTitle").val("");
             $("#newSectionTitlePosition").val("");
@@ -286,10 +286,15 @@
         // When the save button is pressed, the form is checked for a valid state, if valid, then
         // the SaveSectionHeader method is called, else a warning is sent to the console with the
         // jQuery Validator taking over - displaying red warnings where the items are invalid.
-        $("#saveSectionHeader").on('click', function(){
-            if($("#addNewSectionHeaderForm").valid()){
+        $("#saveSectionHeader").on('click', function () {
+            if ($("#addNewSectionHeaderForm").valid()) {
                 console.info("The Section Header Edit form was valid");
-                SaveSectionHeader();
+                var data = {
+                    ReportId: '@Model.Id',
+                    Position: $("#newSectionTitlePosition").val(),
+                    Name: $("#newSectionTitle").val()
+                };
+                SaveSectionHeader(data);
             } else {
                 console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
@@ -297,8 +302,8 @@
 
         // [Edit Section Data Population]
         // The Edit Section needs to display the data pertaining to the currently selected Section Header.
-        // It also ensures that the cursor is focused on the Section Header's title. 
-        function UpdateEditSectionHeaderData(){
+        // It also ensures that the cursor is focused on the Section Header's title.
+        function UpdateEditSectionHeaderData() {
             $("#editSectionHeaderTitle").empty();
             var title = $("#dropDownHeader :selected").text();
             $("#editSectionHeaderTitle").append("<h4><u>Edit: " + title + "</u></h4>");
@@ -335,7 +340,7 @@
             console.info("Update Section Header Drop Down Started");
             reportViewModel = {
                 Id: '@Model.Id',
-                };
+            };
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("GetReportSectionHeaders", "Report")',
@@ -398,28 +403,21 @@
         };
 
         // [Save Section Header]
-        // Sends a new Section Header back to the Server.
-        function SaveSectionHeader(){
-            var data = {
-                ReportId: '@Model.Id',
-                Position: $("#newSectionTitlePosition").val(),
-                Name: $("#newSectionTitle").val()
-            };
+        // Sends a new or edited Section Header back to the Server.
+        function SaveSectionHeader(data) {
             $.ajax({
                 type: "POST",
-                url: '@Url.Action("AddReportSectionHeader", "Report")',
+                url: '@Url.Action("SaveReportSectionHeader", "Report")',
                 data: data,
-                success: function(response){
-                    if (response.Success === true){
+                success: function (response) {
+                    if (response.Success === true) {
                         $("#addSectionHeaderCloseButton").click();
                         UpdateSectionHeaderDropDown();
-                    } else{
+                    } else {
                         console.warn(response.ExceptionMessage);
-                        $("#message").show();
-                        $("#message").append("<p>" + "is this real life" + "</p>");
                     };
                 },
-                fail: function(){
+                fail: function () {
                     console.warn("Failed to save Report Section Header");
                 }
             });
@@ -427,10 +425,18 @@
 
         // [Update Section Header button click]
         // On click, validate the inputs and then run the "update section header" method.
-        $("#updateSectionHeader").on('click', function(){
-            if($("#reportSectionHeaderEditForm").valid()){
-                UpdateSectionHeader();
-            } else{
+        $("#updateSectionHeader").on('click', function () {
+            var data = {
+                Id: $("#dropDownHeader :selected").val(),
+                ReportId: '@Model.Id',
+                Position: $("#modifySectionHeaderPosition").val(),
+                Name: $("#modifySectionHeaderTitle").val()
+            };
+            console.log(data);
+            if ($("#reportSectionHeaderEditForm").valid()) {
+                console.log(data);
+                UpdateSectionHeader(data);
+            } else {
                 console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
         });
@@ -438,21 +444,18 @@
         // [Update Section Header]
         // On Editing an existing Section Header, when the "Update" button is pressed, the data within the Edit section
         // is sent to the server and the existing Section Header is updated.
-        function UpdateSectionHeader(){
-            var data = {
-                Id: $("#updateSectionHeader").data("report-section-header-id"),
-                Name: $("#modifySectionHeaderTitle").val(),
-                Position: $("#modifySectionHeaderPosition").val(),
-            };
+        function UpdateSectionHeader(data) {
             $.ajax({
                 type: "POST",
-                url: '@Url.Action("UpdateReportSectionHeader", "Report")',
+                url: '@Url.Action("SaveReportSectionHeader", "Report")',
                 data: data,
-                success: function(response){
-
+                success: function (response) {
+                    console.info("Ajax Report Section Header update success function entered");
+                    UpdateSectionHeaderDropDown();
+                    $("#editSectionHeaderCloseButton").click();
                 },
-                fail: function(){
-
+                fail: function () {
+                    console.warn("Ajax Report Section Header update fail function entered");
                 }
             });
         };

@@ -63,7 +63,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportSectionHeaderViewModel">Data from the view containing the new Section Header</param>
         /// <returns>JSON success/fail.</returns>
         [HttpPost]
-        public JsonResult AddReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        public JsonResult SaveReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        {
+            return SaveSectionHeader(reportSectionHeaderViewModel);
+        }
+
+        private JsonResult SaveSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             var returnable = new SaveResultViewModel();
             try
@@ -89,18 +94,6 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.ExceptionMessage = "Name cannot be white space";
             }
             return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Updates an existing Report Section Header based on a View Model.
-        /// </summary>
-        /// <param name="reportSectionHeaderViewModel">The View Model containing the updated data.</param>
-        /// <returns>JSON success/fail.</returns>
-        [HttpPost]
-        public JsonResult UpdateReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
-        {
-            throw new NotImplementedException();
-            //var sectionHeader = new SectionHeader(reportSectionHeaderViewModel.Id);
         }
 
         /// <summary>
@@ -167,7 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private ReportSectionHeader ConvertSectionHeaderToDomainModel(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
-            var sectionHeader = new ReportSectionHeader
+            var sectionHeader = new ReportSectionHeader(reportSectionHeaderViewModel.Id)
             {
                 Name = reportSectionHeaderViewModel.Name,
                 Position = reportSectionHeaderViewModel.Position,
