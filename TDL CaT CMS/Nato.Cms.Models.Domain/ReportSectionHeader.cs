@@ -19,9 +19,24 @@ namespace Nato.Cms.Models.Domain
         /// <param name="Id">The Id of the entity that we want to update within the database.</param>
         public ReportSectionHeader (int Id = default(int)) : base(Id) { }
 
+        /// <summary>
+        /// Add many Section Headers.
+        /// </summary>
+        /// <param name="reportSectionHeaderViewModel"></param>
         public ReportSectionHeader(IEnumerable<ReportSectionHeaderViewModel> reportSectionHeaderViewModel)
         {
             CreateReportSectionHeaders(reportSectionHeaderViewModel);
+        }
+
+        /// <summary>
+        /// Populate a single Report Section Header on construction based on the pertaining view model.
+        /// </summary>
+        /// <param name="reportSectionHeaderViewModel"></param>
+        public ReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        {
+            Name = reportSectionHeaderViewModel.Name;
+            Position = reportSectionHeaderViewModel.Position;
+            ReportId = reportSectionHeaderViewModel.ReportId;
         }
 
         /// <summary>
@@ -106,15 +121,26 @@ namespace Nato.Cms.Models.Domain
             var reportSectionHeaders = new List<ReportSectionHeader>();
             foreach (var item in reportSectionHeadersViewModel)
             {
-                var sectionHeader = new ReportSectionHeader
-                {
-                    Position = item.Position,
-                    Name = item.Name,
-                    ReportAgendaItems = reportAgendaItem.CreateReportAgendaItems(item.ReportAgendaItem)
-                };
+                var sectionHeader = CreateReportSectionHeader(item);
+                sectionHeader.ReportAgendaItems = reportAgendaItem.CreateReportAgendaItems(item.ReportAgendaItem);
                 reportSectionHeaders.Add(sectionHeader);
             }
             return reportSectionHeaders;
+        }
+
+        /// <summary>
+        /// Used internally, <see cref="CreateReportSectionHeaders"/>.
+        /// </summary>
+        /// <param name="reportSectionHeaderViewModel"></param>
+        /// <returns></returns>
+        private ReportSectionHeader CreateReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        {
+            return new ReportSectionHeader
+            {
+                ReportId = reportSectionHeaderViewModel.ReportId,
+                Position = reportSectionHeaderViewModel.Position,
+                Name = reportSectionHeaderViewModel.Name
+            };
         }
     }
 }

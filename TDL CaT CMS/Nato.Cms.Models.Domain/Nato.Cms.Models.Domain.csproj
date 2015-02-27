@@ -124,6 +124,7 @@
     <Compile Include="ViewModels\ReportReferencesViewModel.cs" />
     <Compile Include="ViewModels\ReportSectionHeaderViewModel.cs" />
     <Compile Include="ViewModels\ReportViewModel.cs" />
+    <Compile Include="ViewModels\SaveResultViewModel.cs" />
     <Compile Include="VotingHistory.cs" />
     <Compile Include="VotingPeriod.cs" />
   </ItemGroup>

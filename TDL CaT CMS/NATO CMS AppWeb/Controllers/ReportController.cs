@@ -1,10 +1,8 @@
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.ViewModels;
-using System;
 using System.Collections.Generic;
-using System.Data.Entity.Core;
+using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
 
@@ -77,7 +75,6 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(sh => sh.ReportId == report.Id)
                     .ToList();
             }
-
             return report;
         }
 
@@ -106,7 +103,6 @@ namespace Nato.Cms.App.Web.Controllers
                     );
                 }
             }
-
             return reportSectionHeaderViewModel;
         }
 
@@ -118,19 +114,17 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult AddReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
+            var sectionHeader = new ReportSectionHeader(reportSectionHeaderViewModel);
             var returnable = new SaveResultViewModel();
-            var sectionHeader = new ReportSectionHeader();
-            sectionHeader.AddSectionHeader(reportSectionHeaderViewModel);
             try
             {
                 repository.ReportSectionHeaderRepository.Save(sectionHeader);
                 returnable.Success = true;
-            }
-            catch (EntityException ex)
+            }                                     
+            catch (DbUpdateException)
             {
-                returnable.ExceptionMessage = ex.Message;
+                returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
             }
-
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
     }

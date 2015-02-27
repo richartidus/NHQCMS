@@ -165,8 +165,8 @@
 
         // If Ajax fails (i.e. network failure) but somehow a second attempt works, remove any errors.
         $(document).ajaxSuccess(function(){
-            $("#message").empty();
-            $("#message").attr("hidden");
+            //$("#message").empty();
+            //$("#message").attr("hidden");
         });
 
         /// Methods for Report Section Header. ////////////////////////////////////////////////////////////////////////////////////////
@@ -226,11 +226,37 @@
         $("#saveSectionHeader").on("click", function(){
             if($("#addNewSectionHeaderForm").valid()){
                 console.info("The Section Header Edit form was valid");
-
+                SaveSectionHeader();
             } else {
                 console.warn("The Section Header Edit form was invalid. Nothing was sent to the server.");
             };
         });
+
+        function SaveSectionHeader(){
+            var data = {
+                ReportId: @Model.Id,
+                Position: $("#newSectionTitlePosition").val(),
+                Name: $("#newSectionTitle").val()
+            };
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("AddReportSectionHeader", "Report")',
+                data: data,
+                success: function(response){
+                    if (response.Success === true){
+                        $("#addSectionHeaderCloseButton").click();
+                        UpdateSectionHeaderDropDown();
+                    } else{
+                        console.warn(response.ExceptionMessage);
+                        $("#message").show();
+                        $("#message").append("<p>" + "is this real life" + "</p>");
+                    };
+                },
+                fail: function(){
+                    console.warn("Failed to save Report Section Header");
+                }
+            });
+        };
 
         function UpdateEditSectionHeaderData(){
             $("#sectionHeaderTitle").empty();

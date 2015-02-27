@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new ReportController(mockFacade);
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
-            var expected = "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"ReportAgendaItem\":null}]";
+            var expected = "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"ReportId\":0,\"ReportAgendaItem\":null}]";
 
             Assert.AreEqual(expected, actual);
         }

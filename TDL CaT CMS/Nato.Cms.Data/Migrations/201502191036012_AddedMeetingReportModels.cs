@@ -15,7 +15,6 @@ namespace Nato.Cms.Data.Migrations
                         IsDeleted = c.Boolean(nullable: false),
                         Name = c.String(nullable: false, maxLength: 100),
                         Position = c.Int(nullable: false),
-                        Use_Next_Agenda = c.Boolean(nullable: false),
                         ReportId = c.Int(nullable: false),
                         Archived = c.Boolean(nullable: false),
                     })
