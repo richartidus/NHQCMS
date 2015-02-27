@@ -17,7 +17,7 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Specification being constructed
         /// </summary>
-        private Specification<T> specification = default(Specification<T>) ;
+        private Specification<T> _specification = default(Specification<T>) ;
 
         /// <summary>
         /// Constructor
@@ -33,7 +33,7 @@ namespace Nato.Cms.Data
         /// <param name="expression">First expression for builder</param>
         public SpecificationBuilder(Expression<Func<T, bool>> expression)
         {
-            specification = new Specification<T>(expression);
+            _specification = new Specification<T>(expression);
         }
 
         /// <summary>
@@ -42,16 +42,38 @@ namespace Nato.Cms.Data
         /// <param name="expression">Expression to add to expression</param>
         public void AddAnd(Expression<Func<T, bool>> expression)
         {
-            specification = specification == null ? new Specification<T>(expression) : specification.And(expression);
+            _specification = _specification == null ? new Specification<T>(expression) : _specification.And(expression);
         }
 
         /// <summary>
-        /// Adds an or expresssion to the specification being built
+        /// Ands the supplied specification with the one being built
+        /// </summary>
+        /// <param name="specification"></param>
+        public void AddAnd(Specification<T> specification)
+        {
+            _specification = _specification == null
+                ? new Specification<T>(specification.Predicate)
+                : _specification.And(specification);
+        }
+ 
+        /// <summary>
+        /// Adds an or expression to the specification being built
         /// </summary>
         /// <param name="expression"></param>
         public void AddOr(Expression<Func<T, bool>> expression)
         {
-            specification = specification==null? new Specification<T>(expression) : specification.Or(expression);
+            _specification = _specification==null? new Specification<T>(expression) : _specification.Or(expression);
+        }
+
+        /// <summary>
+        /// Ors the supplied specification with the one being built
+        /// </summary>
+        /// <param name="specification"></param>
+        public void AddOr(Specification<T> specification)
+        {
+            _specification = _specification == null
+                ? new Specification<T>(specification.Predicate)
+                : _specification.Or(specification);
         }
         
         /// <summary>
@@ -61,7 +83,7 @@ namespace Nato.Cms.Data
         /// <exception cref="NoSpecificationConstraintsProvidedException">Thrown if no expressions have been provided</exception>
         public Specification<T> ToSpecification()
         {
-            return specification;            
+            return _specification;            
         }
 
     }

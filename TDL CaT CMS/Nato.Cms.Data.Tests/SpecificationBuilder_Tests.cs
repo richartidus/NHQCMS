@@ -129,5 +129,113 @@ namespace Nato.Cms.Data.Tests
             Assert.IsFalse(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringFive));
         }
 
+
+        /// <summary>
+        /// Simple test to ensure And functionality for Specification works
+        /// </summary>
+        [TestMethod]
+        public void BuildSpecificationWithAddAndOverload_Test()
+        {
+            var specificationBuilder = new SpecificationBuilder<string>(s => s.Length == 10);
+            specificationBuilder.AddAnd(new Specification<string>(s => s[0] == 'S'));
+
+            var stringLengthTenAndBeginsWithS = specificationBuilder.ToSpecification();
+
+            var testStringOne = "SteakTasty";
+            var testStringTwo = "WigsRNasty";
+
+            Assert.IsTrue(stringLengthTenAndBeginsWithS.IsSatisfiedBy(testStringOne));
+            Assert.IsFalse(stringLengthTenAndBeginsWithS.IsSatisfiedBy(testStringTwo));
+        }
+
+        /// <summary>
+        /// Simple test to ensure Or functionality for Specification works
+        /// </summary>
+        [TestMethod]
+        public void BuildSpecificationWithAddOrOverload_Test()
+        {
+            var specificationBuilder = new SpecificationBuilder<string>(s => s.Length == 10);
+            specificationBuilder.AddOr(new Specification<string>(s=> s[0] == 'S'));
+
+            var stringLengthTenOrBeginsWithS = specificationBuilder.ToSpecification();
+
+            var testStringOne = "SteakTasty";
+            var testStringTwo = "WigsRNasty";
+            var testStringThree = "S";
+            var testStringFour = "C";
+
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringOne));
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringTwo));
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringThree));
+            Assert.IsFalse(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringFour));
+        }
+
+        /// <summary>
+        /// Ensure the builder can handle calls to AddAnd when the parameterless constructor was called
+        /// </summary>
+        [TestMethod]
+        public void CallingAddAndOverloadWhenParameterlessConstructorNoError_TesT()
+        {
+            var specificationBuilder = new SpecificationBuilder<string>();
+            specificationBuilder.AddAnd(new Specification<string>(s => s.Length == 10));
+            specificationBuilder.AddAnd(new Specification<string>(s => s[0] == 'S'));
+
+            var stringLengthTenAndBeginsWithS = specificationBuilder.ToSpecification();
+
+            var testStringOne = "SteakTasty";
+            var testStringTwo = "WigsRNasty";
+
+            Assert.IsTrue(stringLengthTenAndBeginsWithS.IsSatisfiedBy(testStringOne));
+            Assert.IsFalse(stringLengthTenAndBeginsWithS.IsSatisfiedBy(testStringTwo));
+        }
+
+        /// <summary>
+        /// Ensure the builder can handle calls to AddOr when the parameterless constructor was called
+        /// </summary>
+        [TestMethod]
+        public void CallingAddOrOverloadAfterParameterlessConstructorNoError_TesT()
+        {
+            var specificationBuilder = new SpecificationBuilder<string>();
+            specificationBuilder.AddOr(new Specification<string>(s => s.Length == 10));
+            specificationBuilder.AddOr(new Specification<string>(s => s[0] == 'S'));
+
+            var stringLengthTenOrBeginsWithS = specificationBuilder.ToSpecification();
+
+            var testStringOne = "SteakTasty";
+            var testStringTwo = "WigsRNasty";
+            var testStringThree = "S";
+            var testStringFour = "C";
+
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringOne));
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringTwo));
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringThree));
+            Assert.IsFalse(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringFour));
+        }
+
+        /// <summary>
+        /// Ensure lambda and specifications can be supplied to the builder to build a new specification
+        /// </summary>
+        [TestMethod]
+        public void MixingAddSpecificationAndExpressionMethodCalls_Test()
+        {
+            var specificationBuilder = new SpecificationBuilder<string>();
+            specificationBuilder.AddOr(s => s.Length == 10);
+            specificationBuilder.AddOr(new Specification<string>(s => s[0] == 'S'));
+
+            var stringLengthTenOrBeginsWithS = specificationBuilder.ToSpecification();
+
+            var testStringOne = "SteakTasty";
+            var testStringTwo = "WigsRNasty";
+            var testStringThree = "S";
+            var testStringFour = "C";
+
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringOne));
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringTwo));
+            Assert.IsTrue(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringThree));
+            Assert.IsFalse(stringLengthTenOrBeginsWithS.IsSatisfiedBy(testStringFour));
+        }
+
+
+
     }
 }

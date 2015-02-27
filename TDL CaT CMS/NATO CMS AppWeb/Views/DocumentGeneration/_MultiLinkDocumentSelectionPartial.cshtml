@@ -4,7 +4,7 @@
 <div class="row-fluid" style="margin-top: 10px;">
     <span class="hidden" id="mlNumber">@Model.NewMlNumber</span>
     <div class="hidden" id="groupId"></div>
-    <strong>New ML Number? </strong>
+    <strong>New MD Number? </strong>
     @{
 
         @Html.RadioButtonFor(m => m.NewMl, true)<span>Yes</span>
@@ -13,7 +13,7 @@
 
     }
     <div id="MlNumberLink" style="display:none;">
-        <h3>Select Existing ML Number:</h3>
+        <h3>Select Existing MD Number:</h3>
         @{
             Html.RenderPartial("_SelectionDropDownsPartial", Model);
         }

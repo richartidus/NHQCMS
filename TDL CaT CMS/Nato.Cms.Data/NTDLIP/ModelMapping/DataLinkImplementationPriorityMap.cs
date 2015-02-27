@@ -3,11 +3,11 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.NTDLIP.ModelMapping
 {
-    class PriorityMap:EntityTypeConfiguration<Priority>
+    class DataLinkImplementationPriorityMap:EntityTypeConfiguration<DataLinkImplementationPriority>
     {
-        public PriorityMap()
+        public DataLinkImplementationPriorityMap()
         {
-            ToTable("Priority");
+            ToTable("DataLinkImplementationPriority");
             HasKey(p => p.Id);
             Property(p => p.Name).IsRequired();
         }

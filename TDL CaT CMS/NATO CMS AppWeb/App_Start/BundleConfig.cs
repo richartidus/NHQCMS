@@ -67,6 +67,9 @@ namespace Nato.Cms.App.Web
             bundles.Add(new ScriptBundle("~/bundles/ltIE9helpers").Include(
                 "~/Scripts/html5shiv.js",
                 "~/Scripts/respond.js"));
+
+            bundles.Add(new StyleBundle("~/Content/BootstrapExtensions").Include(
+              "~/Content/BootstrapExtensions.css"));
         }
     }
 }
