@@ -1,6 +1,7 @@
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
@@ -57,6 +58,52 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Takes a new Section Header from the View and stores this inside of the Database.
+        /// </summary>
+        /// <param name="reportSectionHeaderViewModel">Data from the view containing the new Section Header</param>
+        /// <returns>JSON success/fail.</returns>
+        [HttpPost]
+        public JsonResult AddReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var sectionHeader = ConvertSectionHeaderToDomainModel(reportSectionHeaderViewModel);
+                repository.ReportSectionHeaderRepository.Save(sectionHeader);
+                returnable.Success = true;
+            }
+            catch (DbUpdateException)
+            {
+                returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
+            }
+            catch (ArgumentNullException)
+            {
+                returnable.ExceptionMessage = "Name cannot be null";
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                returnable.ExceptionMessage = "Name cannot be greater than 256 characters";
+            }
+            catch (ArgumentException)
+            {
+                returnable.ExceptionMessage = "Name cannot be white space";
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Updates an existing Report Section Header based on a View Model.
+        /// </summary>
+        /// <param name="reportSectionHeaderViewModel">The View Model containing the updated data.</param>
+        /// <returns>JSON success/fail.</returns>
+        [HttpPost]
+        public JsonResult UpdateReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        {
+            throw new NotImplementedException();
+            //var sectionHeader = new SectionHeader(reportSectionHeaderViewModel.Id);
+        }
+
+        /// <summary>
         /// Based on a Report Id, return that given Report from the Database with the associated
         /// Report Section Headers. The Report Section Headers can be accessed using the 
         /// <see cref="GetReportSectionHeaders()"/> on the Report.
@@ -71,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (report != null)
             {
-                report.ReportSectionHeader = repository.ReportSectionHeaderRepository
+                report.ReportSectionHeaders = repository.ReportSectionHeaderRepository
                     .Get(sh => sh.ReportId == report.Id)
                     .ToList();
             }
@@ -89,8 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
             var reportSectionHeaderViewModel = new List<ReportSectionHeaderViewModel>();
             if (report != null)
             {
-                var sectionHeaders = default(IEnumerable<ReportSectionHeader>);
-                sectionHeaders = report.GetReportSectionHeaders();
+                var sectionHeaders = report.ReportSectionHeaders;
                 foreach (var sectionheader in sectionHeaders)
                 {
                     reportSectionHeaderViewModel.Add(
@@ -119,26 +165,15 @@ namespace Nato.Cms.App.Web.Controllers
             return orderedSectionHeaders.ToList();
         }
 
-        /// <summary>
-        /// Takes a new Section Header from the View and stores this inside of the Database.
-        /// </summary>
-        /// <param name="reportSectionHeaderViewModel">Data from the view containing the new Section Header</param>
-        /// <returns>JSON success/fail.</returns>
-        [HttpPost]
-        public JsonResult AddReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        private ReportSectionHeader ConvertSectionHeaderToDomainModel(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
-            var sectionHeader = new ReportSectionHeader(reportSectionHeaderViewModel);
-            var returnable = new SaveResultViewModel();
-            try
+            var sectionHeader = new ReportSectionHeader
             {
-                repository.ReportSectionHeaderRepository.Save(sectionHeader);
-                returnable.Success = true;
-            }                                     
-            catch (DbUpdateException)
-            {
-                returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
-            }
-            return Json(returnable, JsonRequestBehavior.AllowGet);
+                Name = reportSectionHeaderViewModel.Name,
+                Position = reportSectionHeaderViewModel.Position,
+                ReportId = reportSectionHeaderViewModel.ReportId
+            };
+            return sectionHeader;
         }
     }
 }

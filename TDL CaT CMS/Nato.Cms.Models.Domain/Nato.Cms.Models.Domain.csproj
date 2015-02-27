@@ -119,12 +119,6 @@
     <Compile Include="User.cs" />
     <Compile Include="Notification.cs" />
     <Compile Include="Account.cs" />
-    <Compile Include="ViewModels\ReportActionsViewModel.cs" />
-    <Compile Include="ViewModels\ReportAgendaItemViewModel.cs" />
-    <Compile Include="ViewModels\ReportReferencesViewModel.cs" />
-    <Compile Include="ViewModels\ReportSectionHeaderViewModel.cs" />
-    <Compile Include="ViewModels\ReportViewModel.cs" />
-    <Compile Include="ViewModels\SaveResultViewModel.cs" />
     <Compile Include="VotingHistory.cs" />
     <Compile Include="VotingPeriod.cs" />
   </ItemGroup>

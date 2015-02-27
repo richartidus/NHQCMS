@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using Nato.Cms.Models.Domain.ViewModels;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -18,26 +17,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="Id">The Id of the entity that we want to update within the database.</param>
         public ReportSectionHeader (int Id = default(int)) : base(Id) { }
-
-        /// <summary>
-        /// Add many Section Headers.
-        /// </summary>
-        /// <param name="reportSectionHeaderViewModel"></param>
-        public ReportSectionHeader(IEnumerable<ReportSectionHeaderViewModel> reportSectionHeaderViewModel)
-        {
-            CreateReportSectionHeaders(reportSectionHeaderViewModel);
-        }
-
-        /// <summary>
-        /// Populate a single Report Section Header on construction based on the pertaining view model.
-        /// </summary>
-        /// <param name="reportSectionHeaderViewModel"></param>
-        public ReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
-        {
-            Name = reportSectionHeaderViewModel.Name;
-            Position = reportSectionHeaderViewModel.Position;
-            ReportId = reportSectionHeaderViewModel.ReportId;
-        }
 
         /// <summary>
         /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
@@ -64,13 +43,22 @@ namespace Nato.Cms.Models.Domain
             }
             set
             {
-                if (value == null)         // Make sure that we are actually being passed a value.
-                    throw new ArgumentNullException("Section Header Null");
-
-                if (string.IsNullOrWhiteSpace(value)) // Check If the string is being accessed without first being set.
-                    throw new ArgumentException("Section Header Blank");
-
-                value = value.Trim();      // Get rid of the white space from the start and end of the input data.
+                // Make sure that we are actually being passed a value.
+                if (value == null)
+                {
+                    throw new ArgumentNullException("Name");
+                }
+                // Check If the string is being accessed without first being set.
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Name");
+                }
+                // Get rid of the white space from the start and end of the input data.
+                value = value.Trim();
+                if (value.Count() > 256)
+                {
+                    throw new ArgumentOutOfRangeException("Name");
+                }
 
                 m_Name = value;            // If all is good, return the value.
             }
@@ -99,48 +87,5 @@ namespace Nato.Cms.Models.Domain
         /// A Section Header can have many Agenda Items.
         /// </summary>
         public virtual ICollection<ReportAgendaItem> ReportAgendaItems { get; set; }
-
-        /// <summary>
-        /// Returns all the Report Agenda Items for a given Report Section Header.
-        /// </summary>
-        /// <param name="sectionHeaderId">The Id of the Reports Section Header.</param>
-        /// <returns>A list of Report Agenda Items for a given Report.</returns>
-        public IEnumerable<ReportAgendaItem> GetReportAgendaItemBasedOnReportSectionHeader(int reportSectionHeaderId)
-        {
-            var reportAgendaItemList = ReportAgendaItems.Where(agenda => agenda.ReportSectionHeaderId == reportSectionHeaderId);
-            if (reportAgendaItemList.Count() <= uint.MinValue)
-            {
-                throw new ArgumentException("No Report Agenda Items Found For Id " + reportSectionHeaderId);
-            }
-            return reportAgendaItemList;
-        }
-
-        public ICollection<ReportSectionHeader> CreateReportSectionHeaders(IEnumerable<ReportSectionHeaderViewModel> reportSectionHeadersViewModel)
-        {
-            var reportAgendaItem = new ReportAgendaItem();
-            var reportSectionHeaders = new List<ReportSectionHeader>();
-            foreach (var item in reportSectionHeadersViewModel)
-            {
-                var sectionHeader = CreateReportSectionHeader(item);
-                sectionHeader.ReportAgendaItems = reportAgendaItem.CreateReportAgendaItems(item.ReportAgendaItem);
-                reportSectionHeaders.Add(sectionHeader);
-            }
-            return reportSectionHeaders;
-        }
-
-        /// <summary>
-        /// Used internally, <see cref="CreateReportSectionHeaders"/>.
-        /// </summary>
-        /// <param name="reportSectionHeaderViewModel"></param>
-        /// <returns></returns>
-        private ReportSectionHeader CreateReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
-        {
-            return new ReportSectionHeader
-            {
-                ReportId = reportSectionHeaderViewModel.ReportId,
-                Position = reportSectionHeaderViewModel.Position,
-                Name = reportSectionHeaderViewModel.Name
-            };
-        }
     }
 }

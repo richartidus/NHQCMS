@@ -1,4 +1,3 @@
-using Nato.Cms.Models.Domain.ViewModels;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -34,22 +33,5 @@ namespace Nato.Cms.Models.Domain
         /// Object link for <see cref="ReportAgendaItemId"/>
         /// </summary>
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
-
-        /// Methods for modifying a Report Reference ///
-
-        public ICollection<ReportAction> CreateReportActions(IEnumerable<ReportActionsViewModel> reportActionsViewModel)
-        {
-            var reportActions = new List<ReportAction>();
-            foreach (var item in reportActionsViewModel)
-            {
-                var reportAction = new ReportAction
-                {
-                    Position = item.Order,
-                    Description = item.Description
-                };
-                reportActions.Add(reportAction);
-            }
-            return reportActions;
-        }
     }
 }

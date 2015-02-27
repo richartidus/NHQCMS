@@ -1,4 +1,3 @@
-using Nato.Cms.Models.Domain.ViewModels;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -59,22 +58,5 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual DocumentType DocumentType { get; set; }
 
-        /// Methods for modifying a Report Reference ///
-
-        public ICollection<ReportReference> CreateReportReferences(IEnumerable<ReportReferencesViewModel> reportReferencesViewModel)
-        {
-            var reportReferences = new List<ReportReference>();
-            foreach (var item in reportReferencesViewModel)
-            {
-                var reportReference = new ReportReference
-                {
-                    Order = item.Order,
-                    DocumentId = item.DocumentId,
-                    DocumentTypeId = item.DocumentTypeId
-                };
-                reportReferences.Add(reportReference);
-            }
-            return reportReferences;
-        }
     }
 }

@@ -1,4 +1,4 @@
-@model Nato.Cms.Models.Domain.ViewModels.ReportViewModel
+
 
 <script src="~/Scripts/jquery.validate.min.js"></script>
 
@@ -334,7 +334,7 @@
         function UpdateSectionHeaderDropDown() {
             console.info("Update Section Header Drop Down Started");
             reportViewModel = {
-                Id: @Model.Id,
+                Id: '@Model.Id',
                 };
             $.ajax({
                 type: "POST",
@@ -401,7 +401,7 @@
         // Sends a new Section Header back to the Server.
         function SaveSectionHeader(){
             var data = {
-                ReportId: @Model.Id,
+                ReportId: '@Model.Id',
                 Position: $("#newSectionTitlePosition").val(),
                 Name: $("#newSectionTitle").val()
             };
@@ -425,6 +425,8 @@
             });
         };
 
+        // [Update Section Header button click]
+        // On click, validate the inputs and then run the "update section header" method.
         $("#updateSectionHeader").on('click', function(){
             if($("#reportSectionHeaderEditForm").valid()){
                 UpdateSectionHeader();
@@ -439,10 +441,20 @@
         function UpdateSectionHeader(){
             var data = {
                 Id: $("#updateSectionHeader").data("report-section-header-id"),
-                Title: $("#modifySectionHeaderTitle").val(),
+                Name: $("#modifySectionHeaderTitle").val(),
                 Position: $("#modifySectionHeaderPosition").val(),
             };
-            console.log(data);
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("UpdateReportSectionHeader", "Report")',
+                data: data,
+                success: function(response){
+
+                },
+                fail: function(){
+
+                }
+            });
         };
 
     }());

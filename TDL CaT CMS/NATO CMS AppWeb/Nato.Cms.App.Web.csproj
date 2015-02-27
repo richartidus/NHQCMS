@@ -187,6 +187,12 @@
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\ReportActionsViewModel.cs" />
+    <Compile Include="Models\ReportAgendaViewModel.cs" />
+    <Compile Include="Models\ReportReferencesViewModel.cs" />
+    <Compile Include="Models\ReportSectionHeaderViewModel.cs" />
+    <Compile Include="Models\ReportViewModel.cs" />
+    <Compile Include="Models\SaveResultViewModel.cs" />
     <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
     <Compile Include="Models\SupportStaffViewModel.cs" />

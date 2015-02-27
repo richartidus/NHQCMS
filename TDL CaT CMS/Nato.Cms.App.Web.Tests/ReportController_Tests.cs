@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Tests
             };
             var listOfReportSectionHeaders = new List<ReportSectionHeader>
             {
-                new ReportSectionHeader(2) 
+                new ReportSectionHeader(2)
                 { 
                     ReportId = 1,
                     Name = "Section Header",
@@ -105,6 +105,119 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new ReportController(mockFacade);
             
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// Ensure that section headers can be added to the project. (basic test)
+        /// </summary>
+        [TestMethod]
+        public void Report_Is_Able_To_Add_Report_Section_Header()
+        {
+            var json = new JavaScriptSerializer();
+            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            {
+                Name = "Example View Model",
+                Position = 1,
+                ReportId = 2
+            };
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var expected = "{\"Success\":true,\"ExceptionMessage\":null}";
+            var controller = new ReportController(mockFacade);
+
+            var actual = json.Serialize(controller.AddReportSectionHeader(reportSectionHeaderViewModel).Data);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// Checks that if a null section header is passed into the system, that the system 
+        /// catches the Exception thrown by the model validation logic and returns the correct Exception Message.
+        /// </summary>
+        [TestMethod]
+        public void Report_Add_Report_Returns_Exception_Message_On_Null_Name()
+        {
+            var json = new JavaScriptSerializer();
+            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            {
+                Position = 1,
+                ReportId = 2
+            };
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var expected = "{\"Success\":false,\"ExceptionMessage\":\"Name cannot be null\"}";
+            var controller = new ReportController(mockFacade);
+
+            var actual = json.Serialize(controller.AddReportSectionHeader(reportSectionHeaderViewModel).Data);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// The system should not save a blank name, rather it should return an error.
+        /// </summary>
+        [TestMethod]
+        public void Report_Add_Report_Returns_Exception_Message_On_Blank_Name()
+        {
+            var json = new JavaScriptSerializer();
+            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            {
+                Name = " ",
+                Position = 1,
+                ReportId = 2
+            };
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var expected = "{\"Success\":false,\"ExceptionMessage\":\"Name cannot be white space\"}";
+            var controller = new ReportController(mockFacade);
+
+            var actual = json.Serialize(controller.AddReportSectionHeader(reportSectionHeaderViewModel).Data);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// The system should not save a title that is longer than 256 characters. Instead, it should return an error.
+        /// </summary>
+        [TestMethod]
+        public void Report_Add_Report_Returns_Exception_Message_On_Large_Name()
+        {
+            var json = new JavaScriptSerializer();
+            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            {
+                // There are 257 "i" here...
+                Name = "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+                Position = 1,
+                ReportId = 2
+            };
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var expected = "{\"Success\":false,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
+            var controller = new ReportController(mockFacade);
+
+            var actual = json.Serialize(controller.AddReportSectionHeader(reportSectionHeaderViewModel).Data);
+
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// The system should accept Names that are longer than 256 providing that the extra length 
+        /// is the white space at the start and end which is trimmed off.
+        /// </summary>
+        [TestMethod]
+        public void Report_Add_Report_Trims_String_Before_Trying_To_Save()
+        {
+            var json = new JavaScriptSerializer();
+            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            {
+                // There are 255 i's here but with 3 spaces at the start and end.
+                Name = "   iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii   ",
+                Position = 1,
+                ReportId = 2
+            };
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var expected = "{\"Success\":true,\"ExceptionMessage\":null}";
+            var controller = new ReportController(mockFacade);
+
+            var actual = json.Serialize(controller.AddReportSectionHeader(reportSectionHeaderViewModel).Data);
 
             Assert.AreEqual(expected, actual);
         }
