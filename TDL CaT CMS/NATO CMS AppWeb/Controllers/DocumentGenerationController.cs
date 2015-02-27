@@ -482,10 +482,10 @@ namespace Nato.Cms.App.Web.Controllers
                             mlNumber = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().OrderBy(mld => mld.MlNumber)
                                     .Last().MlNumber + 1;
                         }
-                        var mldocument = new MultiLinkDocument(mlNumber, cp.ConfigItemId, cp.ChangeProposalNumber,
+                        cp = new MultiLinkDocument(mlNumber, cp.ConfigItemId, cp.ChangeProposalNumber,
                             cp.DocTypeId, cp.OriginatorId);
-                        _repositoryFacade.DocumentRepository.Save(mldocument);
-                        file.SetDocId(mldocument.Id);
+                        _repositoryFacade.DocumentRepository.Save(cp);
+                        file.SetDocId(cp.Id);
                     }
                     else
                     {
