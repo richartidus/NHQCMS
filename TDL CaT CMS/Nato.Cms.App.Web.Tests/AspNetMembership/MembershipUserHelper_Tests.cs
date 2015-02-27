@@ -6,6 +6,7 @@ using Moq;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests.AspNetMembership

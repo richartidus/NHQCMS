@@ -11,13 +11,15 @@ namespace Nato.Cms.App.Web.Models
     {
         public List<Account> PendingHoDApprovals;
         public List<Account> PendingManagerApprovals;
+        public List<Account> PendingSupportStaffApprovals;
         public SelectList UserTypes { get; set; }
         public Account.Roles? ActualRole { get; set; }
 
-        public PendingAccountsViewModel(List<Account> pendingHoDApprovals, List<Account> pendingManagerApprovals)
+        public PendingAccountsViewModel(List<Account> pendingHoDApprovals, List<Account> pendingManagerApprovals, List<Account> pendingSupportStaffApprovals)
         {
             PendingHoDApprovals = pendingHoDApprovals;
             PendingManagerApprovals = pendingManagerApprovals;
+            PendingSupportStaffApprovals = pendingSupportStaffApprovals;
         }
     }
 }

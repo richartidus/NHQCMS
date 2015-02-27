@@ -2,20 +2,23 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller for handling actions releating to access requests.
+    /// Controller for handling actions relating to access requests.
     /// </summary>
     [AllowAnonymous]
     [RequireAnonymous]
@@ -27,26 +30,26 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RepositoryFacade m_repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
-        /// MembershipService to use for working with ASP.NET memberships.
+        /// Service for working with URLs.
         /// </summary>
-        private readonly IMembershipService m_membershipService = default(IMembershipService);
+        private readonly IUrlService m_urlService = default(IUrlService);
 
         /// <summary>
-        /// ProfileService to use for working with ASP.NET profiles.
+        /// Handler to use for sending emails.
         /// </summary>
-        private readonly IProfileService m_profileService = default(IProfileService);
+        private readonly IMailHandler m_mailHandler = default(IMailHandler);
 
         /// <summary>
         /// Create a new RequestAccessController and set repository members.
         /// </summary>
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
-        /// <param name="membershipService">Service to access ASP.NET membership data.</param>
-        /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public RequestAccessController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
+        /// <param name="urlService">Service to create system specific URLs.</param>
+        /// <param name="mailHandler">Service for sending messages to users.</param>
+        public RequestAccessController(RepositoryFacade repositoryFacade, IUrlService urlService, IMailHandler mailHandler)
         {
             m_repositoryFacade = repositoryFacade;
-            m_membershipService = membershipService;
-            m_profileService = profileService;
+            m_urlService = urlService;
+            m_mailHandler = mailHandler;
         }
 
         /// <summary>
@@ -56,8 +59,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var model = GetModelWithPopulatedSelectLists(new RequestAccessViewModel());
-            return View(model);
+            var model = GetModelWithPopulatedSelectLists(new AccessRequestViewModel());
+            return View("Index", model);
         }
 
         /// <summary>
@@ -67,13 +70,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to login on success or same form on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Index(RequestAccessViewModel model)
+        public ActionResult Index(AccessRequestViewModel model)
         {
             var view = default(ActionResult);
 
-            if (!ValidateRequestAccessModel(model))
+            var validationResult = new AccessRequestValidator(model).Validate();
+
+            if (!ModelState.IsValid || !validationResult.IsValid)
             {
                 ModelState.AddModelError(string.Empty, "One or more fields have errors. Correct them and send the request again.");
+                AddValidationResultErrorsToModelState(validationResult);
+
                 view = GetRequestAccessViewWithPopulatedModel(model);
             }
             else
@@ -82,21 +89,32 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var requestingUser = CreateAndStoreUser(model);
+                        //TODO: Remove this IF block once other user type work flows have been implemented.
+                        if (model.OrganisationId != null || (model.UserType != Account.Roles.User && model.UserType != Account.Roles.HeadOfDelegation))
+                        {
+                            var error = new ErrorAlertView
+                            {
+                                Title = "Not yet implemented",
+                                Message = "Selected user type is not yet implemented."
+                            };
 
-                        var requestAccountViewModel = GetAccountViewModel(model);
-                        var pendingAccount = AccountHelper.CreateAndStorePendingAccount(requestAccountViewModel, requestingUser, m_repositoryFacade);
-                        AccountHelper.NotifyApprovalUsers(pendingAccount, m_membershipService, m_profileService, m_repositoryFacade);
+                            return error.ErrorViewResult;
+                        }
+
+                        var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType,
+                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
+                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository, m_urlService, m_mailHandler);
+                        
+                        workflow.CreateRequest(model);
+                        workflow.NotifySubmission();
 
                         transaction.Commit();
                         view = RedirectToLoginWithPendingSuccessMessage();
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         transaction.Rollback();
-
-                        ModelState.AddModelError(string.Empty, ex.Message);
-                        view = GetRequestAccessViewWithPopulatedModel(model);
+                        throw;
                     }
                 }
             }
@@ -105,19 +123,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets an account view model.
+        /// Adds errors within a AccessRequestValidationResult to the controllers ModelState.
         /// </summary>
-        /// <param name="accessViewModel">The access view model to convert from.</param>
-        /// <returns>Model to use to create an account.</returns>
-        private RequestAccountViewModel GetAccountViewModel(RequestAccessViewModel accessViewModel)
+        /// <param name="result">The validation result containing errors to add to the ModelState.</param>
+        private void AddValidationResultErrorsToModelState(AccessRequestValidationResult result)
         {
-            var requestAccountViewModel = new RequestAccountViewModel
+            foreach (var error in result.GlobalErrors)
             {
-                GroupId = accessViewModel.GroupId,
-                UserType = accessViewModel.UserType
-            };
-
-            return requestAccountViewModel;
+                ModelState.AddModelError(string.Empty, error);
+            }
+            foreach (var error in result.InvalidFields)
+            {
+                ModelState.AddModelError(error.Key, error.Value);
+            }
         }
 
         /// <summary>
@@ -131,143 +149,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new user from the request access form and stores them in the user repository.
-        /// </summary>
-        /// <param name="model">The Request Access view model to create the user from.</param>
-        /// <returns>The created user model.</returns>
-        private CmsUser CreateAndStoreUser(RequestAccessViewModel model)
-        {
-            var requestingUser = GetUserModel(model);
-            m_repositoryFacade.UserRepository.Save(requestingUser);
-
-            return requestingUser;
-        }
-
-        /// <summary>
-        /// Performs validation on the Request Access view model.
-        /// </summary>
-        /// <param name="model">The Request Access view model to validate.</param>
-        /// <returns>True if the model passes validation, false otherwise.</returns>
-        private bool ValidateRequestAccessModel(RequestAccessViewModel model)
-        {
-            var isValid = false;
-
-            if (ModelState.IsValid
-                && CheckUserType(model.UserType)
-                && ValidateStatusFields(model)
-                && CheckAddressFields(model))
-            {
-                isValid = true;
-            }
-
-            return isValid;
-        }
-
-        /// <summary>
-        /// Checks to see if at least one of house number or additional address info is filled in.
-        /// </summary>
-        /// <param name="model">Model containing data to validate.</param>
-        /// <returns>True if required fields are filled, false otherwise.</returns>
-        private bool CheckAddressFields(RequestAccessViewModel model)
-        {
-            var requiredFieldsFilled = true;
-
-            if (string.IsNullOrWhiteSpace(model.AdditionalAddressInfo) && string.IsNullOrWhiteSpace(model.HouseNo))
-            {
-                ModelState.AddModelError(string.Empty, "Additional Address Information or House Number is required.");
-                requiredFieldsFilled = false;
-            }
-
-            return requiredFieldsFilled;
-        }
-
-        /// <summary>
-        /// Checks the role the user selected as their User Type to see if it was a valid selection for requesting access.
-        /// </summary>
-        /// <param name="selectedType">The type the user selected.</param>
-        /// <returns>True if the selected type is allowed during registration, false otherwise.</returns>
-        private bool CheckUserType(Account.Roles selectedType)
-        {
-            return EnumHelper.CheckIfAttributeExistsOnValue<Account.Roles>(selectedType, typeof(ShowOnRequestAccessPageAttribute));
-        }
-
-        /// <summary>
-        /// Checks the Status, SubStatus, Title, Rank and NSN/DSN fields for correct values.
-        /// </summary>
-        /// <param name="model">The Request Access view model to check.</param>
-        /// <returns>True if the fields are valid, false otherwise.</returns>
-        private bool ValidateStatusFields(RequestAccessViewModel model)
-        {
-            var subStatusRequired = EnumHelper.CheckIfAttributeExistsOnValue<CmsUser.Statuses>(model.Status, typeof(RequiresSubStatusAttribute));
-            if (subStatusRequired && model.SubStatus == null)
-            {
-                ModelState.AddModelError(string.Empty, "Sub Status is required.");
-                return false;
-            }
-
-            var nsnRequired = EnumHelper.CheckIfAttributeExistsOnValue<CmsUser.Statuses>(model.Status, typeof(RequiresNsnAttribute));
-            if (nsnRequired && model.NsnDsn == null)
-            {
-                ModelState.AddModelError(string.Empty, "NATO / National Communications Network is required.");
-                return false;
-            }
-
-            var rankRequired = IsFieldRequired(model, typeof(RequiresRankAttribute), subStatusRequired);
-            var titleRequired = IsFieldRequired(model, typeof(RequiresTitleAttribute), subStatusRequired);
-
-            if (rankRequired && model.RankId == null)
-            {
-                ModelState.AddModelError(string.Empty, "Rank is required.");
-                return false;
-            }
-            else if (titleRequired && model.TitleId == null)
-            {
-                ModelState.AddModelError(string.Empty, "Title is required.");
-                return false;
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Checks to see if a field has the passed attribute.
-        /// </summary>
-        /// <param name="model">The model containing the value to check.</param>
-        /// <param name="attributeType">The type of attribute to look for on the enum.</param>
-        /// <param name="hasSubStatus">Whether to check the status or substatus enum.</param>
-        /// <returns>True if the field is required, false otherwise.</returns>
-        private bool IsFieldRequired(RequestAccessViewModel model, Type attributeType, bool hasSubStatus)
-        {
-            var required = false;
-
-            if (hasSubStatus)
-            {
-                required = EnumHelper.CheckIfAttributeExistsOnValue<CmsUser.SubStatuses>(model.SubStatus, attributeType);
-            }
-            else
-            {
-                required = EnumHelper.CheckIfAttributeExistsOnValue<CmsUser.Statuses>(model.Status, attributeType);
-            }
-
-            return required;
-        }
-
-        /// <summary>
         /// Populates the passed models SelectLists and returns the Request Access form view using the model.
         /// </summary>
         /// <param name="model">The model to populate.</param>
         /// <returns>View of the Request Access form using the passed model.</returns>
-        private ActionResult GetRequestAccessViewWithPopulatedModel(RequestAccessViewModel model)
+        private ActionResult GetRequestAccessViewWithPopulatedModel(AccessRequestViewModel model)
         {
             model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
+            return View("Index", model);
         }
 
         /// <summary>
         /// Gets a new database transaction context.
         /// </summary>
         /// <returns>New DbContextTransaction via the repository facade.</returns>
-        private DbContextTransaction NewDbTransaction()
+        private ITransaction NewDbTransaction()
         {
             return m_repositoryFacade.UserRepository.BeginTransaction();
         }
@@ -276,10 +172,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the RequestAccess view model with the SelectLists filled with database data.
         /// </summary>
         /// <param name="model">The view model containing SelectLists to populate.</param>
-        /// <returns>RequestAccessViewModel with populated SelectLists.</returns>
-        private RequestAccessViewModel GetModelWithPopulatedSelectLists(RequestAccessViewModel model)
+        /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
+        private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get().OrderBy(group => group.Name), "Id", "Name");
+            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
 
             model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
@@ -291,73 +187,24 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
 
+            model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
+            model.SupportStaffs = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>()
+                .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
+
             return model;
         }
 
         /// <summary>
-        /// Gets the RankTitleId from RankId or TitleId, depending on which was selected.
+        /// Gets a list of NATO organisations from the DB with the NHQC3S organisation added to it.
         /// </summary>
-        /// <param name="model">Request Access data to get the ID from.</param>
-        /// <returns>The RankTitleId from the passed view model.</returns>
-        private int GetRankTitleId(RequestAccessViewModel model)
+        /// <returns>List of NATO organisations.</returns>
+        private List<NatoBody> GetOrganisations()
         {
-            var rankTitleId = default(int);
+            var organisations = m_repositoryFacade.ParticipatingEntityRepository.Get<NatoBody>().ToList();
+            organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
+            organisations.OrderBy(natoBody => natoBody.Name);
 
-            if (model.RankId != null)
-            {
-                rankTitleId = model.RankId.Value;
-            }
-            else
-            {
-                rankTitleId = model.TitleId.Value;
-            }
-
-            return rankTitleId;
-        }
-
-        /// <summary>
-        /// Creates a User model using data from a Request Access view model.
-        /// </summary>
-        /// <param name="model">The model to get the user data from.</param>
-        /// <returns>User model from the passed data.</returns>
-        private CmsUser GetUserModel(RequestAccessViewModel model)
-        {
-            var rankTitleId = GetRankTitleId(model);
-            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
-
-            var nationality = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.NationId);
-            var country = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.CountryId);
-
-            var userModel = new CmsUser
-            {
-                Status = model.Status.Value,
-                SubStatus = model.SubStatus,
-
-                NatoRankTitle = rankOrTitle,
-                LastName = model.LastName,
-                FirstName = model.FirstName,
-                Nationality = nationality,
-
-                Organisation = model.Organisation,
-                Position = model.Position,
-
-                Email = model.Email,
-                AdditionalEmail = model.AdditionalEmail,
-
-                NsnDsn = model.NsnDsn,
-                Phone = model.Phone,
-                Fax = model.Fax,
-                
-                AdditionalAddressInfo = model.AdditionalAddressInfo,
-                HouseNo = model.HouseNo,
-                Street = model.Street,
-                City = model.City,
-                State = model.State,
-                ZipCode = model.ZipCode,
-                Country = country
-            };
-
-            return userModel;
+            return organisations;
         }
     }
 }

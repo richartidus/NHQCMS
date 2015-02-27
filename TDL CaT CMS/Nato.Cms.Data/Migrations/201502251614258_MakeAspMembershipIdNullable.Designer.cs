@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class AddedDocumentTypeIdElementToAgendaReferencesModel : IMigrationMetadata
+    public sealed partial class MakeAspMembershipIdNullable : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddedDocumentTypeIdElementToAgendaReferencesModel));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(MakeAspMembershipIdNullable));
         
         string IMigrationMetadata.Id
         {
-            get { return "201502111115162_AddedDocumentTypeIdElementToAgendaReferencesModel"; }
+            get { return "201502251614258_MakeAspMembershipIdNullable"; }
         }
         
         string IMigrationMetadata.Source

@@ -13,6 +13,6 @@ namespace Nato.Cms.Data
     /// </summary>
     public interface IBasicRepository : IDisposable
     {
-        DbContextTransaction BeginTransaction();
+        ITransaction BeginTransaction();
     }
 }

@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services.MembershipService;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Filters

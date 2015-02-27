@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Services;
 using System;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {

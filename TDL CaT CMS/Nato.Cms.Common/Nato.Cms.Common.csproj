@@ -45,6 +45,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Mail\IMailHandler.cs" />
+    <Compile Include="Mail\SmtpMailHandler.cs" />
     <Compile Include="Logging\ILogger.cs" />
     <Compile Include="DateTimeExtensions.cs" />
     <Compile Include="Logging\LogEntry.cs" />

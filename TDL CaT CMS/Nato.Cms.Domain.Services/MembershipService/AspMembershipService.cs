@@ -1,11 +1,11 @@
 using System.Web.Security;
 
-namespace Nato.Cms.App.Web.Services
+namespace Nato.Cms.Domain.Services.MembershipService
 {
     /// <summary>
     /// Service for interacting with the ASP.NET Membership provider.
     /// </summary>
-    public class MembershipService : IMembershipService
+    public class AspMembershipService : IMembershipService
     {
         /// <summary>
         /// Gets the currently logged in ASP.NET Membership user.
@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Services
         /// <summary>
         /// Gets a user from the ASP.NET Membership database.
         /// </summary>
-        /// <param name="userName">The username of the user to get.</param>
+        /// <param name="userName">The user name of the user to get.</param>
         /// <returns>MembershipUser if user is found, null otherwise.</returns>
         public MembershipUser GetUser(string userName)
         {
@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Services
         /// <summary>
         /// Creates a new ASP.NET Membership user.
         /// </summary>
-        /// <param name="userName">The username of the new user.</param>
+        /// <param name="userName">The user name of the new user.</param>
         /// <param name="password">The password for the new user.</param>
         /// <param name="email">The email address of the new user.</param>
         /// <returns>MembershipUser of the new user, on null if the user failed to create.</returns>
@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Services
         /// <summary>
         /// Deletes an ASP.NET Membership user.
         /// </summary>
-        /// <param name="userName">The username of the user to delete.</param>
+        /// <param name="userName">The user name of the user to delete.</param>
         /// <returns>True on successful deletion, false otherwise.</returns>
         public bool DeleteUser(string userName)
         {

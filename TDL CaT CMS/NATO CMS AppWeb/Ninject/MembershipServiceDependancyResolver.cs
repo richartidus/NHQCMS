@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.Domain.Services.MembershipService;
 using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject
@@ -11,7 +12,7 @@ namespace Nato.Cms.App.Web.Ninject
     {
         public override void Load()
         {
-            Bind<IMembershipService>().To<MembershipService>();
+            Bind<IMembershipService>().To<AspMembershipService>();
         }
     }
 }
