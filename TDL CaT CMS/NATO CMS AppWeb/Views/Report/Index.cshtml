@@ -214,12 +214,43 @@
                         number: "Please enter a valid position (number)",
                     },
                 }, highlight: function(element) {
-                    console.log(element);
                     $(element).parent().addClass('has-error has-feedback');
                 }, unhighlight: function(element) {
                     $(element).parent().removeClass('has-error has-feedback');
                 },
             });
+
+            
+
+            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
+            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
+            $( "#reportSectionHeaderEditForm" ).validate({
+                rules: {
+                    modifySectionHeaderTitle: {
+                        required: true,
+                        maxlength: 256,
+                    },
+                    modifySectionHeaderPosition: {
+                        required: true,
+                        number: true,
+                    }
+                },
+                messages: {
+                    modifySectionHeaderTitle: {
+                        required: "A Section Header Title is required!",
+                        maxlength: "Section Title cannot be longer than 256 characters!",
+                    }, 
+                    modifySectionHeaderPosition: {
+                        required: "A Position for the Section Header is required!",
+                        number: "Please enter a valid position (number)",
+                    },
+                }, highlight: function(element) {
+                    $(element).parent().addClass('has-error has-feedback');
+                }, unhighlight: function(element) {
+                    $(element).parent().removeClass('has-error has-feedback');
+                },
+            });
+
 
         });
 
@@ -273,7 +304,7 @@
             $("#editSectionHeaderTitle").append("<h4><u>Edit: " + title + "</u></h4>");
             $("#modifySectionHeaderTitle").val(title);
             $("#modifySectionHeaderPosition").val($("#dropDownHeader :selected").data("report-section-header-order"));
-            $("#sectionTitle").focus();
+            $("#modifySectionHeaderTitle").focus();
         };
 
         // [Add Section Header Show]
@@ -392,6 +423,26 @@
                     console.warn("Failed to save Report Section Header");
                 }
             });
+        };
+
+        $("#updateSectionHeader").on('click', function(){
+            if($("#reportSectionHeaderEditForm").valid()){
+                UpdateSectionHeader();
+            } else{
+                console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
+            };
+        });
+
+        // [Update Section Header]
+        // On Editing an existing Section Header, when the "Update" button is pressed, the data within the Edit section
+        // is sent to the server and the existing Section Header is updated.
+        function UpdateSectionHeader(){
+            var data = {
+                Id: $("#updateSectionHeader").data("report-section-header-id"),
+                Title: $("#modifySectionHeaderTitle").val(),
+                Position: $("#modifySectionHeaderPosition").val(),
+            };
+            console.log(data);
         };
 
     }());
