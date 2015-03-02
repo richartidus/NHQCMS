@@ -307,6 +307,41 @@ INSERT INTO [cms].[dbo].[Nation] ("Id","ShortAbbreviation","CommunityId") VALUES
 	(105,N'CH', 7),
 	(106,N'BK', 4);
 
+INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUES
+  ('NATO HQ',107,0),
+  ('International Staff', 107,0),
+  ('International Military Staff',107,0),
+  ('NHQC3 Staff',107,0),
+  ('HQ JFC Brunssum',107,0),
+  ('HQ JFC Naples',107,0),
+  ('HQ Allied Air Command',107,0),
+  ('HQ Allied Land Command',107,0),
+  ('HQ Allied Maritime Command',107,0),
+  ('NATO Military Liasion Office Belgrade',107,0),
+  ('NATO HQ Sarajevo',107,0),
+  ('NATO HQ Skopje',107,0),
+  ('HQ ARRC',107,0),
+  ('HQ Euro Corps',107,0),
+  ('MN Corps Northeast',107,0),
+  ('HQ RD ITA Corps',107,0),
+  ('HQ RD TUR Corps',107,0),
+  ('HQ RD DEU Corps',107,0),
+  ('HQ RD ESP Corps',107,0),
+  ('HQ RD FRA Corps',107,0),
+  ('HQ RD GRC Corps',107,0),
+  ('NAEW&C FC',107,0),
+  ('E-3A Component',107,0),
+  ('STRIKFORNATO',107,0),
+  ('HQ SACT',107,0),
+  ('Joint Warfare Centre',107,0),
+  ('NATO Joint Force Training Centre',107,0),
+  ('NATO Maritime Interdiction Operational Training Center',107,0),
+  ('NATO School Oberammergau',107,0),
+  ('Joint Analysis and Lessons learned Centre',107,0),
+  ('NATO Support Agency',107,0),
+  ('NATO Standardisation Office',107,0),
+  ('NATO Communications and Information Agency',107,0);
+
 	SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);
 	INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (2, N'Mrs', 1, 0);
