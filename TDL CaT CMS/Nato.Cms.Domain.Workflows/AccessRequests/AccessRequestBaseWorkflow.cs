@@ -282,7 +282,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <typeparam name="TEntityType">The type of participating entity to get the name of.</typeparam>
         /// <param name="participatingEntityId">Database ID of the support staff group.</param>
         /// <returns>Name of the support staff from the DB.</returns>
-        private string GetParticipatingEntityName<TEntityType>(int participatingEntityId) where TEntityType : ParticipatingEntity
+        private string GetParticipatingEntityName<TEntityType>(int participatingEntityId) where TEntityType : DocumentOwner
         {
             var supportStaffGroup = ParticipatingEntityRepository.Get<TEntityType>(participatingEntityId);
             return supportStaffGroup.Name;
@@ -308,9 +308,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets the associated body from the work flows request.
         /// </summary>
         /// <returns>Associated body if user needed to select one, null otherwise.</returns>
-        private ParticipatingEntity GetAssociatedBody(IAccessRequest request)
+        private DocumentOwner GetAssociatedBody(IAccessRequest request)
         {
-            var associatedBody = default(ParticipatingEntity);
+            var associatedBody = default(DocumentOwner);
 
             if (request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
             {

@@ -382,7 +382,6 @@
     <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.Designer.cs">
       <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
     </Compile>
-    </Compile>
     <Compile Include="Migrations\201502041449095_PartcipatingEntityToDocumentOwnerRename.cs" />
     <Compile Include="Migrations\201502041449095_PartcipatingEntityToDocumentOwnerRename.Designer.cs">
       <DependentUpon>201502041449095_PartcipatingEntityToDocumentOwnerRename.cs</DependentUpon>
@@ -888,7 +887,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.resx">
       <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
-    </EmbeddedResource>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502041449095_PartcipatingEntityToDocumentOwnerRename.resx">
       <DependentUpon>201502041449095_PartcipatingEntityToDocumentOwnerRename.cs</DependentUpon>

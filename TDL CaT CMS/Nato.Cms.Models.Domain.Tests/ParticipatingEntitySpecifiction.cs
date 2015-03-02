@@ -9,13 +9,13 @@ namespace Nato.Cms.Models.Domain.Tests
     /// <summary>
     /// Contains the specification for particpating entity type used by the partcipating entity test class base.
     /// </summary>
-    public class ParticipatingEntitySpecifiction<TParticipatingEntity> where TParticipatingEntity:DocumentOwner
+    public class ParticipatingEntitySpecifiction<TDocumentOwner> where TDocumentOwner:DocumentOwner
     {
 
         /// <summary>
         /// A factory method that returns a newly constructed valid example of the partcipating entity
         /// </summary>
-        public Func<TParticipatingEntity> PartcipatingEntityExampleFactoryMethod { get; set; } 
+        public Func<TDocumentOwner> PartcipatingEntityExampleFactoryMethod { get; set; } 
         
         /// <summary>
         /// List of valid names for the participating entity type
