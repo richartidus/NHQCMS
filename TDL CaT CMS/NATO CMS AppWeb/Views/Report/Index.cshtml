@@ -154,7 +154,7 @@
 <!--======================================================================================-->
 <!--             Contains all the DOM elements to do with the Agenda Item.             -->
 <!------------------------------------------------------------------------------------------>
-<div id="reportAgendaItem" class="panel panel-default panel-warning">
+<div id="reportAgendaItem" class="panel panel-default panel-warning" hidden>
     <div class="panel-heading">
         <h3 class="panel-title">Agenda Item</h3>
     </div>
@@ -450,7 +450,7 @@
         // [Populate the Section Header drop down]
         // Gets a JSON list of all the current Section Headers for the Report.
         // Checks for no Section Headers.
-        function UpdateSectionHeaderDropDown() {
+        function UpdateSectionHeaderDropDown(currentlySelectedId) {
             console.info("Update Section Header Drop Down Started");
             reportViewModel = {
                 Id: '@Model.Id',
@@ -476,6 +476,11 @@
                             var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position);
                             $("#dropDownHeader").append(option);
                         });
+                        console.log(currentlySelectedId);
+                        if (currentlySelectedId != null) {
+                            $("#dropDownHeader").val(currentlySelectedId);
+                        }
+
                     } else {
                         console.warn("No Section Headers Found!");
                         var message = "No Section Headers Found!";
@@ -504,6 +509,7 @@
             var sectionHeaderMessage = templateMessage
                 .replace("{{report-section-header-message}}", message);
             $("#reportSectionHeaderTitle").append(sectionHeaderMessage);
+            $("#reportAgendaItem").attr("hidden", "hidden");
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
@@ -515,6 +521,7 @@
             $("#reportSectionHeaderDropDown").removeAttr("hidden");
             $("#reportSectionHeaderTitle").empty();
             $("#dropDownHeader").empty();
+            $("#reportAgendaItem").removeAttr("hidden");
         };
 
         // [Save Section Header]
@@ -527,7 +534,7 @@
                 success: function (response) {
                     if (response.Success === true) {
                         $("#addSectionHeaderCloseButton").click();
-                        UpdateSectionHeaderDropDown();
+                        
                     } else {
                         console.warn(response.ExceptionMessage);
                         ProcessExceptionMessage(response);
@@ -568,7 +575,8 @@
                 success: function (response) {
                     console.info("Ajax Report Section Header update success function entered");
                     if (response.Success == true) {
-                        UpdateSectionHeaderDropDown();
+                        console.log(data.Id);
+                        UpdateSectionHeaderDropDown(data.Id);
                         $("#editSectionHeaderCloseButton").click();
                     }
                     else {
