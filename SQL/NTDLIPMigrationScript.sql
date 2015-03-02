@@ -45,7 +45,7 @@ END
 INSERT INTO @TempNationMatching(newNationId,oldNationId)
 SELECT NewNation.Id,OldNation.NationID
 FROM [DLWGCMDB].DBO.Nation OldNation
-INNER JOIN [cms].dbo.ParticipatingEntity NewNation
+INNER JOIN [cms].dbo.DocumentOwner NewNation
 ON OldNation.[3Character] COLLATE DATABASE_DEFAULT = NewNation.Abbreviation COLLATE DATABASE_DEFAULT
 -----------------------------------------------------------------------------------------------------------------------------
 -- populate Role Matching table ---------------------------------------------------------------------------------------------
