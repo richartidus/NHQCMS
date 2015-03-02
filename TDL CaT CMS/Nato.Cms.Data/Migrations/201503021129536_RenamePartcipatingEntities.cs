@@ -3,7 +3,7 @@ namespace Nato.Cms.Data.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class PartcipatingEntityToDocumentOwnerRename : DbMigration
+    public partial class RenamePartcipatingEntities : DbMigration
     {
         public override void Up()
         {

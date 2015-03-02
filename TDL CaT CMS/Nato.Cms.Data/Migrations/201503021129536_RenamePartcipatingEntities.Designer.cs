@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class PartcipatingEntityToDocumentOwnerRename : IMigrationMetadata
+    public sealed partial class RenamePartcipatingEntities : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(PartcipatingEntityToDocumentOwnerRename));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(RenamePartcipatingEntities));
         
         string IMigrationMetadata.Id
         {
-            get { return "201502041449095_PartcipatingEntityToDocumentOwnerRename"; }
+            get { return "201503021129536_RenamePartcipatingEntities"; }
         }
         
         string IMigrationMetadata.Source
