@@ -57,6 +57,14 @@ namespace Nato.Cms.Models.Domain
         {
             m_seniorNatoBody =seniorNatoBody;
         }
+
+        /// <summary>
+        /// Used by EF for SeniorBodyProperty 
+        /// </summary>
+        public int SeniorNatoBodyId { get; private set; }
+    
+
+
     }
 
     
