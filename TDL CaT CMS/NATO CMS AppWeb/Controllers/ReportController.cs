@@ -179,5 +179,45 @@ namespace Nato.Cms.App.Web.Controllers
             };
             return sectionHeader;
         }
+
+        /// <summary>
+        /// Given a Section Header, return all the Agenda Items pertaining to that Section Header.
+        /// </summary>
+        /// <param name="viewModel">Id of the Section Header from the view.</param>
+        /// <returns>List of View Model Agenda Items.</returns>
+        [HttpPost]
+        public JsonResult GetAgendaItems(ReportSectionHeaderViewModel viewModel)
+        {
+            var agendaItems = default(IEnumerable<ReportAgendaItemViewModel>);
+
+            var sectionHeader = repository.ReportSectionHeaderRepository
+                .Get((reportSectionHeader) => reportSectionHeader.Id == viewModel.Id)
+                .FirstOrDefault();
+
+            if (sectionHeader != null)
+            {
+                var agendaItem = repository.ReportAgendaItemRepository
+                .Get((reportAgendaItem) => reportAgendaItem.ReportSectionHeaderId == sectionHeader.Id);
+                agendaItems = convertListOfAgendaItemsToViewModel(agendaItem);
+            }
+
+            return Json(agendaItems, JsonRequestBehavior.AllowGet);
+        }
+
+
+        private IEnumerable<ReportAgendaItemViewModel> convertListOfAgendaItemsToViewModel(IEnumerable<ReportAgendaItem> listOfAgendaItems)
+        {
+            var reportAgendaItemViewModel = new List<ReportAgendaItemViewModel>();
+            foreach (var agendaItem in listOfAgendaItems)
+            {
+                var viewModel = new ReportAgendaItemViewModel
+                {
+                    Name = agendaItem.Name,
+                    Position = agendaItem.Position,
+                };
+                reportAgendaItemViewModel.Add(viewModel);
+            }
+            return reportAgendaItemViewModel;
+        }
     }
 }

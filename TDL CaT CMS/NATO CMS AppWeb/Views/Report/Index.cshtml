@@ -16,7 +16,6 @@
 
 <!--The Ajax warning message-->
 <div id="message" class="alert alert-danger" role="alert" hidden>
-    <span class="glyphicon glyphicon glyphicon-warning-sign"></span>
     <!--Any Ajax messages will appear here.-->
 </div>
 
@@ -41,6 +40,9 @@
 <!--Template for the Agenda Item-->
 <script id="reportAgendaItemTemplate" type="application/html-template">
     <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
+</script>
+<script id="reportAgendaItemMessageTemplate" type="application/html-template">
+    <p class="text-warning">{{report-agenda-item-message}}</p>
 </script>
 <!--End Template for the Agenda Item-->
 
@@ -271,14 +273,14 @@
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
             console.warn("There was an error with the Ajax call! Is Ajax calling the correct URL and is the Server Accessible?");
-            $("#message").removeAttr("hidden");
+            $("#message").show();
             $("#message").append("Error requesting item " + settings.url);
         });
 
         // If Ajax fails (i.e. network failure) but somehow a second attempt works, remove any errors.
         $(document).ajaxSuccess(function () {
             $("#message").empty();
-            $("#message").attr("hidden");
+            $("#message").hide();
         });
 
         // [Generic Exception Message From Ajax]
@@ -445,6 +447,7 @@
             var id = $(this).val();
             $("#updateSectionHeader").data("report-section-header-id", id);
             UpdateEditSectionHeaderData();
+            UpdateAgendaItemDropDown();
         });
 
         // [Populate the Section Header drop down]
@@ -476,11 +479,10 @@
                             var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position);
                             $("#dropDownHeader").append(option);
                         });
-                        console.log(currentlySelectedId);
                         if (currentlySelectedId != null) {
                             $("#dropDownHeader").val(currentlySelectedId);
                         }
-
+                        UpdateAgendaItemDropDown();
                     } else {
                         console.warn("No Section Headers Found!");
                         var message = "No Section Headers Found!";
@@ -492,6 +494,55 @@
                     console.warn("Failed to get the list of Report Section Headers");
                     var message = "Failed to load Section Headers!";
                     SectionHeadersNonexistent(message);
+                }
+            });
+        };
+
+        // [Populate the Agenda Item drop down]
+        // Gets a JSON list of all the current Agenda Items for the currently selected Section Header.
+        // Checks for no Agenda Items.
+        function UpdateAgendaItemDropDown(currentlySelectedId) {
+            console.info("Update Section Header Drop Down Started");
+            console.warn($("#dropDownHeader :selected").val());
+            data = {
+                Id: $("#dropDownHeader :selected").val()
+            };
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetAgendaItems", "Report")',
+                data: data,
+                success: function (response) {
+                    ProcessExceptionMessage(response);
+                    $("#message").hide();
+                    console.info("Update Agenda Item Drop-Down Ajax function entered Success");
+                    console.warn(response);
+                    if (response[0] != null) {
+                        console.info("Agenda Item(s) Found");
+                        AgendaItemsExist();
+                        var firstRun = false;
+                        $.each(response, function (key, value) {
+                            if (firstRun === false) {
+                                var id = value.Id;
+                                $("#updateAgendaItem").data("agenda-item-id", id);
+                                firstRun = true;
+                            }
+                            var option = $('<option/>').val(value.Id).text(value.Name).data('agenda-item-order', value.Position);
+                            $("#dropDownAgenda").append(option);
+                        });
+                        if (currentlySelectedId != null) {
+                            $("#dropDownAgenda").val(currentlySelectedId);
+                        }
+                    } else {
+                        console.warn("No Agenda Items Found!");
+                        var message = "No Agenda Items Found!";
+                        AgendaItemsNonexistent(message);
+                    }
+                },
+                fail: function (response) {
+                    console.warn("Update Agenda Item Drop-Down Ajax function entered Fail");
+                    console.warn("Failed to get the list of Agenda Items");
+                    var message = "Failed to load Agenda Items!";
+                    AgendaItemsNonexistent(message);
                 }
             });
         };
@@ -521,6 +572,35 @@
             $("#reportSectionHeaderDropDown").removeAttr("hidden");
             $("#reportSectionHeaderTitle").empty();
             $("#dropDownHeader").empty();
+            $("#reportAgendaItem").removeAttr("hidden");
+            
+        };
+
+        // [Called by UpdateSectionHeaderDropDown()]
+        // if Section Headers exist, then run this method to format the Section Header Section view.
+        function AgendaItemsNonexistent(message) {
+            $("#reportAgendaItemTitle").empty();
+            $("#dropDownAgenda").empty();
+            $("#reportAgendaItem").removeClass("panel-success");
+            $("#reportAgendaItem").addClass("panel-warning");
+            $("#reportAgendaItemEditButton").attr("disabled", "disabled");
+            $("#reportAgendaItemDropDown").attr("hidden");
+            var templateMessage = $("#reportAgendaItemMessageTemplate").clone().html();
+            var sectionHeaderMessage = templateMessage
+                .replace("{{report-agenda-item-message}}", message);
+            $("#reportAgendaItemTitle").append(sectionHeaderMessage);
+            $("#reportAgendaItem").attr("hidden", "hidden");
+        };
+
+        // [Called by UpdateSectionHeaderDropDown()]
+        // if Section Headers DO NOT exist, then run this method to format the Section Header Section view.
+        function AgendaItemsExist() {
+            $("#reportAgendaItem").removeClass("panel-warning");
+            $("#reportAgendaItem").addClass("panel-success");
+            $("#reportAgendaItemEditButton").removeAttr("disabled");
+            $("#reportAgendaItemDropDown").removeAttr("hidden");
+            $("#reportAgendaItemTitle").empty();
+            $("#dropDownAgenda").empty();
             $("#reportAgendaItem").removeAttr("hidden");
         };
 
@@ -555,9 +635,7 @@
                 Position: $("#modifySectionHeaderPosition").val(),
                 Name: $("#modifySectionHeaderTitle").val()
             };
-            console.log(data);
             if ($("#reportSectionHeaderEditForm").valid()) {
-                console.log(data);
                 UpdateSectionHeader(data);
             } else {
                 console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
@@ -575,7 +653,6 @@
                 success: function (response) {
                     console.info("Ajax Report Section Header update success function entered");
                     if (response.Success == true) {
-                        console.log(data.Id);
                         UpdateSectionHeaderDropDown(data.Id);
                         $("#editSectionHeaderCloseButton").click();
                     }
