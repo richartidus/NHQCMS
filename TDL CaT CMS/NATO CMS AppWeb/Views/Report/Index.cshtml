@@ -56,6 +56,9 @@
 </script>
 <!--End Template for the Actions-->
 
+<!--Repose Exception Messages end up here.-->
+<div id="reportSectionHeaderException" class="alert alert-warning" role="alert"></div>
+
 <!--======================================================================================-->
 <!--             Contains all the DOM elements to do with the Section Header.             -->
 <!------------------------------------------------------------------------------------------>
@@ -64,6 +67,7 @@
         <h3 class="panel-title">Section Header</h3>
     </div>
     <div class="panel-body">
+
         <div id="reportSectionHeaderTitle">
             <!--{Populated by the reportSectionHeaderTemplate}-->
         </div>
@@ -169,6 +173,9 @@
          * ----------------------------------------------------------------------------------
          */
 
+        // Hide the exception.
+        $("#reportSectionHeaderException").hide();
+
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
             console.warn("There was an error with the Ajax call! Is Ajax calling the correct URL and is the Server Accessible?");
@@ -181,6 +188,21 @@
             $("#message").empty();
             $("#message").attr("hidden");
         });
+
+        // [Generic Exception Message From Ajax]
+        // The Response is passed, and the exception is extracted.
+        function ProcessExceptionMessage(response) {
+            console.warn("The Process Exception Message function was entered!");
+            $("#reportSectionHeaderException").empty();
+            if (response.ExceptionMessage == null) {
+                $("#reportSectionHeaderException").hide();
+            } else {
+                console.warn(response.ExceptionMessage);
+                $("#reportSectionHeaderException").show();
+                $("#reportSectionHeaderException").append(response.ExceptionMessage);
+            };
+
+        };
 
         /* ==================================================================================
          * JavaScript methods for the Section Header.
@@ -346,6 +368,7 @@
                 url: '@Url.Action("GetReportSectionHeaders", "Report")',
                 data: reportViewModel,
                 success: function (response) {
+                    ProcessExceptionMessage(response);
                     $("#message").hide();
                     console.info("Update Section Header Drop-Down ajax function entered Success");
                     if (response[0] != null) {
@@ -415,6 +438,7 @@
                         UpdateSectionHeaderDropDown();
                     } else {
                         console.warn(response.ExceptionMessage);
+                        ProcessExceptionMessage(response);
                     };
                 },
                 fail: function () {
@@ -451,8 +475,13 @@
                 data: data,
                 success: function (response) {
                     console.info("Ajax Report Section Header update success function entered");
-                    UpdateSectionHeaderDropDown();
-                    $("#editSectionHeaderCloseButton").click();
+                    if (response.Success == true) {
+                        UpdateSectionHeaderDropDown();
+                        $("#editSectionHeaderCloseButton").click();
+                    }
+                    else {
+                        ProcessExceptionMessage(response);
+                    }
                 },
                 fail: function () {
                     console.warn("Ajax Report Section Header update fail function entered");

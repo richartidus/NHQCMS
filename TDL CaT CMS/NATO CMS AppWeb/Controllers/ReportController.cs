@@ -68,6 +68,12 @@ namespace Nato.Cms.App.Web.Controllers
             return SaveSectionHeader(reportSectionHeaderViewModel);
         }
 
+        /// <summary>
+        /// Method responsible for actually saving the section header. Performs validation on the view model
+        /// to ensure that the data is valid.
+        /// </summary>
+        /// <param name="reportSectionHeaderViewModel">The data from the view model.</param>
+        /// <returns>JSON result returns whether the process was successful or not.</returns>
         private JsonResult SaveSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             var returnable = new SaveResultViewModel();
