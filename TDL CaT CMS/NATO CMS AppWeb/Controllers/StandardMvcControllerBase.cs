@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web;
+using System.Web.ModelBinding;
 using System.Web.Mvc;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -10,7 +11,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Base class containing common functinality for stanard controllers in the CMS
+    /// Base class containing common functionality for standard controllers in the CMS
     /// </summary>
     /// <typeparam name="TPrimaryRepository">The primary repository type the controller uses</typeparam>
     /// <typeparam name="TViewModel">View model type the controller uses</typeparam>
