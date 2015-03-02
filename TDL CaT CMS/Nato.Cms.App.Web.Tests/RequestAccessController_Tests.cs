@@ -1,0 +1,157 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Models.Domain;
+using System;
+using System.Web.Mvc;
+using System.Web.UI;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UrlService;
+
+namespace Nato.Cms.App.Web.Tests
+{
+    /// <summary>
+    /// Tests for the Request Access controller.
+    /// </summary>
+    [TestClass]
+    public class RequestAccessController_Tests
+    {
+        /// <summary>
+        /// Makes sure that the Index Get action returns the request access form.
+        /// </summary>
+        [TestMethod]
+        public void RequestAccessGetIndex_Test()
+        {
+            var controller = GetController();
+
+            var result = controller.Index() as ViewResult;
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual("Index", result.ViewName);
+            Assert.IsInstanceOfType(result.Model, typeof(AccessRequestViewModel));
+        }
+
+        /// <summary>
+        /// Ensures that any DB changes are rolled back and that an exception is thrown should something go wrong.
+        /// </summary>
+        [TestMethod]
+        public void ExceptionRollsBackAndThrows_Test()
+        {
+            var mockFacade = default(Mock<RepositoryFacade>);
+            var controller = GetController(out mockFacade);
+
+            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
+            var mockTransaction = new Mock<ITransaction>();
+            mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
+            mockUserRepo.Setup(userRepo => userRepo.Save(It.IsAny<User>())).Throws(new Exception());
+            mockFacade.Object.UserRepository = mockUserRepo.Object;
+
+            try
+            {
+                controller.Index(GetValidModel());
+                Assert.Fail("An exception was not thrown.");
+            }
+            catch
+            {
+                mockTransaction.Verify(transaction => transaction.Rollback());
+                mockTransaction.Verify(transaction => transaction.Commit(), Times.Never);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the controller returns the request access form with errors if the ModelState contains a failed validation.
+        /// </summary>
+        [TestMethod]
+        public void InvalidRequestAccessViewModel_Test()
+        {
+            var controller = GetController();
+            controller.ModelState.AddModelError("TestError", "Test Error");
+            var model = new AccessRequestViewModel();
+
+            var result = controller.Index(model) as ViewResult;
+
+            Assert.IsFalse(controller.ModelState.IsValid);
+            Assert.IsNotNull(result);
+            Assert.AreEqual("Index", result.ViewName);
+            Assert.IsInstanceOfType(result.Model, typeof(AccessRequestViewModel));
+        }
+
+        /// <summary>
+        /// Gets a mocked user repository with a mocked transaction in it.
+        /// </summary>
+        /// <returns></returns>
+        private Mock<IUserRepository> GetMockUserRepoWithMockTransaction()
+        {
+            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
+
+            var mockTransaction = new Mock<ITransaction>();
+            mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
+
+            return mockUserRepo;
+        }
+
+        /// <summary>
+        /// Gets a valid AccessRequestViewModel for use in tests.
+        /// </summary>
+        /// <returns>AccessRequestViewModel with valid data.</returns>
+        private AccessRequestViewModel GetValidModel()
+        {
+            var model = new AccessRequestViewModel
+            {
+                Status = User.Statuses.Industry,
+                TitleId = 1,
+                LastName = "Newman",
+                FirstName = "Ben",
+                NationId = 1,
+                Organisation = "borwell Ltd.",
+                GroupId = 1,
+                UserType = Account.Roles.User,
+                Position = "Software Engineer",
+                Email = "Ben.Newman@borwell.com",
+                Phone = "441684377980",
+                AddressLine1 = "Unit 32",
+                AddressLine2 = "Malvern Hills Science Park",
+                AddressLine3 = "Geraldine Road",
+                City = "Malvern",
+                ZipCode = "WR14 3SZ",
+                CountryId = 1
+            };
+
+            return model;
+        }
+
+        /// <summary>
+        /// Gets a request access controller with mocked services to use during testing.
+        /// </summary>
+        /// <param name="mockFacade">RepositoryFacade used to construct controller. Can be used later to configure moq (setup, callback etc.).</param>
+        /// <returns>RequestAccessController with mocked facades and services.</returns>
+        private RequestAccessController GetController(out Mock<RepositoryFacade> mockFacade)
+        {
+            mockFacade = RepositoryFacadeMocker.MockFacade();
+            mockFacade.Object.UserRepository = GetMockUserRepoWithMockTransaction().Object;
+            var mockUrlService = new Mock<IUrlService>();
+            var mockMailHandler = new Mock<IMailHandler>();
+
+            var controller = new RequestAccessController(mockFacade.Object, mockUrlService.Object, mockMailHandler.Object);
+
+            return controller;
+        }
+
+        /// <summary>
+        /// Gets a request access controller with mocked services to use during testing.
+        /// </summary>
+        /// <returns>RequestAccessController constructed with basic mocked facades and services.</returns>
+        private RequestAccessController GetController()
+        {
+            var mockFacade = default(Mock<RepositoryFacade>);
+            return GetController(out mockFacade);
+        }
+    }
+}

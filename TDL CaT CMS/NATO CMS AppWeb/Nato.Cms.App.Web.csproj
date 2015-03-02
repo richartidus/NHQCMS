@@ -165,6 +165,7 @@
     <Compile Include="Controllers\VotingController.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Controllers\NatoBodyController.cs" />
+    <Compile Include="Helpers\ModelStateExtensions.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
@@ -176,16 +177,30 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\AgendaActionViewModel.cs" />
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
+    <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
+    <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
+    <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
     <Compile Include="Models\SupportStaffViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\AgendaReferencesRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\CategoryRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\DataLinkRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\PlatformRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\PlatformRoleRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\DataLinkImplementationPriorityRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\NTDLIP\ServiceRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
@@ -206,8 +221,12 @@
     <Compile Include="Models\JoinGroupListViewModel.cs" />
     <Compile Include="Models\RequestAccountViewModel.cs" />
     <Compile Include="Models\ParticipantsViewModel.cs" />
-    <Compile Include="Models\RequestAccessViewModel.cs" />
+    <Compile Include="Models\AccessRequestViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
+    <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
+    <Compile Include="NTDLIP\Models\MainViewModel.cs" />
+    <Compile Include="NTDLIP\Models\PlatformDisplayTableViewModel.cs" />
+    <Compile Include="NTDLIP\Models\SearchBarViewModel.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
     <Compile Include="Users\AspNet\IUserProfile.cs" />
@@ -229,12 +248,10 @@
     <Compile Include="Controllers\ReleasabilityController.cs" />
     <Compile Include="Controllers\StandardMvcControllerBase.cs" />
     <Compile Include="Controllers\UserController.cs" />
-    <Compile Include="Helpers\EmailHelper.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Users\AspNet\MembershipUserHelper.cs" />
-    <Compile Include="Helpers\NotificationHelper.cs" />
     <Compile Include="Users\SystemUser.cs" />
     <Compile Include="Models\CommentSheetViewModel.cs" />
     <Compile Include="Models\LogInViewModel.cs" />
@@ -260,7 +277,6 @@
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
-    <Compile Include="Models\UserDetailsViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
     <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
@@ -283,15 +299,14 @@
     <Compile Include="Ninject\UserRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\IProfileService.cs" />
-    <Compile Include="Services\IMembershipService.cs" />
     <Compile Include="Services\ProfileService.cs" />
-    <Compile Include="Services\MembershipService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap-theme.css" />
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\BootstrapExtensions.css" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.autoFill.css" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.autoFill.min.css" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.bootstrap.css" />
@@ -403,6 +418,11 @@
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="NTDLIP\Views\Platform\Index.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_SearchBarPartial.cshtml" />
+    <Content Include="NTDLIP\Views\Web.config" />
+    <Content Include="NTDLIP\Views\_ViewStart.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -476,6 +496,7 @@
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
+    <Content Include="Scripts\Helpers\inputHelpers.js" />
     <Content Include="Scripts\html5shiv-printshiv.js" />
     <Content Include="Scripts\html5shiv-printshiv.min.js" />
     <Content Include="Scripts\html5shiv.js" />
@@ -590,7 +611,6 @@
     <Content Include="Views\Voting\NewVotingPeriod.cshtml" />
     <Content Include="Views\Community\Delete.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
-    <Content Include="Views\User\PendingReject.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
     <Content Include="Views\Voting\EditPeriod.cshtml" />
@@ -613,9 +633,14 @@
     <Content Include="Views\User\_DetailsDisplay.cshtml" />
     <Content Include="Views\NatoBody\Delete.cshtml" />
     <Content Include="Views\Agenda\_Actions.cshtml" />
+    <Content Include="Views\Agenda\_ActionsBlank.cshtml" />
+    <Content Include="Views\Agenda\_AddAction.cshtml" />
+    <Content Include="Views\Agenda\_EditAction.cshtml" />
     <Content Include="Views\SupportStaff\Index.cshtml" />
     <Content Include="Views\SupportStaff\New.cshtml" />
     <Content Include="Views\SupportStaff\Update.cshtml" />
+    <Content Include="Views\Agenda\_Reference.cshtml" />
+    <Content Include="Views\Agenda\_ActionItems.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
@@ -626,9 +651,17 @@
       <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
       <Name>Nato.Cms.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
+      <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
+      <Name>Nato.Cms.Domain.Services</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj">
+      <Project>{8e4f4ae6-f590-4b0a-8cf8-9594a04f2eba}</Project>
+      <Name>Nato.Cms.Domain.Workflows</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
       <Project>{fc8f83c4-443b-4665-acb8-935b1066e8aa}</Project>

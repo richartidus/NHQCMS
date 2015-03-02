@@ -2,7 +2,7 @@
 @model VotingResultsViewModel
            
 @{
-    ViewBag.Title = string.Format("Voting Results by Document for Group {0}", Model.GroupName);
+    ViewBag.Title = string.Format("{0} Voting Information", Model.GroupName);
 }
 
 <h2>@ViewBag.Title</h2>
@@ -10,7 +10,6 @@
 <div class="row-fluid">
     @Html.LabelFor(m => m.Periods)
     <select id="periods">
-        <option id="blank">Select Voting Date Span</option>
         @foreach (VotingPeriodViewModel period in Model.Periods)
         {
             <option id="@period.Id">@period.MeetingNumber (@period.StartDate.ToShortDateString() - @period.EndDate.ToShortDateString())</option>
@@ -28,21 +27,30 @@
 <script type="text/javascript">
     $(document).ready(function() {
         $('#periods').change(function() {
-            $('#waitingModalTrigger').click();
-            var postData = {
-                periodId: $('#periods option:selected').attr("id")
-            };
-
-            $.ajax({
-                url: '@Url.Action("VotingResultsCollector")',
-                type: 'POST',
-                datatype: 'json',
-                data: postData,
-                success: function(returnData) {
-                    $('#results').html(returnData);
-                    $('#waitingModalTrigger').click();
-                }
-            });
+            LoadVotingInformation();
         });
+
+        LoadVotingInformation();
+
     });
+
+
+    function LoadVotingInformation() {
+        $('#waitingModalTrigger').click();
+        var postData = {
+            periodId: $('#periods option:selected').attr("id")
+        };
+
+        $.ajax({
+            url: '@Url.Action("VotingResultsCollector")',
+            type: 'POST',
+            datatype: 'json',
+            data: postData,
+            success: function (returnData) {
+                $('#results').html(returnData);
+                $('#waitingModalTrigger').click();
+            }
+        });
+    }
+
 </script>

@@ -102,10 +102,13 @@
     <Compile Include="ConfigurationItemEditionController_Tests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
+    <Compile Include="DocumentGenerationControllerTests.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
     <Compile Include="Helpers\EnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
+    <Compile Include="NTDLIP\MainViewControllerTests.cs" />
+    <Compile Include="NTDLIP\Mocks\FacadeMocker.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="NationController_Tests.cs" />
     <Compile Include="CommunityController_Tests.cs" />
@@ -119,6 +122,7 @@
     <Compile Include="GroupController_Tests.cs" />
     <Compile Include="SupportStaffController_Tests.cs" />
     <Compile Include="NavigationController_Tests.cs" />
+    <Compile Include="RequestAccessController_Tests.cs" />
     <Compile Include="UserController_Tests.cs" />
     <Compile Include="VotingControllerTests.cs" />
     <Compile Include="NatoBodyController_Tests.cs" />
@@ -140,9 +144,17 @@
       <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
       <Name>Nato.Cms.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
+      <Project>{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}</Project>
+      <Name>Nato.Cms.Domain.Services</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj">
+      <Project>{8e4f4ae6-f590-4b0a-8cf8-9594a04f2eba}</Project>
+      <Name>Nato.Cms.Domain.Workflows</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
       <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>

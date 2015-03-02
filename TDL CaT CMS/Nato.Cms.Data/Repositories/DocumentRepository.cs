@@ -21,5 +21,25 @@ namespace Nato.Cms.Data.Repositories
             Document doc = base.Get(id);
             return (TDocument) doc;
         }
+
+        /// <summary>
+        /// moar documentation purlease!
+        /// </summary>
+        /// <param name="group"></param>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(int groupId, int typeId)
+        {
+            var publishedGroupDocuments = this.Get(
+                document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
+                && document.DocTypeId == typeId
+                && document.Revisions.Count() > 0
+                );
+            publishedGroupDocuments = publishedGroupDocuments
+                .Where(document => document.GetPublishedRevisions().Count() > 0
+               );
+
+            return publishedGroupDocuments;
+        }
     }
 }

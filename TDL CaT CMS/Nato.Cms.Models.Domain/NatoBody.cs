@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Regular expression to validate name
         /// </summary>
-        public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
+        public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z0-9 ]+$";
 
         /// <summary>
         /// Constructor

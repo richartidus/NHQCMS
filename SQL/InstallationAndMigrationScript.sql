@@ -447,17 +447,20 @@ SELECT NewNation.Id,OldNation.NationID
 FROM [DLWGCMDB].DBO.Nation OldNation
 INNER JOIN [cms].dbo.DocumentOwner NewNation
 ON OldNation.[3Character] COLLATE DATABASE_DEFAULT = NewNation.Abbreviation COLLATE DATABASE_DEFAULT
+
+INSERT INTO @TempNationMatching(newNationId,oldNationId)
+VALUES (107,23),(108,22)
 --------------------------------------------------------------------------------------------------------------------------
 
 ----- populate the file status matcher------------------------------------------------------------------------------------
-INSERT INTO @FileStatusMatcher
+INSERT INTO @FileStatusMatcher (OldStatusId,NewStatusId,name)
 VALUES (1,1,'Draft'),(4,2,'Accepted'),(6,3,'Withdrawn'),(3,4,'ClarificationRequested'),(2,5,'Submitted'),(5,2,'Accepted')
 --------------------------------------------------------------------------------------------------------------------------
 
 ----- populate the releasability matcher ---------------------------------------------------------------------------------
-INSERT INTO @ReleasabilityMatcher
+INSERT INTO @ReleasabilityMatcher (OldReleasabilityId,NewReleasabilityId,name)
 VALUES (13,4,'Australia'),(7,4,'Australia'),(9,4,'Australia'),(10,1,'EAPC AND Australia'),(12,3,'PfP'),(11,2,'EAPC'),(1,5,'DEFAULT'),
-(3,5,'DEFAULT'),(5,5,'DEFAULT'),(6,5,'DEFAULT'),(8,5,'DEFAULT'),(-1,5,'DEFAULT')
+(3,5,'DEFAULT'),(5,5,'DEFAULT'),(6,5,'DEFAULT'),(8,5,'DEFAULT'),(-1,5,'DEFAULT'),(null,5,'DEFAULT')
 --------------------------------------------------------------------------------------------------------------------------
 
 --- populate the classification matcher ----------------------------------------------------------------------------------
@@ -569,7 +572,12 @@ BEGIN
 	INSERT INTO @tempChangeProposalDocument (configItemId,number,originator,doctypeId,docId)
 	SELECT cp.ConfigurationItemID,cp.DLCPNumber,cp.SponsoringNation,2,cp.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] cp
+	join @ClassificationMatcher cm
+	on cp.SecurityClassification=cm.OldClassificationId
 	WHERE CP.ConfigurationItemID != -1
+	and cp.Active=1
+	AND cp.SponsoringNation NOT IN (22,23)
+	AND CP.DLCPID NOT IN (69069,69079,69081,69082,69086,69093,69106,69144,69164,69165,69166,69190,69217,69245,69246,69261,69369)
 
 	SET IDENTITY_INSERT [cms].[dbo].[Document] ON
 	INSERT INTO [cms].[dbo].[Document] (Id,DocTypeId,OriginatorId,Archived)
@@ -594,7 +602,8 @@ END
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[FileRevision])
 BEGIN
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -602,12 +611,14 @@ BEGIN
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=0
+	WHERE DR.RevisionNumber=0
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -615,22 +626,12 @@ BEGIN
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=0
+	WHERE DR.RevisionNumber=0
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=0
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -650,11 +651,26 @@ BEGIN
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=0
-	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=0
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -664,7 +680,8 @@ BEGIN
 	DELETE FROM @tempRevision
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -672,12 +689,14 @@ BEGIN
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=1
+	WHERE DR.RevisionNumber=1
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -685,22 +704,12 @@ BEGIN
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=1
+	WHERE DR.RevisionNumber=1
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=1
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -720,11 +729,26 @@ BEGIN
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=1
-	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=1
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -733,7 +757,8 @@ BEGIN
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -741,12 +766,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=2
+	WHERE DR.RevisionNumber=2
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -754,22 +781,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=2
+	WHERE DR.RevisionNumber=2
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=2
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -789,11 +806,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=2
-	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=2
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -823,7 +855,8 @@ DELETE FROM @tempRevision
 	OR d.ElectronicDocument LIKE '%R15%')
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -831,13 +864,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=3
-	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	WHERE DR.RevisionNumber=3
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -845,31 +879,18 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=3
-	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	WHERE DR.RevisionNumber=3
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=3
-	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
-
 
 	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -883,10 +904,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=3
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=3
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
@@ -895,8 +932,9 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -904,12 +942,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=4
+	WHERE DR.RevisionNumber=4
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -917,22 +957,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=4
+	WHERE DR.RevisionNumber=4
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=4
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -952,10 +982,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=4
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=4
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -963,8 +1009,9 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -972,12 +1019,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=5
+	WHERE DR.RevisionNumber=5
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -985,22 +1034,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=5
+	WHERE DR.RevisionNumber=5
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=5
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1020,10 +1059,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=5
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=5
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1031,8 +1086,9 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1040,12 +1096,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=6
+	WHERE DR.RevisionNumber=6
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1053,22 +1111,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=6
+	WHERE DR.RevisionNumber=6
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=6
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1088,10 +1136,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=6
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=6
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1099,8 +1163,9 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1108,12 +1173,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=7
+	WHERE DR.RevisionNumber=7
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1121,22 +1188,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=7
+	WHERE DR.RevisionNumber=7
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=7
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1156,10 +1213,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=7
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=7
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1167,8 +1240,9 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1176,12 +1250,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=8
+	WHERE DR.RevisionNumber=8
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1189,22 +1265,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=8
+	WHERE DR.RevisionNumber=8
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=8
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1224,10 +1290,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=8
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=8
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1235,8 +1317,9 @@ DELETE FROM @tempRevision
 --------------------------------------------------------------------------------------------------------------------------
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+		INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1244,12 +1327,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=9
+	WHERE DR.RevisionNumber=9
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1257,22 +1342,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=9
+	WHERE DR.RevisionNumber=9
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=9
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1292,10 +1367,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=9
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=9
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1304,7 +1395,8 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1312,12 +1404,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=10
+	WHERE DR.RevisionNumber=10
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1325,22 +1419,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=10
+	WHERE DR.RevisionNumber=10
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=10
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1360,10 +1444,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=10
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=10
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1372,7 +1472,8 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1380,12 +1481,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=11
+	WHERE DR.RevisionNumber=11
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1393,22 +1496,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=11
+	WHERE DR.RevisionNumber=11
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=11
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1428,10 +1521,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=11
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=11
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1440,7 +1549,8 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1448,12 +1558,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=12
+	WHERE DR.RevisionNumber=12
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1461,22 +1573,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=12
+	WHERE DR.RevisionNumber=12
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=12
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1496,10 +1598,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=12
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=12
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1508,7 +1626,8 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1516,12 +1635,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=13
+	WHERE DR.RevisionNumber=13
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1529,22 +1650,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=13
+	WHERE DR.RevisionNumber=13
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=13
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1564,10 +1675,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=13
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=13
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1576,7 +1703,8 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1584,12 +1712,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=14
+	WHERE DR.RevisionNumber=14
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1597,22 +1727,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=14
+	WHERE DR.RevisionNumber=14
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=14
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1632,10 +1752,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=14
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=14
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1644,7 +1780,8 @@ DELETE FROM @tempRevision
 DELETE FROM @tempFile
 DELETE FROM @tempRevision
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1652,12 +1789,14 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NOT NULL
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=15
+	WHERE DR.RevisionNumber=15
+	AND DR.ElectronicDocument NOT LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
+	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
+	D.DLCPID
 	FROM [DLWGCMDB].[dbo].[DLCP] d
 	JOIN [cms].[dbo].[Document] doc
 	ON d.DLCPID=doc.Id
@@ -1665,22 +1804,12 @@ DELETE FROM @tempRevision
 	ON d.DLCPID = dr.DLCPID
 	JOIN @FileStatusMatcher fm
 	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE dr.AcceptedDate IS NULL
-	AND dr.SubmissionMeetingID NOT IN (SELECT * FROM @badMeetings)
-	AND DR.ElectronicDocument NOT LIKE '%.pdf'
-	AND dr.RevisionNumber=15
+	WHERE DR.RevisionNumber=15
+	AND DR.ElectronicDocument LIKE '%.PDF'
+	AND DR.Active=1
+	ORDER BY D.DLCPID
 
-	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
-	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),2,fm.NewStatusId,dr.SubmissionDate,@DefaultDate,D.DLCPID
-	FROM [DLWGCMDB].[dbo].[DLCP] d
-	JOIN [cms].[dbo].[Document] doc
-	ON d.DLCPID=doc.Id
-	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
-	ON d.DLCPID = dr.DLCPID
-	JOIN @FileStatusMatcher fm
-	ON dr.SubmissionStatusID=fm.OldStatusId
-	WHERE DR.ElectronicDocument LIKE '%.pdf'
-	AND dr.RevisionNumber=15
+	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
 	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
@@ -1700,10 +1829,26 @@ DELETE FROM @tempRevision
 	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
 	ON d.DLCPID = dr.DLCPID
 	JOIN @ClassificationMatcher cm
-	ON D.SecurityClassification = cm.OldClassificationId
+	ON d.SecurityClassification=cm.OldClassificationId
 	JOIN @ReleasabilityMatcher rm
 	ON dr.DistributionCaveatID = rm.OldReleasabilityId
 	where dr.RevisionNumber=15
+	and dr.Active=1
+
+	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
+	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
+	FROM [cms].[dbo].[FileBase] fb
+	JOIN @tempFile tf
+	ON fb.Name = tf.name
+	JOIN [DLWGCMDB].[dbo].[DLCP] d
+	ON tf.docId = d.DLCPID
+	JOIN [DLWGCMDB].[dbo].[DLCPRevision] dr
+	ON d.DLCPID = dr.DLCPID
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassification=cm.OldClassificationId
+	where dr.RevisionNumber=15
+	and dr.Active=1
+	and dr.DistributionCaveatID is null
 
 	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
@@ -1735,34 +1880,62 @@ BEGIN
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
 	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
 	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
+	JOIN [cms].[dbo].ChangeProposal d
+	ON c.DLCPID = d.Id
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
+	JOIN @ClassificationMatcher cm
+	ON c.SecurityClassification=cm.OldClassificationId
+	join @ReleasabilityMatcher rm
+	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+	AND c.Active=1
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
-	SELECT c.DLCPCommentSheetID, REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),1,fm.NewStatusId,c.DateCreated,c.AcceptedDate
+	SELECT c.DLCPCommentSheetID, RTRIM(REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999))),1,fm.NewStatusId,c.DateCreated,c.AcceptedDate
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	JOIN [cms].[dbo].ChangeProposal d
+	ON c.DLCPID = d.Id
 	join @FileStatusMatcher fm
 	on c.SubmissionStatusID=fm.OldStatusId
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
+	JOIN @ClassificationMatcher cm
+	ON c.SecurityClassification=cm.OldClassificationId
+	join @ReleasabilityMatcher rm
+	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
+	AND c.Active=1
 
 	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
 	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
 	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
+	JOIN [cms].[dbo].ChangeProposal d
+	ON c.DLCPID = d.Id
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
+	JOIN @ClassificationMatcher cm
+	ON c.SecurityClassification=cm.OldClassificationId
+	join @ReleasabilityMatcher rm
+	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
+	AND c.Active=1
 
 	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
-	SELECT c.DLCPCommentSheetID,REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999)),2,fm.NewStatusId,c.DateCreated,c.AcceptedDate
+	SELECT c.DLCPCommentSheetID,RTRIM(REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999))),2,fm.NewStatusId,c.DateCreated,c.AcceptedDate
 	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	JOIN [cms].[dbo].ChangeProposal d
+	ON c.DLCPID = d.Id
 	join @FileStatusMatcher fm
 	on c.SubmissionStatusID=fm.OldStatusId
 	JOIN @TempNationMatching nm
 	ON c.OriginatingNationID = nm.oldNationId
+	JOIN @ClassificationMatcher cm
+	ON c.SecurityClassification=cm.OldClassificationId
+	join @ReleasabilityMatcher rm
+	on c.DistributionCaveat=rm.OldReleasabilityId
 	WHERE C.ElectronicDocument  LIKE '%.pdf'
+	AND c.Active=1
 
 	update @tempFile set subDate=@DefaultDate where subDate is null
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
@@ -1789,7 +1962,7 @@ BEGIN
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
 	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,rm.NewReleasabilityId,0,''
-		from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	join @tempFile tf
 	on c.DLCPCommentSheetID=tf.docId
 	join [cms].[dbo].[FileBase] fb
@@ -1800,6 +1973,21 @@ BEGIN
 	and tf.fileTypeId=fb.CurrentFileTypeId)
 	join @ReleasabilityMatcher rm
 	on c.DistributionCaveat=rm.OldReleasabilityId
+	AND c.Active=1
+
+	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
+	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,5,0,''
+	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
+	join @tempFile tf
+	on c.DLCPCommentSheetID=tf.docId
+	join [cms].[dbo].[FileBase] fb
+	on (tf.name=fb.Name
+	and tf.approvedDate=fb.AcceptedDate
+	and tf.subDate=fb.UploadedDate
+	and tf.statusid=fb.[Status]
+	and tf.fileTypeId=fb.CurrentFileTypeId)
+	where c.DistributionCaveat is null
+	AND c.Active=1
 
 	ALTER TABLE [cms].[dbo].[FileRevision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 
@@ -1938,6 +2126,8 @@ BEGIN
 	ON d.SubmissionStatusID = fm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
@@ -1953,6 +2143,8 @@ BEGIN
 	ON d.SubmissionStatusID = fm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
@@ -1966,6 +2158,8 @@ BEGIN
 	ON d.SubmittingNation = nm.oldNationId
 	JOIN @FileStatusMatcher fm
 	ON d.SubmissionStatusID = fm.OldStatusId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
@@ -1979,6 +2173,8 @@ BEGIN
 	ON d.SubmittingNation = nm.oldNationId
 	JOIN @FileStatusMatcher fm
 	ON d.SubmissionStatusID = fm.OldStatusId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
@@ -1995,6 +2191,8 @@ BEGIN
 	ON d.SubmissionStatusID = fm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL
@@ -2010,6 +2208,8 @@ BEGIN
 	ON d.SubmissionStatusID = fm.OldStatusId
 	JOIN @ReleasabilityMatcher rm
 	ON d.ReleasabilityID = rm.OldReleasabilityId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND D.ReleasabilityID IS NOT NULL	
@@ -2023,6 +2223,8 @@ BEGIN
 	ON d.SubmittingNation = nm.oldNationId
 	JOIN @FileStatusMatcher fm
 	ON d.SubmissionStatusID = fm.OldStatusId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
@@ -2036,6 +2238,8 @@ BEGIN
 	ON d.SubmittingNation = nm.oldNationId
 	JOIN @FileStatusMatcher fm
 	ON d.SubmissionStatusID = fm.OldStatusId
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.DocumentType = 'Working Paper'
 	AND d.Active=1
 	AND d.ReleasabilityID IS NULL
@@ -2067,6 +2271,8 @@ BEGIN
 	AND	tf.fileTypeId=fb.CurrentFileTypeId
 	AND	tf.subDate=fb.UploadedDate
 	AND tf.statusid=fb.[Status]	)
+	JOIN @ClassificationMatcher cm
+	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.ReleasabilityID IS NULL
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")

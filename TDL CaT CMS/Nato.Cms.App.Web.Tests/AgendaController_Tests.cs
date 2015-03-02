@@ -2,15 +2,14 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data.Repositories;
+using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.Script.Serialization;
-using Nato.Cms.App.Web.Tests.Mocks;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -21,7 +20,6 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class AgendaController_Tests
     {
-        #region Displaying Data On The View
         /// <summary>
         /// Ensures that we are returning an Action Result.
         /// </summary>
@@ -155,9 +153,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
-        #endregion
 
-        #region Saving A Section Header
         /// <summary>
         /// Check that we are returned the Json "yep! everything is okay!" response (true)
         /// as we mock the storage procedure with valid data.
@@ -277,9 +273,7 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.AreEqual(expected, actual);
             }
         }
-        #endregion
 
-        #region Saving An Agenda Item
         /// <summary>
         /// Check that we are returned the Json "yep! everything is okay!" response (true)
         /// as we mock the storage procedure with valid data.
@@ -364,9 +358,7 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.IsInstanceOfType(result, typeof(JsonResult));
             }
         }
-        #endregion
 
-        #region Deleting A Section Header
         /// <summary>
         /// When we have a successful save from the database, ensure that the returned json illustrates this.
         /// </summary>
@@ -443,9 +435,7 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
-        #endregion
 
-        #region Deleting An Agenda Item
         /// <summary>
         /// When we have a successful save from the database, ensure that the returned json illustrates this.
         /// </summary>
@@ -522,6 +512,296 @@ namespace Nato.Cms.App.Web.Tests
                 Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
-        #endregion
+
+
+        [TestMethod]
+        public void Return_List_Of_Groups()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.GetListOfGroups();
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        [TestMethod]
+        public void Find_List_Of_Document_Types_Based_On_Group()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.GetListOfDocumentTypes();
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        [TestMethod]
+        public void Return_Documents()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var viewModel = new AgendaReferenceDocumentQueryViewModel { GroupId = 1, TypeId = 1 };
+
+            var result = controller.GetListOfDocuments(viewModel);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+        /// <summary>
+        /// Tests that the method returns the expected type.
+        /// This test should pass if the type returned is of type ActionResult.
+        /// </summary>
+        [TestMethod]
+        public void Display_Agenda_Action_Items_Returns_Expected_Type()
+        {
+            var mockContext = new Mock<IAgendaActionRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DisplayAgendaActionItems(9);
+
+            Assert.IsInstanceOfType(result, typeof(ActionResult));
+        }
+
+        /// <summary>
+        /// Tests that the method returns based on Agenda Item Id passed in.
+        /// Test should pass if the results returned are only linked to the Agenda Item Id that is passed in.
+        /// </summary>
+        [TestMethod]
+        public void Display_Agenda_Action_Items_Selects_Actions_From_Agenda_Items()
+        {
+            var mockContext = new Mock<IAgendaActionRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var expectedValue = 1;
+            var testData = new List<AgendaAction>
+            {
+                new AgendaAction{ Agenda_Item_Id = 1},
+                new AgendaAction{ Agenda_Item_Id = 2},
+            };
+            var expected = testData.Where(a => a.Agenda_Item_Id == expectedValue);
+            
+            var actual = controller.SelectActionsBasedOnAgendaItemRelationship(testData, expectedValue);
+        }
+        [TestMethod]
+        public void Get_List_Of_Document_Based_On_View_Model()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var viewModel = new AgendaReferenceDocumentQueryViewModel {GroupId = 2, TypeId = 3};
+            var controller = new AgendaController(mockFacade);
+            var result = controller.GetListOfDocuments(viewModel);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        /// <summary>
+        /// Return all the References for an Agenda item as References relate to the Agenda.
+        /// </summary>
+        [TestMethod]
+        public void Get_References_Based_On_Agenda_Item_Id()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var result = controller.GetExistingReferences(new AgendaReferenceViewModel());
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        /// <summary>
+        /// Stores a new Reference pertaining to an Agenda Item Id.
+        /// </summary>
+        [TestMethod]
+        public void Save_New_Reference_To_An_Agneda()
+        {
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            var newReference = new AgendaReferenceViewModel 
+            {
+                RevisionName = "Name of the document",
+                RevisionId = 1132,
+                Order = 2
+            };
+            try
+            {
+                controller.SaveAgendaReference(newReference);
+            }
+            catch (Exception ex)
+            {
+                Assert.Fail(ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Tests that the method returns the expected type.
+        /// The test should pass if the type is of JsonResult, and that the string 
+        /// returned matched that of the expected result.
+        /// </summary>
+        [TestMethod]
+        public void Save_Action_Resullt_Is_Expected_Type()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade  = RepositoryFacadeMocker.MockFacade().Object;
+            var controller  = new AgendaController(mockFacade);
+            var dummyData   = new AgendaActionViewModel
+            { 
+                Agenda_Item_Id = 3,
+                Description = "Test Desctiption",
+                Order = 102
+            };
+            var expectedJsonData = "{\"Success\":true,\"Exception\":null}";
+            var result = controller.SaveAction(dummyData);
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+            Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
+        }
+
+        /// <summary>
+        /// Tests that method catches Exception when bad input given.
+        /// The test should pass if bad data is given and the preceding exception is caught resulting
+        /// in the method returning a failed response within the json return.
+        /// </summary>
+        [TestMethod]
+        public void Save_Aciton_Result_Throws_Exception_On_Bad_Input()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaItemRepository>();
+            
+            var dummyBadData = new AgendaItem();
+            var dummyBadDataViewModel = new AgendaActionViewModel();
+
+            mockContext.Setup(context => context.Save(dummyBadData))
+                .Throws(new Exception());
+
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = default(JsonResult);
+
+            try
+            {
+                result = controller.SaveAction(dummyBadDataViewModel);
+                Assert.Fail();
+            }
+            catch(Exception)
+            {
+                // Nothing to do here, expected behavior observed.
+            }
+            finally
+            {
+                Assert.IsInstanceOfType(result, typeof(JsonResult));
+            }
+        }
+
+        /// <summary>
+        /// Tests that the method returns the expected type.
+        /// The test should pass if the type is of PartialViewResult, and that the string 
+        /// returned matched that of the expected result.
+        /// </summary>
+        [TestMethod]
+        public void Edit_Action_Returns_Correct_Type()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+            
+            var result = controller.EditAction(1);
+
+            Assert.AreEqual(result.GetType(), typeof(PartialViewResult));
+        }
+
+        /// <summary>
+        /// Tests that the method returns the expected type.
+        /// The test should pass if the type is of JsonResult, and that the string 
+        /// returned matched that of the expected result.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Action_Returns_Correct_Type()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaItemRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DeleteAction(1);
+
+            Assert.AreEqual(result.GetType(), typeof(JsonResult));
+        }
+
+        /// <summary>
+        /// Test that the Delete method is being called and that the Id for deletion is
+        /// being passed in to it.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Deletes_Reference_Based_On_Id()
+        {
+            int expected = 8;
+            var result = default(int);
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockContext.Setup(s => s.Delete(expected))
+                .Callback(() => result = expected);
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            controller.DeleteAgendaReference(8);
+
+            Assert.AreEqual(expected, result);
+        }
+
+        /// <summary>
+        /// Ensure that we return JSON to the view as a means to communicating the success of the action.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Returns_JSON()
+        {
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DeleteAgendaReference(8);
+
+            Assert.IsInstanceOfType(result, typeof(JsonResult));
+        }
+
+        /// <summary>
+        /// Check that returned JSON is as expected.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Returns_Correct_Data_On_Success()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DeleteAgendaReference(8);
+            var expectedJsonData = "{\"Success\":true,\"Exception\":null}";
+
+            Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
+        }
+
+        /// <summary>
+        /// Check that returned JSON is as expected.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Reference_Returns_Correct_Data_On_Fail()
+        {
+            var javaScriptSerializer = new JavaScriptSerializer();
+            var mockContext = new Mock<IAgendaReferenceRepository>();
+            mockContext.Setup(s => s.Delete(8))
+                .Throws(new Exception());
+            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
+            mockFacade.AgendaReferenceRepository = mockContext.Object;
+            var controller = new AgendaController(mockFacade);
+
+            var result = controller.DeleteAgendaReference(8);
+            var expectedJsonData = "{\"Success\":false,\"Exception\":\"The Reference could not be deleted\"}";
+
+            Assert.AreEqual(expectedJsonData, javaScriptSerializer.Serialize(result.Data));
+        }
     }
 }

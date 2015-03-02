@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain.Tests
     public class DocumentFileGenerator_Tests
     {
         [TestMethod]
-        [DeploymentItem(@"ProjectAssets\ChangeProposal_template.dotx", @"templates\")]
+        [DeploymentItem(@"ProjectAssets\ChangeProposal_template.dotx")]
         public void NewDocumentGenerated_Test()
         {
 
@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1){FileType = type};
             Document file = new Document(1,1,1){DocType = docType};
             
-            FileRevision fileRevision = new FileRevision(1,1,1,0,"test",1,"test",1,1){Doc = file,FileType = type};
+            FileRevision fileRevision = new FileRevision(1,1,1,0,"test",1,"test",1,1){Document = file,FileType = type};
             
                   
             Dictionary<string, string> metaTags = tagList.Where(t=>!t.Equals("Pages")).ToDictionary(tag => tag, tag => "test");
@@ -51,7 +51,7 @@ namespace Nato.Cms.Models.Domain.Tests
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1) { FileType = new FileType("WordDoc", ".docx", ".dotx") };
             Document file = new Document(1, 1, 1) { DocType = docType };
             FileType type = new FileType("doc",".docx","");
-            FileRevision fileRevision = new FileRevision(1, 1, 1, 0, "test", 1, "MockCPDocument", 1, 1) { Doc = file, FileType = type };
+            FileRevision fileRevision = new FileRevision(1, 1, 1, 0, "test", 1, "MockCPDocument", 1, 1) { Document = file, FileType = type };
 
             Assert.IsTrue(DocumentFileGenerator.ConvertToPdf(location, fileRevision));
         }

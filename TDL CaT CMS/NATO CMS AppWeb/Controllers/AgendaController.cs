@@ -44,17 +44,18 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = new AgendaViewModel
             {
-               Section_Header_Meeting_Number = meetingForGroup.Number,
-               Section_Header_Meeting_Id = meetingForGroup.Id
+                Section_Header_Meeting_Number = meetingForGroup.Number,
+                Section_Header_Meeting_Id = meetingForGroup.Id,
+                Group_Id = meetingForGroup.GroupId
             };
 
             return View(viewModel);
         }
 
         /// <summary>
-        /// We must order by the Section_Order. We populate the "add section header" dropdown list using this method.
+        /// We must order by the Section_Order. We populate the "add section header" drop down list using this method.
         /// </summary>
-        /// <returns>SectionHeaderItems in Json format.</returns>
+        /// <returns>SectionHeaderItems in JSON format.</returns>
         [HttpGet]
         public JsonResult GetSectionHeaders(int meetingId)
         {
@@ -64,12 +65,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var item in sectionHeaders)
             {
-                FormattedSectionHeaders.Add(new GetSectionHeadersViewModel 
-                { 
-                    Section_Header_Id   = item.Id,
+                FormattedSectionHeaders.Add(new GetSectionHeadersViewModel
+                {
+                    Section_Header_Id = item.Id,
                     Section_Header_Name = item.Name,
-                    Position            = item.Position,
-                    Use_In_Next_Meeting = item.Use_Next_Agenda
+                    Position = item.Position,
                 });
             }
 
@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="newSectionHeader">The new Section Header we want to save in the database.</param>
         /// <returns>
-        /// In a Json representation:
+        /// In a JSON representation:
         /// Success = true if the new Section Header was saved without incident in the database (else false).
         /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
         /// </returns>
@@ -103,7 +103,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
-                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
                     MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
@@ -113,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
                 success = false;
-                exception = ex.Message;       // Add the error message to the json result.
+                exception = ex.Message;       // Add the error message to the JSON result.
             }
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
@@ -132,7 +131,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
-                    Use_Next_Agenda = saveSectionHeader.Section_Header_Next_Agenda,
                     MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
@@ -142,7 +140,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
                 success = false;
-                exception = ex.Message;       // Add the error message to the json result.
+                exception = ex.Message;       // Add the error message to the JSON result.
             }
 
             return Json(new { Success = success, Exception = exception, Selected = saveSectionHeader.Section_Header_Id }, JsonRequestBehavior.AllowGet);
@@ -155,7 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id"></param>
         /// <returns></returns>
         [HttpPost]
-        public JsonResult GetAgendaItems(Int32 Id)
+        public JsonResult GetAgendaItems(int Id)
         {
             var agendaItems = _repositoryFacade.AgendaItemRepository.Get()
                 .Where(agendas => agendas.SectionHeaderId == Id);
@@ -168,7 +166,6 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = item.Id,
                     Name = item.Name,
                     Position = item.Position,
-                    Use_Next_Agenda = item.Use_Next_Agenda
                 });
             }
 
@@ -185,22 +182,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="agendaItem">The new Agenda Item that we want to save in the database.</param>
         /// <returns>
-        /// In a Json representation:
+        /// In a JSON representation:
         /// Success = true if the new Agenda Item was saved without incident in the database (else false).
-        /// Excepton = null if Success = true. Else, the exception message and validation message.
+        /// Exception = null if Success = true. Else, the exception message and validation message.
         /// </returns>
         [HttpPost]
         public JsonResult SaveAgendaItem(AgendaItemSaveViewModel newAgendaItem)
         {
-            var success   = default(Boolean);
+            var success = default(Boolean);
             var exception = default(String);
 
             var agendaItem = new AgendaItem
             {
                 SectionHeaderId = newAgendaItem.SectionHeaderId,
-                Name            = newAgendaItem.Name,
-                Position        = newAgendaItem.Position,
-                Use_Next_Agenda = newAgendaItem.Use_Next_Agenda
+                Name = newAgendaItem.Name,
+                Position = newAgendaItem.Position,
             };
 
             try
@@ -220,7 +216,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Allows for an existing Agenda Item to be updated.
         /// </summary>
         /// <param name="updatedAgendaItem">The values passed in from the view.</param>
-        /// <returns>A Json object representation with information on the success of the update operation.</returns>
+        /// <returns>A JSON object representation with information on the success of the update operation.</returns>
         [HttpPost]
         public JsonResult UpdateAgendaItems(AgendaItemSaveViewModel updatedAgendaItem)
         {
@@ -234,7 +230,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = updatedAgendaItem.Name,
                     Position = updatedAgendaItem.Position,
-                    Use_Next_Agenda = updatedAgendaItem.Use_Next_Agenda,
                     SectionHeaderId = updatedAgendaItem.SectionHeaderId
                 };
 
@@ -244,7 +239,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
                 success = false;
-                exception = ex.Message;       // Add the error message to the json result.
+                exception = ex.Message;       // Add the error message to the JSON result.
             }
 
             return Json(new { Success = success, Exception = exception, Selected = updatedAgendaItem.AgendaItemId }, JsonRequestBehavior.AllowGet);
@@ -257,9 +252,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// i.e still exists in the database but is ignored by the GET method.
         /// </summary>
         /// <param name="Id">The Id of the Section Header that you want to delete.</param>
-        /// <returns>A json result containing whether the action was successful or not.</returns>
+        /// <returns>A JSON result containing whether the action was successful or not.</returns>
         [HttpPost]
-        public JsonResult DeleteSectionHeader(Int32 Id)
+        public JsonResult DeleteSectionHeader(int Id)
         {
             var success = default(Boolean);
             var exception = default(String);
@@ -272,7 +267,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
             {
                 success = false;
-                exception = ex.Message;       // Add the error message to the json result.
+                exception = ex.Message;       // Add the error message to the JSON result.
             }
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
@@ -282,9 +277,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Calling this method with an Agenda Id will cause that Agenda to be deleted.
         /// </summary>
         /// <param name="Id">The Id of the Agenda that we want to delete.</param>
-        /// <returns>A json result containing whether the action was successful or not.</returns>
+        /// <returns>A JSON result containing whether the action was successful or not.</returns>
         [HttpPost]
-        public JsonResult DeleteAgendaItem(Int32 Id)
+        public JsonResult DeleteAgendaItem(int Id)
         {
             var success = default(Boolean);
             var exception = default(String);
@@ -301,5 +296,330 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
-	}
+
+        /// <summary>
+        /// Responsible for the Actions section.
+        /// </summary>
+        /// <param name="AgendaItemId">Used when looking up all Actions that belong to an Agenda.</param>
+        /// <returns>Partial view for either no preexisting data or a partial view containing the Actions.</returns>
+        [HttpPost]
+        public ActionResult DisplayAgendaActionItems(int? AgendaItemId)
+        {
+            var returnable = default(ActionResult);
+            var viewModel = new List<AgendaActionViewModel>();
+            if (AgendaItemId != null)
+            {
+                var allItems = _repositoryFacade.AgendaActionRepository.Get();
+                var query = SelectActionsBasedOnAgendaItemRelationship(allItems, (int)AgendaItemId);
+
+                foreach (var item in query)
+                {
+                    viewModel.Add(
+                    new AgendaActionViewModel
+                    {
+                        Agenda_Item_Id = (int)AgendaItemId,
+                        Description = item.Description,
+                        Id = item.Id,
+                        Order = item.Order
+                    });
+                }
+            }
+            if (viewModel.Count > 0)
+            {
+                viewModel = viewModel.OrderBy(m => m.Order).ToList();
+                returnable = PartialView("_Actions", viewModel);
+            }
+            else
+            {
+                returnable = PartialView("_ActionsBlank");
+            }
+
+            return returnable;
+        }
+
+        /// <summary>
+        /// Returns a list of Agenda Actions based on the Agenda Item Relationship.
+        /// Given <paramref name="AgendaItemId"/>, select from query items that match.
+        /// </summary>
+        /// <returns>Agenda Actions where the foreign key for the Agenda Item Id matches that of <param name="agendaItemId"></param></returns>
+        public IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(IEnumerable<AgendaAction> query, int agendaItemId)
+        {
+            return query.Where(a => a.Agenda_Item_Id == agendaItemId);
+        }
+
+        /// <summary>
+        /// Adds a new Action pertaining to an Agenda to the database.
+        /// </summary>
+        /// <param name="postData">All required parameters of the AgendaActionViewModel object.</param>
+        /// <returns>JSON which contains whether or not the update was successful (and any exception message).</returns>
+        [HttpPost]
+        public JsonResult SaveAction(AgendaActionViewModel postData)
+        {
+            var success = default(Boolean);
+            var exception = default(String);
+            var agendaAction = default(AgendaAction);
+
+            try
+            {
+                agendaAction = new AgendaAction(postData.Id)
+                {
+                    Agenda_Item_Id = postData.Agenda_Item_Id,
+                    Description = postData.Description,
+                    Order = postData.Order
+                };
+
+                _repositoryFacade.AgendaActionRepository.Save(agendaAction);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                success = false;
+                exception = ex.Message;
+            }
+
+            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Call to load up a view for editing an existing Action.
+        /// </summary>
+        /// <param name="id">The unique identifier of the object to be updated.</param>
+        /// <returns>Partial view with the model existing populated with the existing properties.</returns>
+        public PartialViewResult EditAction(int id)
+        {
+            var ActionToBeEdited = _repositoryFacade.AgendaActionRepository.Get().Where(a => a.Id == id);
+            var ViewModel = new List<AgendaActionViewModel>();
+            foreach (var item in ActionToBeEdited)
+            {
+                ViewModel.Add(new AgendaActionViewModel
+                {
+                    Agenda_Item_Id = item.Agenda_Item_Id,
+                    Description = item.Description,
+                    Id = item.Id,
+                    Order = item.Order
+                });
+            }
+            return PartialView("_EditAction", ViewModel);
+        }
+
+        /// <summary>
+        /// Used for deleting an Action from the Database.
+        /// </summary>
+        /// <param name="id">The Id of the Action that we want to delete.</param>
+        /// <returns>JSON object with two properties; Error is only populated when success = false.</returns>
+        [HttpPost]
+        public JsonResult DeleteAction(int id)
+        {
+            var success = default(bool);
+            var error = default(string);
+            try
+            {
+                _repositoryFacade.AgendaActionRepository.Delete(id);
+                success = true;
+            }
+            catch (Exception ex)
+            {
+                success = false;
+                error = ex.Message;
+            }
+            return Json(new { Success = success, Error = error }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Populates the References drop down in the Manage Agenda.
+        /// </summary>
+        /// <returns>JSON representation of Groups.</returns>
+        [HttpGet]
+        public JsonResult GetListOfGroups()
+        {
+            var groups = _repositoryFacade.GroupRepository.Get();
+            var groupViewModel = new List<GroupViewModel>();
+            foreach (var item in groups)
+            {
+                groupViewModel.Add(new GroupViewModel { Id = item.Id, Name = item.Name });
+            }
+            groupViewModel = groupViewModel.OrderBy(group => group.Name).ToList();
+
+            return Json(groupViewModel, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Populates the Type drop down in the manage agenda.
+        /// </summary>
+        /// <returns>JSON representation of Document Types.</returns>
+        [HttpGet]
+        public JsonResult GetListOfDocumentTypes()
+        {
+            var documentTypes = _repositoryFacade.DocTypeRepository.Get();
+            var documentTypeViewModel = new List<DocumentTypeViewModel>();
+            foreach (var item in documentTypes)
+            {
+                documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Title });
+            }
+            documentTypeViewModel = documentTypeViewModel.OrderByDescending(type => type.Title).ToList();
+
+            return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Populates the Documents drop down in the manage agenda.
+        /// </summary>
+        /// <returns>Based on Group and Type, a JSON representation of Documents.</returns>
+        [HttpGet]
+        public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
+        {
+            var publishedGroupDocuments = _repositoryFacade.DocumentRepository
+                .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
+            var matchingReferences = publishedGroupDocuments
+                .Select(document => new AgendaReferenceViewModel()
+                    {
+                        RevisionId = document.GetLatestRevision().Id,
+                        RevisionName = document.GetLatestRevision().Name
+                    });
+            matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
+            return Json(matchingReferences, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Use the <see cref="FileRevision"/> to get documents by groupId.
+        /// </summary>
+        /// <param name="groupId">Using FileRevision, access Meeting then groupId.</param>
+        /// <returns>List of Document Id's for a given group.</returns>
+        private IEnumerable<FileRevision> GetListOfDocumentIdsBasedOnGroup(int groupId)
+        {
+            return _repositoryFacade.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
+        }
+
+        /// <summary>
+        /// TypeId is contained within document under <see cref="FileTypeId"/>.
+        /// </summary>
+        /// <param name="typeId">A Document is related to a Document Type. Filter by typeId.</param>
+        /// <returns>It is the <see cref="DocumentType"/> that contains the name of the document which is why this is returned.</returns>
+        private IEnumerable<int> GetListOfDocumentIdsBasedOnDocumentType(int typeId)
+        {
+            var documentsWithMatchingType = _repositoryFacade.DocumentRepository
+                .Get(document => document.DocTypeId == typeId);
+            return documentsWithMatchingType.Select(document => document.Id);
+        }
+
+        /// <summary>
+        /// Where the Document is published, return all document of a given type.
+        /// </summary>
+        /// <param name="typeId">The unique Identity of the type which documents should be returned for.</param>
+        /// <returns>A list of published documents (where the file status is Accepted) based on the type given.</returns>
+        private IEnumerable<Document> PublishedDocumentsBasedOnType(int typeId)
+        {
+            return _repositoryFacade.DocumentRepository
+                .Get(
+                document => document.DocTypeId == typeId
+                    && document.GetPublishedRevisions().Count() > uint.MinValue
+                );
+        }
+
+        /// <summary>
+        /// Save a Reference to an Agenda Item.
+        ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
+        /// </summary>
+        /// <param name="newReference">The Reference pertaining to the Agenda Item.</param>
+        [HttpPost]
+        public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
+        {
+            var elementAlreadyExists = _repositoryFacade.AgendaReferenceRepository.Get(r => r.DocumentId == newReference.RevisionId);
+            if (elementAlreadyExists.Count() == uint.MinValue)
+            {
+                var reference = new AgendaReferences
+                {
+                    AgendaItemId = newReference.AgendaId,
+                    DocumentId = newReference.RevisionId,
+                    Order = newReference.Order,
+                    DocumentTypeId = newReference.DocumentId
+                };
+                _repositoryFacade.AgendaReferenceRepository.Save(reference);
+            }
+            return Json(new { exists = elementAlreadyExists.Count() }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public JsonResult GetExistingReferences(AgendaReferenceViewModel viewModel)
+        {
+            var referencesBasedOnAgendaId = ReferencesBasedOnAgendaId(viewModel.AgendaId);
+            var referencesBasedOnGroupId = referencesBasedOnAgendaId
+                .Where(r => r.Document.Meeting.GroupId == viewModel.GroupId);
+            var referencesConvertedToViewModel = ConvertReferencesToViewModel(referencesBasedOnGroupId);
+
+            return Json(referencesConvertedToViewModel, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Get References from database and filter to only those References that match the parameter.
+        /// </summary>
+        /// <param name="AgendaId">Only show References belonging to a certain Agenda Item.</param>
+        /// <returns>List of models from the database.</returns>
+        private IEnumerable<AgendaReferences> ReferencesBasedOnAgendaId(int AgendaId)
+        {
+            return _repositoryFacade.AgendaReferenceRepository
+                .Get(reference => reference.AgendaItemId == AgendaId);
+        }
+
+        /// <summary>
+        /// Converts the database model to the view model.
+        /// </summary>
+        /// <param name="references">Model from the database.</param>
+        /// <returns>The Order, the Document Id and the Document Name.</returns>
+        private IEnumerable<AgendaReferenceViewModel> ConvertReferencesToViewModel(IEnumerable<AgendaReferences> references)
+        {
+            var sortedReferenceViewModel = new List<AgendaReferenceViewModel>();
+            foreach (var reference in references)
+            {
+                sortedReferenceViewModel.Add(new AgendaReferenceViewModel
+                {
+                    Id = reference.Id,
+                    Order = reference.Order,
+                    RevisionId = reference.DocumentId,
+                    RevisionName = reference.Document.Name,
+                    Group = reference.Document.Meeting.Group.Name,
+                    Type = reference.DocumentType.Title,
+                });
+            }
+            sortedReferenceViewModel = sortedReferenceViewModel
+                .OrderBy(s => s.Order)
+                .ToList();
+
+            return sortedReferenceViewModel;
+        }
+
+        /// <summary>
+        /// Removes an Agenda Document Reference.
+        /// </summary>
+        /// <param name="ReferenceIdToDelete">The Unique Id of the Reference within the Reference table in the database.</param>
+        [HttpPost]
+        public JsonResult DeleteAgendaReference(int ReferenceIdToDelete)
+        {
+            var deleteWasSuccessful = false;
+            var exceptionMessage = default(string);
+            try
+            {
+                try
+                {
+                    _repositoryFacade.AgendaReferenceRepository.Delete(ReferenceIdToDelete);
+                    deleteWasSuccessful = true;
+                }
+                catch (Exception) // Unable to access EF exceptions.
+                {
+                    throw new OperationCanceledException("The Reference could not be deleted");
+                }
+            }
+            catch (OperationCanceledException ex)
+            {
+                exceptionMessage = ex.Message;
+            }
+
+            return Json(new { Success = deleteWasSuccessful, Exception = exceptionMessage }, JsonRequestBehavior.AllowGet);
+        }
+    }
 }

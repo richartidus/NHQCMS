@@ -1,14 +1,11 @@
+using System;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Nato.Cms.Domain.Services.MembershipService;
 using Ninject;
-using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -22,18 +19,25 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         public string GroupIdProperty { get; set; }
 
+        public int? IdProperty { get; set; }
+
         /// <summary>
         /// Constructor which prepares the attribute.
         /// </summary>
-        /// <param name="groupId">The name of the property containing the ID of the group the user needs to be in.</param>
+        /// <param name="groupIdProperty">The name of the property containing the ID of the group the user needs to be in.</param>
         public RequireUserInGroupAttribute(string groupIdProperty)
         {
             GroupIdProperty = groupIdProperty;
         }
 
+        public RequireUserInGroupAttribute(int id)
+        {
+            IdProperty = id;
+        }
+
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
-            var groupId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(GroupIdProperty).AttemptedValue);
+            var groupId = IdProperty ?? Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(GroupIdProperty).AttemptedValue);
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var groupRepository = kernel.Get<IGroupRepository>();

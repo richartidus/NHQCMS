@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
             List<FileRevision> tempfiles;
             if (docTypeId != null)
             {
-                tempfiles = files.Where(f => f.Doc.DocTypeId.Equals(docTypeId)).ToList();
+                tempfiles = files.Where(f => f.Document.DocTypeId.Equals(docTypeId)).ToList();
                 files = tempfiles;
             }
             if (configItemId != null)

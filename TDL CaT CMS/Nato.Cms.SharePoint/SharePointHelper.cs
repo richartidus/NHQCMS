@@ -46,9 +46,25 @@ namespace Nato.Cms.SharePoint
         public SharePointHelper(Cookie authCookie, ILogger logger)
         {
             m_logger = logger;
+            m_AuthCookie = CheckAuthCookie(authCookie);
+        }
 
-            m_logger.Debug(String.Format("Creating SharePoint helper with auth cookie: {0}", authCookie.Value ?? "Null cookie"));
-            m_AuthCookie = authCookie;
+        private Cookie CheckAuthCookie(Cookie authCookie)
+        {
+            if (authCookie == null)
+            {
+                m_logger.Debug("SharePoint helper with Null cookie.");
+            }
+            else if (authCookie.Value == null)
+            {
+                m_logger.Debug("SharePoint helper with Null cookie value.");
+            }
+            else
+            {
+                m_logger.Debug(String.Format("Creating SharePoint helper with auth cookie: {0}", authCookie.Value));
+            }
+
+            return authCookie;
         }
 
         /// <summary>

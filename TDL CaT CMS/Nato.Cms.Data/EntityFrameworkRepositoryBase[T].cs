@@ -5,6 +5,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using LinqKit;
 
 namespace Nato.Cms.Data
 {
@@ -167,8 +168,8 @@ namespace Nato.Cms.Data
             bool includeArchived = false)
         {
 
-            IQueryable<TEntity> query = m_entities;
-            query = query.Where(filter);
+            IQueryable<TEntity> query = m_entities.AsQueryable();
+            query = query.AsExpandable().Where(filter);
 
             if (!includeArchived)
             {
