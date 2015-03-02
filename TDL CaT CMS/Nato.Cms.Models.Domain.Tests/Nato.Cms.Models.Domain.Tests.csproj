@@ -62,6 +62,8 @@
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
+    <Compile Include="NatoWorkingStructureEntity_TestsBase.cs" />
+    <Compile Include="NatoWorkingStructureSpecification.cs" />
     <Compile Include="NTDLIP\CategoryTests.cs" />
     <Compile Include="NTDLIP\DataLinkTests.cs" />
     <Compile Include="NTDLIP\PlatformDataLinkPriorityTests.cs" />

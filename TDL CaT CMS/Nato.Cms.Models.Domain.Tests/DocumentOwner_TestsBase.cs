@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Base class containing tests common to all participating entities
     /// </summary>
     /// <typeparam name="TDocumentOwner">Type of participating entity to test</typeparam>
-    public abstract class DocumentOwner_TestsBase<TDocumentOwner> where TDocumentOwner : DocumentOwner
+    public abstract class DocumentOwner_TestsBase<TDocumentOwner>:NatoWorkingStructureEntity_TestsBase<TDocumentOwner> where TDocumentOwner : DocumentOwner
     {
 
         /// <summary>
@@ -22,41 +22,9 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Constructor
         /// </summary>
         /// <param name="specification">Type specification for the partcipating entity</param>
-        protected DocumentOwner_TestsBase(DocumentOwnerSpecification<TDocumentOwner> specification)
+        protected DocumentOwner_TestsBase(DocumentOwnerSpecification<TDocumentOwner> specification):base(specification)
         {
             DocumentOwnerSpecification = specification;
-        }
-
-        /// <summary>
-        /// Asserts that valid names for the document owner can be set to valid values
-        /// </summary>
-        [TestMethod]
-        public void AssertValidNameValuesAccepted_Test()
-        {
-            var validNames = DocumentOwnerSpecification.ValidNameExamples;
-            var partcipatingEntity = DocumentOwnerSpecification.PartcipatingEntityExampleFactoryMethod();
-            TestHelpers.AssignValidValuesToProperty_TestHelper(partcipatingEntity, validNames, x => x.Name);
-        }
-
-        /// <summary>
-        /// Asserts that invalid names for the partcipating entity cannot be set
-        /// </summary>
-        [TestMethod]
-        public void AssertInvalidNameValuesRejected_Test()
-        {
-            var invalidNames = DocumentOwnerSpecification.InvalidNameExamples;
-            var particiaptingEntity = DocumentOwnerSpecification.PartcipatingEntityExampleFactoryMethod();
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ArgumentException, string>(particiaptingEntity, invalidNames, x => x.Name);
-        }
-
-        /// <summary>
-        /// Asserts that white space preceding or trailing the name are removed
-        /// </summary>
-        [TestMethod]
-        public void AssertWhitesSpaceTrimmedOnNameSet_Test()
-        {
-            var expectedValue = DocumentOwnerSpecification.ValidNameExamples.First();
-            AssertWhiteSpaceTrimmedOnPropertySet_Helper(m => m.Name, expectedValue);
         }
 
         /// <summary>
@@ -66,7 +34,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void AssertValidAbbreviationValuesAccepted_Test()
         {
             var abbreviations = DocumentOwnerSpecification.ValidAbbreviationExamples;
-            var particiaptingEntity = DocumentOwnerSpecification.PartcipatingEntityExampleFactoryMethod();
+            var particiaptingEntity = DocumentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
             TestHelpers.AssignValidValuesToProperty_TestHelper(particiaptingEntity, abbreviations, x => x.Abbreviation);
         }
 
@@ -77,7 +45,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void AssertInvalidAbbreviationValuesRejected_Test()
         {
             var invalidAbbreviations = DocumentOwnerSpecification.InvalidAbbreviationExamples;
-            var participatingEntity = DocumentOwnerSpecification.PartcipatingEntityExampleFactoryMethod();
+            var participatingEntity = DocumentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ArgumentException, string>(participatingEntity, invalidAbbreviations, x => x.Abbreviation);
         }
 
@@ -91,31 +59,7 @@ namespace Nato.Cms.Models.Domain.Tests
             AssertWhiteSpaceTrimmedOnPropertySet_Helper(m => m.Abbreviation, expectedValue);
         }
 
-        /// <summary>
-        /// Helper that asserts that white space preceding or trailing the specified string property are removed are removed
-        /// </summary>
-        /// <param name="propertyExpression">Property to assign untrimmed values to</param>
-        /// <param name="expectedValue">The expected value</param>
-        protected void AssertWhiteSpaceTrimmedOnPropertySet_Helper(Expression<Func<TDocumentOwner, string>> propertyExpression, string expectedValue)
-        {
-            var untrimmedValues = new string[]
-                {
-                    string.Format(" {0}",expectedValue),
-                    string.Format("{0} ",expectedValue),
-                    string.Format(" {0} ",expectedValue),
-                    string.Format("   {0}  ",expectedValue)
-                };
-
-            foreach (var untrimmedValue in untrimmedValues)
-            {
-                var participatingEntity = DocumentOwnerSpecification.PartcipatingEntityExampleFactoryMethod();
-                var memberExpression = (MemberExpression)propertyExpression.Body;
-                var member = (PropertyInfo)memberExpression.Member;
-                member.SetValue(participatingEntity, untrimmedValue, null);
-                participatingEntity.Name = untrimmedValue;
-                Assert.AreEqual(member.GetValue(participatingEntity), expectedValue);
-            }
-        }
+       
 
     }
 }

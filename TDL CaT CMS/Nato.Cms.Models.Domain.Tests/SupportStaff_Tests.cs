@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain.Tests
             : base(
             new DocumentOwnerSpecification<SupportStaff>()
             {
-                PartcipatingEntityExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff"),
+                NatoWorkingStructureExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff"),
                 ValidNameExamples = new[]{"C3S Support Staff","MC3 Support Staff","NPMA-NPAG Support Staff","CaP/1 CIS Support Staff","CaP/4 IA & Cyber Defense Support Staff" },
                 InvalidNameExamples = new[] { "!C3S Support Staff",""," ","LOS<Comms>CaT<Support>Staff","CaP/2 Nav/Ident Support Staff)" },
                 ValidAbbreviationExamples = new[] {"C3S","MCS","TWS","C4S" },
