@@ -23,9 +23,8 @@ namespace Nato.Cms.Models.Domain.Tests
                     ValidNameExamples = new[]{
                         "NATO HQ",
                         "International Staff", 
-                        "Internation Military Staff",
+                        "International Military Staff",
                         "NHQC3 Staff",
-                        "SHAPE",
                         "HQ JFC Brunssum",
                         "HQ JFC Naples",
                         "HQ Allied Air Command",
