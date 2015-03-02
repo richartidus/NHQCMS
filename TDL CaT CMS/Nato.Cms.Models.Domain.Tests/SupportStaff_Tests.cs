@@ -7,14 +7,14 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Tests for the SupportStaff model.
     /// </summary>
     [TestClass]
-    public class SupportStaff_Tests:ParticipatingEntity_TestsBase<SupportStaff>
+    public class SupportStaff_Tests:DocumentOwner_TestsBase<SupportStaff>
     {
         /// <summary>
         /// Support staff constructor
         /// </summary>
         public SupportStaff_Tests()
             : base(
-            new ParticipatingEntitySpecifiction<SupportStaff>()
+            new DocumentOwnerSpecification<SupportStaff>()
             {
                 PartcipatingEntityExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff"),
                 ValidNameExamples = new[]{"C3S Support Staff","MC3 Support Staff","NPMA-NPAG Support Staff","CaP/1 CIS Support Staff","CaP/4 IA & Cyber Defense Support Staff" },

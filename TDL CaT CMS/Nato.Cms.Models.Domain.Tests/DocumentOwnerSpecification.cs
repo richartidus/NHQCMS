@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// <summary>
     /// Contains the specification for particpating entity type used by the partcipating entity test class base.
     /// </summary>
-    public class ParticipatingEntitySpecifiction<TDocumentOwner> where TDocumentOwner:DocumentOwner
+    public class DocumentOwnerSpecification<TDocumentOwner> where TDocumentOwner:DocumentOwner
     {
 
         /// <summary>

@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Contains unit tests for the nation model class
     /// </summary>
     [TestClass]
-    public class Nation_Tests:ParticipatingEntity_TestsBase<Nation>
+    public class Nation_Tests:DocumentOwner_TestsBase<Nation>
     {
         /// <summary>
         /// Constructor
@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public Nation_Tests()
             : base
                 (
-                    new ParticipatingEntitySpecifiction<Nation>()
+                    new DocumentOwnerSpecification<Nation>()
                     {
                         PartcipatingEntityExampleFactoryMethod = () => new Nation("Portugal"),
                         ValidNameExamples = new []{ "United States", "United Kingdom", "Germany", "France", "The United States Of America"},

@@ -8,18 +8,18 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Tests for the NATO body class
     /// </summary>
     [TestClass]
-    public class NatoBody_Tests : ParticipatingEntity_TestsBase<NatoBody>
+    public class NatoBody_Tests : DocumentOwner_TestsBase<NatoBody>
     {
         /// <summary>
         /// Constructor
         /// </summary>
         public NatoBody_Tests()
             : base(
-            new ParticipatingEntitySpecifiction<NatoBody>()
+            new DocumentOwnerSpecification<NatoBody>()
             {
                 PartcipatingEntityExampleFactoryMethod = () => new NatoBody("Allied Command Operations"),
                 ValidNameExamples = new[] { "Allied Command Transformation", "Allied Command Operations" },
-                InvalidNameExamples = new[] { "Allied Command Tr!nsformation", "All1ed Command Operations" },
+                InvalidNameExamples = new[] { "Allied Command Tr!nsformation", " " },
                 ValidAbbreviationExamples = new[] { "ACO", "ACT" },
                 InvalidAbbreviationExamples = new[] { "ACOO", "AC", "A", "AC!", "A1T" },
             }

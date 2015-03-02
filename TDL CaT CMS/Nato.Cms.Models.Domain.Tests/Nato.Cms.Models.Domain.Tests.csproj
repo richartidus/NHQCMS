@@ -71,8 +71,8 @@
     <Compile Include="NTDLIP\ServiceTests.cs" />
     <Compile Include="NatoAgency_Tests.cs" />
     <Compile Include="NatoBody_Tests.cs" />
-    <Compile Include="ParticipatingEntitySpecifiction.cs" />
-    <Compile Include="ParticipatingEntity_TestsBase.cs" />
+    <Compile Include="DocumentOwnerSpecification.cs" />
+    <Compile Include="DocumentOwner_TestsBase.cs" />
     <Compile Include="SupportStaff_Tests.cs" />
     <Compile Include="Nation_Tests.cs" />
     <Compile Include="Account_Tests.cs" />
