@@ -139,13 +139,21 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Version = platform.Version,
                     Service = platform.Service.Name,
                     RoleName = platform.Role.Name,
-                    DataLinks = CreateDataLinkModels(platform.DataLinks)
-
+                    DataLinks = CreateDataLinkModels(platform.DataLinks),
+                    Comment = platform.Comment,
+                    RetirementYear = platform.RetirementDate.Value.Year.ToString(),
+                    SourceReleaseDate = platform.SourceReleaseDate.Year.ToString()
                 };
 
             return model;
         }
 
+        /// <summary>
+        /// Return JSON object of a Data Link object
+        /// </summary>
+        /// <param name="platformId">Platform to link Data Link object to</param>
+        /// <param name="dataLinkId">Data Link object to find</param>
+        /// <returns>JSON object containing the Data Link object</returns>
         public JsonResult GetModelDataLink(int platformId, int dataLinkId)
         {
            var platform = _facade.PlatformRepository.Get(platformId);
