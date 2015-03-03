@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Contains unit tests for the nation model class
     /// </summary>
     [TestClass]
-    public class Nation_Tests:DocumentOwner_TestsBase<Nation>
+    public class Nation_Tests : DocumentOwner_TestsBase<Nation>
     {
         /// <summary>
         /// Constructor
@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain.Tests
                     new DocumentOwnerSpecification<Nation>()
                     {
                         NatoWorkingStructureExampleFactoryMethod = () => new Nation("Portugal"),
-                        ValidNameExamples = new []{ "United States", "United Kingdom", "Germany", "France", "The United States Of America"},
+                        ValidNameExamples = new[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" },
                         InvalidNameExamples = new[] { "!UnitedStates", "", " ", "1United Kingdom", "United>Kingdom", "United Kingdom)" },
                         ValidAbbreviationExamples = new[] { "USA", "GBR", "TUR", "POL" },
                         InvalidAbbreviationExamples = new[]
@@ -70,7 +70,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidShortAbbreviations = new string[] { "U", "K", "GBR", "USA" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidShortAbbreviations, x => nation.ShortAbbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(nation, invalidShortAbbreviations, x => nation.ShortAbbreviation);
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var invalidShortAbbreviations = new string[] { "U!", " K", "uk", "uK", "1K" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException,string>(nation, invalidShortAbbreviations, x => x.ShortAbbreviation);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(nation, invalidShortAbbreviations, x => x.ShortAbbreviation);
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnShortAbbreviationSet_Test()
         {
             var expectedValue = "US";
-            AssertWhiteSpaceTrimmedOnPropertySet_Helper(m => m.ShortAbbreviation, expectedValue);      
+            AssertWhiteSpaceTrimmedOnPropertySet_Helper(m => m.ShortAbbreviation, expectedValue);
         }
 
         /// <summary>
