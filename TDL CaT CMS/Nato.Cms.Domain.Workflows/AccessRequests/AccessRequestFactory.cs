@@ -64,7 +64,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             INotificationRepository notificationRepository, IGroupRepository groupRepository,
             IUrlService urlService, IMailHandler mailHandler)
         {
-            return GetWorkflow(account.User.Status, account.User.AssociatedBody.Id,
+            var organisationId = default(int);
+
+            if (account.Role == Account.Roles.Manager
+                && account.Group.SupportStaff != null)
+            {
+                organisationId = (int) User.NatoOrganisations.NHQC3S;
+            }
+
+            return GetWorkflow(account.User.Status, organisationId,
                 rankTitleRepository, participatingEntityRepository,
                 userRepository, accountRepository,
                 notificationRepository, groupRepository, urlService,

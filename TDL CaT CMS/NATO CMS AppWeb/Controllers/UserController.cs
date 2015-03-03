@@ -204,9 +204,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
                     .Where(account =>
-                        account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                        && account.User.AssociatedBody != null
-                        && account.User.AssociatedBody.Id == currentUser.AssociatedBody.Id)
+                        account.Status == Account.AccountStatus.AwaitingActivation
+                        && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
                     .ToList());
             }
 
@@ -214,8 +213,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
                     .Where(account =>
-                        account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                        && account.User.AssociatedBody != null
+                        account.Status == Account.AccountStatus.AwaitingActivation
                         && !(m_repositoryFacade.AccountRepository.Get()
                             .Where(acc =>
                                 acc.Status == Account.AccountStatus.Activated

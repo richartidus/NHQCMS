@@ -106,7 +106,47 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
         public override void Activate(User invoker, Account.Roles? actualRole = null)
         {
-            throw new NotImplementedException();
+            CheckInvokerCanPerformAction(invoker);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+
+            Account.Activated = true;
+
+            if (!UserHasMembershipAccount())
+            {
+                CreateCreationToken();
+            }
+            else
+            {
+                ActivateAccount();
+            }
+
+            UserRepository.Save(User);
+            AccountRepository.Save(Account);
+        }
+
+        /// <summary>
+        /// Checks if the passed user can activate the request.
+        /// </summary>
+        /// <param name="invoker">The user performing the action.</param>
+        /// <returns>True if user can perform action, false otherwise.</returns>
+        private void CheckInvokerCanPerformAction(User invoker)
+        {
+            var hasValidRole = false;
+            var supportStaffUsers = GetSupportStaffAccounts(Account.Group.SupportStaff).Select(account => account.User).ToList();
+
+            if (!supportStaffUsers.Any())
+            {
+                hasValidRole = true;
+            }
+            else if (supportStaffUsers.Contains(invoker))
+            {
+                hasValidRole = true;
+            }
+
+            if (!hasValidRole)
+            {
+                throw new UnauthorizedAccessException("Invoker does not have the required role.");
+            }
         }
     }
 }

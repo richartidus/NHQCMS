@@ -170,19 +170,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Checks if the request account has the passed status.
-        /// </summary>
-        /// <param name="requiredStatus">The status the account needs to have.</param>
-        /// <returns>True if account has status, false otherwise.</returns>
-        private void CheckAccountHasStatus(Account.AccountStatus requiredStatus)
-        {
-            if (Account.Status != requiredStatus)
-            {
-                throw new InvalidAccountStatusException("Account does not have the required status.");
-            }
-        }
-
-        /// <summary>
         /// Activates a users account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
@@ -206,52 +193,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             UserRepository.Save(User);
             AccountRepository.Save(Account);
-        }
-
-        /// <summary>
-        /// Checks if the user has Membership login credentials or not.
-        /// </summary>
-        /// <returns>True if user has login credentials or not.</returns>
-        private bool UserHasMembershipAccount()
-        {
-            return (User.AspNetMembershipId != null);
-        }
-
-        /// <summary>
-        /// Sets an accounts status to activated and creates a notification for the user of the account.
-        /// </summary>
-        private void ActivateAccount()
-        {
-            NotificationService.CreateNotification(NotificationRepository, MailHandler, UrlService,
-                User, Notification.Categories.Information,
-                String.Format("Your request for access to the {0} group has been approved and activated. " +
-                    "You can now access the group in the CMS.",
-                    Account.Group.Name),
-                "Group", "Manage/" + Account.GroupId);
-
-            Account.Status = Account.AccountStatus.Activated;
-        }
-
-        /// <summary>
-        /// Generates a token the user can use to create a Membership account and emails it to them.
-        /// Also updates account status to awaiting user creation.
-        /// </summary>
-        private void CreateCreationToken()
-        {
-            var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-            User.CreationToken = creationToken;
-
-            var creationLink = UrlService.GetAbsoluteUrl("User", "CreateFromEmailVerification", new { token = creationToken });
-            var email = MailHandler.NewMailMessageFromSystem(User.Email, User.AdditionalEmail);
-            email.Subject = "Activate CMS Account";
-            email.Body = String.Format(
-                "Your request for access to the {0} group has been activated. " +
-                "You can finish creating your account using the following link: {1}",
-                Account.Group.Name, creationLink
-            );
-            MailHandler.SendMessage(email);
-
-            Account.Status = Account.AccountStatus.AwaitingUserCreation;
         }
 
         /// <summary>
