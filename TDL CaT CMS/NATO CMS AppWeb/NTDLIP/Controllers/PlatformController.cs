@@ -58,10 +58,24 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
 
-        public ActionResult View(int platformId)
+        /// <summary>
+        /// Returns the view for platform details
+        /// </summary>
+        /// <param name="platformId">Platform ID to retrieve platform</param>
+        /// <returns>Partial View or HTTP Not Found</returns>
+        public ActionResult ViewDetails(int platformId)
         {
-           PlatformDetailsViewModel model = CreateDetailsViewModel(platformId);
-           return PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
+            ActionResult result;
+            if (PlatformExists(platformId))
+            {
+                PlatformDetailsViewModel model = CreateDetailsViewModel(platformId);
+                result = PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
+            }
+            else
+            {
+                result = HttpNotFound();
+            }
+            return result;
 
         }
 
@@ -123,12 +137,24 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// Return boolean value indicating whether a platform exists
+        /// </summary>
+        /// <param name="platformId">platform id to check the platform for</param>
+        /// <returns>Boolean value indicating whether a platform exists</returns>
+        private bool PlatformExists(int platformId)
+        {
+            var platform = _facade.PlatformRepository.Get(platformId);
+            return platform != null;
+        }
+
+        /// <summary>
         /// Create a new Platform Details model for use in the Details View
         /// </summary>
         /// <param name="platformID">Id of the platform to retrieve</param>
         /// <returns>new PlatformDetails Model</returns>
         private PlatformDetailsViewModel CreateDetailsViewModel(int platformID)
         {
+     
             var platform = _facade.PlatformRepository.Get(platformID);
           
                 var model = new PlatformDetailsViewModel()
@@ -138,16 +164,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Nation = platform.Owner.Name,
                     Version = platform.Version,
                     Service = platform.Service.Name,
-                    RoleName = platform.Role.Name,
+                    RoleName = platform.Role == null ? "" : platform.Role.Name,
                     DataLinks = CreateDataLinkModels(platform.DataLinks),
                     Comment = platform.Comment,
-                    RetirementYear = platform.RetirementDate.Value.Year.ToString(),
+                    RetirementYear = platform.RetirementDate == null ? null : platform.RetirementDate.Value.Year.ToString(),
                     SourceReleaseDate = platform.SourceReleaseDate.Year.ToString()
                 };
 
             return model;
         }
 
+
+      
         /// <summary>
         /// Return JSON object of a Data Link object
         /// </summary>
