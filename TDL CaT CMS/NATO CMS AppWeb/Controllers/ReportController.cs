@@ -279,8 +279,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new ReportAgendaItemViewModel
                 {
+                    Id = agendaItem.Id,
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
+                    SectionHeaderId = agendaItem.ReportSectionHeaderId
                 };
                 reportAgendaItemViewModel.Add(viewModel);
             }

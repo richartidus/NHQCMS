@@ -1,5 +1,3 @@
-
-
 <script src="~/Scripts/jquery.validate.min.js"></script>
 
 <!--Styling for the jQuery Validator.-->
@@ -224,14 +222,14 @@
             <form id="agendaItemEditForm" class="form-horizontal" role="form">
                 <div class="form-group" id="addAgendaItemFormGroup">
                     <label for="modifyAgendaItemTitle" class="col-sm-2 control-label">Agenda Item Title:</label>
-                    <div class="col-sm-10">
+                    <div class="col-sm-8">
                         <input id="modifyAgendaItemTitle" name="modifyAgendaItemTitle" class="form-control" placeholder="Enter Agenda Item Title" />
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="modifyAgendaItemPosition" class="col-sm-2 control-label">Position within Section Header:</label>
-                    <div class="col-sm-10">
+                    <div class="col-sm-8">
                         <input id="modifyAgendaItemPosition" name="modifyAgendaItemPosition" class="form-control" placeholder="Enter Agenda Item Position" />
                     </div>
                 </div>
@@ -371,6 +369,35 @@
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
             // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
+            $("#agendaItemEditForm").validate({
+                rules: {
+                    modifyAgendaItemTitle: {
+                        required: true,
+                        maxlength: 256,
+                    },
+                    modifyAgendaItemPosition: {
+                        required: true,
+                        number: true,
+                    }
+                },
+                messages: {
+                    modifyAgendaItemTitle: {
+                        required: "An Agenda Item Title is required!",
+                        maxlength: "Agenda Item cannot be longer than 256 characters!",
+                    },
+                    modifyAgendaItemPosition: {
+                        required: "A Position for the Agenda Item is required!",
+                        number: "Please enter a valid position (number)",
+                    },
+                }, highlight: function (element) {
+                    $(element).parent().addClass('has-error has-feedback');
+                }, unhighlight: function (element) {
+                    $(element).parent().removeClass('has-error has-feedback');
+                },
+            });
+
+            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
+            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
             $("#addNewAgendaItemForm").validate({
                 rules: {
                     newAgendaItem: {
@@ -407,23 +434,45 @@
         // the console should log the event and the edit section should become hidden.
         $("#editSectionHeaderCloseButton").on('click', function () {
             console.info("Edit Section Header Close Button was pressed");
-            $("#sectionHeaderEditSection").attr("hidden", true);
+            $("#sectionHeaderEditSection").hide();
         });
 
+
         // [Edit Agenda Item Close]
-        $("#addAgendaItemCloseButton").on('click', function () {
+        // When the red "X" is pressed to close the Edit window for Agenda Item,
+        // the console should log the event and the edit section should become hidden.
+        $("#editAgendaItemCloseButton").on('click', function () {
             console.info("Edit Agenda Item Close Button was pressed");
-            $("#agendaItemAddAgenda").attr("hidden", true);
+            $("#agendaItemEditAgenda").hide();
         });
+
+        // [Add Agenda Item Close]
+        // When the red "X" is pressed to close the Edit window for Agenda Item,
+        // the console should log the event and the edit section should become hidden.
+        $("#addAgendaItemCloseButton").on('click', function () {
+            console.info("Add Agenda Item Close Button was pressed");
+            $("#agendaItemAddAgenda").hide();
+        });
+        
 
         // [Edit pop-up Section Header Show]
         // When the "Edit" button for Section Header is clicked, the event should be logged,
         // the "Add" section should be hidden and the "Edit" section should be shown.
         $("#reportSectionHeaderEditButton").on('click', function () {
             console.info("The Report Section Header edit button was clicked");
-            $("#sectionHeaderAddSection").attr("hidden", true);
-            $("#sectionHeaderEditSection").removeAttr("hidden");
+            $("#sectionHeaderAddSection").hide();
+            $("#sectionHeaderEditSection").show();
             UpdateEditSectionHeaderData();
+        });
+
+        // [Edit pop-up Agenda Item Show]
+        // When the "Edit" button for Agenda Item is clicked, the event should be logged,
+        // the "Add" section should be hidden and the "Edit" section should be shown.
+        $("#reportAgendaItemEditButton").on('click', function () {
+            console.info("The Report Agenda Item edit button was clicked");
+            $("#agendaItemAddAgenda").hide();
+            $("#agendaItemEditAgenda").show();
+            UpdateEditAgendaItemData();
         });
 
         // [Add Section Header Close]
@@ -433,7 +482,7 @@
             console.info("The Add Section Header close button was clicked");
             $("#newSectionTitle").val("");
             $("#newSectionTitlePosition").val("");
-            $("#sectionHeaderAddSection").attr("hidden", true);
+            $("#sectionHeaderAddSection").hide();
         });
 
         // [Add pop-up Section Save]
@@ -485,14 +534,27 @@
             $("#modifySectionHeaderTitle").focus();
         };
 
+        // [Edit Agenda Item Population]
+        // The Edit Section needs to display the data pertaining to the currently selected Agenda Item.
+        // It also ensures that the cursor is focused on the Agenda Item's title.
+        function UpdateEditAgendaItemData() {
+            
+            $("#editAgendaItemTitle").empty();
+            var title = $("#dropDownAgenda :selected").text();
+            $("#editAgendaItemTitle").append("<h4><u>Edit: " + title + "</u></h4>");
+            $("#modifyAgendaItemTitle").val(title);
+            $("#modifyAgendaItemPosition").val($("#dropDownAgenda :selected").data("report-agenda-item-order"));
+            $("#modifyAgendaItemTitle").focus();
+        };
+
         // [Add Section Header Show]
         // When the Section Header "Add" button is clicked, the "Edit" Section should be hidden and the
         // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
         // The button click event should be logged in the console window.
         $("#reportSectionHeaderAddButton").on('click', function () {
             console.info("The Report Section Header add button was clicked");
-            $("#sectionHeaderEditSection").attr("hidden", true);
-            $("#sectionHeaderAddSection").removeAttr("hidden");
+            $("#sectionHeaderAddSection").show();
+            $("#sectionHeaderEditSection").hide();
             $("#newSectionTitle").focus();
         });
 
@@ -502,8 +564,8 @@
         // The button click event should be logged in the console window.
         $("#reportAgendaItemAddButton").on('click', function () {
             console.info("The Report Agenda Item add button was clicked");
-            $("#agendaItemEditSection").attr("hidden", true);
-            $("#agendaItemAddAgenda").removeAttr("hidden");
+            $("#agendaItemEditAgenda").hide();
+            $("#agendaItemAddAgenda").show();
             $("#newAgendaItem").focus();
         });
 
@@ -516,6 +578,16 @@
             $("#updateSectionHeader").data("report-section-header-id", id);
             UpdateEditSectionHeaderData();
             UpdateAgendaItemDropDown();
+            $("#agendaItemEditAgenda").hide();
+            $("#agendaItemAddAgenda").hide();
+        });
+
+        // [Agenda Item Drop Down Change]
+        $('select[id="dropDownAgenda"]').change(function () {
+            console.log("Agenda Item drop down was changed");
+            var id = $(this).val();
+            $("#updateAgendaItem").data("report-agenda-item-id", id);
+            UpdateEditAgendaItemData();
         });
 
         // [Populate the Section Header drop down]
@@ -583,18 +655,19 @@
                     ProcessExceptionMessage(response);
                     $("#message").hide();
                     console.info("Update Agenda Item Drop-Down Ajax function entered Success");
-                    console.warn(response);
                     if (response[0] != null) {
                         console.info("Agenda Item(s) Found");
                         AgendaItemsExist();
                         var firstRun = false;
                         $.each(response, function (key, value) {
+                            console.log(value);
                             if (firstRun === false) {
                                 var id = value.Id;
-                                $("#updateAgendaItem").data("agenda-item-id", id);
+                                $("#updateAgendaItem").data("report-agenda-item-id", id);
                                 firstRun = true;
                             }
-                            var option = $('<option/>').val(value.Id).text(value.Name).data('agenda-item-order', value.Position);
+                            var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position);
+                            $("#dropDownAgenda").show();
                             $("#dropDownAgenda").append(option);
                         });
                         if (currentlySelectedId != null) {
@@ -604,6 +677,7 @@
                         console.warn("No Agenda Items Found!");
                         var message = "No Agenda Items Found!";
                         AgendaItemsNonexistent(message);
+                        $("#dropDownAgenda").hide();
                     }
                 },
                 fail: function (response) {
@@ -730,7 +804,25 @@
                 Name: $("#modifySectionHeaderTitle").val()
             };
             if ($("#reportSectionHeaderEditForm").valid()) {
+                console.info("The Report Section Header Edit Form was valid");
                 UpdateSectionHeader(data);
+            } else {
+                console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
+            };
+        });
+
+        // [Update Agenda Item button click]
+        // On click, validate the inputs and then run the "update section header" method.
+        $("#updateAgendaItem").on('click', function () {
+            var data = {
+                Id: $("#dropDownAgenda :selected").val(),
+                SectionHeaderId: $("#dropDownHeader :selected").val(),
+                Position: $("#modifyAgendaItemPosition").val(),
+                Name: $("#modifyAgendaItemTitle").val()
+            };
+            if ($("#agendaItemEditForm").valid()) {
+                console.info("The Edit Agenda Item was valid");
+                UpdateAgendaItem(data);
             } else {
                 console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
@@ -749,6 +841,30 @@
                     if (response.Success == true) {
                         UpdateSectionHeaderDropDown(data.Id);
                         $("#editSectionHeaderCloseButton").click();
+                    }
+                    else {
+                        ProcessExceptionMessage(response);
+                    }
+                },
+                fail: function () {
+                    console.warn("Ajax Report Section Header update fail function entered");
+                }
+            });
+        };
+
+        // [Update Agenda Item]
+        // On Editing an existing Section Header, when the "Update" button is pressed, the data within the Edit section
+        // is sent to the server and the existing Section Header is updated.
+        function UpdateAgendaItem(data) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("SaveReportAgendaItem", "Report")',
+                data: data,
+                success: function (response) {
+                    console.info("Ajax Report Section Header update success function entered");
+                    if (response.Success == true) {
+                        UpdateAgendaItemDropDown(data.Id);
+                        $("#editAgendaItemCloseButton").click();
                     }
                     else {
                         ProcessExceptionMessage(response);
