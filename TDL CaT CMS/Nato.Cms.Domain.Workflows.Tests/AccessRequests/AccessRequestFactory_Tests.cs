@@ -32,33 +32,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockGroupRepo = new Mock<IGroupRepository>().Object;
             var model = GetValidRequest();
 
-            var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
+            var workflow = AccessRequestFactory.GetWorkflowForUserType(model.Status, null, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
 
             Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
-        }
-
-        /// <summary>
-        /// Ensures the GetWorkflow method throws an exception if the UserType is not set to a valid option.
-        /// </summary>
-        [TestMethod]
-        public void GetWorkflowNoUserTypeThrows_Test()
-        {
-            var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
-            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
-            var userRepo = new Mock<IUserRepository>().Object;
-            var accountRepo = new Mock<IAccountRepository>().Object;
-            var notificationRepo = new Mock<INotificationRepository>().Object;
-            var mailHandler = new Mock<IMailHandler>().Object;
-            var mockUrlService = new Mock<IUrlService>().Object;
-            var mockGroupRepo = new Mock<IGroupRepository>().Object;
-            var model = GetValidCommonModel();
-
-            try
-            {
-                AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
-                Assert.Fail("Exception was not thrown.");
-            }
-            catch (NoUserTypeException) { }
         }
 
         /// <summary>

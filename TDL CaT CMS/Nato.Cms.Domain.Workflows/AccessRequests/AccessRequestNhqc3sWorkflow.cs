@@ -1,6 +1,10 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net.Sockets;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
@@ -35,17 +39,69 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
         public override void CreateRequest(IAccessRequest request)
         {
-            throw new NotImplementedException();
+            User = GetUserFromRequest(request);
+            UserRepository.Save(User);
+
+            Account = GetAccountFromRequestAndUser(request);
+            AccountRepository.Save(Account);
         }
 
         public override void NotifySubmission()
         {
-            throw new NotImplementedException();
+            var usersToNotify = GetSupportStaffAccounts(Account.Group.SupportStaff)
+                .Select(account => account.User).ToList();
+
+            if (!usersToNotify.Any())
+            {
+                usersToNotify = GetActiveSuperUserAccounts()
+                    .Select(account => account.User).Distinct().ToList();
+            }
+
+            if (!usersToNotify.Any())
+            {
+                throw new NoNotificationUsersException("No users to notify.");
+            }
+
+            foreach (var user in usersToNotify)
+            {
+                NotificationService.CreateNotification(NotificationRepository, MailHandler, UrlService,
+                    user, Notification.Categories.Action,
+                    String.Format("A new access request to the support staff group {0} has been submitted by {1} {2}.",
+                        Account.Group.SupportStaff.Name, User.FirstName, User.LastName),
+                    "User", "Pending");
+            }
+        }
+
+        private IEnumerable<Account> GetActiveSuperUserAccounts()
+        {
+            var accounts = AccountRepository.Get(account =>
+                account.User.SuperUser == true
+                && account.Status == Account.AccountStatus.Activated);
+
+            return accounts;
+        }
+
+        private IEnumerable<Account> GetSupportStaffAccounts(SupportStaff supportStaff)
+        {
+            var group = GetGroupForSupportStaff(supportStaff);
+
+            var accounts = AccountRepository.Get(account =>
+                account.Group.Id == group.Id
+                && account.User.AssociatedBody.Id == supportStaff.Id
+                && account.Role == Account.Roles.Manager
+                && account.Status == Account.AccountStatus.Activated);
+
+            return accounts;
+        }
+
+        private Group GetGroupForSupportStaff(SupportStaff supportStaff)
+        {
+            return GroupRepository.Get(group => group.SupportStaff.Id == supportStaff.Id).First();
         }
 
         public override void Approve(User invoker, Account.Roles actualRole)
         {
-            throw new NotImplementedException();
+            throw new InvalidOperationException("Requests to NHQC3S cannot be approved, only activated.");
         }
 
         public override void Activate(User invoker, Account.Roles? actualRole = null)
