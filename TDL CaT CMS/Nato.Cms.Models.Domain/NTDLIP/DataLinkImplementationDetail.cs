@@ -6,7 +6,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Contains details of a platforms implementation of a DataLink
     /// </summary>
-    public class DataLinkImplementationDetail:DataStoreEntityBase<DataLinkImplementationDetail,int>
+    public class DataLinkImplementationDetail:DataStoreEntityBase<int>
     {
         /// <summary>
         /// Date the platform implemented the data link

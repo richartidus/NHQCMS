@@ -18,8 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var viewModel = new List<NatoAgencyViewModel>();
-            
+            var viewModel = new List<NatoAgencyViewModel>();            
             return View(viewModel);
         }
 	}

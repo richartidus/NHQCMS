@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Contains details of a platform within the NTDLIP
     /// </summary>
-    public class Platform:DataStoreEntityBase<Platform,int>
+    public class Platform:DataStoreEntityBase<int>
     {
         /// <summary>
         /// Name of the platform

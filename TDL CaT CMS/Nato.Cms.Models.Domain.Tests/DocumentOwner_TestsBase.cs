@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Base class containing tests common to all participating entities
     /// </summary>
     /// <typeparam name="TDocumentOwner">Type of participating entity to test</typeparam>
-    public abstract class DocumentOwner_TestsBase<TDocumentOwner>:NatoWorkingStructureEntity_TestsBase<TDocumentOwner> where TDocumentOwner : DocumentOwner
+    public abstract class DocumentOwner_TestsBase<TDocumentOwner> : NatoWorkingStructureEntity_TestsBase<TDocumentOwner> where TDocumentOwner : DocumentOwner
     {
 
         /// <summary>
@@ -22,7 +22,8 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Constructor
         /// </summary>
         /// <param name="specification">Type specification for the partcipating entity</param>
-        protected DocumentOwner_TestsBase(DocumentOwnerSpecification<TDocumentOwner> specification):base(specification)
+        protected DocumentOwner_TestsBase(DocumentOwnerSpecification<TDocumentOwner> specification)
+            : base(specification)
         {
             DocumentOwnerSpecification = specification;
         }
@@ -59,7 +60,7 @@ namespace Nato.Cms.Models.Domain.Tests
             AssertWhiteSpaceTrimmedOnPropertySet_Helper(m => m.Abbreviation, expectedValue);
         }
 
-       
+
 
     }
 }

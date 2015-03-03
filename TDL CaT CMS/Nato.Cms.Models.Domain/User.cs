@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a user in the system
     /// </summary>
-    public class User : DataStoreEntityBase<User, int>
+    public class User : DataStoreEntityBase< int>
     {
         /// <summary>
         /// The sector the person belongs to.

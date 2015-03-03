@@ -23,7 +23,7 @@ namespace Nato.Cms.Data.Tests
         /// <returns>Mocked repository containing passed samples.</returns>
         public static Mock<TRepository> GetMockedRepositoryWithSamples<TRepository, TModel>(List<TModel> samples)
             where TRepository : class, IBasicRepository<TModel, int>
-            where TModel : DataStoreEntityBase<TModel, int>
+            where TModel : DataStoreEntityBase<int>
         {
             var repository = new Mock<TRepository>();
 

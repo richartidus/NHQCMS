@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain.Tests
     public class NatoWorkingStructureSpecification<TNatoWorkingStructure> where TNatoWorkingStructure : NatoWorkingStructureEntity
     {
         /// <summary>
-        /// A factory method that returns a newly constructed valid example of the partcipating entity
+        /// A factory method that returns a newly constructed valid example of the participating entity
         /// </summary>
         public Func<TNatoWorkingStructure> NatoWorkingStructureExampleFactoryMethod { get; set; }
 

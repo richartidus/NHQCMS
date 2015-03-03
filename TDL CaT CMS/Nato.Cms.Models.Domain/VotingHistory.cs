@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class VotingHistory : DataStoreEntityBase<VotingHistory, int>
+    public class VotingHistory : DataStoreEntityBase< int>
     {
         [ForeignKey("DocumentVoting")]
         public int DocumentVotingId { get; private set; }
