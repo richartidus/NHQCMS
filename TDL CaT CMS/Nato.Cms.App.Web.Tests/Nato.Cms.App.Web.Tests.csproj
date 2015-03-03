@@ -107,6 +107,7 @@
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
     <Compile Include="Helpers\EnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
+    <Compile Include="NatoAgencyControllerTests.cs" />
     <Compile Include="NTDLIP\MainViewControllerTests.cs" />
     <Compile Include="NTDLIP\Mocks\FacadeMocker.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
