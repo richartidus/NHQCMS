@@ -416,10 +416,10 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid additional address info can be correctly set
+        /// Makes sure valid address line 1 can be correctly set
         /// </summary>
         [TestMethod]
-        public void ValidAdditionalAddressInfo_Test()
+        public void ValidAddressLine1_Test()
         {
             var validValues = new[]
             {
@@ -429,14 +429,14 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.AdditionalAddressInfo);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.AddressLine1);
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the additional address info property
+        /// Make sure whitespace is correctly trimmed from the address line 1 property
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnAdditionalAddressInfo_Test()
+        public void TrimWhiteSpaceOnAddressLine1_Test()
         {
             const string expectedValue = "NATO HQ";
             var untrimmedValues = new[]
@@ -449,55 +449,16 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User { AdditionalAddressInfo = untrimmedValue };
-                Assert.AreEqual(expectedValue, user.AdditionalAddressInfo);
+                var user = new User { AddressLine1 = untrimmedValue };
+                Assert.AreEqual(expectedValue, user.AddressLine1);
             }
         }
 
         /// <summary>
-        /// Makes sure valid streets can be correctly set
+        /// Makes sure valid address line 2 can be correctly set
         /// </summary>
         [TestMethod]
-        public void ValidStreet_Test()
-        {
-            var validValues = new[]
-            {
-                "Geraldine Road",
-                "High Street"
-            };
-
-            var user = new User();
-
-            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.Street);
-        }
-
-        /// <summary>
-        /// Make sure whitespace is correctly trimmed from the additional address info property
-        /// </summary>
-        [TestMethod]
-        public void TrimWhiteSpaceOnStreet_Test()
-        {
-            const string expectedValue = "High Street";
-            var untrimmedValues = new[]
-            {
-                " High Street",
-                "High Street ",
-                " High Street ",
-                "   High Street  "
-            };
-
-            foreach (var untrimmedValue in untrimmedValues)
-            {
-                var user = new User { Street = untrimmedValue };
-                Assert.AreEqual(expectedValue, user.Street);
-            }
-        }
-
-        /// <summary>
-        /// Makes sure valid house numbers can be correctly set
-        /// </summary>
-        [TestMethod]
-        public void ValidHouseNo_Test()
+        public void ValidAddressLine2_Test()
         {
             var validValues = new[]
             {
@@ -507,14 +468,14 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.HouseNo);
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.AddressLine2);
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the house number property
+        /// Make sure whitespace is correctly trimmed from the address line 2 property
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnHouseNo_Test()
+        public void TrimWhiteSpaceOnAddressLine2_Test()
         {
             const string expectedValue = "5";
             var untrimmedValues = new[]
@@ -527,8 +488,47 @@ namespace Nato.Cms.Models.Domain.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var user = new User { HouseNo = untrimmedValue };
-                Assert.AreEqual(expectedValue, user.HouseNo);
+                var user = new User { AddressLine2 = untrimmedValue };
+                Assert.AreEqual(expectedValue, user.AddressLine2);
+            }
+        }
+
+        /// <summary>
+        /// Makes sure valid address line 3 can be correctly set
+        /// </summary>
+        [TestMethod]
+        public void ValidAddressLine3_Test()
+        {
+            var validValues = new[]
+            {
+                "Geraldine Road",
+                "High Street"
+            };
+
+            var user = new User();
+
+            TestHelpers.AssignValidValuesToProperty_TestHelper(user, validValues, x => x.AddressLine3);
+        }
+
+        /// <summary>
+        /// Make sure whitespace is correctly trimmed from the address line 3 property
+        /// </summary>
+        [TestMethod]
+        public void TrimWhiteSpaceOnAddressLine3_Test()
+        {
+            const string expectedValue = "High Street";
+            var untrimmedValues = new[]
+            {
+                " High Street",
+                "High Street ",
+                " High Street ",
+                "   High Street  "
+            };
+
+            foreach (var untrimmedValue in untrimmedValues)
+            {
+                var user = new User { AddressLine3 = untrimmedValue };
+                Assert.AreEqual(expectedValue, user.AddressLine3);
             }
         }
 

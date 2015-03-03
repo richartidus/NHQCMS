@@ -35,9 +35,9 @@ namespace Nato.Cms.Data
         /// Begins a new transaction on the database and returns the transactions context.
         /// </summary>
         /// <returns>Context for working with the transaction.</returns>
-        public DbContextTransaction BeginTransaction()
+        public ITransaction BeginTransaction()
         {
-            return m_DbContext.Database.BeginTransaction();
+            return new EntityFrameworkTransaction(m_DbContext.Database.BeginTransaction());
         }
 
         /// <summary>

@@ -41,6 +41,7 @@
 /// <reference path="datatables-plugins/sorting/datetime-moment.js" />
 /// <reference path="bootstrap.js" />
 /// <reference path="datatable-genericinit.js" />
+/// <reference path="helpers/inputhelpers.js" />
 /// <reference path="html5shiv-printshiv.js" />
 /// <reference path="html5shiv.js" />
 /// <reference path="jquery-1.11.1.js" />

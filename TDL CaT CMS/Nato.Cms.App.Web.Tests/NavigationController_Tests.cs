@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
@@ -74,8 +75,8 @@ namespace Nato.Cms.App.Web.Tests
                 Group = sampleGroup,
                 Role = Account.Roles.Manager,
                 User = RepositoryFacadeMocker.MockUserSetup().Object.Get(1),
-                ApprovedByHoD = true,
-                ApprovedByManager = true,
+                Approved = true,
+                Activated = true,
                 Status = Account.AccountStatus.Activated
             };
 

@@ -5,6 +5,7 @@ using Moq;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests.Mocks
@@ -107,8 +108,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 Group = MockGroupSetup().Object.Get(1),
                 Role = Account.Roles.Manager,
                 User = MockUserSetup().Object.Get(1),
-                ApprovedByHoD = true,
-                ApprovedByManager = true,
+                Approved = true,
+                Activated = true,
                 Status = Account.AccountStatus.Activated
             };
 
@@ -174,9 +175,9 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 Position = "test",
                 Email = "jack.madderson@borwell.com",
                 Phone = "54619169615",
-                AdditionalAddressInfo = "Malvern Hills Science Park",
-                HouseNo = "Unit 32",
-                Street = "Geraldine Road",
+                AddressLine1 = "Malvern Hills Science Park",
+                AddressLine2 = "Unit 32",
+                AddressLine3 = "Geraldine Road",
                 City = "Malvern",
                 State = "Worcestershire",
                 ZipCode = "WR14 3SZ",

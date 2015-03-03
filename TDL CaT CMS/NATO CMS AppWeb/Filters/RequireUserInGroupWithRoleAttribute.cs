@@ -9,6 +9,7 @@ using System.Web;
 using System.Web.Mvc;
 using Ninject;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters

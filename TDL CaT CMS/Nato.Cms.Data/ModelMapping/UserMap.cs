@@ -47,19 +47,18 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(User.PHONE_MAX_LENGTH);
 
             Property(user => user.NsnDsn)
-                .HasMaxLength(User.NSN_MAX_LENGTH);
+                .HasMaxLength(User.PHONE_MAX_LENGTH);
 
             Property(user => user.Fax)
                 .HasMaxLength(User.PHONE_MAX_LENGTH);
 
-            Property(user => user.AdditionalAddressInfo)
+            Property(user => user.AddressLine1)
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
-            Property(user => user.Street)
-                .IsRequired()
+            Property(user => user.AddressLine2)
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
-            Property(user => user.HouseNo)
+            Property(user => user.AddressLine3)
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.City)
@@ -74,7 +73,7 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasMaxLength(User.ADDRESS_MAX_LENGTH);
 
             Property(user => user.AspNetMembershipId)
-                .IsRequired();
+                .IsOptional();
 
             Property(user => user.SuperUser)
                 .IsRequired();

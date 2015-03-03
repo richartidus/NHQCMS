@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -353,15 +354,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
-        /// Additional information about the users address.
+        /// The 1st line of the users address.
         /// </summary>
-        public string AdditionalAddressInfo
+        public string AddressLine1
         {
             get
             {
                 if (m_cmsUser != null)
                 {
-                    return m_cmsUser.AdditionalAddressInfo;
+                    return m_cmsUser.AddressLine1;
                 }
                 else
                 {
@@ -372,7 +373,7 @@ namespace Nato.Cms.App.Web.Users
             {
                 if (m_cmsUser != null)
                 {
-                    m_cmsUser.AdditionalAddressInfo = value;
+                    m_cmsUser.AddressLine1 = value;
                 }
                 else
                 {
@@ -382,15 +383,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
-        /// The users house number.
+        /// The 2nd line of the users address.
         /// </summary>
-        public string HouseNo
+        public string AddressLine2
         {
             get
             {
                 if (m_cmsUser != null)
                 {
-                    return m_cmsUser.HouseNo;
+                    return m_cmsUser.AddressLine2;
                 }
                 else
                 {
@@ -401,7 +402,7 @@ namespace Nato.Cms.App.Web.Users
             {
                 if (m_cmsUser != null)
                 {
-                    m_cmsUser.HouseNo = value;
+                    m_cmsUser.AddressLine2 = value;
                 }
                 else
                 {
@@ -411,15 +412,15 @@ namespace Nato.Cms.App.Web.Users
         }
 
         /// <summary>
-        /// The users street address.
+        /// The 3rd line of the users address.
         /// </summary>
-        public string Street
+        public string AddressLine3
         {
             get
             {
                 if (m_cmsUser != null)
                 {
-                    return m_cmsUser.Street;
+                    return m_cmsUser.AddressLine3;
                 }
                 else
                 {
@@ -430,7 +431,7 @@ namespace Nato.Cms.App.Web.Users
             {
                 if (m_cmsUser != null)
                 {
-                    m_cmsUser.Street = value;
+                    m_cmsUser.AddressLine3 = value;
                 }
                 else
                 {
@@ -921,10 +922,19 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>Users role in group. Throws exception if the user is not in the group.</returns>
         public Account.Roles GetRoleInGroup(Group group)
         {
-            var roleInGroup = m_accountRepository.Get().Where(account =>
+            var roleInGroup = default(Account.Roles);
+
+            if (SuperUser)
+            {
+                roleInGroup = Account.Roles.Manager;
+            }
+            else
+            {
+                roleInGroup = m_accountRepository.Get().Where(account =>
                 Equals(account.User, m_cmsUser)
                 && account.Status == Account.AccountStatus.Activated
                 && Equals(account.Group, group)).Select(account => account.Role).First();
+            }
 
             return roleInGroup;
         }
@@ -999,7 +1009,11 @@ namespace Nato.Cms.App.Web.Users
         /// <returns>SystemUser for the user if found, null otherwise.</returns>
         public static SystemUser GetByUser(User user, IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
         {
-            var membershipUser = membershipService.GetUser(user.AspNetMembershipId);
+            var membershipUser = default(MembershipUser);
+            if (user.AspNetMembershipId != null)
+            {
+                membershipUser = membershipService.GetUser(user.AspNetMembershipId);
+            }    
 
             UserProfile profile = null;
             if (membershipUser != null)

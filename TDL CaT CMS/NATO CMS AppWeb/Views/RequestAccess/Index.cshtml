@@ -1,7 +1,7 @@
 @using Nato.Cms.App.Web.Helpers
 @using CmsUser = Nato.Cms.Models.Domain.User
 
-@model Nato.Cms.App.Web.Models.RequestAccessViewModel
+@model Nato.Cms.App.Web.Models.AccessRequestViewModel
 @{
     ViewBag.Title = "Request Access";
 }
@@ -16,18 +16,6 @@
 
         <div class="col-md-4">
             <h4>Personal</h4>
-            <div class="form-group">
-                @Html.LabelFor(model => model.GroupId)
-                @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.GroupId)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.UserType)
-                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.UserType)
-            </div>
-
             <div class="form-group">
                 @Html.LabelFor(model => model.Status)
                 @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
@@ -70,13 +58,37 @@
                 @Html.ValidationMessageFor(model => model.NationId)
             </div>
 
-            <div class="form-group">
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.OrganisationId)
+                @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.OrganisationId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff Group")
+                @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
+            </div>
+
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
                 @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Organisation)
             </div>
 
-            <div class="form-group">
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.GroupId)
+                @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.GroupId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.UserType)
+                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.UserType)
+            </div>
+
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.Position)
                 @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Position)
@@ -97,8 +109,8 @@
                 @Html.ValidationMessageFor(model => model.AdditionalEmail)
             </div>
 
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.NsnDsn)
+            <div class="form-group">
+                @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
                 @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.NsnDsn)
             </div>
@@ -125,21 +137,21 @@
         <div class="col-md-4">
             <h4>Address</h4>
             <div class="form-group">
-                @Html.LabelFor(model => model.AdditionalAddressInfo)
-                @Html.TextBoxFor(model => model.AdditionalAddressInfo, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.AdditionalAddressInfo)
+                @Html.LabelFor(model => model.AddressLine1)
+                @Html.TextBoxFor(model => model.AddressLine1, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AddressLine1)
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.HouseNo)
-                @Html.TextBoxFor(model => model.HouseNo, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.HouseNo)
+                @Html.LabelFor(model => model.AddressLine2)
+                @Html.TextBoxFor(model => model.AddressLine2, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AddressLine2)
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.Street)
-                @Html.TextBoxFor(model => model.Street, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Street)
+                @Html.LabelFor(model => model.AddressLine3)
+                @Html.TextBoxFor(model => model.AddressLine3, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AddressLine3)
             </div>
 
             <div class="form-group">
@@ -179,11 +191,13 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter")
+    <script src="~/Scripts/Helpers/inputHelpers.js"></script>
 
     @(Html.GetEnums<CmsUser.Statuses>())
     @(Html.GetEnums<CmsUser.SubStatuses>())
+    @(Html.GetEnums<CmsUser.NatoOrganisations>())
 
-    <script>
+    <script type="text/javascript">
         /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
         var statusInput;
 
@@ -196,8 +210,23 @@
         /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
         var titleInput;
 
-        /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
-        var nsnInput;
+        /// <field name="natoOrganisationInput" type="Object">jQuery object of the NATO Organisation input element.</field>
+        var natoOrganisationInput;
+
+        /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
+        var associatedBodyInput;
+
+        /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
+        var organisationInput;
+
+        /// <field name="positionInput" type="Object">jQuery object of the Position / Job Title input element.</field>
+        var positionInput;
+
+        /// <field name="groupInput" type="Object">jQuery object of the Group input element.</field>
+        var groupInput;
+
+        /// <field name="userTypeInput" type="Object">jQuery object of the User Type input element.</field>
+        var userTypeInput;
 
         $(document).ready(function () {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
@@ -214,7 +243,12 @@
             subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
             rankInput = $("#@Html.IdFor(model => model.RankId)");
             titleInput = $("#@Html.IdFor(model => model.TitleId)");
-            nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
+            natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
+            associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
+            organisationInput = $("#@Html.IdFor(model => model.Organisation)");
+            positionInput = $("#@Html.IdFor(model => model.Position)");
+            groupInput = $("#@Html.IdFor(model => model.GroupId)");
+            userTypeInput = $("#@Html.IdFor(model => model.UserType)");
         }
 
         function showInputsWithValues() {
@@ -224,12 +258,17 @@
                 subStatusInput,
                 rankInput,
                 titleInput,
-                nsnInput
+                natoOrganisationInput,
+                associatedBodyInput,
+                organisationInput,
+                positionInput,
+                groupInput,
+                userTypeInput
             ];
 
-            inputsToCheck.forEach(function (input) {
-                if (input.val() != "") {
-                    showAndRequireInput(input);
+            jQuery.each(inputsToCheck, function (index, input) {
+                if (input.val() !== "" || input.hasClass("input-validation-error")) {
+                    inputHelpers.showAndRequireInput(input);
                 }
             });
         }
@@ -239,122 +278,80 @@
 
             statusInput.change(onStatusChange);
             subStatusInput.change(onSubStatusChange);
+            natoOrganisationInput.change(onNatoOrganisationChange);
         }
 
         function onStatusChange() {
             /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(true, true);
+            var selectedStatus = inputHelpers.getValueAsInt(statusInput);
 
-            var selectedStatus = getValueAsInt(statusInput);
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput];
+            if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
+                inputsToHide.push(organisationInput, positionInput);
+            }
+            inputHelpers.hideInputs(inputsToHide);
             
+            var inputsToRequire = [];
             switch (selectedStatus) {
-                case Enum.Statuses.Government:
-                case Enum.Statuses.NATO:
-                    showAndRequireInput(subStatusInput);
-                    showAndRequireInput(nsnInput);
-                    break;
                 case Enum.Statuses.Military:
-                    showAndRequireInput(rankInput);
-                    showAndRequireInput(nsnInput);
+                    inputsToRequire = [rankInput, organisationInput, positionInput, groupInput, userTypeInput];
+                    break;
+                case Enum.Statuses.Government:
+                    inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
+                    break;
+                case Enum.Statuses.NATO:
+                    inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
                     break;
                 case Enum.Statuses.Industry:
-                    showAndRequireInput(titleInput);
+                    inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
                     break;
             }
+
+            jQuery.each(inputsToRequire, function (index, input) {
+                inputHelpers.showAndRequireInput(input);
+            });
         }
 
         function onSubStatusChange() {
             /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            resetStatusRelatedInputs(false, false);
+            var inputsToHide = [rankInput, titleInput];
+            inputHelpers.hideInputs(inputsToHide);
 
-            var selectedSubStatus = getValueAsInt(subStatusInput);
+            var selectedSubStatus = inputHelpers.getValueAsInt(subStatusInput);
 
             switch (selectedSubStatus) {
                 case Enum.SubStatuses.Military:
-                    showAndRequireInput(rankInput);
+                    inputHelpers.showAndRequireInput(rankInput);
                     break;
                 case Enum.SubStatuses.Civilian:
-                    showAndRequireInput(titleInput);
+                    inputHelpers.showAndRequireInput(titleInput);
                     break;
             }
         }
 
-        function showAndRequireInput(input) {
-            /// <summary>Shows the passed input and makes it a required field.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show.</param>
+        function onNatoOrganisationChange() {
+            /// <summary>Event handler for when the NATO Organisation field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            changeFormGroupVisibility(input, true);
-            changeInputRequired(input, true);
-        }
+            var selectedOrganisation = inputHelpers.getValueAsInt(natoOrganisationInput);
 
-        function resetStatusRelatedInputs(includeSubStatus, includeNsn) {
-            /// <summary>Resets input fields related to the Status input field (excluding the Status input itself).</summary>
-            /// <param name="includeSubStatus" type="Boolean">True to also reset the SubStatus input, false to skip it.</param>
-            /// <param name="includeNsn" type="Boolean">True to also reset the NATO / National Communications Network input, false to skip it.</param>
-
-            var inputsToReset = [
-                rankInput,
-                titleInput
-            ];
-
-            if (includeSubStatus) {
-                inputsToReset.unshift(subStatusInput);
+            var inputsToHide = [];
+            if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
+                inputsToHide = [groupInput, userTypeInput];
+                inputHelpers.showAndRequireInput(associatedBodyInput);
+                inputHelpers.showAndRequireInput(positionInput);
             }
-
-            if (includeNsn) {
-                inputsToReset.push(nsnInput);
-            }
-
-            inputsToReset.forEach(function (input) {
-                changeFormGroupVisibility(input, false);
-                changeInputRequired(input, false);
-                clearInput(input);
-            });
-        }
-
-        function changeInputRequired(input, required) {
-            /// <summary>Sets whether the passed input is required or not.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which needs to be required or not.</param>
-            /// <param name="required" type="Boolean">True to require the input, false otherwise.</param>
-
-            if (required) {
-                input.rules("add", "required");
+            else if(!isNaN(selectedOrganisation)) {
+                inputsToHide = [associatedBodyInput];
+                inputHelpers.showAndRequireInput(groupInput);
+                inputHelpers.showAndRequireInput(userTypeInput);
             }
             else {
-                input.rules("remove", "required");
+                inputsToHide = [associatedBodyInput, groupInput, userTypeInput];
             }
-        }
 
-        function changeFormGroupVisibility(input, show) {
-            /// <summary>Hides or shows a form group by adding/removing the hide class to the passed inputs closest form-group classed element.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show or hide.</param>
-            /// <param name="show" type="Boolean">True to show the form group, false to hide it.</param>
-            
-            var formGroup = input.closest(".form-group");
-
-            if (show) {
-                formGroup.removeClass("hide");
-            }
-            else {
-                formGroup.addClass("hide");
-            }
-        }
-
-        function clearInput(input) {
-            /// <summary>Sets the value of the passed input to be empty.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field to clear.</param>
-
-            input.val("");
-        }
-
-        function getValueAsInt(field) {
-            /// <summary>Gets the value of the passed input as an integer.</summary>
-            /// <param name="field" type="Object">jQuery object of the input field containing the value.</param>
-            /// <returns type="Number">Value of the field as an integer.</returns>
-
-            return parseInt(field.val());
+            inputHelpers.hideInputs(inputsToHide);
         }
     </script>
 }
