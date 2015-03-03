@@ -346,7 +346,3 @@ input[type="checkbox"].input-validation-error {
     padding-bottom: 3px;
 }
 
-close {
-    color: red;
-    font-size: 1.5em;
-}

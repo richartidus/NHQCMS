@@ -10,6 +10,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
     public class ReportAgendaItemViewModel
     {
         /// <summary>
+        /// The Id of the Report Agenda Item.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// The Sub-Title of the document, for example:
         ///     1.1. Agreement of the 11th TDL CaT Meeting Agenda
         /// </summary>
@@ -19,6 +24,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
         /// The retaliative position within a list on the view that this item should appear.
         /// </summary>
         public int Position { get; set; }
+
+        /// <summary>
+        /// The Id that the Agenda Item belongs to.
+        /// </summary>
+        public int SectionHeaderId { get; set; }
 
         /// <summary>
         /// A list of all the Report References that belong to this given Agenda Item.

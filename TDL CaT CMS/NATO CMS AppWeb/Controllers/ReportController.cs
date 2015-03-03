@@ -69,6 +69,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes the data from the view.
+        /// </summary>
+        /// <param name="reportAgendaItemViewModel">Data from the view, this is converted to a Domain Model.</param>
+        /// <returns>Returns a JSON result containing the successfulness of the transaction</returns>
+        [HttpPost]
+        public JsonResult SaveReportAgendaItem(ReportAgendaItemViewModel reportAgendaItemViewModel)
+        {
+            return SaveAgendaItem(reportAgendaItemViewModel);
+        }
+
+        /// <summary>
         /// Method responsible for actually saving the section header. Performs validation on the view model
         /// to ensure that the data is valid.
         /// </summary>
@@ -81,6 +92,34 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sectionHeader = ConvertSectionHeaderToDomainModel(reportSectionHeaderViewModel);
                 repository.ReportSectionHeaderRepository.Save(sectionHeader);
+                returnable.Success = true;
+            }
+            catch (DbUpdateException)
+            {
+                returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
+            }
+            catch (ArgumentNullException)
+            {
+                returnable.ExceptionMessage = "Name cannot be null";
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                returnable.ExceptionMessage = "Name cannot be greater than 256 characters";
+            }
+            catch (ArgumentException)
+            {
+                returnable.ExceptionMessage = "Name cannot be white space";
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        private JsonResult SaveAgendaItem(ReportAgendaItemViewModel reportAgendaItemViewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var agendaItem = ConvertAgendaItemToDomainModel(reportAgendaItemViewModel);
+                repository.ReportAgendaItemRepository.Save(agendaItem);
                 returnable.Success = true;
             }
             catch (DbUpdateException)
@@ -181,6 +220,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Changes a Report Agenda Item view model to a domain model.
+        /// </summary>
+        /// <param name="reportAgendaItemViewModel">The data from the view.</param>
+        /// <returns>Domain Model.</returns>
+        private ReportAgendaItem ConvertAgendaItemToDomainModel(ReportAgendaItemViewModel reportAgendaItemViewModel)
+        {
+            var agendaItem = new ReportAgendaItem(reportAgendaItemViewModel.Id)
+            {
+                Name = reportAgendaItemViewModel.Name,
+                Position = reportAgendaItemViewModel.Position,
+                ReportSectionHeaderId = reportAgendaItemViewModel.SectionHeaderId
+            };
+            return agendaItem;
+        }
+
+        /// <summary>
+        /// Order the Agenda Items based on the position.
+        /// </summary>
+        /// <param name="unorderedSectionHeaders"></param>
+        /// <returns></returns>
+        private List<ReportAgendaItemViewModel> OrderAgendaItems(IEnumerable<ReportAgendaItemViewModel> unorderedAgendaItems)
+        {
+            var orderedAgendaItems = unorderedAgendaItems
+                .OrderBy(sh => sh.Position);
+            return orderedAgendaItems.ToList();
+        }
+
+        /// <summary>
         /// Given a Section Header, return all the Agenda Items pertaining to that Section Header.
         /// </summary>
         /// <param name="viewModel">Id of the Section Header from the view.</param>
@@ -217,7 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 reportAgendaItemViewModel.Add(viewModel);
             }
-            return reportAgendaItemViewModel;
+            return OrderAgendaItems(reportAgendaItemViewModel);
         }
     }
 }

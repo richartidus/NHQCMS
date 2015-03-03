@@ -8,6 +8,7 @@
         color: red;
         font-size: 1.5em;
     }
+
     label.error {
         color: #a94442;
     }
@@ -156,7 +157,7 @@
 <!--======================================================================================-->
 <!--             Contains all the DOM elements to do with the Agenda Item.             -->
 <!------------------------------------------------------------------------------------------>
-<div id="reportAgendaItem" class="panel panel-default panel-warning" hidden>
+<div id="reportAgendaItem" class="panel panel-default panel-warning">
     <div class="panel-heading">
         <h3 class="panel-title">Agenda Item</h3>
     </div>
@@ -269,6 +270,7 @@
 
         // Hide the exception.
         $("#reportSectionHeaderException").hide();
+        $("#reportAgendaItem").hide();
 
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
@@ -367,8 +369,38 @@
                 },
             });
 
+            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
+            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
+            $("#addNewAgendaItemForm").validate({
+                rules: {
+                    newAgendaItem: {
+                        required: true,
+                        maxlength: 256,
+                    },
+                    newAgendaItemPosition: {
+                        required: true,
+                        number: true,
+                    }
+                },
+                messages: {
+                    newAgendaItem: {
+                        required: "An Agenda Item Title is required!",
+                        maxlength: "Agenda Item cannot be longer than 256 characters!",
+                    },
+                    newAgendaItemPosition: {
+                        required: "A Position for the Agenda Item is required!",
+                        number: "Please enter a valid position (number)",
+                    },
+                }, highlight: function (element) {
+                    $(element).parent().addClass('has-error has-feedback');
+                }, unhighlight: function (element) {
+                    $(element).parent().removeClass('has-error has-feedback');
+                },
+            });
 
-        });
+        }); // End document.ready
+
+
 
         // [Edit Section Header Close]
         // When the red "X" is pressed to close the Edit window for Section Header,
@@ -376,6 +408,12 @@
         $("#editSectionHeaderCloseButton").on('click', function () {
             console.info("Edit Section Header Close Button was pressed");
             $("#sectionHeaderEditSection").attr("hidden", true);
+        });
+
+        // [Edit Agenda Item Close]
+        $("#addAgendaItemCloseButton").on('click', function () {
+            console.info("Edit Agenda Item Close Button was pressed");
+            $("#agendaItemAddAgenda").attr("hidden", true);
         });
 
         // [Edit pop-up Section Header Show]
@@ -403,7 +441,7 @@
         // the SaveSectionHeader method is called, else a warning is sent to the console with the
         // jQuery Validator taking over - displaying red warnings where the items are invalid.
         $("#saveSectionHeader").on('click', function () {
-            if ($("#addNewSectionHeaderForm").valid()) {
+            if ($("#addNewAgendaItemForm").valid()) {
                 console.info("The Section Header Edit form was valid");
                 var data = {
                     ReportId: '@Model.Id',
@@ -415,6 +453,25 @@
                 console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
         });
+
+        // [Agenda Item Add Save]
+        // When the save button is pressed, the form is checked for a valid state, if valid, then
+        // the SaveSectionHeader method is called, else a warning is sent to the console with the
+        // jQuery Validator taking over - displaying red warnings where the items are invalid.
+        $("#saveAgendaItem").on('click', function () {
+            if ($("#addNewAgendaItemForm").valid()) {
+                console.info("The Agenda Item save form was valid");
+                var data = {
+                    SectionHeaderId: $("#dropDownHeader :selected").val(),
+                    Position: $("#newAgendaItemPosition").val(),
+                    Name: $("#newAgendaItem").val()
+                };
+                SaveAgendaItem(data);
+            } else {
+                console.warn("The Agenda Item form was invalid. Nothing was sent to the server");
+            };
+        });
+
 
         // [Edit Section Data Population]
         // The Edit Section needs to display the data pertaining to the currently selected Section Header.
@@ -437,6 +494,17 @@
             $("#sectionHeaderEditSection").attr("hidden", true);
             $("#sectionHeaderAddSection").removeAttr("hidden");
             $("#newSectionTitle").focus();
+        });
+
+        // [Add Agenda Item Show]
+        // When the Section Header "Add" button is clicked, the "Edit" Section should be hidden and the
+        // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
+        // The button click event should be logged in the console window.
+        $("#reportAgendaItemAddButton").on('click', function () {
+            console.info("The Report Agenda Item add button was clicked");
+            $("#agendaItemEditSection").attr("hidden", true);
+            $("#agendaItemAddAgenda").removeAttr("hidden");
+            $("#newAgendaItem").focus();
         });
 
         // [Section Header Drop Down Change]
@@ -579,6 +647,7 @@
         // [Called by UpdateSectionHeaderDropDown()]
         // if Section Headers exist, then run this method to format the Section Header Section view.
         function AgendaItemsNonexistent(message) {
+            $("#reportAgendaItem").show();
             $("#reportAgendaItemTitle").empty();
             $("#dropDownAgenda").empty();
             $("#reportAgendaItem").removeClass("panel-success");
@@ -595,6 +664,7 @@
         // [Called by UpdateSectionHeaderDropDown()]
         // if Section Headers DO NOT exist, then run this method to format the Section Header Section view.
         function AgendaItemsExist() {
+            $("#reportAgendaItem").show();
             $("#reportAgendaItem").removeClass("panel-warning");
             $("#reportAgendaItem").addClass("panel-success");
             $("#reportAgendaItemEditButton").removeAttr("disabled");
@@ -615,6 +685,30 @@
                     if (response.Success === true) {
                         $("#addSectionHeaderCloseButton").click();
                         
+                    } else {
+                        console.warn(response.ExceptionMessage);
+                        ProcessExceptionMessage(response);
+                    };
+                },
+                fail: function () {
+                    console.warn("Failed to save Report Section Header");
+                }
+            });
+        };
+
+        // [Save Agenda Item]
+        // Sends a new or edited Agenda Item back to the Server.
+        function SaveAgendaItem(data) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("SaveReportAgendaItem", "Report")',
+                data: data,
+                success: function (response) {
+                    if (response.Success === true) {
+                        $("#newAgendaItem").val("");
+                        $("#newAgendaItemPosition").val("");
+                        $("#addAgendaItemCloseButton").click();
+                        UpdateAgendaItemDropDown();
                     } else {
                         console.warn(response.ExceptionMessage);
                         ProcessExceptionMessage(response);
