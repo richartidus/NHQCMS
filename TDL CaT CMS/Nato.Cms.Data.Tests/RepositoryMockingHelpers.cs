@@ -21,7 +21,7 @@ namespace Nato.Cms.Data.Tests
         /// <typeparam name="TModel">The model to use in the mock repository.</typeparam>
         /// <param name="samples">List of sample models that the repository will return.</param>
         /// <returns>Mocked repository containing passed samples.</returns>
-        public static Mock<TRepository> GetMockedRepositoryWithSamples<TRepository, TModel>(List<TModel> samples)
+        public static Mock<TRepository> GetMockedRepositoryWithSamples<TRepository, TModel>(IEnumerable<TModel> samples)
             where TRepository : class, IBasicRepository<TModel, int>
             where TModel : DataStoreEntityBase<int>
         {
