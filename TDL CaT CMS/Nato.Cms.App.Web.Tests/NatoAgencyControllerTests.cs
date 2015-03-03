@@ -102,9 +102,7 @@ namespace Nato.Cms.App.Web.Tests
             repo.Setup(r => r.Get(false)).Throws(exception);
             var controller = new NatoAgencyController(repo.Object);
             ExecuteControllerAction(controller);
-
             Assert.AreEqual(exception.Message,controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
-
         }
 
         /// <summary>

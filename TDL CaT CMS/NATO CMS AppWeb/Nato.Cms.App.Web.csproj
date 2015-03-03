@@ -189,6 +189,7 @@
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
