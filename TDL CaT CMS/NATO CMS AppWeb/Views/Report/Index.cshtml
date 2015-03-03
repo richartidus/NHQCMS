@@ -758,6 +758,7 @@
                 success: function (response) {
                     if (response.Success === true) {
                         $("#addSectionHeaderCloseButton").click();
+                        UpdateSectionHeaderDropDown();
                         
                     } else {
                         console.warn(response.ExceptionMessage);
