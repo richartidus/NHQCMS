@@ -1,3 +1,4 @@
+using System;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services.UrlService;
@@ -11,7 +12,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public class AccessRequestNhqc3sWorkflow : AccessRequestBaseWorkflow
     {
         /// <summary>
-        /// Creates a new work flow to handle access requests for standard users.
+        /// Creates a new work flow to handle access requests for NHQC3S users.
         /// </summary>
         /// <param name="rankTitleRepository">Repository to access rank/title data.</param>
         /// <param name="participatingEntityRepository">Repository to access participating entity data.</param>
@@ -31,5 +32,25 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             : base(
                 rankTitleRepository, participatingEntityRepository, userRepository, accountRepository,
                 notificationRepository, groupRepository, urlService, mailHandler, account) { }
+
+        public override void CreateRequest(IAccessRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void NotifySubmission()
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void Approve(User invoker, Account.Roles actualRole)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void Activate(User invoker, Account.Roles? actualRole = null)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

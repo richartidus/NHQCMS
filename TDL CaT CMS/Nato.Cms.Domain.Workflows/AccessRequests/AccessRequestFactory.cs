@@ -99,6 +99,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case Account.Roles.HeadOfDelegation:
                     workflow = new AccessRequestUserHodWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler, account);
                     break;
+                case Account.Roles.Manager:
+                    workflow = new AccessRequestNhqc3sWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler, account);
+                    break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");
             }
