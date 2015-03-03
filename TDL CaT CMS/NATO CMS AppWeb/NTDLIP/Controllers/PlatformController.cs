@@ -126,25 +126,64 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Create a new Platform Details model for use in the Details View
         /// </summary>
         /// <param name="platformID">Id of the platform to retrieve</param>
-        /// <returns></returns>
+        /// <returns>new PlatformDetails Model</returns>
         private PlatformDetailsViewModel CreateDetailsViewModel(int platformID)
         {
             var platform = _facade.PlatformRepository.Get(platformID);
           
                 var model = new PlatformDetailsViewModel()
                 {
+                    ID = platform.Id,
                     Name = platform.Name,
                     Nation = platform.Owner.Name,
                     Version = platform.Version,
                     Service = platform.Service.Name,
-                    RoleName = platform.Role.Name
+                    RoleName = platform.Role.Name,
+                    DataLinks = CreateDataLinkModels(platform.DataLinks)
 
                 };
 
             return model;
+        }
 
+        public JsonResult GetModelDataLink(int platformId, int dataLinkId)
+        {
+           var platform = _facade.PlatformRepository.Get(platformId);
+           var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
+            return Json(new 
+            { 
+                ID = dataLink.Id, 
+                Name = dataLink.DataLink.Name, 
+                Priority = dataLink.DataLinkImplementationPriority.Name,
+                StartYear = dataLink.StartDate.Year.ToString(),
+                EndYear = dataLink.EndDate.Year.ToString(),
+            }, JsonRequestBehavior.AllowGet);
 
         }
+
+        /// <summary>
+        /// Create a list of DataLinkViewModels
+        /// </summary>
+        /// <param name="dataLinks">Data links to implement into models</param>
+        /// <returns></returns>
+        public IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinks)
+        {
+            ICollection<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
+            foreach(var link in dataLinks)
+            {
+                dataLinkModels.Add(new DataLinkViewModel()
+                    {
+                        DataLinkID = link.DataLinkId,
+                        DataLinkName = link.DataLink.Name,
+                        Priority = link.DataLinkImplementationPriority.Name,
+                        EndYear = link.EndDate.Year,
+                        StartYear = link.StartDate.Year
+                    });
+            }
+
+            return dataLinkModels;
+        }
+
 
         /// <summary>
         /// filter the platforms by filter parameters provided by the ViewModel
