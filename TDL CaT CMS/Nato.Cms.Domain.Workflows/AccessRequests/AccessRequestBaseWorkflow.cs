@@ -289,9 +289,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 requestedGroup = GroupRepository.Get(group => group.SupportStaff.Id == request.AssociatedBodyId).First();
             }
+            else if (request.GroupId != null)
+            {
+                requestedGroup = GroupRepository.Get((int) request.GroupId);
+            }
             else
             {
-                requestedGroup = GroupRepository.Get((int)request.GroupId);
+                throw new ArgumentException("Could not obtain the requested group.");
             }
 
             var account = new Account
