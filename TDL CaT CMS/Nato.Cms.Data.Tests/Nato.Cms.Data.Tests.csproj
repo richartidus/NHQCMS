@@ -67,6 +67,7 @@
     <Compile Include="SqlServerObjectIdentifierBracketer_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SqlErrorHandler_Tests.cs" />
+    <Compile Include="RepositoryMockingHelpers.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
