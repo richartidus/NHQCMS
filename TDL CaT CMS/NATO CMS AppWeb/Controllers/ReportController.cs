@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.ViewModels;
@@ -32,13 +33,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// Navigate to /Report to get the default Index result.
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
-        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
-        //[GroupSideBar("id", GroupSource.MeetingId)]
         public ActionResult Index(int id)
         {
+            var report = repository.ReportRepository.Get(id);
+            var groupId = report.Meeting.GroupId;
             var viewModel = new ReportViewModel
             {
-                Id = id
+                Id = id,
+                GroupId = groupId
             };
             return View(viewModel);
         }
@@ -271,7 +273,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(agendaItems, JsonRequestBehavior.AllowGet);
         }
 
-
+        /// <summary>
+        /// Given a list of Report Agenda Items from the database, convert these to the view model.
+        /// </summary>
+        /// <param name="listOfAgendaItems"></param>
+        /// <returns></returns>
         private IEnumerable<ReportAgendaItemViewModel> convertListOfAgendaItemsToViewModel(IEnumerable<ReportAgendaItem> listOfAgendaItems)
         {
             var reportAgendaItemViewModel = new List<ReportAgendaItemViewModel>();
@@ -288,5 +294,49 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return OrderAgendaItems(reportAgendaItemViewModel);
         }
+
+        [HttpPost]
+        public JsonResult GetExistingReferences(ReportReferencesViewModel viewModel)
+        {
+            var viewModelRefernces = new List<ReportReferencesViewModel>();
+            var references = repository.ReportReferencesRepository
+                .Get(r => r.ReportAgendaItemId == viewModel.DocumentId
+                && r.DocumentTypeId == viewModel.DocumentTypeId
+                && r.ReportAgendaItemId == viewModel.AgendaId);
+            if (references.Count() > uint.MinValue)
+            {
+                viewModelRefernces = ConvertReferencesToViewModel(references);
+            }
+
+            return Json(viewModelRefernces, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Converts a Reference Domain model into a Reference view model.
+        /// </summary>
+        /// <param name="references"></param>
+        /// <returns></returns>
+        private List<ReportReferencesViewModel> ConvertReferencesToViewModel(IEnumerable<ReportReference> references)
+        {
+            var returnable = default(List<ReportReferencesViewModel>);
+            foreach (var reference in references)
+            {
+                returnable.Add(
+                    new ReportReferencesViewModel
+                    {
+                        RevisionId = reference.DocumentId,
+                        Order = reference.Order,
+                        Group = reference.Document.Meeting.Group.Name,
+                        Type = reference.DocumentType.Name,
+                        RevisionName = reference.Document.Name,
+                        Id = reference.Id
+                    });
+            }
+            returnable = returnable.OrderBy(r => r.Order)
+                .ToList();
+            return returnable;
+        }
+
+
     }
 }

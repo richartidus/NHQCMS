@@ -21,6 +21,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
         public int MeetingId { get; set; }
 
         /// <summary>
+        /// The Group e.g. TDL CaT.
+        /// </summary>
+        public int GroupId { get; set; }
+
+        /// <summary>
         /// The Report Section Headers all belong to a meeting. Thus, all the Section Headers
         /// for a particular Agenda Meeting will end up in here.
         /// </summary>

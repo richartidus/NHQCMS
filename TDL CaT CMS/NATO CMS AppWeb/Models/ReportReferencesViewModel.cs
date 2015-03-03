@@ -8,6 +8,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
     /// </summary>
     public class ReportReferencesViewModel
     {
+        public int Id { get; set; }
+
+        /// <summary>
+        /// The order that the Report Reference should be in.
+        /// </summary>
         public int Order { get; set; }
 
         /// <summary>
@@ -16,9 +21,27 @@ namespace Nato.Cms.Models.Domain.ViewModels
         public int DocumentId { get; set; }
 
         /// <summary>
+        /// The Id of the Agenda that the Reference belongs to.
+        /// </summary>
+        public int AgendaId { get; set; }
+
+        /// <summary>
         /// The DocumentType (working paper etc) is being stored because access to the type is needed,
         /// but this cannot be access through <see cref="Document"/>.
         /// </summary>
         public int DocumentTypeId { get; set; }
+
+        /// <summary>
+        /// The Document.
+        /// </summary>
+        public int RevisionId { get; set; }
+
+        public string Group { get; set; }
+
+        public string Type { get; set; }
+
+        public string RevisionName { get; set; }
+
+
     }
 }

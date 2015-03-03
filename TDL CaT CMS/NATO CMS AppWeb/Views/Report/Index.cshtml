@@ -10,7 +10,6 @@
     label.error {
         color: #a94442;
     }
-	
 </style>
 
 <!--The Ajax warning message-->
@@ -34,8 +33,6 @@
     <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
 </script>
 <!--End templates for the Section Header-->
-
-
 <!--Template for the Agenda Item-->
 <script id="reportAgendaItemTemplate" type="application/html-template">
     <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
@@ -44,19 +41,23 @@
     <p class="text-warning">{{report-agenda-item-message}}</p>
 </script>
 <!--End Template for the Agenda Item-->
-
 <!--Template for the References-->
-<script id="reportReferencesTemplate" type="application/html-template">
-
+<script id="reportAddedReferenceTemplate" type="application/html-template">
+    <tr data-document-revision='{{unique-id}}'>
+        <td>{{order}}</td>
+        <td>{{group}}</td>
+        <td>{{type}}</td>
+        <td>{{documentname}}</td>
+        <td><button class="deleteReference btn btn-xs btn-danger" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">Delete</button></td>
+    </tr>
 </script>
 <!--End Template for the References-->
-
 <!--Template for the Actions-->
 <script id="reportActionsTemplate" type="application/html-template">
 
 </script>
 <!--End Template for the Actions-->
-
+<h2>Reports</h2>
 <!--Repose Exception Messages end up here.-->
 <div id="reportSectionHeaderException" class="alert alert-warning" role="alert"></div>
 
@@ -151,9 +152,8 @@
     </ul>
 </div>
 <!--End Section Header-->
-
 <!--======================================================================================-->
-<!--             Contains all the DOM elements to do with the Agenda Item.             -->
+<!--             Contains all the DOM elements to do with the Agenda Item.                -->
 <!------------------------------------------------------------------------------------------>
 <div id="reportAgendaItem" class="panel panel-default panel-warning">
     <div class="panel-heading">
@@ -243,10 +243,64 @@
     </ul>
 </div>
 <!--End Agenda Item-->
+<!--======================================================================================-->
+<!--           Contains all the DOM elements to do with the References Item.              -->
+<!------------------------------------------------------------------------------------------>
 
-<div id="reportAgendaItems">
+<div id="ReferenceView">
+    <div class="panel panel-success">
+        <div class="panel-heading">
+            <h3 class="panel-title">References</h3>
+        </div>
+        <div class="panel-body">
+            <div class="well well-sm">
+                <form class="form-inline">
+                    <label for="referenceGroup">Filter by Group: </label>
+                    <select id="referenceGroup" class="form-control">
+                        <!--Populated by the GetGroups JS method.-->
+                    </select>
+                    <label for="referenceType">Filter by Type: </label>
+                    <select id="referenceType" class="form-control">
+                        <!--Populated by the GetTypes JS method.-->
+                    </select>
+                </form>
+            </div>
+            <div id="selectDocumentFormError"></div>
+            <div id="selectDocumentForm" class="well well-sm">
 
+                <form class="form-inline">
+                    <label for="referenceDocuments">Document: </label>
+                    <select id="referenceDocuments" class="form-control">
+                        <!--Populated by the GetDocuments JS method.-->
+                    </select>
+                    <label for="referenceOrder">Order: </label>
+                    <input required id="referenceOrder" type="text" class="form-control">
+                    <button class="btn btn-primary" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
+                </form>
+
+            </div>
+        </div>
+        <div id="referenceNotFound"></div>
+        <div id="referenceTable">
+            <table class="table table-condensed">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Group</th>
+                        <th>Type</th>
+                        <th>Document Name</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="addedReference"></tbody>
+            </table>
+        </div>
+    </div>
 </div>
+<!--End Report References-->
+
+
+
 
 <div id="reportReferences">
 
@@ -269,6 +323,7 @@
         // Hide the exception.
         $("#reportSectionHeaderException").hide();
         $("#reportAgendaItem").hide();
+        $("#ReferenceView").hide();
 
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
@@ -453,7 +508,7 @@
             console.info("Add Agenda Item Close Button was pressed");
             $("#agendaItemAddAgenda").hide();
         });
-        
+
 
         // [Edit pop-up Section Header Show]
         // When the "Edit" button for Section Header is clicked, the event should be logged,
@@ -538,7 +593,7 @@
         // The Edit Section needs to display the data pertaining to the currently selected Agenda Item.
         // It also ensures that the cursor is focused on the Agenda Item's title.
         function UpdateEditAgendaItemData() {
-            
+
             $("#editAgendaItemTitle").empty();
             var title = $("#dropDownAgenda :selected").text();
             $("#editAgendaItemTitle").append("<h4><u>Edit: " + title + "</u></h4>");
@@ -669,6 +724,9 @@
                             var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position);
                             $("#dropDownAgenda").show();
                             $("#dropDownAgenda").append(option);
+                            // Anything that belongs to an Agenda should now become visible within the DOM.
+                            DisplayReferences();
+
                         });
                         if (currentlySelectedId != null) {
                             $("#dropDownAgenda").val(currentlySelectedId);
@@ -715,7 +773,7 @@
             $("#reportSectionHeaderTitle").empty();
             $("#dropDownHeader").empty();
             $("#reportAgendaItem").removeAttr("hidden");
-            
+
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
@@ -759,7 +817,7 @@
                     if (response.Success === true) {
                         $("#addSectionHeaderCloseButton").click();
                         UpdateSectionHeaderDropDown();
-                        
+
                     } else {
                         console.warn(response.ExceptionMessage);
                         ProcessExceptionMessage(response);
@@ -876,6 +934,171 @@
                 }
             });
         };
+
+        // [Initial loading of the References section]
+        function DisplayReferences() {
+            $("#ReferenceView").show();
+            console.info("Getting Reference Groups");
+            GetReferenceGroups();
+            console.info("Getting Reference Types");
+            GetReferenceTypes();
+            InitialReferencesLoad();
+        };
+
+        // Ensures that the Filters load first, then the Documents are fetched.
+        function InitialReferencesLoad() {
+            if (getReferenceGroupsFinished === true && getReferenceTypesFinished === true) {
+                GetDocuments();
+                GetAgendaReferences();
+            } else {
+                setTimeout(InitialReferencesLoad, 250);
+            }
+        };
+
+        var getReferenceGroupsFinished = false;
+        var getReferenceTypesFinished = false;
+
+        // [Gets the list of Groups]
+        function GetReferenceGroups() {
+            $.getJSON("@Url.Action("GetListOfGroups", "Agenda")", {}, function (data) {
+                $.each(data, function (key, value) {
+                    var option = $('<option />').val(value.Id).text(value.Name);
+                    $("#referenceGroup").append(option);
+                });
+                $("#referenceGroup").val("@Model.GroupId");
+                getReferenceGroupsFinished = true;
+            });
+        };
+
+        // [Gets the list of Types]
+        function GetReferenceTypes() {
+            $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function (data) {
+                $.each(data, function (key, value) {
+                    var option = $('<option />').val(value.Id).text(value.Title);
+                    $("#referenceType").append(option);
+                });
+                getReferenceTypesFinished = true;
+            });
+        };
+
+        // [Gets a list of Documents based on the Groups and Types]
+        function GetDocuments() {
+            $("#referenceDocuments").empty();
+            var query = {
+                TypeId: $("#referenceType").val(),
+                GroupId: $("#referenceGroup").val()
+            };
+            $.get("@Url.Action("GetListOfDocuments", "Agenda")", query, function (data) {
+                if (data == "") {
+                    $("#selectDocumentForm").hide();
+                    $("#selectDocumentFormError").show();
+                    $("#selectDocumentFormError").empty();
+                    $("#selectDocumentFormError").append("<p align='center' class='bg-warning'>No Documents Found!</p>");
+                } else {
+                    $.each(data, function (key, value) {
+                        $("#selectDocumentForm").show();
+                        $("#selectDocumentFormError").hide();
+                        var option = $('<option />').val(value.RevisionId).text(value.RevisionName);
+                        $("#referenceDocuments").append(option);
+                    });
+                }
+            });
+        };
+
+        // [On Changing the Reference type, call GetDocuments()]
+        $('select[id="referenceType"]').change(function () {
+            GetDocuments();
+        });
+
+        // [On Changing the Reference group, call GetDocuments()]
+        $('select[id="referenceGroup"]').change(function () {
+            GetDocuments();
+        });
+
+        function GetAgendaReferences() {
+            var viewModel = {
+                AgendaId: $('select[id="dropDownAgenda"]').val(),
+                DocumentTypeId: $("#referenceType").val(),
+                DocumentId: $("#referenceGroup").val()
+            };
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("GetExistingReferences", "Report")",
+                data: viewModel,
+                success: function (data) {
+                    if (data == "") {
+                        $("#referenceTable").hide();
+                        $("#referenceNotFound").show();
+                        EmptyDisplayReferences();
+                        $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
+                        $("#referenceNotFound").append("<p align='center' class='bg-warning'>The current selected Agenda Item has no References.</p>");
+                    } else {
+                        $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
+                        DisplayReferenceItems(data);
+                    }
+                },
+                error: function () {
+                    console.warn("Unable to get existing references");
+                }
+            });
+        };
+
+        function DisplayReferenceItems(data) {
+            $("#referenceTable").show();
+            EmptyDisplayReferences();
+            $.each(data, function (index, value) {
+                var templateCopy = $("#addedReferenceTemplate").clone().html();
+                var html = templateCopy
+                    .replace('{{unique-id}}', value.RevisionId)
+                    .replace('{{order}}', value.Order)
+                    .replace('{{group}}', value.Group)
+                    .replace('{{type}}', value.Type)
+                    .replace('{{documentname}}', value.RevisionName)
+                    .replace('{{delete}}', value.Id);
+                $("#addedReference").append(html);
+            });
+        };
+
+        function EmptyDisplayReferences() {
+            $("#addedReference").empty();
+            $("#referenceNotFound").empty();
+        };
+
+        $("#saveAgendaReference").click(function (event) {
+            event.preventDefault();
+            SaveAgendaReference();
+        });
+
+        function SaveAgendaReference() {
+            var data = {
+                RevisionId: $('select[id="referenceDocuments"]').val(),
+                AgendaId: $('select[id="dropDownAgenda"]').val(),
+                Order: $("#referenceOrder").val(),
+                DocumentId: $('select[id="referenceType"]').val(),
+            };
+
+            console.log(data);
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("SaveAgendaReference","Agenda")",
+                data: data,
+            success: function (response) {
+                if (response.exists > 0) {
+                    console.log("Error: Already exists");
+                } else {
+                    GetAgendaReferences();
+                };
+            },
+            error: function () {
+                $("#saveAgendaReference").removeClass("btn-primary").addclass("btn-danger");
+                setTimeout(function () {
+                    $("#saveAgendaReference").removeClass("btn-primary").addclass("btn-danger");
+                }, 2750);
+            }
+        });
+    };
 
     }());
 </script>
