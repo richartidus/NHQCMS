@@ -329,6 +329,7 @@
     <Compile Include="Migrations\201502191036012_AddedMeetingReportModels.cs" />
     <Compile Include="Migrations\201502191036012_AddedMeetingReportModels.Designer.cs">
       <DependentUpon>201502191036012_AddedMeetingReportModels.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201501260956192_ExpandNcnMaxLength.cs" />
     <Compile Include="Migrations\201501260956192_ExpandNcnMaxLength.Designer.cs">
       <DependentUpon>201501260956192_ExpandNcnMaxLength.cs</DependentUpon>
@@ -593,6 +594,7 @@
     <Compile Include="SqlErrorHandler.cs" />
     <Compile Include="EntityFrameworkTransaction.cs" />
   </ItemGroup>
+
   <ItemGroup>
     <None Include="App.config" />
     <None Include="packages.config" />
