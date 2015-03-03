@@ -329,9 +329,10 @@ input[type="checkbox"].input-validation-error {
     height: 100%;
     padding: 15px;
 }
-.page-content h2 {
-    margin-top: 8px;
-}
+
+    .page-content h2 {
+        margin-top: 8px;
+    }
 
 .footer {
     position: absolute;
@@ -343,4 +344,9 @@ input[type="checkbox"].input-validation-error {
     font-size: 12px;
     padding-top: 3px;
     padding-bottom: 3px;
+}
+
+close {
+    color: red;
+    font-size: 1.5em;
 }
