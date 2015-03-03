@@ -6,6 +6,8 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Repositories;
+using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,11 +17,46 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class NatoAgencyController : Controller
     {
+        /// <summary>
+        /// Agency repository
+        /// </summary>
+        private INatoAgencyRepository m_agencyRepository;
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="controller"></param>
+        public NatoAgencyController(INatoAgencyRepository repository)
+        {
+            m_agencyRepository = repository;
+        }
+        
+        /// <summary>
+        /// Returns view with all the agencies currently stored
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         public ActionResult Index()
         {
-            var viewModel = new List<NatoAgencyViewModel>();            
-            return View(viewModel);
+            IEnumerable<NatoAgencyViewModel> agencies = new List<NatoAgencyViewModel>();
+            try
+            {
+                agencies = m_agencyRepository.Get()
+                    .Select(agency=>
+                        new NatoAgencyViewModel()
+                        {
+                            Id= agency.Id,
+                            Name = agency.Name,
+                            SeniorBodyId = agency.SeniorNatoBody.Id,
+                            SeniorBodyName = agency.SeniorNatoBody.Name,
+                        });
+            }
+            catch (Exception exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+            }
+
+            return View(agencies);
         }
 	}
 }
