@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -30,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             m_agencyRepository = repository;
         }
-        
+
         /// <summary>
         /// Returns view with all the agencies currently stored
         /// </summary>
@@ -42,14 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 agencies = m_agencyRepository.Get()
-                    .Select(agency=>
-                        new NatoAgencyViewModel()
-                        {
-                            Id= agency.Id,
-                            Name = agency.Name,
-                            SeniorBodyId = agency.SeniorNatoBody.Id,
-                            SeniorBodyName = agency.SeniorNatoBody.Name,
-                        });
+                    .Select(ConvertToViewModel);
             }
             catch (Exception exception)
             {
@@ -58,5 +52,40 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(agencies);
         }
-	}
+
+        private NatoAgencyViewModel ConvertToViewModel(NatoAgency agency)
+        {
+            return new NatoAgencyViewModel()
+            {
+                Id = agency.Id,
+                Name = agency.Name,
+                SeniorBodyId = agency.SeniorNatoBody.Id,
+                SeniorBodyName = agency.SeniorNatoBody.Name,
+            };
+        }
+
+        /// <summary>
+        /// Gets the details of the Nato Agency
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            ActionResult view;
+
+            try
+            {
+                var agency = m_agencyRepository.Get(id);
+                var model = ConvertToViewModel(agency);
+                view = View(model);
+            }
+            catch (Exception exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+                view = View();
+            }
+            return view;
+        }
+    }
 }
