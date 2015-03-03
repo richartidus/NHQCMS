@@ -1,57 +1,90 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
 @model PlatformDetailsViewModel 
 
-@using(Html.BeginForm("", "", FormMethod.Post, new { @class = "form-horizontal" })){
-<div class="row">
-    <div class="col-md-6">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "nation", @readonly = "readonly" })
+@using (Html.BeginForm("", "", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "Nation", @readonly = "readonly" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Name, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "Name", @readonly = "readonly" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Service, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.Service, new { @class = "form-control", id = "Service", @readonly = "readonly" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Version, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.Version, new { @class = "form-control", id = "Version", @readonly = "readonly" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="form-group">
+                @Html.LabelFor(m => m.RoleName, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.RoleName, new { @class = "form-control", id = "RoleName", @readonly = "readonly" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextAreaFor(m => m.Comment, new { @rows = "6", @class = "form-control", @style = "resize: none;", @readonly = "readonly" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.RetirementYear, new { @readonly = "readonly", @class = "form-control", @id = "RetirementYear" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.SourceReleaseDate, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.SourceReleaseDate, new { @readonly = "readonly", @class = "form-control", @id = "SourceReleaseDate" })
+                </div>
             </div>
         </div>
     </div>
+}
+@using (Html.BeginForm("", "", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    <div class="row">
+        <div class="modal-header" style="margin-bottom: 15px;">
+            <h4>Link Details</h4>
+        </div>
     <div class="col-md-6">
         <div class="form-group">
-            @Html.LabelFor(m => m.Name, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "platformName", @readonly = "readonly" })
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Service, new {@class = "col-sm-3 control-label"})
-            <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.Service, new { @class = "form-control", id = "services", @readonly = "readonly" })         
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Version, new {@class = "col-sm-3 control-label"})
-            <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.Version, new{@class="form-control", id="version", @readonly="readonly"})
-            </div>
-        </div>
-    </div>
-    <div class="col-md-9">
-        <div class="form-group">
-            @Html.LabelFor(m => m.RoleName, new {@class = "col-sm-2 control-label"})
-            <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.RoleName, new{@class="form-control", id="role", @readonly="readonly"})
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            @Html.LabelFor(m => m.DataLinks, new {@class = "col-sm-3 control-label"})
-            <div class="col-sm-9">
-            @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
+                @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
        {
            Text = m.DataLinkName,
            Value = m.DataLinkID.ToString()
-       }), new {@class = "form-control input-lg", id = "DataLinks" })
+       }), new { @class = "form-control input-lg", id = "DataLinks" })
             </div>
         </div>
     </div>
@@ -67,7 +100,7 @@
         <div class="form-group">
             @Html.LabelFor(m => m.DataLinks.FirstOrDefault().StartYear, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                <input id="StartYear" class="form-control" type="text" readonly="readonly"/>
+                <input id="StartYear" class="form-control" type="text" readonly="readonly" />
             </div>
         </div>
     </div>
@@ -79,31 +112,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Comment, new {@class = "col-sm-3 control-label"})
-            <div class="col-sm-9">
-                @Html.TextAreaFor(m => m.Comment, new{@rows="6",@class="form-control", @readonly="readonly"})
-            </div>
         </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            @Html.LabelFor(m => m.RetirementYear, new {@class = "col-sm-3 control-label"})
-            <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.RetirementYear, new {@readonly="readonly", @class="form-control", @id="RetirementYear"})
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            @Html.LabelFor(m => m.SourceReleaseDate, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.RetirementYear, new { @readonly = "readonly", @class = "form-control", @id = "SourceReleaseDate" })
-            </div>
-        </div>
-    </div>
-</div>
 }
 <script type="text/javascript">
 
