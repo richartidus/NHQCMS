@@ -156,6 +156,7 @@
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromReportAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />

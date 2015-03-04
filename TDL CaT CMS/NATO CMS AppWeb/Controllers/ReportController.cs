@@ -33,6 +33,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Navigate to /Report to get the default Index result.
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
+        [GroupSideBar("id", GroupSource.ReportId)]
+        [RequireUserInGroupWithRoleFromReportAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
         public ActionResult Index(int id)
         {
             var report = repository.ReportRepository.Get(id);
@@ -51,7 +53,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
         /// <returns>A JSON object representation of the related section headers.</returns>
         [HttpPost]
-        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
         public JsonResult GetReportSectionHeaders(ReportViewModel reportViewModel)
         {
             var report = GetReportWithSectionHeaders(reportViewModel.Id);
@@ -94,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sectionHeader = ConvertSectionHeaderToDomainModel(reportSectionHeaderViewModel);
                 repository.ReportSectionHeaderRepository.Save(sectionHeader);
+                returnable.Id = sectionHeader.Id;
                 returnable.Success = true;
             }
             catch (DbUpdateException)
@@ -115,6 +117,12 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Saves the agenda item, also passes back the Id of the newly created Agenda Item 
+        /// So that the list can be updated to the item that was just added.
+        /// </summary>
+        /// <param name="reportAgendaItemViewModel"></param>
+        /// <returns></returns>
         private JsonResult SaveAgendaItem(ReportAgendaItemViewModel reportAgendaItemViewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -122,6 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var agendaItem = ConvertAgendaItemToDomainModel(reportAgendaItemViewModel);
                 repository.ReportAgendaItemRepository.Save(agendaItem);
+                returnable.Id = agendaItem.Id;
                 returnable.Success = true;
             }
             catch (DbUpdateException)
@@ -295,14 +304,17 @@ namespace Nato.Cms.App.Web.Controllers
             return OrderAgendaItems(reportAgendaItemViewModel);
         }
 
+        /// <summary>
+        /// Returns References based on the Agenda that is currently selected.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         [HttpPost]
         public JsonResult GetExistingReferences(ReportReferencesViewModel viewModel)
         {
             var viewModelRefernces = new List<ReportReferencesViewModel>();
             var references = repository.ReportReferencesRepository
-                .Get(r => r.ReportAgendaItemId == viewModel.DocumentId
-                && r.DocumentTypeId == viewModel.DocumentTypeId
-                && r.ReportAgendaItemId == viewModel.AgendaId);
+                .Get(r => r.ReportAgendaItemId == viewModel.AgendaId);
             if (references.Count() > uint.MinValue)
             {
                 viewModelRefernces = ConvertReferencesToViewModel(references);
@@ -318,7 +330,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private List<ReportReferencesViewModel> ConvertReferencesToViewModel(IEnumerable<ReportReference> references)
         {
-            var returnable = default(List<ReportReferencesViewModel>);
+            var returnable = new List<ReportReferencesViewModel>();
             foreach (var reference in references)
             {
                 returnable.Add(
@@ -337,6 +349,81 @@ namespace Nato.Cms.App.Web.Controllers
             return returnable;
         }
 
+        /// <summary>
+        /// Takes a reference from the view and stores it in the Database.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns>JSON success/fail and if the reference already exists.</returns>
+        [HttpPost]
+        public JsonResult SaveAgendaReference(ReportReferencesViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            var referenceAlreadyExists = repository.ReportReferencesRepository
+                .Get().Select(r => r.DocumentId == viewModel.RevisionId
+                && r.ReportAgendaItemId == viewModel.AgendaId)
+                .FirstOrDefault();
+            try
+            {
+                if (!referenceAlreadyExists)
+                {
+                    var domainModel = ConvertReferenceToDomainModel(viewModel);
+                    repository.ReportReferencesRepository.Save(domainModel);
+                    returnable.Success = true;
+                }
+                else
+                {
+                    returnable.ExceptionMessage = "Reference already exists";
+                }
+            }
+            catch (DbUpdateException)
+            {
+                returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
 
+        /// <summary>
+        /// Takes a view model of a given Reference and changes this into a Domain Model.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
+        private ReportReference ConvertReferenceToDomainModel(ReportReferencesViewModel viewModel)
+        {
+            var reportReference = new ReportReference
+            {
+                DocumentTypeId = viewModel.DocumentTypeId,
+                ReportAgendaItemId = viewModel.AgendaId,
+                Order = viewModel.Order,
+                DocumentId = viewModel.RevisionId
+            };
+            return reportReference;
+        }
+
+        /// <summary>
+        /// Returns all the Actions for a given Agenda Item.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns>JSON representation of the list of Actions.</returns>
+        public JsonResult GetReportActions(ReportAgendaItemViewModel viewModel)
+        {
+            var actionsDomainModel = repository.ReportActionsRepository
+                .Get(r => r.ReportAgendaItemId == viewModel.Id);
+            var actionsViewModel = ConvertActionsDomainModelToViewModel(actionsDomainModel);
+            return Json(actionsViewModel, JsonRequestBehavior.AllowGet);
+        }
+
+        private IEnumerable<ReportActionsViewModel> ConvertActionsDomainModelToViewModel(IEnumerable<ReportAction> actionsDomainModel)
+        {
+            var returnable = new List<ReportActionsViewModel>();
+            foreach (var action in actionsDomainModel)
+            {
+                returnable.Add(new ReportActionsViewModel
+                {
+                    Description = action.Description,
+                    Order = action.Order
+                });
+            }
+            return returnable;
+        }
     }
 }

@@ -123,7 +123,7 @@ namespace Nato.Cms.App.Web.Tests
                 ReportId = 2
             };
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var expected = "{\"Success\":true,\"ExceptionMessage\":null}";
+            var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
             var controller = new ReportController(mockFacade);
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -145,7 +145,7 @@ namespace Nato.Cms.App.Web.Tests
                 ReportId = 2
             };
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var expected = "{\"Success\":false,\"ExceptionMessage\":\"Name cannot be null\"}";
+            var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be null\"}";
             var controller = new ReportController(mockFacade);
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -167,7 +167,7 @@ namespace Nato.Cms.App.Web.Tests
                 ReportId = 2
             };
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var expected = "{\"Success\":false,\"ExceptionMessage\":\"Name cannot be white space\"}";
+            var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be white space\"}";
             var controller = new ReportController(mockFacade);
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -190,7 +190,7 @@ namespace Nato.Cms.App.Web.Tests
                 ReportId = 2
             };
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var expected = "{\"Success\":false,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
+            var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
             var controller = new ReportController(mockFacade);
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Tests
                 ReportId = 2
             };
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            var expected = "{\"Success\":true,\"ExceptionMessage\":null}";
+            var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
             var controller = new ReportController(mockFacade);
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);

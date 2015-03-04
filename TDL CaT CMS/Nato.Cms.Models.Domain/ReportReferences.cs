@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain
         public int ReportAgendaItemId { get; set; }
 
         /// <summary>
-        /// The Id of the document that we want to reference.
+        /// The Id of the document that we want to reference. ()
         /// </summary>
         [ForeignKey("Document")]
         public int DocumentId { get; set; }

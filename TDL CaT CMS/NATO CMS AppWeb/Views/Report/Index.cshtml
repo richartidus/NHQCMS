@@ -54,7 +54,12 @@
 <!--End Template for the References-->
 <!--Template for the Actions-->
 <script id="reportActionsTemplate" type="application/html-template">
-
+    <tr>
+        <td>{{order}}</td>
+        <td>{{description}}</td>
+        <td><button class="editAction btn btn-xs btn-default" data-toggle="modal" data-target="#deleteActionItem" data-action-id="{{edit}}">Edit</button></td>
+        <td><button class="strikeThroughAction btn btn-xs btn-danger" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">Strike Through</button></td>
+    </tr>
 </script>
 <!--End Template for the Actions-->
 <h2>Reports</h2>
@@ -253,6 +258,7 @@
             <h3 class="panel-title">References</h3>
         </div>
         <div class="panel-body">
+
             <div class="well well-sm">
                 <form class="form-inline">
                     <label for="referenceGroup">Filter by Group: </label>
@@ -265,10 +271,9 @@
                     </select>
                 </form>
             </div>
-            <div id="selectDocumentFormError"></div>
-            <div id="selectDocumentForm" class="well well-sm">
 
-                <form class="form-inline">
+            <div class="well well-sm">
+                <form id="referenceOrderForm" class="form-inline">
                     <label for="referenceDocuments">Document: </label>
                     <select id="referenceDocuments" class="form-control">
                         <!--Populated by the GetDocuments JS method.-->
@@ -277,9 +282,9 @@
                     <input required id="referenceOrder" type="text" class="form-control">
                     <button class="btn btn-primary" id="saveAgendaReference"><span class="glyphicon glyphicon-plus"></span> Add</button>
                 </form>
-
             </div>
         </div>
+
         <div id="referenceNotFound"></div>
         <div id="referenceTable">
             <table class="table table-condensed">
@@ -299,16 +304,39 @@
 </div>
 <!--End Report References-->
 
-
-
-
-<div id="reportReferences">
-
-</div>
-
-<div id="reportActions">
-
-</div>
+<!--======================================================================================-->
+<!--           Contains all the DOM elements to do with the Action Item.              -->
+<!------------------------------------------------------------------------------------------>
+    <div class="panel panel-success" id="reportActions">
+        <div class="panel-heading">
+            <h3 class="panel-title">Actions</h3>
+        </div>
+        <div class="panel-body">
+            <div class="pull-right" id="AddActionButtonContainer">
+                <button class="btn btn-primary" id="addAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+            </div>
+            <div class="pull-Left">
+                <p id="actionsSuccessful" class="text-success">Actions for current selected Agenda:</p>
+                <p id="actionsEmpty" class="text-warning" hidden>No Actions found for the selected Agenda Item.</p>
+            </div>
+        </div>
+        <div id="actionsNotFound"></div>
+        <div id="actionsTable">
+            <table class="table table-condensed">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Description</th>
+                        <th>Edit</th>
+                        <th>Strike Through</th>
+                    </tr>
+                </thead>
+                <tbody id="addedAction">
+                    <!--Populated using Action Template-->
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 <!--======================================================================================-->
 <!--             Contains all the JavaScript for manipulating the DOM and AJAX            -->
@@ -320,10 +348,11 @@
          * ----------------------------------------------------------------------------------
          */
 
-        // Hide the exception.
+        // Hide on initial setup.
         $("#reportSectionHeaderException").hide();
         $("#reportAgendaItem").hide();
         $("#ReferenceView").hide();
+        $("#reportActions").hide();
 
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
@@ -471,6 +500,27 @@
                     },
                     newAgendaItemPosition: {
                         required: "A Position for the Agenda Item is required!",
+                        number: "Please enter a valid position (number)",
+                    },
+                }, highlight: function (element) {
+                    $(element).parent().addClass('has-error has-feedback');
+                }, unhighlight: function (element) {
+                    $(element).parent().removeClass('has-error has-feedback');
+                },
+            });
+
+            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
+            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
+            $("#referenceOrderForm").validate({
+                rules: {
+                    referenceOrder: {
+                        required: true,
+                        number: true,
+                    }
+                },
+                messages: {
+                    referenceOrder: {
+                        required: "You cannot leave this blank!",
                         number: "Please enter a valid position (number)",
                     },
                 }, highlight: function (element) {
@@ -643,6 +693,7 @@
             var id = $(this).val();
             $("#updateAgendaItem").data("report-agenda-item-id", id);
             UpdateEditAgendaItemData();
+            GetAgendaReferences();
         });
 
         // [Populate the Section Header drop down]
@@ -722,20 +773,25 @@
                                 firstRun = true;
                             }
                             var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position);
-                            $("#dropDownAgenda").show();
                             $("#dropDownAgenda").append(option);
-                            // Anything that belongs to an Agenda should now become visible within the DOM.
-                            DisplayReferences();
-
                         });
+                        $("#dropDownAgenda").show();
+                        
+                        // Anything that belongs to an Agenda should now become visible within the DOM.
+                        DisplayReferences();
+                        GetReportActions();
+                        $("#reportActions").show();
                         if (currentlySelectedId != null) {
                             $("#dropDownAgenda").val(currentlySelectedId);
+                            
                         }
                     } else {
                         console.warn("No Agenda Items Found!");
                         var message = "No Agenda Items Found!";
                         AgendaItemsNonexistent(message);
                         $("#dropDownAgenda").hide();
+                        $("#ReferenceView").hide();
+                        $("#reportActions").hide();
                     }
                 },
                 fail: function (response) {
@@ -816,7 +872,7 @@
                 success: function (response) {
                     if (response.Success === true) {
                         $("#addSectionHeaderCloseButton").click();
-                        UpdateSectionHeaderDropDown();
+                        UpdateSectionHeaderDropDown(response.Id);
 
                     } else {
                         console.warn(response.ExceptionMessage);
@@ -841,7 +897,7 @@
                         $("#newAgendaItem").val("");
                         $("#newAgendaItemPosition").val("");
                         $("#addAgendaItemCloseButton").click();
-                        UpdateAgendaItemDropDown();
+                        UpdateAgendaItemDropDown(response.Id);
                     } else {
                         console.warn(response.ExceptionMessage);
                         ProcessExceptionMessage(response);
@@ -961,6 +1017,7 @@
         // [Gets the list of Groups]
         function GetReferenceGroups() {
             $.getJSON("@Url.Action("GetListOfGroups", "Agenda")", {}, function (data) {
+                $("#referenceGroup").empty();
                 $.each(data, function (key, value) {
                     var option = $('<option />').val(value.Id).text(value.Name);
                     $("#referenceGroup").append(option);
@@ -973,6 +1030,8 @@
         // [Gets the list of Types]
         function GetReferenceTypes() {
             $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function (data) {
+                console.log(data);
+                $("#referenceType").empty();
                 $.each(data, function (key, value) {
                     var option = $('<option />').val(value.Id).text(value.Title);
                     $("#referenceType").append(option);
@@ -1018,8 +1077,6 @@
         function GetAgendaReferences() {
             var viewModel = {
                 AgendaId: $('select[id="dropDownAgenda"]').val(),
-                DocumentTypeId: $("#referenceType").val(),
-                DocumentId: $("#referenceGroup").val()
             };
 
             $.ajax({
@@ -1048,7 +1105,7 @@
             $("#referenceTable").show();
             EmptyDisplayReferences();
             $.each(data, function (index, value) {
-                var templateCopy = $("#addedReferenceTemplate").clone().html();
+                var templateCopy = $("#reportAddedReferenceTemplate").clone().html();
                 var html = templateCopy
                     .replace('{{unique-id}}', value.RevisionId)
                     .replace('{{order}}', value.Order)
@@ -1057,6 +1114,7 @@
                     .replace('{{documentname}}', value.RevisionName)
                     .replace('{{delete}}', value.Id);
                 $("#addedReference").append(html);
+                
             });
         };
 
@@ -1067,7 +1125,9 @@
 
         $("#saveAgendaReference").click(function (event) {
             event.preventDefault();
-            SaveAgendaReference();
+            if ($("#referenceOrderForm").valid()) {
+                SaveAgendaReference();
+            };
         });
 
         function SaveAgendaReference() {
@@ -1075,30 +1135,73 @@
                 RevisionId: $('select[id="referenceDocuments"]').val(),
                 AgendaId: $('select[id="dropDownAgenda"]').val(),
                 Order: $("#referenceOrder").val(),
-                DocumentId: $('select[id="referenceType"]').val(),
+                DocumentTypeId: $('select[id="referenceType"]').val(),
             };
 
             console.log(data);
 
             $.ajax({
                 type: "POST",
-                url: "@Url.Action("SaveAgendaReference","Agenda")",
+                url: "@Url.Action("SaveAgendaReference","Report")",
                 data: data,
-            success: function (response) {
-                if (response.exists > 0) {
-                    console.log("Error: Already exists");
-                } else {
-                    GetAgendaReferences();
-                };
-            },
-            error: function () {
-                $("#saveAgendaReference").removeClass("btn-primary").addclass("btn-danger");
-                setTimeout(function () {
-                    $("#saveAgendaReference").removeClass("btn-primary").addclass("btn-danger");
-                }, 2750);
-            }
+                success: function (response) {
+                    if (response.Success) {
+                        GetAgendaReferences();
+                        ProcessExceptionMessage(response);
+                    } else {
+                        ProcessExceptionMessage(response);
+                    };
+                },
+                error: function () {
+                    console.warn("The reference did not save. Entered Ajax error function.");
+                }
+            });
+        };
+
+        function GetReportActions() {
+            var data = {
+                Id: $('select[id="dropDownAgenda"]').val()
+            };
+            console.info("Getting Report Actions");
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetReportActions", "Report")',
+                data: data,
+                success: function (response) {
+                    if (response[0] != null) {
+                        $("#actionsSuccessful").show();
+                        $("#reportActions").removeClass("panel-warning");
+                        $("#reportActions").addClass("panel-success");
+                        $("#actionsEmpty").hide();
+                        $("#actionsTable").show();
+                        $("#addedAction").empty();
+                        $.each(response, function (index, value) {
+                            var templateCopy = $("#reportActionsTemplate").clone().html();
+                            var action = templateCopy
+                            .replace("{{order}}", value.Order)
+                            .replace("{{description}}", value.Description)
+                            .replace("{{edit}}", value.Id)
+                            .replace("{{strikethrough}}", value.Id);
+                            $("#addedAction").append(action);
+                        })
+                    } else {
+                        console.log("No items in Actions");
+                        $("#reportActions").removeClass("panel-success");
+                        $("#reportActions").addClass("panel-warning");
+                        $("#actionsSuccessful").hide();
+                        $("#actionsEmpty").show();
+                        $("#actionsTable").hide();
+                    }
+                },
+                error: function () {
+                    console.warn("Unable to get Actions");
+                }
+            });
+        };
+
+        $("#AddActionButtonContainer").on("click", function () {
+
         });
-    };
 
     }());
 </script>
