@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class FileRevisionMap:EntityTypeConfiguration<FileRevision>
+    class FileRevisionMap:EntityTypeConfiguration<Revision>
     {
         public FileRevisionMap()
         {

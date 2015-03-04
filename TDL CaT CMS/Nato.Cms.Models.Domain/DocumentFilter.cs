@@ -6,10 +6,10 @@ namespace Nato.Cms.Models.Domain
 {
     public static class DocumentFilter
     {
-        public static IEnumerable<FileRevision> FilterDocumentsList(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, List<FileRevision> files,DateTime? startDate
+        public static IEnumerable<Revision> FilterDocumentsList(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, List<Revision> files,DateTime? startDate
             ,DateTime? endDate,List<ChangeProposal> changeProposals , out int maxCount)
         {
-            List<FileRevision> tempfiles;
+            List<Revision> tempfiles;
             if (docTypeId != null)
             {
                 tempfiles = files.Where(f => f.Document.DocTypeId.Equals(docTypeId)).ToList();

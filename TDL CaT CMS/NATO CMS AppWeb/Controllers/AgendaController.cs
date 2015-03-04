@@ -481,13 +481,13 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Use the <see cref="FileRevision"/> to get documents by groupId.
+        /// Use the <see cref="Revision"/> to get documents by groupId.
         /// </summary>
         /// <param name="groupId">Using FileRevision, access Meeting then groupId.</param>
         /// <returns>List of Document Id's for a given group.</returns>
-        private IEnumerable<FileRevision> GetListOfDocumentIdsBasedOnGroup(int groupId)
+        private IEnumerable<Revision> GetListOfDocumentIdsBasedOnGroup(int groupId)
         {
-            return _repositoryFacade.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
+            return _repositoryFacade.FileBaseRepository.Get<Revision>(file => file.Meeting.GroupId == groupId);
         }
 
         /// <summary>

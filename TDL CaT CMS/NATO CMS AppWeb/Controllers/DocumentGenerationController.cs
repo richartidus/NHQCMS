@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
             List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
             List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
             int nationality = user.Nationality.Id;
-            FileRevision document = new FileRevision(meeting.Id,classifications.First().Id,releasabilities.First().Id,revision,"",0,"",1,user.Id)
+            Revision document = new Revision(meeting.Id,classifications.First().Id,releasabilities.First().Id,revision,"",0,"",1,user.Id)
                 {Document = new Document(docTypeId,nationality)};
 
             Dictionary<int,int> configNumbers = new Dictionary<int, int>();
@@ -142,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     ConfigurationItem item = configItem;
 
-                    var lastDoc = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                    var lastDoc = (from fr in _repositoryFacade.FileBaseRepository.Get<Revision>()
                         join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
                         where cp.ConfigItemId.Equals(item.Id) where fr.RevisionNumber.Equals(0) select cp).OrderBy(cp => cp.ChangeProposalNumber);
 
@@ -172,7 +172,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                docGenerator.ConfigNumber = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                docGenerator.ConfigNumber = (from fr in _repositoryFacade.FileBaseRepository.Get<Revision>()
                     join d in _repositoryFacade.DocumentRepository.Get() on fr.DocumentId equals d.Id
                     where fr.MeetingId.Equals(meeting.Id) select d).Count(d => d.OriginatorId.Equals(nation.Id) && d.DocTypeId.Equals(docTypeId))+1;
             }
@@ -274,7 +274,7 @@ namespace Nato.Cms.App.Web.Controllers
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
-            FileRevision oldRevision = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
+            Revision oldRevision = _repositoryFacade.FileBaseRepository.Get<Revision>(docId);
             Group group = _repositoryFacade.MeetingRepository.Get(oldRevision.MeetingId).Group;
             Meeting meeting = GetCurrentMeeting(group);
             int newRevision = oldRevision.RevisionNumber + 1;
@@ -282,7 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             string newName = oldRevision.Name.Substring(0, oldRevision.Name.LastIndexOf("-", StringComparison.Ordinal)) + "-R" + newRevision;
 
-            FileRevision newFile = new FileRevision(meeting.Id, oldRevision.ClassificationId, oldRevision.ReleasabilityId, newRevision, 
+            Revision newFile = new Revision(meeting.Id, oldRevision.ClassificationId, oldRevision.ReleasabilityId, newRevision, 
                 oldRevision.Title, oldRevision.DocumentId,newName, oldRevision.Document.DocType.FileTypeId,user.Id)
             {
                 Document = new Document(oldRevision.Document.DocTypeId,oldRevision.Document.OriginatorId,oldRevision.DocumentId)
@@ -317,7 +317,7 @@ namespace Nato.Cms.App.Web.Controllers
                     mlId = multiDoc.First().MlNumber;
                     List<int> docIds =_repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(mdl => mdl.MlNumber.Equals(mlId))
                             .Select(mld => mld.Id).ToList();
-                    model.DocumentLink = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(fr => docIds.Contains(fr.Id)).ToList();
+                    model.DocumentLink = _repositoryFacade.FileBaseRepository.Get<Revision>().Where(fr => docIds.Contains(fr.Id)).ToList();
                 }
             }
             
@@ -356,7 +356,7 @@ namespace Nato.Cms.App.Web.Controllers
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
-            FileRevision mainDoc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
+            Revision mainDoc = _repositoryFacade.FileBaseRepository.Get<Revision>(docId);
             DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
             Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
             string nation = user.Nationality.Abbreviation;
@@ -372,11 +372,11 @@ namespace Nato.Cms.App.Web.Controllers
                 Item = configItems.First(),
                 Nation = nation,
                 Meeting = meeting,
-                DocumentLink = new List<FileRevision> { mainDoc },
+                DocumentLink = new List<Revision> { mainDoc },
                 Dnco = docType.DocNumberOrder.OrderList,
                 Releasabilities = releasabilities,
                 Releasability = releasabilities.First(),
-                Document = new FileRevision(meeting.Id, 0, 0, 0, string.Empty,0,string.Empty,docType.FileTypeId, user.Id)
+                Document = new Revision(meeting.Id, 0, 0, 0, string.Empty,0,string.Empty,docType.FileTypeId, user.Id)
                 {
                     Document = new Document(docType.Id,user.Nationality.Id)
                 },
@@ -431,7 +431,7 @@ namespace Nato.Cms.App.Web.Controllers
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
-            FileRevision file = new FileRevision(model.Meeting.Id, model.Classification.Id, model.Releasability.Id,
+            Revision file = new Revision(model.Meeting.Id, model.Classification.Id, model.Releasability.Id,
                 model.Document.RevisionNumber, model.Title, model.Document.DocumentId, model.DocNumber, model.DocType.FileTypeId, user.Id)
             {
                 Document = new Document(model.DocType.Id,model.Document.Document.OriginatorId),
@@ -457,7 +457,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="docRelevancy"></param>
         /// <param name="currentMl"></param>
         /// <param name="configItemId"></param>
-        private int SaveDocumentToDatabase(FileRevision file,List<FileRevision> documentLink,string docRelevancy,int? currentMl,int? configItemId)
+        private int SaveDocumentToDatabase(Revision file,List<Revision> documentLink,string docRelevancy,int? currentMl,int? configItemId)
         {
             if (file.DocumentId == 0)
             {
@@ -521,7 +521,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <param name="file"></param>
         /// <returns></returns>
-        private Dictionary<string, string> GenerateMetaTags(DocumentGenerationViewModel model, FileRevision file)
+        private Dictionary<string, string> GenerateMetaTags(DocumentGenerationViewModel model, Revision file)
         {
             Dictionary<string, string> metaTags = new Dictionary<string, string>();
 
@@ -549,7 +549,7 @@ namespace Nato.Cms.App.Web.Controllers
                         break;
                     case "Revisions":
                         builder = new StringBuilder();
-                        _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(fr => fr.DocumentId.Equals(file.DocumentId))
+                        _repositoryFacade.FileBaseRepository.Get<Revision>().Where(fr => fr.DocumentId.Equals(file.DocumentId))
                             .Select(fr => fr.RevisionNumber).ForEach(r => builder.AppendLine("R" + r));
                         value = builder.ToString();
                         break;

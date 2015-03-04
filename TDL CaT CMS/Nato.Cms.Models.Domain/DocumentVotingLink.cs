@@ -38,6 +38,6 @@ namespace Nato.Cms.Models.Domain
             VotingStarted = newDate;
         }
 
-        public virtual FileRevision Revision { get; set; }
+        public virtual Revision Revision { get; set; }
     }
 }

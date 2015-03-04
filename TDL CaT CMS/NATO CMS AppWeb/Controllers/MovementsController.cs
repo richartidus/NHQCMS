@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult UpdateMovementHistory(int docId)
         {
             //ChangeProposal doc = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().First(cp=>cp.Id.Equals(docId));
-            FileRevision doc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
+            Revision doc = _repositoryFacade.FileBaseRepository.Get<Revision>(docId);
 
             Meeting currentMeeting = _repositoryFacade.MeetingRepository.Get().First(m => DateTime.Compare(m.End,DateTime.UtcNow)>=0);
             MovementHistoryViewModel viewModel = new MovementHistoryViewModel

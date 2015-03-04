@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Filters
         private int GetGroupId_ViaDocumentFileId(int documentId)
         {
             var documentRepo = m_kernel.Get<IFileBaseRepository>();
-            return documentRepo.Get<FileRevision>(documentId).Meeting.GroupId;
+            return documentRepo.Get<Revision>(documentId).Meeting.GroupId;
         }
     }
 }

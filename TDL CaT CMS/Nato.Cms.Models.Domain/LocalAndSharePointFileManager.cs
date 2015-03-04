@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="cookie"></param>
         /// <param name="logger"></param>
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
-        public static string NewDocument(FileRevision docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie, ILogger logger)
+        public static string NewDocument(Revision docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie, ILogger logger)
         {
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
 
@@ -169,7 +169,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="doc"></param>
         /// <param name="logger"></param>
         /// <returns></returns>
-        public static string PublishDocumentAsPdf(FileRevision inDoc,FileType pdf,FileType existing,Cookie cookie,out FileRevision doc, ILogger logger)
+        public static string PublishDocumentAsPdf(Revision inDoc,FileType pdf,FileType existing,Cookie cookie,out Revision doc, ILogger logger)
         {
             doc = inDoc;
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
