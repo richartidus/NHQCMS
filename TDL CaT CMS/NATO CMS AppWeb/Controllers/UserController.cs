@@ -130,7 +130,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var membershipUser = Membership.GetUser(model.UserName);
                 if (!UserExistsInCmsDb(membershipUser.Email))
                 {
-                    ModelState.AddModelError("", "The provided credentials exists in SharePoint but do not exist in the CMS database.");
+                    m_logger.Warn(string.Format("User {0} exists in SharePoint but does not exist in the CMS database.", model.UserName));
+                    ModelState.AddModelError("", "Incorrect user name or password.");
                     return View(model);
                 }
                 if (!UserHasCmsAccount(membershipUser.Email))
