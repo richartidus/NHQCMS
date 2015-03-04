@@ -599,7 +599,7 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 -- collect revision and file data on DLCP's and migrate-------------------------------------------------------------------
-IF NOT EXISTS (SELECT * FROM [cms].[dbo].[FileRevision])
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Revision])
 BEGIN
 	INSERT INTO @tempFile ("name","fileTypeId","statusid","subDate","approvedDate","docId")
 	SELECT CONCAT(d.DLCPLongNumber COLLATE DATABASE_DEFAULT,'-R',dr.RevisionNumber),1,fm.NewStatusId,dr.SubmissionDate,dr.AcceptedDate,
@@ -633,17 +633,17 @@ BEGIN
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -659,7 +659,7 @@ BEGIN
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -672,7 +672,7 @@ BEGIN
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -711,17 +711,17 @@ BEGIN
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -737,7 +737,7 @@ BEGIN
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -750,7 +750,7 @@ BEGIN
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -788,17 +788,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -814,7 +814,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -827,7 +827,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 	--------------------------------------------------------------------------------------------------------------------------
@@ -886,17 +886,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -912,7 +912,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -926,7 +926,7 @@ DELETE FROM @tempRevision
 	and dr.DistributionCaveatID is null
 	AND DR.DLCPRevisionID NOT IN (SELECT * FROM @IgnoreList)
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -964,17 +964,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -990,7 +990,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1003,7 +1003,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1041,17 +1041,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1067,7 +1067,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1080,7 +1080,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1118,17 +1118,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1144,7 +1144,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1157,7 +1157,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1195,17 +1195,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1221,7 +1221,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1234,7 +1234,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1272,17 +1272,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1298,7 +1298,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1311,7 +1311,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1349,17 +1349,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1375,7 +1375,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1388,7 +1388,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1426,17 +1426,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1452,7 +1452,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1465,7 +1465,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1503,17 +1503,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1529,7 +1529,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1542,7 +1542,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1580,17 +1580,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1606,7 +1606,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1619,7 +1619,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1657,17 +1657,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1683,7 +1683,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1696,7 +1696,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1734,17 +1734,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1760,7 +1760,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1773,7 +1773,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1811,17 +1811,17 @@ DELETE FROM @tempRevision
 
 	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
+	INSERT INTO [cms].[dbo].[File] ("Name","Status","CurrentFileTypeId","UploadedDate","AcceptedDate","AuthorId","Archived")
 	SELECT tf.name,tf.statusid,tf.fileTypeId,tf.subDate,tf.approvedDate,0,0
 	FROM @tempFile tf
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,rm.NewReleasabilityId,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1837,7 +1837,7 @@ DELETE FROM @tempRevision
 
 	INSERT INTO @tempRevision ("fileId","title","classificationId","meetingId","releasability","revision","docId")
 	SELECT fb.Id,d.Title,cm.NewClassificationId,dr.SubmissionMeetingID,5,dr.RevisionNumber,tf.docId
-	FROM [cms].[dbo].[FileBase] fb
+	FROM [cms].[dbo].[File] fb
 	JOIN @tempFile tf
 	ON fb.Name = tf.name
 	JOIN [DLWGCMDB].[dbo].[DLCP] d
@@ -1850,7 +1850,7 @@ DELETE FROM @tempRevision
 	and dr.Active=1
 	and dr.DistributionCaveatID is null
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","Title","ClassificationId","MeetingId","ReleasabilityId","RevisionNumber","DocumentId")
 	SELECT tr.fileId,tr.title,tr.classificationId,tr.meetingId,tr.releasability,tr.revision,tr.docId
 	FROM @tempRevision tr
 --------------------------------------------------------------------------------------------------------------------------
@@ -1952,20 +1952,20 @@ BEGIN
 	SELECT c.id,c.changeProposalNumber,c.Linkable
 	FROM @TempCommentSheetDocument c
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
+	INSERT INTO [cms].[dbo].[File] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
 	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
 	FROM @tempFile f
 	
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
 	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,rm.NewReleasabilityId,0,''
 	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	join @tempFile tf
 	on c.DLCPCommentSheetID=tf.docId
-	join [cms].[dbo].[FileBase] fb
+	join [cms].[dbo].[File] fb
 	on (tf.name=fb.Name
 	and tf.approvedDate=fb.AcceptedDate
 	and tf.subDate=fb.UploadedDate
@@ -1980,7 +1980,7 @@ BEGIN
 	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
 	join @tempFile tf
 	on c.DLCPCommentSheetID=tf.docId
-	join [cms].[dbo].[FileBase] fb
+	join [cms].[dbo].[File] fb
 	on (tf.name=fb.Name
 	and tf.approvedDate=fb.AcceptedDate
 	and tf.subDate=fb.UploadedDate
@@ -1989,15 +1989,15 @@ BEGIN
 	where c.DistributionCaveat is null
 	AND c.Active=1
 
-	ALTER TABLE [cms].[dbo].[FileRevision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
+	ALTER TABLE [cms].[dbo].[Revision] NOCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
 	SELECT r.fileId,cm.NewClassificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
 	FROM @tempRevision r
 	JOIN @ClassificationMatcher cm
 	ON r.classificationId=cm.OldClassificationId
 
-ALTER TABLE [cms].[dbo].[FileRevision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
+ALTER TABLE [cms].[dbo].[Revision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 
 END
 --------------------------------------------------------------------------------------------------------------------------
@@ -2017,7 +2017,7 @@ BEGIN
 		ON om.DLCPID = od.DLCPID
 		JOIN [DLWGCMDB].[dbo].[DLCPRevision] olr
 		ON od.DLCPID = olr.DLCPID
-		JOIN [cms].[dbo].[FileRevision] rh
+		JOIN [cms].[dbo].[Revision] rh
 		ON olr.DLCPID = rh.DocumentId
 		where rh.DocumentId IN (select id from [cms].[dbo].[ChangeProposal])
 		AND om.MeetingID IN (select id from [cms].[dbo].[Meeting])
@@ -2054,7 +2054,7 @@ BEGIN
 		FROM [DLWGCMDB].[dbo].[VotingPeriod] vp
 		JOIN [DLWGCMDB].[dbo].[DLCPRevision] r
 		ON vp.DLCPRevisionID = r.DLCPRevisionID
-		join [cms].[dbo].[FileRevision] rh on (rh.RevisionNumber=r.RevisionNumber AND rh.DocumentId=r.DLCPID)
+		join [cms].[dbo].[Revision] rh on (rh.RevisionNumber=r.RevisionNumber AND rh.DocumentId=r.DLCPID)
 		WHERE vp.StartDate >= @BeginDate
 		AND vp.EndDate <= @EndDate
 		AND vp.DLCPVotingPeriodID IN (SELECT ov.VotingPeriodID FROM [DLWGVoting].[dbo].[OnlineVoting] ov)
@@ -2094,7 +2094,7 @@ BEGIN
 	ON vp.DLCPRevisionID = r.DLCPRevisionID
 	JOIN @VotingHistoryLink vhl
 	ON vhl.DLCPVotingPeriodID=ov.DLCPVotingID
-	JOIN [cms].[dbo].[FileRevision] rh ON r.DLCPID = rh.DocumentId
+	JOIN [cms].[dbo].[Revision] rh ON r.DLCPID = rh.DocumentId
 	JOIN [cms].[dbo].[DocumentVotingLink] dl
 	ON rh.Id=dl.RevisionId
 	JOIN [cms].[dbo].[VotingPeriod] nvp ON dl.VotingPeriodId=nvp.Id
@@ -2252,20 +2252,20 @@ BEGIN
 	FROM @TempDocument d
 	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
+	INSERT INTO [cms].[dbo].[File] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
 	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
 	FROM @tempFile f
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
 	SELECT tf.docId,fb.Id,1,d.MeetingID,5,0,d.DocumentTitle
 	FROM [DLWGCMDB].[dbo].[Document] d
 	JOIN @tempFile tf
 	ON d.DocumentID = tf.docId
-	JOIN [cms].[dbo].[FileBase] fb
+	JOIN [cms].[dbo].[File] fb
 	ON (tf.name=fb.Name
 	AND tf.approvedDate=fb.AcceptedDate
 	AND	tf.fileTypeId=fb.CurrentFileTypeId
@@ -2280,7 +2280,7 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[Document] d
 	JOIN @tempFile tf
 	ON d.DocumentID = tf.docId
-	JOIN [cms].[dbo].[FileBase] fb
+	JOIN [cms].[dbo].[File] fb
 	ON (tf.name=fb.Name
 	AND tf.approvedDate=fb.AcceptedDate
 	AND	tf.fileTypeId=fb.CurrentFileTypeId
@@ -2292,13 +2292,13 @@ BEGIN
 	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.ReleasabilityID IS NOT NULL
 
-	ALTER TABLE [cms].[dbo].[FileRevision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
+	ALTER TABLE [cms].[dbo].[Revision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
 	SELECT r.fileId,r.classificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
 	FROM @tempRevision r
 
-	ALTER TABLE [cms].[dbo].[FileRevision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
+	ALTER TABLE [cms].[dbo].[Revision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -2430,20 +2430,20 @@ BEGIN
 	FROM @TempDocument d
 	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
 
-	ALTER TABLE [cms].[dbo].[FileBase] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
-	INSERT INTO [cms].[dbo].[FileBase] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
+	INSERT INTO [cms].[dbo].[File] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
 	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
 	FROM @tempFile f
 
-	ALTER TABLE [cms].[dbo].[FileBase] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
+	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
 	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
 	SELECT tf.docId,fb.Id,1,d.MeetingID,5,0,d.DocumentTitle
 	FROM [DLWGCMDB].[dbo].[Document] d
 	JOIN @tempFile tf
 	ON d.DocumentID = tf.docId
-	JOIN [cms].[dbo].[FileBase] fb
+	JOIN [cms].[dbo].[File] fb
 	ON (tf.name=fb.Name
 	AND tf.approvedDate=fb.AcceptedDate
 	AND	tf.fileTypeId=fb.CurrentFileTypeId
@@ -2456,7 +2456,7 @@ BEGIN
 	FROM [DLWGCMDB].[dbo].[Document] d
 	JOIN @tempFile tf
 	ON d.DocumentID = tf.docId
-	JOIN [cms].[dbo].[FileBase] fb
+	JOIN [cms].[dbo].[File] fb
 	ON (tf.name=fb.Name
 	AND tf.approvedDate=fb.AcceptedDate
 	AND	tf.fileTypeId=fb.CurrentFileTypeId
@@ -2468,12 +2468,12 @@ BEGIN
 	ON d.SecurityClassificationID = cm.OldClassificationId
 	WHERE d.ReleasabilityID IS NOT NULL
 
-	ALTER TABLE [cms].[dbo].[FileRevision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
+	ALTER TABLE [cms].[dbo].[Revision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 
-	INSERT INTO [cms].[dbo].[FileRevision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
+	INSERT INTO [cms].[dbo].[Revision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
 	SELECT r.fileId,r.classificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
 	FROM @tempRevision r
 
-	ALTER TABLE [cms].[dbo].[FileRevision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
+	ALTER TABLE [cms].[dbo].[Revision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
 END
 --------------------------------------------------------------------------------------------------------------------------

@@ -382,6 +382,10 @@
     <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.Designer.cs">
       <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503041511530_RenameFileBaseAndFileRevision.cs" />
+    <Compile Include="Migrations\201503041511530_RenameFileBaseAndFileRevision.Designer.cs">
+      <DependentUpon>201503041511530_RenameFileBaseAndFileRevision.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -883,6 +887,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.resx">
       <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503041511530_RenameFileBaseAndFileRevision.resx">
+      <DependentUpon>201503041511530_RenameFileBaseAndFileRevision.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
