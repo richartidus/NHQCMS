@@ -134,11 +134,6 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelError("", "Incorrect user name or password.");
                     return View(model);
                 }
-                if (!UserHasCmsAccount(membershipUser.Email))
-                {
-                    ModelState.AddModelError("", "The provided credentials has no active group accounts.");
-                    return View(model);
-                }
 
                 var spAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password, m_logger);
                 Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, spAuthCookie);
