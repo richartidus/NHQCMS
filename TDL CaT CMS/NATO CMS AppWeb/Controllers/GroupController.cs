@@ -343,7 +343,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var participantViewModel = GetParticipantViewModelFromUser(account.User, IsAccountHeadOfDelegation(account), IsAccountManager(account));
+                var participantViewModel = GetParticipantViewModelFromUser(account.User, account.Role);
                 participantsList.Add(participantViewModel);
             }
 
@@ -352,45 +352,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets whether the passed account is a Head of Delegation or not.
-        /// </summary>
-        /// <param name="account">The account to check for HoD role.</param>
-        /// <returns>True if account is a HoD, false otherwise.</returns>
-        private bool IsAccountHeadOfDelegation(Account account)
-        {
-            return account.Role == Account.Roles.HeadOfDelegation;
-        }
-
-        /// <summary>
-        /// Gets whether the passed account is a Manager or not.
-        /// </summary>
-        /// <param name="account">The account to check for manager role.</param>
-        /// <returns>True if account is a manager, false otherwise.</returns>
-        private bool IsAccountManager(Account account)
-        {
-            return account.Role == Account.Roles.Manager;
-        }
-
-        /// <summary>
         /// Converts a User domain model to a Participant view model.
         /// </summary>
         /// <param name="user">The user domain model to convert from.</param>
-        /// <param name="isHeadOfDelegation">Whether the participant should be marked as a Head of Delegation or not.</param>
-        /// <param name="isManager">Whether the participant should be marked as a Manager or not.</param>
+        /// <param name="groupPosition">The users account role (position in group).</param>
         /// <returns>Participant view model with passed users data in it.</returns>
-        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, bool isHeadOfDelegation, bool isManager)
+        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, Account.Roles groupPosition)
         {
             var participantViewModel = new ParticipantsViewModel
             {
-                UserId             = user.Id,
-                LastName           = user.LastName,
-                FirstName          = user.FirstName,
-                Nationality        = user.Nationality.Name,
-                IsHeadOfDelegation = isHeadOfDelegation,
-                IsManager          = isManager,
-                Status             = user.Status.ToString(),
-                SubStatus          = user.SubStatus.ToString(),
-                Organisation       = user.Organisation
+                UserId        = user.Id,
+                Nationality   = user.Nationality.Name,
+                Status        = user.Status.ToString(),
+                Name          = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
+                GroupPosition = groupPosition.ToString(),
+                Email         = user.Email,
+                Phone         = user.Phone,
+                Organisation  = user.Organisation,
+                Position      = user.Position
             };
 
             return participantViewModel;

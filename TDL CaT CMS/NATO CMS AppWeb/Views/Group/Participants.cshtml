@@ -10,40 +10,28 @@
     <table class="table table-middle table-hover sortable-table">
         <thead>
             <tr>
-                <th>@Html.DisplayNameFor(model => model.LastName)</th>
-                <th>@Html.DisplayNameFor(model => model.FirstName)</th>
                 <th>@Html.DisplayNameFor(model => model.Nationality)</th>
                 <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th>@Html.DisplayNameFor(model => model.GroupPosition)</th>
+                <th>@Html.DisplayNameFor(model => model.Email)</th>
+                <th>@Html.DisplayNameFor(model => model.Phone)</th>
                 <th>@Html.DisplayNameFor(model => model.Organisation)</th>
-                <th style="width: 125px;" class="dt-no-sort"></th>
+                <th>@Html.DisplayNameFor(model => model.Position)</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@item.LastName</td>
-                    <td>@item.FirstName</td>
-                    <td>
-                        @item.Nationality
-                        @if (item.IsHeadOfDelegation)
-                        {
-                            <br /><small>Head of Delegation</small>
-                        }
-                        @if (item.IsManager)
-                        {
-                            <br /><small>Group Manager</small>
-                        }
-                    </td>
-                    <td>
-                        @item.Status
-                        @if (!string.IsNullOrWhiteSpace(item.SubStatus))
-                        {
-                            <br /><small>@item.SubStatus</small>
-                        }
-                    </td>
+                    <td>@item.Nationality</td>
+                    <td>@item.Status</td>
+                    <td>@item.Name</td>
+                    <td>@item.GroupPosition</td>
+                    <td>@item.Email</td>
+                    <td>@item.Phone</td>
                     <td>@item.Organisation</td>
-                    <td><a href="@Url.Action("Details", "User", new { id = item.UserId })" class="btn btn-primary btn-sm" role="button"><span class="glyphicon glyphicon-info-sign"></span> More Details</a></td>
+                    <td>@item.Position</td>
                 </tr>
             }
         </tbody>
