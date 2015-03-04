@@ -11,7 +11,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for retrieving partcipating entites
     /// </summary>
-    public class ParticipatingEntityRepository:EntityFrameworkRepositoryBase<DocumentOwner,int>, IParticipatingEntityRepository
+    public class DocumentOwnerRepository:EntityFrameworkRepositoryBase<DocumentOwner,int>, IDocumentOwnerRepository
     {
         /// <summary>
         /// Returns all participating entities 
@@ -27,7 +27,7 @@ namespace Nato.Cms.Data.Repositories
         /// Constructor
         /// </summary>
         /// <param name="dbContext">Db context of repository will use</param>
-        public ParticipatingEntityRepository(CmsDbContext dbContext)
+        public DocumentOwnerRepository(CmsDbContext dbContext)
             : base(dbContext)
         {
 

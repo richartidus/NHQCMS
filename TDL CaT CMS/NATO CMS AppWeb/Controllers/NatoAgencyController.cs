@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mime;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
@@ -21,15 +22,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Agency repository
         /// </summary>
-        private INatoAgencyRepository m_agencyRepository;
+        private readonly INatoAgencyRepository m_agencyAgencyRepository;
+
+        /// <summary>
+        /// Document owner repository
+        /// </summary>
+        private readonly IDocumentOwnerRepository m_documentOwnerRepository;
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="controller"></param>
-        public NatoAgencyController(INatoAgencyRepository repository)
+        public NatoAgencyController(INatoAgencyRepository agencyRepository,IDocumentOwnerRepository documentOwnerRepository)
         {
-            m_agencyRepository = repository;
+            m_agencyAgencyRepository = agencyRepository;
+            m_documentOwnerRepository = documentOwnerRepository;
         }
 
         /// <summary>
@@ -42,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<NatoAgencyViewModel> agencies = new List<NatoAgencyViewModel>();
             try
             {
-                agencies = m_agencyRepository.Get()
+                agencies = m_agencyAgencyRepository.Get()
                     .Select(ConvertToViewModel);
             }
             catch (Exception exception)
@@ -76,8 +83,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var agency = m_agencyRepository.Get(id);
+                var agency = m_agencyAgencyRepository.Get(id);
                 var model = ConvertToViewModel(agency);
+                PopulateViewModelSelectList(model);
                 view = View(model);
             }
             catch (Exception exception)
@@ -86,6 +94,54 @@ namespace Nato.Cms.App.Web.Controllers
                 view = View();
             }
             return view;
+        }
+
+        [HttpPost]
+        public ActionResult Update(NatoAgencyViewModel model)
+        {
+            ActionResult view= default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var body = m_documentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
+                    var domainModel = new NatoAgency(model.Name,body,model.Id);
+                    m_agencyAgencyRepository.Save(domainModel);
+                    view = RedirectToActionPermanent("Index");
+                }
+                catch (Exception exception)
+                {
+                    view = View(model);
+                    ModelState.AddModelError("", exception.Message);
+                    PopulateViewModelSelectList(model);
+                }
+            }
+            else
+            {
+                view = View(model);
+                PopulateViewModelSelectList(model);
+            }
+            
+            return view;
+        }
+
+        /// <summary>
+        /// Populates the view model with the appropriate select list data
+        /// </summary>
+        /// <param name="model"></param>
+        private void PopulateViewModelSelectList(NatoAgencyViewModel model)
+        {
+            var natoBodies = m_documentOwnerRepository.Get<NatoBody>();
+
+            if (natoBodies.Any())
+            {
+                model.NatoBodies = new SelectList(natoBodies, "Id", "Name");
+            }
+            else
+            {
+                throw new ApplicationException("No active NATO Bodies found. Required to make modifications to NATO Agency List");
+            }
         }
     }
 }

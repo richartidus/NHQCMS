@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Tests
                 new NatoBody("Allied Command Operations", 2) {Abbreviation = "ACO"}
             };
 
-            var repository = new Mock<IParticipatingEntityRepository>();
+            var repository = new Mock<IDocumentOwnerRepository>();
             repository
                 .Setup(r => r.Get<NatoBody>(false))
                 .Returns(natoBodies);
@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Tests
             var natoBodies = new NatoBody[]
             {AlliedCommandTransformationDomainModel};
 
-            var repository = new Mock<IParticipatingEntityRepository>();
+            var repository = new Mock<IDocumentOwnerRepository>();
             repository
                 .Setup(r => r.Get<NatoBody>(false))
                 .Returns(natoBodies);
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionThrowsExceptionReturnsNewViewWithModel_Test()
         {
-            var repository = new Mock<IParticipatingEntityRepository>();
+            var repository = new Mock<IDocumentOwnerRepository>();
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Throws<Exception>();
             var controller = new NatoBodyController(repository.Object);
@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var natoBodies = new List<DocumentOwner>();
 
-            var repository = new Mock<IParticipatingEntityRepository>();
+            var repository = new Mock<IDocumentOwnerRepository>();
             repository.Setup(r => r.Save(It.IsAny<DocumentOwner>()))
                 .Callback<DocumentOwner>(natoBodies.Add);
 
@@ -168,7 +168,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionSuccessRedirectsToIndex_Test()
         {
 
-            var repository = new Mock<IParticipatingEntityRepository>();
+            var repository = new Mock<IDocumentOwnerRepository>();
             repository.Setup(r => r.Save(It.IsAny<DocumentOwner>()));
 
             var controller = new NatoBodyController(repository.Object);
@@ -186,7 +186,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionModelStateErrorReturnsViewWithModel_Test()
         {
-            var repository = new Mock<IParticipatingEntityRepository>();
+            var repository = new Mock<IDocumentOwnerRepository>();
             repository.Setup(r => r.Save(It.IsAny<DocumentOwner>()));
 
             var controller = new NatoBodyController(repository.Object);
@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Tests
                 new NatoBody("Allied Command Transformations", 1) {Abbreviation = "ACT"},
             };
 
-            var repository = new Mock<IParticipatingEntityRepository>();
+            var repository = new Mock<IDocumentOwnerRepository>();
             repository.Setup(r => r.Get<NatoBody>(It.IsAny<int>()))
                 .Returns<int>(i => natoBodies.FirstOrDefault(b => b.Id == i));
 
@@ -233,7 +233,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionNoNatoBodyFoundOnGet_Test()
         {
-            var repository = new Mock<IParticipatingEntityRepository>();
+            var repository = new Mock<IDocumentOwnerRepository>();
 
             repository.Setup(r => r.Get<NatoBody>(It.IsAny<int>()))
                 .Throws<EntityNotFoundException>();
@@ -249,7 +249,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateActionSucessRedirects_Test()
         {
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
             repo.Setup(r => r.Save(It.IsAny<NatoBody>()));
 
             var controller = new NatoBodyController(repo.Object);
@@ -281,7 +281,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             DocumentOwner savedDomainModel = null;
 
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
 
             repo.Setup(r => r.Save(It.IsAny<DocumentOwner>()))
                 .Callback<DocumentOwner>(nb => savedDomainModel = nb);
@@ -303,7 +303,7 @@ namespace Nato.Cms.App.Web.Tests
         {
           
 
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
             repo.Setup(r => r.Save(It.IsAny<DocumentOwner>()))
                 .Throws<Exception>();
 
@@ -319,7 +319,7 @@ namespace Nato.Cms.App.Web.Tests
         public void HttpGetDeleteActionReturnsDeleteView_Test()
         {
             
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
             repo.Setup(r => r.Get<NatoBody>(AlliedCommandTransformationViewModel.Id))
                 .Returns(AlliedCommandTransformationDomainModel);
 
@@ -338,7 +338,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void HttpGetDeleteActionNoNatoBodyFoundReturnNotFoundHttpErrorCode_Test()
         {
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
             repo.Setup(r => r.Get<NatoBody>(It.IsAny<int>()))
                 .Throws<EntityNotFoundException>();
 
@@ -358,7 +358,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             const string exceptionErrorMessage = "Test Exception";
 
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
             repo.Setup(r => r.Get<NatoBody>(It.IsAny<int>()))
                 .Throws(new Exception(exceptionErrorMessage));
 
@@ -375,7 +375,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void HttpPostDeleteActionRedirectsToIndexOnSuccess_Test()
         {
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
 
             repo.Setup(r => r.Archive(It.IsAny<int>()));
             
@@ -393,7 +393,7 @@ namespace Nato.Cms.App.Web.Tests
            
             var archivedCalled = false;
 
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
             repo.Setup(r => r.Archive(AlliedCommandTransformationViewModel.Id))
                 .Callback(() => archivedCalled = true);
 
@@ -411,7 +411,7 @@ namespace Nato.Cms.App.Web.Tests
         public void AssertDeleteErrorsShownToUser()
         {
             const string expectedErrorMessage = "Error Deleting";
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
             repo.Setup((r => r.Archive(It.IsAny<int>())))
                 .Throws(new Exception(expectedErrorMessage));
 
@@ -431,7 +431,7 @@ namespace Nato.Cms.App.Web.Tests
         public void AssertDeleteErrorReturnsViewModelInView()
         {
             const string expectedErrorMessage = "Error Deleting";
-            var repo = new Mock<IParticipatingEntityRepository>();
+            var repo = new Mock<IDocumentOwnerRepository>();
             repo.Setup((r => r.Archive(It.IsAny<int>())))
                 .Throws(new Exception(expectedErrorMessage));
 

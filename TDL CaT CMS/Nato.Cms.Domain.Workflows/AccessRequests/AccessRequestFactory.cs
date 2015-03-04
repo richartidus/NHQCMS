@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="userType">The type of user request the work flow is for.</param>
         /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
-        /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
+        /// <param name="documentOwnerRepository">Repository for working with participating entities.</param>
         /// <param name="userRepository">Repository for working with users.</param>
         /// <param name="accountRepository">Repository for working with accounts.</param>
         /// <param name="notificationRepository">Repository for working with notifications.</param>
@@ -33,13 +33,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupRepository">Repository for working with groups.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflowForUserType(Account.Roles? userType,
-            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
             INotificationRepository notificationRepository, IGroupRepository groupRepository,
             IUrlService urlService, IMailHandler mailHandler)
         {
             return GetWorkflow(userType,
-                rankTitleRepository, participatingEntityRepository,
+                rankTitleRepository, documentOwnerRepository,
                 userRepository, accountRepository,
                 notificationRepository, groupRepository, urlService,
                 mailHandler);
@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="account">The account to get the work flow for.</param>
         /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
-        /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
+        /// <param name="documentOwnerRepository">Repository for working with participating entities.</param>
         /// <param name="userRepository">Repository for working with users.</param>
         /// <param name="accountRepository">Repository for working with accounts.</param>
         /// <param name="notificationRepository">Repository for working with notifications.</param>
@@ -59,13 +59,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupRepository">Repository for working with groups.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflowForAccount(Account account,
-            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
             INotificationRepository notificationRepository, IGroupRepository groupRepository,
             IUrlService urlService, IMailHandler mailHandler)
         {
             return GetWorkflow(account.Role,
-                rankTitleRepository, participatingEntityRepository,
+                rankTitleRepository, documentOwnerRepository,
                 userRepository, accountRepository,
                 notificationRepository, groupRepository, urlService,
                 mailHandler, account);
@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="userType">The type of user request the work flow is for.</param>
         /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
-        /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
+        /// <param name="documentOwnerRepository">Repository for working with participating entities.</param>
         /// <param name="userRepository">Repository for working with users.</param>
         /// <param name="accountRepository">Repository for working with accounts.</param>
         /// <param name="notificationRepository">Repository for working with notifications.</param>
@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         private static IAccessRequestWorkflow GetWorkflow(Account.Roles? userType,
-            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
             INotificationRepository notificationRepository, IGroupRepository groupRepository,
             IUrlService urlService, IMailHandler mailHandler, Account account = null)
@@ -97,7 +97,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 case Account.Roles.User:
                 case Account.Roles.HeadOfDelegation:
-                    workflow = new AccessRequestUserHodWorkflow(rankTitleRepository, participatingEntityRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler, account);
+                    workflow = new AccessRequestUserHodWorkflow(rankTitleRepository, documentOwnerRepository, userRepository, accountRepository, notificationRepository, groupRepository, urlService, mailHandler, account);
                     break;
                 default:
                     throw new NoUserTypeException("User type is invalid.");

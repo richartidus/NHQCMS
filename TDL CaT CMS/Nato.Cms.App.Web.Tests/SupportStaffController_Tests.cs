@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void SupportStaffNewPostValid_Test()
         {
-            var participatingEntityRepo = default(Mock<IParticipatingEntityRepository>);
+            var participatingEntityRepo = default(Mock<IDocumentOwnerRepository>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
 
             var supportStaff = new SupportStaffViewModel
@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void SupportStaffNewPostInvalid_Test()
         {
-            var participatingEntityRepo = default(Mock<IParticipatingEntityRepository>);
+            var participatingEntityRepo = default(Mock<IDocumentOwnerRepository>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
             var supportStaff = new SupportStaffViewModel();
 
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void SupportStaffNewPostUniqueException_Test()
         {
-            var participatingEntityRepo = default(Mock<IParticipatingEntityRepository>);
+            var participatingEntityRepo = default(Mock<IDocumentOwnerRepository>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
             var dbUpdateException = SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
             participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void SupportStaffUpdateGetNonExistent_Test()
         {
-            var participatingEntityRepo = default(Mock<IParticipatingEntityRepository>);
+            var participatingEntityRepo = default(Mock<IDocumentOwnerRepository>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
             participatingEntityRepo.Setup(repo => repo.Get<SupportStaff>(It.IsAny<int>())).Throws(new EntityNotFoundException());
 
@@ -146,7 +146,7 @@ namespace Nato.Cms.App.Web.Tests
             var passedId = default(int);
             var expectedId = 1;
 
-            var participatingEntityRepo = default(Mock<IParticipatingEntityRepository>);
+            var participatingEntityRepo = default(Mock<IDocumentOwnerRepository>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
             participatingEntityRepo
                 .Setup(repo => repo.Save(It.IsAny<SupportStaff>()))
@@ -172,7 +172,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void SupportStaffUpdatePostInvalid_Test()
         {
-            var participatingEntityRepo = default(Mock<IParticipatingEntityRepository>);
+            var participatingEntityRepo = default(Mock<IDocumentOwnerRepository>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
             var supportStaff = new SupportStaffViewModel();
 
@@ -190,7 +190,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void SupportStaffUpdatePostUniqueException_Test()
         {
-            var participatingEntityRepo = default(Mock<IParticipatingEntityRepository>);
+            var participatingEntityRepo = default(Mock<IDocumentOwnerRepository>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
             var dbUpdateException = SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
             participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
@@ -215,7 +215,7 @@ namespace Nato.Cms.App.Web.Tests
         private SupportStaffController GetSupportStaffControllerWithMocks()
         {
             var repositoryMocker = RepositoryFacadeMocker.MockFacade();
-            repositoryMocker.Object.ParticipatingEntityRepository = RepositoryFacadeMocker.MockSupportStaffSetup().Object;
+            repositoryMocker.Object.DocumentOwnerRepository = RepositoryFacadeMocker.MockSupportStaffSetup().Object;
             var controller = new SupportStaffController(repositoryMocker.Object);
 
             return controller;
@@ -226,12 +226,12 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         /// <param name="participatingRepo">The mock used for the participating entities repository.</param>
         /// <returns>Controller with mocked repositories.</returns>
-        private SupportStaffController GetSupportStaffControllerWithMocks(out Mock<IParticipatingEntityRepository> participatingRepo)
+        private SupportStaffController GetSupportStaffControllerWithMocks(out Mock<IDocumentOwnerRepository> participatingRepo)
         {
             var repositoryMocker = RepositoryFacadeMocker.MockFacade();
             participatingRepo = RepositoryFacadeMocker.MockSupportStaffSetup();
 
-            repositoryMocker.Object.ParticipatingEntityRepository = participatingRepo.Object;
+            repositoryMocker.Object.DocumentOwnerRepository = participatingRepo.Object;
             var controller = new SupportStaffController(repositoryMocker.Object);
 
             return controller;

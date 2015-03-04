@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            var supportGroups = _repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>().Select(m => new { Id = m.Id, Name = m.Name });
+            var supportGroups = _repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>().Select(m => new { Id = m.Id, Name = m.Name });
             ViewBag.SupportStaffSelection = supportGroups;
         }
 

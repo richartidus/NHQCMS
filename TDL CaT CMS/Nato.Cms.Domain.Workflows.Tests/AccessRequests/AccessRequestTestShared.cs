@@ -212,9 +212,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
         /// </summary>
         /// <returns>Mocked Participating Entity repository with test data.</returns>
-        public static Mock<IParticipatingEntityRepository> GetPreparedMockParticipatingEntityRepo()
+        public static Mock<IDocumentOwnerRepository> GetPreparedMockParticipatingEntityRepo()
         {
-            var mockParticipatingEntityRepo = new Mock<IParticipatingEntityRepository>();
+            var mockParticipatingEntityRepo = new Mock<IDocumentOwnerRepository>();
 
             var testSupportStaff = GetSampleSupportStaff();
             mockParticipatingEntityRepo.Setup(repo => repo.Get<SupportStaff>(testSupportStaff.Id)).Returns(testSupportStaff);

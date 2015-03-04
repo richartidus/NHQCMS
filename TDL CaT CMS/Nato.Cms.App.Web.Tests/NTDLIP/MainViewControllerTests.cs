@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         public void SearchModelPopulates()
         {
             var facade = FacadeMocker.MockFacade().Object;
-            facade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
+            facade.DocumentOwnerRepository = RepositoryFacadeMocker.MockNationSetup().Object;
             facade.DataLinkRepository = FacadeMocker.MockDataLinkSetup().Object;
 
             var controller = new PlatformController(facade);
@@ -186,7 +186,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         public void SearchReturnsCorrectValuesFromReleaseToFilter()
         {
             var facade = FacadeMocker.MockFacade().Object;
-            facade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
+            facade.DocumentOwnerRepository = RepositoryFacadeMocker.MockNationSetup().Object;
             facade.PlatformRepository = FacadeMocker.MockPlatformSetup().Object;
             facade.ServiceRepository = FacadeMocker.MockServiceSetup().Object;
             facade.PlatformRoleRepository = FacadeMocker.MockRoleSetup().Object;
@@ -252,7 +252,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         public void SearchReturnsCorrectValuesFromTextSearchFilter()
         {
             var facade = FacadeMocker.MockFacade().Object;
-            facade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
+            facade.DocumentOwnerRepository = RepositoryFacadeMocker.MockNationSetup().Object;
             facade.PlatformRepository = FacadeMocker.MockPlatformSetup().Object;
             facade.ServiceRepository = FacadeMocker.MockServiceSetup().Object;
             facade.PlatformRoleRepository = FacadeMocker.MockRoleSetup().Object;

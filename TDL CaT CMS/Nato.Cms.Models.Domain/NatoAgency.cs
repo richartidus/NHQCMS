@@ -37,6 +37,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentNullException("SeniorNatoBody");
                 }
                 m_seniorNatoBody = value;
+                SeniorNatoBodyId = SeniorNatoBody.Id;
             }
 
         }
@@ -55,7 +56,10 @@ namespace Nato.Cms.Models.Domain
         public NatoAgency(string name,NatoBody seniorNatoBody, int id = default(int))
             : base(name,VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,id)
         {
-            m_seniorNatoBody =seniorNatoBody;
+            if (seniorNatoBody != null)
+            {
+                SeniorNatoBody = seniorNatoBody;
+            }
         }
 
         /// <summary>
