@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -16,7 +17,10 @@ namespace Nato.Cms.App.Web.Models
 
         public int Id { get; set; }
 
+
+
         [Required]
+        [MaxLength(NatoWorkingStructureEntity.NAME_MAX_LENGTH)]
         public string Name { get; set; }
 
         [Required]

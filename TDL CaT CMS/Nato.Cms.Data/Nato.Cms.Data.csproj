@@ -390,6 +390,10 @@
     <Compile Include="Migrations\201503021636526_AddNatoAgency.Designer.cs">
       <DependentUpon>201503021636526_AddNatoAgency.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs" />
+    <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.Designer.cs">
+      <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -900,6 +904,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503021636526_AddNatoAgency.resx">
       <DependentUpon>201503021636526_AddNatoAgency.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.resx">
+      <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
