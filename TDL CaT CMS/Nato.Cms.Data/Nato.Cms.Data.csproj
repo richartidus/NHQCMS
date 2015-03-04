@@ -453,7 +453,7 @@
     </Compile>
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
-    <Compile Include="ModelMapping\FileBaseMap.cs" />
+    <Compile Include="ModelMapping\FileMap.cs" />
     <Compile Include="ModelMapping\FileRevisionMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
@@ -526,9 +526,9 @@
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
-    <Compile Include="Repositories\FileBaseRepository.cs" />
+    <Compile Include="Repositories\FileRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaReferenceRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IFileBaseRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IFileRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\ICommunityRepository.cs" />
     <Compile Include="Repositories\FileTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaItemRepository.cs" />

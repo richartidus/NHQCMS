@@ -194,7 +194,7 @@
     <Compile Include="Models\SupportStaffViewModel.cs" />
     <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\AgendaReferencesRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\FileRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\CategoryRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\DataLinkRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NTDLIP\PlatformRepositoryDependancyResolver.cs" />

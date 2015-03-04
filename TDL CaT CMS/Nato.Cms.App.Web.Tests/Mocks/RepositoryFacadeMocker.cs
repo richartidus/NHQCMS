@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockVotingHistory = new Mock<IVotingHistoryRepository>();
             var mockAgendaItems = new Mock<IAgendaItemRepository>();
             var mockSectionHeader = new Mock<ISectionHeaderRepository>();
-            var mockFileBase = new Mock<IFileBaseRepository>();
+            var mockFileBase = new Mock<IFileRepository>();
             var mockAgendaReference = new Mock<IAgendaReferenceRepository>();
             var mockActionItem = new Mock<IAgendaActionRepository>();
 

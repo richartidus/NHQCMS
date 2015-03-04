@@ -5,11 +5,11 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class FileBaseMap:EntityTypeConfiguration<File>
+    class FileMap:EntityTypeConfiguration<File>
     {
-        public FileBaseMap()
+        public FileMap()
         {
-            ToTable("FileBase");
+            ToTable("File");
             HasKey(f => f.Id);
             Property(f => f.Name).IsRequired();
             Property(f => f.UploadedDate).IsRequired();

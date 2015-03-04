@@ -194,7 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     dlcps.RemoveAll(alreadyVoted.Contains);
 
-                    model.Documents = _repositoryFacade.FileBaseRepository.Get<Revision>().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
+                    model.Documents = _repositoryFacade.FileRepository.Get<Revision>().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
                     model.Movements = _repositoryFacade.MovementRepository.Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
@@ -215,7 +215,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
 
             model.NationName = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality.Name;
-            model.GroupId = _repositoryFacade.FileBaseRepository.Get<Revision>(model.Documents.First().Value.DocId).Meeting.GroupId;
+            model.GroupId = _repositoryFacade.FileRepository.Get<Revision>(model.Documents.First().Value.DocId).Meeting.GroupId;
             model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
             return View("ConfirmVotes", model);
         }
@@ -240,19 +240,19 @@ namespace Nato.Cms.App.Web.Controllers
 
                 int changePropDocTypeId = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id;
 
-                List<int> latestRevisions = _repositoryFacade.FileBaseRepository.Get<Revision>().OrderByDescending(fr => fr.RevisionNumber)
+                List<int> latestRevisions = _repositoryFacade.FileRepository.Get<Revision>().OrderByDescending(fr => fr.RevisionNumber)
                         .DistinctBy(fr => fr.DocumentId).Select(fr => fr.Id).ToList();
 
 
                 //List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get(mh => latestRevisions.Contains(mh.ChangeProp.Id) && !mh.Movemnt.VoteFrom)
                 //        .DistinctBy(mh => mh.ChangeProp.Id).Select(mh => mh.ChangeProp.Id).ToList();
                 List<int> nonVotableDocs = (from mh in _repositoryFacade.MovementHistoryRepository.Get()
-                                            join fr in _repositoryFacade.FileBaseRepository.Get<Revision>() on mh.ChangePropId equals fr.DocumentId
+                                            join fr in _repositoryFacade.FileRepository.Get<Revision>() on mh.ChangePropId equals fr.DocumentId
                                             where latestRevisions.Contains(fr.Id)
                                             where !mh.Movemnt.VoteFrom
                                             select mh.ChangePropId).Distinct().ToList();
 
-                var votableDocs = _repositoryFacade.FileBaseRepository.Get<Revision>(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
+                var votableDocs = _repositoryFacade.FileRepository.Get<Revision>(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
                         .Where(fr => !nonVotableDocs.Contains(fr.DocumentId) && fr.Status.Equals(FileStatus.Accepted) && fr.Document.DocTypeId.Equals(changePropDocTypeId)).ToList();
 
                 model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();

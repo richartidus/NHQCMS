@@ -4,11 +4,11 @@ using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject
 {
-    public class FileBaseRepositoryDependancyResolver:NinjectModule
+    public class FileRepositoryDependancyResolver:NinjectModule
     {
         public override void Load()
         {
-            Bind<IFileBaseRepository>().To<FileBaseRepository>();
+            Bind<IFileRepository>().To<FileRepository>();
         }
     }
 }

@@ -487,7 +487,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of Document Id's for a given group.</returns>
         private IEnumerable<Revision> GetListOfDocumentIdsBasedOnGroup(int groupId)
         {
-            return _repositoryFacade.FileBaseRepository.Get<Revision>(file => file.Meeting.GroupId == groupId);
+            return _repositoryFacade.FileRepository.Get<Revision>(file => file.Meeting.GroupId == groupId);
         }
 
         /// <summary>

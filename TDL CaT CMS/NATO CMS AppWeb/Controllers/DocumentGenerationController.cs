@@ -142,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     ConfigurationItem item = configItem;
 
-                    var lastDoc = (from fr in _repositoryFacade.FileBaseRepository.Get<Revision>()
+                    var lastDoc = (from fr in _repositoryFacade.FileRepository.Get<Revision>()
                         join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
                         where cp.ConfigItemId.Equals(item.Id) where fr.RevisionNumber.Equals(0) select cp).OrderBy(cp => cp.ChangeProposalNumber);
 
@@ -172,7 +172,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                docGenerator.ConfigNumber = (from fr in _repositoryFacade.FileBaseRepository.Get<Revision>()
+                docGenerator.ConfigNumber = (from fr in _repositoryFacade.FileRepository.Get<Revision>()
                     join d in _repositoryFacade.DocumentRepository.Get() on fr.DocumentId equals d.Id
                     where fr.MeetingId.Equals(meeting.Id) select d).Count(d => d.OriginatorId.Equals(nation.Id) && d.DocTypeId.Equals(docTypeId))+1;
             }
@@ -274,7 +274,7 @@ namespace Nato.Cms.App.Web.Controllers
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
-            Revision oldRevision = _repositoryFacade.FileBaseRepository.Get<Revision>(docId);
+            Revision oldRevision = _repositoryFacade.FileRepository.Get<Revision>(docId);
             Group group = _repositoryFacade.MeetingRepository.Get(oldRevision.MeetingId).Group;
             Meeting meeting = GetCurrentMeeting(group);
             int newRevision = oldRevision.RevisionNumber + 1;
@@ -317,7 +317,7 @@ namespace Nato.Cms.App.Web.Controllers
                     mlId = multiDoc.First().MlNumber;
                     List<int> docIds =_repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(mdl => mdl.MlNumber.Equals(mlId))
                             .Select(mld => mld.Id).ToList();
-                    model.DocumentLink = _repositoryFacade.FileBaseRepository.Get<Revision>().Where(fr => docIds.Contains(fr.Id)).ToList();
+                    model.DocumentLink = _repositoryFacade.FileRepository.Get<Revision>().Where(fr => docIds.Contains(fr.Id)).ToList();
                 }
             }
             
@@ -356,7 +356,7 @@ namespace Nato.Cms.App.Web.Controllers
             User user = _repositoryFacade.UserRepository.Get()
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
-            Revision mainDoc = _repositoryFacade.FileBaseRepository.Get<Revision>(docId);
+            Revision mainDoc = _repositoryFacade.FileRepository.Get<Revision>(docId);
             DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
             Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
             string nation = user.Nationality.Abbreviation;
@@ -510,7 +510,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             file.Document = null;
-            _repositoryFacade.FileBaseRepository.Save(file);
+            _repositoryFacade.FileRepository.Save(file);
 
             return file.Id;
         }
@@ -549,7 +549,7 @@ namespace Nato.Cms.App.Web.Controllers
                         break;
                     case "Revisions":
                         builder = new StringBuilder();
-                        _repositoryFacade.FileBaseRepository.Get<Revision>().Where(fr => fr.DocumentId.Equals(file.DocumentId))
+                        _repositoryFacade.FileRepository.Get<Revision>().Where(fr => fr.DocumentId.Equals(file.DocumentId))
                             .Select(fr => fr.RevisionNumber).ForEach(r => builder.AppendLine("R" + r));
                         value = builder.ToString();
                         break;

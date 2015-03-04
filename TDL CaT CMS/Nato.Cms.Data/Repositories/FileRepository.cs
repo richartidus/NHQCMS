@@ -7,9 +7,9 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class FileBaseRepository:EntityFrameworkRepositoryBase<File,int>,IFileBaseRepository
+    public class FileRepository:EntityFrameworkRepositoryBase<File,int>,IFileRepository
     {
-        public FileBaseRepository(CmsDbContext dbContext) : base(dbContext)
+        public FileRepository(CmsDbContext dbContext) : base(dbContext)
         {
         }
 

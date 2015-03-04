@@ -28,7 +28,7 @@ namespace Nato.Cms.Data
         public IVotingHistoryRepository VotingHistoryRepository;
         public IAgendaItemRepository AgendaItemRepository;
         public ISectionHeaderRepository SectionHeaderRepository;
-        public IFileBaseRepository FileBaseRepository;
+        public IFileRepository FileRepository;
         public IAgendaActionRepository AgendaActionRepository = default(IAgendaActionRepository);
         public IAgendaReferenceRepository AgendaReferenceRepository;
 
@@ -55,7 +55,7 @@ namespace Nato.Cms.Data
             IAccountRejectionRepository accountRejectionRepository,
             IVotingHistoryRepository votingHistoryRepository,
             IParticipatingEntityRepository participatingEntityRepository,
-            IFileBaseRepository fileBaseRepository,
+            IFileRepository fileRepository,
             ISectionHeaderRepository sectionHeaderRepository,
             IAgendaItemRepository agendaItemRepository,
             IAgendaActionRepository agendaActionRepository,
@@ -83,7 +83,7 @@ namespace Nato.Cms.Data
             AccountRejectionRepository = accountRejectionRepository;
             VotingHistoryRepository = votingHistoryRepository;
             ParticipatingEntityRepository = participatingEntityRepository;
-            FileBaseRepository = fileBaseRepository;
+            FileRepository = fileRepository;
             SectionHeaderRepository = sectionHeaderRepository;
             AgendaItemRepository = agendaItemRepository;
             AgendaActionRepository = agendaActionRepository;
