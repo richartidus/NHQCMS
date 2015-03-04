@@ -366,13 +366,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the user to get the details for.</param>
         /// <returns>View containing the users details.</returns>
         [HttpGet]
-        [RequireSuperUser]
         public ActionResult Details(int id)
         {
             ActionResult result;
 
             try
             {
+                CheckUserCanViewDetails(id);
+
                 var user = m_repositoryFacade.UserRepository.Get(id);
 
                 var viewModel = new UserViewModel
@@ -405,7 +406,8 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                    m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
                 if (currentUser.CmsUser.Id == viewModel.Id)
                 {
                     ViewBag.ShowEditButton = true;
@@ -413,19 +415,60 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = View("Details", viewModel);
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
                 var error = new ErrorAlertView
                 {
                     Title = "User not found",
-                    Message = "The requested user could not be found.",
-                    Description = ex.Message
+                    Message = "The requested user could not be found."
+                };
+
+                result = error.ErrorViewResult;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Unauthorised",
+                    Message = "You do not have the correct role to view this users details."
                 };
 
                 result = error.ErrorViewResult;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Checks to see if the current user can view the requested users details.
+        /// </summary>
+        /// <param name="requestedId">ID of the requested user.</param>
+        private void CheckUserCanViewDetails(int requestedId)
+        {
+            var currentUserKey = Convert.ToString(m_membershipService.GetUser().ProviderUserKey);
+            var currentUserGuid = new Guid(currentUserKey);
+
+            var currentUser = m_repositoryFacade.UserRepository.Get(user => user.AspNetMembershipId == currentUserGuid).First();
+
+            if (currentUser.Id == requestedId)
+            {
+                return;
+            }
+
+            var currentUserAdminGroups = m_repositoryFacade.AccountRepository.Get(account =>
+                account.Status == Account.AccountStatus.Activated
+                && account.User.AspNetMembershipId == currentUserGuid
+                && (account.Role == Account.Roles.Manager || account.Role == Account.Roles.Administrator));
+
+            var requestedUser = m_repositoryFacade.UserRepository.Get(requestedId);
+            var requestedUsersAccounts = m_repositoryFacade.AccountRepository.Get(account =>
+                account.Status == Account.AccountStatus.Activated
+                && account.User.Id == requestedUser.Id);
+
+            if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))
+            {
+                throw new UnauthorizedAccessException("Insufficient privileges to view this users details.");
+            }
         }
 
         /// <summary>
