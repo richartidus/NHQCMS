@@ -16,12 +16,15 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public int UserId { get; set; }
         
+        /// <summary>
+        /// The full name (including rank/title) of the user.
+        /// </summary>
         public string Name { get; set; }
 
         /// <summary>
         /// The nationality of the participant.
         /// </summary>
-        public string Nationality { get; set; }
+        public string Nation { get; set; }
 
         /// <summary>
         /// Whether the participant is a Head of Delegation or not.
@@ -39,10 +42,19 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public string Organisation { get; set; }
 
+        /// <summary>
+        /// The users job/position within their organisation.
+        /// </summary>
         public string Position { get; set; }
 
+        /// <summary>
+        /// The users email address.
+        /// </summary>
         public string Email { get; set; }
 
+        /// <summary>
+        /// The users phone number.
+        /// </summary>
         public string Phone { get; set; }
     }
 }

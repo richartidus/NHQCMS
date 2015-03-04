@@ -7,10 +7,10 @@
 <h2>@ViewBag.GroupName @ViewBag.Title</h2>
 
 <div class="row-fluid">
-    <table class="table table-middle table-hover sortable-table">
+    <table class="table table-middle table-hover sortable-table table-urlrows">
         <thead>
             <tr>
-                <th>@Html.DisplayNameFor(model => model.Nationality)</th>
+                <th>@Html.DisplayNameFor(model => model.Nation)</th>
                 <th>@Html.DisplayNameFor(model => model.Status)</th>
                 <th>@Html.DisplayNameFor(model => model.Name)</th>
                 <th>@Html.DisplayNameFor(model => model.GroupPosition)</th>
@@ -23,8 +23,13 @@
         <tbody>
             @foreach (var item in Model)
             {
-                <tr>
-                    <td>@item.Nationality</td>
+                var tableLink = "";
+                if ((bool)TempData["AllowMoreUserDetails"])
+                {
+                    tableLink = Url.Action("Details", "User", new { id = item.UserId });
+                }
+                <tr data-url="@tableLink">
+                    <td>@item.Nation</td>
                     <td>@item.Status</td>
                     <td>@item.Name</td>
                     <td>@item.GroupPosition</td>
@@ -40,7 +45,23 @@
 
 @section styles{
     @Styles.Render("~/Content/DataTables")
+    @if ((bool)TempData["AllowMoreUserDetails"])
+    {
+        <style>
+            .table-urlrows tr {
+                cursor: pointer;
+            }
+        </style>
+    }
 }
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
+    @if ((bool)TempData["AllowMoreUserDetails"])
+    {
+        <script>
+            $(".table-urlrows tr").click(function() {
+                window.location.href = $(this).data("url");
+            });
+        </script>
+    }
 }

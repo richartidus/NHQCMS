@@ -322,7 +322,43 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participants = GetParticipantsForGroup(id);
 
+            TempData["AllowMoreUserDetails"] = AllowMoreUserDetails(id);
+
             return View("Participants", participants);
+        }
+
+        /// <summary>
+        /// Determines if the current user should be able to view more details for a user from the participants list.
+        /// </summary>
+        /// <param name="groupId">ID of the group the participants list is for.</param>
+        /// <returns>True if the current user can view more details, false otherwise.</returns>
+        private bool AllowMoreUserDetails(int groupId)
+        {
+            var moreUserDetailsAllowed = false;
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Account.Roles.Manager)
+            {
+                moreUserDetailsAllowed = true;
+            }
+
+            return moreUserDetailsAllowed;
+        }
+
+        /// <summary>
+        /// Gets the passed users role within the passed group.
+        /// </summary>
+        /// <param name="user">The user to check the role of.</param>
+        /// <param name="groupId">Database ID of the group the role is for.</param>
+        /// <returns>The users role within the group.</returns>
+        private Account.Roles GetUserRoleInGroup(User user, int groupId)
+        {
+            var roleInGroup = _repositoryFacade.AccountRepository.Get(account =>
+                account.User.Id == user.Id
+                && account.Status == Account.AccountStatus.Activated
+                && account.Group.Id == groupId).Select(account => account.Role).First();
+
+            return roleInGroup;
         }
 
         /// <summary>
@@ -362,10 +398,10 @@ namespace Nato.Cms.App.Web.Controllers
             var participantViewModel = new ParticipantsViewModel
             {
                 UserId        = user.Id,
-                Nationality   = user.Nationality.Name,
+                Nation        = user.Nationality.Name,
                 Status        = user.Status.ToString(),
                 Name          = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
-                GroupPosition = groupPosition.ToString(),
+                GroupPosition = EnumHelper.GetValueDisplayName<Account.Roles>(groupPosition),
                 Email         = user.Email,
                 Phone         = user.Phone,
                 Organisation  = user.Organisation,
