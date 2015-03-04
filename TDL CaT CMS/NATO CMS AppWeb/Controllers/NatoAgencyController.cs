@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Agency repository
         /// </summary>
-        private readonly INatoAgencyRepository m_agencyAgencyRepository;
+        private readonly INatoAgencyRepository m_AgencyRepository;
 
         /// <summary>
         /// Document owner repository
@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="controller"></param>
         public NatoAgencyController(INatoAgencyRepository agencyRepository,IDocumentOwnerRepository documentOwnerRepository)
         {
-            m_agencyAgencyRepository = agencyRepository;
+            m_AgencyRepository = agencyRepository;
             m_documentOwnerRepository = documentOwnerRepository;
         }
 
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<NatoAgencyViewModel> agencies = new List<NatoAgencyViewModel>();
             try
             {
-                agencies = m_agencyAgencyRepository.Get()
+                agencies = m_AgencyRepository.Get()
                     .Select(ConvertToViewModel);
             }
             catch (Exception exception)
@@ -83,10 +83,15 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var agency = m_agencyAgencyRepository.Get(id);
+                var agency = m_AgencyRepository.Get(id);
                 var model = ConvertToViewModel(agency);
                 PopulateViewModelSelectList(model);
                 view = View(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                ModelState.AddModelError(string.Empty, "NATO Agency not found");
+                view = View();
             }
             catch (Exception exception)
             {
@@ -102,6 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Agency to update</param>
         /// <returns></returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Update(NatoAgencyViewModel model)
         {
             ActionResult view;
@@ -112,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var body = m_documentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
                     var domainModel = new NatoAgency(model.Name,body,model.Id);
-                    m_agencyAgencyRepository.Save(domainModel);
+                    m_AgencyRepository.Save(domainModel);
                     view = RedirectToActionPermanent("Index");
                 }
                 catch (Exception exception)
@@ -149,6 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult New(NatoAgencyViewModel model)
         {
             ActionResult view;
@@ -159,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var natoBody = m_documentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
                     var agency = new NatoAgency(model.Name, natoBody);
-                    m_agencyAgencyRepository.Save(agency);
+                    m_AgencyRepository.Save(agency);
                     view = RedirectToActionPermanent("Index");
                 }
                 catch (Exception exception)
@@ -193,6 +200,69 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new ApplicationException("No active NATO Bodies found. Required to make modifications to NATO Agency List");
             }
+        }
+
+        /// <summary>
+        /// Return view for archiving an Agency
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            ActionResult view;
+
+            try
+            {
+                var agency = m_AgencyRepository.Get(id);
+                var model = new NatoAgencyViewModel()
+                {
+                    Id=agency.Id,
+                    Name = agency.Name,
+                };
+                view = View(model);
+            }
+            catch (EntityNotFoundException)
+            {
+                ModelState.AddModelError(string.Empty, "NATO agency not found");
+                view = View();
+            }
+            catch (Exception exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+                view = View();
+            }
+            return view;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult Archive(NatoAgencyViewModel model)
+        {
+            ActionResult view;
+
+            try
+            {
+                var agency = m_AgencyRepository.Get(model.Id);
+                m_AgencyRepository.Archive(agency.Id);
+                view = RedirectToActionPermanent("Index");
+            }
+            catch (EntityNotFoundException)
+            {
+                ModelState.AddModelError(string.Empty, "NATO Agency not found");
+                view = View(model);
+            }
+            catch (Exception exception)
+            {
+                ModelState.AddModelError(string.Empty,exception.Message);
+                view = View(model);
+            }
+            
+            return view;
         }
     }
 }

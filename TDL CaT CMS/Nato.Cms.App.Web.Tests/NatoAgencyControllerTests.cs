@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
+using System.Web.Razor;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
@@ -46,7 +47,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NatoAgencyIndexAction_ViewModelNotNullWhenNoAgencies()
         {
-            
+
 
             var controller = BuildController(new List<NatoAgency>());
 
@@ -60,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         [TestMethod]
         public void NatoAgencyIndexAction_ViewModelContainsStoredAgencies()
-        {            
+        {
             var controller = BuildController(SampleAgencies);
             var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
             Assert.AreEqual(SampleAgencies.Count(), model.Count());
@@ -72,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NatoAgencyIndexAction_ViewModelPropertiesPopulated()
         {
-            
+
             var controller = BuildController(SampleAgencies);
             var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
 
@@ -102,9 +103,10 @@ namespace Nato.Cms.App.Web.Tests
             var exception = new Exception("Error reading database");
 
             repo.Setup(r => r.Get(false)).Throws(exception);
-            var controller = new NatoAgencyController(repo.Object);
-            RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(()=>controller.Index());
-            Assert.AreEqual(exception.Message,controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
+            var documentOwnerRepo = new Mock<IDocumentOwnerRepository>();
+            var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
+            RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
+            Assert.AreEqual(exception.Message, controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
         }
 
         /// <summary>
@@ -114,10 +116,10 @@ namespace Nato.Cms.App.Web.Tests
         public void NatoAgencyUpdateGetAction_ReturnsCorrectModel()
         {
             var controller = BuildController(SampleAgencies);
-            var model = RetrieveModelFromControllerAction<NatoAgencyViewModel>(()=>controller.Update(1));
+            var model = RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Update(1));
             var domainModel = SampleAgencies.First();
 
-            AssertViewModelPropertiesMatchDomainModel( domainModel,model);
+            AssertViewModelPropertiesMatchDomainModel(domainModel, model);
         }
 
         /// <summary>
@@ -131,7 +133,10 @@ namespace Nato.Cms.App.Web.Tests
             var exception = new Exception("Error reading database");
 
             repo.Setup(r => r.Get(It.IsAny<int>())).Throws(exception);
-            var controller = new NatoAgencyController(repo.Object);
+            var documentOwnerRepo = new Mock<IDocumentOwnerRepository>();
+
+            var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
+
             RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Update(0));
             Assert.AreEqual(exception.Message, controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
         }
@@ -141,10 +146,22 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private NatoAgencyController BuildController(IEnumerable<NatoAgency> sampleAgencies)
         {
-            var repo =
+            var agencyRepo =
                 RepositoryMockingHelpers.GetMockedRepositoryWithSamples<INatoAgencyRepository, NatoAgency>(
                     sampleAgencies);
-            var controller = new NatoAgencyController(repo.Object);
+
+            var documentOwnerRepo = new Mock<IDocumentOwnerRepository>();
+
+            documentOwnerRepo.Setup(r => r.Get<NatoBody>(false))
+                .Returns(
+                new List<NatoBody>()
+                {
+                new NatoBody("Allied Command Operations", 1),
+                new NatoBody("Allied Command Transformations",2)
+                }
+                );
+
+            var controller = new NatoAgencyController(agencyRepo.Object, documentOwnerRepo.Object);
 
             return controller;
 
@@ -155,11 +172,11 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         /// <param name="controller">Controller to act on</param>
         /// <returns>Model retrieved from action</returns>
-        private TModel RetrieveModelFromControllerAction<TModel>(Expression<Func<ActionResult>> controllerAction )
-            where TModel:class 
+        private TModel RetrieveModelFromControllerAction<TModel>(Expression<Func<ActionResult>> controllerAction)
+            where TModel : class
         {
 
-            var action = controllerAction.Compile();          
+            var action = controllerAction.Compile();
             var result = action.Invoke() as ViewResult;
             var model = result.Model as TModel;
             return model;
