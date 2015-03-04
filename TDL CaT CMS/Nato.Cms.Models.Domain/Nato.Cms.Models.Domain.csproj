@@ -76,8 +76,8 @@
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
-    <Compile Include="FileBase.cs" />
-    <Compile Include="FileRevision.cs" />
+    <Compile Include="File.cs" />
+    <Compile Include="Revision.cs" />
     <Compile Include="NatoBody.cs" />
     <Compile Include="NTDLIP\DataLinkCategory.cs" />
     <Compile Include="NTDLIP\DataLink.cs" />
@@ -128,6 +128,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="ClassDiagram1.cd" />
     <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

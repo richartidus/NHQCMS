@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class FileRevision : FileBase
+    public class Revision : File
     {
         /// <summary>
         /// Title of the Document
@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Revision number of the document
         /// </summary>
-        [DisplayName("Revison Number")]
+        [DisplayName("Revision Number")]
         public int RevisionNumber { get; private set; }
 
         /// <summary>
@@ -43,7 +43,7 @@ namespace Nato.Cms.Models.Domain
             DocumentId = id;
         }
 
-        protected FileRevision() { }
+        protected Revision() { }
 
         /// <summary>
         /// constructor
@@ -59,7 +59,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="fileTypeId">docx,pdf,xslx,etc</param>
         /// <param name="userId">user creating the revision</param>
         /// <param name="id"></param>
-        public FileRevision(int meetingId,int classificationId, int releasabilityId,int revNumber,string title,int docid, string name, int fileTypeId,int userId,int id = default (int)):base (name,fileTypeId,userId,id)
+        public Revision(int meetingId,int classificationId, int releasabilityId,int revNumber,string title,int docid, string name, int fileTypeId,int userId,int id = default (int)):base (name,fileTypeId,userId,id)
         {
             MeetingId = meetingId;
             ClassificationId = classificationId;

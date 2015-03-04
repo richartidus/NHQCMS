@@ -45,9 +45,9 @@ namespace Nato.Cms.Models.Domain
 
         public virtual ParticipatingEntity Source { get; set; }
 
-        private ICollection<FileRevision> m_revisions = new Collection<FileRevision>();
+        private ICollection<Revision> m_revisions = new Collection<Revision>();
 
-        public virtual ICollection<FileRevision> Revisions
+        public virtual ICollection<Revision> Revisions
         {
             get
             { return m_revisions; }    
@@ -57,7 +57,7 @@ namespace Nato.Cms.Models.Domain
         /// Returns the revisions of this document that are publicly available 
         /// </summary>
         /// <returns></returns>
-        public IEnumerable<FileRevision> GetPublishedRevisions()
+        public IEnumerable<Revision> GetPublishedRevisions()
         {
             return Revisions.Where(r => r.Status == FileStatus.Accepted);
         }
@@ -67,10 +67,11 @@ namespace Nato.Cms.Models.Domain
             return Revisions.FirstOrDefault().Meeting.Group;
         }
 
-        public FileRevision GetRevision(int revisionId)
+
+        public Revision GetRevision(int revisionId)
         {
             var matchingRevision = Revisions.Where(r => r.Id == revisionId).FirstOrDefault();
-            if (matchingRevision == default(FileRevision))
+            if (matchingRevision == default(Revision))
             {
                 throw new ArgumentException("No revision matching Id found");
             }
@@ -81,7 +82,7 @@ namespace Nato.Cms.Models.Domain
         /// Used to find the latest version of a Document for displaying in the Reference view.
         /// </summary>
         /// <returns></returns>
-        public FileRevision GetLatestRevision()
+        public Revision GetLatestRevision()
         {
             var latestRevisionNumber = GetPublishedRevisions().Max(r => r.RevisionNumber);
             return GetPublishedRevisions().Where(r => r.RevisionNumber == latestRevisionNumber).FirstOrDefault();
