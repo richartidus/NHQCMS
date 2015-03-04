@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Sockets;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services;
@@ -37,6 +36,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 rankTitleRepository, participatingEntityRepository, userRepository, accountRepository,
                 notificationRepository, groupRepository, urlService, mailHandler, account) { }
 
+        /// <summary>
+        /// Stores an access request to a support staff group in the system.
+        /// </summary>
+        /// <param name="request">The access request to store.</param>
         public override void CreateRequest(IAccessRequest request)
         {
             User = GetUserFromRequest(request);
@@ -46,6 +49,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             AccountRepository.Save(Account);
         }
 
+        /// <summary>
+        /// Notifies support staff members that a request has been sent to join their support group.
+        /// Notifies super users if a support staff group has no members.
+        /// </summary>
         public override void NotifySubmission()
         {
             var usersToNotify = GetSupportStaffAccounts(Account.Group.SupportStaff)
@@ -72,6 +79,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
         }
 
+        /// <summary>
+        /// Gets a list of accounts where the user is a super user.
+        /// </summary>
+        /// <returns>List of accounts with a super user.</returns>
         private IEnumerable<Account> GetActiveSuperUserAccounts()
         {
             var accounts = AccountRepository.Get(account =>
@@ -81,6 +92,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             return accounts;
         }
 
+        /// <summary>
+        /// Gets active accounts that belong to a support staff group.
+        /// </summary>
+        /// <param name="supportStaff">The support staff group to get the accounts for.</param>
+        /// <returns>List of accounts for the support staff group.</returns>
         private IEnumerable<Account> GetSupportStaffAccounts(SupportStaff supportStaff)
         {
             var group = GetGroupForSupportStaff(supportStaff);
@@ -94,22 +110,38 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             return accounts;
         }
 
+        /// <summary>
+        /// Gets the group a support staff group works for.
+        /// </summary>
+        /// <param name="supportStaff">The support staff group to get the group of.</param>
+        /// <returns>The support staffs group.</returns>
         private Group GetGroupForSupportStaff(SupportStaff supportStaff)
         {
             return GroupRepository.Get(group => group.SupportStaff.Id == supportStaff.Id).First();
         }
 
+        /// <summary>
+        /// Throws an exception (NHQC3S accounts can only be activated).
+        /// </summary>
+        /// <param name="invoker">Only here to match signature of overridden method.</param>
+        /// <param name="actualRole">Only here to match signature of overridden method.</param>
         public override void Approve(User invoker, Account.Roles actualRole)
         {
             throw new InvalidOperationException("Requests to NHQC3S cannot be approved, only activated.");
         }
 
+        /// <summary>
+        /// Activates the request to a NHQC3S support staff group.
+        /// </summary>
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">Only here to match signature of overridden method.</param>
         public override void Activate(User invoker, Account.Roles? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
             Account.Activated = true;
+            User.AssociatedBody = Account.Group.SupportStaff;
 
             if (!UserHasMembershipAccount())
             {

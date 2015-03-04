@@ -161,7 +161,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 FirstName = request.FirstName,
                 Nationality = nationality,
 
-                AssociatedBody = GetAssociatedBody(request),
                 Organisation = GetOrganisation(request),
                 Position = request.Position,
 
@@ -254,27 +253,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
 
             return subStatus;
-        }
-
-        /// <summary>
-        /// Gets the associated body from the work flows request.
-        /// </summary>
-        /// <returns>Associated body if user needed to select one, null otherwise.</returns>
-        private ParticipatingEntity GetAssociatedBody(IAccessRequest request)
-        {
-            var associatedBody = default(ParticipatingEntity);
-
-            if (request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
-            {
-                associatedBody = ParticipatingEntityRepository.Get<SupportStaff>((int)request.AssociatedBodyId);
-            }
-            else if (request.OrganisationId != null
-                && request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
-            {
-                associatedBody = ParticipatingEntityRepository.Get<NatoBody>((int)request.OrganisationId);
-            }
-
-            return associatedBody;
         }
 
         /// <summary>
