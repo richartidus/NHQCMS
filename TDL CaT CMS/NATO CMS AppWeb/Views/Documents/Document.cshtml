@@ -73,7 +73,7 @@
                 {
                     <td><button class="btn btn-primary view">View Document</button><span id="@Model.DocId" class="hidden">@Model.Name</span></td>
                 }
-                if (Model.Available && Model.Status != FileStatus.Accepted && Model.Status != FileStatus.Pending)
+                if (Model.Available && Model.Status != RevisionStatus.Accepted && Model.Status != RevisionStatus.Pending)
                 {
                     <td><button class="btn btn-danger edit">Edit Document</button><span id="@Model.DocId" class="hidden">@Model.Name</span></td>
                 }
@@ -84,7 +84,7 @@
                 }
             }
         </tr>
-        @if (Model.Status == FileStatus.Draft)
+        @if (Model.Status == RevisionStatus.Draft)
         {
             <tr>
                 <td>

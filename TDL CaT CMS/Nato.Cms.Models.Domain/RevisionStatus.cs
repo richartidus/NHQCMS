@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents the status of a document
     /// </summary>
-    public enum FileStatus : byte
+    public enum RevisionStatus : byte
     {
         /// <summary>
         /// Document is a draft and is only visible to the Nation that submitted it
@@ -20,7 +20,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         Accepted = 2,
         /// <summary>
-        /// The document has been withdrawn from the commmunity
+        /// The document has been withdrawn from the community
         /// </summary>
         Withdrawn = 3,
         /// <summary>

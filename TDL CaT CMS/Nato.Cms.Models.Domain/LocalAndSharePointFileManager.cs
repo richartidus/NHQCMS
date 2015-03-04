@@ -174,7 +174,7 @@ namespace Nato.Cms.Models.Domain
             doc = inDoc;
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
             string file = string.Empty;
-            string filename = string.Format("{0}{1}", doc.Name, doc.FileType.FileExtension);
+            string filename = string.Format("{0}{1}", doc.Name, doc.Type.FileExtension);
             string result=CheckoutDocument(doc.Meeting.Group.Name,filename,false,cookie,out file, logger);
             if (!result.Equals(Success))
                 return result;
@@ -182,7 +182,7 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.ConvertToPdf(location, doc))
                 return "could not convert file";
 
-            doc.ChangeStatus(FileStatus.Accepted);
+            doc.ChangeStatus(RevisionStatus.Accepted);
             doc.SetFileType(pdf.Id);
             filename = string.Format("{0}{1}", doc.Name, pdf.FileExtension);
             if (!SharePointFileHandler.CreateNewFile(filename, doc.Meeting.Group.Name, location, cookie, logger))

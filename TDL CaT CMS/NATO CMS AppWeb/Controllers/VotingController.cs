@@ -253,7 +253,7 @@ namespace Nato.Cms.App.Web.Controllers
                                             select mh.ChangePropId).Distinct().ToList();
 
                 var votableDocs = _repositoryFacade.FileRepository.Get<Revision>(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
-                        .Where(fr => !nonVotableDocs.Contains(fr.DocumentId) && fr.Status.Equals(FileStatus.Accepted) && fr.Document.DocTypeId.Equals(changePropDocTypeId)).ToList();
+                        .Where(fr => !nonVotableDocs.Contains(fr.DocumentId) && fr.Status.Equals(RevisionStatus.Accepted) && fr.Document.DocTypeId.Equals(changePropDocTypeId)).ToList();
 
                 model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
             }

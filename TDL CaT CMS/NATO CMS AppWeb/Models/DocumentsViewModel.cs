@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
         public int Revision { get; set; }
         public string Group { get; set; }
-        public FileStatus Status { get; set; }
+        public RevisionStatus Status { get; set; }
         public int DocTypeId { get; set; }
         public int DocId { get; set; }
         public List<MovementHistoryViewModel> Movements { get; set; }

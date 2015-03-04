@@ -59,7 +59,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public IEnumerable<Revision> GetPublishedRevisions()
         {
-            return Revisions.Where(r => r.Status == FileStatus.Accepted);
+            return Revisions.Where(r => r.Status == RevisionStatus.Accepted);
         }
 
         public Group SubmittedTo()

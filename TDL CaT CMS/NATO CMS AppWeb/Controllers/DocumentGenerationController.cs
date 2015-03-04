@@ -435,7 +435,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Document.RevisionNumber, model.Title, model.Document.DocumentId, model.DocNumber, model.DocType.FileTypeId, user.Id)
             {
                 Document = new Document(model.DocType.Id,model.Document.Document.OriginatorId),
-                FileType = model.DocType.FileType
+                Type = model.DocType.FileType
             };
             
             id = 0;
