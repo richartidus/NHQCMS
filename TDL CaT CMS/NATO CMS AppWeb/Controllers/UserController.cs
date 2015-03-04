@@ -441,6 +441,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Checks to see if the current user can view the requested users details.
+        /// Throws an exception if the user is unauthorised, otherwise does nothing.
         /// </summary>
         /// <param name="requestedId">ID of the requested user.</param>
         private void CheckUserCanViewDetails(int requestedId)
@@ -450,7 +451,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var currentUser = m_repositoryFacade.UserRepository.Get(user => user.AspNetMembershipId == currentUserGuid).First();
 
-            if (currentUser.Id == requestedId)
+            if (currentUser.Id == requestedId || currentUser.SuperUser == true)
             {
                 return;
             }
