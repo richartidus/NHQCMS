@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public static bool CreateNewDocument(FileRevision docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
         {
-            byte[] byteArray = File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
+            byte[] byteArray = System.IO.File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
 
             using (MemoryStream stream = new MemoryStream())
             {
@@ -80,10 +80,10 @@ namespace Nato.Cms.Models.Domain
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
-                File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.Name,docType.FileType.FileExtension), stream.ToArray());
+                System.IO.File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.Name,docType.FileType.FileExtension), stream.ToArray());
             }
 
-            return File.Exists(string.Format("{0}/{1}{2}", location, docFile.Name, docType.FileType.FileExtension));
+            return System.IO.File.Exists(string.Format("{0}/{1}{2}", location, docFile.Name, docType.FileType.FileExtension));
         }
 
         /// <summary>
@@ -96,7 +96,7 @@ namespace Nato.Cms.Models.Domain
         {
             string path = string.Format("{0}/{1}{2}", location, docFile.Name,docFile.FileType.FileExtension);
             string pdfName = string.Format("{0}/{1}{2}", location, docFile.Name, ".pdf");
-            byte[] byteArray = File.ReadAllBytes(path);
+            byte[] byteArray = System.IO.File.ReadAllBytes(path);
             using (MemoryStream memoryStream = new MemoryStream())
             {
                 memoryStream.Write(byteArray, 0, byteArray.Length);
@@ -116,14 +116,14 @@ namespace Nato.Cms.Models.Domain
                     doc.MainDocumentPart.Document.Save();
                     HtmlConverterSettings settings = new HtmlConverterSettings();
                     XElement html = HtmlConverter.ConvertToHtml(doc, settings);
-                    File.WriteAllText(pdfName.Replace("pdf", "html"), html.ToStringNewLineOnAttributes());
+                    System.IO.File.WriteAllText(pdfName.Replace("pdf", "html"), html.ToStringNewLineOnAttributes());
                 }
             }
 
             NReco.PdfGenerator.HtmlToPdfConverter converter = new NReco.PdfGenerator.HtmlToPdfConverter();
             byteArray = converter.GeneratePdfFromFile(pdfName.Replace("pdf", "html"), null);
-            File.WriteAllBytes(pdfName, byteArray);
-            return File.Exists(pdfName);
+            System.IO.File.WriteAllBytes(pdfName, byteArray);
+            return System.IO.File.Exists(pdfName);
         }
     }
 }

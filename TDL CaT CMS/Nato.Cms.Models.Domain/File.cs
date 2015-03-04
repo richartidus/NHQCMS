@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class FileBase : DataStoreEntityBase<FileBase,int>
+    public class File : DataStoreEntityBase<File,int>
     {
         public static readonly DateTime MinDateTime = new DateTime(1910, 01, 01, 00, 00, 00);
         /// <summary>
@@ -46,7 +46,7 @@ namespace Nato.Cms.Models.Domain
                 AcceptedDate = DateTime.UtcNow;
         }
 
-        protected FileBase(){}
+        protected File(){}
 
         /// <summary>
         /// Constructor
@@ -55,7 +55,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="fileTypeId">docx,pdf,xslx,etc</param>
         /// <param name="userId">user creating the file</param>
         /// <param name="id"></param>
-        public FileBase(string name, int fileTypeId, int userId, int id = default (int)) : base(id)
+        public File(string name, int fileTypeId, int userId, int id = default (int)) : base(id)
         {
             Name = name;
             CurrentFileTypeId = fileTypeId;

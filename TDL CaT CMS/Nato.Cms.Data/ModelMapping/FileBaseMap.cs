@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class FileBaseMap:EntityTypeConfiguration<FileBase>
+    class FileBaseMap:EntityTypeConfiguration<File>
     {
         public FileBaseMap()
         {

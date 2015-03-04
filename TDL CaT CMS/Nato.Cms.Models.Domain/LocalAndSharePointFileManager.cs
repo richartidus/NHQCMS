@@ -84,9 +84,9 @@ namespace Nato.Cms.Models.Domain
             if (directory != null && !Directory.Exists(directory))
                 Directory.CreateDirectory(directory);
 
-            File.WriteAllBytes(filePath, byteArray);
+            System.IO.File.WriteAllBytes(filePath, byteArray);
 
-            if (!File.Exists(filePath))
+            if (!System.IO.File.Exists(filePath))
             {
                 file = null;
                 return "Could Not Write File to disk";
@@ -112,12 +112,12 @@ namespace Nato.Cms.Models.Domain
             if (!SharePointFileHandler.DiscardCheckout(fileName, groupName,cookie, logger))
                 return "Could Not Check in file";
 
-            if (!File.Exists(filePath))
+            if (!System.IO.File.Exists(filePath))
                 return Success;
 
             try
             {
-                File.Delete(filePath);
+                System.IO.File.Delete(filePath);
             }
             catch (Exception)
             {
@@ -144,12 +144,12 @@ namespace Nato.Cms.Models.Domain
             if (!SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description, AppDomain.CurrentDomain.BaseDirectory + LocalPath, email,cookie, logger))
                 return "Could Not Check File In";
 
-            if (!File.Exists(filePath))
+            if (!System.IO.File.Exists(filePath))
                 return Success;
 
             try
             {
-                File.Delete(filePath);
+                System.IO.File.Delete(filePath);
             }
             catch (Exception)
             {
