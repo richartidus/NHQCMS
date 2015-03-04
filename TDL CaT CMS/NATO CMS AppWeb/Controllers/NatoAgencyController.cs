@@ -96,10 +96,15 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// Updates NATO agency
+        /// </summary>
+        /// <param name="model">Agency to update</param>
+        /// <returns></returns>
         [HttpPost]
         public ActionResult Update(NatoAgencyViewModel model)
         {
-            ActionResult view= default(ActionResult);
+            ActionResult view;
 
             if (ModelState.IsValid)
             {
@@ -123,6 +128,52 @@ namespace Nato.Cms.App.Web.Controllers
                 PopulateViewModelSelectList(model);
             }
             
+            return view;
+        }
+
+        /// <summary>
+        /// Returns view to create new Agency
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult New()
+        {
+            var model = new NatoAgencyViewModel();
+            PopulateViewModelSelectList(model);
+            return View(model);
+        }
+
+        /// <summary>
+        /// Creates the new agency in the sytem
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult New(NatoAgencyViewModel model)
+        {
+            ActionResult view;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var natoBody = m_documentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
+                    var agency = new NatoAgency(model.Name, natoBody);
+                    m_agencyAgencyRepository.Save(agency);
+                    view = RedirectToActionPermanent("Index");
+                }
+                catch (Exception exception)
+                {
+                    view = View(model);
+                    PopulateViewModelSelectList(model);
+                    ModelState.AddModelError(string.Empty, exception.Message);
+                }
+            }
+            else
+            {
+                view = View(model);
+                PopulateViewModelSelectList(model);
+            }
             return view;
         }
 
