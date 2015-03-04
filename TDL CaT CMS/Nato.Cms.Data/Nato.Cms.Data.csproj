@@ -454,7 +454,7 @@
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
-    <Compile Include="ModelMapping\FileRevisionMap.cs" />
+    <Compile Include="ModelMapping\RevisionMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />

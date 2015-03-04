@@ -3,11 +3,11 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class FileRevisionMap:EntityTypeConfiguration<Revision>
+    class RevisionMap:EntityTypeConfiguration<Revision>
     {
-        public FileRevisionMap()
+        public RevisionMap()
         {
-            ToTable("FileRevision");
+            ToTable("Revision");
             HasKey(fr => fr.Id);
             Property(fr => fr.Title).IsRequired();
             Property(fr => fr.ClassificationId).IsRequired();

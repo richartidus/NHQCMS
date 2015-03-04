@@ -62,7 +62,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new SectionHeaderMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
             modelBuilder.Configurations.Add(new FileMap());
-            modelBuilder.Configurations.Add(new FileRevisionMap());
+            modelBuilder.Configurations.Add(new RevisionMap());
             modelBuilder.Configurations.Add(new ActionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
 
