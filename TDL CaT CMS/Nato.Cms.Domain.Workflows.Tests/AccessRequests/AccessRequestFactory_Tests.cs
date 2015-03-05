@@ -123,7 +123,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         private IAccessRequestWorkflow GetAccessRequestWorkflowWithMockedRepos(IAccessRequest model)
         {
             var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
-            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
+            var participatingEntityRepo = new Mock<IDocumentOwnerRepository>().Object;
             var userRepo = new Mock<IUserRepository>().Object;
             var accountRepo = new Mock<IAccountRepository>().Object;
             var notificationRepo = new Mock<INotificationRepository>().Object;
@@ -144,7 +144,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         private IAccessRequestWorkflow GetAccessRequestWorkflowWithMockedRepos(Account account)
         {
             var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
-            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
+            var participatingEntityRepo = new Mock<IDocumentOwnerRepository>().Object;
             var userRepo = new Mock<IUserRepository>().Object;
             var accountRepo = new Mock<IAccountRepository>().Object;
             var notificationRepo = new Mock<INotificationRepository>().Object;

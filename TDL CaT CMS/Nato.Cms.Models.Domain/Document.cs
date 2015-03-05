@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents Documents
     /// </summary>
-    public class Document : DataStoreEntityBase<Document, int>
+    public class Document : DataStoreEntityBase< int>
     {
         /// <summary>
         /// Type of the document
@@ -43,7 +43,7 @@ namespace Nato.Cms.Models.Domain
 
         public virtual DocumentType DocType { get; set; }
 
-        public virtual ParticipatingEntity Source { get; set; }
+        public virtual DocumentOwner Source { get; set; }
 
         private ICollection<FileRevision> m_revisions = new Collection<FileRevision>();
 

@@ -320,7 +320,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
 
-            var nations = _facade.ParticipatingEntityRepository.Get<Nation>().OrderBy(n => n.Name);
+            var nations = _facade.DocumentOwnerRepository.Get<Nation>().OrderBy(n => n.Name);
             searchModel.Nations = new SelectList(nations, "Id", "Name");
 
             var datalinks = _facade.DataLinkRepository.Get().OrderBy(dl => dl.Name);

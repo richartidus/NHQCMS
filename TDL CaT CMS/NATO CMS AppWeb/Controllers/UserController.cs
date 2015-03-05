@@ -242,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var targetAccount = m_repositoryFacade.AccountRepository.Get(model.AccountId);
                 var workflow = AccessRequestFactory.GetWorkflowForAccount(targetAccount,
-                    m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
+                    m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.DocumentOwnerRepository,
                     m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
                     m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
                     m_urlService, m_mailHandler);
@@ -298,7 +298,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
                 .OrderBy(title => title.Name), "Id", "Name");
 
-            model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Nations = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
 
             return model;
         }
@@ -486,8 +486,8 @@ namespace Nato.Cms.App.Web.Controllers
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
 
-            var nationality = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.NationId);
-            var country = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.CountryId);
+            var nationality = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.NationId);
+            var country = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.CountryId);
 
             user.Status = model.Status.Value;
             user.SubStatus = model.SubStatus;

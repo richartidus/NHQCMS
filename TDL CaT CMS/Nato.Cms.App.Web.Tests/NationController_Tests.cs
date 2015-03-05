@@ -47,10 +47,10 @@ namespace Nato.Cms.App.Web.Tests
         private void PrepareSampleNationRepository()
         {
             m_SampleNationRepositoryCallCount = 0;
-            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
-            mockNationRepo.Setup(repo => repo.Save(It.IsAny<ParticipatingEntity>())).Callback<ParticipatingEntity>
+            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
+            mockNationRepo.Setup(repo => repo.Save(It.IsAny<DocumentOwner>())).Callback<DocumentOwner>
                 (n => m_SampleNationRepositoryCallCount++);
-            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
+            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexAction_Test()
         {
-            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
+            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
 
             var nato = new Community("NATO");
 
@@ -162,7 +162,7 @@ namespace Nato.Cms.App.Web.Tests
 
                     }
                 );
-            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
+            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
             var controller = new NationController(MockRepositoryFacade);
             var view = controller.Index() as ViewResult;
 
@@ -179,9 +179,9 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdatingNationNotExistRequest()
         {
 
-            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
+            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
             mockNationRepo.Setup(repo => repo.Get<Nation>(It.IsAny<int>())).Throws<EntityNotFoundException>();
-            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
+            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
             var controller = new NationController(MockRepositoryFacade);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
@@ -230,11 +230,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateNationExceptionThrown_Test()
         {
-            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
+            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
 
             mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
                 .Throws<Exception>();
-            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
+            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
             var viewModel = new NationViewModel() { Name = "Test", Abbreviation = "TES", ShortAbbreviation = "TE" };
             var controller = new NationController(MockRepositoryFacade);
 

@@ -47,7 +47,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Repository to access Participating Entities data.
         /// </summary>
-        protected readonly IParticipatingEntityRepository ParticipatingEntityRepository;
+        protected readonly IDocumentOwnerRepository DocumentOwnerRepository;
 
         /// <summary>
         /// Repository to access user data.
@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Creates a new work flow to handle access requests.
         /// </summary>
         /// <param name="rankTitleRepository">Repository to access rank/title data.</param>
-        /// <param name="participatingEntityRepository">Repository to access participating entity data.</param>
+        /// <param name="documentOwnerRepository">Repository to access participating entity data.</param>
         /// <param name="userRepository">Repository to access user data.</param>
         /// <param name="accountRepository">Repository to access account data.</param>
         /// <param name="notificationRepository">Repository to access notification data.</param>
@@ -92,14 +92,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         protected AccessRequestBaseWorkflow(INatoRankTitleRepository rankTitleRepository,
-            IParticipatingEntityRepository participatingEntityRepository,
+            IDocumentOwnerRepository documentOwnerRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
             INotificationRepository notificationRepository,
             IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler,
             Account account = null)
         {
             RankTitleRepository = rankTitleRepository;
-            ParticipatingEntityRepository = participatingEntityRepository;
+            DocumentOwnerRepository = documentOwnerRepository;
             UserRepository = userRepository;
             AccountRepository = accountRepository;
             NotificationRepository = notificationRepository;
@@ -148,8 +148,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var rankTitleId = GetRankTitleId(request);
             var rankOrTitle = RankTitleRepository.Get(rankTitleId);
 
-            var nationality = ParticipatingEntityRepository.Get<Nation>(request.NationId);
-            var country = ParticipatingEntityRepository.Get<Nation>(request.CountryId);
+            var nationality = DocumentOwnerRepository.Get<Nation>(request.NationId);
+            var country = DocumentOwnerRepository.Get<Nation>(request.CountryId);
 
             var userModel = new User
             {
@@ -233,9 +233,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <typeparam name="TEntityType">The type of participating entity to get the name of.</typeparam>
         /// <param name="participatingEntityId">Database ID of the support staff group.</param>
         /// <returns>Name of the support staff from the DB.</returns>
-        private string GetParticipatingEntityName<TEntityType>(int participatingEntityId) where TEntityType : ParticipatingEntity
+        private string GetParticipatingEntityName<TEntityType>(int participatingEntityId) where TEntityType : DocumentOwner
         {
-            var supportStaffGroup = ParticipatingEntityRepository.Get<TEntityType>(participatingEntityId);
+            var supportStaffGroup = DocumentOwnerRepository.Get<TEntityType>(participatingEntityId);
             return supportStaffGroup.Name;
         }
 

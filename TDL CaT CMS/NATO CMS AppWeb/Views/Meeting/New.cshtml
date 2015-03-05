@@ -41,7 +41,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.HostId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.DropDownListFor(model => model.HostId, Model.AvailableHosts, new { @class = "form-control" })
+                    @Html.DropDownListFor(model => model.HostId, Model.AvailableHosts,string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.HostId)
                 </div>
             </div>

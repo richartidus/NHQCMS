@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a users account for a specific group.
     /// </summary>
-    public class Account : DataStoreEntityBase<Account, int>
+    public class Account : DataStoreEntityBase< int>
     {
         /// <summary>
         /// Possible account statuses.

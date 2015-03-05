@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Ninject
     {
         public override void Load()
         {
-            Bind<IParticipatingEntityRepository>().To<ParticipatingEntityRepository>();
+            Bind<IDocumentOwnerRepository>().To<DocumentOwnerRepository>();
         }
     }
 }

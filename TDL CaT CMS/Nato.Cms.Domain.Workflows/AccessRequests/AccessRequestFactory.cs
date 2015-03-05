@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="request">The access request to use to determine the required work flow.</param>
         /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
-        /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
+        /// <param name="documentOwnerRepository">Repository for working with participating entities.</param>
         /// <param name="userRepository">Repository for working with users.</param>
         /// <param name="accountRepository">Repository for working with accounts.</param>
         /// <param name="notificationRepository">Repository for working with notifications.</param>
@@ -25,13 +25,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupRepository">Repository for working with groups.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflowFromAccessRequest(IAccessRequest request,
-            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
             INotificationRepository notificationRepository, IGroupRepository groupRepository,
             IUrlService urlService, IMailHandler mailHandler)
         {
             return GetWorkflow(request.Status, request.OrganisationId,
-                rankTitleRepository, participatingEntityRepository,
+                rankTitleRepository, documentOwnerRepository,
                 userRepository, accountRepository,
                 notificationRepository, groupRepository, urlService,
                 mailHandler);
@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="account">The account to get the work flow for.</param>
         /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
-        /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
+        /// <param name="documentOwnerRepository">Repository for working with participating entities.</param>
         /// <param name="userRepository">Repository for working with users.</param>
         /// <param name="accountRepository">Repository for working with accounts.</param>
         /// <param name="notificationRepository">Repository for working with notifications.</param>
@@ -51,7 +51,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupRepository">Repository for working with groups.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflowForAccount(Account account,
-            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
             INotificationRepository notificationRepository, IGroupRepository groupRepository,
             IUrlService urlService, IMailHandler mailHandler)
@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
 
             return GetWorkflow(account.User.Status, organisationId,
-                rankTitleRepository, participatingEntityRepository,
+                rankTitleRepository, documentOwnerRepository,
                 userRepository, accountRepository,
                 notificationRepository, groupRepository, urlService,
                 mailHandler, account);
@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="status">The status the user belongs to (e.g. NATO, Industry, Government etc.).</param>
         /// <param name="organisationId">The ID of the NATO organisation the request is for (or null for a non-NATO status).</param>
         /// <param name="rankTitleRepository">Repository for working with ranks and titles.</param>
-        /// <param name="participatingEntityRepository">Repository for working with participating entities.</param>
+        /// <param name="documentOwnerRepository">Repository for working with participating entities.</param>
         /// <param name="userRepository">Repository for working with users.</param>
         /// <param name="accountRepository">Repository for working with accounts.</param>
         /// <param name="notificationRepository">Repository for working with notifications.</param>
@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         private static IAccessRequestWorkflow GetWorkflow(User.Statuses? status, int? organisationId,
-            INatoRankTitleRepository rankTitleRepository, IParticipatingEntityRepository participatingEntityRepository,
+            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
             INotificationRepository notificationRepository, IGroupRepository groupRepository,
             IUrlService urlService, IMailHandler mailHandler, Account account = null)
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (status == User.Statuses.NATO && organisationId == (int)User.NatoOrganisations.NHQC3S)
             {
-                workflow = new AccessRequestNhqc3sWorkflow(rankTitleRepository, participatingEntityRepository,
+                workflow = new AccessRequestNhqc3sWorkflow(rankTitleRepository, documentOwnerRepository,
                     userRepository, accountRepository, notificationRepository, groupRepository, urlService,
                     mailHandler, account);
             }
@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
             else
             {
-                workflow = new AccessRequestUserHodWorkflow(rankTitleRepository, participatingEntityRepository,
+                workflow = new AccessRequestUserHodWorkflow(rankTitleRepository, documentOwnerRepository,
                     userRepository, accountRepository, notificationRepository, groupRepository, urlService,
                     mailHandler, account);
             }

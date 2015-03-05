@@ -684,7 +684,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             /// <summary>
             /// The ParticipatingEntity repository used in the work flow.
             /// </summary>
-            public Mock<IParticipatingEntityRepository> MockParticipatingEntityRepo { get; set; }
+            public Mock<IDocumentOwnerRepository> MockParticipatingEntityRepo { get; set; }
 
             /// <summary>
             /// The user repository used in the work flow.
