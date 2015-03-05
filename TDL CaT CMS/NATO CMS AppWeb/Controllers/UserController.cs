@@ -273,6 +273,13 @@ namespace Nato.Cms.App.Web.Controllers
                         transaction.Commit();
                         TempData["ApprovalSuccess"] = true;
                     }
+                    catch (SmtpException exception)
+                    {
+                        transaction.Rollback();
+
+                        m_logger.Fatal(exception.Message);
+                        TempData["ApprovalError"] = "Unable to send email. If problems persist contact system support.";
+                    }
                     catch (Exception)
                     {
                         transaction.Rollback();
