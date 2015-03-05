@@ -471,5 +471,60 @@ namespace Nato.Cms.App.Web.Controllers
             };
             return reportActionDomainModel;
         }
+
+        [HttpPost]
+        public JsonResult DecreaseReferencePosition(ReportReferencesViewModel viewModel)
+        {
+            var minimumOrderValue = 1;
+            var decrementValue = 1;
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var reference = repository.ReportReferencesRepository
+                    .Get(r => r.Id == viewModel.Id)
+                    .FirstOrDefault();
+                if (reference.Order <= minimumOrderValue)
+                {
+                    throw new ArgumentException();
+                }
+                var existingOrder = reference.Order;
+                reference.Order = reference.Order - decrementValue;
+                repository.ReportReferencesRepository
+                    .Save(reference);
+                returnable.Success = true;
+            }
+            catch (ArgumentException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public JsonResult IncreaseReferencePosition(ReportReferencesViewModel viewModel)
+        {
+            var incrementValue = 1;
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var reference = repository.ReportReferencesRepository
+                    .Get(r => r.Id == viewModel.Id)
+                    .FirstOrDefault();
+                var existingOrder = reference.Order;
+                reference.Order = reference.Order + incrementValue;
+                repository.ReportReferencesRepository
+                    .Save(reference);
+                returnable.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
     }
 }

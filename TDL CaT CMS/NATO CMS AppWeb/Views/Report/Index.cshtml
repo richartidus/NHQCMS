@@ -44,7 +44,7 @@
 <!--Template for the References-->
 <script id="reportAddedReferenceTemplate" type="application/html-template">
     <tr data-document-revision='{{unique-id}}'>
-        <td>{{order}}</td>
+        <td>{{order}} <button class="decrease btn btn-default btn-xs" data-decrease-id="{{decrease-id}}"><span class="glyphicon glyphicon-arrow-up" aria-hidden="true"></span> </button> <button class="increase btn btn-default btn-xs" data-increase-id="{{increase-id}}"><span class="glyphicon glyphicon-arrow-down" aria-hidden="true"></span> </button></td>
         <td>{{group}}</td>
         <td>{{type}}</td>
         <td>{{documentname}}</td>
@@ -1120,7 +1120,9 @@
                     .replace('{{group}}', value.Group)
                     .replace('{{type}}', value.Type)
                     .replace('{{documentname}}', value.RevisionName)
-                    .replace('{{delete}}', value.Id);
+                    .replace('{{delete}}', value.Id)
+                    .replace('{{decrease-id}}', value.Id)
+                    .replace('{{increase-id}}', value.Id);
                 $("#addedReference").append(html);
 
             });
@@ -1209,7 +1211,7 @@
             });
         };
 
-        // Make sure that when the Add button on Action is 
+        // Make sure that when the Add button on Action is
         $("#addActionItem").on("click", function (event) {
             event.preventDefault();
             var data = {
@@ -1273,6 +1275,50 @@
                 ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
             };
             SaveAction(data);
+        });
+
+        $("#referenceTable").on("click", ".decrease", function () {
+            console.log("decrease");
+            var id = $(this).data("decrease-id");
+            console.log(id);
+
+            var data = {
+                Id: id
+            }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("DecreaseReferencePosition", "Report")',
+                data: data,
+                success: function () {
+                    console.log("success");
+                    GetAgendaReferences();
+                },
+                fail: function () {
+                    console.log("fail");
+                }
+            });
+        });
+
+        $("#referenceTable").on("click", ".increase", function () {
+            console.log("increase");
+            var id = $(this).data("increase-id");
+            console.log(id);
+
+            var data = {
+                Id: id
+            }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("IncreaseReferencePosition", "Report")',
+                data: data,
+                success: function () {
+                    console.log("success");
+                    GetAgendaReferences();
+                },
+                fail: function () {
+                    console.log("fail");
+                }
+            });
         });
 
     }());
