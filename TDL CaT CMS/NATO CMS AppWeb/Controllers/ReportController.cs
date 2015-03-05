@@ -412,6 +412,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(actionsViewModel, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Changes a Domain model for the Actions to a View Model.
+        /// </summary>
+        /// <param name="actionsDomainModel"></param>
+        /// <returns></returns>
         private IEnumerable<ReportActionsViewModel> ConvertActionsDomainModelToViewModel(IEnumerable<ReportAction> actionsDomainModel)
         {
             var returnable = new List<ReportActionsViewModel>();
@@ -424,6 +429,45 @@ namespace Nato.Cms.App.Web.Controllers
                 });
             }
             return returnable;
+        }
+
+        /// <summary>
+        /// Takes an Action View Model and converts this to the domain model, ready to be saved
+        /// into the Database.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns>Contains the successfulness of the action.</returns>
+        [HttpPost]
+        public JsonResult SaveReportAction(ReportActionsViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            var actionDomainModel = convertActionToDomainModel(viewModel);
+            try
+            {
+                repository.ReportActionsRepository.Save(actionDomainModel);
+                returnable.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Converts a Report Action View Model to a Report Action Domain Model.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
+        private ReportAction convertActionToDomainModel(ReportActionsViewModel viewModel)
+        {
+            var reportActionDomainModel = new ReportAction
+            {
+                Order = viewModel.Order,
+                Description = viewModel.Description,
+                ReportAgendaItemId = viewModel.ReportAgendaItemId
+            };
+            return reportActionDomainModel;
         }
     }
 }

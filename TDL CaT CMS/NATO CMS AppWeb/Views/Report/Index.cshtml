@@ -303,40 +303,48 @@
     </div>
 </div>
 <!--End Report References-->
-
 <!--======================================================================================-->
-<!--           Contains all the DOM elements to do with the Action Item.              -->
+<!--           Contains all the DOM elements to do with the Action Item.                  -->
 <!------------------------------------------------------------------------------------------>
-    <div class="panel panel-success" id="reportActions">
-        <div class="panel-heading">
-            <h3 class="panel-title">Actions</h3>
-        </div>
-        <div class="panel-body">
-            <div class="pull-right" id="AddActionButtonContainer">
-                <button class="btn btn-primary" id="addAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
-            </div>
-            <div class="pull-Left">
-                <p id="actionsSuccessful" class="text-success">Actions for current selected Agenda:</p>
-                <p id="actionsEmpty" class="text-warning" hidden>No Actions found for the selected Agenda Item.</p>
-            </div>
-        </div>
-        <div id="actionsNotFound"></div>
-        <div id="actionsTable">
-            <table class="table table-condensed">
-                <thead>
-                    <tr>
-                        <th>Order</th>
-                        <th>Description</th>
-                        <th>Edit</th>
-                        <th>Strike Through</th>
-                    </tr>
-                </thead>
-                <tbody id="addedAction">
-                    <!--Populated using Action Template-->
-                </tbody>
-            </table>
+<div class="panel panel-success" id="reportActions">
+    <div class="panel-heading">
+        <h3 class="panel-title">Actions</h3>
+    </div>
+    <div class="panel-body">
+
+        <div class="pull-Left">
+            <p id="actionsSuccessful" class="text-success">Actions for current selected Agenda:</p>
+            <p id="actionsEmpty" class="text-warning" hidden>No Actions found for the selected Agenda Item.</p>
         </div>
     </div>
+    <div id="actionsNotFound"></div>
+    <div id="actionsTable">
+        <table class="table table-condensed">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Description</th>
+                    <th>Edit</th>
+                    <th>Strike Through</th>
+                </tr>
+            </thead>
+            <tbody id="addedAction">
+                <!--Populated using Action Template-->
+            </tbody>
+        </table>
+    </div>
+    <div class="panel-footer" id="addActionSection">
+        <form id="addActionSectionForm" class="form-inline">
+            <div class="form-group">
+                <label for="newSectionTitlePosition" class="control-label">Position:</label>
+                <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition">
+                <label for="newSectionTitleName" class="control-label">Title:</label>
+                <input class="form-control" id="newSectionTitleName" name="newSectionTitleName">
+            </div>
+            <button class="btn btn-primary" id="addActionItem"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+        </form>
+    </div>
+</div>
 
 <!--======================================================================================-->
 <!--             Contains all the JavaScript for manipulating the DOM and AJAX            -->
@@ -776,14 +784,14 @@
                             $("#dropDownAgenda").append(option);
                         });
                         $("#dropDownAgenda").show();
-                        
+
                         // Anything that belongs to an Agenda should now become visible within the DOM.
                         DisplayReferences();
                         GetReportActions();
                         $("#reportActions").show();
                         if (currentlySelectedId != null) {
                             $("#dropDownAgenda").val(currentlySelectedId);
-                            
+
                         }
                     } else {
                         console.warn("No Agenda Items Found!");
@@ -1114,7 +1122,7 @@
                     .replace('{{documentname}}', value.RevisionName)
                     .replace('{{delete}}', value.Id);
                 $("#addedReference").append(html);
-                
+
             });
         };
 
@@ -1199,9 +1207,39 @@
             });
         };
 
-        $("#AddActionButtonContainer").on("click", function () {
-
+        // Make sure that when the Add button on Action is 
+        $("#addActionItem").on("click", function (event) {
+            event.preventDefault();
+            SaveAction();
         });
+
+        function SaveAction() {
+            var data = {
+                Order: $("#reportActions #newSectionTitlePosition").val(),
+                Description: $("#reportActions #newSectionTitleName").val(),
+                ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
+            };
+            console.info(data);
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("SaveReportAction", "Report")',
+                data: data,
+                success: function (response) {
+                    if (response.Success) {
+                        console.info("Saving Action was successful");
+                        GetReportActions();
+                        $("#reportActions #newSectionTitlePosition").val('');
+                        $("#reportActions #newSectionTitleName").val('');
+                    }
+                    else {
+                        ProcessExceptionMessage(response);
+                    }
+                },
+                error: function(){
+                    console.warn("Saving Report Action Ajax entered error function!");
+                }
+            });
+        };
 
     }());
 </script>

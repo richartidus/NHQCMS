@@ -14,6 +14,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
         public int Order { get; set; }
 
         /// <summary>
+        /// The Id (FK) that the Action belongs to.
+        /// </summary>
+        public int ReportAgendaItemId { get; set; }
+
+        /// <summary>
         /// Long description of the action as shown on the view.
         /// </summary>
         public string Description { get; set; }
