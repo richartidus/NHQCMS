@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
@@ -8,12 +10,18 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The ID of the group.
         /// </summary>
+        [Required]
         public int Id { get; set; }
 
         /// <summary>
         /// The name of the group.
         /// </summary>
         public string Name { get; set; }
+
+        /// <summary>
+        /// Creates a RemoveGroupViewModel. Parameterless constructor used via model binding.
+        /// </summary>
+        public RemoveGroupViewModel() { }
 
         /// <summary>
         /// Creates a RemoveGroupViewModel.

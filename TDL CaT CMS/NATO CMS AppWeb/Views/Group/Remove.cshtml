@@ -19,6 +19,7 @@
                         To add the group back to your account you will need to request access to it again.
                     </div>
 
+                    @Html.AntiForgeryToken()
                     @Html.HiddenFor(model => model.Id)
                     @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 

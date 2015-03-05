@@ -598,6 +598,61 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Removes a users group account.
+        /// </summary>
+        /// <param name="model">The data passed from the remove view.</param>
+        /// <returns>Redirect to group list on success, remove page with error otherwise.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult Remove(RemoveGroupViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                model = ConvertToRemoveGroupViewModel(_repositoryFacade.GroupRepository.Get(model.Id));
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                    _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+                using (var transaction = _repositoryFacade.AccountRepository.BeginTransaction())
+                {
+                    try
+                    {
+                        var accountId = _repositoryFacade.AccountRepository.Get(account =>
+                            account.User.Id == currentUser.CmsUser.Id
+                            && account.Group.Id == model.Id
+                            && account.Status == Account.AccountStatus.Activated)
+                            .Select(account => account.Id).First();
+
+                        _repositoryFacade.AccountRepository.Delete(accountId);
+                        transaction.Commit();
+
+                        TempData["AccountRemoved"] = model.Name;
+                        result = RedirectToAction("JoinList");
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+            else
+            {
+                result = View("Remove", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Converts a Group to a RemoveGroupViewModel.
+        /// </summary>
+        /// <param name="group">The group to convert to the remove view model.</param>
+        /// <returns>View model.</returns>
         private RemoveGroupViewModel ConvertToRemoveGroupViewModel(Group group)
         {
             var viewModel = new RemoveGroupViewModel(group.Id, group.Name);
