@@ -57,7 +57,7 @@
     <tr>
         <td id="order{{orderid}}">{{order}}</td>
         <td id="description{{descriptionid}}">{{description}}</td>
-        <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button><button class="cancel btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
+        <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
         <td><button class="strikeThroughAction btn btn-xs btn-danger" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">Strike Through</button></td>
     </tr>
 </script>
@@ -1212,7 +1212,12 @@
         // Make sure that when the Add button on Action is 
         $("#addActionItem").on("click", function (event) {
             event.preventDefault();
-            SaveAction();
+            var data = {
+                Order: $("#reportActions #newSectionTitlePosition").val(),
+                Description: $("#reportActions #newSectionTitleName").val(),
+                ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
+            };
+            SaveAction(data);
         });
 
         $("#actionsTable").on("click", ".editAction", function () {
@@ -1231,16 +1236,12 @@
             $("#editDescription" + id).val(description).focus();
 
             $(this).text("Save").removeClass("btn-default");
+            $(this).removeClass("editAction");
             $(this).addClass("btn-primary");
-
+            $(this).attr('id', "saveAction");
         });
 
-        function SaveAction() {
-            var data = {
-                Order: $("#reportActions #newSectionTitlePosition").val(),
-                Description: $("#reportActions #newSectionTitleName").val(),
-                ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
-            };
+        function SaveAction(data) {
             console.info(data);
             $.ajax({
                 type: "POST",
@@ -1262,6 +1263,17 @@
                 }
             });
         };
+
+        $("#actionsTable").on("click", "#saveAction", function () {
+            var Id = $(this).data("action-id");
+            var data = {
+                Id: Id,
+                Order: $("#editOrder" + Id).val(),
+                Description: $("#editDescription" + Id).val(),
+                ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
+            };
+            SaveAction(data);
+        });
 
     }());
 </script>

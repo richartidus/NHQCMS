@@ -463,7 +463,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private ReportAction convertActionToDomainModel(ReportActionsViewModel viewModel)
         {
-            var reportActionDomainModel = new ReportAction
+            var reportActionDomainModel = new ReportAction(viewModel.Id)
             {
                 Order = viewModel.Order,
                 Description = viewModel.Description,
