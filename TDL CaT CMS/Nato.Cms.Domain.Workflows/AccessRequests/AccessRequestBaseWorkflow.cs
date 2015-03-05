@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
@@ -118,80 +117,33 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Stores an access request in the database ready for approval.
         /// </summary>
-        public void CreateRequest(IAccessRequest request)
-        {
-            User = GetUserFromRequest(request);
-            UserRepository.Save(User);
-
-            Account = GetAccountFromRequestAndUser(request);
-            AccountRepository.Save(Account);
-        }
+        /// <param name="request">The access request to be stored.</param>
+        public abstract void CreateRequest(IAccessRequest request);
 
         /// <summary>
-        /// Creates a Account object for a standard user using data in the work flows access request.
+        /// Notifies relevant users of a new access request submission.
         /// </summary>
-        /// <returns>Account with User role created from access request data.</returns>
-        private Account GetAccountFromRequestAndUser(IAccessRequest request)
-        {
-            if (request.GroupId == null)
-            {
-                throw new ArgumentException("Missing group ID.");
-            }
-            var requestedGroup = GroupRepository.Get((int)request.GroupId);
-
-            var account = new Account
-            {
-                User = User,
-                Group = requestedGroup,
-                Role = Account.Roles.User,
-                Status = GetPendingStatus(requestedGroup, User.Nationality)
-            };
-
-            return account;
-        }
+        public abstract void NotifySubmission();
 
         /// <summary>
-        /// Gets the pending status to use for the passed group and nation ID.
+        /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
         /// </summary>
-        /// <param name="group">The group the account is for.</param>
-        /// <param name="nationality">The nationality of the user the account is for.</param>
-        /// <returns>AwaitingHoDApproval if a HoD can approve the pending account, AwaitingMananger approval otherwise.</returns>
-        private Account.AccountStatus GetPendingStatus(Group group, Nation nationality)
-        {
-            var status = Account.AccountStatus.AwaitingApproval;
-
-            if (!CheckHodAvailability(group, nationality))
-            {
-                status = Account.AccountStatus.AwaitingActivation;
-            }
-
-            return status;
-        }
+        /// <param name="invoker">The user performing the approval.</param>
+        /// <param name="actualRole">The actual role of the access request.</param>
+        public abstract void Approve(User invoker, Account.Roles actualRole);
 
         /// <summary>
-        /// Checks a group to see if it has any HoDs for the passed nation.
+        /// Activates a users account.
         /// </summary>
-        /// <param name="group">The group to check for HoDs.</param>
-        /// <param name="nationality">The nationality of HoDs to look for.</param>
-        /// <returns>True if a HoD for the group/nationality passed can approve an account, false otherwise.</returns>
-        private bool CheckHodAvailability(Group group, Nation nationality)
-        {
-            var containsActiveHod = AccountRepository
-                .Get(account =>
-                    account.Group.Id == group.Id
-                    && account.Role == Account.Roles.HeadOfDelegation
-                    && account.User.Nationality.Id == nationality.Id
-                    && account.Status == Account.AccountStatus.Activated)
-                .Any();
-
-            return containsActiveHod;
-        }
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
+        public abstract void Activate(User invoker, Account.Roles? actualRole = null);
 
         /// <summary>
         /// Creates a User object using data in the work flows access request.
         /// </summary>
         /// <returns>User created from access request data.</returns>
-        private User GetUserFromRequest(IAccessRequest request)
+        protected User GetUserFromRequest(IAccessRequest request)
         {
             var rankTitleId = GetRankTitleId(request);
             var rankOrTitle = RankTitleRepository.Get(rankTitleId);
@@ -209,7 +161,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 FirstName = request.FirstName,
                 Nationality = nationality,
 
-                AssociatedBody = GetAssociatedBody(request),
                 Organisation = GetOrganisation(request),
                 Position = request.Position,
 
@@ -305,145 +256,104 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Gets the associated body from the work flows request.
+        /// Creates a Account object for a standard user using data in the work flows access request.
         /// </summary>
-        /// <returns>Associated body if user needed to select one, null otherwise.</returns>
-        private DocumentOwner GetAssociatedBody(IAccessRequest request)
+        /// <returns>Account with User role created from access request data.</returns>
+        protected Account GetAccountFromRequestAndUser(IAccessRequest request)
         {
-            var associatedBody = default(DocumentOwner);
+            var requestedGroup = default(Group);
 
-            if (request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (RequestIsForSupportStaff(request))
             {
-                associatedBody = DocumentOwnerRepository.Get<SupportStaff>((int)request.AssociatedBodyId);
+                requestedGroup = GroupRepository.Get(group => group.SupportStaff.Id == request.AssociatedBodyId).First();
             }
-            else if (request.OrganisationId != null
-                && request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+            else if (request.GroupId != null)
             {
-                associatedBody = DocumentOwnerRepository.Get<NatoBody>((int)request.OrganisationId);
+                requestedGroup = GroupRepository.Get((int) request.GroupId);
+            }
+            else
+            {
+                throw new ArgumentException("Could not obtain the requested group.");
             }
 
-            return associatedBody;
+            var account = new Account
+            {
+                User = User,
+                Group = requestedGroup,
+                Role = GetRole(request),
+                Status = GetPendingStatus(request, requestedGroup, User.Nationality)
+            };
+
+            return account;
         }
 
         /// <summary>
-        /// Notifies relevant users of a new access request submission.
+        /// Gets the role of the new account from the passed request.
         /// </summary>
-        public void NotifySubmission()
+        /// <param name="request">The request to determine the role from.</param>
+        /// <returns>The role/user type of the access request.</returns>
+        private Account.Roles GetRole(IAccessRequest request)
         {
-            var usersToNotify = default(List<User>);
+            var role = default(Account.Roles);
 
-            switch (Account.Status)
+            if (RequestIsForSupportStaff(request))
             {
-                case Account.AccountStatus.AwaitingApproval:
-                    usersToNotify = GetApprovalAccounts(Account.Roles.HeadOfDelegation, Account.Group.Id, User.Nationality.Id)
-                        .Select(account => account.User).ToList();
-                    break;
-                case Account.AccountStatus.AwaitingActivation:
-                    usersToNotify = GetApprovalAccounts(Account.Roles.Manager, Account.Group.Id)
-                        .Select(account => account.User).ToList();
-                    break;
-                default:
-                    throw new InvalidAccountStatusException("Account is not in the required state.");
+                role = Account.Roles.Manager;
+            }
+            else
+            {
+                role = (Account.Roles)request.UserType;
             }
 
-            if (!usersToNotify.Any())
-            {
-                throw new NoNotificationUsersException("No users to notify.");
-            }
-
-            foreach (var user in usersToNotify)
-            {
-                NotificationService.CreateNotification(NotificationRepository, MailHandler, UrlService,
-                    user, Notification.Categories.Action,
-                    String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
-                        Account.Group.Name, User.FirstName, User.LastName),
-                    "User", "Pending");
-            }
+            return role;
         }
 
         /// <summary>
-        /// Gets accounts that can approve/activate a request.
+        /// Checks if a request is to join a support staff group or not.
         /// </summary>
-        /// <param name="userType">The role the user needs to be able to approve this request.</param>
-        /// <param name="groupId">ID of the group the user needs to be in.</param>
-        /// <param name="nationId">ID of nation the user needs to be within (if any).</param>
-        /// <returns>List of accounts that meet the passed criteria.</returns>
-        private IEnumerable<Account> GetApprovalAccounts(Account.Roles userType, int groupId, int? nationId = null)
+        /// <param name="request">The request to check.</param>
+        /// <returns>True if the request is for a support staff group, false otherwise.</returns>
+        private bool RequestIsForSupportStaff(IAccessRequest request)
         {
-            var accounts = AccountRepository.Get(account =>
-                account.Group.Id == groupId
-                && account.Role == userType
-                && account.Status == Account.AccountStatus.Activated);
-
-            if (userType == Account.Roles.HeadOfDelegation)
-            {
-                accounts = accounts.Where(account => account.User.Nationality.Id == nationId);
-            }
-
-            return accounts;
+            return request.Status == User.Statuses.NATO && request.OrganisationId == (int) User.NatoOrganisations.NHQC3S;
         }
 
         /// <summary>
-        /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
+        /// Gets the pending status to use for the passed group and nation ID.
         /// </summary>
-        /// <param name="invoker">The user performing the approval.</param>
-        /// <param name="actualRole">The actual role of the access request.</param>
-        public void Approve(User invoker, Account.Roles actualRole)
+        /// <param name="request">The access request to determine the pending status for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <param name="nationality">The nationality of the user the account is for.</param>
+        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
+        private Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group, Nation nationality)
         {
-            CheckInvokerCanPerformAction(invoker, Account.Roles.HeadOfDelegation);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
+            var status = Account.AccountStatus.AwaitingApproval;
 
-            Account.Role = actualRole;
-            Account.Approved = true;
-            Account.Status = Account.AccountStatus.AwaitingActivation;
-            AccountRepository.Save(Account);
-
-            var usersToNotify = GetApprovalAccounts(Account.Roles.Manager, Account.Group.Id)
-                .Select(account => account.User);
-            foreach (var userToNotify in usersToNotify)
+            if (RequestIsForSupportStaff(request) || !CheckHodAvailability(group, nationality))
             {
-                NotificationService.CreateNotification(NotificationRepository, MailHandler, UrlService,
-                    userToNotify, Notification.Categories.Action,
-                    String.Format(
-                        "A Head of Delegation has approved {0} {1}'s access request for the group {2}. " +
-                        "A manager must now activate or reject the access request.",
-                        User.FirstName, User.LastName, Account.Group.Name),
-                    "User", "Pending");
+                status = Account.AccountStatus.AwaitingActivation;
             }
+
+            return status;
         }
 
         /// <summary>
-        /// Checks if the passed user can approve or activate the request.
+        /// Checks a group to see if it has any HoDs for the passed nation.
         /// </summary>
-        /// <param name="invoker">The user performing the action.</param>
-        /// <param name="requiredRole">The role the invoker needs to have.</param>
-        /// <returns>True if user can perform action, false otherwise.</returns>
-        private void CheckInvokerCanPerformAction(User invoker, Account.Roles requiredRole)
+        /// <param name="group">The group to check for HoDs.</param>
+        /// <param name="nationality">The nationality of HoDs to look for.</param>
+        /// <returns>True if a HoD for the group/nationality passed can approve an account, false otherwise.</returns>
+        private bool CheckHodAvailability(Group group, Nation nationality)
         {
-            var requiredNationalityId = GetInvokerRequiredNationalityId(requiredRole);
+            var containsActiveHod = AccountRepository
+                .Get(account =>
+                    account.Group.Id == group.Id
+                    && account.Role == Account.Roles.HeadOfDelegation
+                    && account.User.Nationality.Id == nationality.Id
+                    && account.Status == Account.AccountStatus.Activated)
+                .Any();
 
-            var hasValidRole = GetApprovalAccounts(requiredRole, Account.Group.Id,
-                requiredNationalityId).Select(account => account.User).Contains(invoker);
-            if (!hasValidRole)
-            {
-                throw new UnauthorizedAccessException("Invoker does not have the required role.");
-            }
-        }
-
-        /// <summary>
-        /// Gets the nationality an invoker needs to perform an action.
-        /// </summary>
-        /// <param name="requiredRole">The role that the invoker needs to have.</param>
-        /// <returns>ID of the nationality the invoker needs or null if the invoker does not require a nationality.</returns>
-        private int? GetInvokerRequiredNationalityId(Account.Roles requiredRole)
-        {
-            var requiredNationalityId = (int?)User.Nationality.Id;
-            if (requiredRole == Account.Roles.Manager)
-            {
-                requiredNationalityId = null;
-            }
-
-            return requiredNationalityId;
+            return containsActiveHod;
         }
 
         /// <summary>
@@ -451,7 +361,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="requiredStatus">The status the account needs to have.</param>
         /// <returns>True if account has status, false otherwise.</returns>
-        private void CheckAccountHasStatus(Account.AccountStatus requiredStatus)
+        protected void CheckAccountHasStatus(Account.AccountStatus requiredStatus)
         {
             if (Account.Status != requiredStatus)
             {
@@ -460,36 +370,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Activates a users account.
-        /// </summary>
-        /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public void Activate(User invoker, Account.Roles? actualRole = null)
-        {
-            CheckInvokerCanPerformAction(invoker, Account.Roles.Manager);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
-
-            ManagerUpdateAccountUserType(actualRole);
-            Account.Activated = true;
-
-            if (!UserHasMembershipAccount())
-            {
-                CreateCreationToken();
-            }
-            else
-            {
-                ActivateAccount();
-            }
-
-            UserRepository.Save(User);
-            AccountRepository.Save(Account);
-        }
-
-        /// <summary>
         /// Checks if the user has Membership login credentials or not.
         /// </summary>
         /// <returns>True if user has login credentials or not.</returns>
-        private bool UserHasMembershipAccount()
+        protected bool UserHasMembershipAccount()
         {
             return (User.AspNetMembershipId != null);
         }
@@ -497,11 +381,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Sets an accounts status to activated and creates a notification for the user of the account.
         /// </summary>
-        private void ActivateAccount()
+        protected void ActivateAccount()
         {
             NotificationService.CreateNotification(NotificationRepository, MailHandler, UrlService,
                 User, Notification.Categories.Information,
-                String.Format("Your request for access to the {0} group has been approved and activated. " +
+                String.Format("Your request for access to the {0} group has been activated. " +
                     "You can now access the group in the CMS.",
                     Account.Group.Name),
                 "Group", "Manage/" + Account.GroupId);
@@ -513,7 +397,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Generates a token the user can use to create a Membership account and emails it to them.
         /// Also updates account status to awaiting user creation.
         /// </summary>
-        private void CreateCreationToken()
+        protected void CreateCreationToken()
         {
             var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
             User.CreationToken = creationToken;
@@ -529,32 +413,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             MailHandler.SendMessage(email);
 
             Account.Status = Account.AccountStatus.AwaitingUserCreation;
-        }
-
-        /// <summary>
-        /// Checks if a manager needs to set an actual user type and updates it if necessary.
-        /// </summary>
-        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
-        private void ManagerUpdateAccountUserType(Account.Roles? actualUserType)
-        {
-            if (ManagerNeedsToSetActualUserType())
-            {
-                if (actualUserType == null)
-                {
-                    throw new ArgumentException("Actual role needs to be defined.");
-                }
-
-                Account.Role = (Account.Roles)actualUserType;
-            }
-        }
-
-        /// <summary>
-        /// Checks to see if a HoD approved the request to verify that they were able to set an actual user type.
-        /// </summary>
-        /// <returns>True if a manager needs to set a user type, false if a HoD set a user type.</returns>
-        private bool ManagerNeedsToSetActualUserType()
-        {
-            return Account.Approved == false;
         }
     }
 }

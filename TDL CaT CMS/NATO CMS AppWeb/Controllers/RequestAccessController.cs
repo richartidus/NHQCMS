@@ -89,21 +89,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        //TODO: Remove this IF block once other user type work flows have been implemented.
-                        if (model.OrganisationId != null || (model.UserType != Account.Roles.User && model.UserType != Account.Roles.HeadOfDelegation))
-                        {
-                            var error = new ErrorAlertView
-                            {
-                                Title = "Not yet implemented",
-                                Message = "Selected user type is not yet implemented."
-                            };
-
-                            return error.ErrorViewResult;
-                        }
-
-                        var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType,
-                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.DocumentOwnerRepository,
-                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository, m_urlService, m_mailHandler);
+                        var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(model,
+                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
+                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
+                            m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
+                            m_urlService, m_mailHandler);
                         
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
