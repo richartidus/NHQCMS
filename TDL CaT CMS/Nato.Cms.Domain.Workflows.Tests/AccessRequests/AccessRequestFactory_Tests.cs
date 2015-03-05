@@ -2,8 +2,6 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
@@ -17,55 +15,153 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     public class AccessRequestFactory_Tests
     {
         /// <summary>
-        /// Ensures that an access request for a user returns the user work flow when passed Build().
+        /// Ensures that an access request for a user returns the User/HoD work flow when passed to GetWorkflowFromAccessRequest().
         /// </summary>
         [TestMethod]
-        public void GetWorkflowUserRequestReturnsUserWorkflow_Test()
+        public void GetWorkflowUserRequestReturnsUserHodWorkflow_Test()
         {
-            var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
-            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
-            var userRepo = new Mock<IUserRepository>().Object;
-            var accountRepo = new Mock<IAccountRepository>().Object;
-            var notificationRepo = new Mock<INotificationRepository>().Object;
-            var mockUrlService = new Mock<IUrlService>().Object;
-            var mailHandler = new Mock<IMailHandler>().Object;
-            var mockGroupRepo = new Mock<IGroupRepository>().Object;
-            var model = GetValidRequest();
+            var model = GetValidUserRequest();
 
-            var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
+            var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
             Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
         }
 
         /// <summary>
-        /// Ensures the GetWorkflow method throws an exception if the UserType is not set to a valid option.
+        /// Ensures that a pending account for a user returns the User/HoD work flow when passed to GetWorkflowFromAccount().
         /// </summary>
         [TestMethod]
-        public void GetWorkflowNoUserTypeThrows_Test()
+        public void GetWorkflowUserAccountReturnsUserHodWorkflow_Test()
+        {
+            var account = GetValidUserAccount();
+
+            var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
+
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+        }
+
+        /// <summary>
+        /// Ensures that an access request for a HoD returns the User/HoD work flow when passed to GetWorkflowFromAccessRequest().
+        /// </summary>
+        [TestMethod]
+        public void GetWorkflowHodRequestReturnsUserHodWorkflow_Test()
+        {
+            var model = GetValidUserRequest();
+            model.UserType = Account.Roles.HeadOfDelegation;
+
+            var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
+
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+        }
+
+        /// <summary>
+        /// Ensures that a pending account for a HoD returns the User/HoD work flow when passed to GetWorkflowFromAccount().
+        /// </summary>
+        [TestMethod]
+        public void GetWorkflowHodAccountReturnsUserHodWorkflow_Test()
+        {
+            var account = GetValidUserAccount();
+            account.Role = Account.Roles.HeadOfDelegation;
+
+            var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
+
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+        }
+
+        /// <summary>
+        /// Ensures that an access request for a HoD returns the User/HoD work flow when passed to GetWorkflowFromAccessRequest().
+        /// </summary>
+        [TestMethod]
+        public void GetWorkflowNhqc3sRequestReturnsNhqc3sWorkflow_Test()
+        {
+            var model = GetValidUserRequest();
+            model.UserType = null;
+            model.Status = User.Statuses.NATO;
+            model.OrganisationId = (int) User.NatoOrganisations.NHQC3S;
+
+            var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
+
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNhqc3sWorkflow));
+        }
+
+        /// <summary>
+        /// Ensures that a pending account for a support staff request returns the NHQC3S work flow when passed to GetWorkflowFromAccount().
+        /// </summary>
+        [TestMethod]
+        public void GetWorkflowNhqc3sAccountReturnsUserHodWorkflow_Test()
+        {
+            var account = GetValidUserAccount();
+            account.Role = Account.Roles.Manager;
+            account.User.Status = User.Statuses.NATO;
+
+            var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
+
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNhqc3sWorkflow));
+        }
+
+        /// <summary>
+        /// Gets a valid account for a pending user.
+        /// </summary>
+        /// <returns>Account for a pending user.</returns>
+        private Account GetValidUserAccount()
+        {
+            var account = new Account
+            {
+                Role = Account.Roles.HeadOfDelegation,
+                Group = new Group("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
+                User = new User { Status = User.Statuses.Industry }
+            };
+
+            return account;
+        }
+
+        /// <summary>
+        /// Gets an access request work flow for the passed model using mocked repositories and services.
+        /// </summary>
+        /// <param name="model">The model to pass to the work flow factory.</param>
+        /// <returns>Work flow from the factory.</returns>
+        private IAccessRequestWorkflow GetAccessRequestWorkflowWithMockedRepos(IAccessRequest model)
         {
             var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
             var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
             var userRepo = new Mock<IUserRepository>().Object;
             var accountRepo = new Mock<IAccountRepository>().Object;
             var notificationRepo = new Mock<INotificationRepository>().Object;
-            var mailHandler = new Mock<IMailHandler>().Object;
             var mockUrlService = new Mock<IUrlService>().Object;
+            var mailHandler = new Mock<IMailHandler>().Object;
             var mockGroupRepo = new Mock<IGroupRepository>().Object;
-            var model = GetValidCommonModel();
 
-            try
-            {
-                AccessRequestFactory.GetWorkflowForUserType(model.UserType, mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo, notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
-                Assert.Fail("Exception was not thrown.");
-            }
-            catch (NoUserTypeException) { }
+            return AccessRequestFactory.GetWorkflowFromAccessRequest(model,
+                mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo,
+                notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
+        }
+
+        /// <summary>
+        /// Gets an access request work flow for the passed account using mocked repositories and services.
+        /// </summary>
+        /// <param name="account">The account to pass to the work flow factory.</param>
+        /// <returns>Work flow from the factory.</returns>
+        private IAccessRequestWorkflow GetAccessRequestWorkflowWithMockedRepos(Account account)
+        {
+            var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
+            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>().Object;
+            var userRepo = new Mock<IUserRepository>().Object;
+            var accountRepo = new Mock<IAccountRepository>().Object;
+            var notificationRepo = new Mock<INotificationRepository>().Object;
+            var mockUrlService = new Mock<IUrlService>().Object;
+            var mailHandler = new Mock<IMailHandler>().Object;
+            var mockGroupRepo = new Mock<IGroupRepository>().Object;
+
+            return AccessRequestFactory.GetWorkflowForAccount(account,
+                mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo,
+                notificationRepo, mockGroupRepo, mockUrlService, mailHandler);
         }
 
         /// <summary>
         /// Gets a valid view model with a request for a standard user.
         /// </summary>
         /// <returns>A valid request access view model for a standard user request.</returns>
-        private AccessRequest GetValidRequest()
+        private AccessRequest GetValidUserRequest()
         {
             var model = GetValidCommonModel();
 

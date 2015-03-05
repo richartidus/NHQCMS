@@ -200,9 +200,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
                     .Where(account =>
-                        account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                        && account.User.AssociatedBody != null
-                        && account.User.AssociatedBody.Id == currentUser.AssociatedBody.Id)
+                        account.Role == Account.Roles.Manager
+                        && account.Status == Account.AccountStatus.AwaitingActivation
+                        && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
                     .ToList());
             }
 
@@ -210,12 +210,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
                     .Where(account =>
-                        account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                        && account.User.AssociatedBody != null
+                        account.Role == Account.Roles.Manager
+                        && account.Status == Account.AccountStatus.AwaitingActivation
                         && !(m_repositoryFacade.AccountRepository.Get()
                             .Where(acc =>
                                 acc.Status == Account.AccountStatus.Activated
                                 && acc.User.AssociatedBody != null
+                                && account.User.AssociatedBody != null
                                 && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
                             .Select(acc => acc.User.AssociatedBody.Id)
                             .Any()
@@ -273,60 +274,6 @@ namespace Nato.Cms.App.Web.Controllers
                         throw;
                     }
                 }
-
-                //else if (GetPendingSupportStaff(currentUser).Contains(targetAccount))
-                //{
-                //    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
-                //    {
-                //        try
-                //        {
-                //            targetAccount.ApprovedByManager = true;
-
-                //            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
-                //                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
-
-                //            if (!systemUser.HasLoginCredentials())
-                //            {
-                //                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-
-                //                systemUser.CmsUser.CreationToken = creationToken;
-                //                systemUser.SaveChanges();
-
-                //                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
-                //                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
-
-                //                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
-                //                email.Subject = "Activate CMS Account";
-                //                email.Body = String.Format(
-                //                    "Your request for access to a support staff group has been activated. You can finish creating your account using the following link: {1}",
-                //                    targetAccount.Group.Name, creationLink
-                //                );
-                //                m_mailHandler.SendMessage(email);
-
-                //                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
-                //            }
-                //            else
-                //            {
-                //                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
-                //                systemUser.CmsUser, Notification.Categories.Information,
-                //                String.Format("Your request for access to a support staff group has been activated. You can now access the group in the CMS.",
-                //                    targetAccount.Group.Name),
-                //                "Group", "Manage/" + targetAccount.GroupId);
-
-                //                targetAccount.Status = Account.AccountStatus.Activated;
-                //            }
-
-                //            m_repositoryFacade.AccountRepository.Save(targetAccount);
-                //            transaction.Commit();
-                //            TempData["ApprovalSuccess"] = true;
-                //        }
-                //        catch (Exception ex)
-                //        {
-                //            TempData["ApprovalError"] = ex.Message;
-                //            transaction.Rollback();
-                //        }
-                //    }
-                //}
             }
             else
             {
@@ -932,7 +879,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var accounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
                 group.Contains(account.Group)
-                && account.Status == status);
+                && account.Status == status
+                && account.Role != Account.Roles.Manager);
 
             if (nationality != null)
             {
