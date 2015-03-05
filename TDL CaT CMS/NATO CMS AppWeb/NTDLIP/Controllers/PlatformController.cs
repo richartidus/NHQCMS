@@ -42,7 +42,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             MainViewModel model = CreateMainViewModel();
 
             var platforms = _facade.PlatformRepository.Get();
-            model.TableModels = platforms.Select(p =>
+            model.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
+
+            return View("../../NTDLIP/Views/Platform/Index", model);
+        }
+
+        /// <summary>
+        /// Converts list of platform domain models into view models for the index view
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <returns></returns>
+        private List<PlatformDisplayTableViewModel> ConvertDomainModelsToIndexViewModels(IEnumerable<Platform> platforms)
+        {
+            return platforms.Select(p =>
                 new PlatformDisplayTableViewModel
                 {
                     PlatformId = p.Id,
@@ -53,8 +65,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Role = p.Role != null ? p.Role.Name : "",
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
                 }).OrderBy(p => p.Nation).ToList();
-
-            return View("../../NTDLIP/Views/Platform/Index", model);
         }
 
 
@@ -96,16 +106,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             var platforms = PlatformsMatchingSearchCriteria(model);
 
-            mainModel.TableModels = platforms.Select(p =>
-                new PlatformDisplayTableViewModel
-                {
-                    Nation = p.Owner != null ? p.Owner.Name : "",
-                    Platform = p.Name,
-                    Service = p.Service != null ? p.Service.Name : "",
-                    Version = p.Version ?? "",
-                    Role = p.Role != null ? p.Role.Name : "",
-                    RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
-                }).OrderBy(p => p.Nation).ToList();
+            mainModel.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
 
             return View("../../NTDLIP/Views/Platform/Index", mainModel);
         }
