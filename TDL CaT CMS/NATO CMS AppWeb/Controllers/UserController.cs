@@ -214,7 +214,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
                     .Where(account =>
-                        account.Status == Account.AccountStatus.AwaitingActivation
+                        account.Role == Account.Roles.Manager
+                        && account.Status == Account.AccountStatus.AwaitingActivation
                         && !(m_repositoryFacade.AccountRepository.Get()
                             .Where(acc =>
                                 acc.Status == Account.AccountStatus.Activated
