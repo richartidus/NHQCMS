@@ -125,6 +125,8 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     catch (SmtpException exception)
                     {
+                        transaction.Rollback();
+
                         m_logger.Fatal(exception.Message);
 
                         ModelState.AddModelError(string.Empty, "Unable to send email. If problems persist contact system support.");
