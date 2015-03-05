@@ -12,6 +12,7 @@ using Nato.Cms.Data.NTDLIP.Repositiories.Interfaces;
 using Nato.Cms.Models.Domain.NTDLIP;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP
 {
@@ -29,6 +30,8 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             facade = FacadeMocker.MockFacade();
             var platformRepository = new Mock<IPlatformRepository>();
             platformRepository.Setup(repo => repo.Get(28)).Returns(CreateTestPlatform());
+            platformRepository.Setup(repo => repo.Get(40000)).Throws<EntityNotFoundException>
+                ();
             facade.Object.PlatformRepository = platformRepository.Object;
             controller = new PlatformController(facade.Object);
         }
@@ -63,6 +66,8 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         [TestMethod]
         public void PlatformNotExist()
         {
+            
+            
             var result = controller.ViewDetails(40000) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)result.StatusCode);
         }
