@@ -20,14 +20,16 @@ namespace Nato.Cms.Models.Domain
         public enum AccountStatus
         {
             [Display(Name="Awaiting Head of Delegation Approval")]
-            AwaitingHoDApproval = 0,
+            AwaitingApproval = 0,
             [Display(Name="Awaiting Manager Activation")]
-            AwaitingManagerApproval = 1,
+            AwaitingActivation = 1,
             [Display(Name="Awaiting User Registration")]
             AwaitingUserCreation = 2, //Used when user needs to create/verify their account via email link
             Activated = 3,
             Deactivated = 4,
-            Rejected = 5
+            Rejected = 5,
+            [Display(Name = "Awaiting Support Staff Activation")]
+            AwaitingSupportStaffActivation = 6,
         };
 
         /// <summary>
@@ -59,14 +61,14 @@ namespace Nato.Cms.Models.Domain
         private Roles m_Role = default(Roles);
 
         /// <summary>
-        /// Member variable for <see cref="ApprovedByHoD"/> property.
+        /// Member variable for <see cref="Approved"/> property.
         /// </summary>
-        private bool m_ApprovedByHoD = false;
+        private bool m_approved = false;
 
         /// <summary>
-        /// Member variable for <see cref="ApprovedByManager"/> property.
+        /// Member variable for <see cref="Activated"/> property.
         /// </summary>
-        private bool m_ApprovedByManager = false;
+        private bool m_activated = false;
 
         /// <summary>
         /// Reason for the accounts rejection (if rejected).
@@ -114,19 +116,19 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Whether this account has been approved by the group Head of Delegation.
         /// </summary>
-        public bool ApprovedByHoD
+        public bool Approved
         {
-            get { return m_ApprovedByHoD; }
-            set { m_ApprovedByHoD = value; }
+            get { return m_approved; }
+            set { m_approved = value; }
         }
 
         /// <summary>
         /// Whether this account has been approved by a group manager.
         /// </summary>
-        public bool ApprovedByManager
+        public bool Activated
         {
-            get { return m_ApprovedByManager; }
-            set { m_ApprovedByManager = value; }
+            get { return m_activated; }
+            set { m_activated = value; }
         }
 
         /// <summary>

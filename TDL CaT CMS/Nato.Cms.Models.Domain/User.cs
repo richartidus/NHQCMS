@@ -6,30 +6,6 @@ using System.Text.RegularExpressions;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Attribute for Statuses that require a SubStatus.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresSubStatusAttribute : Attribute { }
-
-    /// <summary>
-    /// Attribute for Statuses that require a Title.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresTitleAttribute : Attribute { }
-
-    /// <summary>
-    /// Attribute for Statuses that require a Rank.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresRankAttribute : Attribute { }
-
-    /// <summary>
-    /// Attribute for Statuses that require a NSN/DSN number.
-    /// </summary>
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class RequiresNsnAttribute : Attribute { }
-
-    /// <summary>
     /// Represents a user in the system
     /// </summary>
     public class User : DataStoreEntityBase<User, int>
@@ -39,16 +15,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Statuses
         {
-            [RequiresRank]
-            [RequiresNsn]
             Military = 0,
-            [RequiresSubStatus]
-            [RequiresNsn]
             Government = 1,
-            [RequiresSubStatus]
-            [RequiresNsn]
             NATO = 2,
-            [RequiresTitle]
             Industry = 3
         }
 
@@ -57,10 +26,17 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum SubStatuses
         {
-            [RequiresRank]
             Military = 0,
-            [RequiresTitle]
             Civilian = 1
+        }
+
+        /// <summary>
+        /// The types of NATO organisations; used on the request access form.
+        /// </summary>
+        public enum NatoOrganisations
+        {
+            NHQC3S = -1,
+            Other = 0
         }
 
         /// <summary>
@@ -71,12 +47,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Maximum length for fields that store phone numbers.
         /// </summary>
-        public const int PHONE_MAX_LENGTH = 14;
-
-        /// <summary>
-        /// Maximum length for fields that store NSN/DSN numbers.
-        /// </summary>
-        public const int NSN_MAX_LENGTH = 8;
+        public const int PHONE_MAX_LENGTH = 20;
 
         /// <summary>
         /// Maximum length for fields that store address information.
@@ -104,12 +75,6 @@ namespace Nato.Cms.Models.Domain
         private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION = @"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?";
 
         /// <summary>
-        /// Regular expression for international phone numbers, using format from:
-        /// https://www.safaribooksonline.com/library/view/regular-expressions-cookbook/9781449327453/ch04s03.html
-        /// </summary>
-        public const string VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION = @"^(?:[0-9] ?){6,14}[0-9]$";
-
-        /// <summary>
         /// Regular expression for removing whitespace.
         /// </summary>
         private const string REMOVE_WHITESPACE_REGULAR_EXPRESSION = @"\s+";
@@ -117,7 +82,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="AspNetMembershipId"/> property
         /// </summary>
-        private Guid m_AspNetMembershipId;
+        private Guid? m_AspNetMembershipId;
 
         /// <summary>
         /// Member variable for <see cref="LastName"/> property
@@ -175,19 +140,19 @@ namespace Nato.Cms.Models.Domain
         private string m_Fax;
 
         /// <summary>
-        /// Member variable for <see cref="AdditionalAddressInfo"/> property
+        /// Member variable for <see cref="AddressLine1"/> property
         /// </summary>
-        private string m_AdditionalAddressInfo;
+        private string m_AddressLine1;
 
         /// <summary>
-        /// Member variable for <see cref="Street"/> property
+        /// Member variable for <see cref="AddressLine2"/> property
         /// </summary>
-        private string m_Street = string.Empty;
+        private string m_AddressLine2;
 
         /// <summary>
-        /// Member variable for <see cref="HouseNo"/> property
+        /// Member variable for <see cref="AddressLine3"/> property
         /// </summary>
-        private string m_HouseNo;
+        private string m_AddressLine3;
 
         /// <summary>
         /// Member variable for <see cref="City"/> property
@@ -217,7 +182,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
         /// </summary>
-        public Guid AspNetMembershipId
+        public Guid? AspNetMembershipId
         {
             get { return m_AspNetMembershipId; }
             set { m_AspNetMembershipId = value; }
@@ -433,7 +398,7 @@ namespace Nato.Cms.Models.Domain
 
                 value = value.Replace(" ", "").Replace("+", "");
 
-                var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
+                var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Phone contains invalid characters.");
@@ -459,15 +424,15 @@ namespace Nato.Cms.Models.Domain
                     var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
                     whitespaceRegex.Replace(value, "");
 
-                    if (value.Length > NSN_MAX_LENGTH)
+                    if (value.Length > PHONE_MAX_LENGTH)
                     {
-                        throw new ArgumentException("NSN / DSN cannot exceed " + NSN_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("NATO Communications Network cannot exceed " + PHONE_MAX_LENGTH + " characters.");
                     }
 
                     var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
-                        throw new ArgumentException("NSN / DSN contains invalid characters.");
+                        throw new ArgumentException("NATO Communications Network contains invalid characters.");
                     }
                 }
                 else
@@ -501,7 +466,7 @@ namespace Nato.Cms.Models.Domain
                         throw new ArgumentException("Fax cannot exceed " + PHONE_MAX_LENGTH + " characters.");
                     }
 
-                    var regex = new Regex(VALID_PHONE_CHARACTERS_REGULAR_EXPRESSION);
+                    var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("Fax contains invalid characters.");
@@ -517,11 +482,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Additional information about the users address.
+        /// The 1st line of the users address.
         /// </summary>
-        public string AdditionalAddressInfo
+        public string AddressLine1
         {
-            get { return m_AdditionalAddressInfo; }
+            get { return m_AddressLine1; }
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -530,7 +495,7 @@ namespace Nato.Cms.Models.Domain
 
                     if (value.Length > ADDRESS_MAX_LENGTH)
                     {
-                        throw new ArgumentException("Additional Address Info cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("Address Line 1 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                     }
                 }
                 else
@@ -538,16 +503,16 @@ namespace Nato.Cms.Models.Domain
                     value = null;
                 }
 
-                m_AdditionalAddressInfo = value;
+                m_AddressLine1 = value;
             }
         }
 
         /// <summary>
-        /// The users house number.
+        /// The 2nd line of the users address.
         /// </summary>
-        public string HouseNo
+        public string AddressLine2
         {
-            get { return m_HouseNo; }
+            get { return m_AddressLine2; }
             set
             {
                 if (!string.IsNullOrEmpty(value))
@@ -556,41 +521,41 @@ namespace Nato.Cms.Models.Domain
 
                     if (value.Length > ADDRESS_MAX_LENGTH)
                     {
-                        throw new ArgumentException("House Number cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
-                    }
-
-                    var regex = new Regex(CommonRegex.ALPHA_NUMERIC_SPACE_REGULAR_EXPRESSION);
-                    if (!regex.IsMatch(value))
-                    {
-                        throw new ArgumentException("House Number contains invalid characters.");
+                        throw new ArgumentException("Address Line 2 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
                     }
                 }
+                else
+                {
+                    value = null;
+                }
 
-                m_HouseNo = value;
+                m_AddressLine2 = value;
             }
         }
 
         /// <summary>
-        /// The users street address.
+        /// The 3rd line of the users address.
         /// </summary>
-        public string Street
+        public string AddressLine3
         {
-            get { return m_Street; }
+            get { return m_AddressLine3; }
             set
             {
-                value = value.Trim();
-
-                if (value == string.Empty)
+                if(!string.IsNullOrEmpty(value))
                 {
-                    throw new ArgumentException("Street cannot be empty.");
+                    value = value.Trim();
+
+                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    {
+                        throw new ArgumentException("Address Line 3 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    }
+                }
+                else
+                {
+                    value = null;
                 }
 
-                if (value.Length > ADDRESS_MAX_LENGTH)
-                {
-                    throw new ArgumentException("Street cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
-                }
-
-                m_Street = value;
+                m_AddressLine3 = value;
             }
         }
 

@@ -14,6 +14,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -481,10 +482,10 @@ namespace Nato.Cms.App.Web.Controllers
                             mlNumber = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().OrderBy(mld => mld.MlNumber)
                                     .Last().MlNumber + 1;
                         }
-                        var mldocument = new MultiLinkDocument(mlNumber, cp.ConfigItemId, cp.ChangeProposalNumber,
+                        cp = new MultiLinkDocument(mlNumber, cp.ConfigItemId, cp.ChangeProposalNumber,
                             cp.DocTypeId, cp.OriginatorId);
-                        _repositoryFacade.DocumentRepository.Save(mldocument);
-                        file.SetDocId(mldocument.Id);
+                        _repositoryFacade.DocumentRepository.Save(cp);
+                        file.SetDocId(cp.Id);
                     }
                     else
                     {

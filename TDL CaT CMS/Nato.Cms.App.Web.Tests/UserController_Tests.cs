@@ -6,7 +6,11 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
@@ -82,8 +86,8 @@ namespace Nato.Cms.App.Web.Tests
                 Phone = "12343434334",
                 NationId = 1,
                 Status = User.Statuses.Industry,
-                AdditionalAddressInfo = "NATO HQ",
-                Street = "Boulevard Leopold III",
+                AddressLine1 = "NATO HQ",
+                AddressLine3 = "Boulevard Leopold III",
                 City = "Brussels",
                 ZipCode = "B-1110",
                 State = "Brussels",
@@ -108,6 +112,8 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
+            var mockMailHandler = new Mock<IMailHandler>();
+            var mockUrlService = new Mock<IUrlService>();
 
             var userRepository = new Mock<IUserRepository>();
             userRepository.Setup(a => a.Get(It.IsAny<int>())).Returns(new Mock<User> { DefaultValue = DefaultValue.Mock }.Object);
@@ -116,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new UserController(mock.Object, mockMembershipService.Object, mockProfileService.Object, mockLogger.Object);
+            var controller = new UserController(mock.Object, mockMembershipService.Object, mockProfileService.Object, mockUrlService.Object, mockMailHandler.Object, mockLogger.Object);
             return controller;
         }
     }

@@ -61,6 +61,7 @@
     <Compile Include="EntityNotFoundException.cs" />
     <Compile Include="IBasicRepository.cs" />
     <Compile Include="IBasicRepository[T].cs" />
+    <Compile Include="ITransaction.cs" />
     <Compile Include="Migrations\201408191627084_InitialCreate.cs" />
     <Compile Include="Migrations\201408191627084_InitialCreate.Designer.cs">
       <DependentUpon>201408191627084_InitialCreate.cs</DependentUpon>
@@ -325,6 +326,14 @@
     <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.Designer.cs">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201501260956192_ExpandNcnMaxLength.cs" />
+    <Compile Include="Migrations\201501260956192_ExpandNcnMaxLength.Designer.cs">
+      <DependentUpon>201501260956192_ExpandNcnMaxLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502030954021_UserUpdateAddress.cs" />
+    <Compile Include="Migrations\201502030954021_UserUpdateAddress.Designer.cs">
+      <DependentUpon>201502030954021_UserUpdateAddress.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.cs" />
     <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.Designer.cs">
       <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
@@ -332,6 +341,10 @@
     <Compile Include="Migrations\201502031027463_AddAgendaReference.cs" />
     <Compile Include="Migrations\201502031027463_AddAgendaReference.Designer.cs">
       <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502101605369_UpdatedPhoneLength.cs" />
+    <Compile Include="Migrations\201502101605369_UpdatedPhoneLength.Designer.cs">
+      <DependentUpon>201502101605369_UpdatedPhoneLength.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs" />
     <Compile Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.Designer.cs">
@@ -345,9 +358,17 @@
     <Compile Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.Designer.cs">
       <DependentUpon>201502161033219_RemovedAddToNextAgendaElement.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502251614258_MakeAspMembershipIdNullable.cs" />
+    <Compile Include="Migrations\201502251614258_MakeAspMembershipIdNullable.Designer.cs">
+      <DependentUpon>201502251614258_MakeAspMembershipIdNullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.cs" />
     <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.Designer.cs">
       <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502251629428_UpdateApprovalActivationNames.cs" />
+    <Compile Include="Migrations\201502251629428_UpdateApprovalActivationNames.Designer.cs">
+      <DependentUpon>201502251629428_UpdateApprovalActivationNames.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs" />
     <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.Designer.cs">
@@ -552,6 +573,7 @@
     <Compile Include="Specification.cs" />
     <Compile Include="SpecificationBuilder.cs" />
     <Compile Include="SqlErrorHandler.cs" />
+    <Compile Include="EntityFrameworkTransaction.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -820,11 +842,20 @@
     <EmbeddedResource Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.resx">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501260956192_ExpandNcnMaxLength.resx">
+      <DependentUpon>201501260956192_ExpandNcnMaxLength.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502181630092_NtdlipDataModelCreation.resx">
       <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502030954021_UserUpdateAddress.resx">
+      <DependentUpon>201502030954021_UserUpdateAddress.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502031027463_AddAgendaReference.resx">
       <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502101605369_UpdatedPhoneLength.resx">
+      <DependentUpon>201502101605369_UpdatedPhoneLength.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.resx">
       <DependentUpon>201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs</DependentUpon>
@@ -835,8 +866,14 @@
     <EmbeddedResource Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.resx">
       <DependentUpon>201502161033219_RemovedAddToNextAgendaElement.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502251614258_MakeAspMembershipIdNullable.resx">
+      <DependentUpon>201502251614258_MakeAspMembershipIdNullable.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.resx">
       <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502251629428_UpdateApprovalActivationNames.resx">
+      <DependentUpon>201502251629428_UpdateApprovalActivationNames.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.resx">
       <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
