@@ -1,0 +1,38 @@
+@*@model Nato.Cms.App.Web.Models.RequestAccountViewModel*@
+
+@{
+    ViewBag.Title = "Remove Group";
+}
+
+<h2>@ViewBag.Title @*@Model.GroupName*@</h2>
+
+<div class="row-fluid">
+    <div class="col-md-8 col-md-offset-2">
+        <div class="panel panel-default">
+            <div class="panel-heading">Removing group <strong>@*@Model.GroupName*@</strong> from account</div>
+            @using (Html.BeginForm())
+            {
+                <div class="panel-body">
+                    <div class="alert alert-warning">
+                        <span class="glyphicon glyphicon-warning-sign"></span>
+                        Removing this group from your account will immediately remove your access to this group.
+                        To add the group back to your account you will need to request access to it again.
+                    </div>
+
+                    @*@Html.HiddenFor(model => model.GroupId)
+                    @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })*@
+
+                    Are you sure you want to remove the group GROUP from your account?
+                </div>
+                <div class="panel-footer text-right">
+                    @Html.ActionLink("Cancel", "Index", null, new{ @class = "btn btn-default" })
+                    <button class="btn btn-danger" type="submit"><span class="glyphicon glyphicon-remove"></span> Remove Group</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

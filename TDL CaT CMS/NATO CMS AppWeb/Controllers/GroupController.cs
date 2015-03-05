@@ -569,5 +569,29 @@ namespace Nato.Cms.App.Web.Controllers
 
             return status;
         }
+
+        /// <summary>
+        /// Shows a view to confirm that the user wants to be removed from the passed group.
+        /// </summary>
+        /// <returns>View containing confirmation message.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult Remove(int id)
+        {
+            var result = default(ActionResult);
+
+            var group = _repositoryFacade.GroupRepository.Get(id);
+            if (group == null)
+            {
+                result = new HttpNotFoundResult();
+            }
+            else
+            {
+                result = View("Remove");
+            }
+
+            return result;
+        }
     }
 }
