@@ -26,7 +26,7 @@
                     Are you sure you want to remove the group <strong>@Model.Name</strong> from your account?
                 </div>
                 <div class="panel-footer text-right">
-                    @Html.ActionLink("Cancel", "Index", null, new{ @class = "btn btn-default" })
+                    <a href="javascript:history.back()" class="btn btn-default">Cancel</a>
                     <button class="btn btn-danger" type="submit"><span class="glyphicon glyphicon-remove"></span> Remove Group</button>
                 </div>
             }

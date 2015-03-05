@@ -223,6 +223,14 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public SelectList SupportStaffs { get; set; }
 
-        public List<JoinGroupListViewModel> Accounts { get; set; }
+        /// <summary>
+        /// List of active accounts that the user has.
+        /// </summary>
+        public List<Account> Accounts { get; set; }
+
+        /// <summary>
+        /// Whether the user this object represents is the same as the logged in user.
+        /// </summary>
+        public bool IsCurrentUser { get; set; }
     }
 }
