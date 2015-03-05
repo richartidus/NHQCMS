@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 namespace Nato.Cms.Models.Domain
 {
-    public class AgendaAction : DataStoreEntityBase<AgendaAction, int>
+    public class AgendaAction : DataStoreEntityBase< int>
     {
         protected AgendaAction() { }
 

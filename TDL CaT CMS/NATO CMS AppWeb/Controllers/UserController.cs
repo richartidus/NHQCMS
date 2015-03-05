@@ -130,12 +130,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var membershipUser = Membership.GetUser(model.UserName);
                 if (!UserExistsInCmsDb(membershipUser.Email))
                 {
-                    ModelState.AddModelError("", "The provided credentials exists in SharePoint but do not exist in the CMS database.");
-                    return View(model);
-                }
-                if (!UserHasCmsAccount(membershipUser.Email))
-                {
-                    ModelState.AddModelError("", "The provided credentials has no active group accounts.");
+                    m_logger.Warn(string.Format("User {0} exists in SharePoint but does not exist in the CMS database.", model.UserName));
+                    ModelState.AddModelError("", "Incorrect user name or password.");
                     return View(model);
                 }
 
@@ -204,9 +200,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
                     .Where(account =>
-                        account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                        && account.User.AssociatedBody != null
-                        && account.User.AssociatedBody.Id == currentUser.AssociatedBody.Id)
+                        account.Role == Account.Roles.Manager
+                        && account.Status == Account.AccountStatus.AwaitingActivation
+                        && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
                     .ToList());
             }
 
@@ -214,12 +210,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
                     .Where(account =>
-                        account.Status == Account.AccountStatus.AwaitingSupportStaffActivation
-                        && account.User.AssociatedBody != null
+                        account.Role == Account.Roles.Manager
+                        && account.Status == Account.AccountStatus.AwaitingActivation
                         && !(m_repositoryFacade.AccountRepository.Get()
                             .Where(acc =>
                                 acc.Status == Account.AccountStatus.Activated
                                 && acc.User.AssociatedBody != null
+                                && account.User.AssociatedBody != null
                                 && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
                             .Select(acc => acc.User.AssociatedBody.Id)
                             .Any()
@@ -245,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var targetAccount = m_repositoryFacade.AccountRepository.Get(model.AccountId);
                 var workflow = AccessRequestFactory.GetWorkflowForAccount(targetAccount,
-                    m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
+                    m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.DocumentOwnerRepository,
                     m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
                     m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
                     m_urlService, m_mailHandler);
@@ -277,60 +274,6 @@ namespace Nato.Cms.App.Web.Controllers
                         throw;
                     }
                 }
-
-                //else if (GetPendingSupportStaff(currentUser).Contains(targetAccount))
-                //{
-                //    using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
-                //    {
-                //        try
-                //        {
-                //            targetAccount.ApprovedByManager = true;
-
-                //            var systemUser = SystemUser.GetByUser(targetAccount.User, m_membershipService,
-                //                m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
-
-                //            if (!systemUser.HasLoginCredentials())
-                //            {
-                //                var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-
-                //                systemUser.CmsUser.CreationToken = creationToken;
-                //                systemUser.SaveChanges();
-
-                //                var urlHelper = new UrlHelper(HttpContext.Request.RequestContext);
-                //                var creationLink = urlHelper.Action("CreateFromEmailVerification", "User", new { token = creationToken }, "https");
-
-                //                var email = m_mailHandler.NewMailMessageFromSystem(systemUser.Email, systemUser.AdditionalEmail);
-                //                email.Subject = "Activate CMS Account";
-                //                email.Body = String.Format(
-                //                    "Your request for access to a support staff group has been activated. You can finish creating your account using the following link: {1}",
-                //                    targetAccount.Group.Name, creationLink
-                //                );
-                //                m_mailHandler.SendMessage(email);
-
-                //                targetAccount.Status = Account.AccountStatus.AwaitingUserCreation;
-                //            }
-                //            else
-                //            {
-                //                NotificationService.CreateNotification(m_repositoryFacade.NotificationRepository, m_mailHandler, m_urlService,
-                //                systemUser.CmsUser, Notification.Categories.Information,
-                //                String.Format("Your request for access to a support staff group has been activated. You can now access the group in the CMS.",
-                //                    targetAccount.Group.Name),
-                //                "Group", "Manage/" + targetAccount.GroupId);
-
-                //                targetAccount.Status = Account.AccountStatus.Activated;
-                //            }
-
-                //            m_repositoryFacade.AccountRepository.Save(targetAccount);
-                //            transaction.Commit();
-                //            TempData["ApprovalSuccess"] = true;
-                //        }
-                //        catch (Exception ex)
-                //        {
-                //            TempData["ApprovalError"] = ex.Message;
-                //            transaction.Rollback();
-                //        }
-                //    }
-                //}
             }
             else
             {
@@ -355,7 +298,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
                 .OrderBy(title => title.Name), "Id", "Name");
 
-            model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Nations = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
 
             return model;
         }
@@ -366,13 +309,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the user to get the details for.</param>
         /// <returns>View containing the users details.</returns>
         [HttpGet]
-        [RequireSuperUser]
         public ActionResult Details(int id)
         {
             ActionResult result;
 
             try
             {
+                CheckUserCanViewDetails(id);
+
                 var user = m_repositoryFacade.UserRepository.Get(id);
 
                 var viewModel = new UserViewModel
@@ -405,7 +349,8 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                    m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
                 if (currentUser.CmsUser.Id == viewModel.Id)
                 {
                     ViewBag.ShowEditButton = true;
@@ -413,19 +358,61 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = View("Details", viewModel);
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
                 var error = new ErrorAlertView
                 {
                     Title = "User not found",
-                    Message = "The requested user could not be found.",
-                    Description = ex.Message
+                    Message = "The requested user could not be found."
+                };
+
+                result = error.ErrorViewResult;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Unauthorised",
+                    Message = "You do not have the correct role to view this users details."
                 };
 
                 result = error.ErrorViewResult;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Checks to see if the current user can view the requested users details.
+        /// Throws an exception if the user is unauthorised, otherwise does nothing.
+        /// </summary>
+        /// <param name="requestedId">ID of the requested user.</param>
+        private void CheckUserCanViewDetails(int requestedId)
+        {
+            var currentUserKey = Convert.ToString(m_membershipService.GetUser().ProviderUserKey);
+            var currentUserGuid = new Guid(currentUserKey);
+
+            var currentUser = m_repositoryFacade.UserRepository.Get(user => user.AspNetMembershipId == currentUserGuid).First();
+
+            if (currentUser.Id == requestedId || currentUser.SuperUser == true)
+            {
+                return;
+            }
+
+            var currentUserAdminGroups = m_repositoryFacade.AccountRepository.Get(account =>
+                account.Status == Account.AccountStatus.Activated
+                && account.User.AspNetMembershipId == currentUserGuid
+                && (account.Role == Account.Roles.Manager || account.Role == Account.Roles.Administrator));
+
+            var requestedUser = m_repositoryFacade.UserRepository.Get(requestedId);
+            var requestedUsersAccounts = m_repositoryFacade.AccountRepository.Get(account =>
+                account.Status == Account.AccountStatus.Activated
+                && account.User.Id == requestedUser.Id);
+
+            if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))
+            {
+                throw new UnauthorizedAccessException("Insufficient privileges to view this users details.");
+            }
         }
 
         /// <summary>
@@ -499,8 +486,8 @@ namespace Nato.Cms.App.Web.Controllers
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
 
-            var nationality = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.NationId);
-            var country = m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.CountryId);
+            var nationality = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.NationId);
+            var country = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.CountryId);
 
             user.Status = model.Status.Value;
             user.SubStatus = model.SubStatus;
@@ -892,7 +879,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var accounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
                 group.Contains(account.Group)
-                && account.Status == status);
+                && account.Status == status
+                && account.Role != Account.Roles.Manager);
 
             if (nationality != null)
             {

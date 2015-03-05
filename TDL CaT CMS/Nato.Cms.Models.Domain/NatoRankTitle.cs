@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a Rank within NATO or a Title for non-military personnel.
     /// </summary>
-    public class NatoRankTitle : DataStoreEntityBase<NatoRankTitle, int>
+    public class NatoRankTitle : DataStoreEntityBase< int>
     {
         /// <summary>
         /// Whether the current item is a Rank or a Title.
