@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(model,
-                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
+                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.DocumentOwnerRepository,
                             m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
                             m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
                             m_urlService, m_mailHandler);

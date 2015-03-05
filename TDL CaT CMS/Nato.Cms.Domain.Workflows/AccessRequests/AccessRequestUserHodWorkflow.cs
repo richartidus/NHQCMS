@@ -27,13 +27,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         public AccessRequestUserHodWorkflow(INatoRankTitleRepository rankTitleRepository,
-            IParticipatingEntityRepository participatingEntityRepository,
+            IDocumentOwnerRepository documentOwnerRepository,
             IUserRepository userRepository, IAccountRepository accountRepository,
             INotificationRepository notificationRepository,
             IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler,
             Account account = null)
             : base(
-                rankTitleRepository, participatingEntityRepository, userRepository, accountRepository,
+                rankTitleRepository, documentOwnerRepository, userRepository, accountRepository,
                 notificationRepository, groupRepository, urlService, mailHandler, account) { }
 
         /// <summary>
