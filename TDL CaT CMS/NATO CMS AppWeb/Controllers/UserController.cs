@@ -405,6 +405,9 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
 
+                viewModel.Accounts = new List<JoinGroupListViewModel>();
+                
+
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
                 if (currentUser.CmsUser.Id == viewModel.Id)
                 {
