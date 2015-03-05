@@ -409,6 +409,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionsDomainModel = repository.ReportActionsRepository
                 .Get(r => r.ReportAgendaItemId == viewModel.Id);
             var actionsViewModel = ConvertActionsDomainModelToViewModel(actionsDomainModel);
+            actionsViewModel = actionsViewModel.OrderBy(a => a.Order);
             return Json(actionsViewModel, JsonRequestBehavior.AllowGet);
         }
 
@@ -424,6 +425,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnable.Add(new ReportActionsViewModel
                 {
+                    Id = action.Id,
                     Description = action.Description,
                     Order = action.Order
                 });

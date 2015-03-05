@@ -9,6 +9,11 @@ namespace Nato.Cms.Models.Domain.ViewModels
     public class ReportActionsViewModel
     {
         /// <summary>
+        /// The unique identifier for the object.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// The order in which the action should appear relative to the other Action items.
         /// </summary>
         public int Order { get; set; }

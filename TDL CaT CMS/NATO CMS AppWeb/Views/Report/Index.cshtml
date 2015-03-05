@@ -55,9 +55,9 @@
 <!--Template for the Actions-->
 <script id="reportActionsTemplate" type="application/html-template">
     <tr>
-        <td>{{order}}</td>
-        <td>{{description}}</td>
-        <td><button class="editAction btn btn-xs btn-default" data-toggle="modal" data-target="#deleteActionItem" data-action-id="{{edit}}">Edit</button></td>
+        <td id="order{{orderid}}">{{order}}</td>
+        <td id="description{{descriptionid}}">{{description}}</td>
+        <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button><button class="cancel btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
         <td><button class="strikeThroughAction btn btn-xs btn-danger" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">Strike Through</button></td>
     </tr>
 </script>
@@ -1189,7 +1189,9 @@
                             .replace("{{order}}", value.Order)
                             .replace("{{description}}", value.Description)
                             .replace("{{edit}}", value.Id)
-                            .replace("{{strikethrough}}", value.Id);
+                            .replace("{{strikethrough}}", value.Id)
+                            .replace("{{orderid}}", value.Id)
+                            .replace("{{descriptionid}}", value.Id);
                             $("#addedAction").append(action);
                         })
                     } else {
@@ -1211,6 +1213,26 @@
         $("#addActionItem").on("click", function (event) {
             event.preventDefault();
             SaveAction();
+        });
+
+        $("#actionsTable").on("click", ".editAction", function () {
+            var id = $(this).data("action-id");
+            console.log(id);
+            var order = $("#order" + id).text();
+            console.log(order);
+            var description = $("#description" + id).text();
+            console.log(description);
+            $("#order" + id).empty();
+            $("#order" + id).append("<input id='editOrder" + id +"'></input>");
+            $("#description" + id).empty();
+            $("#description" + id).append("<input id='editDescription" + id + "'></input>");
+
+            $("#editOrder" + id).val(order);
+            $("#editDescription" + id).val(description).focus();
+
+            $(this).text("Save").removeClass("btn-default");
+            $(this).addClass("btn-primary");
+
         });
 
         function SaveAction() {
