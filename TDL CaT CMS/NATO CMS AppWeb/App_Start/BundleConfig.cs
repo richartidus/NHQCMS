@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web
                 "~/Scripts/respond.js"));
 
             bundles.Add(new StyleBundle("~/Content/BootstrapExtensions").Include(
-              "~/Content/BootstrapExtensions.css"));
+              ));
         }
     }
 }

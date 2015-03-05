@@ -42,9 +42,22 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             MainViewModel model = CreateMainViewModel();
 
             var platforms = _facade.PlatformRepository.Get();
-            model.TableModels = platforms.Select(p =>
+            model.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
+
+            return View("../../NTDLIP/Views/Platform/Index", model);
+        }
+
+        /// <summary>
+        /// Converts list of platform domain models into view models for the index view
+        /// </summary>
+        /// <param name="platforms"></param>
+        /// <returns></returns>
+        private List<PlatformDisplayTableViewModel> ConvertDomainModelsToIndexViewModels(IEnumerable<Platform> platforms)
+        {
+            return platforms.Select(p =>
                 new PlatformDisplayTableViewModel
                 {
+                    PlatformId = p.Id,
                     Nation = p.Owner != null ? p.Owner.Name : "",
                     Platform = p.Name,
                     Service = p.Service != null ? p.Service.Name : "",
@@ -52,8 +65,28 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     Role = p.Role != null ? p.Role.Name : "",
                     RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
                 }).OrderBy(p => p.Nation).ToList();
+        }
 
-            return View("../../NTDLIP/Views/Platform/Index", model);
+
+        /// <summary>
+        /// Returns the view for platform details
+        /// </summary>
+        /// <param name="platformId">Platform ID to retrieve platform</param>
+        /// <returns>Partial View or HTTP Not Found</returns>
+        public ActionResult ViewDetails(int platformId)
+        {
+            ActionResult result;
+            if (PlatformExists(platformId))
+            {
+                PlatformDetailsViewModel model = CreateDetailsViewModel(platformId);
+                result = PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
+            }
+            else
+            {
+                result = HttpNotFound();
+            }
+            return result;
+
         }
 
         /// <summary>
@@ -73,16 +106,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             var platforms = PlatformsMatchingSearchCriteria(model);
 
-            mainModel.TableModels = platforms.Select(p =>
-                new PlatformDisplayTableViewModel
-                {
-                    Nation = p.Owner != null ? p.Owner.Name : "",
-                    Platform = p.Name,
-                    Service = p.Service != null ? p.Service.Name : "",
-                    Version = p.Version ?? "",
-                    Role = p.Role != null ? p.Role.Name : "",
-                    RetirementYear = p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : ""
-                }).OrderBy(p => p.Nation).ToList();
+            mainModel.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
 
             return View("../../NTDLIP/Views/Platform/Index", mainModel);
         }
@@ -112,6 +136,91 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             };
             return mainModel;
         }
+
+        /// <summary>
+        /// Return boolean value indicating whether a platform exists
+        /// </summary>
+        /// <param name="platformId">platform id to check the platform for</param>
+        /// <returns>Boolean value indicating whether a platform exists</returns>
+        private bool PlatformExists(int platformId)
+        {
+            var platform = _facade.PlatformRepository.Get(platformId);
+            return platform != null;
+        }
+
+        /// <summary>
+        /// Create a new Platform Details model for use in the Details View
+        /// </summary>
+        /// <param name="platformID">Id of the platform to retrieve</param>
+        /// <returns>new PlatformDetails Model</returns>
+        private PlatformDetailsViewModel CreateDetailsViewModel(int platformID)
+        {
+     
+            var platform = _facade.PlatformRepository.Get(platformID);
+          
+                var model = new PlatformDetailsViewModel()
+                {
+                    ID = platform.Id,
+                    Name = platform.Name,
+                    Nation = platform.Owner.Name,
+                    Version = platform.Version,
+                    Service = platform.Service.Name,
+                    RoleName = platform.Role == null ? "" : platform.Role.Name,
+                    DataLinks = CreateDataLinkModels(platform.DataLinks),
+                    Comment = platform.Comment,
+                    RetirementYear = platform.RetirementDate == null ? null : platform.RetirementDate.Value.Year.ToString(),
+                    SourceReleaseDate = platform.SourceReleaseDate.Year.ToString()
+                };
+
+            return model;
+        }
+
+
+      
+        /// <summary>
+        /// Return JSON object of a Data Link object
+        /// </summary>
+        /// <param name="platformId">Platform to link Data Link object to</param>
+        /// <param name="dataLinkId">Data Link object to find</param>
+        /// <returns>JSON object containing the Data Link object</returns>
+        public JsonResult GetModelDataLink(int platformId, int dataLinkId)
+        {
+           var platform = _facade.PlatformRepository.Get(platformId);
+           var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
+            return Json(new 
+            { 
+                ID = dataLink.Id, 
+                Name = dataLink.DataLink.Name, 
+                Priority = dataLink.DataLinkImplementationPriority.Name,
+                StartYear = dataLink.StartDate.Year.ToString(),
+                EndYear = dataLink.EndDate.Year.ToString(),
+            }, JsonRequestBehavior.AllowGet);
+
+        }
+
+        /// <summary>
+        /// Create a list of DataLinkViewModels
+        /// </summary>
+        /// <param name="dataLinks">Data links to implement into models</param>
+        /// <returns></returns>
+        public IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinks)
+        {
+            ICollection<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
+            foreach(var link in dataLinks)
+            {
+                dataLinkModels.Add(new DataLinkViewModel()
+                    {
+                        DataLinkID = link.DataLinkId,
+                        DataLinkName = link.DataLink.Name,
+                        Priority = link.DataLinkImplementationPriority.Name,
+                        EndYear = link.EndDate.Year,
+                        StartYear = link.StartDate.Year
+                    });
+            }
+
+            return dataLinkModels;
+        }
+
 
         /// <summary>
         /// filter the platforms by filter parameters provided by the ViewModel
