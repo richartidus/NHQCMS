@@ -15,14 +15,53 @@
     @{Html.RenderPartial("../../NTDLIP/Views/Shared/_SearchBarPartial", Model.SearchModel);}
     @{Html.RenderPartial("../../NTDLIP/Views/Shared/_PlatformDisplayTablePartial", Model.TableModels);}
 </div>
+<div id="platformModal" class="modal fade">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">View Platform</h4>
+            </div>
+            <div id="platformDetailsBody" class="modal-body">
 
-@section scripts{
-    @Scripts.Render("~/bundles/DataTables-Generic")
+            </div>
+        </div>
+    </div>
+</div>
 
-    @Scripts.Render("~/bundles/jquery-ui")
-    <script type="text/javascript">
-        $(document).ready((function () {
-            $(".datepicker").datepicker({ dateFormat: 'yy/mm/dd' });
-        }));
-    </script>
-}
+                @section scripts{
+                    @Scripts.Render("~/bundles/DataTables-Generic")
+
+                    @Scripts.Render("~/bundles/jquery-ui")
+                    <script type="text/javascript">
+                        $(document).ready((function () {
+                            $(".datepicker").datepicker({ dateFormat: 'yy/mm/dd' });
+                        }));
+
+
+                        $('button').click(function () {
+                            if (this.id === "detailsButton") {
+                                var postData = { platformId: this.value };
+                                GetDetailsView(postData);
+                            }
+
+                        });
+
+                        function GetDetailsView(postData) {
+                            $.ajax({
+                                url: '@Url.Action("ViewDetails", "Platform")',
+                                datatype: 'json',
+                                type: "GET",
+                                data: postData,
+                                success: function (returnData) {
+                                    $('#platformDetailsBody').html(returnData);
+                                    $('#platformModal').modal('show');
+                                }
+                            })
+                        };
+
+
+
+
+                    </script>
+                }
