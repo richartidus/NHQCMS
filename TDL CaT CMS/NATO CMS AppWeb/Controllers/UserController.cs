@@ -837,7 +837,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var accounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
                 group.Contains(account.Group)
-                && account.Status == status);
+                && account.Status == status
+                && account.Role != Account.Roles.Manager);
 
             if (nationality != null)
             {
