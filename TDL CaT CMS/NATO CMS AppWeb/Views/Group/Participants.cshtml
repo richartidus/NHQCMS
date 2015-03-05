@@ -59,7 +59,7 @@
     @if ((bool)TempData["AllowMoreUserDetails"])
     {
         <script>
-            $(".table-urlrows tr").click(function() {
+            $(".table-urlrows tbody > tr").click(function() {
                 window.location.href = $(this).data("url");
             });
         </script>
