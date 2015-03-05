@@ -4,9 +4,10 @@
 <div class="row-fluid">
     <div class="jumbotron">
         <h2>NHQC3S CMS</h2>
-        <p class="lead"><b>Landing page -</b>This will be the landing page for the entire CMS system.  Notifications and information relevant to all groups in the CMS will be displayed here </p>
-        <p></p>
     </div>
+    @{
+        Html.RenderPartial("DisplayTemplates/HomeGroupPartialView");
+    }
     <div class="row">
         <p class="text-center">@Html.ActionLink("Create Document","Index","DocumentGeneration",null,new {@class="btn btn-primary btn-lg"})</p>
     </div>

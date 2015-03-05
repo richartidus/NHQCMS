@@ -152,6 +152,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
+    <Compile Include="Controllers\ContentConfigurationController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
@@ -641,6 +642,8 @@
     <Content Include="Views\SupportStaff\Update.cshtml" />
     <Content Include="Views\Agenda\_Reference.cshtml" />
     <Content Include="Views\Agenda\_ActionItems.cshtml" />
+    <Content Include="Views\ContentConfiguration\EditHomePage.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\HomeGroupPartialView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
