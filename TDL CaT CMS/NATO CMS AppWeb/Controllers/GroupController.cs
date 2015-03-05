@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
@@ -582,16 +583,25 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(ActionResult);
 
             var group = _repositoryFacade.GroupRepository.Get(id);
+
+
             if (group == null)
             {
                 result = new HttpNotFoundResult();
             }
             else
             {
-                result = View("Remove");
+                var viewModel = ConvertToRemoveGroupViewModel(group);
+                result = View("Remove", viewModel);
             }
 
             return result;
+        }
+
+        private RemoveGroupViewModel ConvertToRemoveGroupViewModel(Group group)
+        {
+            var viewModel = new RemoveGroupViewModel(group.Id, group.Name);
+            return viewModel;
         }
     }
 }

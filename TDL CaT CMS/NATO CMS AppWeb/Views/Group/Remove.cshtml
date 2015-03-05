@@ -1,15 +1,15 @@
-@*@model Nato.Cms.App.Web.Models.RequestAccountViewModel*@
+@model Nato.Cms.App.Web.Models.RemoveGroupViewModel
 
 @{
     ViewBag.Title = "Remove Group";
 }
 
-<h2>@ViewBag.Title @*@Model.GroupName*@</h2>
+<h2>@ViewBag.Title @Model.Name</h2>
 
 <div class="row-fluid">
     <div class="col-md-8 col-md-offset-2">
         <div class="panel panel-default">
-            <div class="panel-heading">Removing group <strong>@*@Model.GroupName*@</strong> from account</div>
+            <div class="panel-heading">Removing group <strong>@Model.Name</strong> from account</div>
             @using (Html.BeginForm())
             {
                 <div class="panel-body">
@@ -19,10 +19,10 @@
                         To add the group back to your account you will need to request access to it again.
                     </div>
 
-                    @*@Html.HiddenFor(model => model.GroupId)
-                    @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })*@
+                    @Html.HiddenFor(model => model.Id)
+                    @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 
-                    Are you sure you want to remove the group GROUP from your account?
+                    Are you sure you want to remove the group <strong>@Model.Name</strong> from your account?
                 </div>
                 <div class="panel-footer text-right">
                     @Html.ActionLink("Cancel", "Index", null, new{ @class = "btn btn-default" })
