@@ -29,17 +29,43 @@
 
 <div class="row-fluid"><hr/></div>
 
-@*<div class="row-fluid">
-    <h3>Group Accounts</h3>
-    @if (!Model.GroupAccounts.Any())
-    {
-        <div class="alert alert-info"><span class="glyphicon glyphicon-info-sign"></span> This user has no group accounts.</div>
-    }
-    else
-    {
-        foreach (var account in Model.GroupAccounts)
-        {
-            Html.RenderPartial("_AccountCard", account);
-        }
-    }
-</div>*@
+<div class="row-fluid">
+    <table class="table sortable-table table-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th style="width: 300px;" class="dt-no-sort"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Accounts)
+            {
+                <tr>
+                    <td>@Html.DisplayName(item.Name)</td>
+                    <td style="text-align: right;">
+                        @*@switch (item.UserStatusInGroup)
+                        {
+                            case Nato.Cms.Models.Domain.Account.AccountStatus.Activated:
+                                <button class="btn btn-success btn-sm" disabled>Active</button>
+                                break;
+                            case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingApproval:
+                            <button class="btn btn-warning btn-sm" disabled>Awaiting Head of Delegation Approval</button>
+                                break;
+                            case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingActivation:
+                            <button class="btn btn-warning btn-sm" disabled>Awaiting Manager Activation</button>
+                                break;
+                            case Nato.Cms.Models.Domain.Account.AccountStatus.Rejected:
+                            <button class="btn btn-danger btn-sm" disabled><span class="glyphicon glyphicon-exclamation-sign"></span> Rejected</button>
+                            <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
+                                break;
+                            default:
+                            <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
+                                break;
+                        }*@
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

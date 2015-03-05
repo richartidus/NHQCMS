@@ -1,5 +1,6 @@
 using Nato.Cms.Common;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
@@ -221,5 +222,7 @@ namespace Nato.Cms.App.Web.Models
         /// List of support staff for the support staff dropdown.
         /// </summary>
         public SelectList SupportStaffs { get; set; }
+
+        public List<JoinGroupListViewModel> Accounts { get; set; }
     }
 }
