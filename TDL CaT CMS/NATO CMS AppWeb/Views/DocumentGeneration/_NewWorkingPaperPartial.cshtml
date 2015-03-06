@@ -1,0 +1,58 @@
+@model Nato.Cms.App.Web.Models.NewWorkingPaperViewModel
+
+<h2>New Working Paper for @Model.GroupName</h2>
+
+@using (Html.BeginForm("NewDocument", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    @Html.ValidationSummary(true, "Unable to create new working paper.", new { @class = "alert alert-danger" }, "strong")
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Title, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            <p class="form-control-static">
+                @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-sm-offset-2 col-sm-10">
+            <button type="submit" class="btn btn-primary">Create Working Paper</button>
+        </div>
+    </div>
+}
+
+@section Scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var titleInput = $("#@Html.IdFor(model => model.Title)");
+
+            $(titleInput).bind("propertychange change click keyup input paste", function () {
+                var newTitle = $(titleInput).val();
+                $("#DocumentNumberTitle").text(newTitle);
+            });
+        });
+</script>
+}

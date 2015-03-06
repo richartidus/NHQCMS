@@ -189,6 +189,7 @@
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\NewWorkingPaperViewModel.cs" />
     <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
@@ -651,6 +652,7 @@
     <Content Include="Views\NatoAgency\Update.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Archive.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
+using Ninject.Selection;
+
+namespace Nato.Cms.App.Web.Models
+{
+    public class NewWorkingPaperViewModel
+    {
+        [DisplayName("Document Number")]
+        public string DocumentNumberPrefix { get; set; }
+
+        public string GroupName { get; set; }
+
+        public int GroupId { get; set; }
+
+        [DisplayName("Classification")]
+        public int ClassificationId { get; set; }
+
+        [DisplayName("Releasability")]
+        public int ReleasabilityId { get; set; }
+
+        
+        public string Title { get; set; }
+
+        public SelectList Classifications { get; set; }
+        public SelectList Releasabilities { get; set; }
+    }
+}
