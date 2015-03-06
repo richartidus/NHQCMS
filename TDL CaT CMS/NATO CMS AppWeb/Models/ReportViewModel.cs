@@ -1,7 +1,6 @@
-using Nato.Cms.Models.Domain.ViewModels;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-namespace Nato.Cms.Models.Domain.ViewModels
+namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// The Report View Model exists for those times when a new Report is created.

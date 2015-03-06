@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.ViewModels
+namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// Used to display the status of an update (for example, a save process).

@@ -191,6 +191,7 @@
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\ReportActionsViewModel.cs" />
     <Compile Include="Models\ReportAgendaViewModel.cs" />
+    <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\ReportReferencesViewModel.cs" />

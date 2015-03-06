@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-namespace Nato.Cms.Models.Domain.ViewModels
+namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// This View-Model is used when transferring data from one model to another.
