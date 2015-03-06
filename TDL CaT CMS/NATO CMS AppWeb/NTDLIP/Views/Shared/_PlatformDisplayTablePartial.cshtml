@@ -23,6 +23,7 @@
             <th>
                 @Html.DisplayNameFor(m => m.RetirementYear)
             </th>
+            <th class="dt-no-sort"></th>
         </tr>
         </thead>
         <tbody>
@@ -46,6 +47,9 @@
                     </td>
                     <td>
                         @Html.DisplayFor(m => platform.RetirementYear)
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" value="@platform.PlatformId" id="detailsButton">Details</button>
                     </td>
                 </tr>
             }

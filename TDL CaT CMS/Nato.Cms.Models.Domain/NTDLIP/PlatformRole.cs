@@ -3,7 +3,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Represent a role of a platform
     /// </summary>
-    public class PlatformRole:DataStoreEntityBase<PlatformRole,int>
+    public class PlatformRole:DataStoreEntityBase<int>
     {
         /// <summary>
         /// Name of the role

@@ -98,25 +98,12 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        //TODO: Remove this IF block once other user type work flows have been implemented.
-                        if (model.OrganisationId != null ||
-                            (model.UserType != Account.Roles.User && model.UserType != Account.Roles.HeadOfDelegation))
-                        {
-                            var error = new ErrorAlertView
-                            {
-                                Title = "Not yet implemented",
-                                Message = "Selected user type is not yet implemented."
-                            };
-
-                            return error.ErrorViewResult;
-                        }
-
-                        var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType,
-                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
+                        var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(model,
+                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.DocumentOwnerRepository,
                             m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
-                            m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository, m_urlService,
-                            m_mailHandler);
-
+                            m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
+                            m_urlService, m_mailHandler);
+                        
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
 
@@ -208,10 +195,10 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
                 .OrderBy(title => title.Name), "Id", "Name");
 
-            model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Nations = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>()
+            model.SupportStaffs = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>()
                 .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
 
             return model;
@@ -223,7 +210,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of NATO organisations.</returns>
         private List<NatoBody> GetOrganisations()
         {
-            var organisations = m_repositoryFacade.ParticipatingEntityRepository.Get<NatoBody>().ToList();
+            var organisations = m_repositoryFacade.DocumentOwnerRepository.Get<NatoBody>().ToList();
             organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
             organisations.OrderBy(natoBody => natoBody.Name);
 

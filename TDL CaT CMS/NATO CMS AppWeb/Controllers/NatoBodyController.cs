@@ -26,15 +26,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository for modifying participating entities
         /// </summary>
-        private readonly IParticipatingEntityRepository m_participatingEntityRepository;
+        private readonly IDocumentOwnerRepository m_documentOwnerRepository;
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="participatingEntityRepository">Repositroy this controller will use to store entity</param>
-        public NatoBodyController(IParticipatingEntityRepository participatingEntityRepository)
+        /// <param name="documentOwnerRepository">Repositroy this controller will use to store entity</param>
+        public NatoBodyController(IDocumentOwnerRepository documentOwnerRepository)
         {
-            m_participatingEntityRepository = participatingEntityRepository;
+            m_documentOwnerRepository = documentOwnerRepository;
         }
 
 
@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all </returns>
         public ActionResult Index()
         {
-            var natoBodies = m_participatingEntityRepository.Get<NatoBody>().Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
+            var natoBodies = m_documentOwnerRepository.Get<NatoBody>().Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
             return View(natoBodies);
         }
 
@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var natoBody = new NatoBody(model.Name, model.Id)
                     {Abbreviation = model.Abbreviation};
-                    m_participatingEntityRepository.Save(natoBody);
+                    m_documentOwnerRepository.Save(natoBody);
                     view = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var natoBody = m_participatingEntityRepository.Get<NatoBody>(id);
+                var natoBody = m_documentOwnerRepository.Get<NatoBody>(id);
                 var viewModel = new NatoBodyViewModel()
                 {
                     Id = natoBody.Id,
@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var natoBody = new NatoBody(model.Name, model.Id) { Abbreviation = model.Abbreviation };
-                    m_participatingEntityRepository.Save(natoBody);
+                    m_documentOwnerRepository.Save(natoBody);
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception)
@@ -167,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var natoBody = m_participatingEntityRepository.Get<NatoBody>(id);
+                var natoBody = m_documentOwnerRepository.Get<NatoBody>(id);
                 var viewModel = new NatoBodyViewModel()
                 {
                     Id = natoBody.Id,
@@ -209,7 +209,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                m_participatingEntityRepository.Archive(model.Id);
+                m_documentOwnerRepository.Archive(model.Id);
                 returnView = RedirectToAction("Index");
             }
             catch (Exception ex)

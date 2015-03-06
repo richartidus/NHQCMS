@@ -42,9 +42,9 @@ namespace Nato.Cms.Data
         }
 
         /// <summary>
-        /// Serialisation constructor
+        /// Serialization constructor
         /// </summary>
-        /// <param name="info">Serilalization information</param>
+        /// <param name="info">Serialization information</param>
         /// <param name="context">Context to write to</param>
         protected EntityNotFoundException(SerializationInfo info, StreamingContext context):base(info,context)
         {

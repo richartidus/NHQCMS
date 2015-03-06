@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            var supportGroups = _repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>().Select(m => new { Id = m.Id, Name = m.Name });
+            var supportGroups = _repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>().Select(m => new { Id = m.Id, Name = m.Name });
             ViewBag.SupportStaffSelection = supportGroups;
         }
 
@@ -322,7 +322,43 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participants = GetParticipantsForGroup(id);
 
+            TempData["AllowMoreUserDetails"] = AllowMoreUserDetails(id);
+
             return View("Participants", participants);
+        }
+
+        /// <summary>
+        /// Determines if the current user should be able to view more details for a user from the participants list.
+        /// </summary>
+        /// <param name="groupId">ID of the group the participants list is for.</param>
+        /// <returns>True if the current user can view more details, false otherwise.</returns>
+        private bool AllowMoreUserDetails(int groupId)
+        {
+            var moreUserDetailsAllowed = false;
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Account.Roles.Manager)
+            {
+                moreUserDetailsAllowed = true;
+            }
+
+            return moreUserDetailsAllowed;
+        }
+
+        /// <summary>
+        /// Gets the passed users role within the passed group.
+        /// </summary>
+        /// <param name="user">The user to check the role of.</param>
+        /// <param name="groupId">Database ID of the group the role is for.</param>
+        /// <returns>The users role within the group.</returns>
+        private Account.Roles GetUserRoleInGroup(User user, int groupId)
+        {
+            var roleInGroup = _repositoryFacade.AccountRepository.Get(account =>
+                account.User.Id == user.Id
+                && account.Status == Account.AccountStatus.Activated
+                && account.Group.Id == groupId).Select(account => account.Role).First();
+
+            return roleInGroup;
         }
 
         /// <summary>
@@ -343,7 +379,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var participantViewModel = GetParticipantViewModelFromUser(account.User, IsAccountHeadOfDelegation(account), IsAccountManager(account));
+                var participantViewModel = GetParticipantViewModelFromUser(account.User, account.Role);
                 participantsList.Add(participantViewModel);
             }
 
@@ -352,45 +388,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets whether the passed account is a Head of Delegation or not.
-        /// </summary>
-        /// <param name="account">The account to check for HoD role.</param>
-        /// <returns>True if account is a HoD, false otherwise.</returns>
-        private bool IsAccountHeadOfDelegation(Account account)
-        {
-            return account.Role == Account.Roles.HeadOfDelegation;
-        }
-
-        /// <summary>
-        /// Gets whether the passed account is a Manager or not.
-        /// </summary>
-        /// <param name="account">The account to check for manager role.</param>
-        /// <returns>True if account is a manager, false otherwise.</returns>
-        private bool IsAccountManager(Account account)
-        {
-            return account.Role == Account.Roles.Manager;
-        }
-
-        /// <summary>
         /// Converts a User domain model to a Participant view model.
         /// </summary>
         /// <param name="user">The user domain model to convert from.</param>
-        /// <param name="isHeadOfDelegation">Whether the participant should be marked as a Head of Delegation or not.</param>
-        /// <param name="isManager">Whether the participant should be marked as a Manager or not.</param>
+        /// <param name="groupPosition">The users account role (position in group).</param>
         /// <returns>Participant view model with passed users data in it.</returns>
-        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, bool isHeadOfDelegation, bool isManager)
+        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, Account.Roles groupPosition)
         {
             var participantViewModel = new ParticipantsViewModel
             {
-                UserId             = user.Id,
-                LastName           = user.LastName,
-                FirstName          = user.FirstName,
-                Nationality        = user.Nationality.Name,
-                IsHeadOfDelegation = isHeadOfDelegation,
-                IsManager          = isManager,
-                Status             = user.Status.ToString(),
-                SubStatus          = user.SubStatus.ToString(),
-                Organisation       = user.Organisation
+                UserId        = user.Id,
+                Nation        = user.Nationality.Name,
+                Status        = user.Status.ToString(),
+                Name          = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
+                GroupPosition = EnumHelper.GetValueDisplayName<Account.Roles>(groupPosition),
+                Email         = user.Email,
+                Phone         = user.Phone,
+                Organisation  = user.Organisation,
+                Position      = user.Position
             };
 
             return participantViewModel;

@@ -13,19 +13,19 @@ namespace Nato.Cms.Data.ModelMapping
     /// <summary>
     /// Database mapping information for particpating entities
     /// </summary>
-    class ParticipatingEntityMap : EntityTypeConfiguration<ParticipatingEntity>
+    class DocumentOwnerMap : EntityTypeConfiguration<DocumentOwner>
     {
         /// <summary>
         /// Nato Entity mapping for EF
         /// </summary>
-        public ParticipatingEntityMap()
+        public DocumentOwnerMap()
         {
-            this.ToTable("ParticipatingEntity");
+            this.ToTable("DocumentOwner");
 
             this.Property(entity => entity.Name)
                 .IsRequired()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
-                .HasMaxLength(ParticipatingEntity.NAME_MAX_LENGTH);
+                .HasMaxLength(DocumentOwner.NAME_MAX_LENGTH);
 
             this.Property(entity => entity.Abbreviation)
                 .IsRequired()
