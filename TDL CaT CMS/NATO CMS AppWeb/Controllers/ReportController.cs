@@ -1,7 +1,7 @@
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
@@ -525,6 +525,36 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.ExceptionMessage = ex.Message;
             }
             return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+
+        public JsonResult StrikeReference(StrikeThroughViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var reference = MarkReferenceAsStrikedThrough(viewModel.Id, viewModel.Setting);
+                repository.ReportReferencesRepository.Save(reference);
+                returnable.Success = true;
+            }
+            catch (EntityNotFoundException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        private ReportReference MarkReferenceAsStrikedThrough(int id, bool setting)
+        {
+            var reference = repository.ReportReferencesRepository
+                .Get(r => r.Id == id)
+                .FirstOrDefault();
+            reference.IsDeleted = true;
+            return reference;
         }
     }
 }
