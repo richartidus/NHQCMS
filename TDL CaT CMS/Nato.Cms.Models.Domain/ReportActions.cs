@@ -24,6 +24,11 @@ namespace Nato.Cms.Models.Domain
         public string Description { get; set; }
 
         /// <summary>
+        /// Marks this Report object as able to be striked through.
+        /// </summary>
+        public bool IsDeleted { get; set; }
+
+        /// <summary>
         /// Foreign key - Action belongs to a Report Agenda Item.
         /// </summary>
         [ForeignKey("ReportAgendaItem")]

@@ -558,6 +558,34 @@ namespace Nato.Cms.App.Web.Controllers
             return reference;
         }
 
+        [HttpPost]
+        public JsonResult StrikeAction(StrikeThroughViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var action = MarkActionAsStrikedThrough(viewModel.Id, viewModel.Setting);
+                repository.ReportActionsRepository.Save(action);
+                returnable.Success = true;
+            }
+            catch (EntityNotFoundException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
 
+        private ReportAction MarkActionAsStrikedThrough(int id, bool setting)
+        {
+            var action = repository.ReportActionsRepository
+                .Get(r => r.Id == id)
+                .FirstOrDefault();
+            action.IsDeleted = setting;
+            return action;
+        }
     }
 }
