@@ -1460,7 +1460,7 @@
                 Id: $(this).data("action-id"),
                 Setting: true
             };
-            StrikeReference(data);
+            StrikeAction(data);
         });
 
         $("#actionsTable").on("click", ".actionUnDelete", function () {
@@ -1468,10 +1468,10 @@
                 Id: $(this).data("action-id"),
                 Setting: false
             };
-            StrikeReference(data);
+            StrikeAction(data);
         });
 
-        function StrikeReference(data) {
+        function StrikeAction(data) {
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("StrikeAction", "Report")',
