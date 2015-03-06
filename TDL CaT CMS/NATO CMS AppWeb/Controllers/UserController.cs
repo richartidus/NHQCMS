@@ -14,7 +14,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Mail;
 using System.Web.Mvc;
+using System.Web.Routing;
 using System.Web.Security;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
@@ -267,6 +269,13 @@ namespace Nato.Cms.App.Web.Controllers
 
                         transaction.Commit();
                         TempData["ApprovalSuccess"] = true;
+                    }
+                    catch (SmtpException exception)
+                    {
+                        transaction.Rollback();
+
+                        m_logger.Fatal(exception.Message);
+                        TempData["ApprovalError"] = "Unable to send email. If problems persist contact system support.";
                     }
                     catch (Exception)
                     {
@@ -685,6 +694,15 @@ namespace Nato.Cms.App.Web.Controllers
 
                         TempData["RejectionSuccess"] = true;
                         result = RedirectToAction("Pending");
+                    }
+                    catch (SmtpException exception)
+                    {
+                        transaction.Rollback();
+
+                        m_logger.Fatal(exception.Message);
+
+                        TempData["RejectionFailure"] = true;
+                        result = RedirectToAction("PendingReject", new { id = model.AccountId });
                     }
                     catch (Exception)
                     {

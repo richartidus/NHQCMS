@@ -7,7 +7,9 @@ using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using System.Web.Mvc;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.MembershipService;
@@ -40,16 +42,23 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IMailHandler m_mailHandler = default(IMailHandler);
 
         /// <summary>
+        /// Service for storing log messages.
+        /// </summary>
+        private readonly ILogger m_logger = default(ILogger);
+
+        /// <summary>
         /// Create a new RequestAccessController and set repository members.
         /// </summary>
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
-        public RequestAccessController(RepositoryFacade repositoryFacade, IUrlService urlService, IMailHandler mailHandler)
+        /// <param name="logger">Service for adding log entries.</param>
+        public RequestAccessController(RepositoryFacade repositoryFacade, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
         {
             m_repositoryFacade = repositoryFacade;
             m_urlService = urlService;
             m_mailHandler = mailHandler;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -100,6 +109,17 @@ namespace Nato.Cms.App.Web.Controllers
 
                         transaction.Commit();
                         view = RedirectToLoginWithPendingSuccessMessage();
+                    }
+                    catch (SmtpException exception)
+                    {
+                        transaction.Rollback();
+
+                        m_logger.Fatal(exception.Message);
+
+                        ModelState.AddModelError(string.Empty, "Unable to send email. If problems persist contact system support.");
+                        AddValidationResultErrorsToModelState(validationResult);
+
+                        view = GetRequestAccessViewWithPopulatedModel(model);
                     }
                     catch (Exception)
                     {
