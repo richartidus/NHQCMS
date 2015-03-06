@@ -528,7 +528,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-
+        [HttpPost]
         public JsonResult StrikeReference(StrikeThroughViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -557,5 +557,7 @@ namespace Nato.Cms.App.Web.Controllers
             reference.IsDeleted = setting;
             return reference;
         }
+
+
     }
 }

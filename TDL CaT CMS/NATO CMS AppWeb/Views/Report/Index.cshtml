@@ -538,6 +538,64 @@
                 },
             });
 
+            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
+            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
+            $("#addActionSectionForm").validate({
+                rules: {
+                    newSectionTitleName: {
+                        required: true,
+                        maxlength: 256,
+                    },
+                    newSectionTitlePosition: {
+                        required: true,
+                        number: true,
+                    }
+                },
+                messages: {
+                    newSectionTitleName: {
+                        required: "Required!",
+                        maxlength: "Agenda Item cannot be longer than 256 characters!",
+                    },
+                    newSectionTitlePosition: {
+                        required: "You cannot leave this blank!",
+                        number: "Please enter a valid position (number)",
+                    },
+                }, highlight: function (element) {
+                    $(element).parent().addClass('has-error has-feedback');
+                }, unhighlight: function (element) {
+                    $(element).parent().removeClass('has-error has-feedback');
+                },
+            });
+
+            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
+            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
+            $("#addedAction").validate({
+                rules: {
+                    editActionDescription: {
+                        required: true,
+                        maxlength: 256,
+                    },
+                    editActionOrder: {
+                        required: true,
+                        number: true,
+                    }
+                },
+                messages: {
+                    editActionDescription: {
+                        required: "Required!",
+                        maxlength: "Agenda Item cannot be longer than 256 characters!",
+                    },
+                    editActionOrder: {
+                        required: "You cannot leave this blank!",
+                        number: "Please enter a valid position (number)",
+                    },
+                }, highlight: function (element) {
+                    $(element).parent().addClass('has-error has-feedback');
+                }, unhighlight: function (element) {
+                    $(element).parent().removeClass('has-error has-feedback');
+                },
+            });
+
         }); // End document.ready
 
 
@@ -1127,7 +1185,7 @@
                     .replace('{{delete}}', value.Id)
                     .replace('{{decrease-id}}', value.Id)
                     .replace('{{increase-id}}', value.Id)
-                    .replace('{{strike-button-colour}}', "btn-success")
+                    .replace('{{strike-button-colour}}', "btn-danger")
                     .replace('{{strike-button-name}}', "Remove Strike")
                     .replace('{{strike-button-class}}', "removeStrike");
                 } else {
@@ -1140,7 +1198,7 @@
                         .replace('{{delete}}', value.Id)
                         .replace('{{decrease-id}}', value.Id)
                         .replace('{{increase-id}}', value.Id)
-                        .replace('{{strike-button-colour}}', "btn-danger")
+                        .replace('{{strike-button-colour}}', "btn-default")
                         .replace('{{strike-button-name}}', "Strike Through")
                         .replace('{{strike-button-class}}', "deleteReference");
                 }
@@ -1236,12 +1294,14 @@
         // Make sure that when the Add button on Action is
         $("#addActionItem").on("click", function (event) {
             event.preventDefault();
-            var data = {
-                Order: $("#reportActions #newSectionTitlePosition").val(),
-                Description: $("#reportActions #newSectionTitleName").val(),
-                ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
-            };
-            SaveAction(data);
+            if ($("#addActionSectionForm").valid()) {
+                var data = {
+                    Order: $("#reportActions #newSectionTitlePosition").val(),
+                    Description: $("#reportActions #newSectionTitleName").val(),
+                    ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
+                };
+                SaveAction(data);
+            }
         });
 
         $("#actionsTable").on("click", ".editAction", function () {
@@ -1299,84 +1359,84 @@
             SaveAction(data);
         });
 
-        $("#referenceTable").on("click", ".decrease", function () {
-            console.log("decrease");
-            var id = $(this).data("decrease-id");
-            console.log(id);
+    $("#referenceTable").on("click", ".decrease", function () {
+        console.log("decrease");
+        var id = $(this).data("decrease-id");
+        console.log(id);
 
-            var data = {
-                Id: id
-            }
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("DecreaseReferencePosition", "Report")',
-                data: data,
-                success: function () {
-                    console.log("success");
-                    GetAgendaReferences();
-                },
-                fail: function () {
-                    console.log("fail");
-                }
-            });
-        });
-
-        $("#referenceTable").on("click", ".increase", function () {
-            console.log("increase");
-            var id = $(this).data("increase-id");
-            console.log(id);
-
-            var data = {
-                Id: id
-            }
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("IncreaseReferencePosition", "Report")',
-                data: data,
-                success: function () {
-                    console.log("success");
-                    GetAgendaReferences();
-                },
-                fail: function () {
-                    console.log("fail");
-                }
-            });
-        });
-
-        $("#ReferenceView").on("click", ".deleteReference", function () {
-            var data = {
-                Id: $(this).data("reference-id"),
-                Setting: true
-            };
-            StrikeReference(data);
-        });
-
-        $("#ReferenceView").on("click", ".removeStrike", function () {
-            var data = {
-                Id: $(this).data("reference-id"),
-                Setting: false
-            };
-            StrikeReference(data);
-        });
-
-        function StrikeReference(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("StrikeReference", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success) {
-                        console.log("Removal of Strike Reference Successful");
-                        GetAgendaReferences();
-                    } else {
-                        ProcessExceptionMessage(response);
-                    }
-                },
-                fail: function () {
-                    console.warn("Removal of Strike Reference entered Fail function!");
-                }
-            })
+        var data = {
+            Id: id
         }
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("DecreaseReferencePosition", "Report")',
+            data: data,
+            success: function () {
+                console.log("success");
+                GetAgendaReferences();
+            },
+            fail: function () {
+                console.log("fail");
+            }
+        });
+    });
+
+    $("#referenceTable").on("click", ".increase", function () {
+        console.log("increase");
+        var id = $(this).data("increase-id");
+        console.log(id);
+
+        var data = {
+            Id: id
+        }
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("IncreaseReferencePosition", "Report")',
+            data: data,
+            success: function () {
+                console.log("success");
+                GetAgendaReferences();
+            },
+            fail: function () {
+                console.log("fail");
+            }
+        });
+    });
+
+    $("#ReferenceView").on("click", ".deleteReference", function () {
+        var data = {
+            Id: $(this).data("reference-id"),
+            Setting: true
+        };
+        StrikeReference(data);
+    });
+
+    $("#ReferenceView").on("click", ".removeStrike", function () {
+        var data = {
+            Id: $(this).data("reference-id"),
+            Setting: false
+        };
+        StrikeReference(data);
+    });
+
+    function StrikeReference(data) {
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("StrikeReference", "Report")',
+            data: data,
+            success: function (response) {
+                if (response.Success) {
+                    console.log("Removal of Strike Reference Successful");
+                    GetAgendaReferences();
+                } else {
+                    ProcessExceptionMessage(response);
+                }
+            },
+            fail: function () {
+                console.warn("Removal of Strike Reference entered Fail function!");
+            }
+        })
+    }
 
     }());
 </script>
