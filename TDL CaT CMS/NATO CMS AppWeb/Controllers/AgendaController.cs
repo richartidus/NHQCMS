@@ -629,7 +629,17 @@ namespace Nato.Cms.App.Web.Controllers
             var report = new Report();
             report.MeetingId = id;
             repository.ReportRepository.Save(report);
+            PopulateReport(report);
             return RedirectToAction("Index", "Report", new { id = report.Id });
+        }
+
+        private void PopulateReport(Report report)
+        {
+            var agendaSectionHeaders = repository.SectionHeaderRepository
+                .Get(sh => sh.MeetingId == report.MeetingId);
+            var sectionHeaders = report.PopulateSectionHeaders(agendaSectionHeaders);
+            report.ReportSectionHeaders = sectionHeaders.ToList();
+            repository.ReportRepository.Save(report);
         }
     }
 }
