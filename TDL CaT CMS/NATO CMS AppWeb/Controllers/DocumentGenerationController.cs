@@ -91,160 +91,218 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult NewDocument(int docTypeId,int groupId, int revision)
         {
-            //User user = SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser;
-            //Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            //List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c => !c.Id.Equals(0) && c.GroupId.Equals(groupId)).ToList();
+            User user = SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser;
+            Group group = _repositoryFacade.GroupRepository.Get(groupId);
+            List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c => !c.Id.Equals(0) && c.GroupId.Equals(groupId)).ToList();
 
-            //if (!configItems.Any())
-            //{
-            //    string error = string.Format("No Configuration Items available");
-            //    if (Session["error"] != null)
-            //        Session["error"] = error;
-            //    else
-            //        Session.Add("error", error);
+            if (!configItems.Any())
+            {
+                string error = string.Format("No Configuration Items available");
+                if (Session["error"] != null)
+                    Session["error"] = error;
+                else
+                    Session.Add("error", error);
 
-            //    return RedirectToAction("Error", "Home");
-            //}
+                return RedirectToAction("Error", "Home");
+            }
 
-            //List<Meeting> meetings = _repositoryFacade.MeetingRepository.Get(group).ToList();
+            List<Meeting> meetings = _repositoryFacade.MeetingRepository.Get(group).ToList();
 
-            //if (!meetings.Any() || !meetings.Any(m => (DateTime.Compare(m.End, DateTime.UtcNow) >= 0)))
-            //{
-            //    string error = string.Format("No Meetings Available for group {0}", group.Name);
-            //    if (Session["error"] != null)
-            //        Session["error"] = error;
-            //    else
-            //        Session.Add("error", error);
+            if (!meetings.Any() || !meetings.Any(m => (DateTime.Compare(m.End, DateTime.UtcNow) >= 0)))
+            {
+                string error = string.Format("No Meetings Available for group {0}", group.Name);
+                if (Session["error"] != null)
+                    Session["error"] = error;
+                else
+                    Session.Add("error", error);
 
-            //    return RedirectToAction("Error", "Home");
-            //}
-            //Meeting meeting = meetings.First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+                return RedirectToAction("Error", "Home");
+            }
+            Meeting meeting = meetings.First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
 
-            //DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
-            //List<string> docOrdering = docType.DocNumberOrder.OrderList;
-            //List<string> documentRelevancies = Enum.GetNames(typeof(DocumentRelevancy)).ToList();
-            //Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
-            //documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations
-            //    .GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy), r))));
-            //List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
-            //List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
-            //int nationality = user.Nationality.Id;
-            //FileRevision document = new FileRevision(meeting.Id, classifications.First().Id, releasabilities.First().Id, revision, "", 0, "", 1, user.Id) { Document = new Document(docTypeId, nationality) };
+            DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
+            List<string> docOrdering = docType.DocNumberOrder.OrderList;
+            List<string> documentRelevancies = Enum.GetNames(typeof(DocumentRelevancy)).ToList();
+            Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
+            documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations
+                .GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy), r))));
+            List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
+            List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
+            int nationality = user.Nationality.Id;
+            FileRevision document = new FileRevision(meeting.Id, classifications.First().Id, releasabilities.First().Id, revision, "", 0, "", 1, user.Id) { Document = new Document(docTypeId, nationality) };
 
-            //Dictionary<int, int> configNumbers = new Dictionary<int, int>();
+            Dictionary<int, int> configNumbers = new Dictionary<int, int>();
 
 
-            //Nation nation = _repositoryFacade.UserRepository.Get()
-            //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
-            //    .Nationality;
+            Nation nation = _repositoryFacade.UserRepository.Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
+                .Nationality;
 
-            //if (docType.Tags.Contains("ConfigItem"))
-            //{
-            //    foreach (ConfigurationItem configItem in configItems)
-            //    {
-            //        ConfigurationItem item = configItem;
+            if (docType.Tags.Contains("ConfigItem"))
+            {
+                foreach (ConfigurationItem configItem in configItems)
+                {
+                    ConfigurationItem item = configItem;
 
-            //        var lastDoc = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
-            //                       join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
-            //                       where cp.ConfigItemId.Equals(item.Id)
-            //                       where fr.RevisionNumber.Equals(0)
-            //                       select cp).OrderBy(cp => cp.ChangeProposalNumber);
+                    var lastDoc = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                                   join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
+                                   where cp.ConfigItemId.Equals(item.Id)
+                                   where fr.RevisionNumber.Equals(0)
+                                   select cp).OrderBy(cp => cp.ChangeProposalNumber);
 
-            //        int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().ChangeProposalNumber) : 0;
+                    int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().ChangeProposalNumber) : 0;
 
-            //        configNumbers.Add(configItem.Id, dlcpNumber + 1);
-            //    }
-            //}
+                    configNumbers.Add(configItem.Id, dlcpNumber + 1);
+                }
+            }
 
-            //DocumentGenerationViewModel docGenerator = new DocumentGenerationViewModel
-            //{
-            //    Group = group,
-            //    DocType = docType,
-            //    Items = configItems,
-            //    Meeting = meeting,
-            //    Dnco = docOrdering,
-            //    DocRelevancies = docRelevancies,
-            //    Document = document,
-            //    Classifications = classifications,
-            //    Releasabilities = releasabilities,
-            //    Nation = nation.Abbreviation
-            //};
+            DocumentGenerationViewModel docGenerator = new DocumentGenerationViewModel
+            {
+                Group = group,
+                DocType = docType,
+                Items = configItems,
+                Meeting = meeting,
+                Dnco = docOrdering,
+                DocRelevancies = docRelevancies,
+                Document = document,
+                Classifications = classifications,
+                Releasabilities = releasabilities,
+                Nation = nation.Abbreviation
+            };
 
-            //if (docType.Tags.Contains("ConfigItem"))
-            //{
-            //    docGenerator.ConfigNumbers = configNumbers;
-            //}
-            //else
-            //{
-            //    docGenerator.ConfigNumber = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
-            //                                 join d in _repositoryFacade.DocumentRepository.Get() on fr.DocumentId equals d.Id
-            //                                 where fr.MeetingId.Equals(meeting.Id)
-            //                                 select d).Count(d => d.OriginatorId.Equals(nation.Id) && d.DocTypeId.Equals(docTypeId)) + 1;
-            //}
+            if (docType.Tags.Contains("ConfigItem"))
+            {
+                docGenerator.ConfigNumbers = configNumbers;
+            }
+            else
+            {
+                docGenerator.ConfigNumber = (from fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>()
+                                             join d in _repositoryFacade.DocumentRepository.Get() on fr.DocumentId equals d.Id
+                                             where fr.MeetingId.Equals(meeting.Id)
+                                             select d).Count(d => d.OriginatorId.Equals(nation.Id) && d.DocTypeId.Equals(docTypeId)) + 1;
+            }
 
-            //if (Session["model"] != null)
-            //    Session["model"] = docGenerator;
-            //else
-            //    Session.Add("model", docGenerator);
+            if (Session["model"] != null)
+                Session["model"] = docGenerator;
+            else
+                Session.Add("model", docGenerator);
 
+            return View("NewDocument", docGenerator);
+        }
+
+        /// <summary>
+        /// Gets a view to create a new working paper document.
+        /// </summary>
+        /// <param name="id">The database ID of the group the working paper is for.</param>
+        /// <returns>View containing a form to generate a new working paper.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult NewWorkingPaper(int id)
+        {
+            return View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(id));
+        }
+
+        /// <summary>
+        /// Populates the NewWorkingPaperViewModel with data needed by the view.
+        /// </summary>
+        /// <param name="groupId">The ID of the group the view is for.</param>
+        /// <returns>View model with data populated.</returns>
+        private NewWorkingPaperViewModel PopulateNewWorkingPaperViewModel(int groupId)
+        {
             var group = _repositoryFacade.GroupRepository.Get(groupId);
 
             var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
-                _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+                _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser;
 
             var currentMeeting = _repositoryFacade.MeetingRepository.GetCurrentMeetingForGroup(group);
 
-            var wpNumber = GetWorkingPaperNumber(currentMeeting, currentUser.CmsUser.GetParticipatingEntity(),
-                _repositoryFacade.DocTypeRepository.Get(docType => docType.Name == "WorkingPaper").First());
-
-            var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-WP{3:00}-",
-                group.DocumentPrefix,
-                currentUser.CmsUser.GetParticipatingEntity().Abbreviation,
-                currentMeeting.Number,
-                wpNumber);
-
             var model = new NewWorkingPaperViewModel
             {
-                Classifications = new SelectList(_repositoryFacade.ClassificationRepository.Get().OrderBy(classification => classification.Name), "Id", "Name"),
-                Releasabilities = new SelectList(_repositoryFacade.ReleasabilityRepository.Get().OrderBy(releasability => releasability.Name), "Id", "Name"),
+                Classifications = GetClassificationsSelectList(),
+                Releasabilities = GetReleasabilitiesSelectList(),
                 GroupId = group.Id,
                 GroupName = group.Name,
-                DocumentNumberPrefix = documentNumberPrefix
+                DocumentNumberPrefix = GetWorkingPaperDocumentNumberPrefix(currentMeeting, currentUser.GetParticipatingEntity())
             };
-            return View("_NewWorkingPaperPartial", model);
+
+            return model;
         }
 
-        private int GetWorkingPaperNumber(Meeting meeting, DocumentOwner owner, DocumentType documentType)
+        /// <summary>
+        /// Gets a SelectList of classifications ordered by name.
+        /// </summary>
+        /// <returns>SelectList of classifications ordered by name.</returns>
+        private SelectList GetClassificationsSelectList()
         {
+            var classificationsList = new SelectList(_repositoryFacade.ClassificationRepository.Get()
+                .OrderBy(classification => classification.Name), "Id", "Name");
+            return classificationsList;
+        }
+
+        /// <summary>
+        /// Gets a SelectList of releasabilities ordered by name.
+        /// </summary>
+        /// <returns>SelectList of releasabilities ordered by name.</returns>
+        private SelectList GetReleasabilitiesSelectList()
+        {
+            var releasabilitiesList = new SelectList(_repositoryFacade.ReleasabilityRepository.Get()
+                .OrderBy(releasability => releasability.Name), "Id", "Name");
+            return releasabilitiesList;
+        }
+
+        /// <summary>
+        /// Gets the next working paper document number for the passed parameters.
+        /// Does not return the title of the document.
+        /// </summary>
+        /// <param name="meeting">The meeting the working paper is for.</param>
+        /// <param name="entity">The entity the working paper belongs to.</param>
+        /// <returns>First part of the working paper document number (e.g. TDL-GBR-M01-WP01-).</returns>
+        private string GetWorkingPaperDocumentNumberPrefix(Meeting meeting, DocumentOwner entity)
+        {
+            var nextWorkingPaperNumber = GetNextWorkingPaperNumber(meeting, entity);
+
+            var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-WP{3:00}-",
+                meeting.Group.DocumentPrefix,
+                entity.Abbreviation,
+                meeting.Number,
+                nextWorkingPaperNumber);
+
+            return documentNumberPrefix;
+        }
+
+        /// <summary>
+        /// Gets the next working paper number for the current meeting/owner.
+        /// </summary>
+        /// <param name="meeting">The meeting the working paper is for.</param>
+        /// <param name="owner">The owner of the document.</param>
+        /// <returns>The next number to be used for a working paper.</returns>
+        private int GetNextWorkingPaperNumber(Meeting meeting, DocumentOwner owner)
+        {
+            var workingPaperDocumentType =
+                _repositoryFacade.DocTypeRepository.Get(docType => docType.Name == "WorkingPaper").First();
+
             var wpCount = GetJoinedDocumentFileRevision()
-                .Count(joinedItem => joinedItem.fileRevision.Meeting.Id == meeting.Id
-                    && joinedItem.document.Source.Id == owner.Id
-                    && joinedItem.document.DocType.Id == documentType.Id);
+                .Count(joinedItem => joinedItem.FileRevision.Meeting.Id == meeting.Id
+                    && joinedItem.Document.Source.Id == owner.Id
+                    && joinedItem.Document.DocType.Id == workingPaperDocumentType.Id);
 
             return wpCount + 1;
         }
 
-        private IEnumerable<DocumentFileRevision> GetJoinedDocumentFileRevision()
+        /// <summary>
+        /// Gets file revisions and their documents joined.
+        /// </summary>
+        /// <returns>Enumerable of object containing a file revision & the associated document.</returns>
+        private IEnumerable<JoinedDocumentFileRevision> GetJoinedDocumentFileRevision()
         {
             return _repositoryFacade.FileBaseRepository.Get<FileRevision>()
                 .Join(_repositoryFacade.DocumentRepository.Get(), revision => revision.DocumentId,
                     document => document.Id,
-                    (fileRevision, document) => new DocumentFileRevision(fileRevision, document));
+                    (fileRevision, document) => new JoinedDocumentFileRevision(fileRevision, document));
         }
 
-        private class DocumentFileRevision
-        {
-            public FileRevision fileRevision;
-            public Document document;
-
-            public DocumentFileRevision(FileRevision fr, Document doc)
-            {
-                fileRevision = fr;
-                document = doc;
-            }
-        }
-
-            /// <summary>
+        /// <summary>
         /// update the document name
         /// </summary>
         /// <param name="newSelection"></param>

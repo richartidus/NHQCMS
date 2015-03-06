@@ -44,7 +44,7 @@
     </div>
 }
 
-@section Scripts{
+@section Scripts {
     <script type="text/javascript">
         $(document).ready(function () {
             var titleInput = $("#@Html.IdFor(model => model.Title)");
@@ -54,6 +54,8 @@
                 var newTitle = $(titleInput).val();
                 $(documentNumberTitleSpan).text(newTitle);
             });
+
+            $(titleInput).focus();
         });
     </script>
 }
