@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository this controller will use.
         /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+        private readonly RepositoryFacade repository = default(RepositoryFacade);
 
         /// <summary>
         /// Constructor.
@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade"></param>
         public AgendaController(RepositoryFacade repositoryFacade)
         {
-            _repositoryFacade = repositoryFacade;
+            repository = repositoryFacade;
         }
 
         //
@@ -40,13 +40,14 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", GroupSource.MeetingId)]
         public ActionResult Manage(int id)
         {
-            var meetingForGroup = _repositoryFacade.MeetingRepository.Get(id);
+            var meetingForGroup = repository.MeetingRepository.Get(id);
 
             var viewModel = new AgendaViewModel
             {
                 Section_Header_Meeting_Number = meetingForGroup.Number,
                 Section_Header_Meeting_Id = meetingForGroup.Id,
-                Group_Id = meetingForGroup.GroupId
+                Group_Id = meetingForGroup.GroupId,
+                MeetingId = id
             };
 
             return View(viewModel);
@@ -59,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetSectionHeaders(int meetingId)
         {
-            var sectionHeaders = _repositoryFacade.SectionHeaderRepository.Get()
+            var sectionHeaders = repository.SectionHeaderRepository.Get()
                 .Where(headers => headers.MeetingId == meetingId);
             var FormattedSectionHeaders = new List<GetSectionHeadersViewModel>();
 
@@ -106,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
-                _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
+                repository.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -134,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
                 };
 
-                _repositoryFacade.SectionHeaderRepository.Save(newSectionHeader);
+                repository.SectionHeaderRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -155,7 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult GetAgendaItems(int Id)
         {
-            var agendaItems = _repositoryFacade.AgendaItemRepository.Get()
+            var agendaItems = repository.AgendaItemRepository.Get()
                 .Where(agendas => agendas.SectionHeaderId == Id);
             var FormattedAgendaItems = new List<GetAgendaItemsViewModel>();
 
@@ -201,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                _repositoryFacade.AgendaItemRepository.Save(agendaItem);
+                repository.AgendaItemRepository.Save(agendaItem);
                 success = true;
             }
             catch (Exception ex)
@@ -233,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
                     SectionHeaderId = updatedAgendaItem.SectionHeaderId
                 };
 
-                _repositoryFacade.AgendaItemRepository.Save(newSectionHeader);
+                repository.AgendaItemRepository.Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -261,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                _repositoryFacade.SectionHeaderRepository.Delete(Id);
+                repository.SectionHeaderRepository.Delete(Id);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex) // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
@@ -286,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                _repositoryFacade.AgendaItemRepository.Delete(Id);
+                repository.AgendaItemRepository.Delete(Id);
                 success = true;
             }
             catch (Exception ex)
@@ -309,7 +310,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new List<AgendaActionViewModel>();
             if (AgendaItemId != null)
             {
-                var allItems = _repositoryFacade.AgendaActionRepository.Get();
+                var allItems = repository.AgendaActionRepository.Get();
                 var query = SelectActionsBasedOnAgendaItemRelationship(allItems, (int)AgendaItemId);
 
                 foreach (var item in query)
@@ -368,7 +369,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Order = postData.Order
                 };
 
-                _repositoryFacade.AgendaActionRepository.Save(agendaAction);
+                repository.AgendaActionRepository.Save(agendaAction);
                 success = true;
             }
             catch (Exception ex)
@@ -387,7 +388,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view with the model existing populated with the existing properties.</returns>
         public PartialViewResult EditAction(int id)
         {
-            var ActionToBeEdited = _repositoryFacade.AgendaActionRepository.Get().Where(a => a.Id == id);
+            var ActionToBeEdited = repository.AgendaActionRepository.Get().Where(a => a.Id == id);
             var ViewModel = new List<AgendaActionViewModel>();
             foreach (var item in ActionToBeEdited)
             {
@@ -414,7 +415,7 @@ namespace Nato.Cms.App.Web.Controllers
             var error = default(string);
             try
             {
-                _repositoryFacade.AgendaActionRepository.Delete(id);
+                repository.AgendaActionRepository.Delete(id);
                 success = true;
             }
             catch (Exception ex)
@@ -432,7 +433,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfGroups()
         {
-            var groups = _repositoryFacade.GroupRepository.Get();
+            var groups = repository.GroupRepository.Get();
             var groupViewModel = new List<GroupViewModel>();
             foreach (var item in groups)
             {
@@ -450,7 +451,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfDocumentTypes()
         {
-            var documentTypes = _repositoryFacade.DocumentTypeRepository.Get();
+            var documentTypes = repository.DocumentTypeRepository.Get();
             var documentTypeViewModel = new List<DocumentTypeViewModel>();
             foreach (var item in documentTypes)
             {
@@ -468,7 +469,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
         {
-            var publishedGroupDocuments = _repositoryFacade.DocumentRepository
+            var publishedGroupDocuments = repository.DocumentRepository
                 .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             var matchingReferences = publishedGroupDocuments
                 .Select(document => new AgendaReferenceViewModel()
@@ -487,7 +488,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of Document Id's for a given group.</returns>
         private IEnumerable<FileRevision> GetListOfDocumentIdsBasedOnGroup(int groupId)
         {
-            return _repositoryFacade.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
+            return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
         }
 
         /// <summary>
@@ -497,7 +498,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>It is the <see cref="DocumentType"/> that contains the name of the document which is why this is returned.</returns>
         private IEnumerable<int> GetListOfDocumentIdsBasedOnDocumentType(int typeId)
         {
-            var documentsWithMatchingType = _repositoryFacade.DocumentRepository
+            var documentsWithMatchingType = repository.DocumentRepository
                 .Get(document => document.DocTypeId == typeId);
             return documentsWithMatchingType.Select(document => document.Id);
         }
@@ -509,7 +510,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A list of published documents (where the file status is Accepted) based on the type given.</returns>
         private IEnumerable<Document> PublishedDocumentsBasedOnType(int typeId)
         {
-            return _repositoryFacade.DocumentRepository
+            return repository.DocumentRepository
                 .Get(
                 document => document.DocTypeId == typeId
                     && document.GetPublishedRevisions().Count() > uint.MinValue
@@ -524,7 +525,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            var elementAlreadyExists = _repositoryFacade.AgendaReferenceRepository.Get(r => r.DocumentId == newReference.RevisionId);
+            var elementAlreadyExists = repository.AgendaReferenceRepository.Get(r => r.DocumentId == newReference.RevisionId);
             if (elementAlreadyExists.Count() == uint.MinValue)
             {
                 var reference = new AgendaReferences
@@ -534,7 +535,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Order = newReference.Order,
                     DocumentTypeId = newReference.DocumentId
                 };
-                _repositoryFacade.AgendaReferenceRepository.Save(reference);
+                repository.AgendaReferenceRepository.Save(reference);
             }
             return Json(new { exists = elementAlreadyExists.Count() }, JsonRequestBehavior.AllowGet);
         }
@@ -562,7 +563,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of models from the database.</returns>
         private IEnumerable<AgendaReferences> ReferencesBasedOnAgendaId(int AgendaId)
         {
-            return _repositoryFacade.AgendaReferenceRepository
+            return repository.AgendaReferenceRepository
                 .Get(reference => reference.AgendaItemId == AgendaId);
         }
 
@@ -606,7 +607,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _repositoryFacade.AgendaReferenceRepository.Delete(ReferenceIdToDelete);
+                    repository.AgendaReferenceRepository.Delete(ReferenceIdToDelete);
                     deleteWasSuccessful = true;
                 }
                 catch (Exception) // Unable to access EF exceptions.
@@ -620,6 +621,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return Json(new { Success = deleteWasSuccessful, Exception = exceptionMessage }, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public ActionResult CreateReport(CreateReportViewModel viewModel)
+        {
+            var report = new Report();
+            report.MeetingId = viewModel.MeetingId;
+            repository.ReportRepository.Save(report);
+            return RedirectToAction("Index", "ReportController", report.Id);
         }
     }
 }
