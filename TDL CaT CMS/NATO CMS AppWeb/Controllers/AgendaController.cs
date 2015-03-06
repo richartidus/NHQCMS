@@ -667,13 +667,50 @@ namespace Nato.Cms.App.Web.Controllers
             var reportAgendaItems = new List<ReportAgendaItem>();
             foreach (var agendaItem in agendaItems)
             {
+                var agendaReferences = repository.AgendaReferenceRepository
+                    .Get(r => r.AgendaItemId == agendaItem.Id);
+
+                var agendaActions = repository.AgendaActionRepository
+                    .Get(a => a.Agenda_Item_Id == agendaItem.Id);
+
                 reportAgendaItems.Add(new ReportAgendaItem
                 {
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
+                    ReportReferences = PopulateReferences(agendaReferences).ToList(),
+                    ReportActions = PopulateActions(agendaActions).ToList()
                 });
             }
             return reportAgendaItems;
+        }
+
+        private IEnumerable<ReportReference> PopulateReferences(IEnumerable<AgendaReferences> agendaReferences)
+        {
+            var reportAgendaReferences = new List<ReportReference>();
+            foreach (var reference in agendaReferences)
+            {
+                reportAgendaReferences.Add(new ReportReference
+                {
+                    DocumentId = reference.DocumentId,
+                    DocumentTypeId = reference.DocumentTypeId,
+                    Order = reference.Order,
+                });
+            }
+            return reportAgendaReferences;
+        }
+
+        private IEnumerable<ReportAction> PopulateActions(IEnumerable<AgendaAction> agendaActions)
+        {
+            var reportAgendaActions = new List<ReportAction>();
+            foreach (var action in agendaActions)
+            {
+                reportAgendaActions.Add(new ReportAction
+                {
+                    Description = action.Description,
+                    Order = action.Order
+                });
+            }
+            return reportAgendaActions;
         }
     }
 }
