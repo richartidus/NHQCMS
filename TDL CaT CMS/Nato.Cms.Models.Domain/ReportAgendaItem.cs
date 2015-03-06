@@ -76,5 +76,7 @@ namespace Nato.Cms.Models.Domain
         /// An Agenda Item can have many Report Actions.
         /// </summary>
         public virtual ICollection<ReportAction> ReportActions { get; set; }
+
+
     }
 }

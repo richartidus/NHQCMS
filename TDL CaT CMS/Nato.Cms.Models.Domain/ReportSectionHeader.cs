@@ -87,5 +87,7 @@ namespace Nato.Cms.Models.Domain
         /// A Section Header can have many Agenda Items.
         /// </summary>
         public virtual ICollection<ReportAgendaItem> ReportAgendaItems { get; set; }
+
+
     }
 }

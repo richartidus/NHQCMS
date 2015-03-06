@@ -35,20 +35,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual ICollection<ReportSectionHeader> ReportSectionHeaders { get; set; }
 
-        public IEnumerable<ReportSectionHeader> PopulateSectionHeaders(IEnumerable<SectionHeader> agendaSectionHeaders)
-        {
-            var sectionHeaders = new List<ReportSectionHeader>();
-            foreach (var sectionHeader in agendaSectionHeaders)
-            {
-                sectionHeaders.Add(
-                    new ReportSectionHeader
-                    {
-                        Name = sectionHeader.Name,
-                        Position = sectionHeader.Position,
-                        ReportId = this.Id
-                    });
-            }
-            return sectionHeaders;
-        }
+
     }
 }
