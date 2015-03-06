@@ -48,11 +48,12 @@
     <script type="text/javascript">
         $(document).ready(function () {
             var titleInput = $("#@Html.IdFor(model => model.Title)");
+            var documentNumberTitleSpan = $("#DocumentNumberTitle");
 
             $(titleInput).bind("propertychange change click keyup input paste", function () {
                 var newTitle = $(titleInput).val();
-                $("#DocumentNumberTitle").text(newTitle);
+                $(documentNumberTitleSpan).text(newTitle);
             });
         });
-</script>
+    </script>
 }
