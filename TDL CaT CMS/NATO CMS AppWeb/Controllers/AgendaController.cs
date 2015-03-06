@@ -623,13 +623,13 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(new { Success = deleteWasSuccessful, Exception = exceptionMessage }, JsonRequestBehavior.AllowGet);
         }
 
-        [HttpPost]
-        public ActionResult CreateReport(CreateReportViewModel viewModel)
+        [HttpGet]
+        public ActionResult CreateReport(int id)
         {
             var report = new Report();
-            report.MeetingId = viewModel.MeetingId;
+            report.MeetingId = id;
             repository.ReportRepository.Save(report);
-            return RedirectToAction("Index", "ReportController", report.Id);
+            return RedirectToAction("Index", "Report", new { id = report.Id });
         }
     }
 }
