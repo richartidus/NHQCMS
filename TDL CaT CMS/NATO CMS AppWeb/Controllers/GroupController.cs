@@ -621,7 +621,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireUserInGroup("id")]
-        [GroupSideBar("id")]
         public ActionResult Remove(RemoveGroupViewModel model)
         {
             var result = default(ActionResult);
