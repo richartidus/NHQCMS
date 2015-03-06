@@ -42,6 +42,6 @@ namespace Nato.Cms.App.Web.Models
 
         public string RevisionName { get; set; }
 
-
+        public bool IsDeleted { get; set; }
     }
 }

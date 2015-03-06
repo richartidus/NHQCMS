@@ -341,7 +341,8 @@ namespace Nato.Cms.App.Web.Controllers
                         Group = reference.Document.Meeting.Group.Name,
                         Type = reference.DocumentType.Name,
                         RevisionName = reference.Document.Name,
-                        Id = reference.Id
+                        Id = reference.Id,
+                        IsDeleted = reference.IsDeleted
                     });
             }
             returnable = returnable.OrderBy(r => r.Order)
@@ -553,7 +554,7 @@ namespace Nato.Cms.App.Web.Controllers
             var reference = repository.ReportReferencesRepository
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
-            reference.IsDeleted = true;
+            reference.IsDeleted = setting;
             return reference;
         }
     }

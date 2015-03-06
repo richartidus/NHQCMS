@@ -48,7 +48,7 @@
         <td>{{group}}</td>
         <td>{{type}}</td>
         <td>{{documentname}}</td>
-        <td><button class="deleteReference btn btn-xs btn-danger" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">Delete</button></td>
+        <td><button class="{{strike-button-class}} btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">{{strike-button-name}}</button></td>
     </tr>
 </script>
 <!--End Template for the References-->
@@ -58,7 +58,7 @@
         <td id="order{{orderid}}">{{order}}</td>
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
-        <td><button class="strikeThroughAction btn btn-xs btn-danger" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">Strike Through</button></td>
+        <td><button class="strikeThroughAction btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">{{strike-button-name}}</button></td>
     </tr>
 </script>
 <!--End Template for the Actions-->
@@ -629,6 +629,7 @@
                     Name: $("#newAgendaItem").val()
                 };
                 SaveAgendaItem(data);
+
             } else {
                 console.warn("The Agenda Item form was invalid. Nothing was sent to the server");
             };
@@ -702,6 +703,7 @@
             $("#updateAgendaItem").data("report-agenda-item-id", id);
             UpdateEditAgendaItemData();
             GetAgendaReferences();
+            GetReportActions();
         });
 
         // [Populate the Section Header drop down]
@@ -784,15 +786,14 @@
                             $("#dropDownAgenda").append(option);
                         });
                         $("#dropDownAgenda").show();
-
-                        // Anything that belongs to an Agenda should now become visible within the DOM.
-                        DisplayReferences();
-                        GetReportActions();
                         $("#reportActions").show();
+                        $("#ReferenceView").show();
+                        // Anything that belongs to an Agenda should now become visible within the DOM.
                         if (currentlySelectedId != null) {
                             $("#dropDownAgenda").val(currentlySelectedId);
-
                         }
+                        DisplayReferences();
+                        GetReportActions();
                     } else {
                         console.warn("No Agenda Items Found!");
                         var message = "No Agenda Items Found!";
@@ -800,6 +801,8 @@
                         $("#dropDownAgenda").hide();
                         $("#ReferenceView").hide();
                         $("#reportActions").hide();
+                        DisplayReferences();
+                        GetReportActions();
                     }
                 },
                 fail: function (response) {
@@ -1114,15 +1117,34 @@
             EmptyDisplayReferences();
             $.each(data, function (index, value) {
                 var templateCopy = $("#reportAddedReferenceTemplate").clone().html();
-                var html = templateCopy
+                if (value.IsDeleted) {
+                    var html = templateCopy
                     .replace('{{unique-id}}', value.RevisionId)
                     .replace('{{order}}', value.Order)
-                    .replace('{{group}}', value.Group)
-                    .replace('{{type}}', value.Type)
-                    .replace('{{documentname}}', value.RevisionName)
+                    .replace('{{group}}', "<strike>" + value.Group + "</strike>")
+                    .replace('{{type}}', "<strike>" + value.Type + "</strike>")
+                    .replace('{{documentname}}', "<strike>" + value.RevisionName + "</strike>")
                     .replace('{{delete}}', value.Id)
                     .replace('{{decrease-id}}', value.Id)
-                    .replace('{{increase-id}}', value.Id);
+                    .replace('{{increase-id}}', value.Id)
+                    .replace('{{strike-button-colour}}', "btn-success")
+                    .replace('{{strike-button-name}}', "Remove Strike")
+                    .replace('{{strike-button-class}}', "removeStrike");
+                } else {
+                    var html = templateCopy
+                        .replace('{{unique-id}}', value.RevisionId)
+                        .replace('{{order}}', value.Order)
+                        .replace('{{group}}', value.Group)
+                        .replace('{{type}}', value.Type)
+                        .replace('{{documentname}}', value.RevisionName)
+                        .replace('{{delete}}', value.Id)
+                        .replace('{{decrease-id}}', value.Id)
+                        .replace('{{increase-id}}', value.Id)
+                        .replace('{{strike-button-colour}}', "btn-danger")
+                        .replace('{{strike-button-name}}', "Strike Through")
+                        .replace('{{strike-button-class}}', "deleteReference");
+                }
+
                 $("#addedReference").append(html);
 
             });
@@ -1230,7 +1252,7 @@
             var description = $("#description" + id).text();
             console.log(description);
             $("#order" + id).empty();
-            $("#order" + id).append("<input class='editActionOrder' id='editOrder" + id +"'></input>");
+            $("#order" + id).append("<input class='editActionOrder' id='editOrder" + id + "'></input>");
             $("#description" + id).empty();
             $("#description" + id).append("<input class='editActionDescription' id='editDescription" + id + "'></input>");
 
@@ -1260,7 +1282,7 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                error: function(){
+                error: function () {
                     console.warn("Saving Report Action Ajax entered error function!");
                 }
             });
@@ -1320,6 +1342,41 @@
                 }
             });
         });
+
+        $("#ReferenceView").on("click", ".deleteReference", function () {
+            var data = {
+                Id: $(this).data("reference-id"),
+                Setting: true
+            };
+            StrikeReference(data);
+        });
+
+        $("#ReferenceView").on("click", ".removeStrike", function () {
+            var data = {
+                Id: $(this).data("reference-id"),
+                Setting: false
+            };
+            StrikeReference(data);
+        });
+
+        function StrikeReference(data) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("StrikeReference", "Report")',
+                data: data,
+                success: function (response) {
+                    if (response.Success) {
+                        console.log("Removal of Strike Reference Successful");
+                        GetAgendaReferences();
+                    } else {
+                        ProcessExceptionMessage(response);
+                    }
+                },
+                fail: function () {
+                    console.warn("Removal of Strike Reference entered Fail function!");
+                }
+            })
+        }
 
     }());
 </script>
