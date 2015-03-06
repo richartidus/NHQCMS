@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
-            var mockNationContext = new Mock<IParticipatingEntityRepository>();
+            var mockNationContext = new Mock<IDocumentOwnerRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Tests
             mockNationContext.Setup(repository => repository.Get(It.IsAny<int>()))
                 .Returns((int id) => { return new Nation("test", id); });
 
-            mockFacade.ParticipatingEntityRepository = mockNationContext.Object;
+            mockFacade.DocumentOwnerRepository = mockNationContext.Object;
             mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;
 
             var controller = new ReleasabilityController(mockFacade);
@@ -155,7 +155,7 @@ namespace Nato.Cms.App.Web.Tests
             };
 
             var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
-            var mockNationContext = new Mock<IParticipatingEntityRepository>();
+            var mockNationContext = new Mock<IDocumentOwnerRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
@@ -166,7 +166,7 @@ namespace Nato.Cms.App.Web.Tests
 
             mockNationContext.Setup(repository => repository.Get<Nation>(It.IsAny<int>()))
                 .Returns((int id) => new Nation("test", id));
-            mockFacade.ParticipatingEntityRepository = mockNationContext.Object;
+            mockFacade.DocumentOwnerRepository = mockNationContext.Object;
             mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;
             var controller = new ReleasabilityController(mockFacade);
             foreach (var model in testViewModels)
@@ -210,7 +210,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockReleasabilityContext = new Mock<IReleasabilityRepository>();
             var mockCommunityContext = new Mock<ICommunityRepository>();
-            var mockNationContext = new Mock<IParticipatingEntityRepository>();
+            var mockNationContext = new Mock<IDocumentOwnerRepository>();
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
             var passedObject = new Releasability("TemporaryName"); //Will hold the object passed to repository.Save()
 
@@ -226,7 +226,7 @@ namespace Nato.Cms.App.Web.Tests
                 .Returns((int id) => new Community("test", id));
             mockNationContext.Setup(repository => repository.Get<Nation>(It.IsAny<int>()))
                 .Returns((int id) => new Nation("test", id));
-            mockFacade.ParticipatingEntityRepository = mockNationContext.Object;
+            mockFacade.DocumentOwnerRepository = mockNationContext.Object;
             mockFacade.ReleasabilityRepository = mockReleasabilityContext.Object;
             mockFacade.CommunityRepository = mockCommunityContext.Object;
             var controller = new ReleasabilityController(mockFacade);

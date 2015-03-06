@@ -39,6 +39,7 @@
   <ItemGroup>
     <Reference Include="Moq">
       <HintPath>..\packages\Moq.4.2.1408.0717\lib\net40\Moq.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System" />
   </ItemGroup>
@@ -70,6 +71,10 @@
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
       <Project>{5E46CC01-6596-4143-ADAF-810F5BB94C88}</Project>
       <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Data.Tests\Nato.Cms.Data.Tests.csproj">
+      <Project>{29de14d7-c848-459f-9e70-81066e2e9813}</Project>
+      <Name>Nato.Cms.Data.Tests</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
       <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>

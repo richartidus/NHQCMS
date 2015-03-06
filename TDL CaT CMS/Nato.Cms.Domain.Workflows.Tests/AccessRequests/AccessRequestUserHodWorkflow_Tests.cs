@@ -154,48 +154,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that the associated body is set to the support staff group when NHQC3S has been selected.
-        /// </summary>
-        [TestMethod]
-        public void AssociatedBodyOnNhqc3sOrganisation_Test()
-        {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
-            accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
-            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
-            var passedUser = default(User);
-            workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
-            {
-                passedUser = user;
-            });
-
-            workflowWithMocks.Workflow.CreateRequest(accessRequest);
-
-            Assert.AreEqual(AccessRequestTestShared.GetSampleSupportStaff(), passedUser.AssociatedBody);
-        }
-
-        /// <summary>
-        /// Ensures that the associated body is set to the selected NATO organisation when a non NHQC3S organisation has been selected.
-        /// </summary>
-        [TestMethod]
-        public void AssociatedBodyOnNonNhqc3sOrganisation_Test()
-        {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoOrganisation().Id;
-            accessRequest.AssociatedBodyId = null;
-            var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
-            var passedUser = default(User);
-            workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>())).Callback<User>(user =>
-            {
-                passedUser = user;
-            });
-
-            workflowWithMocks.Workflow.CreateRequest(accessRequest);
-
-            Assert.AreEqual(AccessRequestTestShared.GetSampleNatoOrganisation(), passedUser.AssociatedBody);
-        }
-
-        /// <summary>
         /// Ensure sub status is retrieved from the request when the status is set to NATO.
         /// </summary>
         [TestMethod]
@@ -726,7 +684,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             /// <summary>
             /// The ParticipatingEntity repository used in the work flow.
             /// </summary>
-            public Mock<IParticipatingEntityRepository> MockParticipatingEntityRepo { get; set; }
+            public Mock<IDocumentOwnerRepository> MockParticipatingEntityRepo { get; set; }
 
             /// <summary>
             /// The user repository used in the work flow.

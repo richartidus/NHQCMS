@@ -55,7 +55,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new VotingPeriodMap());
             modelBuilder.Configurations.Add(new DocumentVotingLinkMap());
             modelBuilder.Configurations.Add(new VotingHistoyMap());
-            modelBuilder.Configurations.Add(new ParticipatingEntityMap());
+            modelBuilder.Configurations.Add(new DocumentOwnerMap());
             modelBuilder.Configurations.Add(new AccountRejectionMap());
             modelBuilder.Configurations.Add(new LogEntryMap());
             modelBuilder.Configurations.Add(new AgendaItemMap());
@@ -65,8 +65,6 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new FileRevisionMap());
             modelBuilder.Configurations.Add(new ActionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
-
-            // NTDLIP specific mappings
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
@@ -75,6 +73,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
             modelBuilder.Configurations.Add(new PlatformRoleMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
+            modelBuilder.Configurations.Add(new NatoAgencyModelMap());
         }
 
         /// <summary>

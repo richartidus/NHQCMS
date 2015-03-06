@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
     /// <summary>
     /// Additional functionality an repository for participating entities 
     /// </summary>
-    public interface IParticipatingEntityRepository:IBasicRepository<ParticipatingEntity,int>
+    public interface IDocumentOwnerRepository:IBasicRepository<DocumentOwner,int>
     {
         
         /// <summary>
@@ -14,7 +14,7 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
         /// </summary>
         /// <typeparam name="TParticipatingEntitycipatingEntity">Fileter for Partcipating entity</typeparam>
         /// <returns></returns>
-        IEnumerable<TParticipatingEntitycipatingEntity> Get<TParticipatingEntitycipatingEntity>(bool includeArchive = false) where TParticipatingEntitycipatingEntity : ParticipatingEntity;
+        IEnumerable<TParticipatingEntitycipatingEntity> Get<TParticipatingEntitycipatingEntity>(bool includeArchive = false) where TParticipatingEntitycipatingEntity : DocumentOwner;
 
         /// <summary>
         /// Returns participating entity with matching id as the specified type.
@@ -22,7 +22,7 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
         /// </summary>
         /// <typeparam name="TParticipatingEntitycipatingEntity">Filter for Partcipating entity</typeparam>
         /// <returns></returns>
-       TParticipatingEntitycipatingEntity Get<TParticipatingEntitycipatingEntity>(int id) where TParticipatingEntitycipatingEntity : ParticipatingEntity;
+       TParticipatingEntitycipatingEntity Get<TParticipatingEntitycipatingEntity>(int id) where TParticipatingEntitycipatingEntity : DocumentOwner;
 
     }
 }

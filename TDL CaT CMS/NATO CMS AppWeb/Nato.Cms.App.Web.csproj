@@ -152,6 +152,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
+    <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
@@ -187,6 +188,8 @@
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
@@ -225,7 +228,9 @@
     <Compile Include="Models\AccessRequestViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
+    <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="NTDLIP\Models\MainViewModel.cs" />
+    <Compile Include="NTDLIP\Models\PlatformDetailsViewModel.cs" />
     <Compile Include="NTDLIP\Models\PlatformDisplayTableViewModel.cs" />
     <Compile Include="NTDLIP\Models\SearchBarViewModel.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
@@ -424,6 +429,7 @@
     <Content Include="NTDLIP\Views\Web.config" />
     <Content Include="NTDLIP\Views\_ViewStart.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_PlatformDetailsView.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -643,6 +649,10 @@
     <Content Include="Views\Agenda\_Reference.cshtml" />
     <Content Include="Views\Agenda\_ActionItems.cshtml" />
     <Content Include="Views\Group\Remove.cshtml" />
+    <Content Include="Views\NatoAgency\Index.cshtml" />
+    <Content Include="Views\NatoAgency\Update.cshtml" />
+    <Content Include="Views\NatoAgency\New.cshtml" />
+    <Content Include="Views\NatoAgency\Archive.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

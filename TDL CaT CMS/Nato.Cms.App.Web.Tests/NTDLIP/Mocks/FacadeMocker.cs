@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
             var mockCategory = new Mock<ICategoryRepository>();
             var mockPriority = new Mock<IDataLinkImplementationPriorityRepository>();
             var mockDataLink = new Mock<IDataLinkRepository>();
-            var mockParticipatingEntity = new Mock<IParticipatingEntityRepository>();
+            var mockParticipatingEntity = new Mock<IDocumentOwnerRepository>();
             var mockPlatformRole = new Mock<IPlatformRoleRepository>();
           
 
