@@ -19,6 +19,11 @@ namespace Nato.Cms.App.Web.Models
         public int Order { get; set; }
 
         /// <summary>
+        /// Whether the item is striked through or not.
+        /// </summary>
+        public bool IsDeleted { get; set; }
+
+        /// <summary>
         /// The Id (FK) that the Action belongs to.
         /// </summary>
         public int ReportAgendaItemId { get; set; }

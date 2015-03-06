@@ -428,7 +428,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Id = action.Id,
                     Description = action.Description,
-                    Order = action.Order
+                    Order = action.Order,
+                    IsDeleted = action.IsDeleted
                 });
             }
             return returnable;

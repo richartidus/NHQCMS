@@ -58,7 +58,7 @@
         <td id="order{{orderid}}">{{order}}</td>
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
-        <td><button class="strikeThroughAction btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">{{strike-button-name}}</button></td>
+        <td><button class="{{action-strike-button-class}} btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">{{action-strike-button-name}}</button></td>
     </tr>
 </script>
 <!--End Template for the Actions-->
@@ -1266,14 +1266,31 @@
                         $("#actionsTable").show();
                         $("#addedAction").empty();
                         $.each(response, function (index, value) {
-                            var templateCopy = $("#reportActionsTemplate").clone().html();
-                            var action = templateCopy
-                            .replace("{{order}}", value.Order)
-                            .replace("{{description}}", value.Description)
-                            .replace("{{edit}}", value.Id)
-                            .replace("{{strikethrough}}", value.Id)
-                            .replace("{{orderid}}", value.Id)
-                            .replace("{{descriptionid}}", value.Id);
+                            if (value.IsDeleted) {
+                                var templateCopy = $("#reportActionsTemplate").clone().html();
+                                var action = templateCopy
+                                .replace("{{order}}", value.Order)
+                                .replace("{{description}}", "<strike>" + value.Description + "</strike>")
+                                .replace("{{edit}}", value.Id)
+                                .replace("{{strikethrough}}", value.Id)
+                                .replace("{{orderid}}", value.Id)
+                                .replace("{{descriptionid}}", value.Id)
+                                .replace("{{action-strike-button-class}}", "actionUnDelete")
+                                .replace("{{strike-button-colour}}", "btn-danger")
+                                .replace("{{action-strike-button-name}}", "Remove Strike");
+                            } else {
+                                var templateCopy = $("#reportActionsTemplate").clone().html();
+                                var action = templateCopy
+                                .replace("{{order}}", value.Order)
+                                .replace("{{description}}", value.Description)
+                                .replace("{{edit}}", value.Id)
+                                .replace("{{strikethrough}}", value.Id)
+                                .replace("{{orderid}}", value.Id)
+                                .replace("{{descriptionid}}", value.Id)
+                                .replace("{{action-strike-button-class}}", "strikeThroughAction")
+                                .replace("{{strike-button-colour}}", "btn-default")
+                                .replace("{{action-strike-button-name}}", "Strike Through");
+                            }
                             $("#addedAction").append(action);
                         })
                     } else {
@@ -1437,6 +1454,41 @@
             }
         })
     }
+
+        $("#actionsTable").on("click", ".strikeThroughAction", function () {
+            var data = {
+                Id: $(this).data("action-id"),
+                Setting: true
+            };
+            StrikeReference(data);
+        });
+
+        $("#actionsTable").on("click", ".actionUnDelete", function () {
+            var data = {
+                Id: $(this).data("action-id"),
+                Setting: false
+            };
+            StrikeReference(data);
+        });
+
+        function StrikeReference(data) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("StrikeAction", "Report")',
+                data: data,
+                success: function (response) {
+                    if (response.Success) {
+                        console.log("Removal of Strike Action Successful");
+                        GetReportActions();
+                    } else {
+                        ProcessExceptionMessage(response);
+                    }
+                },
+                fail: function () {
+                    console.warn("Removal of Strike Reference entered Fail function!");
+                }
+            })
+        }
 
     }());
 </script>
