@@ -203,6 +203,17 @@ namespace Nato.Cms.App.Web.Controllers
             return View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(id));
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("GroupId")]
+        [GroupSideBar("GroupId")]
+        public ActionResult NewWorkingPaper(NewWorkingPaperViewModel model)
+        {
+            var result = default(ActionResult);
+
+            throw new NotImplementedException("Data.");
+        }
+
         /// <summary>
         /// Populates the NewWorkingPaperViewModel with data needed by the view.
         /// </summary>
