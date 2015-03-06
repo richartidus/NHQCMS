@@ -53,15 +53,30 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script type="text/javascript">
-        $(document).ready(function () {
-            var titleInput = $("#@Html.IdFor(model => model.Title)");
-            var documentNumberTitleSpan = $("#DocumentNumberTitle");
+        var titleInput;
+        var documentNumberTitleSpan;
 
+        function assignInputsToGlobals() {
+            titleInput = $("#@Html.IdFor(model => model.Title)");
+            documentNumberTitleSpan = $("#DocumentNumberTitle");
+        }
+
+        function assignEventHandlers() {
             $(titleInput).bind("propertychange change click keyup input paste", function () {
-                var newTitle = $(titleInput).val();
-                $(documentNumberTitleSpan).text(newTitle);
+                UpdateDocumentNumber();
             });
+        }
 
+        function UpdateDocumentNumber() {
+            var newDocumentNumber = $(titleInput).val();
+            $(documentNumberTitleSpan).text(newDocumentNumber);
+        }
+
+        $(document).ready(function () {
+            assignInputsToGlobals();
+            assignEventHandlers();
+
+            UpdateDocumentNumber();
             $(titleInput).focus();
         });
     </script>

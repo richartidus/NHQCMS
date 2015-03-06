@@ -209,9 +209,9 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("GroupId")]
         public ActionResult NewWorkingPaper(NewWorkingPaperViewModel model)
         {
-            var result = default(ActionResult);
+            //var result = default(ActionResult);
 
-            throw new NotImplementedException("Data.");
+            return View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(model));
         }
 
         /// <summary>
@@ -221,14 +221,29 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model with data populated.</returns>
         private NewWorkingPaperViewModel PopulateNewWorkingPaperViewModel(int groupId)
         {
-            var group = _repositoryFacade.GroupRepository.Get(groupId);
+            var model = new NewWorkingPaperViewModel
+            {
+                GroupId = groupId
+            };
+
+            return PopulateNewWorkingPaperViewModel(model);
+        }
+        
+        /// <summary>
+        /// Populates the NewWorkingPaperViewModel with data needed by the view.
+        /// </summary>
+        /// <param name="model">Existing view model to populate.</param>
+        /// <returns>View model with data populated.</returns>
+        private NewWorkingPaperViewModel PopulateNewWorkingPaperViewModel(NewWorkingPaperViewModel model)
+        {
+            var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
 
             var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser;
 
             var currentMeeting = _repositoryFacade.MeetingRepository.GetCurrentMeetingForGroup(group);
 
-            var model = new NewWorkingPaperViewModel
+            var populatedModel = new NewWorkingPaperViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
@@ -237,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentNumberPrefix = GetWorkingPaperDocumentNumberPrefix(currentMeeting, currentUser.GetParticipatingEntity())
             };
 
-            return model;
+            return populatedModel;
         }
 
         /// <summary>
@@ -293,12 +308,13 @@ namespace Nato.Cms.App.Web.Controllers
             var workingPaperDocumentType =
                 _repositoryFacade.DocTypeRepository.Get(docType => docType.Name == "WorkingPaper").First();
 
-            var wpCount = GetJoinedDocumentFileRevision()
-                .Count(joinedItem => joinedItem.FileRevision.Meeting.Id == meeting.Id
-                    && joinedItem.Document.Source.Id == owner.Id
-                    && joinedItem.Document.DocType.Id == workingPaperDocumentType.Id);
+            var currentWpCount = _repositoryFacade.DocumentRepository.Get(document =>
+                    document.DocType.Id == workingPaperDocumentType.Id
+                    && document.Source.Id == owner.Id
+                    && document.Revisions.Count(revision => revision.Meeting.Id == meeting.Id && revision.RevisionNumber==0)>0)
+                .Count();
 
-            return wpCount + 1;
+            return currentWpCount + 1;
         }
 
         /// <summary>
