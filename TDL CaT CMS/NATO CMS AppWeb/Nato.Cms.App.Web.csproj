@@ -191,6 +191,7 @@
     <Compile Include="Models\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewWorkingPaperViewModel.cs" />
     <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />
+    <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
@@ -648,6 +649,7 @@
     <Content Include="Views\SupportStaff\Update.cshtml" />
     <Content Include="Views\Agenda\_Reference.cshtml" />
     <Content Include="Views\Agenda\_ActionItems.cshtml" />
+    <Content Include="Views\Group\Remove.cshtml" />
     <Content Include="Views\NatoAgency\Index.cshtml" />
     <Content Include="Views\NatoAgency\Update.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
