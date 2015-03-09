@@ -23,12 +23,31 @@
                 <h4 class="modal-title">Strike Through Action Item</h4>
             </div>
             <div class="modal-body">
-                <p><mark>Warning!</mark> Marking an Agenda Item as deleted will also mark child elements References and Actions as deleted!</p>
+                <p><mark>Warning!</mark> Marking an Agenda Item as deleted will also mark all child elements as deleted!</p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 <button type="button" class="btn btn-danger" data-dismiss="modal" id="strikeThroughAgendaItem">Strike Through</button>
                 
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div class="modal fade" id="deleteSectionHeaderModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Strike Through Section Header</h4>
+            </div>
+            <div class="modal-body">
+                <p><mark>Warning!</mark> Marking a Section Header as deleted will also mark all child elements as deleted!</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal" id="strikeThroughSectionHeader">Strike Through</button>
+
             </div>
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
@@ -103,9 +122,12 @@
             <!--{Populated by the reportSectionHeaderTemplate}-->
         </div>
         <div id="reportSectionHeaderDropDown" class="pull-left" hidden>
-            <select id="dropDownHeader" class="form-control ">
-                <!--{Populated by the reportSectionHeaderDropDownTemplate}-->
-            </select>
+            <form class="form-inline">
+                <select id="dropDownHeader" class="form-control ">
+                    <!--{Populated by the reportSectionHeaderDropDownTemplate}-->
+                </select>
+                <button id="sectionHeaderUnDeleteButton" class="btn btn-danger btn-xs">Un-Delete</button>
+            </form>
         </div>
         <div id="reportSectionHeaderButtons" class="pull-right">
             <button id="reportSectionHeaderEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
@@ -174,7 +196,7 @@
 
             </form>
             <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-            <button class="btn btn-danger" id="deleteSectionHeader"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+            <button class="btn btn-danger" id="deleteSectionHeader" data-toggle="modal" data-target="#deleteSectionHeaderModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
             <br>
             <br>
         </li>
@@ -389,6 +411,7 @@
         $("#ReferenceView").hide();
         $("#reportActions").hide();
         $("#agendaItemUnDeleteButton").hide();
+        $("#sectionHeaderUnDeleteButton").hide();
 
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
@@ -780,6 +803,7 @@
             UpdateAgendaItemDropDown();
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").hide();
+            CheckSectionHeaderForCurrentlySelectedDeleted();
         });
 
         // [Agenda Item Drop Down Change]
@@ -819,13 +843,19 @@
                                 $("#updateSectionHeader").data("report-section-header-id", id);
                                 firstRun = true;
                             }
-                            var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position);
+                            if (value.IsDeleted) {
+                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-section-header-order', value.Position).data('report-section-header-status', value.IsDeleted);;
+                            } else {
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position);;
+                            };
+                           
                             $("#dropDownHeader").append(option);
                         });
                         if (currentlySelectedId != null) {
                             $("#dropDownHeader").val(currentlySelectedId);
                         }
                         UpdateAgendaItemDropDown();
+                        CheckSectionHeaderForCurrentlySelectedDeleted();
                     } else {
                         console.warn("No Section Headers Found!");
                         var message = "No Section Headers Found!";
@@ -909,6 +939,15 @@
             }
             else {
                 $("#agendaItemUnDeleteButton").hide();
+            }
+        };
+
+        function CheckSectionHeaderForCurrentlySelectedDeleted() {
+            if ($("#dropDownHeader :selected").data("report-section-header-status")) {
+                $("#sectionHeaderUnDeleteButton").show();
+            }
+            else {
+                $("#sectionHeaderUnDeleteButton").hide();
             }
         };
 
@@ -1534,10 +1573,10 @@
 
         $("#deleteAgendaItemModal").on("click", "#strikeThroughAgendaItem", function () {
             var data = {
-                Id: $("#dropDownAgenda :selected").val(),
+                Id: $("#dropDownHeader :selected").val(),
                 Setting: true
             };
-            StrikeAgendaItem(data);
+            StrikeSectionHeader(data);
         });
 
         function StrikeAgendaItem(data) {
@@ -1561,14 +1600,55 @@
             })
         }
 
+        $("#reportSectionHeaders").on("click", "#sectionHeaderUnDeleteButton", function (event) {
+            event.preventDefault();
+            console.log("Undelete the Section Header");
+            var data = {
+                Id: $("#dropDownHeader :selected").val(),
+                Setting: false
+            };
+            StrikeSectionHeader(data);
+        });
+
         $("#reportAgendaItem").on("click", "#agendaItemUnDeleteButton", function (event) {
             event.preventDefault();
-            console.log("Undeleting the Agenda Item");
+            console.log("Undelete the Agenda Item");
             var data = {
                 Id: $("#dropDownAgenda :selected").val(),
                 Setting: false
             };
             StrikeAgendaItem(data);
+        });
+
+        function StrikeSectionHeader(data) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("StrikeSectionHeader", "Report")',
+                data: data,
+                success: function (response) {
+                    if (response.Success) {
+                        console.log("Section Header was successfully striked through");
+                        UpdateSectionHeaderDropDown(data.Id);
+                        UpdateAgendaItemDropDown();
+                        GetReportActions();
+                        GetAgendaReferences();
+                    } else {
+                        ProcessExceptionMessage(response);
+                    }
+                },
+                fail: function () {
+                    console.warn("Section Header failed to strike through!");
+                }
+            })
+        }
+
+        $("#deleteSectionHeaderModal").on("click", "#strikeThroughSectionHeader", function (event) {
+            console.log("Undelete the Section Header");
+            var data = {
+                Id: $("#dropDownHeader :selected").val(),
+                Setting: true
+            };
+            StrikeSectionHeader(data);
         });
 
     }());

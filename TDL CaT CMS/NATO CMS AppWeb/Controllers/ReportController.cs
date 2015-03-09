@@ -194,6 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
                             Id = sectionheader.Id,
                             Name = sectionheader.Name,
                             Position = sectionheader.Position,
+                            IsDeleted = sectionheader.IsDeleted
                         }
                     );
                 }
@@ -619,6 +620,11 @@ namespace Nato.Cms.App.Web.Controllers
             
             agendaItem.IsDeleted = setting;
 
+            return MarkReferencesAndActionsAsDeleted(agendaItem);
+        }
+
+        private static ReportAgendaItem MarkReferencesAndActionsAsDeleted(ReportAgendaItem agendaItem)
+        {
             foreach (var reference in agendaItem.ReportReferences)
             {
                 reference.IsDeleted = true;
@@ -629,6 +635,43 @@ namespace Nato.Cms.App.Web.Controllers
                 action.IsDeleted = true;
             }
             return agendaItem;
+        }
+
+        [HttpPost]
+        public JsonResult StrikeSectionHeader(StrikeThroughViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var sectionHeader = MarkSectionHeaderAsStrikedThrough(viewModel.Id, viewModel.Setting);
+                repository.ReportSectionHeaderRepository.Save(sectionHeader);
+                returnable.Success = true;
+            }
+            catch (EntityNotFoundException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        private ReportSectionHeader MarkSectionHeaderAsStrikedThrough(int id, bool setting)
+        {
+            var sectionHeader = repository.ReportSectionHeaderRepository
+                .Get(sh => sh.Id == id)
+                .FirstOrDefault();
+
+            sectionHeader.IsDeleted = setting;
+
+            foreach (var agendaItem in sectionHeader.ReportAgendaItems)
+            {
+                agendaItem.IsDeleted = true;
+                MarkReferencesAndActionsAsDeleted(agendaItem);
+            }
+            return sectionHeader;
         }
     }
 }
