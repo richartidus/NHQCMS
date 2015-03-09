@@ -23,7 +23,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// When the proposed change would need to be implemented by 
         /// </summary>
-        public DateTime NatoEffectiveDate { get; set; }
+        public DateTime? NatoEffectiveDate { get; set; }
 
         /// <summary>
         /// Configuration item the proposal is for
