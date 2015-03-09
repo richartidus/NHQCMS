@@ -53,8 +53,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             User user = _repositoryFacade.UserRepository.Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
                                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            var fullDocList = _repositoryFacade.RevisionRepository.Get().Where(f => f.Meeting.GroupId.Equals(groupId))
-                .Where(f => f.Status.Equals(RevisionStatus.Accepted) || f.Document.OriginatorId.Equals(user.Nationality.Id)).OrderBy(f => f.DocumentId);
+            var fullDocList = _repositoryFacade.RevisionRepository.Get(r=>r.Meeting.Group.Id == groupId &&
+                (r.Status == RevisionStatus.Accepted || r.Document.OriginatorId ==user.Nationality.Id))
+                .OrderBy(f => f.DocumentId);
 
            List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
 
