@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class AdditionaChangeProposalProperties : IMigrationMetadata
+    public sealed partial class AdditionaChangeProposalPropertiesAndEntityTidyUp : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AdditionaChangeProposalProperties));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AdditionaChangeProposalPropertiesAndEntityTidyUp));
         
         string IMigrationMetadata.Id
         {
-            get { return "201503091714287_AdditionaChangeProposalProperties"; }
+            get { return "201503091729456_AdditionaChangeProposalPropertiesAndEntityTidyUp"; }
         }
         
         string IMigrationMetadata.Source
