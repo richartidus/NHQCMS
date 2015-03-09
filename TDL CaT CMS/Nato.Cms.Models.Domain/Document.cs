@@ -15,8 +15,8 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Type of the document
         /// </summary>
-        [ForeignKey("DocType")]
-        public int DocTypeId { get; private set; }
+        [ForeignKey("DocumentType")]
+        public int DocumentTypeId { get; private set; }
 
 
         [ForeignKey("Source")]
@@ -37,11 +37,11 @@ namespace Nato.Cms.Models.Domain
         public Document(int docTypeId, int nationId, int id = default(int))
             : base(id)
         {
-            DocTypeId = docTypeId;
+            DocumentTypeId = docTypeId;
             OriginatorId = nationId;
         }
 
-        public virtual DocumentType DocType { get; set; }
+        public virtual DocumentType DocumentType { get; set; }
 
         public virtual DocumentOwner Source { get; set; }
 

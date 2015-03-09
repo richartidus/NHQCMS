@@ -19,7 +19,7 @@ namespace Nato.Cms.Models.Domain.Tests
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId","MlDocs","Pages" };
             FileType type = new FileType("doc", ".docx", "");
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1){FileType = type};
-            Document document = new Document(1,1,1){DocType = docType};
+            Document document = new Document(1,1,1){DocumentType = docType};
 
             var file = new File("test", type, new User());
             var releasability = new Releasability("");
@@ -58,7 +58,7 @@ namespace Nato.Cms.Models.Domain.Tests
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" };
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1) { FileType = new FileType("WordDoc", ".docx", ".dotx") };
             var user = new User();
-            Document document = new Document(1, 1, 1) { DocType = docType };
+            Document document = new Document(1, 1, 1) { DocumentType = docType };
             FileType type = new FileType("doc",".docx","");
             
              var file = new File("test", type, new User());

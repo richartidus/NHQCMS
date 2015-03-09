@@ -32,7 +32,7 @@ namespace Nato.Cms.Data.Repositories
         {
             var publishedGroupDocuments = this.Get(
                 document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
-                && document.DocTypeId == typeId
+                && document.DocumentTypeId == typeId
                 && document.Revisions.Count() > 0
                 );
             publishedGroupDocuments = publishedGroupDocuments

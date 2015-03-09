@@ -147,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
             docView.Title = docFile.Title;
             docView.UserRole = (int)_repositoryFacade.AccountRepository.Get().First(a => a.User.Equals(user)).Role;
 
-            if (docFile.Document.DocType.Abbreviation.Equals("CP"))
+            if (docFile.Document.DocumentType.Abbreviation.Equals("CP"))
             {
                 ChangeProposal cp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(docFile.DocumentId);
                 docView.ConfigurationItem = cp.ConfigItem.Name;
@@ -166,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 docView.CommentSheets = (from fr in _repositoryFacade.RevisionRepository.Get()
                     join cs in _repositoryFacade.DocumentRepository.Get<CommentSheet>() on fr.DocumentId equals cs.Id
-                    where cs.ChangePropId.Equals(cp.Id)
+                    where cs.ChangeProposalId.Equals(cp.Id)
                     select ConvertToCommentSheetViewModel(fr)).ToList();
 
                 List<MultiLinkDocument> multiLinks = (from fr in _repositoryFacade.RevisionRepository.Get()
@@ -245,7 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
             FileType pdf = _repositoryFacade.FileTypeRepository.Get().First(ft => ft.TypeName.Equals("PDF"));
-            FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Document.DocType.FileTypeId);
+            FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Document.DocumentType.FileTypeId);
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
 
             // send existing document into the method, altered document is returned along with the result message
@@ -282,7 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            if (doc.Document.DocType.Abbreviation.Equals("CP"))
+            if (doc.Document.DocumentType.Abbreviation.Equals("CP"))
             {
                 List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
                 if (activeVotes.Any())
@@ -489,7 +489,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = docFile.File.Name,
                 Revision = docFile.RevisionNumber,
                 Status = docFile.Status,
-                DocTypeId = docFile.Document.DocTypeId,
+                DocTypeId = docFile.Document.DocumentTypeId,
                 DocId = docFile.Id,
                 Group = docFile.Meeting.Group.Name,
             };
