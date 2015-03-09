@@ -80,10 +80,10 @@ namespace Nato.Cms.Models.Domain
                         doc.MainDocumentPart.Document.Save();
                     }
                 }
-                System.IO.File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.Name,docType.FileType.FileExtension), stream.ToArray());
+                System.IO.File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.File.Name,docType.FileType.FileExtension), stream.ToArray());
             }
 
-            return System.IO.File.Exists(string.Format("{0}/{1}{2}", location, docFile.Name, docType.FileType.FileExtension));
+            return System.IO.File.Exists(string.Format("{0}/{1}{2}", location, docFile.File.Name, docType.FileType.FileExtension));
         }
 
         /// <summary>
@@ -94,8 +94,8 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public static bool ConvertToPdf(string location, Revision docFile)
         {
-            string path = string.Format("{0}/{1}{2}", location, docFile.Name,docFile.Type.FileExtension);
-            string pdfName = string.Format("{0}/{1}{2}", location, docFile.Name, ".pdf");
+            string path = string.Format("{0}/{1}{2}", location, docFile.File.Name,docFile.File.Type.FileExtension);
+            string pdfName = string.Format("{0}/{1}{2}", location, docFile.File.Name, ".pdf");
             byte[] byteArray = System.IO.File.ReadAllBytes(path);
             using (MemoryStream memoryStream = new MemoryStream())
             {

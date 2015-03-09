@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
                 return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name+docType.FileType.FileExtension, groupName, location,cookie, logger))
+            if (!SharePointFileHandler.CreateNewFile(docFile.File.Name+docType.FileType.FileExtension, groupName, location,cookie, logger))
                 return "Uploading File to SharePoint failed";
 
             return Success;
@@ -174,7 +174,7 @@ namespace Nato.Cms.Models.Domain
             doc = inDoc;
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
             string file = string.Empty;
-            string filename = string.Format("{0}{1}", doc.Name, doc.Type.FileExtension);
+            string filename = string.Format("{0}{1}", doc.File.Name, doc.File.Type.FileExtension);
             string result=CheckoutDocument(doc.Meeting.Group.Name,filename,false,cookie,out file, logger);
             if (!result.Equals(Success))
                 return result;
@@ -182,9 +182,9 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.ConvertToPdf(location, doc))
                 return "could not convert file";
 
-            doc.ChangeStatus(RevisionStatus.Accepted);
-            doc.SetFileType(pdf.Id);
-            filename = string.Format("{0}{1}", doc.Name, pdf.FileExtension);
+            doc.Status=RevisionStatus.Accepted;
+            doc.File.Type = pdf;
+            filename = string.Format("{0}{1}", doc.File.Name, pdf.FileExtension);
             if (!SharePointFileHandler.CreateNewFile(filename, doc.Meeting.Group.Name, location, cookie, logger))
                 return "Uploading File to SharePoint failed";
 

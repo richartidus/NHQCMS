@@ -12,13 +12,13 @@ namespace Nato.Cms.Models.Domain
             List<Revision> tempfiles;
             if (docTypeId != null)
             {
-                tempfiles = files.Where(f => f.Document.DocTypeId.Equals(docTypeId)).ToList();
-                files = tempfiles;
+                //tempfiles = files.Where(f => f.Document.DocTypeId.Equals(docTypeId)).ToList();
+                //files = tempfiles;
             }
             if (configItemId != null)
             {
-                tempfiles = (from fr in files join cp in changeProposals on fr.DocumentId equals cp.Id where cp.ConfigItemId.Equals(configItemId) select fr).ToList();
-                files = tempfiles;
+                //tempfiles = (from fr in files join cp in changeProposals on fr.DocumentId equals cp.Id where cp.ConfigItemId.Equals(configItemId) select fr).ToList();
+                //files = tempfiles;
             }
             if (meetingId != null)
             {
@@ -32,12 +32,12 @@ namespace Nato.Cms.Models.Domain
             }
             if (startDate != null)
             {
-                tempfiles = files.Where(f => f.UploadedDate >= startDate).ToList();
+                tempfiles = files.Where(f => f.File.UploadedDate >= startDate).ToList();
                 files = tempfiles;
             }
             if (endDate != null)
             {
-                tempfiles = files.Where(f => f.UploadedDate <= endDate).ToList();
+                tempfiles = files.Where(f => f.File.UploadedDate <= endDate).ToList();
                 files = tempfiles;
             }
             maxCount = files.Count();

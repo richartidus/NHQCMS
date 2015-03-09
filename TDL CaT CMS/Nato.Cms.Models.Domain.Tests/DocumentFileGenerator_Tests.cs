@@ -19,9 +19,17 @@ namespace Nato.Cms.Models.Domain.Tests
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId","MlDocs","Pages" };
             FileType type = new FileType("doc", ".docx", "");
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1){FileType = type};
-            Document file = new Document(1,1,1){DocType = docType};
-            
-            Revision fileRevision = new Revision(1,1,1,0,"test",1,"test",1,1){Document = file,Type = type};
+            Document document = new Document(1,1,1){DocType = docType};
+
+            var file = new File("test", type, new User());
+            var releasability = new Releasability("");
+            var classification = new Classification("Unclassified", true);
+
+            var meeting = new Meeting(1, DateTime.Now.Date, DateTime.Now.AddDays(5).Date, new Group("TDL CaT"));
+
+
+
+            Revision fileRevision = new Revision("test",0,meeting,classification,releasability,file){Document = document};
             
                   
             Dictionary<string, string> metaTags = tagList.Where(t=>!t.Equals("Pages")).ToDictionary(tag => tag, tag => "test");
@@ -49,9 +57,19 @@ namespace Nato.Cms.Models.Domain.Tests
             string location = GetTestAssetLocation();
             List<string> tagList = new List<string> { "Title", "DocNumber", "ConfigItem", "Revisions", "Group", "Classification", "Releasability", "GroupId" };
             DocumentType docType = new DocumentType(tagList, "ChangeProposal", "Change Proposal", "CP", 1,1) { FileType = new FileType("WordDoc", ".docx", ".dotx") };
-            Document file = new Document(1, 1, 1) { DocType = docType };
+            var user = new User();
+            Document document = new Document(1, 1, 1) { DocType = docType };
             FileType type = new FileType("doc",".docx","");
-            Revision fileRevision = new Revision(1, 1, 1, 0, "test", 1, "MockCPDocument", 1, 1) { Document = file, Type = type };
+            
+             var file = new File("test", type, new User());
+            var releasability = new Releasability("");
+            var classification = new Classification("Unclassified", true);
+
+            var meeting = new Meeting(1, DateTime.Now.Date, DateTime.Now.AddDays(5).Date, new Group("TDL CaT"));
+
+
+            Revision fileRevision = new Revision("test",0,meeting,classification,releasability,file){Document = document};
+            
 
             Assert.IsTrue(DocumentFileGenerator.ConvertToPdf(location, fileRevision));
         }

@@ -1,14 +1,133 @@
+using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
+using DocumentFormat.OpenXml.Office2010.Word;
+
 
 namespace Nato.Cms.Models.Domain
 {
-    public class Revision : File
+    /// <summary>
+    /// Revision of a document
+    /// </summary>
+    public class Revision : DataStoreEntityBase<Revision, int>
     {
+        private Meeting m_meeting;
+        private File m_file;
+        private Classification m_classification;
+        private Releasability m_releasability;
+
         /// <summary>
         /// Title of the Document
         /// </summary>
         public string Title { get; set; }
+
+        /// <summary>
+        /// Time the revision was accepted for community viewing
+        /// </summary>
+        public DateTime? AcceptedDate { get; private set; }
+
+        /// <summary>
+        /// Revision number of the document
+        /// </summary>
+        public int RevisionNumber { get; private set; }
+
+        /// <summary>
+        /// Status of the revision
+        /// </summary>
+        public RevisionStatus Status { get; set; }
+
+        /// <summary>
+        /// Meeting Revision was raised
+        /// </summary>
+        public virtual Meeting Meeting
+        {
+            get { return m_meeting; }
+            set
+            {
+                if (value == null)
+                    throw new ArgumentNullException("Meeting", "A revision must be submitted to a meeting");
+
+                m_meeting = value;
+                MeetingId = m_meeting.Id;
+            }
+        }
+
+        /// <summary>
+        /// File for the revision
+        /// </summary>
+        public virtual File File
+        {
+            get { return m_file; }
+            set
+            {
+                m_file = value;
+                FileId = m_file.Id;
+            }
+        }
+
+        /// <summary>
+        /// Classification of the revision
+        /// </summary>
+        public virtual Classification Classification
+        {
+            get { return m_classification; }
+            set
+            {
+                if (value == null)
+                    throw new ArgumentNullException("Classification");
+
+                m_classification = value;
+                ClassificationId = m_classification.Id;
+            }
+        }
+
+        /// <summary>
+        /// Releasability of the revision
+        /// </summary>
+        public virtual Releasability Releasability
+        {
+            get { return m_releasability; }
+            set
+            {
+                if (value == null)
+                    throw new ArgumentNullException("Releasability");
+
+                m_releasability = value;
+                ReleasabilityId = m_releasability.Id;
+            }
+        }
+
+        /// <summary>
+        /// Constructor for EF
+        /// </summary>
+        protected Revision() { }
+
+
+        public Revision(string title, int revsionNumber, Meeting meeting, Classification classification, Releasability releasability, File file, int id = default (int))
+            : base(id)
+        {
+            if (file == null)
+                throw new ArgumentNullException("file", "Revision must have an associated file");
+
+            Meeting = meeting;
+            Title = title;
+            RevisionNumber = revsionNumber;
+            File = file;
+            Classification = classification;
+            Releasability = releasability;
+        }
+
+        /// <summary>
+        /// Foreign key for meeting
+        /// </summary>
+        [ForeignKey("Meeting")]
+        public int MeetingId { get; private set; }
+
+        /// <summary>
+        /// Foreign key for file id
+        /// </summary>
+        [ForeignKey("File")]
+        public int FileId { get; private set; }
 
         /// <summary>
         /// Classification of the file
@@ -22,59 +141,13 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Releasability")]
         public int ReleasabilityId { get; private set; }
 
-        /// <summary>
-        /// Revision number of the document
-        /// </summary>
-        [DisplayName("Revision Number")]
-        public int RevisionNumber { get; private set; }
 
-        /// <summary>
-        /// meeting Revision was created in
-        /// </summary>
-        [ForeignKey("Meeting")]
-        public int MeetingId { get; private set; }
+        //TODO Remove this link 
+        public virtual Document Document { get; set; }
 
         [ForeignKey("Document")]
-        public int DocumentId { get; private set; }
+        public int DocumentId { get; set; }
 
-        public void SetDocId(int id)
-        {
-            Document = null;
-            DocumentId = id;
-        }
 
-        protected Revision() { }
-
-        /// <summary>
-        /// constructor
-        /// </summary>
-        /// <param name="meetingId">ID of the meeting the revision is attached to</param>
-        /// <param name="classificationId">classification of the revision</param>
-        /// <param name="releasabilityId">Releasability of the revision</param>
-        /// <param name="revNumber">revision Number</param>
-        /// <param name="title">Title for that revision</param>
-        /// /// <param name="docid">Id of the document the revision refers to</param>
-        /// parameters for the FileBase class
-        /// <param name="name">file Name</param>
-        /// <param name="fileTypeId">docx,pdf,xslx,etc</param>
-        /// <param name="userId">user creating the revision</param>
-        /// <param name="id"></param>
-        public Revision(int meetingId,int classificationId, int releasabilityId,int revNumber,string title,int docid, string name, int fileTypeId,int userId,int id = default (int)):base (name,fileTypeId,userId,id)
-        {
-            MeetingId = meetingId;
-            ClassificationId = classificationId;
-            ReleasabilityId = releasabilityId;
-            Title = title;
-            DocumentId = docid;
-            RevisionNumber = revNumber;
-        }
-
-        public virtual Meeting Meeting { get; set; }
-
-        public virtual Classification Classification { get; set; }
-
-        public virtual Releasability Releasability { get; set; }
-
-        public virtual Document Document { get; set; }
     }
 }

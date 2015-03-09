@@ -474,7 +474,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(document => new AgendaReferenceViewModel()
                     {
                         RevisionId = document.GetLatestRevision().Id,
-                        RevisionName = document.GetLatestRevision().Name
+                        RevisionName = document.GetLatestRevision().File.Name
                     });
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
@@ -487,7 +487,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of Document Id's for a given group.</returns>
         private IEnumerable<Revision> GetListOfDocumentIdsBasedOnGroup(int groupId)
         {
-            return _repositoryFacade.FileRepository.Get<Revision>(file => file.Meeting.GroupId == groupId);
+            return _repositoryFacade.RevisionRepository.Get(file => file.Meeting.GroupId == groupId);
         }
 
         /// <summary>
@@ -581,7 +581,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = reference.Id,
                     Order = reference.Order,
                     RevisionId = reference.DocumentId,
-                    RevisionName = reference.Document.Name,
+                    RevisionName = reference.Document.File.Name,
                     Group = reference.Document.Meeting.Group.Name,
                     Type = reference.DocumentType.Title,
                 });

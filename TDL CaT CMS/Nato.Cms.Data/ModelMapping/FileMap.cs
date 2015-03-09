@@ -13,10 +13,9 @@ namespace Nato.Cms.Data.ModelMapping
             HasKey(f => f.Id);
             Property(f => f.Name).IsRequired();
             Property(f => f.UploadedDate).IsRequired();
-            Property(f => f.AcceptedDate).IsRequired();
             Property(f => f.AuthorId).IsRequired();
-            Property(f => f.Status).IsRequired();
-            Property(f => f.CurrentFileTypeId).IsRequired();
+         
+            Property(f => f.TypeId).IsRequired();
         }
     }
 }

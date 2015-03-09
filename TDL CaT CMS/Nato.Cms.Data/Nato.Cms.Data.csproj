@@ -554,6 +554,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IParticipatingEntityRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INotificationRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IRevisionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IUserRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReleasabilityRepository.cs" />
@@ -566,6 +567,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IVotingPeriodRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
     <Compile Include="Repositories\NotificationRepository.cs" />
+    <Compile Include="Repositories\RevisionRepository.cs" />
     <Compile Include="Repositories\SectionHeaderRepository.cs" />
     <Compile Include="Repositories\AgendaItemRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />

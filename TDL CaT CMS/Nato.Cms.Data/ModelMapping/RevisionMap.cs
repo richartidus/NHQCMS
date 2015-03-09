@@ -15,6 +15,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(fr => fr.RevisionNumber).IsRequired();
             Property(fr => fr.MeetingId).IsRequired();
             Property(fr => fr.DocumentId).IsRequired();
+            Property(f => f.Status).IsRequired();
         }
     }
 }
