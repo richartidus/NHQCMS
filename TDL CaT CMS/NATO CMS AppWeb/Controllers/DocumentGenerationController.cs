@@ -468,7 +468,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 Dictionary<string, string> metaTags = GenerateMetaTags(model, newFile);
-                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
+                result = LocalAndSharePointFileManager.NewDocument(newFile, metaTags, group.Name, model.DocType, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
                 if (result.Equals(LocalAndSharePointFileManager.Success))
                 {
                     int id = SaveDocumentToDatabase(newFile, model.DocumentLink, model.DocRelevancy, mlId,model.Item.Id);
@@ -583,7 +583,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             id = 0;
             Dictionary<string,string> metaTags = GenerateMetaTags(model, revision);
-            string result = LocalAndSharePointFileManager.NewDocument(revision, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
+            string result = LocalAndSharePointFileManager.NewDocument(revision, metaTags, model.Group.Name, model.DocType, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
             if (result.Equals(LocalAndSharePointFileManager.Success))
             {
                 int? itemId = model.Item!=null?(int?)model.Item.Id:null;
