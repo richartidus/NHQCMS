@@ -498,7 +498,7 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<int> GetListOfDocumentIdsBasedOnDocumentType(int typeId)
         {
             var documentsWithMatchingType = _repositoryFacade.DocumentRepository
-                .Get(document => document.DocTypeId == typeId);
+                .Get(document => document.DocumentTypeId == typeId);
             return documentsWithMatchingType.Select(document => document.Id);
         }
 
@@ -511,7 +511,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return _repositoryFacade.DocumentRepository
                 .Get(
-                document => document.DocTypeId == typeId
+                document => document.DocumentTypeId == typeId
                     && document.GetPublishedRevisions().Count() > uint.MinValue
                 );
         }

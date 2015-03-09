@@ -151,11 +151,11 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var lastDoc = (from fr in _repositoryFacade.RevisionRepository.Get()
                                    join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
-                                   where cp.ConfigItemId.Equals(item.Id)
+                                   where cp.ConfigurationItemId.Equals(item.Id)
                                    where fr.RevisionNumber.Equals(0)
-                                   select cp).OrderBy(cp => cp.ChangeProposalNumber);
+                                   select cp).OrderBy(cp => cp.Number);
 
-                    int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().ChangeProposalNumber) : 0;
+                    int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().Number) : 0;
 
                     configNumbers.Add(configItem.Id, dlcpNumber + 1);
                 }
@@ -184,7 +184,7 @@ namespace Nato.Cms.App.Web.Controllers
                 docGenerator.ConfigNumber = (from fr in _repositoryFacade.RevisionRepository.Get()
                                              join d in _repositoryFacade.DocumentRepository.Get() on fr.DocumentId equals d.Id
                                              where fr.MeetingId.Equals(meeting.Id)
-                                             select d).Count(d => d.OriginatorId.Equals(nation.Id) && d.DocTypeId.Equals(docTypeId)) + 1;
+                                             select d).Count(d => d.OriginatorId.Equals(nation.Id) && d.DocumentTypeId.Equals(docTypeId)) + 1;
             }
 
             if (Session["model"] != null)
@@ -314,7 +314,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.DocTypeRepository.Get(docType => docType.Name == "WorkingPaper").First();
 
             var currentWpCount = _repositoryFacade.DocumentRepository.Get(document =>
-                    document.DocType.Id == workingPaperDocumentType.Id
+                    document.DocumentType.Id == workingPaperDocumentType.Id
                     && document.Source.Id == owner.Id
                     && document.Revisions.Count(revision => revision.Meeting.Id == meeting.Id && revision.RevisionNumber==0)>0)
                 .Count();
@@ -421,15 +421,15 @@ namespace Nato.Cms.App.Web.Controllers
             string newName = oldRevision.File.Name.Substring(0, oldRevision.File.Name.LastIndexOf("-", StringComparison.Ordinal)) + "-R" + newRevision;
 
 
-            var file = new File(newName, oldRevision.Document.DocType.FileType, user, null);
+            var file = new File(newName, oldRevision.Document.DocumentType.FileType, user, null);
 
             Revision newFile = new Revision(newName, newRevision, meeting, oldRevision.Classification,
                 oldRevision.Releasability, file)
             {
-                Document = new Document(oldRevision.Document.DocTypeId,oldRevision.Document.OriginatorId,oldRevision.DocumentId)
+                Document = new Document(oldRevision.Document.DocumentTypeId,oldRevision.Document.OriginatorId,oldRevision.DocumentId)
             };
 
-            DocumentType docType = _repositoryFacade.DocTypeRepository.Get(oldRevision.Document.DocTypeId);
+            DocumentType docType = _repositoryFacade.DocTypeRepository.Get(oldRevision.Document.DocumentTypeId);
 
             ChangeProposal changeProp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(oldRevision.DocumentId);
 
@@ -448,8 +448,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (changeProp != null)
             {
-                model.Item = changeProp.ConfigItem;
-                model.ConfigNumber = changeProp.ConfigItemId;
+                model.Item = changeProp.ConfigurationItem;
+                model.ConfigNumber = changeProp.ConfigurationItemId;
            
                 var multiDoc = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(ml => ml.Id.Equals(oldRevision.DocumentId)).ToList();
                 if (multiDoc.Any())
@@ -604,14 +604,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (file.DocumentId == 0)
             {
-                file.Document.DocType = _repositoryFacade.DocTypeRepository.Get(file.Document.DocTypeId);
-                if (file.Document.DocType.Abbreviation.Equals("CP"))
+                file.Document.DocumentType = _repositoryFacade.DocTypeRepository.Get(file.Document.DocumentTypeId);
+                if (file.Document.DocumentType.Abbreviation.Equals("CP"))
                 {
-                    var previousCps = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().Where(c=>c.ConfigItemId.Equals(configItemId)).ToList();
+                    var previousCps = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().Where(c=>c.ConfigurationItemId.Equals(configItemId)).ToList();
 
-                    int cpNumber = (previousCps.Any() ? previousCps.Last().ChangeProposalNumber : 0) + 1;
+                    int cpNumber = (previousCps.Any() ? previousCps.Last().Number : 0) + 1;
                     int ci = configItemId ?? 0;
-                    ChangeProposal cp = new ChangeProposal(ci, cpNumber, file.Document.DocTypeId, file.Document.OriginatorId);
+                    ChangeProposal cp = new ChangeProposal(ci, cpNumber, file.Document.DocumentTypeId, file.Document.OriginatorId);
 
                     if (docRelevancy.Equals(DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument)))
                     {
@@ -625,8 +625,8 @@ namespace Nato.Cms.App.Web.Controllers
                             mlNumber = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().OrderBy(mld => mld.MlNumber)
                                     .Last().MlNumber + 1;
                         }
-                        cp = new MultiLinkDocument(mlNumber, cp.ConfigItemId, cp.ChangeProposalNumber,
-                            cp.DocTypeId, cp.OriginatorId);
+                        cp = new MultiLinkDocument(mlNumber, cp.ConfigurationItemId, cp.Number,
+                            cp.DocumentTypeId, cp.OriginatorId);
                         _repositoryFacade.DocumentRepository.Save(cp);
                         file.DocumentId=cp.Id;
                     }
@@ -638,16 +638,16 @@ namespace Nato.Cms.App.Web.Controllers
                     MovementHistory mh = new MovementHistory(cp.Id, _repositoryFacade.MovementRepository.Get().First(mr => mr.Name.Equals("B")).Id, file.MeetingId);
                     _repositoryFacade.MovementHistoryRepository.Save(mh);
                 }
-                else if (file.Document.DocType.Abbreviation.Equals("C") && documentLink != null)
+                else if (file.Document.DocumentType.Abbreviation.Equals("C") && documentLink != null)
                 {
                     int changePropId = documentLink.First().DocumentId;
-                    var csdocument = new CommentSheet(false, changePropId, file.Document.OriginatorId, file.Document.DocTypeId);
+                    var csdocument = new CommentSheet(false, changePropId, file.Document.OriginatorId, file.Document.DocumentTypeId);
                     _repositoryFacade.DocumentRepository.Save(csdocument);
                     file.DocumentId=csdocument.Id;
                 }
                 else
                 {
-                    var document = new Document(file.Document.DocTypeId, file.Document.OriginatorId);
+                    var document = new Document(file.Document.DocumentTypeId, file.Document.OriginatorId);
                     _repositoryFacade.DocumentRepository.Save(document);
                     file.DocumentId = document.Id;
                 }

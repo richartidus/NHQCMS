@@ -142,12 +142,12 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<MultiLinkDocument> tempfiles;
             if (docTypeId != null)
             {
-                tempfiles = linkNumbers.Where(f=>f.DocTypeId.Equals(docTypeId));
+                tempfiles = linkNumbers.Where(f=>f.DocumentTypeId.Equals(docTypeId));
                 linkNumbers = tempfiles.ToList();
             }
             if (configItemId != null)
             {
-                tempfiles = linkNumbers.Where(f => f.ConfigItemId.Equals(configItemId));
+                tempfiles = linkNumbers.Where(f => f.ConfigurationItemId.Equals(configItemId));
                 linkNumbers = tempfiles.ToList();
             }
             if (meetingId != null)

@@ -9,8 +9,8 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("ChangeProposal");
             HasKey(cp => cp.Id);
-            Property(cp => cp.ChangeProposalNumber).IsRequired();
-            Property(cp => cp.ConfigItemId).IsRequired();
+            Property(cp => cp.Number).IsRequired();
+            Property(cp => cp.ConfigurationItemId).IsRequired();
         }
     }
 }

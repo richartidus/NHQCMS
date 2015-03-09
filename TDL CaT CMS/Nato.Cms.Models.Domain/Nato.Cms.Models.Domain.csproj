@@ -76,6 +76,7 @@
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="Paper.cs" />
     <Compile Include="NatoAgency.cs" />
     <Compile Include="File.cs" />
     <Compile Include="Revision.cs" />
@@ -130,7 +131,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="ClassDiagram1.cd" />
     <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

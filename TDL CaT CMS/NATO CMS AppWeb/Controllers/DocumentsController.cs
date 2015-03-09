@@ -53,8 +53,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             User user = _repositoryFacade.UserRepository.Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
                                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            var fullDocList = _repositoryFacade.RevisionRepository.Get().Where(f => f.Meeting.GroupId.Equals(groupId))
-                .Where(f => f.Status.Equals(RevisionStatus.Accepted) || f.Document.OriginatorId.Equals(user.Nationality.Id)).OrderBy(f => f.DocumentId);
+            var fullDocList = _repositoryFacade.RevisionRepository.Get(r=>r.Meeting.Group.Id == groupId &&
+                (r.Status == RevisionStatus.Accepted || r.Document.OriginatorId ==user.Nationality.Id))
+                .OrderBy(f => f.DocumentId);
 
            List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
 
@@ -147,10 +148,10 @@ namespace Nato.Cms.App.Web.Controllers
             docView.Title = docFile.Title;
             docView.UserRole = (int)_repositoryFacade.AccountRepository.Get().First(a => a.User.Equals(user)).Role;
 
-            if (docFile.Document.DocType.Abbreviation.Equals("CP"))
+            if (docFile.Document.DocumentType.Abbreviation.Equals("CP"))
             {
                 ChangeProposal cp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(docFile.DocumentId);
-                docView.ConfigurationItem = cp.ConfigItem.Name;
+                docView.ConfigurationItem = cp.ConfigurationItem.Name;
                 
                 List<MovementHistory> movements = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => mh.ChangePropId.Equals(cp.Id)).ToList();
                 docView.Movements = new List<MovementHistoryViewModel>(movements.Count);
@@ -166,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 docView.CommentSheets = (from fr in _repositoryFacade.RevisionRepository.Get()
                     join cs in _repositoryFacade.DocumentRepository.Get<CommentSheet>() on fr.DocumentId equals cs.Id
-                    where cs.ChangePropId.Equals(cp.Id)
+                    where cs.ChangeProposalId.Equals(cp.Id)
                     select ConvertToCommentSheetViewModel(fr)).ToList();
 
                 List<MultiLinkDocument> multiLinks = (from fr in _repositoryFacade.RevisionRepository.Get()
@@ -245,7 +246,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
             FileType pdf = _repositoryFacade.FileTypeRepository.Get().First(ft => ft.TypeName.Equals("PDF"));
-            FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Document.DocType.FileTypeId);
+            FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Document.DocumentType.FileTypeId);
             Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
 
             // send existing document into the method, altered document is returned along with the result message
@@ -282,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            if (doc.Document.DocType.Abbreviation.Equals("CP"))
+            if (doc.Document.DocumentType.Abbreviation.Equals("CP"))
             {
                 List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
                 if (activeVotes.Any())
@@ -489,7 +490,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = docFile.File.Name,
                 Revision = docFile.RevisionNumber,
                 Status = docFile.Status,
-                DocTypeId = docFile.Document.DocTypeId,
+                DocTypeId = docFile.Document.DocumentTypeId,
                 DocId = docFile.Id,
                 Group = docFile.Meeting.Group.Name,
             };

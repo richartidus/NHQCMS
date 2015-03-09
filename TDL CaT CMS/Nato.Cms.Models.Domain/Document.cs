@@ -10,18 +10,32 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents Documents
     /// </summary>
-    public class Document : DataStoreEntityBase< int>
+    public class Document : DataStoreEntityBase<int>
     {
         /// <summary>
-        /// Type of the document
+        /// Type of document 
         /// </summary>
-        [ForeignKey("DocType")]
-        public int DocTypeId { get; private set; }
+        public virtual DocumentType DocumentType { get; set; }
 
+        /// <summary>
+        /// Source of the document
+        /// </summary>
+        public virtual DocumentOwner Source { get; set; }
 
-        [ForeignKey("Source")]
-        public int OriginatorId { get; private set; }
+        /// <summary>
+        /// Private collection behind <see cref="Revisions"/>
+        /// </summary>
+        private readonly ICollection<Revision> m_revisions = new Collection<Revision>();
 
+        /// <summary>
+        /// Revisions for this document
+        /// </summary>
+        public virtual ICollection<Revision> Revisions
+        {
+            get
+            { return m_revisions; }
+        }
+                    
         /// <summary>
         /// EF constructor
         /// </summary>
@@ -37,22 +51,10 @@ namespace Nato.Cms.Models.Domain
         public Document(int docTypeId, int nationId, int id = default(int))
             : base(id)
         {
-            DocTypeId = docTypeId;
+            DocumentTypeId = docTypeId;
             OriginatorId = nationId;
         }
-
-        public virtual DocumentType DocType { get; set; }
-
-        public virtual DocumentOwner Source { get; set; }
-
-        private ICollection<Revision> m_revisions = new Collection<Revision>();
-
-        public virtual ICollection<Revision> Revisions
-        {
-            get
-            { return m_revisions; }    
-        }
-
+      
         /// <summary>
         /// Returns the revisions of this document that are publicly available 
         /// </summary>
@@ -62,15 +64,23 @@ namespace Nato.Cms.Models.Domain
             return Revisions.Where(r => r.Status == RevisionStatus.Accepted);
         }
 
+        /// <summary>
+        /// The group the document was submitted to
+        /// </summary>
+        /// <returns></returns>
         public Group SubmittedTo()
         {
             return Revisions.FirstOrDefault().Meeting.Group;
         }
 
-
+        /// <summary>
+        /// Gets the specified revision
+        /// </summary>
+        /// <param name="revisionId">Id of the revision</param>
+        /// <returns></returns>
         public Revision GetRevision(int revisionId)
         {
-            var matchingRevision = Revisions.Where(r => r.Id == revisionId).FirstOrDefault();
+            var matchingRevision = Revisions.FirstOrDefault(r => r.Id == revisionId);
             if (matchingRevision == default(Revision))
             {
                 throw new ArgumentException("No revision matching Id found");
@@ -85,8 +95,20 @@ namespace Nato.Cms.Models.Domain
         public Revision GetLatestRevision()
         {
             var latestRevisionNumber = GetPublishedRevisions().Max(r => r.RevisionNumber);
-            return GetPublishedRevisions().Where(r => r.RevisionNumber == latestRevisionNumber).FirstOrDefault();
+            return GetPublishedRevisions().FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
         }
+
+        /// <summary>
+        /// EF Foreign key
+        /// </summary>
+        [ForeignKey("DocumentType")]
+        public int DocumentTypeId { get; private set; }
+
+        /// <summary>
+        /// EF foreign key
+        /// </summary>
+        [ForeignKey("Source")]
+        public int OriginatorId { get; private set; }
 
     }
 }

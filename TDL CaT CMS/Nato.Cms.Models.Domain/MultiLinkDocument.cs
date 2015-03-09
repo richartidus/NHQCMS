@@ -10,12 +10,12 @@ namespace Nato.Cms.Models.Domain
         /// 
         /// </summary>
         /// <param name="mlNumber"></param>
-        /// <param name="configItemId"></param>
+        /// <param name="configurationItemId"></param>
         /// <param name="changePropNumber"></param>
         /// <param name="docTypeId"></param>
         /// <param name="nationId"></param>
         /// <param name="id"></param>
-        public MultiLinkDocument(int mlNumber,int configItemId,int changePropNumber,int docTypeId,int nationId, int id = default(int)) : base(configItemId,changePropNumber,docTypeId,nationId,id)
+        public MultiLinkDocument(int mlNumber,int configurationItemId,int changePropNumber,int docTypeId,int nationId, int id = default(int)) : base(configurationItemId,changePropNumber,docTypeId,nationId,id)
         {
             MlNumber = mlNumber;
         }
