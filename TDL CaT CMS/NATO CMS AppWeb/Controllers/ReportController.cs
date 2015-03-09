@@ -476,6 +476,11 @@ namespace Nato.Cms.App.Web.Controllers
             return reportActionDomainModel;
         }
 
+        /// <summary>
+        /// Moves a given Report Reference up by 1 until it reaches 1.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         [HttpPost]
         public JsonResult DecreaseReferencePosition(ReportReferencesViewModel viewModel)
         {
@@ -508,6 +513,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Moves a given Report Reference down the list by 1.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         [HttpPost]
         public JsonResult IncreaseReferencePosition(ReportReferencesViewModel viewModel)
         {
@@ -531,6 +541,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Saves an updated Reference that has had the <see cref="IsDeleted"/> changed.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         [HttpPost]
         public JsonResult StrikeReference(StrikeThroughViewModel viewModel)
         {
@@ -561,6 +576,11 @@ namespace Nato.Cms.App.Web.Controllers
             return reference;
         }
 
+        /// <summary>
+        /// Saves an updated Action that has had the <see cref="IsDeleted"/> changed.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         [HttpPost]
         public JsonResult StrikeAction(StrikeThroughViewModel viewModel)
         {
@@ -582,6 +602,12 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Fetches the action <see cref="id"/> and changes the <see cref="IsDeleted"/> variable to the value of <see cref="setting"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="setting"></param>
+        /// <returns></returns>
         private ReportAction MarkActionAsStrikedThrough(int id, bool setting)
         {
             var action = repository.ReportActionsRepository
@@ -591,6 +617,11 @@ namespace Nato.Cms.App.Web.Controllers
             return action;
         }
 
+        /// <summary>
+        /// Saves an updated Agenda Item that has had the <see cref="IsDeleted"/> changed.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         [HttpPost]
         public JsonResult StrikeAgendaItem(StrikeThroughViewModel viewModel)
         {
@@ -612,6 +643,12 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Fetches the Agenda Item <see cref="id"/> and changes the <see cref="IsDeleted"/> variable to the value of <see cref="setting"/>.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="setting"></param>
+        /// <returns></returns>
         private ReportAgendaItem MarkAgenaItemAsStrikedThrough(int id, bool setting)
         {
             var agendaItem = repository.ReportAgendaItemRepository
@@ -626,6 +663,11 @@ namespace Nato.Cms.App.Web.Controllers
             return agendaItem;
         }
 
+        /// <summary>
+        /// Marks children of Agenda Items as Striked Through.
+        /// </summary>
+        /// <param name="agendaItem"></param>
+        /// <returns></returns>
         private static ReportAgendaItem MarkReferencesAndActionsAsDeleted(ReportAgendaItem agendaItem)
         {
             foreach (var reference in agendaItem.ReportReferences)
@@ -640,6 +682,11 @@ namespace Nato.Cms.App.Web.Controllers
             return agendaItem;
         }
 
+        /// <summary>
+        /// Saves a section header with a modified IsDeleted value.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         [HttpPost]
         public JsonResult StrikeSectionHeader(StrikeThroughViewModel viewModel)
         {
@@ -661,6 +708,14 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Ensures that when the Section Header is marked for un-deletion, that the 
+        /// child elements are not changed (may not want to change the child elements and
+        /// these can be manually changed anyway).
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="setting"></param>
+        /// <returns></returns>
         private ReportSectionHeader MarkSectionHeaderAsStrikedThrough(int id, bool setting)
         {
             var sectionHeader = repository.ReportSectionHeaderRepository
