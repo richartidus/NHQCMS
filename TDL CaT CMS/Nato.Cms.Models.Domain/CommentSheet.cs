@@ -29,7 +29,7 @@ namespace Nato.Cms.Models.Domain
 
 
 
-        [ForeignKey("ChangeProp")]
+        [ForeignKey("ChangeProposal")]
         public int ChangeProposalId { get; private set; }
         
     }
