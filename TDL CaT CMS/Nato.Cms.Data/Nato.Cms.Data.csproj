@@ -402,6 +402,10 @@
     <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.Designer.cs">
       <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503091733295_add-agenda.cs" />
+    <Compile Include="Migrations\201503091733295_add-agenda.Designer.cs">
+      <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -472,6 +476,7 @@
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
     <Compile Include="ModelMapping\ActionMap.cs" />
+    <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\FileBaseMap.cs" />
     <Compile Include="ModelMapping\FileRevisionMap.cs" />
@@ -544,6 +549,7 @@
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\AgendaActionRepository.cs" />
     <Compile Include="Repositories\AgendaReferenceRepository.cs" />
+    <Compile Include="Repositories\AgendaRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentRepository.cs" />
@@ -583,6 +589,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentOwnerRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INotificationRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IAgendaRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReportActionsRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReportAgendaItemRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReportReferencesRepository.cs" />
@@ -936,6 +943,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.resx">
       <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
+      <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
