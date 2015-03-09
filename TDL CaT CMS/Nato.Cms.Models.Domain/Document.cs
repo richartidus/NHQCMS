@@ -44,7 +44,6 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>
-
         /// <param name="docTypeId"></param>
         /// <param name="id">Datastore id of the file</param>
         /// <param name="nationId"></param>

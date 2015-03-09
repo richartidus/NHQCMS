@@ -65,8 +65,10 @@
     <Compile Include="AgendaReferences.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CommentSheet.cs" />
+    <Compile Include="CoordinatedChangeProposalGroup.cs" />
     <Compile Include="DocumentFileGenerator.cs" />
     <Compile Include="DocumentFilter.cs" />
+    <Compile Include="ChangeProposalGroupBase.cs" />
     <Compile Include="DocumentNumberComponentOrdering.cs" />
     <Compile Include="DocumentNumberGenerator.cs" />
     <Compile Include="DocumentRelevancy.cs" />
@@ -104,7 +106,7 @@
     <Compile Include="MeetingDateValidator.cs" />
     <Compile Include="Movement.cs" />
     <Compile Include="MovementHistory.cs" />
-    <Compile Include="MultiLinkDocument.cs" />
+    <Compile Include="MultiDocumentGroup.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="CommonRegex.cs" />
     <Compile Include="SectionHeader.cs" />

@@ -451,15 +451,15 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Item = changeProp.ConfigurationItem;
                 model.ConfigNumber = changeProp.ConfigurationItemId;
            
-                var multiDoc = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(ml => ml.Id.Equals(oldRevision.DocumentId)).ToList();
-                if (multiDoc.Any())
-                {
-                    model.DocRelevancy = DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument);
-                    mlId = multiDoc.First().MlNumber;
-                    List<int> docIds =_repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Where(mdl => mdl.MlNumber.Equals(mlId))
-                            .Select(mld => mld.Id).ToList();
-                    model.DocumentLink = _repositoryFacade.RevisionRepository.Get().Where(fr => docIds.Contains(fr.Id)).ToList();
-                }
+                //var multiDoc = _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>().Where(ml => ml.Id.Equals(oldRevision.DocumentId)).ToList();
+                //if (multiDoc.Any())
+                //{
+                //    model.DocRelevancy = DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument);
+                //    mlId = multiDoc.First().GroupNumber;
+                //    List<int> docIds =_repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>().Where(mdl => mdl.GroupNumber.Equals(mlId))
+                //            .Select(mld => mld.Id).ToList();
+                //    model.DocumentLink = _repositoryFacade.RevisionRepository.Get().Where(fr => docIds.Contains(fr.Id)).ToList();
+                //}
             }
             
             model.DocNumber = GenerateDocumentNumber(model);
@@ -622,13 +622,13 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                         else
                         {
-                            mlNumber = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().OrderBy(mld => mld.MlNumber)
-                                    .Last().MlNumber + 1;
+                            //mlNumber = _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>().OrderBy(mld => mld.GroupNumber)
+                            //        .Last().GroupNumber + 1;
                         }
-                        cp = new MultiLinkDocument(mlNumber, cp.ConfigurationItemId, cp.Number,
-                            cp.DocumentTypeId, cp.OriginatorId);
-                        _repositoryFacade.DocumentRepository.Save(cp);
-                        file.DocumentId=cp.Id;
+                        //cp = new MultiDocumentGroup(mlNumber, cp.ConfigurationItemId, cp.Number,
+                        //    cp.DocumentTypeId, cp.OriginatorId);
+                        //_repositoryFacade.DocumentRepository.Save(cp);
+                        //file.DocumentId=cp.Id;
                     }
                     else
                     {

@@ -170,16 +170,16 @@ namespace Nato.Cms.App.Web.Controllers
                     where cs.ChangeProposalId.Equals(cp.Id)
                     select ConvertToCommentSheetViewModel(fr)).ToList();
 
-                List<MultiLinkDocument> multiLinks = (from fr in _repositoryFacade.RevisionRepository.Get()
-                    join ml in _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>() on fr.DocumentId equals ml.Id
-                    where ml.Id.Equals(cp.Id) select ml).ToList();
+                //List<MultiDocumentGroup> multiLinks = (from fr in _repositoryFacade.RevisionRepository.Get()
+                //    join ml in _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>() on fr.DocumentId equals ml.Id
+                //    where ml.Id.Equals(cp.Id) select ml).ToList();
 
-                    if (multiLinks.Any())
-                    {
-                        docView.MlDocumentFiles = (from fr in _repositoryFacade.RevisionRepository.Get()
-                            join ml in _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>() on fr.DocumentId equals ml.Id
-                            where ml.MlNumber.Equals(multiLinks.First().MlNumber) select fr).ToList();
-                    }
+                //    if (multiLinks.Any())
+                //    {
+                //        docView.MlDocumentFiles = (from fr in _repositoryFacade.RevisionRepository.Get()
+                //            join ml in _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>() on fr.DocumentId equals ml.Id
+                //            where ml.GroupNumber.Equals(multiLinks.First().GroupNumber) select fr).ToList();
+                //    }
 
             }
             docView.Revisions = _repositoryFacade.RevisionRepository.Get().Where(fr => fr.DocumentId.Equals(docFile.DocumentId))
