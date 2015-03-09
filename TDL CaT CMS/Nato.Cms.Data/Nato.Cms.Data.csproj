@@ -506,7 +506,6 @@
     <Compile Include="ModelMapping\SupportStaffMap.cs" />
     <Compile Include="ModelMapping\NatoBodyMap.cs" />
     <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
-    <Compile Include="ModelMapping\ParticipatingEntityMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
     <Compile Include="ModelMapping\SectionHeaderMap.cs" />
@@ -582,7 +581,6 @@
     <Compile Include="Repositories\CommunityRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INatoAgencyRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentOwnerRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IParticipatingEntityRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INotificationRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReportActionsRepository.cs" />
@@ -598,7 +596,6 @@
     <Compile Include="Repositories\MovementHistoryRepository.cs" />
     <Compile Include="Repositories\MovementRepository.cs" />
     <Compile Include="Repositories\DocumentOwnerRepository.cs" />
-    <Compile Include="Repositories\ParticipatingEntityRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IVotingHistoryRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IVotingPeriodRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
@@ -930,6 +927,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503061608038_AddIsDeletedToReportActionModel.resx">
       <DependentUpon>201503061608038_AddIsDeletedToReportActionModel.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503021129536_RenamePartcipatingEntities.resx">
       <DependentUpon>201503021129536_RenamePartcipatingEntities.cs</DependentUpon>
     </EmbeddedResource>

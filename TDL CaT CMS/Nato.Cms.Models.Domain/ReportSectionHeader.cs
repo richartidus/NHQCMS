@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// This Model extends the SectionHeader Model as functionality is added to the model in the Report.
     /// </summary>
-    public class ReportSectionHeader : DataStoreEntityBase<ReportSectionHeader, int>
+    public class ReportSectionHeader : DataStoreEntityBase<int>
     {
         protected ReportSectionHeader() { }
 

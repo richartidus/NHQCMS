@@ -37,7 +37,6 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockDocumentVotingLink = new Mock<IDocumentVotingLinkRepository>();
             var mockAccountRejection = new Mock<IAccountRejectionRepository>();
             var mockVotingHistory = new Mock<IVotingHistoryRepository>();
-            var mockParticipatingEntity = new Mock<IParticipatingEntityRepository>();
             var mockFileBase = new Mock<IFileBaseRepository>();
             var mockSectionHeader = new Mock<ISectionHeaderRepository>();
             var mockAgendaItem = new Mock<IAgendaItemRepository>();
@@ -72,7 +71,6 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockDocumentVotingLink.Object,
                 mockAccountRejection.Object,
                 mockVotingHistory.Object,
-                mockParticipatingEntity.Object,
                 mockFileBase.Object,
                 mockSectionHeader.Object,
                 mockAgendaItem.Object,

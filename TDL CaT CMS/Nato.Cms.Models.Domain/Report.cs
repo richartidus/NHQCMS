@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// This is the business object "Meeting Report".
     /// </summary>
-    public class Report : DataStoreEntityBase<Report, int>
+    public class Report : DataStoreEntityBase<int>
     {
         protected Report() { }
 

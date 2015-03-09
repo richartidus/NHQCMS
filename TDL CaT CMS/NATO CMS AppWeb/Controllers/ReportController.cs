@@ -617,10 +617,13 @@ namespace Nato.Cms.App.Web.Controllers
             var agendaItem = repository.ReportAgendaItemRepository
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
-            
-            agendaItem.IsDeleted = setting;
+                agendaItem.IsDeleted = setting;
 
-            return MarkReferencesAndActionsAsDeleted(agendaItem);
+            if (setting)
+            {
+                return MarkReferencesAndActionsAsDeleted(agendaItem);
+            }
+            return agendaItem;
         }
 
         private static ReportAgendaItem MarkReferencesAndActionsAsDeleted(ReportAgendaItem agendaItem)
@@ -666,11 +669,15 @@ namespace Nato.Cms.App.Web.Controllers
 
             sectionHeader.IsDeleted = setting;
 
-            foreach (var agendaItem in sectionHeader.ReportAgendaItems)
+            if (setting)
             {
-                agendaItem.IsDeleted = true;
-                MarkReferencesAndActionsAsDeleted(agendaItem);
+                foreach (var agendaItem in sectionHeader.ReportAgendaItems)
+                {
+                    agendaItem.IsDeleted = true;
+                    MarkReferencesAndActionsAsDeleted(agendaItem);
+                }
             }
+
             return sectionHeader;
         }
     }

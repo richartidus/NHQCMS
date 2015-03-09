@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
     /// Object representation of a Reference.
     /// A Reference belongs to an Agenda Item.
     /// </summary>
-    public class ReportReference : DataStoreEntityBase<ReportReference, int>
+    public class ReportReference : DataStoreEntityBase<int>
     {
         protected ReportReference() { }
 
