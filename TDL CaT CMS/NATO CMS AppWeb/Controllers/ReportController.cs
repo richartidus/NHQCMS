@@ -297,7 +297,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = agendaItem.Id,
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
-                    SectionHeaderId = agendaItem.ReportSectionHeaderId
+                    SectionHeaderId = agendaItem.ReportSectionHeaderId,
+                    IsDeleted = agendaItem.IsDeleted
                 };
                 reportAgendaItemViewModel.Add(viewModel);
             }
@@ -587,6 +588,47 @@ namespace Nato.Cms.App.Web.Controllers
                 .FirstOrDefault();
             action.IsDeleted = setting;
             return action;
+        }
+
+        [HttpPost]
+        public JsonResult StrikeAgendaItem(StrikeThroughViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var agendaItem = MarkAgenaItemAsStrikedThrough(viewModel.Id, viewModel.Setting);
+                repository.ReportAgendaItemRepository.Save(agendaItem);
+                returnable.Success = true;
+            }
+            catch (EntityNotFoundException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        private ReportAgendaItem MarkAgenaItemAsStrikedThrough(int id, bool setting)
+        {
+            var agendaItem = repository.ReportAgendaItemRepository
+                .Get(r => r.Id == id)
+                .FirstOrDefault();
+            
+            agendaItem.IsDeleted = setting;
+
+            foreach (var reference in agendaItem.ReportReferences)
+            {
+                reference.IsDeleted = true;
+            }
+
+            foreach (var action in agendaItem.ReportActions)
+            {
+                action.IsDeleted = true;
+            }
+            return agendaItem;
         }
     }
 }

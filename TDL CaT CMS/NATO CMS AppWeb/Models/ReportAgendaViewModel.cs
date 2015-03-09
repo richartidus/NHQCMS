@@ -31,6 +31,11 @@ namespace Nato.Cms.App.Web.Models
         public int SectionHeaderId { get; set; }
 
         /// <summary>
+        /// Passes the Deleted item through to the view.
+        /// </summary>
+        public bool IsDeleted { get; set; }
+
+        /// <summary>
         /// A list of all the Report References that belong to this given Agenda Item.
         /// </summary>
         public IEnumerable<ReportReferencesViewModel> ReportReference { get; set; }
