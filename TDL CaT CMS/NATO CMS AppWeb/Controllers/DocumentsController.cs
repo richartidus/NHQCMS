@@ -150,7 +150,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (docFile.Document.DocumentType.Abbreviation.Equals("CP"))
             {
                 ChangeProposal cp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(docFile.DocumentId);
-                docView.ConfigurationItem = cp.ConfigItem.Name;
+                docView.ConfigurationItem = cp.ConfigurationItem.Name;
                 
                 List<MovementHistory> movements = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => mh.ChangePropId.Equals(cp.Id)).ToList();
                 docView.Movements = new List<MovementHistoryViewModel>(movements.Count);

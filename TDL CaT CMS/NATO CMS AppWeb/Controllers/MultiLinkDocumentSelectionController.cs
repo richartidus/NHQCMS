@@ -147,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             if (configItemId != null)
             {
-                tempfiles = linkNumbers.Where(f => f.ConfigItemId.Equals(configItemId));
+                tempfiles = linkNumbers.Where(f => f.ConfigurationItemId.Equals(configItemId));
                 linkNumbers = tempfiles.ToList();
             }
             if (meetingId != null)

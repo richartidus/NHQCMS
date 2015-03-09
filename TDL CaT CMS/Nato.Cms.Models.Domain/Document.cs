@@ -98,8 +98,6 @@ namespace Nato.Cms.Models.Domain
             return GetPublishedRevisions().FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
         }
 
-
-
         /// <summary>
         /// EF Foreign key
         /// </summary>
