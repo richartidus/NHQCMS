@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents Documents
     /// </summary>
-    public class Document : DataStoreEntityBase< int>
+    public class Document : DataStoreEntityBase<int>
     {
         /// <summary>
         /// Type of document 
