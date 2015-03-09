@@ -15,7 +15,7 @@ namespace Nato.Cms.Data
         public IUserRepository UserRepository;
         public IMovementHistoryRepository MovementHistoryRepository;
         public IMovementRepository MovementRepository;
-        public IParticipatingEntityRepository ParticipatingEntityRepository;
+        public IDocumentOwnerRepository DocumentOwnerRepository;
         public INatoRankTitleRepository NatoRankTitleRepository;
         public ICommunityRepository CommunityRepository;
         public IConfigurationItemEditionRepository ConfigurationItemEditionRepository;
@@ -59,7 +59,7 @@ namespace Nato.Cms.Data
             IDocumentVotingLinkRepository docVotingLinkRepository,
             IAccountRejectionRepository accountRejectionRepository,
             IVotingHistoryRepository votingHistoryRepository,
-            IParticipatingEntityRepository participatingEntityRepository,
+            IDocumentOwnerRepository documentOwnerRepository,
             IFileBaseRepository fileBaseRepository,
             ISectionHeaderRepository sectionHeaderRepository,
             IAgendaItemRepository agendaItemRepository,
@@ -92,7 +92,7 @@ namespace Nato.Cms.Data
             DocumentVotingLinkRepository = docVotingLinkRepository;
             AccountRejectionRepository = accountRejectionRepository;
             VotingHistoryRepository = votingHistoryRepository;
-            ParticipatingEntityRepository = participatingEntityRepository;
+            DocumentOwnerRepository = documentOwnerRepository;
             FileBaseRepository = fileBaseRepository;
             SectionHeaderRepository = sectionHeaderRepository;
             AgendaItemRepository = agendaItemRepository;

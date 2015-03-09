@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableCustodiansToViewBag()
         {
-            var custodians = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Abbreviation);
+            var custodians = _repositoryFacade.DocumentOwnerRepository.Get<Nation>().OrderBy(nation => nation.Abbreviation);
             ViewBag.Custodians = custodians;
         }
 
@@ -117,7 +117,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Converted Model</returns>
         protected override ConfigurationItem ConvertToDomainModel(ConfigurationItemViewModel model)
         {
-            var custodian = _repositoryFacade.ParticipatingEntityRepository.Get<Nation>(model.CustodianId);
+            var custodian = _repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.CustodianId);
             var domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian);
             domainModel.SetGroup(_repositoryFacade.GroupRepository.Get(model.GroupId));
             return domainModel;

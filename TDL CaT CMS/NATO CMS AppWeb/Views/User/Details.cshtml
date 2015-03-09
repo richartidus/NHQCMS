@@ -1,3 +1,4 @@
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.UserViewModel
 @{
     ViewBag.Title = "Details";
@@ -29,17 +30,32 @@
 
 <div class="row-fluid"><hr/></div>
 
-@*<div class="row-fluid">
-    <h3>Group Accounts</h3>
-    @if (!Model.GroupAccounts.Any())
-    {
-        <div class="alert alert-info"><span class="glyphicon glyphicon-info-sign"></span> This user has no group accounts.</div>
-    }
-    else
-    {
-        foreach (var account in Model.GroupAccounts)
+<div class="row-fluid">
+    <h3>Authorised Groups</h3>
+    <table class="table sortable-table table-middle">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>User Type</th>
+            <th style="width: 300px;" class="dt-no-sort"></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var item in Model.Accounts)
         {
-            Html.RenderPartial("_AccountCard", account);
+            var roleName = Nato.Cms.App.Web.Helpers.EnumHelper.GetValueDisplayName<Account.Roles>(item.Role);
+            <tr>
+                <td>@Html.DisplayName(item.Group.Name)</td>
+                <td>@roleName</td>
+                <td style="text-align: right;">
+                    @if (Model.IsCurrentUser)
+                    {
+                        @Html.ActionLink("Remove Group", "Remove", "Group", new { id = item.Group.Id }, new { @class = "btn btn-sm btn-danger" })
+                    }
+                </td>
+            </tr>
         }
-    }
-</div>*@
+        </tbody>
+    </table>
+</div>

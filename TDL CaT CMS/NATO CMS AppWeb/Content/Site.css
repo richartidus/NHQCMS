@@ -350,3 +350,16 @@ input[type="checkbox"].input-validation-error {
     padding-bottom: 3px;
 }
 
+.close {
+    font-size: 30px; 
+    color: darkred;
+    opacity: 1;
+    filter: none;
+}
+
+.close:hover, .close:focus {
+    color: red;
+    opacity: 1;
+    filter: none;
+}
+

@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Model for Classifications
     /// </summary>
-    public class Classification : DataStoreEntityBase<Classification,int>
+    public class Classification : DataStoreEntityBase<int>
     {
         /// <summary>
         /// Member variable for <see cref="Name"/> property

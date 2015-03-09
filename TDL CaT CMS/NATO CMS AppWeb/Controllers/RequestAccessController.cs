@@ -7,7 +7,9 @@ using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using System.Web.Mvc;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.MembershipService;
@@ -40,16 +42,23 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IMailHandler m_mailHandler = default(IMailHandler);
 
         /// <summary>
+        /// Service for storing log messages.
+        /// </summary>
+        private readonly ILogger m_logger = default(ILogger);
+
+        /// <summary>
         /// Create a new RequestAccessController and set repository members.
         /// </summary>
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
-        public RequestAccessController(RepositoryFacade repositoryFacade, IUrlService urlService, IMailHandler mailHandler)
+        /// <param name="logger">Service for adding log entries.</param>
+        public RequestAccessController(RepositoryFacade repositoryFacade, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
         {
             m_repositoryFacade = repositoryFacade;
             m_urlService = urlService;
             m_mailHandler = mailHandler;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -89,27 +98,28 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        //TODO: Remove this IF block once other user type work flows have been implemented.
-                        if (model.OrganisationId != null || (model.UserType != Account.Roles.User && model.UserType != Account.Roles.HeadOfDelegation))
-                        {
-                            var error = new ErrorAlertView
-                            {
-                                Title = "Not yet implemented",
-                                Message = "Selected user type is not yet implemented."
-                            };
-
-                            return error.ErrorViewResult;
-                        }
-
-                        var workflow = AccessRequestFactory.GetWorkflowForUserType(model.UserType,
-                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.ParticipatingEntityRepository,
-                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository, m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository, m_urlService, m_mailHandler);
+                        var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(model,
+                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.DocumentOwnerRepository,
+                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
+                            m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
+                            m_urlService, m_mailHandler);
                         
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
 
                         transaction.Commit();
                         view = RedirectToLoginWithPendingSuccessMessage();
+                    }
+                    catch (SmtpException exception)
+                    {
+                        transaction.Rollback();
+
+                        m_logger.Fatal(exception.Message);
+
+                        ModelState.AddModelError(string.Empty, "Unable to send email. If problems persist contact system support.");
+                        AddValidationResultErrorsToModelState(validationResult);
+
+                        view = GetRequestAccessViewWithPopulatedModel(model);
                     }
                     catch (Exception)
                     {
@@ -185,10 +195,10 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
                 .OrderBy(title => title.Name), "Id", "Name");
 
-            model.Nations = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Nations = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = new SelectList(m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>()
+            model.SupportStaffs = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>()
                 .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
 
             return model;
@@ -200,7 +210,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of NATO organisations.</returns>
         private List<NatoBody> GetOrganisations()
         {
-            var organisations = m_repositoryFacade.ParticipatingEntityRepository.Get<NatoBody>().ToList();
+            var organisations = m_repositoryFacade.DocumentOwnerRepository.Get<NatoBody>().ToList();
             organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
             organisations.OrderBy(natoBody => natoBody.Name);
 

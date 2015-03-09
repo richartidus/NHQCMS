@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class AgendaItem : DataStoreEntityBase<AgendaItem, int>
+    public class AgendaItem : DataStoreEntityBase< int>
     {
         #region Constructors
         // Constructor used for loading from EF. Cannot be private or lazy loading breaks!

@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Tests
             m_sampleHostNation = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
             MockRepositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
             PrepareMeetingRepository();
-            MockRepositoryFacade.ParticipatingEntityRepository = RepositoryFacadeMocker.MockNationSetup().Object;
+            MockRepositoryFacade.DocumentOwnerRepository = RepositoryFacadeMocker.MockNationSetup().Object;
             MockRepositoryFacade.GroupRepository = RepositoryFacadeMocker.MockGroupSetup().Object;
         }
 

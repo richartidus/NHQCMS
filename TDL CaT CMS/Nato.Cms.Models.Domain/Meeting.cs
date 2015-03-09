@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents the physical sit down meeting of a meeting period
     /// </summary>
-    public class Meeting : DataStoreEntityBase<Meeting, int>
+    public class Meeting : DataStoreEntityBase< int>
     {
         /// <summary>
         /// Member variable for property <see cref="Start"/>
@@ -99,7 +99,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Hosts of the meeting
         /// </summary>
-        public virtual ParticipatingEntity Host { get; set; }
+        public virtual DocumentOwner Host { get; set; }
 
         /// <summary>
         /// Database id of the group
@@ -125,7 +125,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="number">Meeting number</param>
         /// <param name="id">Id of the meeting</param>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors",Justification = "Supressed as warning due to Entity framework")]
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors",Justification = "Supressed warning as property is only virtual due to Entity framework")]
         public Meeting(int number,DateTime start,DateTime end, Group group, int id = default(int))
             : base(id)
         {

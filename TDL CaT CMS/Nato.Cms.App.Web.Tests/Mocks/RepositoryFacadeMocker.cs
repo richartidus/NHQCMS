@@ -27,6 +27,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockMovementHistory = new Mock<IMovementHistoryRepository>();
             var mockMovement = new Mock<IMovementRepository>();
             var mockNatoRankTitle = new Mock<INatoRankTitleRepository>();
+            var mockParticipatingEntity = new Mock<IDocumentOwnerRepository>();
             var mockCommunity = new Mock<ICommunityRepository>();
             var mockConfigurationItemEdition = new Mock<IConfigurationItemEditionRepository>();
             var mockFileType = new Mock<IFileTypeRepository>();
@@ -120,7 +121,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
 
         }
 
-        public static Mock<IParticipatingEntityRepository> MockNationSetup()
+        public static Mock<IDocumentOwnerRepository> MockNationSetup()
         {
             Nation nation = new Nation("United Kingdom", 1)
             {
@@ -128,7 +129,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 ShortAbbreviation = "GB"
             };
 
-            var nationRepo = new Mock<IParticipatingEntityRepository>();
+            var nationRepo = new Mock<IDocumentOwnerRepository>();
 
             nationRepo.Setup(n => n.Get<Nation>(nation.Id)).Returns(nation);
 
@@ -137,14 +138,14 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             return nationRepo;
         }
 
-        public static Mock<IParticipatingEntityRepository> MockSupportStaffSetup()
+        public static Mock<IDocumentOwnerRepository> MockSupportStaffSetup()
         {
             var supportStaff = new SupportStaff("Data Link Support Staff", 1)
             {
                 Abbreviation = "DLSS"
             };
 
-            var participatingEntityRepo = new Mock<IParticipatingEntityRepository>();
+            var participatingEntityRepo = new Mock<IDocumentOwnerRepository>();
 
             participatingEntityRepo.Setup(n => n.Get<SupportStaff>(supportStaff.Id)).Returns(supportStaff);
 
