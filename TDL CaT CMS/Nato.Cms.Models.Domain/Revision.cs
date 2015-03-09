@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Revision of a document
     /// </summary>
-    public class Revision : DataStoreEntityBase<Revision, int>
+    public class Revision : DataStoreEntityBase< int>
     {
         private Meeting m_meeting;
         private File m_file;

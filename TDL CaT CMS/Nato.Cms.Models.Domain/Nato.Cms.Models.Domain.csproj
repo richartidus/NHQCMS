@@ -76,7 +76,6 @@
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
-    <Compile Include="JoinedDocumentFileRevision.cs" />
     <Compile Include="NatoAgency.cs" />
     <Compile Include="File.cs" />
     <Compile Include="Revision.cs" />

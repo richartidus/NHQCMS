@@ -133,7 +133,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             var file = new File(string.Empty, docType.FileType, user);
 
-            Revision document = new Revision(string.Empty,0, meeting,classifications.First(),releasabilities.First(),file)
+            Revision document = new Revision(string.Empty, 0, meeting, classifications.First(), releasabilities.First(),
+                file);
 
             Dictionary<int, int> configNumbers = new Dictionary<int, int>();
 
@@ -321,18 +322,7 @@ namespace Nato.Cms.App.Web.Controllers
             return currentWpCount + 1;
         }
 
-        /// <summary>
-        /// Gets file revisions and their documents joined.
-        /// </summary>
-        /// <returns>Enumerable of object containing a file revision & the associated document.</returns>
-        private IEnumerable<JoinedDocumentFileRevision> GetJoinedDocumentFileRevision()
-        {
-            return _repositoryFacade.FileBaseRepository.Get<FileRevision>()
-                .Join(_repositoryFacade.DocumentRepository.Get(), revision => revision.DocumentId,
-                    document => document.Id,
-                    (fileRevision, document) => new JoinedDocumentFileRevision(fileRevision, document));
-        }
-
+     
         /// <summary>
         /// update the document name
         /// </summary>
