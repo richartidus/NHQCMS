@@ -3,7 +3,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Represents that priority of a data link implementation
     /// </summary>
-    public class DataLinkImplementationPriority:DataStoreEntityBase<DataLinkImplementationPriority,int>
+    public class DataLinkImplementationPriority:DataStoreEntityBase<int>
     {
         /// <summary>
         /// Name of the priority

@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
 
             //When m_repository.Save is called using a Community object, run the callback.
-            //Callback captures paramater passed to m_repository.Save and stores it in local variable.
+            //Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Community>()))
                 .Callback<Community>(passedToMethod => passedObject = passedToMethod);
 

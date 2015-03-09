@@ -18,5 +18,12 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
         /// <param name="group">Group to retrieve meetings for</param>
         /// <returns>Meetings for group</returns>
         IEnumerable<Meeting> Get(Group group);
+
+        /// <summary>
+        /// Gets the current meeting for the passed group.
+        /// </summary>
+        /// <param name="group">The group to get the meeting for.</param>
+        /// <returns>The current meeting for the group if there is one, null otherwise.</returns>
+        Meeting GetCurrentMeetingForGroup(Group group);
     }
 }

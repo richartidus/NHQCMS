@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Contains details of a platform within the NTDLIP
     /// </summary>
-    public class Platform:DataStoreEntityBase<Platform,int>
+    public class Platform:DataStoreEntityBase<int>
     {
         /// <summary>
         /// Name of the platform
@@ -38,7 +38,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <summary>
         /// Entity that owns the platform
         /// </summary>
-        public virtual ParticipatingEntity Owner { get; set; }
+        public virtual DocumentOwner Owner { get; set; }
 
         /// <summary>
         /// User to last modify the platform
@@ -88,7 +88,8 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <param name="owner">Owner of the platform</param>
         /// <param name="service">Service</param>
         /// <param name="id">Id of the platform</param>
-        public Platform(string name,ParticipatingEntity owner, Service service,int id = default(int)) : base(id)
+        public Platform(string name, DocumentOwner owner, Service service, int id = default(int))
+            : base(id)
         {
             Name = name;
             Service = service;

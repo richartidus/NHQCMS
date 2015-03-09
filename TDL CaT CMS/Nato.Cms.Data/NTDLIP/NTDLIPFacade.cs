@@ -12,7 +12,7 @@ namespace Nato.Cms.Data.NTDLIP
         public ICategoryRepository CategoryRepository;
         public IDataLinkRepository DataLinkRepository;
        
-        public IParticipatingEntityRepository ParticipatingEntityRepository;
+        public IDocumentOwnerRepository DocumentOwnerRepository;
 
         public NtdlipFacade(IServiceRepository serviceRepository,
             IPlatformRepository platformRepository,
@@ -20,7 +20,7 @@ namespace Nato.Cms.Data.NTDLIP
             IDataLinkImplementationPriorityRepository dataLinkImplementationPriorityRepository,
             ICategoryRepository categoryRepository,
             IDataLinkRepository dataLinkRepository,         
-            IParticipatingEntityRepository participatingEntityRepository)
+            IDocumentOwnerRepository documentOwnerRepository)
         {
             ServiceRepository = serviceRepository;
             PlatformRepository = platformRepository;
@@ -28,7 +28,7 @@ namespace Nato.Cms.Data.NTDLIP
             DataLinkImplementationPriorityRepository = dataLinkImplementationPriorityRepository;
             CategoryRepository = categoryRepository;
             DataLinkRepository = dataLinkRepository;       
-            ParticipatingEntityRepository = participatingEntityRepository;
+            DocumentOwnerRepository = documentOwnerRepository;
         }
     }
 }

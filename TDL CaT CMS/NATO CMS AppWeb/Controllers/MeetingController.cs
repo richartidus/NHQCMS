@@ -142,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group,model.Id)
             {
-                Host = model.HostId !=null? _repositoryFacade.ParticipatingEntityRepository.Get(model.HostId.Value):null,
+                Host = model.HostId !=null? _repositoryFacade.DocumentOwnerRepository.Get(model.HostId.Value):null,
                 Location = model.Location
             };
             return newMeeting;
@@ -193,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var meetingToUpdate = _repositoryFacade.MeetingRepository.Get(model.Id);
                     meetingToUpdate.ChangesDates(model.Start, model.End);
-                    meetingToUpdate.Host = model.HostId!=null?_repositoryFacade.ParticipatingEntityRepository.Get(model.HostId.Value):null;
+                    meetingToUpdate.Host = model.HostId!=null?_repositoryFacade.DocumentOwnerRepository.Get(model.HostId.Value):null;
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
 
@@ -233,7 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Select list</returns>
         private SelectList BuildAvailableHostsSelectList()
         {
-            return new SelectList(_repositoryFacade.ParticipatingEntityRepository.Get(), "Id", "Name");
+            return new SelectList(_repositoryFacade.DocumentOwnerRepository.Get(), "Id", "Name");
         }
 
         /// <summary>

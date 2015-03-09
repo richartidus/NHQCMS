@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a support staff group.
     /// </summary>
-    public class SupportStaff : ParticipatingEntity
+    public class SupportStaff : DocumentOwner
     {
         /// <summary>
         /// The length of the abbreviation.
@@ -32,12 +32,18 @@ namespace Nato.Cms.Models.Domain
         public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[-a-zA-Z0-9/& ]+$";
 
         /// <summary>
-        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        /// Constructor for EF
         /// </summary>
-        protected SupportStaff() : base(ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.NatoBody, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION) { }
+        protected SupportStaff():this(string.Empty)
+        {
+        }
 
-        public SupportStaff(string name, int id = default(int))
-            : base(id, name, ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, ParticipatingEntityType.NatoBody, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION)
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name"></param>
+        public SupportStaff(string name, int id= default(int))
+            : base(name, ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,id)
         {
 
         }

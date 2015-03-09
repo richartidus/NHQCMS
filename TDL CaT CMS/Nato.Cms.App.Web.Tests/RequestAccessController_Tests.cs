@@ -10,6 +10,7 @@ using Nato.Cms.Models.Domain;
 using System;
 using System.Web.Mvc;
 using System.Web.UI;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.MembershipService;
@@ -138,8 +139,9 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.Object.UserRepository = GetMockUserRepoWithMockTransaction().Object;
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
+            var mockLogger = new Mock<ILogger>();
 
-            var controller = new RequestAccessController(mockFacade.Object, mockUrlService.Object, mockMailHandler.Object);
+            var controller = new RequestAccessController(mockFacade.Object, mockUrlService.Object, mockMailHandler.Object, mockLogger.Object);
 
             return controller;
         }

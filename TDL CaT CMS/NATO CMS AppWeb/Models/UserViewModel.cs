@@ -1,5 +1,6 @@
 using Nato.Cms.Common;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
@@ -221,5 +222,15 @@ namespace Nato.Cms.App.Web.Models
         /// List of support staff for the support staff dropdown.
         /// </summary>
         public SelectList SupportStaffs { get; set; }
+
+        /// <summary>
+        /// List of active accounts that the user has.
+        /// </summary>
+        public List<Account> Accounts { get; set; }
+
+        /// <summary>
+        /// Whether the user this object represents is the same as the logged in user.
+        /// </summary>
+        public bool IsCurrentUser { get; set; }
     }
 }

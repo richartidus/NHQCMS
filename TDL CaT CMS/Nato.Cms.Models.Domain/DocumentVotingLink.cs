@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class DocumentVotingLink : DataStoreEntityBase<DocumentVotingLink, int>
+    public class DocumentVotingLink : DataStoreEntityBase< int>
     {
         [ForeignKey("Revision")]
         public int RevisionId { get; private set; }

@@ -390,6 +390,18 @@
     <Compile Include="Migrations\201503091105193_RemoveInheritanceBetweenFileAndRevision.Designer.cs">
       <DependentUpon>201503091105193_RemoveInheritanceBetweenFileAndRevision.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503021129536_RenamePartcipatingEntities.cs" />
+    <Compile Include="Migrations\201503021129536_RenamePartcipatingEntities.Designer.cs">
+      <DependentUpon>201503021129536_RenamePartcipatingEntities.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503021636526_AddNatoAgency.cs" />
+    <Compile Include="Migrations\201503021636526_AddNatoAgency.Designer.cs">
+      <DependentUpon>201503021636526_AddNatoAgency.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs" />
+    <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.Designer.cs">
+      <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -485,9 +497,10 @@
     <Compile Include="ModelMapping\MovementHistoryMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\MultiLinkDocumentMap.cs" />
+    <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
     <Compile Include="ModelMapping\SupportStaffMap.cs" />
     <Compile Include="ModelMapping\NatoBodyMap.cs" />
-    <Compile Include="ModelMapping\ParticipatingEntityMap.cs" />
+    <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
     <Compile Include="ModelMapping\SectionHeaderMap.cs" />
@@ -532,6 +545,7 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Repositories\NatoAgencyRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\FileRepository.cs" />
@@ -555,7 +569,8 @@
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRejectionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMovementRepository.cs" />
     <Compile Include="Repositories\CommunityRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IParticipatingEntityRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\INatoAgencyRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IDocumentOwnerRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INotificationRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IRevisionRepository.cs" />
@@ -566,7 +581,7 @@
     <Compile Include="Repositories\MeetingRepository.cs" />
     <Compile Include="Repositories\MovementHistoryRepository.cs" />
     <Compile Include="Repositories\MovementRepository.cs" />
-    <Compile Include="Repositories\ParticipatingEntityRepository.cs" />
+    <Compile Include="Repositories\DocumentOwnerRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IVotingHistoryRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IVotingPeriodRepository.cs" />
     <Compile Include="Repositories\AccountRepository.cs" />
@@ -899,6 +914,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503091105193_RemoveInheritanceBetweenFileAndRevision.resx">
       <DependentUpon>201503091105193_RemoveInheritanceBetweenFileAndRevision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503021129536_RenamePartcipatingEntities.resx">
+      <DependentUpon>201503021129536_RenamePartcipatingEntities.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503021636526_AddNatoAgency.resx">
+      <DependentUpon>201503021636526_AddNatoAgency.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.resx">
+      <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
