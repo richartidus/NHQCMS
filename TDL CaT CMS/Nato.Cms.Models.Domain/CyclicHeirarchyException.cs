@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Thrown when the proposed heirarchy change would result in a cyclic heirarchy
+    /// Thrown when the proposed hierarchy change would result in a cyclic hierarchy
     /// </summary>
     [Serializable]
     public class CyclicHeirarchyException:ApplicationException
@@ -41,9 +41,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Serialisation constructor
+        /// Serialization constructor
         /// </summary>
-        /// <param name="info">Serilalization information</param>
+        /// <param name="info">Serialization information</param>
         /// <param name="context">Context to write to</param>
         protected CyclicHeirarchyException(SerializationInfo info, StreamingContext context):base(info,context)
         {
