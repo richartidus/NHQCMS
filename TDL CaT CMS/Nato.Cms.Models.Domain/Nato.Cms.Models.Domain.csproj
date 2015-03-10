@@ -76,6 +76,7 @@
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="NatoAgency.cs" />
     <Compile Include="FileBase.cs" />
     <Compile Include="FileRevision.cs" />
     <Compile Include="HomeGroupLinkModel.cs" />
@@ -89,7 +90,8 @@
     <Compile Include="NTDLIP\DataLinkImplementationPriority.cs" />
     <Compile Include="NTDLIP\DataLinkImplementationStatus.cs" />
     <Compile Include="NTDLIP\Service.cs" />
-    <Compile Include="ParticipatingEntity.cs" />
+    <Compile Include="NatoWorkingStructureEntity.cs" />
+    <Compile Include="DocumentOwner.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />
     <Compile Include="FileStatus.cs" />

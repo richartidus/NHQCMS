@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing a table of support staff.</returns>
         public ActionResult Index()
         {
-            var supportStaffs = m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>();
+            var supportStaffs = m_repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>();
             return View("Index", supportStaffs);
         }
 
@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var domainModel = ConvertToDomainModel(viewModel);
-                    m_repositoryFacade.ParticipatingEntityRepository.Save(domainModel);
+                    m_repositoryFacade.DocumentOwnerRepository.Save(domainModel);
 
                     result = RedirectToAction("Index");
                 }
@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var entity = m_repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>(id);
+                var entity = m_repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>(id);
                 var viewModel = ConvertToViewModel(entity);
                 result = View("Update", viewModel);
             }
@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(viewModel);
-                    m_repositoryFacade.ParticipatingEntityRepository.Save(entity);
+                    m_repositoryFacade.DocumentOwnerRepository.Save(entity);
                     result = RedirectToAction("Index");
                 }
                 catch (DbUpdateException ex)

@@ -7,6 +7,7 @@ using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 
@@ -96,7 +97,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked account repository with test data.</returns>
         public static Mock<IAccountRepository> GetPreparedMockAccountRepository()
         {
-            var mockAccountRepo = GetMockedRepositoryWithSamples<IAccountRepository, Account>(GetSampleAccounts());
+            var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<IAccountRepository, Account>(GetSampleAccounts());
             return mockAccountRepo;
         }
 
@@ -192,7 +193,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked NatoRankTitle repository with test data.</returns>
         public static Mock<INatoRankTitleRepository> GetPreparedMockNatoRankTitleRepository()
         {
-            var mockRankTitleRepo = GetMockedRepositoryWithSamples<INatoRankTitleRepository, NatoRankTitle>(GetSampleRankTitles());
+            var mockRankTitleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<INatoRankTitleRepository, NatoRankTitle>(GetSampleRankTitles());
             return mockRankTitleRepo;
         }
 
@@ -202,7 +203,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked Group repository with test data.</returns>
         public static Mock<IGroupRepository> GetPreparedMockGroupRepository()
         {
-            var mockGroupRepo = GetMockedRepositoryWithSamples<IGroupRepository, Group>(GetSampleGroups());
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<IGroupRepository, Group>(GetSampleGroups());
             return mockGroupRepo;
         }
 
@@ -211,9 +212,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
         /// </summary>
         /// <returns>Mocked Participating Entity repository with test data.</returns>
-        public static Mock<IParticipatingEntityRepository> GetPreparedMockParticipatingEntityRepo()
+        public static Mock<IDocumentOwnerRepository> GetPreparedMockParticipatingEntityRepo()
         {
-            var mockParticipatingEntityRepo = new Mock<IParticipatingEntityRepository>();
+            var mockParticipatingEntityRepo = new Mock<IDocumentOwnerRepository>();
 
             var testSupportStaff = GetSampleSupportStaff();
             mockParticipatingEntityRepo.Setup(repo => repo.Get<SupportStaff>(testSupportStaff.Id)).Returns(testSupportStaff);
@@ -225,31 +226,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockParticipatingEntityRepo.Setup(repo => repo.Get<Nation>(testNation.Id)).Returns(testNation);
 
             return mockParticipatingEntityRepo;
-        }
-
-        /// <summary>
-        /// Gets a mocked repository and sets it up to return the provided sample models.
-        /// </summary>
-        /// <typeparam name="TRepository">The type of repository to mock.</typeparam>
-        /// <typeparam name="TModel">The model to use in the mock repository.</typeparam>
-        /// <param name="samples">List of sample models that the repository will return.</param>
-        /// <returns>Mocked repository containing passed samples.</returns>
-        private static Mock<TRepository> GetMockedRepositoryWithSamples<TRepository, TModel>(List<TModel> samples)
-            where TRepository : class, IBasicRepository<TModel, int>
-            where TModel : DataStoreEntityBase<TModel, int>
-        {
-            var repository = new Mock<TRepository>();
-
-            repository.Setup(repo => repo.Get(false)).Returns(samples);
-            repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false))
-                .Returns<Expression<Func<TModel, bool>>, bool>((expression, includeArchived) => samples.Where(expression.Compile()));
-
-            foreach (var sample in samples)
-            {
-                repository.Setup(repo => repo.Get(sample.Id)).Returns(sample);
-            }
-
-            return repository;
         }
 
         /// <summary>

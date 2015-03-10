@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareSampleNationRepository()
         {
-            var mockNationRepo = new Mock<IParticipatingEntityRepository>();
+            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
             mockNationRepo.Setup(r => r.Get<Nation>(false))
                 .Returns
                 (
@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Tests
             mockNationRepo.Setup(r => r.Get<Nation>(m_SampleCustodian.Id))
                 .Returns(m_SampleCustodian);
 
-            MockRepositoryFacade.ParticipatingEntityRepository = mockNationRepo.Object;
+            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
         }
 
 

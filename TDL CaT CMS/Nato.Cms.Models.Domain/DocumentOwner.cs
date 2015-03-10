@@ -8,36 +8,24 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Participating Entities are either Nations or agencies that participate in the system
+    /// Document owners are a <see cref="NatoWorkingStructureEntity"/>" who can produce documents within the CMS
     /// </summary>
-    public abstract class ParticipatingEntity : DataStoreEntityBase<ParticipatingEntity, int>
+    public abstract class DocumentOwner : NatoWorkingStructureEntity
     {
-        public const int NAME_MAX_LENGTH = 60;
-
-        /// <summary>
-        /// Member variable for <see cref="Name"/> property
-        /// </summary>
-        private string m_Name = string.Empty;
-
         /// <summary>
         /// Maximum length of standard abbreviation
         /// </summary>
-        public readonly ushort m_Abbreviation_Max_Length;
+        private readonly ushort m_Abbreviation_Max_Length;
 
         /// <summary>
         /// The type of abbreviation length.
         /// </summary>
-        public readonly AbbreviationLengthType m_AbbreviationLengthType;
+        private readonly AbbreviationLengthType m_AbbreviationLengthType;
 
         /// <summary>
         /// The regex to check for a valid abbreviation.
         /// </summary>
-        public readonly string m_AbbreviationValidRegex;
-
-        /// <summary>
-        /// The regex to check for a valid name.
-        /// </summary>
-        public readonly string m_NameValidRegex;
+        private readonly string m_AbbreviationValidRegex;
 
         /// <summary>
         /// Member variable for <see cref="Abbreviation"/> property
@@ -104,65 +92,22 @@ namespace Nato.Cms.Models.Domain
             var regEx = new Regex(abbreviationRegex);
             return regEx.IsMatch(abbreviation);
         }
-
-        /// <summary>
-        /// Full name of the nation
-        /// </summary>
-        public string Name
-        {
-            get
-            {
-                return m_Name;
-            }
-            set
-            {
-                value = value.Trim();
-                if (NameContainsIlegalCharacters(value, m_NameValidRegex))
-                    throw new ArgumentException("Name");
-                m_Name = value;
-            }
-        }
-
-        /// <summary>
-        /// Checks that the name doesn't contain invalid characters
-        /// </summary>
-        /// <param name="name">Name to check</param>
-        /// <returns>Result of test</returns>
-        private bool NameContainsIlegalCharacters(string name, string nameRegex)
-        {
-            var regEx = new Regex(nameRegex);
-            var result = !regEx.IsMatch(name);
-            return result;
-        }
-
-        /// <summary>
-        /// Type of participating entity
-        /// </summary>
-        public ParticipatingEntityType Type { get; set; }
-
+  
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="abbreviation"></param>
-        protected ParticipatingEntity(int id, string name, ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, ParticipatingEntityType type, string nameValidRegex)
-            : base(id)
+        /// <param name="name">Name of the document owner</param>
+        /// <param name="abbreviationLength">Length of abbreviation</param>
+        /// <param name="abbreviationLengthType">Whether lenghth of abbreviation is max value or require number</param>
+        /// <param name="abbreviationValidRegex">Regex for validating abbreviation of document owner</param>
+        /// <param name="nameValidRegex">Regex for validating name of document owner</param>
+        /// <param name="id">Database id of the document owner</param>
+        protected DocumentOwner(string name, ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, string nameValidRegex,int id)
+            :base(name,nameValidRegex,id)
         {
             m_Abbreviation_Max_Length = abbreviationLength;
             m_AbbreviationLengthType = abbreviationLengthType;
-            m_AbbreviationValidRegex = abbreviationValidRegex;
-            m_NameValidRegex = nameValidRegex;
-            Name = name;
-        }
-
-        /// <summary>
-        /// Entity framework constructor
-        /// </summary>
-        protected ParticipatingEntity(ushort abbreviationLength, AbbreviationLengthType abbreviationLengthType, string abbreviationValidRegex, ParticipatingEntityType type, string nameValidRegex)
-        {
-            m_Abbreviation_Max_Length = abbreviationLength;
-            m_AbbreviationLengthType = abbreviationLengthType;
-            m_AbbreviationValidRegex = abbreviationValidRegex;
-            m_NameValidRegex = nameValidRegex;
+            m_AbbreviationValidRegex = abbreviationValidRegex;         
         }
     }
 
@@ -181,15 +126,4 @@ namespace Nato.Cms.Models.Domain
         Max = 1
     }
 
-    /// <summary>
-    /// Type of participating entity
-    /// </summary>
-    public enum ParticipatingEntityType : byte 
-    {
-        Nation = 0,
-        NatoBody = 1,
-        NonNatoAgency = 2,
-        NatoAgency = 3,
-        SupportStaff = 4
-    }
 }

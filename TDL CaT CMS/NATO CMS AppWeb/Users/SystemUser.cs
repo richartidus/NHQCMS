@@ -675,7 +675,7 @@ namespace Nato.Cms.App.Web.Users
         /// <summary>
         /// The body the user is associated with.
         /// </summary>
-        public ParticipatingEntity AssociatedBody
+        public DocumentOwner AssociatedBody
         {
             get
             {
@@ -704,7 +704,7 @@ namespace Nato.Cms.App.Web.Users
         /// <summary>
         /// Gets the users participating entity (null if no CMS user, associated body if they have one, nation otherwise).
         /// </summary>
-        public ParticipatingEntity ParticipatingEntity
+        public DocumentOwner ParticipatingEntity
         {
             get
             {

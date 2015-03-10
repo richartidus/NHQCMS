@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class MovementHistory : DataStoreEntityBase<MovementHistory, int>
+    public class MovementHistory : DataStoreEntityBase< int>
     {
         [ForeignKey("ChangeProp")]
         public int ChangePropId { get; private set; }

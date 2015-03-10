@@ -12,8 +12,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
 
@@ -48,6 +48,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IProfileService m_profileService = default(IProfileService);
 
+        /// <summary>
+        /// Service for generating URLs.
+        /// </summary>
         private readonly IUrlService m_urlService = default(IUrlService);
 
         /// <summary>
@@ -63,7 +66,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Group controller constructor
         /// </summary>
-        /// <param name="repositoryFacade"></param>
         public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
         {
             _repositoryFacade = repositoryFacade;
@@ -112,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            var supportGroups = _repositoryFacade.ParticipatingEntityRepository.Get<SupportStaff>().Select(m => new { Id = m.Id, Name = m.Name });
+            var supportGroups = _repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>().Select(m => new { Id = m.Id, Name = m.Name });
             ViewBag.SupportStaffSelection = supportGroups;
         }
 
@@ -322,7 +324,43 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participants = GetParticipantsForGroup(id);
 
+            TempData["AllowMoreUserDetails"] = AllowMoreUserDetails(id);
+
             return View("Participants", participants);
+        }
+
+        /// <summary>
+        /// Determines if the current user should be able to view more details for a user from the participants list.
+        /// </summary>
+        /// <param name="groupId">ID of the group the participants list is for.</param>
+        /// <returns>True if the current user can view more details, false otherwise.</returns>
+        private bool AllowMoreUserDetails(int groupId)
+        {
+            var moreUserDetailsAllowed = false;
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Account.Roles.Manager)
+            {
+                moreUserDetailsAllowed = true;
+            }
+
+            return moreUserDetailsAllowed;
+        }
+
+        /// <summary>
+        /// Gets the passed users role within the passed group.
+        /// </summary>
+        /// <param name="user">The user to check the role of.</param>
+        /// <param name="groupId">Database ID of the group the role is for.</param>
+        /// <returns>The users role within the group.</returns>
+        private Account.Roles GetUserRoleInGroup(User user, int groupId)
+        {
+            var roleInGroup = _repositoryFacade.AccountRepository.Get(account =>
+                account.User.Id == user.Id
+                && account.Status == Account.AccountStatus.Activated
+                && account.Group.Id == groupId).Select(account => account.Role).First();
+
+            return roleInGroup;
         }
 
         /// <summary>
@@ -343,7 +381,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var participantViewModel = GetParticipantViewModelFromUser(account.User, IsAccountHeadOfDelegation(account), IsAccountManager(account));
+                var participantViewModel = GetParticipantViewModelFromUser(account.User, account.Role);
                 participantsList.Add(participantViewModel);
             }
 
@@ -352,45 +390,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets whether the passed account is a Head of Delegation or not.
-        /// </summary>
-        /// <param name="account">The account to check for HoD role.</param>
-        /// <returns>True if account is a HoD, false otherwise.</returns>
-        private bool IsAccountHeadOfDelegation(Account account)
-        {
-            return account.Role == Account.Roles.HeadOfDelegation;
-        }
-
-        /// <summary>
-        /// Gets whether the passed account is a Manager or not.
-        /// </summary>
-        /// <param name="account">The account to check for manager role.</param>
-        /// <returns>True if account is a manager, false otherwise.</returns>
-        private bool IsAccountManager(Account account)
-        {
-            return account.Role == Account.Roles.Manager;
-        }
-
-        /// <summary>
         /// Converts a User domain model to a Participant view model.
         /// </summary>
         /// <param name="user">The user domain model to convert from.</param>
-        /// <param name="isHeadOfDelegation">Whether the participant should be marked as a Head of Delegation or not.</param>
-        /// <param name="isManager">Whether the participant should be marked as a Manager or not.</param>
+        /// <param name="groupPosition">The users account role (position in group).</param>
         /// <returns>Participant view model with passed users data in it.</returns>
-        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, bool isHeadOfDelegation, bool isManager)
+        private ParticipantsViewModel GetParticipantViewModelFromUser(User user, Account.Roles groupPosition)
         {
             var participantViewModel = new ParticipantsViewModel
             {
-                UserId             = user.Id,
-                LastName           = user.LastName,
-                FirstName          = user.FirstName,
-                Nationality        = user.Nationality.Name,
-                IsHeadOfDelegation = isHeadOfDelegation,
-                IsManager          = isManager,
-                Status             = user.Status.ToString(),
-                SubStatus          = user.SubStatus.ToString(),
-                Organisation       = user.Organisation
+                UserId        = user.Id,
+                Nation        = user.Nationality.Name,
+                Status        = user.Status.ToString(),
+                Name          = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
+                GroupPosition = EnumHelper.GetValueDisplayName<Account.Roles>(groupPosition),
+                Email         = user.Email,
+                Phone         = user.Phone,
+                Organisation  = user.Organisation,
+                Position      = user.Position
             };
 
             return participantViewModel;
@@ -429,37 +446,34 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            using(var transaction = _repositoryFacade.AccountRepository.BeginTransaction())
+            try
             {
-                try
-                {
-                    var group = _repositoryFacade.GroupRepository.Get(id);
+                var group = _repositoryFacade.GroupRepository.Get(id);
 
-                    if (CurrentUserHasGroupAccount(group))
-                    {
-                        throw new GroupAccountExistsException(String.Format(
-                            "Group {0} already contains an account for the current user.", group.Name));
-                    }
-
-                    var viewModel = new RequestAccountViewModel
-                    {
-                        GroupId = group.Id,
-                        GroupName = group.Name,
-                        UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
-                    };
-
-                    result = View("JoinRequest", viewModel);
-                }
-                catch (EntityNotFoundException ex)
+                if (CurrentUserHasGroupAccount(group))
                 {
-                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+                    throw new GroupAccountExistsException(String.Format(
+                        "Group {0} already contains an account for the current user.", group.Name));
                 }
-                catch (GroupAccountExistsException ex)
+
+                var viewModel = new RequestAccountViewModel
                 {
-                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
-                }
+                    GroupId = group.Id,
+                    GroupName = group.Name,
+                    UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute))
+                };
+
+                result = View("JoinRequest", viewModel);
             }
-
+            catch (EntityNotFoundException ex)
+            {
+                result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", ex.Message);
+            }
+            catch (GroupAccountExistsException ex)
+            {
+                result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", ex.Message);
+            }
+            
             return result;
         }
 
@@ -509,6 +523,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Checks to see if the current user has an account within the passed group.
+        /// </summary>
+        /// <param name="group">The group to check if the user has an account in.</param>
+        /// <returns>True if the user has an account in the passed group, false otherwise.</returns>
         private bool CurrentUserHasGroupAccount(Group group)
         {
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
@@ -516,6 +535,11 @@ namespace Nato.Cms.App.Web.Controllers
             return group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser));
         }
 
+        /// <summary>
+        /// Fills in the properties on the JoinGroupRequestViewModel.
+        /// </summary>
+        /// <param name="model">The model to be populated.</param>
+        /// <returns>Populated view model.</returns>
         private RequestAccountViewModel PopulateJoinGroupRequestViewModel(RequestAccountViewModel model)
         {
             var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
@@ -560,6 +584,93 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return status;
+        }
+
+        /// <summary>
+        /// Shows a view to confirm that the user wants to be removed from the passed group.
+        /// </summary>
+        /// <returns>View containing confirmation message.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult Remove(int id)
+        {
+            var result = default(ActionResult);
+
+            var group = _repositoryFacade.GroupRepository.Get(id);
+
+
+            if (group == null)
+            {
+                result = new HttpNotFoundResult();
+            }
+            else
+            {
+                var viewModel = ConvertToRemoveGroupViewModel(group);
+                result = View("Remove", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Removes a users group account.
+        /// </summary>
+        /// <param name="model">The data passed from the remove view.</param>
+        /// <returns>Redirect to group list on success, remove page with error otherwise.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("id")]
+        public ActionResult Remove(RemoveGroupViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                model = ConvertToRemoveGroupViewModel(_repositoryFacade.GroupRepository.Get(model.Id));
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                    _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+
+                using (var transaction = _repositoryFacade.AccountRepository.BeginTransaction())
+                {
+                    try
+                    {
+                        var accountId = _repositoryFacade.AccountRepository.Get(account =>
+                            account.User.Id == currentUser.CmsUser.Id
+                            && account.Group.Id == model.Id
+                            && account.Status == Account.AccountStatus.Activated)
+                            .Select(account => account.Id).First();
+
+                        _repositoryFacade.AccountRepository.Delete(accountId);
+                        transaction.Commit();
+
+                        TempData["AccountRemoved"] = model.Name;
+                        result = RedirectToAction("JoinList");
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+            else
+            {
+                result = View("Remove", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Converts a Group to a RemoveGroupViewModel.
+        /// </summary>
+        /// <param name="group">The group to convert to the remove view model.</param>
+        /// <returns>View model.</returns>
+        private RemoveGroupViewModel ConvertToRemoveGroupViewModel(Group group)
+        {
+            var viewModel = new RemoveGroupViewModel(group.Id, group.Name);
+            return viewModel;
         }
     }
 }
