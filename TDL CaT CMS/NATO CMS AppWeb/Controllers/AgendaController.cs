@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Manage(int id)
         {
             var meetingForGroup = repository.MeetingRepository.Get(id);
-
+            var meetingAgendaIsClosed = HasAgendaBeenAgreed(id);
             var viewModel = new AgendaViewModel
             {
                 Section_Header_Meeting_Number = meetingForGroup.Number,
@@ -49,8 +49,21 @@ namespace Nato.Cms.App.Web.Controllers
                 Group_Id = meetingForGroup.GroupId,
                 MeetingId = id
             };
-
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Given the Meeting Id that the Agenda Meeting belongs to, return
+        /// whether the Agenda has already been agreed.
+        /// </summary>
+        /// <param name="meetingId">The Id of the Meeting that you want to find closure status for.</param>
+        /// <returns>True if the Agenda has been closed.</returns>
+        private bool HasAgendaBeenAgreed(int meetingId)
+        {
+            return repository.AgendaRepository
+                .Get(a => a.MeetingId == meetingId)
+                .Select(a => a.IsClosed)
+                .FirstOrDefault();
         }
 
         /// <summary>
