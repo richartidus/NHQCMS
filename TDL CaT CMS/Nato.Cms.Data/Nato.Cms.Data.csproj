@@ -497,7 +497,6 @@
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentMap.cs" />
-    <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\DocumentVotingLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
@@ -550,7 +549,6 @@
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentRepository.cs" />
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
-    <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\NatoAgencyRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
@@ -568,7 +566,6 @@
     <Compile Include="Repositories\RepositoryInterfaces\IConfigurationItemRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentNumberComponentOrderingRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IDocumentTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IFileTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IGroupRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMeetingRepository.cs" />

@@ -450,15 +450,16 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfDocumentTypes()
         {
-            var documentTypes = _repositoryFacade.DocTypeRepository.Get();
-            var documentTypeViewModel = new List<DocumentTypeViewModel>();
-            foreach (var item in documentTypes)
-            {
-                documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Title });
-            }
-            documentTypeViewModel = documentTypeViewModel.OrderByDescending(type => type.Title).ToList();
+            //var documentTypes = _repositoryFacade.DocTypeRepository.Get();
+            //var documentTypeViewModel = new List<DocumentTypeViewModel>();
+            //foreach (var item in documentTypes)
+            //{
+            //    documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Title });
+            //}
+            //documentTypeViewModel = documentTypeViewModel.OrderByDescending(type => type.Title).ToList();
 
-            return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
+            //return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -478,42 +479,6 @@ namespace Nato.Cms.App.Web.Controllers
                     });
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Use the <see cref="Revision"/> to get documents by groupId.
-        /// </summary>
-        /// <param name="groupId">Using FileRevision, access Meeting then groupId.</param>
-        /// <returns>List of Document Id's for a given group.</returns>
-        private IEnumerable<Revision> GetListOfDocumentIdsBasedOnGroup(int groupId)
-        {
-            return _repositoryFacade.RevisionRepository.Get(file => file.Meeting.GroupId == groupId);
-        }
-
-        /// <summary>
-        /// TypeId is contained within document under <see cref="FileTypeId"/>.
-        /// </summary>
-        /// <param name="typeId">A Document is related to a Document Type. Filter by typeId.</param>
-        /// <returns>It is the <see cref="DocumentType"/> that contains the name of the document which is why this is returned.</returns>
-        private IEnumerable<int> GetListOfDocumentIdsBasedOnDocumentType(int typeId)
-        {
-            var documentsWithMatchingType = _repositoryFacade.DocumentRepository
-                .Get(document => document.DocumentTypeId == typeId);
-            return documentsWithMatchingType.Select(document => document.Id);
-        }
-
-        /// <summary>
-        /// Where the Document is published, return all document of a given type.
-        /// </summary>
-        /// <param name="typeId">The unique Identity of the type which documents should be returned for.</param>
-        /// <returns>A list of published documents (where the file status is Accepted) based on the type given.</returns>
-        private IEnumerable<Document> PublishedDocumentsBasedOnType(int typeId)
-        {
-            return _repositoryFacade.DocumentRepository
-                .Get(
-                document => document.DocumentTypeId == typeId
-                    && document.GetPublishedRevisions().Count() > uint.MinValue
-                );
         }
 
         /// <summary>
@@ -583,7 +548,7 @@ namespace Nato.Cms.App.Web.Controllers
                     RevisionId = reference.DocumentId,
                     RevisionName = reference.Document.File.Name,
                     Group = reference.Document.Meeting.Group.Name,
-                    Type = reference.DocumentType.Title,
+                    //Type = reference.DocumentType.Title,
                 });
             }
             sortedReferenceViewModel = sortedReferenceViewModel

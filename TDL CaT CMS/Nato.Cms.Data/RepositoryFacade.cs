@@ -8,7 +8,6 @@ namespace Nato.Cms.Data
         public IConfigurationItemRepository ConfigItemRepository;
         public IMeetingRepository MeetingRepository;
         public IDocumentNumberComponentOrderingRepository DncoRepository;
-        public IDocumentTypeRepository DocTypeRepository;
         public IDocumentRepository DocumentRepository;
         public IClassificationRepository ClassificationRepository;
         public IReleasabilityRepository ReleasabilityRepository;
@@ -41,7 +40,6 @@ namespace Nato.Cms.Data
             IClassificationRepository classificationRepository,
             IDocumentNumberComponentOrderingRepository dncoRepo,
             IConfigurationItemRepository configRepo,
-            IDocumentTypeRepository docTypeRepository,
             IReleasabilityRepository releasabilityRepository,
             IUserRepository userRepository,
             IMovementHistoryRepository movementHistoryRepository,
@@ -70,7 +68,6 @@ namespace Nato.Cms.Data
             ClassificationRepository = classificationRepository;
             DncoRepository = dncoRepo;
             ConfigItemRepository = configRepo;
-            DocTypeRepository = docTypeRepository;
             ReleasabilityRepository = releasabilityRepository;
             UserRepository = userRepository;
             MovementHistoryRepository = movementHistoryRepository;

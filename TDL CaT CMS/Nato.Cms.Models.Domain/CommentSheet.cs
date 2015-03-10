@@ -13,24 +13,18 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual ChangeProposal ChangeProposal { get; set; }
      
-        public bool Linkable { get; private set; }
-
         /// <summary>
         /// Constructor for EF
         /// </summary>
         protected CommentSheet() { }
 
-
-        public CommentSheet(bool linkable,int changePropId,int nationId,int docTypeId, int id = default(int)) : base(docTypeId,nationId,id)
+        /// <summary>
+        /// Constructor
+        /// </summary>        
+        public CommentSheet(ChangeProposal changeProposal,DocumentOwner originator, int id = default(int)) : base(originator,id)
         {
-            ChangeProposalId = changePropId;
-            Linkable = linkable;
+            ChangeProposal = changeProposal;        
         }
-
-
-
-        [ForeignKey("ChangeProposal")]
-        public int ChangeProposalId { get; private set; }
         
     }
 }

@@ -40,10 +40,6 @@ namespace Nato.Cms.Models.Domain
         /// Object Link for <see cref="DocumentId"/>.
         /// </summary>
         public virtual Revision Document { get; set; }
-
-        /// <summary>
-        /// Object Link for <see cref="DocumentTypeId"/>
-        /// </summary>
-        public virtual DocumentType DocumentType { get; set; }
+       
     }
 }

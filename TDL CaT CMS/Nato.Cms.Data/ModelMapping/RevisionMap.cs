@@ -9,12 +9,10 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("Revision");
             HasKey(fr => fr.Id);
-            Property(fr => fr.Title).IsRequired();
-            Property(fr => fr.ClassificationId).IsRequired();
-            Property(fr => fr.ReleasabilityId).IsRequired();
+            HasRequired(fr => fr.Classification);
+            HasRequired(fr => fr.Releasability);
             Property(fr => fr.RevisionNumber).IsRequired();
-            Property(fr => fr.MeetingId).IsRequired();
-            Property(fr => fr.DocumentId).IsRequired();
+            HasRequired(fr => fr.Meeting);
             Property(f => f.Status).IsRequired();
         }
     }

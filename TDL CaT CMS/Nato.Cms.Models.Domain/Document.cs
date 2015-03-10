@@ -10,23 +10,23 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents Documents
     /// </summary>
-    public class Document : DataStoreEntityBase<int>
+    public abstract class Document : DataStoreEntityBase<int>
     {
-        /// <summary>
-        /// Type of document 
-        /// </summary>
-        public virtual DocumentType DocumentType { get; set; }
-
-        /// <summary>
-        /// Source of the document
-        /// </summary>
-        public virtual DocumentOwner Source { get; set; }
-
         /// <summary>
         /// Private collection behind <see cref="Revisions"/>
         /// </summary>
         private readonly ICollection<Revision> m_revisions = new Collection<Revision>();
+               
+        /// <summary>
+        /// Source of the document
+        /// </summary>
+        public virtual DocumentOwner Originator { get; private set; }
 
+        /// <summary>
+        /// Title of the document
+        /// </summary>
+        public string Title { get; set; }
+        
         /// <summary>
         /// Revisions for this document
         /// </summary>
@@ -35,23 +35,23 @@ namespace Nato.Cms.Models.Domain
             get
             { return m_revisions; }
         }
-                    
+
         /// <summary>
         /// EF constructor
         /// </summary>
-        protected Document() { }
+        protected Document()
+        {
+        }
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="docTypeId"></param>
-        /// <param name="id">Datastore id of the file</param>
-        /// <param name="nationId"></param>
-        public Document(int docTypeId, int nationId, int id = default(int))
+        /// <param name="originator">Originator of the document</param>
+        /// <param name="id">Id of the document</param>
+        protected Document(DocumentOwner originator, int id = default(int))
             : base(id)
         {
-            DocumentTypeId = docTypeId;
-            OriginatorId = nationId;
+            Originator = originator;
         }
       
         /// <summary>
@@ -96,18 +96,6 @@ namespace Nato.Cms.Models.Domain
             var latestRevisionNumber = GetPublishedRevisions().Max(r => r.RevisionNumber);
             return GetPublishedRevisions().FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
         }
-
-        /// <summary>
-        /// EF Foreign key
-        /// </summary>
-        [ForeignKey("DocumentType")]
-        public int DocumentTypeId { get; private set; }
-
-        /// <summary>
-        /// EF foreign key
-        /// </summary>
-        [ForeignKey("Source")]
-        public int OriginatorId { get; private set; }
 
     }
 }

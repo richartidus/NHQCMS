@@ -8,8 +8,8 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ChangeProposal : Document
     {
-        
-        
+
+
         /// <summary>
         /// 
         /// </summary>
@@ -31,28 +31,31 @@ namespace Nato.Cms.Models.Domain
         public virtual ConfigurationItem ConfigurationItem { get; set; }
 
         /// <summary>
+        /// The edition of the configuration item being targeted
+        /// </summary>
+        public virtual ConfigurationItemEdition TargetEdition { get; set; }
+
+        /// <summary>
         /// EF Constructor
         /// </summary>
         protected ChangeProposal() { }
 
         /// <summary>
-        /// 
+        /// Constructor
         /// </summary>
-        /// <param name="configurationItemId"></param>
+        /// <param name="originator"></param>
+        /// <param name="configurationItem"></param>
+        /// <param name="targetEdition"></param>
         /// <param name="number"></param>
-        /// <param name="docTypeId"></param>
-        /// <param name="nationId"></param>
         /// <param name="id"></param>
-        public ChangeProposal(int configurationItemId,int number,int docTypeId,int nationId,int id = default(int)):base (docTypeId,nationId,id)
+        public ChangeProposal(DocumentOwner originator, ConfigurationItem configurationItem, ConfigurationItemEdition targetEdition, int number, int id = default(int))
+            : base(originator, id)
         {
-            ConfigurationItemId = configurationItemId;
+            ConfigurationItem = configurationItem;
+            TargetEdition = targetEdition;
             Number = number;
         }
 
-        /// <summary>
-        /// EF foreign key
-        /// </summary>
-        [ForeignKey("ConfigurationItem")]
-        public int ConfigurationItemId { get; private set; }
+
     }
 }

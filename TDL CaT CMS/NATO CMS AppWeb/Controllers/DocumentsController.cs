@@ -51,31 +51,32 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
         {
-            User user = _repositoryFacade.UserRepository.Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
-                                _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            var fullDocList = _repositoryFacade.RevisionRepository.Get(r=>r.Meeting.Group.Id == groupId &&
-                (r.Status == RevisionStatus.Accepted || r.Document.OriginatorId ==user.Nationality.Id))
-                .OrderBy(f => f.DocumentId);
+            throw new NotImplementedException();
+            // User user = _repositoryFacade.UserRepository.Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
+            //                     _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
+            // var fullDocList = _repositoryFacade.RevisionRepository.Get(r=>r.Meeting.Group.Id == groupId &&
+            //     (r.Status == RevisionStatus.Accepted || r.Document.SourceId ==user.Nationality.Id))
+            //     .OrderBy(f => f.DocumentId);
 
-           List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
+            //List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
 
-            if (documents.Any())
-            {
-                documents.First().Group = _repositoryFacade.GroupRepository.Get(groupId).Name;
-                documents.First().GroupId = groupId;
-                documents.First().StartIndex = 0;
-                documents.First().MaxCount = fullDocList.Count();
-            }
-            else
-            {
-                documents.Add(new DocumentsViewModel
-                {
-                    Name = "No Documents in this group available for viewing.",
-                    Group = _repositoryFacade.GroupRepository.Get(groupId).Name,
-                    GroupId = groupId
-                });
-            }
-            return View(documents);
+            // if (documents.Any())
+            // {
+            //     documents.First().Group = _repositoryFacade.GroupRepository.Get(groupId).Name;
+            //     documents.First().GroupId = groupId;
+            //     documents.First().StartIndex = 0;
+            //     documents.First().MaxCount = fullDocList.Count();
+            // }
+            // else
+            // {
+            //     documents.Add(new DocumentsViewModel
+            //     {
+            //         Name = "No Documents in this group available for viewing.",
+            //         Group = _repositoryFacade.GroupRepository.Get(groupId).Name,
+            //         GroupId = groupId
+            //     });
+            // }
+            // return View(documents);
         }
 
         /// <summary>
@@ -86,24 +87,25 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult PendingDocuments(int groupId)
         {
-            User user = _repositoryFacade.UserRepository.Get()
-                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            
-            List<PendingDocumentsViewModel> pendingDocuments = (from d in _repositoryFacade.DocumentRepository.Get()
-                                                                join fr in _repositoryFacade.RevisionRepository.Get() on d.Id equals fr.DocumentId
-                where fr.Meeting.GroupId.Equals(groupId) where fr.Status.Equals(RevisionStatus.Pending) where d.OriginatorId.Equals(user.Nationality.Id)
-                select fr).OrderBy(fr=>fr.Id).Select(ConvertToPendingDocsViewModel).ToList();
+            throw new NotImplementedException();
+            //User user = _repositoryFacade.UserRepository.Get()
+            //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
-            if (!pendingDocuments.Any())
-            {
-                pendingDocuments.Add(new PendingDocumentsViewModel { Name = "No Documents Pending." });
-            }
-            pendingDocuments.First().Group = _repositoryFacade.GroupRepository.Get(groupId).Name;
-            pendingDocuments.First().Nation = user.Nationality.Name;
-            pendingDocuments.First().Role = (int)_repositoryFacade.AccountRepository.Get().First(a => a.User.Equals(user)).Role;
+            //List<PendingDocumentsViewModel> pendingDocuments = (from d in _repositoryFacade.DocumentRepository.Get()
+            //                                                    join fr in _repositoryFacade.RevisionRepository.Get() on d.Id equals fr.DocumentId
+            //    where fr.Meeting.GroupId.Equals(groupId) where fr.Status.Equals(RevisionStatus.Pending) where d.SourceId.Equals(user.Nationality.Id)
+            //    select fr).OrderBy(fr=>fr.Id).Select(ConvertToPendingDocsViewModel).ToList();
+
+            //if (!pendingDocuments.Any())
+            //{
+            //    pendingDocuments.Add(new PendingDocumentsViewModel { Name = "No Documents Pending." });
+            //}
+            //pendingDocuments.First().Group = _repositoryFacade.GroupRepository.Get(groupId).Name;
+            //pendingDocuments.First().Nation = user.Nationality.Name;
+            //pendingDocuments.First().Role = (int)_repositoryFacade.AccountRepository.Get().First(a => a.User.Equals(user)).Role;
 
 
-            return View(pendingDocuments);
+            //return View(pendingDocuments);
         }
 
         /// <summary>
@@ -114,78 +116,80 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("docId", GroupSource.DocumentFileId)]
         public ActionResult Document(int docId)
         {
-            bool fileNotFound = false;
-            Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
-            Revision docFile = _repositoryFacade.RevisionRepository.Get(docId);
-            DocumentsViewModel docView = ConvertToViewModel(docFile);
-            docView.FileExists = true;
-            string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.FileExtension);
-            User user = _repositoryFacade.UserRepository.Get()
-                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            try
-            {
-                docView.Available = SharePointFileHandler.CheckDocumentAvailability(fileName, docFile.Meeting.Group.Name,
-                    user.Email, cookie, m_logger);
-            }
-            catch (ServerException ex)
-            {
-                if (ex.ServerErrorTypeName.Equals("System.IO.FileNotFoundException"))
-                {
-                    docView.Available = false;
-                    fileNotFound = true;
-                    docView.FileExists = false;
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            //bool fileNotFound = false;
+            //Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
+            //Revision docFile = _repositoryFacade.RevisionRepository.Get(docId);
+            //DocumentsViewModel docView = ConvertToViewModel(docFile);
+            //docView.FileExists = true;
+            //string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.FileExtension);
+            //User user = _repositoryFacade.UserRepository.Get()
+            //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
+            //try
+            //{
+            //    docView.Available = SharePointFileHandler.CheckDocumentAvailability(fileName, docFile.Meeting.Group.Name,
+            //        user.Email, cookie, m_logger);
+            //}
+            //catch (ServerException ex)
+            //{
+            //    if (ex.ServerErrorTypeName.Equals("System.IO.FileNotFoundException"))
+            //    {
+            //        docView.Available = false;
+            //        fileNotFound = true;
+            //        docView.FileExists = false;
+            //    }
+            //    else
+            //    {
+            //        throw;
+            //    }
+            //}
 
-            docView.Revisable = !fileNotFound && (docFile.Document.OriginatorId.Equals(user.Nationality.Id) && docFile.Status.Equals(RevisionStatus.Accepted));
+            //docView.Revisable = !fileNotFound && (docFile.Document.SourceId.Equals(user.Nationality.Id) && docFile.Status.Equals(RevisionStatus.Accepted));
             
-            docView.Classification = _repositoryFacade.ClassificationRepository.Get(docFile.ClassificationId).Name;
-            docView.Releasability = _repositoryFacade.ReleasabilityRepository.Get(docFile.ReleasabilityId).Name;
-            docView.Title = docFile.Title;
-            docView.UserRole = (int)_repositoryFacade.AccountRepository.Get().First(a => a.User.Equals(user)).Role;
+            //docView.Classification = _repositoryFacade.ClassificationRepository.Get(docFile.ClassificationId).Name;
+            //docView.Releasability = _repositoryFacade.ReleasabilityRepository.Get(docFile.ReleasabilityId).Name;
+            //docView.Title = docFile.Title;
+            //docView.UserRole = (int)_repositoryFacade.AccountRepository.Get().First(a => a.User.Equals(user)).Role;
 
-            if (docFile.Document.DocumentType.Abbreviation.Equals("CP"))
-            {
-                ChangeProposal cp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(docFile.DocumentId);
-                docView.ConfigurationItem = cp.ConfigurationItem.Name;
+            //if (docFile.Document.DocumentType.Abbreviation.Equals("CP"))
+            //{
+            //    ChangeProposal cp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(docFile.DocumentId);
+            //    docView.ConfigurationItem = cp.ConfigurationItem.Name;
                 
-                List<MovementHistory> movements = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => mh.ChangePropId.Equals(cp.Id)).ToList();
-                docView.Movements = new List<MovementHistoryViewModel>(movements.Count);
-                foreach (MovementHistory movement in movements)
-                {
-                    docView.Movements.Add(new MovementHistoryViewModel
-                    {
-                        MovementName = movement.Movemnt.Name,
-                        MeetingNumber = _repositoryFacade.MeetingRepository.Get(movement.MeetingId).Number,
-                        MovedTime = movement.MovedTime
-                    });
-                }
+            //    List<MovementHistory> movements = _repositoryFacade.MovementHistoryRepository.Get().Where(mh => mh.ChangePropId.Equals(cp.Id)).ToList();
+            //    docView.Movements = new List<MovementHistoryViewModel>(movements.Count);
+            //    foreach (MovementHistory movement in movements)
+            //    {
+            //        docView.Movements.Add(new MovementHistoryViewModel
+            //        {
+            //            MovementName = movement.Movemnt.Name,
+            //            MeetingNumber = _repositoryFacade.MeetingRepository.Get(movement.MeetingId).Number,
+            //            MovedTime = movement.MovedTime
+            //        });
+            //    }
 
-                docView.CommentSheets = (from fr in _repositoryFacade.RevisionRepository.Get()
-                    join cs in _repositoryFacade.DocumentRepository.Get<CommentSheet>() on fr.DocumentId equals cs.Id
-                    where cs.ChangeProposalId.Equals(cp.Id)
-                    select ConvertToCommentSheetViewModel(fr)).ToList();
+            //    docView.CommentSheets = (from fr in _repositoryFacade.RevisionRepository.Get()
+            //        join cs in _repositoryFacade.DocumentRepository.Get<CommentSheet>() on fr.DocumentId equals cs.Id
+            //        where cs.ChangeProposalId.Equals(cp.Id)
+            //        select ConvertToCommentSheetViewModel(fr)).ToList();
 
-                //List<MultiDocumentGroup> multiLinks = (from fr in _repositoryFacade.RevisionRepository.Get()
-                //    join ml in _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>() on fr.DocumentId equals ml.Id
-                //    where ml.Id.Equals(cp.Id) select ml).ToList();
+            //    //List<MultiDocumentGroup> multiLinks = (from fr in _repositoryFacade.RevisionRepository.Get()
+            //    //    join ml in _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>() on fr.DocumentId equals ml.Id
+            //    //    where ml.Id.Equals(cp.Id) select ml).ToList();
 
-                //    if (multiLinks.Any())
-                //    {
-                //        docView.MlDocumentFiles = (from fr in _repositoryFacade.RevisionRepository.Get()
-                //            join ml in _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>() on fr.DocumentId equals ml.Id
-                //            where ml.GroupNumber.Equals(multiLinks.First().GroupNumber) select fr).ToList();
-                //    }
+            //    //    if (multiLinks.Any())
+            //    //    {
+            //    //        docView.MlDocumentFiles = (from fr in _repositoryFacade.RevisionRepository.Get()
+            //    //            join ml in _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>() on fr.DocumentId equals ml.Id
+            //    //            where ml.GroupNumber.Equals(multiLinks.First().GroupNumber) select fr).ToList();
+            //    //    }
 
-            }
-            docView.Revisions = _repositoryFacade.RevisionRepository.Get().Where(fr => fr.DocumentId.Equals(docFile.DocumentId))
-                    .Select(fr => ConvertToRevisionViewModel(fr, user)).ToList();
+            //}
+            //docView.Revisions = _repositoryFacade.RevisionRepository.Get().Where(fr => fr.DocumentId.Equals(docFile.DocumentId))
+            //        .Select(fr => ConvertToRevisionViewModel(fr, user)).ToList();
 
-            return View(docView);
+            //return View(docView);
+
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -244,57 +248,59 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult ApproveDocument(int docId)
         {
-            Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
-            FileType pdf = _repositoryFacade.FileTypeRepository.Get().First(ft => ft.TypeName.Equals("PDF"));
-            FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Document.DocumentType.FileTypeId);
-            Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
+            
+            //Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
+            //FileType pdf = _repositoryFacade.FileTypeRepository.Get().First(ft => ft.TypeName.Equals("PDF"));
+            //FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Document.DocumentType.FileTypeId);
+            //Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
 
-            // send existing document into the method, altered document is returned along with the result message
-            string result = LocalAndSharePointFileManager.PublishDocumentAsPdf(doc, pdf, current, cookie, out doc, m_logger);
+            //// send existing document into the method, altered document is returned along with the result message
+            //string result = LocalAndSharePointFileManager.PublishDocumentAsPdf(doc, pdf, current, cookie, out doc, m_logger);
 
-            if (!result.Equals(LocalAndSharePointFileManager.Success))
-            {
-                string error = string.Format("Unable to Publish Document at this time");
+            //if (!result.Equals(LocalAndSharePointFileManager.Success))
+            //{
+            //    string error = string.Format("Unable to Publish Document at this time");
 
-                if (Session["error"] != null)
-                    Session["error"] = error;
-                else
-                    Session.Add("error", error);
+            //    if (Session["error"] != null)
+            //        Session["error"] = error;
+            //    else
+            //        Session.Add("error", error);
 
-                return RedirectToAction("Error", "Home");
-            }
+            //    return RedirectToAction("Error", "Home");
+            //}
 
-            _repositoryFacade.DocumentRepository.Save(doc.Document);
-            _repositoryFacade.RevisionRepository.Save(doc);
+            //_repositoryFacade.DocumentRepository.Save(doc.Document);
+            //_repositoryFacade.RevisionRepository.Save(doc);
 
-            if (doc.RevisionNumber > 0)
-            {
-                Revision lastRevision = _repositoryFacade.RevisionRepository.Get()
-                    .Where(rh =>rh.DocumentId.Equals(doc.DocumentId) && rh.RevisionNumber.Equals(doc.RevisionNumber - 1))
-                    .Select(rh => rh).First();
+            //if (doc.RevisionNumber > 0)
+            //{
+            //    Revision lastRevision = _repositoryFacade.RevisionRepository.Get()
+            //        .Where(rh =>rh.DocumentId.Equals(doc.DocumentId) && rh.RevisionNumber.Equals(doc.RevisionNumber - 1))
+            //        .Select(rh => rh).First();
                 
-                List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.RevisionId.Equals(lastRevision.Id)).ToList();
+            //    List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.RevisionId.Equals(lastRevision.Id)).ToList();
 
-                if (lastLinks.Any())
-                {
-                    DocumentVotingLink lastLink = lastLinks.First();
-                    lastLink.EndVoting();
-                    _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
-                }
-            }
+            //    if (lastLinks.Any())
+            //    {
+            //        DocumentVotingLink lastLink = lastLinks.First();
+            //        lastLink.EndVoting();
+            //        _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
+            //    }
+            //}
 
-            if (doc.Document.DocumentType.Abbreviation.Equals("CP"))
-            {
-                List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
-                if (activeVotes.Any())
-                {
-                    VotingPeriod vote = activeVotes.First();
-                    DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
-                    _repositoryFacade.DocumentVotingLinkRepository.Save(link);
-                }
-            }
+            //if (doc.Document.DocumentType.Abbreviation.Equals("CP"))
+            //{
+            //    List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
+            //    if (activeVotes.Any())
+            //    {
+            //        VotingPeriod vote = activeVotes.First();
+            //        DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
+            //        _repositoryFacade.DocumentVotingLinkRepository.Save(link);
+            //    }
+            //}
 
-            return RedirectToAction("PendingDocuments", new { groupId = _repositoryFacade.RevisionRepository.Get(docId).Meeting.GroupId });
+            //return RedirectToAction("PendingDocuments", new { groupId = _repositoryFacade.RevisionRepository.Get(docId).Meeting.GroupId });
+            throw new NotImplementedException();
         }
         #endregion
 
@@ -429,29 +435,30 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId, int startIndex, DateTime? startDate, DateTime? endDate)
         {
-            IEnumerable<Revision> docs = _repositoryFacade.RevisionRepository.Get().Where(df => df.Meeting.GroupId == groupId)
-                    .Where(df => df.Status == RevisionStatus.Accepted || df.Document.OriginatorId.Equals(_repositoryFacade.UserRepository.Get()
-                    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
-                    .Nationality.Id)).OrderBy(df => df.Id);
-            int maxCount;
-            List<ChangeProposal> changeProposals=null;
-            if (configItemId != null)
-            {
-                changeProposals = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().ToList();
-            }
-            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs.ToList(), startDate, endDate,changeProposals, out maxCount).Skip(startIndex).Take(20);
-            List<DocumentsViewModel> documents = docs.Select(ConvertToViewModel).ToList();
+            //IEnumerable<Revision> docs = _repositoryFacade.RevisionRepository.Get().Where(df => df.Meeting.GroupId == groupId)
+            //        .Where(df => df.Status == RevisionStatus.Accepted || df.Document.SourceId.Equals(_repositoryFacade.UserRepository.Get()
+            //        .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
+            //        .Nationality.Id)).OrderBy(df => df.Id);
+            //int maxCount;
+            //List<ChangeProposal> changeProposals=null;
+            //if (configItemId != null)
+            //{
+            //    changeProposals = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().ToList();
+            //}
+            //docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs.ToList(), startDate, endDate,changeProposals, out maxCount).Skip(startIndex).Take(20);
+            //List<DocumentsViewModel> documents = docs.Select(ConvertToViewModel).ToList();
 
-            if (documents.Any())
-            {
-                documents.First().MaxCount = maxCount;
-            }
-            else
-            {
-                documents.Add(new DocumentsViewModel { Name = "No Documents in this group available for viewing." });
-            }
+            //if (documents.Any())
+            //{
+            //    documents.First().MaxCount = maxCount;
+            //}
+            //else
+            //{
+            //    documents.Add(new DocumentsViewModel { Name = "No Documents in this group available for viewing." });
+            //}
 
-            return PartialView("DisplayTemplates/_DocumentsDisplaytablePartial", documents);
+            //return PartialView("DisplayTemplates/_DocumentsDisplaytablePartial", documents);
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -462,16 +469,17 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult PopulateFilters(int groupId)
         {
-            MultiLinkDocumentsViewModel model = new MultiLinkDocumentsViewModel
-            {
-                DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
-                Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
-                Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m => m.Start).ToList(),
-                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
-                StartDate = new DateTime(),
-                EndDate = new DateTime()
-            };
-            return PartialView("_SelectionDropDownsPartial", model);
+            //MultiLinkDocumentsViewModel model = new MultiLinkDocumentsViewModel
+            //{
+            //    DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
+            //    Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
+            //    Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m => m.Start).ToList(),
+            //    Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
+            //    StartDate = new DateTime(),
+            //    EndDate = new DateTime()
+            //};
+            //return PartialView("_SelectionDropDownsPartial", model);
+            throw new NotImplementedException();
         }
 
 
@@ -485,17 +493,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private DocumentsViewModel ConvertToViewModel(Revision docFile)
         {
-            DocumentsViewModel docView = new DocumentsViewModel
-            {
-                Name = docFile.File.Name,
-                Revision = docFile.RevisionNumber,
-                Status = docFile.Status,
-                DocTypeId = docFile.Document.DocumentTypeId,
-                DocId = docFile.Id,
-                Group = docFile.Meeting.Group.Name,
-            };
+            //DocumentsViewModel docView = new DocumentsViewModel
+            //{
+            //    Name = docFile.File.Name,
+            //    Revision = docFile.RevisionNumber,
+            //    Status = docFile.Status,
+            //    DocTypeId = docFile.Document.DocumentTypeId,
+            //    DocId = docFile.Id,
+            //    Group = docFile.Meeting.Group.Name,
+            //};
 
-            return docView;
+            //return docView;
+            throw new NotImplementedException();
         }
 
 
@@ -523,19 +532,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private RevisionHistoryViewModel ConvertToRevisionViewModel(Revision revision, User user)
         {
-            RevisionHistoryViewModel viewModel = new RevisionHistoryViewModel
-            {
-                DocFile = revision,
-                MeetingNumber = revision.Meeting.Number,
-                RevisionDate = revision.File.UploadedDate,
-                RevisionNumber = revision.RevisionNumber,
-                linkAvailable = false,
-            };
+            //RevisionHistoryViewModel viewModel = new RevisionHistoryViewModel
+            //{
+            //    DocFile = revision,
+            //    MeetingNumber = revision.Meeting.Number,
+            //    RevisionDate = revision.File.UploadedDate,
+            //    RevisionNumber = revision.RevisionNumber,
+            //    linkAvailable = false,
+            //};
 
-            if (user.Nationality.Id == revision.Document.OriginatorId || revision.Status == RevisionStatus.Accepted)
-                viewModel.linkAvailable = true;
+            //if (user.Nationality.Id == revision.Document.SourceId || revision.Status == RevisionStatus.Accepted)
+            //    viewModel.linkAvailable = true;
 
-            return viewModel;
+            //return viewModel;
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -545,17 +555,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private CommentSheetViewModel ConvertToCommentSheetViewModel(Revision sheet)
         {
-            CommentSheetViewModel model = new CommentSheetViewModel
-            {
-                AcceptedDate = sheet.AcceptedDate ==null ? "" : sheet.AcceptedDate.Value.ToShortDateString(),
-                MeetingNumber = sheet.Meeting.Number,
-                Name = sheet.File.Name,
-                Nation = sheet.Document.Source.Abbreviation,
-                Status = Enum.GetName(typeof(CommentStatus), sheet.Status),
-                SheetId = sheet.Id
-            };
+            //CommentSheetViewModel model = new CommentSheetViewModel
+            //{
+            //    AcceptedDate = sheet.AcceptedDate ==null ? "" : sheet.AcceptedDate.Value.ToShortDateString(),
+            //    MeetingNumber = sheet.Meeting.Number,
+            //    Name = sheet.File.Name,
+            //    Nation = sheet.Document.Originator.Abbreviation,
+            //    Status = Enum.GetName(typeof(CommentStatus), sheet.Status),
+            //    SheetId = sheet.Id
+            //};
 
-            return model;
+            //return model;
+            throw new NotImplementedException();
         }
         #endregion
     }

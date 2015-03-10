@@ -17,11 +17,6 @@ namespace Nato.Cms.Models.Domain
         private Releasability m_releasability;
 
         /// <summary>
-        /// Title of the Document
-        /// </summary>
-        public string Title { get; set; }
-
-        /// <summary>
         /// Time the revision was accepted for community viewing
         /// </summary>
         public DateTime? AcceptedDate { get; private set; }
@@ -48,7 +43,6 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentNullException("Meeting", "A revision must be submitted to a meeting");
 
                 m_meeting = value;
-                MeetingId = m_meeting.Id;
             }
         }
 
@@ -61,7 +55,6 @@ namespace Nato.Cms.Models.Domain
             set
             {
                 m_file = value;
-                FileId = m_file.Id;
             }
         }
 
@@ -77,7 +70,6 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentNullException("Classification");
 
                 m_classification = value;
-                ClassificationId = m_classification.Id;
             }
         }
 
@@ -93,7 +85,6 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentNullException("Releasability");
 
                 m_releasability = value;
-                ReleasabilityId = m_releasability.Id;
             }
         }
 
@@ -102,52 +93,27 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         protected Revision() { }
 
-
-        public Revision(string title, int revsionNumber, Meeting meeting, Classification classification, Releasability releasability, File file, int id = default (int))
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="revsionNumber"></param>
+        /// <param name="meeting"></param>
+        /// <param name="classification"></param>
+        /// <param name="releasability"></param>
+        /// <param name="file"></param>
+        /// <param name="id"></param>
+        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability, File file, int id = default (int))
             : base(id)
         {
             if (file == null)
                 throw new ArgumentNullException("file", "Revision must have an associated file");
 
             Meeting = meeting;
-            Title = title;
             RevisionNumber = revsionNumber;
             File = file;
             Classification = classification;
             Releasability = releasability;
         }
-
-        /// <summary>
-        /// Foreign key for meeting
-        /// </summary>
-        [ForeignKey("Meeting")]
-        public int MeetingId { get; private set; }
-
-        /// <summary>
-        /// Foreign key for file id
-        /// </summary>
-        [ForeignKey("File")]
-        public int FileId { get; private set; }
-
-        /// <summary>
-        /// Classification of the file
-        /// </summary>
-        [ForeignKey("Classification")]
-        public int ClassificationId { get; private set; }
-
-        /// <summary>
-        /// Releasability of the file
-        /// </summary>
-        [ForeignKey("Releasability")]
-        public int ReleasabilityId { get; private set; }
-
-
-        //TODO Remove this link 
-        public virtual Document Document { get; set; }
-
-        [ForeignKey("Document")]
-        public int DocumentId { get; set; }
-
 
     }
 }

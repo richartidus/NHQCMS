@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = _repositoryFacade.GroupRepository.Get(id);
             var groupView = ConvertToViewModel(group);
-            groupView.DocumentTypes= _repositoryFacade.DocTypeRepository.Get().Select(dt => dt).ToList();
+            
 
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);

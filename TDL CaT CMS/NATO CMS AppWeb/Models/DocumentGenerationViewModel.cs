@@ -20,8 +20,6 @@ namespace Nato.Cms.App.Web.Models
 
         public Revision Document { get; set; }
 
-        public DocumentType DocType { get; set; }
-
         public List<ConfigurationItem> Items { get; set; }
 
         public Classification Classification { get; set; }

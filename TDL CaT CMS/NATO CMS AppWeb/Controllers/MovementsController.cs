@@ -27,24 +27,25 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("docId", GroupSource.DocumentFileId)]
         public ActionResult UpdateMovementHistory(int docId)
         {
-            //ChangeProposal doc = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().First(cp=>cp.Id.Equals(docId));
-            Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
+            
+            ////ChangeProposal doc = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().First(cp=>cp.Id.Equals(docId));
+            //Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
 
-            Meeting currentMeeting = _repositoryFacade.MeetingRepository.Get().First(m => DateTime.Compare(m.End,DateTime.UtcNow)>=0);
-            MovementHistoryViewModel viewModel = new MovementHistoryViewModel
-            {
-                Movements=_repositoryFacade.MovementRepository.Get().ToList(),
-                RecentMeetingNumbers = _repositoryFacade.MeetingRepository.Get().Where(m=>(currentMeeting.Id-2)<=m.Id && m.Id<currentMeeting.Id).ToList(),
-                DocumentId=doc.Id,
-                DocumentName = doc.File.Name,
-                MovedTime = DateTime.UtcNow,
-                MeetingNumber=currentMeeting.Number,
-                ChangePropId =doc.DocumentId,
-                MovementId=_repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangePropId.Equals(doc.DocumentId)).MovementId,
-            };
-            viewModel.RecentMeetingNumbers.Add(currentMeeting);
-            viewModel.MeetingId = currentMeeting.Id;
-            return View("ChangeMovement",viewModel);
+            //Meeting currentMeeting = _repositoryFacade.MeetingRepository.Get().First(m => DateTime.Compare(m.End,DateTime.UtcNow)>=0);
+            //MovementHistoryViewModel viewModel = new MovementHistoryViewModel
+            //{
+            //    Movements=_repositoryFacade.MovementRepository.Get().ToList(),
+            //    RecentMeetingNumbers = _repositoryFacade.MeetingRepository.Get().Where(m=>(currentMeeting.Id-2)<=m.Id && m.Id<currentMeeting.Id).ToList(),
+            //    DocumentId=doc.Id,
+            //    DocumentName = doc.File.Name,
+            //    MovedTime = DateTime.UtcNow,
+            //    MeetingNumber=currentMeeting.Number,
+            //    MovementId=_repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangePropId.Equals(doc.DocumentId)).MovementId,
+            //};
+            //viewModel.RecentMeetingNumbers.Add(currentMeeting);
+            //viewModel.MeetingId = currentMeeting.Id;
+            //return View("ChangeMovement",viewModel);
+            throw new NotImplementedException();
         }
 
         [HttpPost]

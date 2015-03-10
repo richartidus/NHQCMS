@@ -10,7 +10,6 @@ namespace Nato.Cms.App.Web.Models
         public int NewMlNumber { get; set; }
         public List<Meeting> Meetings { get; set; }
         public List<ConfigurationItem> Items { get; set; }
-        public List<DocumentType> DocTypes { get; set; }
         public List<Classification> Classifications { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }

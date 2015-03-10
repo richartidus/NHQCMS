@@ -72,10 +72,9 @@
     <Compile Include="DocumentNumberComponentOrdering.cs" />
     <Compile Include="DocumentNumberGenerator.cs" />
     <Compile Include="DocumentRelevancy.cs" />
-    <Compile Include="DocumentType.cs" />
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
-    <Compile Include="CyclicHeirarchyException.cs" />
+    <Compile Include="Exceptions\CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="Paper.cs" />

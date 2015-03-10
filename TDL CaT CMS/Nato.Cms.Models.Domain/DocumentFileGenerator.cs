@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
@@ -23,67 +24,68 @@ namespace Nato.Cms.Models.Domain
         /// <param name="docType"></param>
         /// <param name="location"></param>
         /// <returns></returns>
-        public static bool CreateNewDocument(Revision docFile, Dictionary<string, string> metaTags, DocumentType docType, string location)
+        public static bool CreateNewDocument(Revision docFile, Dictionary<string, string> metaTags, string location)
         {
-            byte[] byteArray = System.IO.File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
+            throw new NotImplementedException();
+            //byte[] byteArray = System.IO.File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
 
-            using (MemoryStream stream = new MemoryStream())
-            {
-                stream.Write(byteArray, 0, byteArray.Length);
+            //using (MemoryStream stream = new MemoryStream())
+            //{
+            //    stream.Write(byteArray, 0, byteArray.Length);
 
-                using (WordprocessingDocument doc = WordprocessingDocument.Open(stream, true))
-                {
-                    string pages = doc.ExtendedFilePropertiesPart.Properties.Pages.InnerText;
-                    metaTags.Add("Pages", pages);
+            //    using (WordprocessingDocument doc = WordprocessingDocument.Open(stream, true))
+            //    {
+            //        string pages = doc.ExtendedFilePropertiesPart.Properties.Pages.InnerText;
+            //        metaTags.Add("Pages", pages);
 
-                    doc.ChangeDocumentType(WordprocessingDocumentType.Document);
-                    foreach (string tag in docType.ParagraphTags)
-                    {
-                        //document header section
-                        var header = doc.MainDocumentPart.HeaderParts;
+            //        doc.ChangeDocumentType(WordprocessingDocumentType.Document);
+            //        foreach (string tag in docType.ParagraphTags)
+            //        {
+            //            //document header section
+            //            var header = doc.MainDocumentPart.HeaderParts;
 
-                        foreach (HeaderPart headerPart in header)
-                        {
-                            var headerText = headerPart.Header.Descendants<BookmarkStart>();
-                            foreach (BookmarkStart bookmark in headerText)
-                            {
-                                if (bookmark.Name.ToString().Equals(tag))
-                                {
-                                    bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
-                                }
-                            }
-                        }
-                        //main document body section
-                        IEnumerable<BookmarkStart> bookmarks = doc.MainDocumentPart.Document.Body.Descendants<BookmarkStart>();
+            //            foreach (HeaderPart headerPart in header)
+            //            {
+            //                var headerText = headerPart.Header.Descendants<BookmarkStart>();
+            //                foreach (BookmarkStart bookmark in headerText)
+            //                {
+            //                    if (bookmark.Name.ToString().Equals(tag))
+            //                    {
+            //                        bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
+            //                    }
+            //                }
+            //            }
+            //            //main document body section
+            //            IEnumerable<BookmarkStart> bookmarks = doc.MainDocumentPart.Document.Body.Descendants<BookmarkStart>();
 
-                        foreach (BookmarkStart bookmark in bookmarks)
-                        {
-                            if (bookmark.Name.ToString().Equals(tag))
-                            {
-                                bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
-                            }
-                        }
+            //            foreach (BookmarkStart bookmark in bookmarks)
+            //            {
+            //                if (bookmark.Name.ToString().Equals(tag))
+            //                {
+            //                    bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
+            //                }
+            //            }
 
-                        var footer = doc.MainDocumentPart.FooterParts;
-                        foreach (FooterPart footerPart in footer)
-                        {
-                            var headerText = footerPart.Footer.Descendants<BookmarkStart>();
-                            foreach (BookmarkStart bookmark in headerText)
-                            {
-                                if (bookmark.Name.ToString().Equals(tag))
-                                {
-                                    bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
-                                }
-                            }
-                        }
+            //            var footer = doc.MainDocumentPart.FooterParts;
+            //            foreach (FooterPart footerPart in footer)
+            //            {
+            //                var headerText = footerPart.Footer.Descendants<BookmarkStart>();
+            //                foreach (BookmarkStart bookmark in headerText)
+            //                {
+            //                    if (bookmark.Name.ToString().Equals(tag))
+            //                    {
+            //                        bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
+            //                    }
+            //                }
+            //            }
 
-                        doc.MainDocumentPart.Document.Save();
-                    }
-                }
-                System.IO.File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.File.Name,docType.FileType.FileExtension), stream.ToArray());
-            }
+            //            doc.MainDocumentPart.Document.Save();
+            //        }
+            //    }
+            //    System.IO.File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.File.Name,docType.FileType.FileExtension), stream.ToArray());
+            //}
 
-            return System.IO.File.Exists(string.Format("{0}/{1}{2}", location, docFile.File.Name, docType.FileType.FileExtension));
+            //return System.IO.File.Exists(string.Format("{0}/{1}{2}", location, docFile.File.Name, docType.FileType.FileExtension));
         }
 
         /// <summary>

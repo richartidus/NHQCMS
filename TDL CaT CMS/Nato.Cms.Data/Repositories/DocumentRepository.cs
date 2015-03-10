@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
@@ -30,16 +31,17 @@ namespace Nato.Cms.Data.Repositories
         /// <returns></returns>
         public IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(int groupId, int typeId)
         {
-            var publishedGroupDocuments = this.Get(
-                document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
-                && document.DocumentTypeId == typeId
-                && document.Revisions.Count() > 0
-                );
-            publishedGroupDocuments = publishedGroupDocuments
-                .Where(document => document.GetPublishedRevisions().Count() > 0
-               );
+            //var publishedGroupDocuments = this.Get(
+            //    document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
+            //    && document.DocumentTypeId == typeId
+            //    && document.Revisions.Count() > 0
+            //    );
+            //publishedGroupDocuments = publishedGroupDocuments
+            //    .Where(document => document.GetPublishedRevisions().Count() > 0
+            //   );
 
-            return publishedGroupDocuments;
+            //return publishedGroupDocuments;
+            throw new NotImplementedException();
         }
     }
 }

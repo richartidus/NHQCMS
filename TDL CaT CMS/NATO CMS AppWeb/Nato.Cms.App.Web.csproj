@@ -292,7 +292,6 @@
     <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\DocumentRepositoryResolver.cs" />
     <Compile Include="Ninject\DocumentNumberComponentOrderingRepositoryDependencyResolver.cs" />
-    <Compile Include="Ninject\DocumentTypeRepositoryResolver.cs" />
     <Compile Include="Ninject\FileTypeRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
     <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />

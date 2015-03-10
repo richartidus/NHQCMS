@@ -23,24 +23,25 @@ namespace Nato.Cms.Models.Domain
         /// <param name="cookie"></param>
         /// <param name="logger"></param>
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
-        public static string NewDocument(Revision docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie, ILogger logger)
+        public static string NewDocument(Revision docFile, Dictionary<string, string> metaTags, string groupName,Cookie cookie, ILogger logger)
         {
-            string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+            //string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
 
-            string localTemplateName = String.Format(TemplatesPath+docType.FileType.TemplateExtension, docType.Name);
-            string file;
-            string result = CheckoutDocument(groupName, localTemplateName, false,cookie, out file, logger);
+            //string localTemplateName = String.Format(TemplatesPath+docType.FileType.TemplateExtension, docType.Name);
+            //string file;
+            //string result = CheckoutDocument(groupName, localTemplateName, false,cookie, out file, logger);
 
-            if (!result.Equals(Success))
-                return result;
+            //if (!result.Equals(Success))
+            //    return result;
 
-            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
-                return "Document File Creation Failed";
+            //if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
+            //    return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.File.Name+docType.FileType.FileExtension, groupName, location,cookie, logger))
-                return "Uploading File to SharePoint failed";
+            //if (!SharePointFileHandler.CreateNewFile(docFile.File.Name+docType.FileType.FileExtension, groupName, location,cookie, logger))
+            //    return "Uploading File to SharePoint failed";
 
-            return Success;
+            //return Success;
+            throw new NotImplementedException();
         }
 
         /// <summary>
