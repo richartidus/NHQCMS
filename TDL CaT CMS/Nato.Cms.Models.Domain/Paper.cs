@@ -10,32 +10,19 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a paper within the CMS
     /// </summary>
-    public class Paper//:Document
+    public class Paper:Document
     {
-
         /// <summary>
-        /// The type of paper
+        /// Constructor
         /// </summary>
-        public PaperType Type { get; private set; }
-
-
-        public Paper(PaperType type)
+        /// <param name="originator">Originator of paper</param>
+        /// <param name="type">Type of paper</param>
+        /// <param name="id">Database id of paper</param>
+        public Paper(DocumentOwner originator,PaperDocumentType type, int id = default(int)):base(originator,type,id)
         {
-            Type = type;
+           
         }
-
-
     }
 
-    /// <summary>
-    /// The type of paper
-    /// </summary>
-    public enum PaperType : int
-    {
-        [Display(Name = "Working Paper")]
-        WorkingPaper =1,
-        
-        [Display(Name = "Information Paper")]
-        InformationPaper =2,
-    }
+    
 }

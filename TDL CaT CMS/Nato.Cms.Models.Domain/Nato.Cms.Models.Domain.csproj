@@ -63,6 +63,7 @@
     <Compile Include="AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
     <Compile Include="AgendaReferences.cs" />
+    <Compile Include="CapabilityTeamDocumentType.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CommentSheet.cs" />
     <Compile Include="CoordinatedChangeProposalGroup.cs" />
@@ -74,12 +75,14 @@
     <Compile Include="DocumentRelevancy.cs" />
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
+    <Compile Include="DocumentType.cs" />
     <Compile Include="Exceptions\CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="Paper.cs" />
     <Compile Include="NatoAgency.cs" />
     <Compile Include="File.cs" />
+    <Compile Include="PaperDocumentType.cs" />
     <Compile Include="Revision.cs" />
     <Compile Include="NatoBody.cs" />
     <Compile Include="NTDLIP\DataLinkCategory.cs" />

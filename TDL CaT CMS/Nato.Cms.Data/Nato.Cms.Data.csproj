@@ -422,6 +422,10 @@
     <Compile Include="Migrations\201503101335158_ModifiedContraintInforcementForFile.Designer.cs">
       <DependentUpon>201503101335158_ModifiedContraintInforcementForFile.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503101657374_AddPaperAndDocumentType.cs" />
+    <Compile Include="Migrations\201503101657374_AddPaperAndDocumentType.Designer.cs">
+      <DependentUpon>201503101657374_AddPaperAndDocumentType.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -493,7 +497,9 @@
     </Compile>
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
+    <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
+    <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\RevisionMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
@@ -954,6 +960,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503101335158_ModifiedContraintInforcementForFile.resx">
       <DependentUpon>201503101335158_ModifiedContraintInforcementForFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503101657374_AddPaperAndDocumentType.resx">
+      <DependentUpon>201503101657374_AddPaperAndDocumentType.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

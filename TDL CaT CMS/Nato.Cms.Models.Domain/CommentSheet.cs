@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>        
-        public CommentSheet(ChangeProposal changeProposal,DocumentOwner originator, int id = default(int)) : base(originator,id)
+        public CommentSheet(ChangeProposal changeProposal,DocumentOwner originator,CapabilityTeamDocumentType type, int id = default(int)) : base(originator,type,id)
         {
             ChangeProposal = changeProposal;        
         }

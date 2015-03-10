@@ -15,9 +15,11 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="name">Name of the document type</param>
-        /// <param name="isDeprecated"></param>
+        /// <param name="isDeprecated">Whether deprecated or not</param>
         public CapabilityTeamDocumentType(string name, bool isDeprecated) : base(name, isDeprecated)
         {
         }
+
+    
     }
 }

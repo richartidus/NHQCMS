@@ -37,6 +37,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The type of document
+        /// </summary>
+        public virtual DocumentType Type { get; private set; }
+
+        /// <summary>
         /// EF constructor
         /// </summary>
         protected Document()
@@ -48,10 +53,11 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="originator">Originator of the document</param>
         /// <param name="id">Id of the document</param>
-        protected Document(DocumentOwner originator, int id = default(int))
+        protected Document(DocumentOwner originator,DocumentType type, int id = default(int))
             : base(id)
         {
             Originator = originator;
+            Type = type;
         }
       
         /// <summary>

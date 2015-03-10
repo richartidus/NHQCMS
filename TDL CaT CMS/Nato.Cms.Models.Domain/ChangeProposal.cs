@@ -8,8 +8,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ChangeProposal : Document
     {
-
-
         /// <summary>
         /// 
         /// </summary>
@@ -24,11 +22,6 @@ namespace Nato.Cms.Models.Domain
         /// When the proposed change would need to be implemented by 
         /// </summary>
         public DateTime? NatoEffectiveDate { get; set; }
-
-        /// <summary>
-        /// Configuration item the proposal is for
-        /// </summary>
-        public virtual ConfigurationItem ConfigurationItem { get; set; }
 
         /// <summary>
         /// The edition of the configuration item being targeted
@@ -48,10 +41,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="targetEdition"></param>
         /// <param name="number"></param>
         /// <param name="id"></param>
-        public ChangeProposal(DocumentOwner originator, ConfigurationItem configurationItem, ConfigurationItemEdition targetEdition, int number, int id = default(int))
-            : base(originator, id)
+        public ChangeProposal(DocumentOwner originator,  ConfigurationItemEdition targetEdition, int number,CapabilityTeamDocumentType type, int id = default(int))
+            : base(originator,type, id)
         {
-            ConfigurationItem = configurationItem;
             TargetEdition = targetEdition;
             Number = number;
         }

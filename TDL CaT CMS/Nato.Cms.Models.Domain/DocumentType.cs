@@ -22,6 +22,13 @@ namespace Nato.Cms.Models.Domain
         public bool IsDeprecated { get; private set; }
 
         /// <summary>
+        /// Constructor for EF
+        /// </summary>
+        protected DocumentType()
+        {
+        }
+
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="name">Name of the type</param>
@@ -31,7 +38,5 @@ namespace Nato.Cms.Models.Domain
             Name = name;
             IsDeprecated = isDeprecated;
         }
-
-
     }
 }
