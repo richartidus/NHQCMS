@@ -2,6 +2,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 namespace Nato.Cms.Data.Repositories
 {
@@ -41,5 +42,24 @@ namespace Nato.Cms.Data.Repositories
                       
             base.Save(meeting);
         }
+
+        /// <summary>
+        /// Gets the current meeting for the passed group.
+        /// </summary>
+        /// <param name="group">The group to get the meeting for.</param>
+        /// <returns>The current meeting for the group if there is one, null otherwise.</returns>
+        public Meeting GetCurrentMeetingForGroup(Group group)
+        {
+            var currentDate = DateTime.Now;
+
+            var currentMeeting = Get(meeting =>
+                    meeting.Group.Id == group.Id
+                    && meeting.End > currentDate)
+                .OrderBy(meeting => meeting.End)
+                .First();
+
+            return currentMeeting;
+        }
+
     }
 }
