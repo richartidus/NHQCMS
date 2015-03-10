@@ -1,0 +1,37 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Abstract class that 
+    /// </summary>
+    public abstract class DocumentType:DataStoreEntityBase<int>
+    {
+        /// <summary>
+        /// Name of the document type
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// Marks whether the document type is deprecated and new documents of this type can be submitted
+        /// </summary>
+        public bool IsDeprecated { get; private set; }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name">Name of the type</param>
+        /// <param name="isDeprecated">Whether document type is deprecated</param> 
+        protected DocumentType(string name,bool isDeprecated)
+        {
+            Name = name;
+            IsDeprecated = isDeprecated;
+        }
+
+
+    }
+}
