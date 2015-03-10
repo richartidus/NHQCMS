@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
 {
     public class HomeGroupModel : DataStoreEntityBase<int>
     {
-        public string GroupName { get; set; }
+        public int GroupId { get; set; }
         public string WelcomeMessageHeader { get; set; }
         public string WelcomeMessage { get; set; }
         public List<HomeGroupLinkModel> QuickLinks { get; set; }

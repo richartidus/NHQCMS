@@ -7,6 +7,7 @@ namespace Nato.Cms.Models.Domain
 {
     public class HomeGroupLinkModel
     {
+        public int LinkId { get; set; }
         public string DisplayText { get; set; }
         public string RedirectLink { get; set; }
     }

@@ -651,7 +651,7 @@
     <Content Include="Views\Agenda\_Reference.cshtml" />
     <Content Include="Views\Agenda\_ActionItems.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\HomeGroupPartialView.cshtml" />
-    <Content Include="Views\Home\EditHome.cshtml" />
+    <Content Include="Views\Home\Edit.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
     <Content Include="Views\Group\Remove.cshtml" />
     <Content Include="Views\NatoAgency\Index.cshtml" />
