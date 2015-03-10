@@ -6,7 +6,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class HomeGroupModel : DataStoreEntityBase<HomeGroupModel,int>
+    public class HomeGroupModel : DataStoreEntityBase<int>
     {
         public string GroupName { get; set; }
         public string WelcomeMessageHeader { get; set; }
