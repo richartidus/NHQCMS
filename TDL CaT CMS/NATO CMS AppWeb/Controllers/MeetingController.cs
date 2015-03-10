@@ -214,6 +214,17 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
+        public ActionResult Manage(int id)
+        {
+            var meetingViewModel = new AgendaViewModel();
+            meetingViewModel.MeetingId = id;
+            meetingViewModel.ReportId = GetReportIdFromMeetingId(id);
+            meetingViewModel.IsAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
+
+            return View("ManageMeeting", meetingViewModel);
+        }
 
         /// <summary>
         /// Prepares a view for creating a new entity using the supplied view model
@@ -234,6 +245,31 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(_repositoryFacade.DocumentOwnerRepository.Get(), "Id", "Name");
+        }
+
+
+        /// <summary>
+        /// Gets a Meeting Id based on a Report Id.
+        /// </summary>
+        private int GetReportIdFromMeetingId(int meetingId)
+        {
+            var returnable = default(int);
+            returnable = _repositoryFacade.ReportRepository
+            .Get(rr => rr.MeetingId == meetingId)
+            .Select(rr => rr.Id)
+            .FirstOrDefault();
+            return returnable;
+        }
+
+        /// <summary>
+        /// Returns the value of the Agenda IsClosed property.
+        /// </summary>
+        private bool HasAgendaBeenAgreed(int meetingId)
+        {
+            return _repositoryFacade.AgendaRepository
+                .Get(a => a.MeetingId == meetingId)
+                .Select(a => a.IsClosed)
+                .FirstOrDefault();
         }
 
         /// <summary>

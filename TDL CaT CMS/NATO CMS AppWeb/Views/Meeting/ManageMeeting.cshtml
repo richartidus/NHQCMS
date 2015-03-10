@@ -1,0 +1,10 @@
+@model Nato.Cms.App.Web.Models.AgendaViewModel
+
+<h2>Manage Meeting</h2>
+
+@Html.ActionLink("Meeting Agenda", "Manage", "Agenda", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-default" })
+
+@if (@Model.IsAgendaClosedAndAgreed)
+{
+    @Html.ActionLink("Record of Meeting", "Index", "Report", new { id = @Model.ReportId }, new { @class = "btn btn-sm btn-default" })
+}
