@@ -2,8 +2,6 @@
 @model HomeGroupModel
 
 
-@using (Html.BeginForm("Save", "HomePageView"))
-{
     @Html.AntiForgeryToken()
     <div class="form-group">
         @Html.LabelFor(m => m.WelcomeMessageHeader, new { @class = "col-sm-2 control-label" })
@@ -19,25 +17,24 @@
             @Html.TextAreaFor(m => m.WelcomeMessage, new { @class = "form-control" })
         </div>
     </div>
-    
-    foreach (HomeGroupLinkModel link in Model.QuickLinks)
+  
+  @if(Model.QuickLinks != null)
+    {
+        foreach (HomeGroupLinkModel link in Model.QuickLinks)
     {
        <div class="form-group">
+        @Html.HiddenFor(m => link.LinkId)
         @Html.TextBoxFor(m => link.DisplayText)
         @Html.TextBoxFor(m => link.RedirectLink)
     </div>
     }
-
-
+    }
+    
 
     <div class="form-group">
         <div class="col-sm-2">
             <input type="submit" value="Save"  class="btn btn-default form-control"/>
         </div>
     </div>
-}
-    
-  
-
 
 

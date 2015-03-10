@@ -153,7 +153,6 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
-    <Compile Include="Controllers\HomePageViewController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />

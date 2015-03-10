@@ -18,6 +18,12 @@ namespace Nato.Cms.App.Web.Controllers
             return View(HomeModel);
         }
 
+        public ActionResult Save(HomeGroupModel model)
+        {
+            m_repo.Save(model);
+            return View("Edit",model);
+        }
+
         public ActionResult TravelersInfo()
         {
             return View();
