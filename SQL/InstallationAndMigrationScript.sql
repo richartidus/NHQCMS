@@ -423,12 +423,22 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
 
 	SET IDENTITY_INSERT [cms].[dbo].[FileTypes] ON
-
 	INSERT INTO [cms].[dbo].[FileTypes] ("Id","FileExtension", "TemplateExtension", "TypeName") VALUES
 	(1,'.docx','.dotx','WordDoc'),
 	(2,'.pdf','.pdf','PDF');
-
 	SET IDENTITY_INSERT [cms].[dbo].[FileTypes] OFF
+
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentTypes] ON
+	INSERT INTO [cms].[dbo].[DocumentTypes] ("Id","Name","IsDeprecated","Discriminator","Archived") VALUES	
+		(1,'Working Paper',0,'PaperDocumentType',0),
+		(2,'Information Paper',0,'PaperDocumentType',0),
+		(3,'Document',1,'PaperDocumentType',0),
+		(4,'Note',1,'PaperDocumentType',0),
+		(5,'Presentation',0,'PaperDocumentType',0),
+		(6,'Change Proposal',0,'CapabilityTeamDocumentType',0),
+		(7,'Comment Sheet',0,'CapabilityTeamDocumentType',0);
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentTypes] OFF
+
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
 	INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order")
