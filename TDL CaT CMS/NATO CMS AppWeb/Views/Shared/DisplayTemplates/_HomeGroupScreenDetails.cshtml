@@ -3,6 +3,7 @@
 
 
     @Html.AntiForgeryToken()
+<div class="form-horizontal">
     <div class="form-group">
         @Html.LabelFor(m => m.WelcomeMessageHeader, new { @class = "col-sm-2 control-label" })
         <div class="col-sm-10">
@@ -18,23 +19,55 @@
         </div>
     </div>
   
-  @if(Model.QuickLinks != null)
-    {
-        foreach (HomeGroupLinkModel link in Model.QuickLinks)
-    {
+
        <div class="form-group">
-        @Html.HiddenFor(m => link.LinkId)
-        @Html.TextBoxFor(m => link.DisplayText)
-        @Html.TextBoxFor(m => link.RedirectLink)
-    </div>
-    }
-    }
+           <label class="control-label">Link Text</label>
+           <label class="control-label col-md-offset-3">Url</label>
+       </div> 
+<div class="form-group col-sm-10" id="links">
     
+    
+    @Html.EditorFor(m => m.QuickLinks)
+    <input type="text" id="NewLinkText" class="form-control col-md-12" />
+    <input type="text" id="NewLinkUrl" class="form-control col-md-12" />
+</div>
+
 
     <div class="form-group">
-        <div class="col-sm-2">
-            <input type="submit" value="Save"  class="btn btn-default form-control"/>
+        <div class="col-sm-6">
+            <input type="submit" value="Save" class="btn btn-default form-control" />
+            <button type="button" id="addLink" class="btn btn-default" aria-label="Left Align">
+                <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
+            </button>
         </div>
     </div>
+</div>
+<script type="text/javascript">
+    $('#addLink').click(function () {
+        var LinkText = $('#NewLinkText').val();
+        var LinkUrl = $('#NewLinkUrl').val();
+
+
+        $.ajax({
+            url: '@Url.Action("AddLink")',
+            type: 'GET',
+            datatype: 'json',
+            data: {
+                linkText: LinkText,
+                linkUrl: LinkUrl,
+            },
+            success: function (returnData) {
+                $('#links').html(returnData);
+                $('#links').append(newLink())
+            }
+        })
+    });
+  
+    function newLink() {
+        var textboxes = '<input type="text" id="NewLinkText" class="form-control col-md-12" />' +
+            '<input type="text" id="NewLinkUrl" class="form-control col-md-12" />';
+        return textboxes;
+    }
+</script>
 
 

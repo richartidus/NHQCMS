@@ -657,6 +657,8 @@
     <Content Include="Views\NatoAgency\Update.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Archive.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\HomeGroupLinkModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,0 +1,7 @@
+@using Nato.Cms.Models.Domain
+@model HomeGroupLinkModel
+
+    @Html.HiddenFor(m => m.LinkId)
+    @Html.TextBoxFor(m => m.DisplayText, new { @class = "form-control col-md-12" })
+    @Html.TextBoxFor(m => m.RedirectLink, new { @class = "form-control col-md-12" })
+

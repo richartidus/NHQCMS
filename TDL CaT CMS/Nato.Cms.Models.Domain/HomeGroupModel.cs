@@ -16,5 +16,9 @@ namespace Nato.Cms.Models.Domain
         public string WelcomeMessage { get; set; }
         public List<HomeGroupLinkModel> QuickLinks { get; set; }
 
+        public HomeGroupModel()
+        {
+            QuickLinks = new List<HomeGroupLinkModel>();
+        }
     }
 }
