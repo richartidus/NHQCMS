@@ -42,8 +42,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meetingForGroup = repository.MeetingRepository.Get(id);
 
-            CreateReport(meetingForGroup);
-            
+            CreateAgendaReport(id);
+
             var isAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
             var viewModel = new AgendaViewModel
             {
@@ -61,20 +61,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// If a report does not exist for the Meeting, create one.
         /// </summary>
         /// <param name="meetingForGroup"></param>
-        private void CreateReport(Meeting meetingForGroup)
+        private void CreateAgendaReport(int id)
         {
-            if (meetingForGroup != null)
+            var agenda = repository.AgendaRepository.Get(r => r.MeetingId == id);
+            if (agenda.Count() == uint.MinValue)
             {
-                var report = repository.AgendaRepository.Get(r => r.MeetingId == meetingForGroup.Id);
-                if (report.Count() == uint.MinValue)
+                var newAgenda = new Agenda
                 {
-                    var agenda = new Agenda
-                    {
-                        MeetingId = meetingForGroup.Id,
-                    };
-                    repository.AgendaRepository.Save(agenda);
-                }
+                    MeetingId = id,
+                };
+                repository.AgendaRepository.Save(newAgenda);
             }
+
         }
 
         /// <summary>
@@ -686,13 +684,13 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var report = new Report();
-                var agenda = new Agenda();
-                report.MeetingId = id;
-                agenda.MeetingId = id;
-                repository.ReportRepository.Save(report);
+                var agenda = repository.AgendaRepository.Get(ar => ar.MeetingId == id).FirstOrDefault();
+                agenda.IsClosed = true;
                 repository.AgendaRepository.Save(agenda);
 
+                var report = new Report();
+                report.MeetingId = id;
+                repository.ReportRepository.Save(report);
                 PopulateReport(report);
                 reportId = report.Id;
             }

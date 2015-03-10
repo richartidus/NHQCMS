@@ -3,6 +3,23 @@
     ViewBag.Title = "Manage Meeting Agenda";
 }
 
+<script>
+    $(window).load(function () {
+        var doesReportExist = '@Model.IsAgendaClosedAndAgreed';
+        console.log(doesReportExist);
+        if(doesReportExist === "True"){
+            console.log("exists");
+            $(".btn").attr("disabled", "disabled");
+            $(".reportButton").removeAttr("disabled");
+            setInterval(function () {
+                $(".btn").attr("disabled", "disabled");
+                $(".reportButton").removeAttr("disabled");
+            }, 50);
+            
+        };
+    });
+</script>
+
 
 <div class="modal fade" id="agendaAgreed">
     <div class="modal-dialog">
@@ -17,9 +34,9 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 @Html.ActionLink("Agree Agenda", "CreateReport", new { Id = @Model.MeetingId }, new { @class = "btn btn-sm btn-success" })
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
+</div>
+</div><!-- /.modal-content -->
+</div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 
 
@@ -29,35 +46,38 @@
     <header>
         <h2 class="pull-left">Manage Agenda for Meeting: @Model.Section_Header_Meeting_Number</h2>
 
-        @if (Model.IsAgendaClosedAndAgreed)
-        {
-            @Html.ActionLink("View Meeting Report", "Report", new { Id = @Model.ReportId }, new { @class = "btn btn-sm btn-success" })
-        }
-        else
-        {
-            <button class="pull-right btn btn-success" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok" aria-hidden="true"></span> </button>
-        }
-    </header>
-    <br />
-    <br />
-    <br />
+@if (Model.IsAgendaClosedAndAgreed)
+{
+
+    @Html.ActionLink("View Report", "Index", "Report", new { Id = @Model.ReportId }, new { @class = "btn btn-success pull-right reportButton" })
+
+}
+else
+{
+    <button class="pull-right btn btn-success reportButton" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok" aria-hidden="true"></span> </button>
+}
+</header>
+<br />
+<br />
+<br />
 @*
       @{
           Html.RenderPartial("_QuickReports");
       }
     <div class="col-sm-8">
 *@
-        @{
-            
-            Html.RenderPartial("_SectionHeaders");
-            Html.RenderPartial("_AgendaItems");
-            Html.RenderPartial("_Reference");
-            Html.RenderPartial("_ActionItems");
-        }
+@{
 
-    @*
+    Html.RenderPartial("_SectionHeaders");
+    Html.RenderPartial("_AgendaItems");
+    Html.RenderPartial("_Reference");
+    Html.RenderPartial("_ActionItems");
+}
+
+@*
         </div>
     <div class="col-sm-4">
         This is where the preview will go.
     </div>*@
 </div>
+
