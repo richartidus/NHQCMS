@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class FileMap:EntityTypeConfiguration<File>
+    class FileMap : EntityTypeConfiguration<File>
     {
         public FileMap()
         {
@@ -13,9 +13,8 @@ namespace Nato.Cms.Data.ModelMapping
             HasKey(f => f.Id);
             Property(f => f.Name).IsRequired();
             Property(f => f.UploadedDate).IsRequired();
-            Property(f => f.AuthorId).IsRequired();
-         
-            Property(f => f.TypeId).IsRequired();
+            HasRequired(f => f.Author);
+            HasRequired(f => f.Type);
         }
     }
 }

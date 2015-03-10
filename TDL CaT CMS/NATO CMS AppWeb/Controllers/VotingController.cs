@@ -567,16 +567,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(Revision doc)
         {
-            string fileType = "";
-            if (doc.File.TypeId > 0)
-                fileType = _repositoryFacade.FileTypeRepository.Get(type => type.Id == doc.File.TypeId).Last().FileExtension;
+            
+            //string fileType = "";
+            //if (doc.File.TypeId > 0)
+            //    fileType = _repositoryFacade.FileTypeRepository.Get(type => type.Id == doc.File.TypeId).Last().FileExtension;
 
-            return new SuggestedVotingItemsViewModel
-            {
-                Name = string.IsNullOrEmpty(fileType) ? doc.File.Name : doc.File.Name.Replace(fileType, ""),
-                DocId = doc.Id,
-                AddToVotes = false
-            };
+            //return new SuggestedVotingItemsViewModel
+            //{
+            //    Name = string.IsNullOrEmpty(fileType) ? doc.File.Name : doc.File.Name.Replace(fileType, ""),
+            //    DocId = doc.Id,
+            //    AddToVotes = false
+            //};
+            throw new NotImplementedException();
         }
 
         /// <summary>

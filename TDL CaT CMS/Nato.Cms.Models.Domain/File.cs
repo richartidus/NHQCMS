@@ -37,7 +37,6 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentNullException("Author");
 
                 m_author = value;
-                AuthorId = m_author.Id;
             }
         }
 
@@ -64,20 +63,5 @@ namespace Nato.Cms.Models.Domain
             UploadedDate =  uploadedTime ?? DateTime.UtcNow;
             m_author = author;
         }
-
-        /// <summary>
-        /// Foreign key for author
-        /// </summary>
-        [ForeignKey("Author")]
-        public int? AuthorId { get; private set; }
-
-        /// <summary>
-        /// ForeignKey for Type
-        /// </summary>
-        [ForeignKey("Type")]
-        public int TypeId { get; private set; }
-
-       
-
     }
 }

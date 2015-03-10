@@ -418,6 +418,10 @@
     <Compile Include="Migrations\201503101202105_AddDocumentTitleRequiredConstraint.Designer.cs">
       <DependentUpon>201503101202105_AddDocumentTitleRequiredConstraint.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503101335158_ModifiedContraintInforcementForFile.cs" />
+    <Compile Include="Migrations\201503101335158_ModifiedContraintInforcementForFile.Designer.cs">
+      <DependentUpon>201503101335158_ModifiedContraintInforcementForFile.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -947,6 +951,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503101202105_AddDocumentTitleRequiredConstraint.resx">
       <DependentUpon>201503101202105_AddDocumentTitleRequiredConstraint.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503101335158_ModifiedContraintInforcementForFile.resx">
+      <DependentUpon>201503101335158_ModifiedContraintInforcementForFile.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
