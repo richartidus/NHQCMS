@@ -25,13 +25,6 @@ namespace Nato.Cms.Models.Domain
         public int DocumentId { get; set; }
 
         /// <summary>
-        /// The Document Type (working paper etc) foreign key is stored as usually a reference to <see cref="Document"/>
-        /// would stores this. <see cref="DocumentType"/> does not store this reference.
-        /// </summary>
-        [ForeignKey("DocumentType")]
-        public int DocumentTypeId { get; set; }
-
-        /// <summary>
         /// Object Link for <see cref="AgendaItemId"/>.
         /// </summary>
         public virtual AgendaItem AgendaItem { get; set; }

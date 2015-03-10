@@ -410,6 +410,10 @@
     <Compile Include="Migrations\201503091810468_RemoveCurrentMultilinkTable.Designer.cs">
       <DependentUpon>201503091810468_RemoveCurrentMultilinkTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503101144114_DocumentDomainModelChanges.cs" />
+    <Compile Include="Migrations\201503101144114_DocumentDomainModelChanges.Designer.cs">
+      <DependentUpon>201503101144114_DocumentDomainModelChanges.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -933,6 +937,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503091810468_RemoveCurrentMultilinkTable.resx">
       <DependentUpon>201503091810468_RemoveCurrentMultilinkTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503101144114_DocumentDomainModelChanges.resx">
+      <DependentUpon>201503101144114_DocumentDomainModelChanges.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -497,7 +497,7 @@ namespace Nato.Cms.App.Web.Controllers
                     AgendaItemId = newReference.AgendaId,
                     DocumentId = newReference.RevisionId,
                     Order = newReference.Order,
-                    DocumentTypeId = newReference.DocumentId
+                    //DocumentTypeId = newReference.DocumentId
                 };
                 _repositoryFacade.AgendaReferenceRepository.Save(reference);
             }
