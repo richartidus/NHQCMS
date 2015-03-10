@@ -9,7 +9,7 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("Document");
             HasKey(d => d.Id);
-
+            Property(d => d.Title).IsRequired();
         }
     }
 }
