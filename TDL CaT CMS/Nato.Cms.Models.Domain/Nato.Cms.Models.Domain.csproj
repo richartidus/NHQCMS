@@ -78,6 +78,8 @@
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="FileBase.cs" />
     <Compile Include="FileRevision.cs" />
+    <Compile Include="HomeGroupLinkModel.cs" />
+    <Compile Include="HomeGroupModel.cs" />
     <Compile Include="NatoBody.cs" />
     <Compile Include="NTDLIP\DataLinkCategory.cs" />
     <Compile Include="NTDLIP\DataLink.cs" />

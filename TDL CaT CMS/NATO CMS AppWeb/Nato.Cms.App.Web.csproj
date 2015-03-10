@@ -146,13 +146,14 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\HomePageView\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
-    <Compile Include="Controllers\ContentConfigurationController.cs" />
+    <Compile Include="Controllers\HomePageViewController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
@@ -188,8 +189,6 @@
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
-    <Compile Include="Models\HomeGroupLinkModel.cs" />
-    <Compile Include="Models\HomeGroupModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
@@ -644,8 +643,9 @@
     <Content Include="Views\SupportStaff\Update.cshtml" />
     <Content Include="Views\Agenda\_Reference.cshtml" />
     <Content Include="Views\Agenda\_ActionItems.cshtml" />
-    <Content Include="Views\ContentConfiguration\EditHomePage.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\HomeGroupPartialView.cshtml" />
+    <Content Include="Views\Home\EditHome.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

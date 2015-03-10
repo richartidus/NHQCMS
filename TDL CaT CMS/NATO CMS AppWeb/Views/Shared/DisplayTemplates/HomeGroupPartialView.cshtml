@@ -7,7 +7,7 @@
             @Html.DisplayFor(m => m.WelcomeMessageHeader)
         </div>
         <div class="panel-body">
-        @Html.DisplayFor(m => m.WelcomeMessage)
+        @Html.Raw(Model.WelcomeMessage);
     </div>
     </div>
     <div class="panel panel-default col-md-2" id="quickLinks">

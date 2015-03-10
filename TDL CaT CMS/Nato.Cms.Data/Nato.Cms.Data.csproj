@@ -542,6 +542,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IFileTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IGroupRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IHomeGroupModelRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMeetingRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMovementHistoryRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRejectionRepository.cs" />

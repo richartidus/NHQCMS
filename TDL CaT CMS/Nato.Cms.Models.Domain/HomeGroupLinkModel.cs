@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.Models.Domain
 {
     public class HomeGroupLinkModel
     {
