@@ -29,7 +29,14 @@
     <header>
         <h2 class="pull-left">Manage Agenda for Meeting: @Model.Section_Header_Meeting_Number</h2>
 
-        <button class="pull-right btn btn-success" data-toggle="modal" data-target="#agendaAgreed">Agenda Agreed <span class="glyphicon glyphicon-ok" aria-hidden="true"></span> </button>
+        @if (Model.IsAgendaClosedAndAgreed)
+        {
+            @Html.ActionLink("View Meeting Report", "Report", new { Id = @Model.ReportId }, new { @class = "btn btn-sm btn-success" })
+        }
+        else
+        {
+            <button class="pull-right btn btn-success" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok" aria-hidden="true"></span> </button>
+        }
     </header>
     <br />
     <br />

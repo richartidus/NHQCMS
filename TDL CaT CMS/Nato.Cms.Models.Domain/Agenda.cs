@@ -18,6 +18,12 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Used for creating a Report object.
+        /// </summary>
+        /// <param name="Id"></param>
+        public Agenda(int Id = default(int)) : base(Id) { }
+
+        /// <summary>
         /// Identifies if an Agenda Meeting is closed or not.
         /// </summary>
         public bool IsClosed { get; set; }

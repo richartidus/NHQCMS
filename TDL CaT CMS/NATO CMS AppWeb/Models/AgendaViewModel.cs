@@ -33,5 +33,9 @@ namespace Nato.Cms.App.Web.Models
         public int MeetingId { get; set; }
 
         public int Group_Id { get; set; }
+
+        public bool IsAgendaClosedAndAgreed { get; set; }
+
+        public int ReportId { get; set; }
     }
 }

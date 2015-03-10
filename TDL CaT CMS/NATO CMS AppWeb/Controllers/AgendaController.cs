@@ -41,15 +41,40 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Manage(int id)
         {
             var meetingForGroup = repository.MeetingRepository.Get(id);
-            var meetingAgendaIsClosed = HasAgendaBeenAgreed(id);
+
+            CreateReport(meetingForGroup);
+            
+            var isAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
             var viewModel = new AgendaViewModel
             {
                 Section_Header_Meeting_Number = meetingForGroup.Number,
                 Section_Header_Meeting_Id = meetingForGroup.Id,
                 Group_Id = meetingForGroup.GroupId,
-                MeetingId = id
+                MeetingId = id,
+                IsAgendaClosedAndAgreed = isAgendaClosedAndAgreed,
+                ReportId = GetReportIdFromMeetingId(id)
             };
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// If a report does not exist for the Meeting, create one.
+        /// </summary>
+        /// <param name="meetingForGroup"></param>
+        private void CreateReport(Meeting meetingForGroup)
+        {
+            if (meetingForGroup != null)
+            {
+                var report = repository.AgendaRepository.Get(r => r.MeetingId == meetingForGroup.Id);
+                if (report.Count() == uint.MinValue)
+                {
+                    var agenda = new Agenda
+                    {
+                        MeetingId = meetingForGroup.Id,
+                    };
+                    repository.AgendaRepository.Save(agenda);
+                }
+            }
         }
 
         /// <summary>
@@ -64,6 +89,21 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(a => a.MeetingId == meetingId)
                 .Select(a => a.IsClosed)
                 .FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Fetches the Report Id for a given meeting.
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
+        private int GetReportIdFromMeetingId(int meetingId)
+        {
+            var returnable = default(int);
+            returnable = repository.ReportRepository
+            .Get(rr => rr.MeetingId == meetingId)
+            .Select(rr => rr.Id)
+            .FirstOrDefault();
+            return returnable;
         }
 
         /// <summary>
@@ -639,11 +679,25 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult CreateReport(int id)
         {
-            var report = new Report();
-            report.MeetingId = id;
-            repository.ReportRepository.Save(report);
-            PopulateReport(report);
-            return RedirectToAction("Index", "Report", new { id = report.Id });
+            var reportId = default(int);
+            if (HasAgendaBeenAgreed(id))
+            {
+                reportId = GetReportIdFromMeetingId(id);
+            }
+            else
+            {
+                var report = new Report();
+                var agenda = new Agenda();
+                report.MeetingId = id;
+                agenda.MeetingId = id;
+                repository.ReportRepository.Save(report);
+                repository.AgendaRepository.Save(agenda);
+
+                PopulateReport(report);
+                reportId = report.Id;
+            }
+
+            return RedirectToAction("Index", "Report", new { id = reportId });
         }
 
         private void PopulateReport(Report report)
