@@ -20,7 +20,10 @@ namespace Nato.Cms.App.Web.Controllers
 
         public ActionResult Save(HomeGroupModel model)
         {
-            m_repo.Save(model);
+            if (ModelState.IsValid)
+            {
+                m_repo.Save(model);
+            }
             return View("Edit",model);
         }
 
@@ -47,14 +50,28 @@ namespace Nato.Cms.App.Web.Controllers
 
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
-
-            var newLink = new HomeGroupLinkModel()
-            {
-                DisplayText = linkText,
-                RedirectLink = linkUrl
-            };
             var model = m_repo.Get(0);
-            model.QuickLinks.Add(newLink);
+            if(!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
+            {
+                var newLink = new HomeGroupLinkModel()
+                {
+                    LinkId = 4,
+                    DisplayText = linkText,
+                    RedirectLink = linkUrl
+                };
+                model.QuickLinks.Add(newLink);
+            }
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
+        }
+
+        public PartialViewResult RemoveLink(int linkID)
+        {
+            var model = m_repo.Get(0);
+            var link = model.QuickLinks.Find(m => m.LinkId == linkID);
+            if(link != null)
+            {
+                model.QuickLinks.Remove(link);
+            }
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
         }
 
