@@ -84,18 +84,17 @@
 
                     <div class="row">
                         <div class="col-md-4">
-                            <>
+                            <center>
                                 <label for="selectActionees" class="control-label">Actionees</label><br />
                                 <select id="selectActionees" size="5" multiple="multiple">
                                     <!--Populate via Ajax-->
-                                    <option>a</option>
-                                    <option>a</option>
-                                    <option>a</option>
+
                                 </select>
-                            </>
+                            </center>
                         </div>
                         <div class="col-md-4">
-                            <center><br />
+                            <center>
+                                <br />
                                 <div class="btn-group-vertical" role="group">
                                     <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
                                     <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
@@ -108,9 +107,7 @@
                                 <label for="selectActionees" class="control-label">Exemptions</label><br />
                                 <select id="selectExemptions" size="5" multiple="multiple">
                                     <!--Populate via JS-->
-                                    <option>b</option>
-                                    <option>b</option>
-                                    <option>b</option>
+
                                 </select>
                             </center>
                         </div>
@@ -1886,6 +1883,27 @@
         function alphasort(a, b) {
             return (a.innerHTML > b.innerHTML) ? 1 : -1;
         }
+
+        function getActionees() {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetListOfNations", "ActionItem")',
+                dataType: 'json',
+                data: '',
+                success: function (response) {
+                    $.each(response, function (key, value) {
+                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                        $("#selectActionees").append(option);
+                    });
+                }
+            })
+
+        };
+
+        $("#addActionItem").on("click", function () {
+            getActionees();
+        });
+
 
     }());
 </script>

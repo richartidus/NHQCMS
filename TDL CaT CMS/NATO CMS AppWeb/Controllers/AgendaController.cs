@@ -777,5 +777,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return reportAgendaActions;
         }
+
     }
 }

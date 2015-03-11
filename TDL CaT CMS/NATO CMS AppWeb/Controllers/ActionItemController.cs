@@ -24,7 +24,10 @@ namespace Nato.Cms.App.Web.Controllers
             this.repository = repository;
         }
 
-        [HttpPost]
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns>Returns the nation names and id's in JSON format.</returns>
         public JsonResult GetListOfNations()
         {
             var returnable = new List<DocumentOwnerViewModel>();
@@ -38,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Id = documentOwner.Id
                     });
             }
-            return Json(documentOwners, JsonRequestBehavior.AllowGet);
+            return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 	}
 }
