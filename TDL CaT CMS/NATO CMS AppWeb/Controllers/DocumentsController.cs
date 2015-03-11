@@ -207,7 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
             string result = string.Empty;
 
             if (!uploaded)
-             result= LocalAndSharePointFileManager.CheckoutDocument(model.Group, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
+                result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
 
             ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
 
@@ -375,7 +375,7 @@ namespace Nato.Cms.App.Web.Controllers
                         LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name, fileName, message,
                             _repositoryFacade.UserRepository.Get()
                             .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
-                            .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE],m_logger);
+                            .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
 
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                             ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);

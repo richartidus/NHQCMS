@@ -137,7 +137,8 @@ namespace Nato.Cms.App.Web.Controllers
                     return View(model);
                 }
 
-                var spAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password, m_logger);
+                var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, m_logger);
+                var spAuthCookie = sharePointFactory.GetAuthCookie();
                 Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, spAuthCookie);
 
                 FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);

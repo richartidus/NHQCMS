@@ -224,8 +224,8 @@ namespace Nato.Cms.SharePoint
         /// <returns></returns>
         private static List GetGroupList(string location,Cookie cookie, out ClientContext context, out Web web, ILogger logger)
         {
-            SharePointHelper sharePoint = new SharePointHelper(cookie, logger);
-            context = sharePoint.GetContext();
+            SharePointContextFactory sharePoint = new SharePointContextFactory(cookie, logger);
+            context = sharePoint.GetSharePointContext();
             Web website = context.Web;
             context.Load(website, w => w.Webs, w => w.Lists,w=>w.CustomMasterUrl);
             context.ExecuteQuery();

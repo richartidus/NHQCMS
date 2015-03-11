@@ -205,8 +205,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var group = ConvertToDomainModel(model);
 
-                    var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
-                    sharePointHelper.RenameSite(model.ExistingName, group.Name);
+                    SharePointAdmin.RenameSite(model.ExistingName, group.Name);
 
                     _repositoryFacade.GroupRepository.Save(group);
                     
