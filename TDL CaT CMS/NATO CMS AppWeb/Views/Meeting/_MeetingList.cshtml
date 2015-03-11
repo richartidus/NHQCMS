@@ -42,7 +42,11 @@
                     @Html.DisplayFor(modelItem => item.Location)
                 </td>
                 <td>
-                    @Html.ActionLink("Manage Meeting", "Manage", "Meeting", new { id = item.Id }, new { })
+                    @if (item.MeetingState == 1)
+                    {
+                        @Html.ActionLink("Manage Meeting", "Manage", "Meeting", new { id = item.Id }, new { })
+                    }
+                    
                 </td>
             </tr>
         }

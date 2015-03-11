@@ -74,5 +74,20 @@ namespace Nato.Cms.App.Web.Models
         public SelectList AvailableHosts { get; set; }
 
         public string GroupName { get; set; }
+
+        /// <summary>
+        /// The various states of the Meeting.
+        /// </summary>
+        public enum MeetingStatus
+        {
+            Planned,
+            Open,
+            Closed
+        };
+
+        /// <summary>
+        /// Look here for the set meeting state.
+        /// </summary>
+        public int MeetingState { get; set; }
     }
 }

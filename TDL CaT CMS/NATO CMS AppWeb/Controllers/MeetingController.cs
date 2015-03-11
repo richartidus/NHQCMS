@@ -9,6 +9,7 @@ using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,18 +48,53 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = _repositoryFacade.GroupRepository.Get(id);
 
+                var currentMeeting = _repositoryFacade.MeetingRepository.GetCurrentMeetingForGroup(group);
+
                 var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
                 view = View("Index", viewModel);
 
                 var meetingsForGroup = _repositoryFacade.MeetingRepository.Get(group);
                 var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
-                viewModel.Meetings = viewMeetingViewModels;
+                viewModel.Meetings = ProcessMeetingStates(currentMeeting, viewMeetingViewModels);
             }
             catch(EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
             return view;
+        }
+
+        /// <summary>
+        /// The various states of the Meeting.
+        /// </summary>
+        public enum MeetingStatus
+        {
+            Planned,
+            Open,
+            Closed
+        };
+
+        public IEnumerable<MeetingViewModel> ProcessMeetingStates(Meeting currentMeeting, IEnumerable<MeetingViewModel> meetings)
+        {
+            var processedMeetingViewModels = new List<MeetingViewModel>();
+            var agendas = _repositoryFacade.AgendaRepository.Get();
+            foreach (var meeting in meetings)
+            {
+                if (meeting.Id == currentMeeting.Id)
+                {
+                    meeting.MeetingState = (int)MeetingStatus.Open;
+                }
+                else if (meeting.End < currentMeeting.End)
+                {
+                    meeting.MeetingState = (int)MeetingStatus.Closed;
+                }
+                else if (meeting.End > currentMeeting.End)
+                {
+                    meeting.MeetingState = (int)MeetingStatus.Planned;
+                }
+                processedMeetingViewModels.Add(meeting);
+            }
+            return processedMeetingViewModels;
         }
 
         /// <summary>
