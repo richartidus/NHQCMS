@@ -9,6 +9,7 @@ using Nato.Cms.Data.Repositories;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,18 +48,51 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = _repositoryFacade.GroupRepository.Get(id);
 
+                var currentMeeting = _repositoryFacade.MeetingRepository.GetCurrentMeetingForGroup(group);
+
                 var viewModel = new MeetingIndexViewModel {GroupId = @group.Id, GroupName = @group.Name};
                 view = View("Index", viewModel);
 
                 var meetingsForGroup = _repositoryFacade.MeetingRepository.Get(group);
                 var viewMeetingViewModels = meetingsForGroup.Select(ConvertToViewModel);
-                viewModel.Meetings = viewMeetingViewModels;
+                viewModel.Meetings = ProcessMeetingStates(currentMeeting, viewMeetingViewModels);
             }
             catch(EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
             return view;
+        }
+
+        public IEnumerable<MeetingViewModel> ProcessMeetingStates(Meeting currentMeeting, IEnumerable<MeetingViewModel> meetings)
+        {
+            var processedMeetingViewModels = new List<MeetingViewModel>();
+            var agendas = _repositoryFacade.AgendaRepository.Get();
+            var anyReportsExistForMeeting = _repositoryFacade.AgendaRepository.Get();
+
+            foreach (var meeting in meetings)
+            {
+                var existingReport = anyReportsExistForMeeting.Select(a => a.MeetingId == meeting.Id);
+                if (existingReport.Contains(true))
+                {
+                    meeting.HasExistingReports = true;
+                }
+                if (meeting.Id == currentMeeting.Id)
+                {
+                    meeting.MeetingState = MeetingStatus.Open;
+                }
+                else if (meeting.End < currentMeeting.End)
+                {
+                    meeting.MeetingState = MeetingStatus.Closed;
+                }
+                else if (meeting.End > currentMeeting.End)
+                {
+                    meeting.MeetingState = MeetingStatus.Planned;
+                }
+                
+                processedMeetingViewModels.Add(meeting);
+            }
+            return processedMeetingViewModels;
         }
 
         /// <summary>
@@ -214,6 +248,17 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
+        public ActionResult Manage(int id)
+        {
+            var meetingViewModel = new AgendaViewModel();
+            meetingViewModel.MeetingId = id;
+            meetingViewModel.ReportId = GetReportIdFromMeetingId(id);
+            meetingViewModel.IsAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
+
+            return View("ManageMeeting", meetingViewModel);
+        }
 
         /// <summary>
         /// Prepares a view for creating a new entity using the supplied view model
@@ -234,6 +279,31 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(_repositoryFacade.DocumentOwnerRepository.Get(), "Id", "Name");
+        }
+
+
+        /// <summary>
+        /// Gets a Meeting Id based on a Report Id.
+        /// </summary>
+        private int GetReportIdFromMeetingId(int meetingId)
+        {
+            var returnable = default(int);
+            returnable = _repositoryFacade.ReportRepository
+            .Get(rr => rr.MeetingId == meetingId)
+            .Select(rr => rr.Id)
+            .FirstOrDefault();
+            return returnable;
+        }
+
+        /// <summary>
+        /// Returns the value of the Agenda IsClosed property.
+        /// </summary>
+        private bool HasAgendaBeenAgreed(int meetingId)
+        {
+            return _repositoryFacade.AgendaRepository
+                .Get(a => a.MeetingId == meetingId)
+                .Select(a => a.IsClosed)
+                .FirstOrDefault();
         }
 
         /// <summary>

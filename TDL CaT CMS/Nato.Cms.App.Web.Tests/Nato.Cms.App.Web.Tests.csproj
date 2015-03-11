@@ -126,6 +126,7 @@
     <Compile Include="SupportStaffController_Tests.cs" />
     <Compile Include="NavigationController_Tests.cs" />
     <Compile Include="RequestAccessController_Tests.cs" />
+    <Compile Include="ReportController_Tests.cs" />
     <Compile Include="UserController_Tests.cs" />
     <Compile Include="VotingControllerTests.cs" />
     <Compile Include="NatoBodyController_Tests.cs" />
