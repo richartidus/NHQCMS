@@ -422,14 +422,25 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7);
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
 
-	SET IDENTITY_INSERT [cms].[dbo].[FileTypes] ON
-	INSERT INTO [cms].[dbo].[FileTypes] ("Id","FileExtension", "TemplateExtension", "TypeName") VALUES
-	(1,'.docx','.dotx','WordDoc'),
-	(2,'.pdf','.pdf','PDF');
-	SET IDENTITY_INSERT [cms].[dbo].[FileTypes] OFF
+	SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
+	INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description") VALUES
+	(1,'docx','Modern Word Document'),
+	(2,'pdf','PDF'),
+	(3,'dotx','Modern Word Document Template'),
+	(4,'doc','Legacy Word Document'),
+	(5,'ppt','Legacy PowerPoint Presentation'),
+	(6,'pptx','Modern PowerPoint Presentation'),
+	(7,'jpg','Image File'),
+	(8,'rtf','Rich Text File'),
+	(9,'sqm','Unknown'),
+	(10,'txt','Text File'),
+	(11,'xls','Legacy Excel SpreadSheer'),
+	(12,'xlsx','Modern Excel SpreadSheet'),
+	(13,'zip','Compressed Archive');
+	SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
 
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentTypes] ON
-	INSERT INTO [cms].[dbo].[DocumentTypes] ("Id","Name","IsDeprecated","Discriminator","Archived") VALUES	
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived") VALUES	
 		(1,'Working Paper',0,'PaperDocumentType',0),
 		(2,'Information Paper',0,'PaperDocumentType',0),
 		(3,'Document',1,'PaperDocumentType',0),
@@ -437,7 +448,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 		(5,'Presentation',0,'PaperDocumentType',0),
 		(6,'Change Proposal',0,'CapabilityTeamDocumentType',0),
 		(7,'Comment Sheet',0,'CapabilityTeamDocumentType',0);
-	SET IDENTITY_INSERT [cms].[dbo].[DocumentTypes] OFF
+	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF
 
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
@@ -486,7 +497,6 @@ ON OldNation.[3Character] COLLATE DATABASE_DEFAULT = NewNation.Abbreviation COLL
 INSERT INTO @TempNationMatching(newNationId,oldNationId)
 VALUES (107,23),(108,22)
 --------------------------------------------------------------------------------------------------------------------------
-
 ----- populate the file status matcher------------------------------------------------------------------------------------
 INSERT INTO @FileStatusMatcher (OldStatusId,NewStatusId,name)
 VALUES (1,1,'Draft'),(4,2,'Accepted'),(6,3,'Withdrawn'),(3,4,'ClarificationRequested'),(2,5,'Submitted'),(5,2,'Accepted')
