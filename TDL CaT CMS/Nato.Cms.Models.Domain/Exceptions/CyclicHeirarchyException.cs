@@ -1,11 +1,7 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Models.Domain.Exceptions
 {
     /// <summary>
     /// Thrown when the proposed hierarchy change would result in a cyclic hierarchy
