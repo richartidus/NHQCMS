@@ -1,18 +1,34 @@
 namespace Nato.Cms.Models.Domain
 {
+    /// <summary>
+    /// Represents a file Type
+    /// </summary>
     public class FileType: DataStoreEntityBase<int>
     {
-        public string FileExtension { get; private set; }
-        public string TemplateExtension { get; private set; }
-        public string TypeName { get; private set; }
+        /// <summary>
+        /// The extension for the file
+        /// </summary>
+        public string Extension { get; private set; }
+        
+        /// <summary>
+        /// Dsecription of the file type
+        /// </summary>
+        public string Description { get; private set; }
 
+        /// <summary>
+        /// EF constructor
+        /// </summary>
         protected FileType() { }
 
-        public FileType(string type, string fileExtension, string templateExtension)
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="type">Type of file</param>
+        /// <param name="extension">Extension</param>
+        public FileType(string type, string extension)
         {
-            FileExtension = fileExtension;
-            TemplateExtension = templateExtension;
-            TypeName = type;
+            Extension = extension;
+            Description = type;
         }
     }
 }

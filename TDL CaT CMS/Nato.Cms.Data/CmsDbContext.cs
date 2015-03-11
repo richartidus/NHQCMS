@@ -74,6 +74,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new PaperMap());
             modelBuilder.Configurations.Add(new DocumentTypeMap());
+            modelBuilder.Configurations.Add(new FileTypeMap());
         }
 
         /// <summary>

@@ -96,7 +96,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public static bool ConvertToPdf(string location, Revision docFile)
         {
-            string path = string.Format("{0}/{1}{2}", location, docFile.File.Name,docFile.File.Type.FileExtension);
+            string path = string.Format("{0}/{1}{2}", location, docFile.File.Name,docFile.File.Type.Extension);
             string pdfName = string.Format("{0}/{1}{2}", location, docFile.File.Name, ".pdf");
             byte[] byteArray = System.IO.File.ReadAllBytes(path);
             using (MemoryStream memoryStream = new MemoryStream())

@@ -175,7 +175,7 @@ namespace Nato.Cms.Models.Domain
             doc = inDoc;
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
             string file = string.Empty;
-            string filename = string.Format("{0}{1}", doc.File.Name, doc.File.Type.FileExtension);
+            string filename = string.Format("{0}{1}", doc.File.Name, doc.File.Type.Extension);
             string result=CheckoutDocument(doc.Meeting.Group.Name,filename,false,cookie,out file, logger);
             if (!result.Equals(Success))
                 return result;
@@ -185,7 +185,7 @@ namespace Nato.Cms.Models.Domain
 
             doc.Status=RevisionStatus.Accepted;
             doc.File.Type = pdf;
-            filename = string.Format("{0}{1}", doc.File.Name, pdf.FileExtension);
+            filename = string.Format("{0}{1}", doc.File.Name, pdf.Extension);
             if (!SharePointFileHandler.CreateNewFile(filename, doc.Meeting.Group.Name, location, cookie, logger))
                 return "Uploading File to SharePoint failed";
 

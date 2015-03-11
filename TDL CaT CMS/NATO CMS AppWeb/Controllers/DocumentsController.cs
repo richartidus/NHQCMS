@@ -203,7 +203,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.RevisionRepository.Get(documentId));
             string fileLocation = string.Empty;
-            string fileName = string.Format("{0}{1}", model.Name, _repositoryFacade.FileRepository.Get(documentId).Type.FileExtension);
+            string fileName = string.Format("{0}{1}", model.Name, _repositoryFacade.FileRepository.Get(documentId).Type.Extension);
             string result = string.Empty;
 
             if (!uploaded)
@@ -316,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             Revision docFile = _repositoryFacade.RevisionRepository.Get(docId);
             string fileLocation;
-            string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.FileExtension);
+            string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
             string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
             ActionResult view = Json(new { view = Url.Action("CheckedOutDocument", "Documents", new { documentId = docId, uploaded = false }) });
             if (!result.Equals(LocalAndSharePointFileManager.Success))
@@ -338,7 +338,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             Revision docFile = _repositoryFacade.RevisionRepository.Get(docId);        
             string fileLocation;
-            string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.FileExtension);
+            string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
             string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
             ActionResult view = Json(new { filePath = fileLocation });
             if (!result.Equals(LocalAndSharePointFileManager.Success))
@@ -362,7 +362,7 @@ namespace Nato.Cms.App.Web.Controllers
             Revision docFile = _repositoryFacade.RevisionRepository.Get(docId);
             ActionResult view = null;
             string result;
-            string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.FileExtension);
+            string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
             switch (action)
             {
                 case (int)SharepointActionEnum.Discard:
@@ -408,7 +408,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             if (docfile != null)
             {
-                string fileName = string.Format("{0}{1}", docfile.File.Name, docfile.File.Type.FileExtension);
+                string fileName = string.Format("{0}{1}", docfile.File.Name, docfile.File.Type.Extension);
                 string truePath = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
                 string path = Path.Combine(truePath + ".temp");
                 file.SaveAs(path);
