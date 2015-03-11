@@ -19,6 +19,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.Location)
             </th>
+            <th>
+                Meeting Status
+            </th>
             <th class="dt-no-sort"></th>
         </tr>
     </thead>
@@ -42,9 +45,12 @@
                     @Html.DisplayFor(modelItem => item.Location)
                 </td>
                 <td>
-                    @if (item.MeetingState == 1)
+                    @item.MeetingState
+                </td>
+                <td>
+                    @if ((int)item.MeetingState == 1 || item.HasExistingReports)
                     {
-                        @Html.ActionLink("Manage Meeting", "Manage", "Meeting", new { id = item.Id }, new { })
+                        @Html.ActionLink("View Meeting Reports", "Manage", "Meeting", new { id = item.Id }, new { })
                     }
                     
                 </td>

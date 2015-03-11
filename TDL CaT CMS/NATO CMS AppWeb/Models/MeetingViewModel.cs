@@ -74,20 +74,26 @@ namespace Nato.Cms.App.Web.Models
         public SelectList AvailableHosts { get; set; }
 
         public string GroupName { get; set; }
-
-        /// <summary>
-        /// The various states of the Meeting.
-        /// </summary>
-        public enum MeetingStatus
-        {
-            Planned,
-            Open,
-            Closed
-        };
-
+        
         /// <summary>
         /// Look here for the set meeting state.
         /// </summary>
-        public int MeetingState { get; set; }
+        public MeetingStatus MeetingState { get; set; }
+
+        /// <summary>
+        /// Is populated when a meeting has a Record of Meeting or Agenda Item.
+        /// </summary>
+        public bool HasExistingReports { get; set; }
     }
+
+    /// <summary>
+    /// The various states of the Meeting.
+    /// </summary>
+    public enum MeetingStatus
+    {
+        Planned,
+        Open,
+        Closed,
+
+    };
 }

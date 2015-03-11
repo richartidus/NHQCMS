@@ -64,34 +64,32 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        /// <summary>
-        /// The various states of the Meeting.
-        /// </summary>
-        public enum MeetingStatus
-        {
-            Planned,
-            Open,
-            Closed
-        };
-
         public IEnumerable<MeetingViewModel> ProcessMeetingStates(Meeting currentMeeting, IEnumerable<MeetingViewModel> meetings)
         {
             var processedMeetingViewModels = new List<MeetingViewModel>();
             var agendas = _repositoryFacade.AgendaRepository.Get();
+            var anyReportsExistForMeeting = _repositoryFacade.AgendaRepository.Get();
+
             foreach (var meeting in meetings)
             {
+                var existingReport = anyReportsExistForMeeting.Select(a => a.MeetingId == meeting.Id);
+                if (existingReport.Contains(true))
+                {
+                    meeting.HasExistingReports = true;
+                }
                 if (meeting.Id == currentMeeting.Id)
                 {
-                    meeting.MeetingState = (int)MeetingStatus.Open;
+                    meeting.MeetingState = MeetingStatus.Open;
                 }
                 else if (meeting.End < currentMeeting.End)
                 {
-                    meeting.MeetingState = (int)MeetingStatus.Closed;
+                    meeting.MeetingState = MeetingStatus.Closed;
                 }
                 else if (meeting.End > currentMeeting.End)
                 {
-                    meeting.MeetingState = (int)MeetingStatus.Planned;
+                    meeting.MeetingState = MeetingStatus.Planned;
                 }
+                
                 processedMeetingViewModels.Add(meeting);
             }
             return processedMeetingViewModels;
