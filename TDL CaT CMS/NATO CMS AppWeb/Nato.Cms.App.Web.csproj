@@ -146,11 +146,13 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\ActionItem\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
@@ -180,6 +182,7 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\ActionItemViewModel.cs" />
     <Compile Include="Models\AgendaActionViewModel.cs" />
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
     <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
