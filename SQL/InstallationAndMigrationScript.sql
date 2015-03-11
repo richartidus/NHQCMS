@@ -2205,13 +2205,14 @@ BEGIN
 
 -- A revision
 	SET IDENTITY_INSERT [cms].[dbo].[Revision] ON
-   INSERT INTO [cms].[dbo].[Revision](id,Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id])
+   INSERT INTO [cms].[dbo].[Revision](id,Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
 		SELECT d.id,
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
 			0,d.meeting
 			,nd.id
 			,f.Id
+			,d.UploadedDate
 			FROM @CMDBDocuments d 
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
