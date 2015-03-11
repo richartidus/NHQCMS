@@ -13,7 +13,6 @@ namespace Nato.Cms.Data.ModelMapping
             HasKey(f => f.Id);
             Property(f => f.Name).IsRequired();
             Property(f => f.UploadedDate).IsRequired();
-            HasRequired(f => f.Author);
             HasRequired(f => f.Type);
         }
     }

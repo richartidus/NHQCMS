@@ -183,7 +183,7 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.ConvertToPdf(location, doc))
                 return "could not convert file";
 
-            doc.Status=RevisionStatus.Accepted;
+            doc.Status=RevisionStatus.Approved;
             doc.File.Type = pdf;
             filename = string.Format("{0}{1}", doc.File.Name, pdf.Extension);
             if (!SharePointFileHandler.CreateNewFile(filename, doc.Meeting.Group.Name, location, cookie, logger))

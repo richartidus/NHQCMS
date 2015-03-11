@@ -430,6 +430,10 @@
     <Compile Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.Designer.cs">
       <DependentUpon>201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.cs" />
+    <Compile Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.Designer.cs">
+      <DependentUpon>201503111339007_removeRequiredConstraintForAuthor.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -970,6 +974,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.resx">
       <DependentUpon>201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.resx">
+      <DependentUpon>201503111339007_removeRequiredConstraintForAuthor.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

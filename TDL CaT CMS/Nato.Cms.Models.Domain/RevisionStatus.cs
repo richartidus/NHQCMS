@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,27 +13,28 @@ namespace Nato.Cms.Models.Domain
     public enum RevisionStatus : byte
     {
         /// <summary>
-        /// Document is a draft and is only visible to the Nation that submitted it
+        /// Document is a draft and is only visible to the Nation/entity that submitted it
         /// </summary>
-        Draft = 1,
-        /// <summary>
-        /// The document has been accepted and is visible to the community
-        /// </summary>
-        Accepted = 2,
-        /// <summary>
-        /// The document has been withdrawn from the community
-        /// </summary>
-        Withdrawn = 3,
+        [Display(Name = "Draft")]
+        
+        Draft = 0,
+
         /// <summary>
         /// document is pending acceptance by the HoD
         /// </summary>
-        Pending = 4,
-    }
+        [Display(Name = "Approval Pending")]
+        ApprovalPending = 1,
 
-    public enum CommentStatus : byte
-    {
-        Active=1,
-
-        Inactive=0,
+        /// <summary>
+        /// The document has been accepted and is visible to the community
+        /// </summary>
+        [Display(Name = "Approved")]
+        Approved = 2,
+        /// <summary>
+        /// The document has been withdrawn from the community
+        /// </summary>
+        [Display(Name="Withdrawn")]
+        Withdrawn = 3,
+      
     }
 }

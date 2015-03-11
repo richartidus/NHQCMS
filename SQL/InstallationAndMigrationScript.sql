@@ -465,7 +465,7 @@ DECLARE @TempConfigurationItem TABLE (Id int,Name nvarchar(100),Abbreviation nva
 DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
 DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
 DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location nvarchar(max),hostId int,groupId int)
-DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int,name nvarchar(50))
+DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int)
 DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
 DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassificationId int)
 DECLARE @tempFile TABLE (name nvarchar(max),subDate datetime, approvedDate datetime, statusid int,fileTypeId int,docId int)
@@ -498,8 +498,8 @@ INSERT INTO @TempNationMatching(newNationId,oldNationId)
 VALUES (107,23),(108,22)
 --------------------------------------------------------------------------------------------------------------------------
 ----- populate the file status matcher------------------------------------------------------------------------------------
-INSERT INTO @FileStatusMatcher (OldStatusId,NewStatusId,name)
-VALUES (1,1,'Draft'),(4,2,'Accepted'),(6,3,'Withdrawn'),(3,4,'ClarificationRequested'),(2,5,'Submitted'),(5,2,'Accepted')
+INSERT INTO @FileStatusMatcher (OldStatusId,NewStatusId)
+VALUES (1,0),(2,1),(3,1),(4,2),(5,2),(6,3)
 --------------------------------------------------------------------------------------------------------------------------
 
 ----- populate the releasability matcher ---------------------------------------------------------------------------------
@@ -2155,8 +2155,47 @@ INSERT INTO @badMeetings VALUES (-1)
 
 --END
 
+-------------------------------------------------------------------------------------------------------------------------
+-- Migrate Papers, Documents and Presentation----------------------------------------------------------------------------
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].Paper)
+BEGIN
+	--Gather documents from CMDB
+	DECLARE @CMDBDocuments TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100))
+	INSERT INTO @CMDBDocuments (FileName,UploadedDate,extension)
+	SELECT REVERSE(SUBSTRING(REVERSE(FileName), 
+						   CHARINDEX('.', REVERSE(FileName)) + 1, 999)) as FileName,
+				d.DateCreated,
+				replace(reverse(left(reverse(Filename),charindex('.',reverse(Filename),-1))),'.','') as extension
+		FROM [DLWGCMDB].[dbo].[Document] d
+		WHERE active = 1
+
+		update @cmdbdocuments set
+		filename = CASE WHEN charindex('\',filename) >0 THEN
+					REVERSE(SUBSTRING(REVERSE(Filename),0,CHARINDEX('\',REVERSE(filename))))
+					ELSE Filename
+					END
+
+	--Insert into file
+	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],Archived)
+		SELECT d.[FileName],d.UploadedDate,1,0
+			FROM @CMDBDocuments d
+			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
+			WHERE d.FileName != '' 
+
+--Need a file
+
+-- A revision
+
+--A document 
+
+-- A Paper
+
+-- from one table
 
 
+END
+
+-------------------------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------------------------
 -- migrate working papers ------------------------------------------------------------------------------------------------
 --IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Document] WHERE DocTypeId=1)

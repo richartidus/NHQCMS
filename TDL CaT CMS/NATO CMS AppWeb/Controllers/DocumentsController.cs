@@ -235,7 +235,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RequestPublish(int docId)
         {
             Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
-            doc.Status=RevisionStatus.Pending;
+            doc.Status=RevisionStatus.ApprovalPending;
             _repositoryFacade.RevisionRepository.Save(doc);
 
             return RedirectToAction("Document", new { docId });
