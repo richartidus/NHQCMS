@@ -2,9 +2,10 @@
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Classification])
 BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
-	INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", "InternetTransmissible") VALUES
-	(1, 'NATO Unclassified', 'True'),
-	(2, 'NATO/EAPC Unclassified', 'True');
+	INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", "InternetTransmissible",Archived) VALUES
+	(1, 'NATO Unclassified', 1,0),
+	(2, 'NATO/EAPC Unclassified',1,0),
+	(3,'NATO RESTRICTED',0,1);
 	SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
 	SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
@@ -515,6 +516,9 @@ FROM [DLWGCMDB].[dbo].[SecurityClassification] sc
 JOIN [cms].[dbo].[Classification] c
 ON sc.Title COLLATE DATABASE_DEFAULT = c.Name COLLATE DATABASE_DEFAULT
 WHERE sc.Active= 1
+
+INSERT INTO @ClassificationMatcher VALUES (null,1)
+
 --------------------------------------------------------------------------------------------------------------------------
 
 ---- populate configuration item transfer table AND pass the data INTO the new DB ----------------------------------------
@@ -610,7 +614,6 @@ INSERT INTO @badMeetings
 SELECT MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting]
 WHERE MeetingID NOT IN (SELECT Id FROM [cms].[dbo].[Meeting])
 INSERT INTO @badMeetings VALUES (-1)
-
 
 ----------------------------------------------------------------------------------------------------------------------------
 ---- collect DLCP data and pass to DB ----------------------------------------------------------------------------------
@@ -2160,12 +2163,13 @@ INSERT INTO @badMeetings VALUES (-1)
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].Paper)
 BEGIN
 	--Gather documents from CMDB
-	DECLARE @CMDBDocuments TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100))
-	INSERT INTO @CMDBDocuments (FileName,UploadedDate,extension)
+	DECLARE @CMDBDocuments TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int)
+	INSERT INTO @CMDBDocuments (FileName,UploadedDate,extension,originator,title,type,classification,releasbility,meeting,status,id)
 	SELECT REVERSE(SUBSTRING(REVERSE(FileName), 
 						   CHARINDEX('.', REVERSE(FileName)) + 1, 999)) as FileName,
 				d.DateCreated,
-				replace(reverse(left(reverse(Filename),charindex('.',reverse(Filename),-1))),'.','') as extension
+				replace(reverse(left(reverse(Filename),charindex('.',reverse(Filename),-1))),'.','') as extension,
+				d.SubmittingNation,d.DocumentTitle,d.DocumentType,d.SecurityClassificationID,d.ReleasabilityID,d.MeetingID,d.SubmissionStatusID,d.DocumentID
 		FROM [DLWGCMDB].[dbo].[Document] d
 		WHERE active = 1
 
@@ -2176,393 +2180,45 @@ BEGIN
 					END
 
 	--Insert into file
-	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],Archived)
-		SELECT d.[FileName],d.UploadedDate,1,0
+	SET IDENTITY_INSERT [cms].[dbo].[File] ON
+	INSERT INTO [cms].[dbo].[File](id,Name,UploadedDate,[Type_Id],Archived)
+		SELECT d.id,d.[FileName],d.UploadedDate,1,0
 			FROM @CMDBDocuments d
 			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
-			WHERE d.FileName != '' 
+			WHERE d.FileName != ''
+	SET IDENTITY_INSERT [cms].[dbo].[File] OFF
 
---Need a file
+	--A document
+	SET IDENTITY_INSERT [cms].[dbo].[Document] ON 
+	 INSERT INTO [cms].[dbo].[Document](id,Originator_Id,Title,[Type_Id],Archived)
+		SELECT d.id,n.newNationId,d.title,t.Id,0
+			FROM @CMDBDocuments d
+			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
+			LEFT JOIN [cms].[dbo].[DocumentType] t on d.type = t.Name
+	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
+	
+	--A paper
+	
+	INSERT INTO [cms].[dbo].[Paper](Id)
+		SELECT Id
+			FROM @CMDBDocuments
 
 -- A revision
+	SET IDENTITY_INSERT [cms].[dbo].[Revision] ON
+   INSERT INTO [cms].[dbo].[Revision](id,Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id])
+		SELECT d.id,
+			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
+			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
+			0,d.meeting
+			,nd.id
+			,f.Id
+			FROM @CMDBDocuments d 
+			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
+			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
+			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.id
+			LEFT JOIN [cms].[dbo].[File] f on d.id = f.id
+		SET IDENTITY_INSERT [cms].[dbo].[Revision] OFF
 
---A document 
-
--- A Paper
-
--- from one table
-
-
+			
 END
 
--------------------------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------------------------
--- migrate working papers ------------------------------------------------------------------------------------------------
---IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Document] WHERE DocTypeId=1)
---BEGIN
---	IF EXISTS (SELECT * FROM @tempFile)
---	BEGIN
---		DELETE FROM @tempFile
---		DELETE FROM @tempRevision
---	END
-
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
---	SELECT d.DocumentID,REVERSE(SUBSTRING(REVERSE(d.[Filename]),CHARINDEX('.',REVERSE(d.[Filename]))+1,999)),1,fm.NewStatusId,d.DateCreated,d.DateCreated
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.DocumentType = 'Working Paper'
---	AND d.Active=1
---	AND D.ReleasabilityID IS NOT NULL
---	AND D.[Filename] NOT LIKE '%.pdf'
---	AND d.DocumentID != 20636
-
---	INSERT INTO @TempDocument ("docId","doctypeId","originator")
---	SELECT d.DocumentID,1,nm.newNationId
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.DocumentType = 'Working Paper'
---	AND d.Active=1
---	AND D.ReleasabilityID IS NOT NULL
---	AND D.[Filename] NOT LIKE '%.pdf'
---	AND d.DocumentID != 20636
-
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
---	SELECT d.DocumentID,REVERSE(SUBSTRING(REVERSE(d.[Filename]),CHARINDEX('.',REVERSE(d.[Filename]))+1,999)),1,fm.NewStatusId,d.DateCreated,d.DateCreated
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.DocumentType = 'Working Paper'
---	AND d.Active=1
---	AND d.ReleasabilityID IS NULL
---	AND d.DocumentID != 20636
---	AND D.[Filename] NOT LIKE '%.pdf'
-
---	INSERT INTO @TempDocument ("docId","doctypeId","originator")
---	SELECT d.DocumentID,1,nm.newNationId
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.DocumentType = 'Working Paper'
---	AND d.Active=1
---	AND d.ReleasabilityID IS NULL
---	AND d.DocumentID != 20636
---	AND D.[Filename] NOT LIKE '%.pdf'
-
-
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
---	SELECT d.DocumentID,REVERSE(SUBSTRING(REVERSE(d.[Filename]),CHARINDEX('.',REVERSE(d.[Filename]))+1,999)),2,fm.NewStatusId,d.DateCreated,d.DateCreated
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.DocumentType = 'Working Paper'
---	AND d.Active=1
---	AND D.ReleasabilityID IS NOT NULL
---	AND d.DocumentID != 20636
---	AND D.[Filename] LIKE '%.pdf'
-
---	INSERT INTO @TempDocument ("docId","doctypeId","originator")
---	SELECT d.DocumentID,1,nm.newNationId
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.DocumentType = 'Working Paper'
---	AND d.Active=1
---	AND D.ReleasabilityID IS NOT NULL	
---	AND d.DocumentID != 20636
---	AND D.[Filename] LIKE '%.pdf'
-
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
---	SELECT d.DocumentID,REVERSE(SUBSTRING(REVERSE(d.[Filename]),CHARINDEX('.',REVERSE(d.[Filename]))+1,999)),2,fm.NewStatusId,d.DateCreated,d.DateCreated
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.DocumentType = 'Working Paper'
---	AND d.Active=1
---	AND d.ReleasabilityID IS NULL
---	AND d.DocumentID != 20636
---	AND D.[Filename] LIKE '%.pdf'
-
---	INSERT INTO @TempDocument ("docId","doctypeId","originator")
---	SELECT d.DocumentID,1,nm.newNationId
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.DocumentType = 'Working Paper'
---	AND d.Active=1
---	AND d.ReleasabilityID IS NULL
---	AND D.[Filename] LIKE '%.pdf'
---	AND d.DocumentID != 20636
-
---	SET IDENTITY_INSERT [cms].[dbo].[Document] ON
---	INSERT INTO [cms].[dbo].[Document]("Id","DocTypeId","OriginatorId","Archived")
---	SELECT d.docId,d.doctypeId,d.originator,0
---	FROM @TempDocument d
---	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
-
---	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
-
---	INSERT INTO [cms].[dbo].[File] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
---	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
---	FROM @tempFile f
-
---	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
-
---	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
---	SELECT tf.docId,fb.Id,1,d.MeetingID,5,0,d.DocumentTitle
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @tempFile tf
---	ON d.DocumentID = tf.docId
---	JOIN [cms].[dbo].[File] fb
---	ON (tf.name=fb.Name
---	AND tf.approvedDate=fb.AcceptedDate
---	AND	tf.fileTypeId=fb.CurrentFileTypeId
---	AND	tf.subDate=fb.UploadedDate
---	AND tf.statusid=fb.[Status]	)
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.ReleasabilityID IS NULL
-
---	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
---	SELECT tf.docId,fb.Id,cm.NewClassificationId,d.MeetingID,rm.NewReleasabilityId,0,d.DocumentTitle
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @tempFile tf
---	ON d.DocumentID = tf.docId
---	JOIN [cms].[dbo].[File] fb
---	ON (tf.name=fb.Name
---	AND tf.approvedDate=fb.AcceptedDate
---	AND	tf.fileTypeId=fb.CurrentFileTypeId
---	AND	tf.subDate=fb.UploadedDate
---	AND tf.statusid=fb.[Status]	)
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.ReleasabilityID IS NOT NULL
-
---	ALTER TABLE [cms].[dbo].[Revision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
-
---	INSERT INTO [cms].[dbo].[Revision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
---	SELECT r.fileId,r.classificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
---	FROM @tempRevision r
-
---	ALTER TABLE [cms].[dbo].[Revision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
---END
-----------------------------------------------------------------------------------------------------------------------------
-
----- migrate Information papers ------------------------------------------------------------------------------------------------
---IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Document] WHERE DocTypeId=4)
---BEGIN
---	IF EXISTS (SELECT * FROM @tempFile)
---	BEGIN
---		DELETE FROM @tempFile
---		DELETE FROM @tempRevision
---		DELETE FROM @TempDocument
---	END
-
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
---	SELECT d.DocumentID,REVERSE(SUBSTRING(REVERSE(d.[Filename]),CHARINDEX('.',REVERSE(d.[Filename]))+1,999)),1,fm.NewStatusId,d.DateCreated,d.DateCreated
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	WHERE d.DocumentType = 'Information Paper'
---	AND d.Active=1
---	AND D.ReleasabilityID IS NOT NULL
---	AND D.[Filename] NOT LIKE '%.pdf'
---	AND d.DocumentID != 647
-
---	INSERT INTO @TempDocument ("docId","doctypeId","originator")
---	SELECT d.DocumentID,4,nm.newNationId
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	WHERE d.DocumentType = 'Information Paper'
---	AND d.Active=1
---	AND D.ReleasabilityID IS NOT NULL
---	AND D.[Filename] NOT LIKE '%.pdf'
---	AND d.DocumentID != 647
-
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
---	SELECT d.DocumentID,REVERSE(SUBSTRING(REVERSE(d.[Filename]),CHARINDEX('.',REVERSE(d.[Filename]))+1,999)),1,fm.NewStatusId,d.DateCreated,d.DateCreated
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	WHERE d.DocumentType = 'Information Paper'
---	AND d.Active=1
---	AND d.ReleasabilityID IS NULL
---	AND D.[Filename] NOT LIKE '%.pdf'
---	AND d.DocumentID != 647
-
---	INSERT INTO @TempDocument ("docId","doctypeId","originator")
---	SELECT d.DocumentID,4,nm.newNationId
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	WHERE d.DocumentType = 'Information Paper'
---	AND d.Active=1
---	AND d.ReleasabilityID IS NULL
---	AND D.[Filename] NOT LIKE '%.pdf'
---	AND d.DocumentID != 647
-
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
---	SELECT d.DocumentID,REVERSE(SUBSTRING(REVERSE(d.[Filename]),CHARINDEX('.',REVERSE(d.[Filename]))+1,999)),2,fm.NewStatusId,d.DateCreated,d.DateCreated
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	WHERE d.DocumentType = 'Information Paper'
---	AND d.Active=1
---	AND D.ReleasabilityID IS NOT NULL
---	AND D.[Filename] LIKE '%.pdf'
---	AND d.DocumentID != 647
-
---	INSERT INTO @TempDocument ("docId","doctypeId","originator")
---	SELECT d.DocumentID,4,nm.newNationId
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	WHERE d.DocumentType = 'Information Paper'
---	AND d.Active=1
---	AND D.ReleasabilityID IS NOT NULL
---	AND D.[Filename] LIKE '%.pdf'
---	AND d.DocumentID != 647
-
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")	
---	SELECT d.DocumentID,REVERSE(SUBSTRING(REVERSE(d.[Filename]),CHARINDEX('.',REVERSE(d.[Filename]))+1,999)),2,fm.NewStatusId,d.DateCreated,d.DateCreated
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	WHERE d.DocumentType = 'Information Paper'
---	AND d.Active=1
---	AND d.ReleasabilityID IS NULL
---	AND D.[Filename] LIKE '%.pdf'
---	AND d.DocumentID != 647
-
---	INSERT INTO @TempDocument ("docId","doctypeId","originator")
---	SELECT d.DocumentID,4,nm.newNationId
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @TempNationMatching nm
---	ON d.SubmittingNation = nm.oldNationId
---	JOIN @FileStatusMatcher fm
---	ON d.SubmissionStatusID = fm.OldStatusId
---	WHERE d.DocumentType = 'Information Paper'
---	AND d.Active=1
---	AND d.ReleasabilityID IS NULL
---	AND D.[Filename] LIKE '%.pdf'
---	AND d.DocumentID != 647
-
---	SET IDENTITY_INSERT [cms].[dbo].[Document] ON
---	INSERT INTO [cms].[dbo].[Document]("Id","DocTypeId","OriginatorId","Archived")
---	SELECT d.docId,d.doctypeId,d.originator,0
---	FROM @TempDocument d
---	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
-
---	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
-
---	INSERT INTO [cms].[dbo].[File] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
---	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
---	FROM @tempFile f
-
---	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
-
---	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
---	SELECT tf.docId,fb.Id,1,d.MeetingID,5,0,d.DocumentTitle
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @tempFile tf
---	ON d.DocumentID = tf.docId
---	JOIN [cms].[dbo].[File] fb
---	ON (tf.name=fb.Name
---	AND tf.approvedDate=fb.AcceptedDate
---	AND	tf.fileTypeId=fb.CurrentFileTypeId
---	AND	tf.subDate=fb.UploadedDate
---	AND tf.statusid=fb.[Status]	)
---	WHERE d.ReleasabilityID IS NULL
-
---	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
---	SELECT tf.docId,fb.Id,cm.NewClassificationId,d.MeetingID,rm.NewReleasabilityId,0,d.DocumentTitle
---	FROM [DLWGCMDB].[dbo].[Document] d
---	JOIN @tempFile tf
---	ON d.DocumentID = tf.docId
---	JOIN [cms].[dbo].[File] fb
---	ON (tf.name=fb.Name
---	AND tf.approvedDate=fb.AcceptedDate
---	AND	tf.fileTypeId=fb.CurrentFileTypeId
---	AND	tf.subDate=fb.UploadedDate
---	AND tf.statusid=fb.[Status]	)
---	JOIN @ReleasabilityMatcher rm
---	ON d.ReleasabilityID = rm.OldReleasabilityId
---	JOIN @ClassificationMatcher cm
---	ON d.SecurityClassificationID = cm.OldClassificationId
---	WHERE d.ReleasabilityID IS NOT NULL
-
---	ALTER TABLE [cms].[dbo].[Revision] NoCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
-
---	INSERT INTO [cms].[dbo].[Revision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
---	SELECT r.fileId,r.classificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
---	FROM @tempRevision r
-
---	ALTER TABLE [cms].[dbo].[Revision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
---END
-----------------------------------------------------------------------------------------------------------------------------
