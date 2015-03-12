@@ -1,10 +1,5 @@
-using System.Net;
 using System.Web;
-using Microsoft.SharePoint.Client;
-using System;
-using System.Linq;
 using System.Web.Configuration;
-using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.SharePoint
 {
@@ -16,12 +11,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// The URL of the SharePoint site this application is installed to. Must include trailing slash.
         /// </summary>
-        public static string SHAREPOINT_URL = WebConfigurationManager.AppSettings["SharePointUrl"];
-
-        /// <summary>
-        /// Name of the Cookie containing the SharePoint authentication token.
-        /// </summary>
-        public const string AUTH_COOKIE_NAME = "FedAuth";
+        public static readonly string SHAREPOINT_URL = WebConfigurationManager.AppSettings["SharePointUrl"];
 
         /// <summary>
         /// The key name used in the Session variable to store the auth cookie.
