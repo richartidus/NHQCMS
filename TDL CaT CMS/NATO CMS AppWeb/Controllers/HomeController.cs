@@ -2,6 +2,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using System.Web;
 using System.Web.Mvc;
 using System.Web.UI.HtmlControls;
 
@@ -18,14 +19,6 @@ namespace Nato.Cms.App.Web.Controllers
             return View(HomeModel);
         }
 
-        public ActionResult Save(HomeGroupModel model)
-        {
-            if (ModelState.IsValid)
-            {
-                m_repo.Save(model);
-            }
-            return View("Edit",model);
-        }
 
         public ActionResult TravelersInfo()
         {
@@ -42,10 +35,22 @@ namespace Nato.Cms.App.Web.Controllers
             ViewBag.Error = Session["error"];
             return View();
         }
+
+        [HttpGet]
         public ActionResult Edit()
         {
             HomeGroupModel homeModel = m_repo.Get(0);
             return View(homeModel);
+        }
+
+        [HttpPost]
+        public ActionResult Edit(HomeGroupModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                m_repo.Save(model);
+            }
+            return View("Edit", model);
         }
 
         public PartialViewResult AddLink(string linkText, string linkUrl)
