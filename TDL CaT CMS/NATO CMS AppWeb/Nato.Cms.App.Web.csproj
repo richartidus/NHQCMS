@@ -193,6 +193,7 @@
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Ninject\HomeGroupRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
@@ -312,6 +313,11 @@
     <Compile Include="Services\ProfileService.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
+    <Content Include="Content\BBConverter\CodeKicker.BBCode.pdb" />
+    <Content Include="Content\BBConverter\CodeKicker.BBCode.XML" />
+    <Content Include="Content\BBConverter\de-DE\CodeKicker.BBCode.resources.dll" />
+    <Content Include="Content\BBConverter\it-IT\CodeKicker.BBCode.resources.dll" />
     <Content Include="Content\bootstrap-theme.css" />
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />

@@ -394,6 +394,10 @@
     <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.Designer.cs">
       <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503121704518_AddHomePageModel.cs" />
+    <Compile Include="Migrations\201503121704518_AddHomePageModel.Designer.cs">
+      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -467,6 +471,8 @@
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\FileBaseMap.cs" />
     <Compile Include="ModelMapping\FileRevisionMap.cs" />
+    <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
+    <Compile Include="ModelMapping\HomePageLinkMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -537,6 +543,7 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Repositories\HomeGroupModelRepository.cs" />
     <Compile Include="Repositories\NatoAgencyRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
@@ -908,6 +915,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.resx">
       <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
+      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

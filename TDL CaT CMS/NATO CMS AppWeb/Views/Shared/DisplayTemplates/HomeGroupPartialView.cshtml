@@ -2,7 +2,7 @@
 @model HomeGroupModel
 
 <div class="row">
-    <div class="panel panel-default col-md-10" id="WelcomeMessage">
+    <div class="panel panel-default col-md-8" id="WelcomeMessage">
         <div class="panel-heading">
             @Html.DisplayFor(m => m.WelcomeMessageHeader)
         </div>
@@ -12,7 +12,7 @@
 
     </div>
     </div>
-    <div class="panel panel-default col-md-2" id="quickLinks">
+    <div class="panel panel-default col-md-3" id="quickLinks">
        <div class="panel-heading">Quick Links</div>
        @foreach(var link in Model.QuickLinks)
        {

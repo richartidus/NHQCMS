@@ -1,5 +1,6 @@
 using CodeKicker.BBCode;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
@@ -12,16 +13,34 @@ namespace Nato.Cms.App.Web.Controllers
     public class HomeController : Controller
     {
 
-        private IHomeGroupModelRepository m_repo = new MockHomeContentRepository();
+        private IHomeGroupModelRepository m_repo;
+        
+        public HomeController(RepositoryFacade m_facade)
+        {
+            m_repo = m_facade.HomeGroupRepository;
+        }
         
         [HttpGet]
         public ActionResult Index()
         {
-            HomeGroupModel HomeModel = m_repo.Get(0);
-            HomeModel.WelcomeMessage = ParseBBCode(HomeModel.WelcomeMessage);
-            return View(HomeModel);
+            HomeGroupModel homeModel;
+            try
+            {
+                homeModel = m_repo.Get(0);
+                homeModel.WelcomeMessage = ParseBBCode(homeModel.WelcomeMessage);
+            }
+            catch (EntityNotFoundException ex)
+            {
+              homeModel =  NewHomeModel();
+            }
+
+            return View(homeModel);
         }
 
+        private HomeGroupModel NewHomeModel()
+    {
+        return new HomeGroupModel();
+    }
 
         public ActionResult TravelersInfo()
         {
@@ -63,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var newLink = new HomeGroupLinkModel()
                 {
-                    LinkId = 4,
+                    Id = 4,
                     DisplayText = linkText,
                     RedirectLink = linkUrl
                 };
@@ -75,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult RemoveLink(int linkID)
         {
             var model = m_repo.Get(0);
-            var link = model.QuickLinks.Find(m => m.LinkId == linkID);
+            var link = model.QuickLinks.Find(m => m.Id == linkID);
             if(link != null)
             {
                 model.QuickLinks.Remove(link);
@@ -107,79 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
 
     }
 
-    public class MockHomeContentRepository : IHomeGroupModelRepository
-    {
-        
-        //prob gonna use
-        
-        public void Save(HomeGroupModel entity)
-        {
-           //
-        }
-
-        //prob not gonna use
-
-        public void Delete(int id)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        //gets all prob not gonna use
-
-        public IEnumerable<HomeGroupModel> Get(bool includeArchived = false)
-        {
-            throw new System.NotImplementedException();
-        }
-
-       
-
-        //might use  Get(x=> x.Group.Id = groupId);
-
-        public IEnumerable<HomeGroupModel> Get(System.Linq.Expressions.Expression<System.Func<HomeGroupModel, bool>> filter, bool includeArchived = false)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        //prob will use
-        public HomeGroupModel Get(int id)
-        {
-
-            var welcomeMessage = "Hello\r\nWorld[b]Hi There![/b]";
-
-            var HomeModel = new HomeGroupModel()
-            {
-                GroupId = id,
-                WelcomeMessageHeader = "Welcome",
-                WelcomeMessage = welcomeMessage,
-                QuickLinks = new List<HomeGroupLinkModel>()
-              {
-                  new HomeGroupLinkModel(){LinkId = 1,DisplayText = "Link Text 1",RedirectLink = "http://google.com"},
-                  new HomeGroupLinkModel(){LinkId = 2,DisplayText = "Link Text 2", RedirectLink = "http://borwell.com"},
-                  new HomeGroupLinkModel(){LinkId = 3,DisplayText = "Link Text 3", RedirectLink = "http://www.worc.ac.uk"}
-              }
-            };
-            return HomeModel;
-        }
-
-        //probably won't use
-        #region not used hopefully
-        public void Archive(int id)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public Data.ITransaction BeginTransaction()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public void Dispose()
-        {
-            throw new System.NotImplementedException();
-        }
-        #endregion
-
-     
-    }
+    
+    
 
 }
