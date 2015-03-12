@@ -410,6 +410,19 @@
     <Content Include="Content\themes\base\tabs.css" />
     <Content Include="Content\themes\base\theme.css" />
     <Content Include="Content\themes\base\tooltip.css" />
+    <Content Include="Content\wysibb\jquery.wysibb.js" />
+    <Content Include="Content\wysibb\jquery.wysibb.min.js" />
+    <Content Include="Content\wysibb\lang\ar.js" />
+    <Content Include="Content\wysibb\lang\cn.js" />
+    <Content Include="Content\wysibb\lang\de.js" />
+    <Content Include="Content\wysibb\lang\fr.js" />
+    <Content Include="Content\wysibb\lang\pl.js" />
+    <Content Include="Content\wysibb\lang\ru.js" />
+    <Content Include="Content\wysibb\lang\tr.js" />
+    <Content Include="Content\wysibb\lang\ua.js" />
+    <Content Include="Content\wysibb\lang\vn.js" />
+    <Content Include="Content\wysibb\preset\phpbb3.js" />
+    <Content Include="Content\wysibb\theme\default\wbbtheme.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
@@ -422,6 +435,12 @@
     <Content Include="Scripts\agenda\agenda.js" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.responsive.scss" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.jqueryui.scss" />
+    <Content Include="Content\wysibb\LICENSE-MIT" />
+    <Content Include="Content\wysibb\README.md" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.eot" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.ttf" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
+    <Content Include="Content\wysibb\wysibb.jquery.json" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>

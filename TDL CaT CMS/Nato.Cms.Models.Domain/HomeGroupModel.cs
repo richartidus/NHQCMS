@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
         public int GroupId { get; set; }
         public string WelcomeMessageHeader { get; set; }
 
-        [AllowHtml]
+       
         public string WelcomeMessage { get; set; }
         public List<HomeGroupLinkModel> QuickLinks { get; set; }
 
