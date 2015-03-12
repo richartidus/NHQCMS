@@ -1,3 +1,4 @@
+using CodeKicker.BBCode;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
@@ -13,9 +14,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         private IHomeGroupModelRepository m_repo = new MockHomeContentRepository();
         
+        [HttpGet]
         public ActionResult Index()
         {
             HomeGroupModel HomeModel = m_repo.Get(0);
+            HomeModel.WelcomeMessage = ParseBBCode(HomeModel.WelcomeMessage);
             return View(HomeModel);
         }
 
@@ -80,7 +83,26 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
         }
 
+        private string ParseBBCode(string bbCode)
+        {
+            bbCode = bbCode.Replace("\r\n", "[br]");
+            var parser = new BBCodeParser(new[]
+                {
+                    new BBTag("b", "<b>", "</b>"),
+                    new BBTag("br", "<br/>",""),
+                    new BBTag("i", "<span style=\"font-style:italic;\">", "</span>"), 
+                    new BBTag("u", "<span style=\"text-decoration:underline;\">", "</span>"), 
+                    new BBTag("code", "<pre class=\"prettyprint\">", "</pre>"), 
+                    new BBTag("img", "<img src=\"${content}\" />", "", false, true), 
+                    new BBTag("quote", "<blockquote>", "</blockquote>"), 
+                    new BBTag("list", "<ul>", "</ul>"), 
+                    new BBTag("*", "<li>", "</li>", true, false), 
+                    new BBTag("url", "<a href=\"${href}\">", "</a>", new BBAttribute("href", ""), new BBAttribute("href", "href")), 
+                });
 
+
+            return parser.ToHtml(bbCode);
+        }
         
 
     }
@@ -121,11 +143,14 @@ namespace Nato.Cms.App.Web.Controllers
         //prob will use
         public HomeGroupModel Get(int id)
         {
+
+            var welcomeMessage = "Hello\r\nWorld[b]Hi There![/b]";
+
             var HomeModel = new HomeGroupModel()
             {
                 GroupId = id,
                 WelcomeMessageHeader = "Welcome",
-                WelcomeMessage = "<h1>This is a header</h1> <p>Sed ut perspiciatis unde omnis iste natus</p><p> error sit voluptatem accusantium doloremque laudantium, totam rem aperiam,</p> <p>eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?</p>",
+                WelcomeMessage = welcomeMessage,
                 QuickLinks = new List<HomeGroupLinkModel>()
               {
                   new HomeGroupLinkModel(){LinkId = 1,DisplayText = "Link Text 1",RedirectLink = "http://google.com"},
@@ -153,6 +178,8 @@ namespace Nato.Cms.App.Web.Controllers
             throw new System.NotImplementedException();
         }
         #endregion
+
+     
     }
 
 }
