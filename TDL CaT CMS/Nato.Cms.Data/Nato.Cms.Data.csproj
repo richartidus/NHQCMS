@@ -442,6 +442,10 @@
     <Compile Include="Migrations\201503120930038_AddEditionIncorporatedPropertyToCP.Designer.cs">
       <DependentUpon>201503120930038_AddEditionIncorporatedPropertyToCP.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503120949436_AddLongNumberToChangeProposal.cs" />
+    <Compile Include="Migrations\201503120949436_AddLongNumberToChangeProposal.Designer.cs">
+      <DependentUpon>201503120949436_AddLongNumberToChangeProposal.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -991,6 +995,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503120930038_AddEditionIncorporatedPropertyToCP.resx">
       <DependentUpon>201503120930038_AddEditionIncorporatedPropertyToCP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503120949436_AddLongNumberToChangeProposal.resx">
+      <DependentUpon>201503120949436_AddLongNumberToChangeProposal.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

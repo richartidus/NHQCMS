@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain
         /// The number for the change proposal. 
         /// </summary>
         /// <remarks>This is stored rather than derived each time  as this portion of the cp can never change</remarks>
-        public string LongNumber { get; private; }
+        public string LongNumber { get; private set; }
     
         /// <summary>
         /// Change proposed is mandatory for implementation by National and NATO systems
@@ -44,8 +44,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual ConfigurationItemEdition EditionIncorporatedIn { get; set; }
     
-    
-
         /// <summary>
         /// EF Constructor
         /// </summary>
@@ -54,10 +52,11 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>
+        /// <param name="longNumber"></param>
         /// <param name="originator"></param>
         /// <param name="configurationItem"></param>
-        /// <param name="targetEdition"></param>
         /// <param name="number"></param>
+        /// <param name="type"></param>
         /// <param name="id"></param>
         public ChangeProposal(string longNumber,DocumentOwner originator,  ConfigurationItem configurationItem, int number,CapabilityTeamDocumentType type, int id = default(int))
             : base(originator,type, id)

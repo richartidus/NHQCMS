@@ -13,6 +13,7 @@ namespace Nato.Cms.Data.ModelMapping
             HasOptional(cp => cp.TargetEdition);
             HasRequired(cp => cp.ConfigurationItem);
             HasOptional(cp => cp.EditionIncorporatedIn);
+            Property(cp => cp.LongNumber).IsRequired();
         }
     }
 }
