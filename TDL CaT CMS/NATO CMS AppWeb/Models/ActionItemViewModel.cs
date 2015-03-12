@@ -12,14 +12,16 @@ namespace Nato.Cms.App.Web.Models
     public class ActionItemViewModel
     {
         /// <summary>
-        /// The Id that the Action Item belongs to
+        /// The number given to this action item for a particular meeting.
+        /// This is automatically generated if it is left empty, otherwise
+        /// an Action Item will be "updated".
         /// </summary>
-        public int AgendaItemId { get; set; }
+        public int ActionItemNumber { get; set; }
 
         /// <summary>
-        /// The Id of an Action Item from the previous meeting to the one that is currently being managed.
+        /// Meeting that the Action Item belongs to.
         /// </summary>
-        public int ActionItemId { get; set; }
+        public int MeetingId { get; set; }
 
         /// <summary>
         /// Description of this particular Action Item.
@@ -37,7 +39,7 @@ namespace Nato.Cms.App.Web.Models
         /// Nations that are included with this Action.
         /// This can change from one meeting to another.
         /// </summary>
-        public IEnumerable<Nation> Nations { get; set; }
+        public IEnumerable<DocumentOwner> Nations { get; set; }
 
         /// <summary>
         /// Silence Procedure.

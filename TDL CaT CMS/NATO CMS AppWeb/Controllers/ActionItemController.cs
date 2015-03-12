@@ -44,6 +44,10 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        public JsonResult SaveActionItem(ActionItemViewModel viewModel)
+        {
+            throw new NotImplementedException();
+        }
 
 	}
 }

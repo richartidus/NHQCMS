@@ -14,7 +14,8 @@ namespace Nato.Cms.Models.Domain
 
         }
 
-        public MeetingActionItem(int Id = default(int)) : base(Id)
+        public MeetingActionItem(int Id = default(int))
+            : base(Id)
         {
 
         }
@@ -44,5 +45,6 @@ namespace Nato.Cms.Models.Domain
         /// Object relational link to a meeting.
         /// </summary>
         public virtual ActionItem ActionItem { get; set; }
+
     }
 }

@@ -14,7 +14,8 @@ namespace Nato.Cms.Models.Domain
 
         }
 
-        public ActionItem(int Id = default(int)) : base(Id) 
+        public ActionItem(int Id = default(int))
+            : base(Id)
         {
 
         }

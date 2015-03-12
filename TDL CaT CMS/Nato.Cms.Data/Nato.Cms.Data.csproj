@@ -410,6 +410,10 @@
     <Compile Include="Migrations\201503121158333_MeetingActionItemAndActionItem.Designer.cs">
       <DependentUpon>201503121158333_MeetingActionItemAndActionItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503121358051_IncludedDocumentOwnerInMeetingActionItems.cs" />
+    <Compile Include="Migrations\201503121358051_IncludedDocumentOwnerInMeetingActionItems.Designer.cs">
+      <DependentUpon>201503121358051_IncludedDocumentOwnerInMeetingActionItems.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -959,6 +963,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503121158333_MeetingActionItemAndActionItem.resx">
       <DependentUpon>201503121158333_MeetingActionItemAndActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503121358051_IncludedDocumentOwnerInMeetingActionItems.resx">
+      <DependentUpon>201503121358051_IncludedDocumentOwnerInMeetingActionItems.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
