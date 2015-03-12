@@ -1,7 +1,9 @@
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -46,8 +48,65 @@ namespace Nato.Cms.App.Web.Controllers
 
         public JsonResult SaveActionItem(ActionItemViewModel viewModel)
         {
-            throw new NotImplementedException();
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                if (viewModel.ActionItemNumber == null)
+                {
+                    var listOfActionItemsForMeeting = repository.ActionItemRepository
+                        .Get(air => air.MeetingId == viewModel.MeetingId);
+                    var NextActionItemNumber = listOfActionItemsForMeeting
+                        .Select(air => air.ActionItemNumber)
+                        .Max() + 1 ;
+                    viewModel.ActionItemNumber = NextActionItemNumber;
+                }
+                var actionItem = new ActionItem
+                {
+                    MeetingId = viewModel.MeetingId,
+                    ActionItemNumber = viewModel.ActionItemNumber,
+
+                };
+                repository.ActionItemRepository.Save(actionItem);
+
+                var meetingActionItem = new MeetingActionItem
+                {
+                    ActionItemId = actionItem.Id,
+                    Deadline = viewModel.Deadline,
+                    Description = viewModel.ActionDescription,
+                    SilenceProcedure = viewModel.SilenceProcedure,
+                };
+                repository.MeetingActionItemRepository.Save(meetingActionItem);
+
+                foreach (var nationExempt in viewModel.NationsExempt)
+                {
+                    var actionItemNation = new ActionItemNations
+                    {
+                        IsIncluded = false,
+                        NationId = nationExempt.Id,
+                        MeetingActionItemId = meetingActionItem.Id
+                    };
+                    repository.ActionItemNationsRepository.Save(actionItemNation);
+                }
+
+                foreach (var nationIncluded in viewModel.NationsIncluded)
+                {
+                    var actionItemNation = new ActionItemNations
+                    {
+                        IsIncluded = true,
+                        NationId = nationIncluded.Id,
+                        MeetingActionItemId = meetingActionItem.Id
+                    };
+                    repository.ActionItemNationsRepository.Save(actionItemNation);
+                }
+
+                returnable.Success = true;
+            }
+            catch (DataException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-	}
+    }
 }

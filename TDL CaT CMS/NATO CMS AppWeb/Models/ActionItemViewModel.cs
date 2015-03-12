@@ -12,6 +12,11 @@ namespace Nato.Cms.App.Web.Models
     public class ActionItemViewModel
     {
         /// <summary>
+        /// Identifies the Action Item
+        /// </summary>
+        public int ActionItemId { get; set; }
+
+        /// <summary>
         /// The number given to this action item for a particular meeting.
         /// This is automatically generated if it is left empty, otherwise
         /// an Action Item will be "updated".
@@ -36,10 +41,16 @@ namespace Nato.Cms.App.Web.Models
         public DateTime Deadline { get; set; }
 
         /// <summary>
-        /// Nations that are included with this Action.
+        /// Nations that are exempt with this Action.
         /// This can change from one meeting to another.
         /// </summary>
-        public IEnumerable<DocumentOwner> Nations { get; set; }
+        public IEnumerable<DocumentOwnerViewModel> NationsExempt { get; set; }
+
+        /// <summary>
+        /// Nations that are include with this Action.
+        /// This can change from one meeting to another.
+        /// </summary>
+        public IEnumerable<DocumentOwnerViewModel> NationsIncluded { get; set; }
 
         /// <summary>
         /// Silence Procedure.

@@ -17,6 +17,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void ActionItemControllerCanSaveNewActionItem()
         {
+            var expected = new SaveResultViewModel { ExceptionMessage = "", Success = true };
             var mockFacade = RepositoryFacadeMocker.MockFacade();
             var controller = new ActionItemController(mockFacade.Object);
             var viewModel = new ActionItemViewModel
@@ -24,7 +25,12 @@ namespace Nato.Cms.App.Web.Tests
                 ActionDescription = "Action Description",
                 MeetingId = 8,
                 Deadline = new DateTime(2015,3,12),
+                NationsExempt = new List<DocumentOwnerViewModel> { new DocumentOwnerViewModel { Id = 1, Abbreviation = "ABC" } },
+                NationsIncluded = new List<DocumentOwnerViewModel> { new DocumentOwnerViewModel { Id = 1, Abbreviation = "DEF" } },
+                SilenceProcedure = false,
             };
+            var result = controller.SaveActionItem(viewModel);
+            
         }
     }
 }
