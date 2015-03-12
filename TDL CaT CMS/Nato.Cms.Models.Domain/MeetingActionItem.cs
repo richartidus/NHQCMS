@@ -43,6 +43,6 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Object relational link to a meeting.
         /// </summary>
-        public virtual ActionItem ActionMeeting { get; set; }
+        public virtual ActionItem ActionItem { get; set; }
     }
 }

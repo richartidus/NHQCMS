@@ -48,6 +48,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockReportActions = new Mock<IReportActionsRepository>();
             var mockReport = new Mock<IReportRepository>();
             var mockAgenda = new Mock<IAgendaRepository>();
+            var mockMeetingActionItem = new Mock<IMeetingActionItemRepository>();
+            var mockActionItem = new Mock<IActionItemRepository>();
 
 
             return new Mock<RepositoryFacade>(
@@ -82,7 +84,9 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockReportReferences.Object,
                 mockReportActions.Object,
                 mockReport.Object,
-                mockAgenda.Object
+                mockAgenda.Object,
+                mockMeetingActionItem.Object,
+                mockActionItem.Object
                 );
         }
 

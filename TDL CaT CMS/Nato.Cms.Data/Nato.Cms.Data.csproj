@@ -406,6 +406,10 @@
     <Compile Include="Migrations\201503091733295_add-agenda.Designer.cs">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503121158333_MeetingActionItemAndActionItem.cs" />
+    <Compile Include="Migrations\201503121158333_MeetingActionItemAndActionItem.Designer.cs">
+      <DependentUpon>201503121158333_MeetingActionItemAndActionItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -475,6 +479,7 @@
     <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
+    <Compile Include="ModelMapping\ActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
@@ -497,6 +502,7 @@
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\DocumentVotingLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
+    <Compile Include="ModelMapping\MeetingActionItemMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementHistoryMap.cs" />
@@ -547,6 +553,7 @@
     <Compile Include="NTDLIP\Repositiories\ServiceRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
+    <Compile Include="Repositories\ActionItemRepository.cs" />
     <Compile Include="Repositories\AgendaActionRepository.cs" />
     <Compile Include="Repositories\AgendaReferenceRepository.cs" />
     <Compile Include="Repositories\AgendaRepository.cs" />
@@ -556,12 +563,14 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Repositories\MeetingActionItemRepository.cs" />
     <Compile Include="Repositories\ReportActionsRepository.cs" />
     <Compile Include="Repositories\NatoAgencyRepository.cs" />
     <Compile Include="Repositories\ReportAgendaItemRepository.cs" />
     <Compile Include="Repositories\ReportReferencesRepository.cs" />
     <Compile Include="Repositories\ReportRepository.cs" />
     <Compile Include="Repositories\ReportSectionHeaderRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IActionItemRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\FileBaseRepository.cs" />
@@ -580,6 +589,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IFileTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IGroupRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IMeetingActionItemRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMeetingRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMovementHistoryRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRejectionRepository.cs" />
@@ -946,6 +956,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503121158333_MeetingActionItemAndActionItem.resx">
+      <DependentUpon>201503121158333_MeetingActionItemAndActionItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

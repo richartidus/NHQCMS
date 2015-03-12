@@ -80,6 +80,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new AgendaMap());
+            modelBuilder.Configurations.Add(new MeetingActionItemMap());
+            modelBuilder.Configurations.Add(new ActionItemMap());
         }
 
         /// <summary>

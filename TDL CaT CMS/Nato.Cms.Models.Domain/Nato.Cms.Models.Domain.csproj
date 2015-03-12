@@ -60,6 +60,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccountRejection.cs" />
+    <Compile Include="ActionItem.cs" />
     <Compile Include="Agenda.cs" />
     <Compile Include="AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
@@ -77,6 +78,7 @@
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="MeetingActionItem.cs" />
     <Compile Include="NatoAgency.cs" />
     <Compile Include="FileBase.cs" />
     <Compile Include="FileRevision.cs" />

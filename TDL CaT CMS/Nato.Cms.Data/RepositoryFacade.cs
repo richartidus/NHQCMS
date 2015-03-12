@@ -37,6 +37,8 @@ namespace Nato.Cms.Data
         public IReportActionsRepository ReportActionsRepository;
         public IReportRepository ReportRepository;
         public IAgendaRepository AgendaRepository;
+        public IMeetingActionItemRepository MeetingActionItemRepository;
+        public IActionItemRepository ActionItemRepository;
 
         public RepositoryFacade(
             IGroupRepository groupRepository,
@@ -71,7 +73,9 @@ namespace Nato.Cms.Data
             IReportReferencesRepository reportReferencesRepository,
             IReportActionsRepository reportActionsRepository,
             IReportRepository reportRepository,
-            IAgendaRepository agendaRepository)
+            IAgendaRepository agendaRepository,
+            IMeetingActionItemRepository meetingActionItemRepository,
+            IActionItemRepository actionItemRepository)
         {
             GroupRepository = groupRepository;
             MeetingRepository = meetingRepository;
@@ -106,6 +110,8 @@ namespace Nato.Cms.Data
             ReportActionsRepository = reportActionsRepository;
             ReportRepository = reportRepository;
             AgendaRepository = agendaRepository;
+            MeetingActionItemRepository = meetingActionItemRepository;
+            ActionItemRepository = actionItemRepository;
         }
     }
 }

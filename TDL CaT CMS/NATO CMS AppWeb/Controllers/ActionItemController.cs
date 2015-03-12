@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// 
+        /// Nations can be either excluded or included in the Action Item.
         /// </summary>
         /// <returns>Returns the nation names and id's in JSON format.</returns>
         public JsonResult GetListOfNations()
@@ -43,5 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
+
+
 	}
 }
