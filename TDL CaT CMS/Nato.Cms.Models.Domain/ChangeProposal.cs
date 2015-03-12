@@ -29,6 +29,12 @@ namespace Nato.Cms.Models.Domain
         public virtual ConfigurationItemEdition TargetEdition { get; set; }
 
         /// <summary>
+        /// The configuration item the change proposal is being raised against
+        /// </summary>
+        public virtual ConfigurationItem ConfigurationItem { get; private set; }
+    
+
+        /// <summary>
         /// EF Constructor
         /// </summary>
         protected ChangeProposal() { }
@@ -41,10 +47,10 @@ namespace Nato.Cms.Models.Domain
         /// <param name="targetEdition"></param>
         /// <param name="number"></param>
         /// <param name="id"></param>
-        public ChangeProposal(DocumentOwner originator,  ConfigurationItemEdition targetEdition, int number,CapabilityTeamDocumentType type, int id = default(int))
+        public ChangeProposal(DocumentOwner originator,  ConfigurationItem configurationItem, int number,CapabilityTeamDocumentType type, int id = default(int))
             : base(originator,type, id)
         {
-            TargetEdition = targetEdition;
+            ConfigurationItem = configurationItem;
             Number = number;
         }
 
