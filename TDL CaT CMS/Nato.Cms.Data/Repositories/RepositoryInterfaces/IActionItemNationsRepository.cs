@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
-    public interface IActionItemNationsRepository : EntityFrameworkRepositoryBase<ActionItemNations, int>
+    public interface IActionItemNationsRepository : IBasicRepository<ActionItemNations, int>
     {
     }
 }

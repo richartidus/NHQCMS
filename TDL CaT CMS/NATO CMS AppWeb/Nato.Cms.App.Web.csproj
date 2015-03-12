@@ -197,6 +197,7 @@
     <Compile Include="Models\ReportAgendaViewModel.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Ninject\ActionItemNationsRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ActionItemRepositoryRependancyResolver.cs" />
     <Compile Include="Ninject\AgendaRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\MeetingActionItemRepositoryDependancyResolver.cs" />

@@ -14,7 +14,6 @@ namespace Nato.Cms.App.Web.Tests.Mocks
     {
         public static Mock<RepositoryFacade> MockFacade()
         {
-
             var mockGroup = new Mock<IGroupRepository>();
             var mockMeeting = new Mock<IMeetingRepository>();
             var mockDocument = new Mock<IDocumentRepository>();
