@@ -187,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             LinkNumbersViewModel model = new LinkNumbersViewModel
             {
-                MlNumber=doc.GroupNumber,
+                MlNumber=doc.Number,
                 //FirstDocName=doc.Name,
                 FirstDocName = name
             };

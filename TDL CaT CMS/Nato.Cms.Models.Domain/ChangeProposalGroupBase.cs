@@ -18,7 +18,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Unique Number of the document group
         /// </summary>
-        public int GroupNumber { get; private set; }
+        public int Number { get; private set; }
+
+        /// <summary>
+        /// Group that owns the group
+        /// </summary>
+        public virtual Group Group { get; private set; }
 
         /// <summary>
         /// Change proposals in group
@@ -37,14 +42,24 @@ namespace Nato.Cms.Models.Domain
             get { return m_commentSheets; }
             private set { m_commentSheets = value; }
         }
-    
+
+        /// <summary>
+        /// EF constructor
+        /// </summary>
+        protected ChangeProposalGroupBase()
+        {
+        }
+
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="groupNumber">Number of group</param>
-        protected ChangeProposalGroupBase(int groupNumber)
+        /// <param name="group">Group the number belongs to</param>
+        /// <param name="number">Number of group</param>
+        protected ChangeProposalGroupBase(Group group,int number)
         {
-            GroupNumber = groupNumber;
+            Number = number;
+            Group = group;
         }
     }
+   
 }

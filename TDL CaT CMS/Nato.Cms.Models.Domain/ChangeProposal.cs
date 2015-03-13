@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -8,11 +9,19 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ChangeProposal : Document
     {
+        private ICollection<CommentSheet> m_CommentSheets = new List<CommentSheet>();
+
         /// <summary>
         /// 
         /// </summary>
         public int Number { get; private set; }
 
+        /// <summary>
+        /// The number for the change proposal. 
+        /// </summary>
+        /// <remarks>This is stored rather than derived each time  as this portion of the cp can never change</remarks>
+        public string LongNumber { get; private set; }
+    
         /// <summary>
         /// Change proposed is mandatory for implementation by National and NATO systems
         /// </summary>
@@ -29,6 +38,21 @@ namespace Nato.Cms.Models.Domain
         public virtual ConfigurationItemEdition TargetEdition { get; set; }
 
         /// <summary>
+        /// The configuration item the change proposal is being raised against
+        /// </summary>
+        public virtual ConfigurationItem ConfigurationItem { get; private set; }
+
+        /// <summary>
+        /// The edition of the configuration item the change proposal was added into
+        /// </summary>
+        public virtual ConfigurationItemEdition EditionIncorporatedIn { get; set; }
+
+        public virtual ICollection<CommentSheet> CommentSheets {
+            get { return m_CommentSheets; }
+            private set { m_CommentSheets = value; }
+        } 
+    
+        /// <summary>
         /// EF Constructor
         /// </summary>
         protected ChangeProposal() { }
@@ -36,15 +60,17 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>
+        /// <param name="longNumber"></param>
         /// <param name="originator"></param>
         /// <param name="configurationItem"></param>
-        /// <param name="targetEdition"></param>
         /// <param name="number"></param>
+        /// <param name="type"></param>
         /// <param name="id"></param>
-        public ChangeProposal(DocumentOwner originator,  ConfigurationItemEdition targetEdition, int number,CapabilityTeamDocumentType type, int id = default(int))
+        public ChangeProposal(string longNumber,DocumentOwner originator,  ConfigurationItem configurationItem, int number,CapabilityTeamDocumentType type, int id = default(int))
             : base(originator,type, id)
         {
-            TargetEdition = targetEdition;
+            LongNumber = longNumber;
+            ConfigurationItem = configurationItem;
             Number = number;
         }
 

@@ -8,8 +8,9 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Represents an item that is under configuration management
+    /// Represents an item that is under configuration management.
     /// </summary>
+    /// <remarks>Within NATO this is usually a standards document</remarks>
     public class ConfigurationItem : DataStoreEntityBase< int>
     {
         /// <summary>

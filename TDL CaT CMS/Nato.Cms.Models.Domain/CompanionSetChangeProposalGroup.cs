@@ -9,20 +9,20 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Old change proposal group type only used by TDL CaT
     /// </summary>
-    public class CoordinatedChangeProposalGroup:ChangeProposalGroupBase
+    public class CompanionSetChangeProposalGroup:ChangeProposalGroupBase
     {
         /// <summary>
         /// EF constructor
         /// </summary>
-        protected CoordinatedChangeProposalGroup() : this(0)
+        protected CompanionSetChangeProposalGroup() : base()
         {
         }
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="groupNumber"></param>
-        public CoordinatedChangeProposalGroup(int groupNumber) : base(groupNumber) { }
+        /// <param name="number"></param>
+        public CompanionSetChangeProposalGroup(Group group,int number) : base(group,number) { }
 
     }
 }

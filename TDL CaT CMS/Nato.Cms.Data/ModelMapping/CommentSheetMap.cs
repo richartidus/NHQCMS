@@ -9,7 +9,6 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("CommentSheet");
             HasKey(cs => cs.Id);
-            HasRequired(cs => cs.ChangeProposal);
            
         }
     }

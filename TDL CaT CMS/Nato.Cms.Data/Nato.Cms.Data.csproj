@@ -434,6 +434,30 @@
     <Compile Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.Designer.cs">
       <DependentUpon>201503111339007_removeRequiredConstraintForAuthor.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503120922138_CorrectedConfigTargetEditionConstraints.cs" />
+    <Compile Include="Migrations\201503120922138_CorrectedConfigTargetEditionConstraints.Designer.cs">
+      <DependentUpon>201503120922138_CorrectedConfigTargetEditionConstraints.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503120930038_AddEditionIncorporatedPropertyToCP.cs" />
+    <Compile Include="Migrations\201503120930038_AddEditionIncorporatedPropertyToCP.Designer.cs">
+      <DependentUpon>201503120930038_AddEditionIncorporatedPropertyToCP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503120949436_AddLongNumberToChangeProposal.cs" />
+    <Compile Include="Migrations\201503120949436_AddLongNumberToChangeProposal.Designer.cs">
+      <DependentUpon>201503120949436_AddLongNumberToChangeProposal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503130957015_ChangeProposalGroups.cs" />
+    <Compile Include="Migrations\201503130957015_ChangeProposalGroups.Designer.cs">
+      <DependentUpon>201503130957015_ChangeProposalGroups.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503131011023_CorrectCommentSheetRelationShips.cs" />
+    <Compile Include="Migrations\201503131011023_CorrectCommentSheetRelationShips.Designer.cs">
+      <DependentUpon>201503131011023_CorrectCommentSheetRelationShips.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503131035111_AddGroupToChangeProposalGroup.cs" />
+    <Compile Include="Migrations\201503131035111_AddGroupToChangeProposalGroup.Designer.cs">
+      <DependentUpon>201503131035111_AddGroupToChangeProposalGroup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -507,6 +531,7 @@
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
+    <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\RevisionMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
@@ -977,6 +1002,24 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.resx">
       <DependentUpon>201503111339007_removeRequiredConstraintForAuthor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503120922138_CorrectedConfigTargetEditionConstraints.resx">
+      <DependentUpon>201503120922138_CorrectedConfigTargetEditionConstraints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503120930038_AddEditionIncorporatedPropertyToCP.resx">
+      <DependentUpon>201503120930038_AddEditionIncorporatedPropertyToCP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503120949436_AddLongNumberToChangeProposal.resx">
+      <DependentUpon>201503120949436_AddLongNumberToChangeProposal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503130957015_ChangeProposalGroups.resx">
+      <DependentUpon>201503130957015_ChangeProposalGroups.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503131011023_CorrectCommentSheetRelationShips.resx">
+      <DependentUpon>201503131011023_CorrectCommentSheetRelationShips.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503131035111_AddGroupToChangeProposalGroup.resx">
+      <DependentUpon>201503131035111_AddGroupToChangeProposalGroup.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

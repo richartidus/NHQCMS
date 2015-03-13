@@ -2,6 +2,7 @@ using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
 using Nato.Cms.Data.NTDLIP.ModelMapping;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -75,6 +76,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new PaperMap());
             modelBuilder.Configurations.Add(new DocumentTypeMap());
             modelBuilder.Configurations.Add(new FileTypeMap());
+            modelBuilder.Configurations.Add(new ChangeProposalGroupMapping());
+
         }
 
         /// <summary>
