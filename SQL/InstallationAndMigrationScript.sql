@@ -615,6 +615,36 @@ SELECT MeetingID FROM [DLWGCMDB].[dbo].[DLWGMeeting]
 WHERE MeetingID NOT IN (SELECT Id FROM [cms].[dbo].[Meeting])
 INSERT INTO @badMeetings VALUES (-1)
 
+---------------------------------------------------------------------------------------------------------------------------
+----Migrate Change Proposal Groups-----------------------------------------------------------------------------------------------
+
+DELETE FROM [cms].[dbo].[ChangeProposalGroup];
+
+
+DECLARE @CPGroups TABLE(CMDBId int, discriminator nvarchar(128),number int, active bit, cmsId int) 
+
+INSERT INTO @CPGroups (CMDBId,discriminator,number,active)
+	SELECT ml.MultilinkID,'MultiDocumentGroup',ml.MultilinkNumber,ml.Active
+		FROM [DLWGCMDB].[dbo].[Multilink] ml
+
+INSERT INTO @CPGroups(CMDBId,discriminator,number,active)
+	SELECT co.CompanionSetID,'CompanionSetChangeProposalGroup',co.CompanionSetNumber,co.Active
+		FROM [DLWGCMDB].[dbo].[CompanionSet] co
+
+
+INSERT [cms].[dbo].[ChangeProposalGroup](Number,Group_Id,Discriminator,Archived)
+SELECT number,@TDLCatId,discriminator,~active 
+	FROM @CPGroups
+
+UPDATE @CPGroups SET
+	cpg.cmsId = cmscpg.Id
+	FROM @CPGroups cpg
+	LEFT JOIN [CMS].[dbo].[ChangeProposalGroup] cmscpg on cmscpg.Number =cpg.number and cpg.Discriminator = 'MultiDocumentGroup' and cpg.discriminator = 'MultiDocumentGroup'
+
+UPDATE @CPGroups SET
+	cpg.cmsId = cmscpg.Id
+	FROM @CPGroups cpg
+	LEFT JOIN [CMS].[dbo].[ChangeProposalGroup] cmscpg on cmscpg.Number =cpg.number and cpg.Discriminator = 'CompanionSetChangeProposalGroup' and cpg.discriminator = 'CompanionSetChangeProposalGroup'
 
 ---------------------------------------------------------------------------------------------------------------------------
 ----Migrate Change Proposals-----------------------------------------------------------------------------------------------
