@@ -21,12 +21,17 @@ namespace Nato.Cms.App.Web.Models
         /// This is automatically generated if it is left empty, otherwise
         /// an Action Item will be "updated".
         /// </summary>
-        public int ActionItemNumber { get; set; }
+        public int? ActionItemNumber { get; set; }
 
         /// <summary>
         /// Meeting that the Action Item belongs to.
         /// </summary>
         public int MeetingId { get; set; }
+
+        /// <summary>
+        /// Meetings have numbers, this is often displayed next to the <see cref="ActionItemNumber"/>.
+        /// </summary>
+        public int MeetingNumber { get; set; }
 
         /// <summary>
         /// Description of this particular Action Item.
@@ -38,19 +43,12 @@ namespace Nato.Cms.App.Web.Models
         /// Deadline of the Action Item.
         /// This can change from one meeting to another.
         /// </summary>
-        public DateTime Deadline { get; set; }
+        public string Deadline { get; set; }
 
         /// <summary>
-        /// Nations that are exempt with this Action.
         /// This can change from one meeting to another.
         /// </summary>
-        public IEnumerable<DocumentOwnerViewModel> NationsExempt { get; set; }
-
-        /// <summary>
-        /// Nations that are include with this Action.
-        /// This can change from one meeting to another.
-        /// </summary>
-        public IEnumerable<DocumentOwnerViewModel> NationsIncluded { get; set; }
+        public IEnumerable<DocumentOwnerViewModel> Nations { get; set; }
 
         /// <summary>
         /// Silence Procedure.

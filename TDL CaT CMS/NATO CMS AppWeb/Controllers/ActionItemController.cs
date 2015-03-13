@@ -49,51 +49,46 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult SaveActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
+            var actionItem = new ActionItem();
             try
             {
+                actionItem.MeetingId = viewModel.MeetingId;
                 if (viewModel.ActionItemNumber == null)
                 {
                     var listOfActionItemsForMeeting = repository.ActionItemRepository
                         .Get(air => air.MeetingId == viewModel.MeetingId);
-                    var NextActionItemNumber = listOfActionItemsForMeeting
-                        .Select(air => air.ActionItemNumber)
-                        .Max() + 1 ;
-                    viewModel.ActionItemNumber = NextActionItemNumber;
+                    int NextActionItemNumber = 1;
+                    if (listOfActionItemsForMeeting.Count() > uint.MinValue)
+                    {
+                        NextActionItemNumber = listOfActionItemsForMeeting
+                            .Select(air => air.ActionItemNumber)
+                            .Max() + 1;
+                    }
+                    actionItem.ActionItemNumber = NextActionItemNumber;
+                    repository.ActionItemRepository.Save(actionItem);
                 }
-                var actionItem = new ActionItem
+                else
                 {
-                    MeetingId = viewModel.MeetingId,
-                    ActionItemNumber = viewModel.ActionItemNumber,
+                    actionItem = repository.ActionItemRepository.Get(ai => ai.MeetingId == viewModel.MeetingId && ai.ActionItemNumber == viewModel.ActionItemNumber).SingleOrDefault();
+                }
 
-                };
-                repository.ActionItemRepository.Save(actionItem);
+                
 
                 var meetingActionItem = new MeetingActionItem
                 {
                     ActionItemId = actionItem.Id,
-                    Deadline = viewModel.Deadline,
+                    Deadline = Convert.ToDateTime(viewModel.Deadline),
                     Description = viewModel.ActionDescription,
                     SilenceProcedure = viewModel.SilenceProcedure,
                 };
                 repository.MeetingActionItemRepository.Save(meetingActionItem);
 
-                foreach (var nationExempt in viewModel.NationsExempt)
+                foreach (var nation in viewModel.Nations)
                 {
                     var actionItemNation = new ActionItemNations
                     {
-                        IsIncluded = false,
-                        NationId = nationExempt.Id,
-                        MeetingActionItemId = meetingActionItem.Id
-                    };
-                    repository.ActionItemNationsRepository.Save(actionItemNation);
-                }
-
-                foreach (var nationIncluded in viewModel.NationsIncluded)
-                {
-                    var actionItemNation = new ActionItemNations
-                    {
-                        IsIncluded = true,
-                        NationId = nationIncluded.Id,
+                        IsIncluded = nation.IsIncluded,
+                        NationId = nation.Id,
                         MeetingActionItemId = meetingActionItem.Id
                     };
                     repository.ActionItemNationsRepository.Save(actionItemNation);
@@ -106,6 +101,53 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.ExceptionMessage = ex.Message;
             }
             return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult GetPreviousMeetingActions(ActionItemViewModel viewModel)
+        {
+            var previousMeetingId = viewModel.MeetingId - 1;
+
+            var meetingActionItems = repository.MeetingActionItemRepository
+                .Get(mai => mai.ActionItem.MeetingId == previousMeetingId);
+
+            var meetingActionItemNations = repository.ActionItemNationsRepository
+                .Get(ai => ai.MeetingActionItem.ActionItem.MeetingId == previousMeetingId);
+
+            // Create view model for returning to the view.
+            var response = new List<ActionItemViewModel>();
+            foreach (var meetingActionItem in meetingActionItems)
+            {
+                var nations = meetingActionItemNations
+                    .Where(main => main.MeetingActionItemId == meetingActionItem.Id);
+                var nationsViewModel = new List<DocumentOwnerViewModel>();
+                foreach (var nation in nations)
+	            {
+                    var nationViewModel = new DocumentOwnerViewModel
+                    {
+                        Id = nation.Id,
+                        IsIncluded = nation.IsIncluded,
+                        Abbreviation = nation.DocumentOwner.Abbreviation
+                    };
+                    nationsViewModel.Add(nationViewModel);
+	            }
+
+                var actionItemViewModel = new ActionItemViewModel
+                {
+                    ActionItemId = meetingActionItem.ActionItemId,
+                    MeetingId = meetingActionItem.ActionItem.MeetingId,
+                    ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
+                    ActionDescription = meetingActionItem.Description,
+                    Deadline = Convert.ToString(meetingActionItem.Deadline),
+                    Nations = nationsViewModel,
+                    SilenceProcedure = meetingActionItem.SilenceProcedure,
+                    MeetingNumber = meetingActionItem.ActionItem.Meeting.Number
+                };
+
+                response.Add(actionItemViewModel);
+            }
+
+            response = response.OrderBy(r => r.ActionItemNumber).ToList();
+            return Json(response, JsonRequestBehavior.AllowGet);
         }
 
     }

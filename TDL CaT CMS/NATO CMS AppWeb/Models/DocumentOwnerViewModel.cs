@@ -10,5 +10,7 @@ namespace Nato.Cms.App.Web.Models
         public int Id { get; set; }
 
         public string Abbreviation { get; set; }
+
+        public bool IsIncluded { get; set; }
     }
 }

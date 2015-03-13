@@ -1,3 +1,4 @@
+@model Nato.Cms.App.Web.Models.ReportViewModel
 <script src="~/Scripts/jquery.validate.min.js"></script>
 <link rel="stylesheet" href="//code.jquery.com/ui/1.11.3/themes/smoothness/jquery-ui.css">
 <script src="//code.jquery.com/jquery-1.10.2.js"></script>
@@ -73,6 +74,7 @@
                     <select id="existingActionItems" class="form-control">
                         <!--This is populated via Ajax-->
                     </select>
+                    <div id="noPreviousMeetingActionsExist"></div>
                     <br />
                     <label for="actionItemDescripton" class="control-label">Action:</label>
                     <input class="form-control" id="actionItemDescripton" name="actionItemDescripton" />
@@ -85,7 +87,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <center>
-                                <label for="selectActionees" class="control-label">Actionees</label><br />
+                                <label for="selectActionees" class="control-label">Included Actionees</label><br />
                                 <select id="selectActionees" size="5" multiple="multiple">
                                     <!--Populate via Ajax-->
 
@@ -104,7 +106,7 @@
                         </div>
                         <div class="col-md-4">
                             <center>
-                                <label for="selectActionees" class="control-label">Exemptions</label><br />
+                                <label for="selectActionees" class="control-label">Exempt Actionees</label><br />
                                 <select id="selectExemptions" size="5" multiple="multiple">
                                     <!--Populate via JS-->
 
@@ -546,7 +548,7 @@
             // Initial load (fetches the list of drop down headers and then populates the drop-down box if successful.
             UpdateSectionHeaderDropDown();
 
-            $("#actionItemDeadline").datepicker();
+            $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
 
             $("#selectAllActionees").on("click", function (item) {
                 item.preventDefault();
@@ -1788,6 +1790,8 @@
             $("#existingActionItemNo").prop("checked", false);
             $(this).prop("checked", true);
             $("#existingActionItems").show();
+            $("#existingActionItems").empty();
+            PopulateExistingActionItemsDropdown();
         });
 
         $("#existingActionItemNo").on("click", function () {
@@ -1807,7 +1811,7 @@
         });
 
         $("#saveActionItem").on("click", function () {
-            console.log("working");
+            SaveActionItem();
         });
 
         $("#toggleActionee").on("click", function (e) {
@@ -1902,6 +1906,87 @@
 
         $("#addActionItem").on("click", function () {
             getActionees();
+        });
+
+        function SaveActionItem() {
+            var nations = [];
+
+            $("#selectActionees option").each(function () {
+                var nation = {
+                    Id: $(this).val(),
+                    IsIncluded: true,
+                    Abbreviation: null
+                };
+                nations.push(nation);
+                
+            });
+            $("#selectExemptions option").each(function () {
+                var nation = {
+                    Id: $(this).val(),
+                    IsIncluded: false,
+                    Abbreviation: null
+                };
+                nations.push(nation);
+            });
+
+            var data = {
+                MeetingId: '@Model.MeetingId',
+                ActionDescription: $('#actionItemDescripton').val(),
+                Deadline: $('#actionItemDeadline').val(),
+                Nations: nations,
+                SilenceProcedure: $('#silentProcedure').prop('checked'),
+                ActionItemId: $('#existingActionItems :selected').val(),
+                ActionItemNumber: $('#existingActionItems :selected').data('action-item-number')
+            };
+            $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
+                $('.close').click();
+                ProcessExceptionMessage(response);
+            });
+        };
+
+        function PopulateExistingActionItemsDropdown() {
+            var data = {
+                meetingId: '@Model.MeetingId',
+            };
+            $.post('@Url.Action("GetPreviousMeetingActions", "ActionItem")', data, function (response) {
+                if (response === "") {
+                    $('#existingActionItems').hide();
+                    $('#noPreviousMeetingActionsExist').show().append("No previous meeting actions exist");
+                } else {
+                    $('#existingActionItems').show();
+                    $('#noPreviousMeetingActionsExist').hide();
+                    $.each(response, function (key, value) {
+                        var option = $('<option/>')
+                            .val(value.ActionItemId)
+                            .text(value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription)
+                            .data('action', value.ActionDescription)
+                            .data('deadline', value.Deadline)
+                            .data('actionees', value.Nations)
+                            .data('action-item-number', value.ActionItemNumber);
+                        $('#existingActionItems').append(option);
+                    });
+
+                };
+            });
+        };
+
+        $('#existingActionItems').change(function () {
+            console.log("The existing actions dropdown box was changed!");
+            var action = $('#existingActionItems :selected').data('action');
+            var deadline = $('#existingActionItems :selected').data('deadline');
+            var actionees = $('#existingActionItems :selected').data('actionees');
+            $('#actionItemDescripton').val(action);
+            $('#actionItemDeadline').val(deadline);
+            $('#selectActionees').empty();
+            $('#selectExemptions').empty();
+            $.each(actionees, function (key, value) {
+                var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                if (value.IsIncluded) {
+                    $("#selectActionees").append(option);
+                } else {
+                    $("#selectExemptions").append(option);
+                };
+            });
         });
 
 

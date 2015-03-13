@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Tests
             {
                 ActionDescription = "Action Description",
                 MeetingId = 8,
-                Deadline = new DateTime(2015,3,12),
+                Deadline = "1/8/2016",
                 NationsExempt = new List<DocumentOwnerViewModel> { new DocumentOwnerViewModel { Id = 1, Abbreviation = "ABC" } },
                 NationsIncluded = new List<DocumentOwnerViewModel> { new DocumentOwnerViewModel { Id = 1, Abbreviation = "DEF" } },
                 SilenceProcedure = false,
