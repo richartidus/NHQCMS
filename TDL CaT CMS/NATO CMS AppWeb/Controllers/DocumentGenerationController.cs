@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             GenerateDocumentViewModel model = new GenerateDocumentViewModel
             {
-                DocumentTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
+                DocumentTypes = _repositoryFacade.DocumentTypeRepository.Get().ToList(),
                 Id = groupId,
                 Groups = new List<Group> { _repositoryFacade.GroupRepository.Get(groupId) },
             };
@@ -117,7 +117,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             Meeting meeting = meetings.First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
 
-            DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
+            DocumentType docType = _repositoryFacade.DocumentTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
             List<string> docOrdering = docType.DocNumberOrder.OrderList;
             List<string> documentRelevancies = Enum.GetNames(typeof (DocumentRelevancy)).ToList();
             Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
@@ -235,9 +235,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CreateDocument(string docNumber)
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
+            model.DocType = _repositoryFacade.DocumentTypeRepository.Get(model.DocType.Id);
             model.DocNumber = GenerateDocumentNumber(model);
-            model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
+            model.DocType = _repositoryFacade.DocumentTypeRepository.Get(model.DocType.Id);
             model.Title = model.Title ?? string.Empty;
             string result = LocalAndSharePointFileManager.Success;
             ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
@@ -288,7 +288,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Document = new Document(oldRevision.Document.DocTypeId,oldRevision.Document.OriginatorId,oldRevision.DocumentId)
             };
 
-            DocumentType docType = _repositoryFacade.DocTypeRepository.Get(oldRevision.Document.DocTypeId);
+            DocumentType docType = _repositoryFacade.DocumentTypeRepository.Get(oldRevision.Document.DocTypeId);
 
             ChangeProposal changeProp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(oldRevision.DocumentId);
 
@@ -357,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
             FileRevision mainDoc = _repositoryFacade.FileBaseRepository.Get<FileRevision>(docId);
-            DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
+            DocumentType docType = _repositoryFacade.DocumentTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
             Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
             string nation = user.Nationality.Abbreviation;
             List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
@@ -461,7 +461,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (file.DocumentId == 0)
             {
-                file.Document.DocType = _repositoryFacade.DocTypeRepository.Get(file.Document.DocTypeId);
+                file.Document.DocType = _repositoryFacade.DocumentTypeRepository.Get(file.Document.DocTypeId);
                 if (file.Document.DocType.Abbreviation.Equals("CP"))
                 {
                     var previousCps = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().Where(c=>c.ConfigItemId.Equals(configItemId)).ToList();

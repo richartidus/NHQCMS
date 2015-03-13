@@ -65,6 +65,11 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new FileRevisionMap());
             modelBuilder.Configurations.Add(new ActionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
+            modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
+            modelBuilder.Configurations.Add(new ReportAgendaItemMap());
+            modelBuilder.Configurations.Add(new ReportReferencesMap());
+            modelBuilder.Configurations.Add(new ReportActionsMap());
+            modelBuilder.Configurations.Add(new ReportMap());
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
@@ -74,6 +79,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new PlatformRoleMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
+            modelBuilder.Configurations.Add(new AgendaMap());
         }
 
         /// <summary>

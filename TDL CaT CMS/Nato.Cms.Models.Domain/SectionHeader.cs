@@ -10,7 +10,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class SectionHeader : DataStoreEntityBase< int>
     {
-        #region Constructors
         // Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         protected SectionHeader() { }
 
@@ -18,8 +17,7 @@ namespace Nato.Cms.Models.Domain
         /// Overloaded when we want to update an existing entity in the database.
         /// </summary>
         /// <param name="Id">The Id of the entity that we want to update within the database.</param>
-        public SectionHeader(Int32 Id = default(Int32)):base(Id) { }
-        #endregion
+        public SectionHeader(int Id = default(int)):base(Id) { }
 
         /// <summary>
         /// Member variable for <see cref="Name"/>
@@ -27,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         private String m_Name = String.Empty;
 
         [ForeignKey("Meeting")]
-        public Int32 MeetingId { get; set; }
+        public int MeetingId { get; set; }
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.
@@ -58,14 +56,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The relative position that the <see cref="Name"/> will appear in the drop down list on the view.
         /// </summary>
-        public Int32 Position { get; set; }
+        public int Position { get; set; }
 
-        #region object links
         /// <summary>
         /// A Meeting can have many section headers.
         /// A Section Header belongs to one Meeting.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
-        #endregion
     }
 }
