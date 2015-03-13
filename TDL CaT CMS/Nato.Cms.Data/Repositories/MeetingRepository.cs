@@ -56,7 +56,7 @@ namespace Nato.Cms.Data.Repositories
                     meeting.Group.Id == group.Id
                     && meeting.End > currentDate)
                 .OrderBy(meeting => meeting.End)
-                .First();
+                .FirstOrDefault();
 
             return currentMeeting;
         }

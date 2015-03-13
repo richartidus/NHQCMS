@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 using System.Text;
 using System.Web.Mvc;
 using Antlr.Runtime.Tree;
@@ -17,12 +18,22 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Ninject;
 using Nato.Cms.Data.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    public class NoCurrentMeetingException : Exception
+    {
+        /// <summary>
+        /// Thrown when there is no current meeting for a group.
+        /// </summary>
+        /// <param name="message">The exception message.</param>
+        public NoCurrentMeetingException(string message) : base(message) { }
+    }
+
     public class DocumentGenerationController : Controller
     {
         /// <summary>
@@ -207,7 +218,24 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult NewWorkingPaper(int id)
         {
-            return View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(id));
+            var result = default(ActionResult);
+
+            try
+            {
+                var model = PopulateNewWorkingPaperViewModel(id);
+                result = View("_NewWorkingPaperPartial", model);
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "There is no active meeting for the current group."
+                };
+                result = error.ErrorViewResult;
+            }
+
+            return result;
         }
 
         [HttpPost]
@@ -249,6 +277,11 @@ namespace Nato.Cms.App.Web.Controllers
                 _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser;
 
             var currentMeeting = _repositoryFacade.MeetingRepository.GetCurrentMeetingForGroup(group);
+
+            if (currentMeeting == null)
+            {
+                throw new NoCurrentMeetingException("There is no current meeting for the group.");
+            }
 
             var populatedModel = new NewWorkingPaperViewModel
             {
@@ -312,20 +345,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The next number to be used for a working paper.</returns>
         private int GetNextWorkingPaperNumber(Meeting meeting, DocumentOwner owner)
         {
-            throw new NotImplementedException();
-            //var workingPaperDocumentType =
-            //    _repositoryFacade.DocTypeRepository.Get(docType => docType.Name == "WorkingPaper").First();
+            var currentWpCount = _repositoryFacade.DocumentRepository.Get(document =>
+                    document.Type.Name == "WorkingPaper"
+                    && document.Originator.Id == owner.Id
+                    && document.Revisions.Count(revision => revision.Meeting.Id == meeting.Id && revision.RevisionNumber == 0) > 0)
+                .Count();
 
-            //var currentWpCount = _repositoryFacade.DocumentRepository.Get(document =>
-            //        document.DocumentType.Id == workingPaperDocumentType.Id
-            //        && document.Originator.Id == owner.Id
-            //        && document.Revisions.Count(revision => revision.Meeting.Id == meeting.Id && revision.RevisionNumber==0)>0)
-            //    .Count();
-
-            //return currentWpCount + 1;
+            return currentWpCount + 1;
         }
-
-     
+        
         /// <summary>
         /// update the document name
         /// </summary>

@@ -22,6 +22,11 @@ namespace Nato.Cms.Models.Domain
         {
            
         }
+
+        /// <summary>
+        /// Parameterless constructor for EF lazy loading.
+        /// </summary>
+        protected Paper() : base() { }
     }
 
     

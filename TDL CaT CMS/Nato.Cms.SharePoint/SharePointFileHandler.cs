@@ -9,6 +9,28 @@ namespace Nato.Cms.SharePoint
 {
     public class SharePointFileHandler
     {
+        private readonly ClientContext m_context;
+
+        public SharePointFileHandler(ClientContext context)
+        {
+            m_context = context;
+        }
+
+        /// <summary>
+        /// Reads a file from SharePoint to a MemoryStream.
+        /// </summary>
+        /// <param name="fileRelativeUrl">Path to the required file relative to the SP site.</param>
+        /// <returns>MemoryStream containing file contents.</returns>
+        public MemoryStream ReadFileToMemoryStream(string fileRelativeUrl)
+        {
+            var fileInformation = File.OpenBinaryDirect(m_context, fileRelativeUrl);
+
+            var memoryStream = new MemoryStream();
+            fileInformation.Stream.CopyTo(memoryStream);
+
+            return memoryStream;
+        }
+
         /// <summary>
         /// create a new file and upload to sharepoint as a stream
         /// </summary>
