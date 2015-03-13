@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -8,6 +9,8 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ChangeProposal : Document
     {
+        private ICollection<CommentSheet> m_CommentSheets = new List<CommentSheet>();
+
         /// <summary>
         /// 
         /// </summary>
@@ -43,6 +46,11 @@ namespace Nato.Cms.Models.Domain
         /// The edition of the configuration item the change proposal was added into
         /// </summary>
         public virtual ConfigurationItemEdition EditionIncorporatedIn { get; set; }
+
+        public virtual ICollection<CommentSheet> CommentSheets {
+            get { return m_CommentSheets; }
+            private set { m_CommentSheets = value; }
+        } 
     
         /// <summary>
         /// EF Constructor

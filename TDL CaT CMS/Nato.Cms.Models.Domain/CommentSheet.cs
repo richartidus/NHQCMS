@@ -7,11 +7,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class CommentSheet : Document
     {
-
-        /// <summary>
-        /// Change proposal this comment sheet is against
-        /// </summary>
-        public virtual ChangeProposal ChangeProposal { get; set; }
      
         /// <summary>
         /// Constructor for EF
@@ -21,9 +16,9 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>        
-        public CommentSheet(ChangeProposal changeProposal,DocumentOwner originator,CapabilityTeamDocumentType type, int id = default(int)) : base(originator,type,id)
+        public CommentSheet(DocumentOwner originator,CapabilityTeamDocumentType type, int id = default(int)) : base(originator,type,id)
         {
-            ChangeProposal = changeProposal;        
+      
         }
         
     }

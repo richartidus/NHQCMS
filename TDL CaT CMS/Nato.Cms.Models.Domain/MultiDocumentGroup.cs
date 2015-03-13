@@ -8,14 +8,14 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// EF constructor
         /// </summary>
-        protected MultiDocumentGroup() : this(0)
+        protected MultiDocumentGroup() :base()
         {
         }
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="groupNumber"></param>
-        public MultiDocumentGroup(int groupNumber) : base(groupNumber) { }
+        /// <param name="number"></param>
+        public MultiDocumentGroup(Group group, int number) : base(group,number) { }
     }
 }
