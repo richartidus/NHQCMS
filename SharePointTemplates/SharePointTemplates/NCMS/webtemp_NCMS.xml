@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Templates xmlns:ows="Microsoft SharePoint">
+  <Template Name="NCMS" ID="15001">
+    <Configuration
+      ID="0"
+      Title="NATO CMS Site"
+      Hidden="FALSE"
+      ImageUrl="/_layouts/images/CPVW.gif"
+      Description="A site for the NATO CMS application. These template sites should only be created via the web application."
+      DisplayCategory="NATO CMS">
+    </Configuration>
+  </Template>
+</Templates>
