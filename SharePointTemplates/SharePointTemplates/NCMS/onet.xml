@@ -3,8 +3,28 @@
   <NavBars>
   </NavBars>
   <Configurations>
-    <Configuration ID="0" Name="NCMS">
+    <Configuration ID="0" Name="NATO CMS Site Collection">
       <Lists/>
+      <SiteFeatures>
+      </SiteFeatures>
+      <WebFeatures>
+      </WebFeatures>
+      <Modules>
+        <Module Name="DefaultBlank" />
+      </Modules>
+    </Configuration>
+    <Configuration ID="1" Name="NATO CMS Group Site">
+      <Lists>
+        <List
+          Type="104"
+          Title="Announcements" />
+        <List
+          Type="101"
+          Title="Documents" />
+        <List
+          Type="106"
+          Title="Calendar" />
+      </Lists>
       <SiteFeatures>
       </SiteFeatures>
       <WebFeatures>
