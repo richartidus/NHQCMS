@@ -1,6 +1,11 @@
+BEGIN TRY
+Print 'CMDB Migration beginning...'
+--SET NOCOUNT ON
+
 ---- INSERT standard data INTO the new DB  --------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Classification])
 BEGIN
+	Print 'Importing Refernce List Data from CMDB...'
 	SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
 	INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", "InternetTransmissible",Archived) VALUES
 	(1, 'NATO Unclassified', 1,0),
@@ -458,6 +463,8 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	(2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision'),
 	(3,'CPNumber|-|Nation|-|DocType|-|Meeting')
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
+
+	Print 'Reference list migration completed'
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -541,6 +548,9 @@ END
 ----- populate the configuaration item edition transfer table AND pass INTO the new DB------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItemEdition])
 BEGIN
+	
+	Print 'Inserting configration item and editions'
+	
 	INSERT INTO @TempConfigurationItemEdition
 	SELECT cie.ConfigurationItemEditionID,cie.CIID,cie.Title,cie.Active,cie.CurrentBaseline,cie.StatusOrder
 	FROM [DLWGCMDB].[dbo].ConfigurationItemEdition cie
@@ -552,6 +562,8 @@ BEGIN
 	SELECT *
 	FROM @TempConfigurationItemEdition
 	SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
+
+	Print 'Configration item and editions inserted'
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -627,10 +639,15 @@ INSERT INTO @CPGroups(CMDBId,discriminator,number,active)
 	SELECT co.CompanionSetID,'CompanionSetChangeProposalGroup',co.CompanionSetNumber,co.Active
 		FROM [DLWGCMDB].[dbo].[CompanionSet] co
 
-
+Print 'Migrating ML and CO groups...'
 INSERT [cms].[dbo].[ChangeProposalGroup](Number,Group_Id,Discriminator,Archived)
 SELECT number,@TDLCatId,discriminator,~active 
 	FROM @CPGroups
+
+DECLARE @CPGroupCount INT
+ SELECT @CPGroupCount = count(*) from [cms].[dbo].[ChangeProposalGroup]
+
+ Print 'Migrated ' + cast(@CPGroupCount as nvarchar(max)) + ' Change proposal groups'
 
 UPDATE @CPGroups SET
 	cpg.cmsId = cmscpg.Id
@@ -668,6 +685,16 @@ BEGIN
 		LEFT JOIN [DLWGCMDB].[dbo].[CompanionSetMembership] co on d.DLCPID = co.DLCPID
 		WHERE d.active = 1
 		AND r.Active = 1
+
+DECLARE @CMDBCPCount int
+SELECT @CMDBCPCount= count(*) 
+FROM [DLWGCMDB].[dbo].[DLCP] d
+LEFT JOIN [DLWGCMDB].[dbo].[DLCPRevision] r on d.DLCPID = r.DLCPID
+WHERE d.active = 1
+AND r.Active = 1
+AND r.RevisionNumber = 0
+
+Print cast(@CMDBCPCount as nvarchar(max)) + ' change proposals from CMDB to migrate...'
 
 
 --clear up filenames to remove stringed nulls		
@@ -709,6 +736,14 @@ BEGIN
 			LEFT JOIN @CPGroups co on d.companionSet = co.CMDBId		
 			WHERE d.revisionNumber = 0
 			AND ci.id is not null
+
+DECLARE @CMSCPCount INT
+
+SELECT @CMSCPCount = count(*) from [cms].[dbo].[ChangeProposal]
+
+Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
+
+
 --Add to Revision
 	SET IDENTITY_INSERT [cms].[dbo].[Revision] ON
    INSERT INTO [cms].[dbo].[Revision](id,Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
@@ -731,150 +766,68 @@ BEGIN
 		SET IDENTITY_INSERT [cms].[dbo].[Revision] OFF
 END
 
----- migrate the data for ML Documents  ------------------------------------------------------------------------------------
---IF NOT EXISTS (SELECT * FROM [cms].[dbo].[MultiLinkDocuments]) AND EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
---BEGIN
---	insert into [cms].[dbo].[MultiLinkDocuments] ("MlNumber","Id")
---	select ml.MultilinkNumber,cp.Id
---	from [DLWGCMDB].[dbo].[Multilink] ml
---	join [DLWGCMDB].[dbo].[MultilinkMembership] mlm
---	on ml.MultilinkID = mlm.MultilinkID
---	join [cms].[dbo].[ChangeProposal] cp
---	on mlm.DLCPID = cp.Id
---END
 ----------------------------------------------------------------------------------------------------------------------------
 ---- migrate the comment sheet data ----------------------------------------------------------------------------------------
 --IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS  (SELECT * FROM [cms].[dbo].[ChangeProposal])
---BEGIN
---	IF EXISTS (SELECT * FROM @tempFile)
---	BEGIN
---		DELETE FROM @tempFile
---		DELETE FROM @tempRevision
---	END
+BEGIN
 
---	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
---	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
---	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
---	JOIN [cms].[dbo].ChangeProposal d
---	ON c.DLCPID = d.Id
---	JOIN @TempNationMatching nm
---	ON c.OriginatingNationID = nm.oldNationId
---	JOIN @ClassificationMatcher cm
---	ON c.SecurityClassification=cm.OldClassificationId
---	join @ReleasabilityMatcher rm
---	on c.DistributionCaveat=rm.OldReleasabilityId
---	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
---	AND c.Active=1
+	DECLARE @CommentSheets TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int,cpId int,mlId int,acceptedDate datetime)
+		INSERT INTO @CommentSheets (FileName,UploadedDate,extension,originator,classification,releasbility,meeting,status,id,cpId,mlId,acceptedDate)
+	SELECT REVERSE(SUBSTRING(REVERSE(cs.ElectronicDocument), 
+						   CHARINDEX('.', REVERSE(cs.ElectronicDocument)) + 1, 999)) as FileName,
+				cs.DateCreated,
+				replace(reverse(left(reverse(cs.ElectronicDocument),charindex('.',reverse(cs.ElectronicDocument),-1))),'.','') as extension,
+				cs.OriginatingNationID,cs.SecurityClassification,cs.DistributionCaveat,cs.MeetingID,cs.SubmissionStatusID,cs.DLCPCommentSheetID,cs.DLCPID,ml.MultilinkID,cs.AcceptedDate
+		FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
+		LEFT JOiN [DLWGCMDB].[dbo].[DLCP] d on cs.DLCPID = d.DLCPID
+		LEFT JOIN [DLWGCMDB].[dbo].[MLCommentSheet] ml on cs.DLCPCommentSheetID = ml.DLCPCommentSheetID
+		WHERE cs.Active = 1
+		AND d.Active = 1
 
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
---	SELECT c.DLCPCommentSheetID, RTRIM(REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999))),1,fm.NewStatusId,c.DateCreated,c.AcceptedDate
---	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
---	JOIN [cms].[dbo].ChangeProposal d
---	ON c.DLCPID = d.Id
---	join @FileStatusMatcher fm
---	on c.SubmissionStatusID=fm.OldStatusId
---	JOIN @TempNationMatching nm
---	ON c.OriginatingNationID = nm.oldNationId
---	JOIN @ClassificationMatcher cm
---	ON c.SecurityClassification=cm.OldClassificationId
---	join @ReleasabilityMatcher rm
---	on c.DistributionCaveat=rm.OldReleasabilityId
---	WHERE C.ElectronicDocument NOT LIKE '%.pdf'
---	AND c.Active=1
+		update @CommentSheets set
+		filename = CASE WHEN charindex('\',filename) >0 THEN
+					REVERSE(SUBSTRING(REVERSE(Filename),0,CHARINDEX('\',REVERSE(filename))))
+					ELSE Filename
+					END,
+		acceptedDate = CASE WHEN acceptedDate is null THEN CAST('1901-01-01 00:00:00.000' as datetime) ELSE acceptedDate END,
+		UploadedDate = CASE WHEN UploadedDate is null THEN CAST('1901-01-01 00:00:00.000' as datetime) ELSE UploadedDate END
+		
+		DECLARE @cmdbcsCount int
+		SELECT @cmdbcsCount = count(*) from @CommentSheets
+		Print cast(@cmdbcsCount as nvarchar(max))+ ' comment sheets to migrate from CMDB....'
 
---	INSERT INTO @TempCommentSheetDocument ("id","doctypeId","Linkable","originator","changeProposalNumber")
---	SELECT c.DLCPCommentSheetID,3,c.MultilinkApplicationFlag,nm.newNationId,c.DLCPID
---	FROM [DLWGCMDB].[dbo].DLCPCommentSheet c
---	JOIN [cms].[dbo].ChangeProposal d
---	ON c.DLCPID = d.Id
---	JOIN @TempNationMatching nm
---	ON c.OriginatingNationID = nm.oldNationId
---	JOIN @ClassificationMatcher cm
---	ON c.SecurityClassification=cm.OldClassificationId
---	join @ReleasabilityMatcher rm
---	on c.DistributionCaveat=rm.OldReleasabilityId
---	WHERE C.ElectronicDocument  LIKE '%.pdf'
---	AND c.Active=1
+--	--Insert Files
+--	SET IDENTITY_INSERT [cms].[dbo].[File] ON
+--	INSERT INTO [cms].[dbo].[File](id,Name,UploadedDate,[Type_Id],Archived)
+--		SELECT d.id,d.[FileName],d.UploadedDate,1,0
+--			FROM @CommentSheets d
+--			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
+--			WHERE d.FileName != ''
+--	SET IDENTITY_INSERT [cms].[dbo].[File] OFF
 
---	INSERT INTO @tempFile ("docId","name","fileTypeId","statusid","subDate","approvedDate")
---	SELECT c.DLCPCommentSheetID,RTRIM(REVERSE(SUBSTRING(REVERSE(c.ElectronicDocument),CHARINDEX('.',REVERSE(c.ElectronicDocument))+1,999))),2,fm.NewStatusId,c.DateCreated,c.AcceptedDate
---	FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] c
---	JOIN [cms].[dbo].ChangeProposal d
---	ON c.DLCPID = d.Id
---	join @FileStatusMatcher fm
---	on c.SubmissionStatusID=fm.OldStatusId
---	JOIN @TempNationMatching nm
---	ON c.OriginatingNationID = nm.oldNationId
---	JOIN @ClassificationMatcher cm
---	ON c.SecurityClassification=cm.OldClassificationId
---	join @ReleasabilityMatcher rm
---	on c.DistributionCaveat=rm.OldReleasabilityId
---	WHERE C.ElectronicDocument  LIKE '%.pdf'
---	AND c.Active=1
-
---	update @tempFile set subDate=@DefaultDate where subDate is null
---	update @tempFile set approvedDate=@DefaultDate where approvedDate is null
-
---	SET IDENTITY_INSERT [cms].[dbo].[Document] ON
-
---	INSERT INTO [cms].[dbo].[Document]("Id","DocTypeId","OriginatorId","Archived")
---	SELECT c.id,c.doctypeId,c.originator,0
---	FROM @TempCommentSheetDocument c
-
+--	--A document
+--	SET IDENTITY_INSERT [cms].[dbo].[Document] ON 
+--	 INSERT INTO [cms].[dbo].[Document](id,Originator_Id,Title,[Type_Id],Archived)
+--		SELECT d.id,n.newNationId,d.title,7,0
+--			FROM @CommentSheets d
+--			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 --	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
 
---	INSERT INTO [cms].[dbo].[CommentSheet]("Id","ChangePropId","Linkable")
---	SELECT c.id,c.changeProposalNumber,c.Linkable
---	FROM @TempCommentSheetDocument c
+--	--Insert CommentSheet
+--	INSERT INTO [cms].[dbo].[CommentSheet](id,ChangeProposal_Id,ChangeProposalGroupBase_Id)
+--		SELECT cs.id,
+--				CASE WHEN cs.mlId is null THEN cs.cpId ELSE NULL END,
+--				cs.mlId 
+--			FROM @CommentSheets cs
 
---	ALTER TABLE [cms].[dbo].[File] NOCHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
 
---	INSERT INTO [cms].[dbo].[File] ("UploadedDate","AcceptedDate","AuthorId","Archived","CurrentFileTypeId","Name","Status")
---	SELECT f.subDate,f.approvedDate,'',0,f.fileTypeId,f.name,f.statusid
---	FROM @tempFile f
+--DECLARE @commentSheetMigratedCount INT
+--SELECT @commentSheetMigratedCount = count(*) FROM [cms].[dbo].[CommentSheet]
+--Print cast(@commentSheetMigratedCount as nvarchar(max)) + ' comment sheets migrated'
+
+--Insert Revision
 	
---	ALTER TABLE [cms].[dbo].[File] CHECK CONSTRAINT [FK_dbo.FileBase_dbo.User_AuthorId]
-
---	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
---	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,rm.NewReleasabilityId,0,''
---	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
---	join @tempFile tf
---	on c.DLCPCommentSheetID=tf.docId
---	join [cms].[dbo].[File] fb
---	on (tf.name=fb.Name
---	and tf.approvedDate=fb.AcceptedDate
---	and tf.subDate=fb.UploadedDate
---	and tf.statusid=fb.[Status]
---	and tf.fileTypeId=fb.CurrentFileTypeId)
---	join @ReleasabilityMatcher rm
---	on c.DistributionCaveat=rm.OldReleasabilityId
---	AND c.Active=1
-
---	INSERT INTO @tempRevision ("docId","fileId","classificationId","meetingId","releasability","revision","title")
---	SELECT c.DLCPCommentSheetID,fb.Id,c.SecurityClassification,c.MeetingID,5,0,''
---	from [DLWGCMDB].[dbo].[DLCPCommentSheet] c
---	join @tempFile tf
---	on c.DLCPCommentSheetID=tf.docId
---	join [cms].[dbo].[File] fb
---	on (tf.name=fb.Name
---	and tf.approvedDate=fb.AcceptedDate
---	and tf.subDate=fb.UploadedDate
---	and tf.statusid=fb.[Status]
---	and tf.fileTypeId=fb.CurrentFileTypeId)
---	where c.DistributionCaveat is null
---	AND c.Active=1
-
---	ALTER TABLE [cms].[dbo].[Revision] NOCHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
-
---	INSERT INTO [cms].[dbo].[Revision] ("Id","ClassificationId","DocumentId","MeetingId","ReleasabilityId","RevisionNumber","Title")
---	SELECT r.fileId,cm.NewClassificationId,r.docId,r.meetingId,r.releasability,r.revision,r.title
---	FROM @tempRevision r
---	JOIN @ClassificationMatcher cm
---	ON r.classificationId=cm.OldClassificationId
-
---ALTER TABLE [cms].[dbo].[Revision] CHECK CONSTRAINT [FK_dbo.FileRevision_dbo.Document_DocumentId]
-
---END
+END
 ----------------------------------------------------------------------------------------------------------------------------
 ---- migrate the movement history data -------------------------------------------------------------------------------------
 --IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[MovementHistory])
@@ -1045,6 +998,13 @@ BEGIN
 			LEFT JOIN [cms].[dbo].[File] f on d.id = f.id
 		SET IDENTITY_INSERT [cms].[dbo].[Revision] OFF
 
-			
+Print '....Migration completed'
+	
 END
 
+END TRY
+BEGIN CATCH
+Print 'Error - ' + Error_Message()
+--SET NOCOUNT OFF
+
+END CATCH
