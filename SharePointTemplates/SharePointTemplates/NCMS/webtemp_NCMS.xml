@@ -3,14 +3,6 @@
   <Template Name="NCMS" ID="15001">
     <Configuration
       ID="0"
-      Title="NATO CMS Site Collection"
-      Hidden="FALSE"
-      ImageUrl="/_layouts/images/CPVW.gif"
-      Description="IMPORTANT: These template sites should only be created via the web application. A site containing a collection of sites for the NATO CMS application."
-      DisplayCategory="NATO CMS">
-    </Configuration>
-    <Configuration
-      ID="1"
       Title="NATO CMS Group Site"
       Hidden="FALSE"
       ImageUrl="/_layouts/images/CPVW.gif"
