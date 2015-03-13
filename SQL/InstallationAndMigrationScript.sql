@@ -617,10 +617,6 @@ INSERT INTO @badMeetings VALUES (-1)
 
 ---------------------------------------------------------------------------------------------------------------------------
 ----Migrate Change Proposal Groups-----------------------------------------------------------------------------------------------
-
-DELETE FROM [cms].[dbo].[ChangeProposalGroup];
-
-
 DECLARE @CPGroups TABLE(CMDBId int, discriminator nvarchar(128),number int, active bit, cmsId int) 
 
 INSERT INTO @CPGroups (CMDBId,discriminator,number,active)
@@ -639,13 +635,17 @@ SELECT number,@TDLCatId,discriminator,~active
 UPDATE @CPGroups SET
 	cpg.cmsId = cmscpg.Id
 	FROM @CPGroups cpg
-	LEFT JOIN [CMS].[dbo].[ChangeProposalGroup] cmscpg on cmscpg.Number =cpg.number and cpg.Discriminator = 'MultiDocumentGroup' and cpg.discriminator = 'MultiDocumentGroup'
+	LEFT JOIN [CMS].[dbo].[ChangeProposalGroup] cmscpg on cmscpg.Number =cpg.number 
+	WHERE cpg.Discriminator = 'MultiDocumentGroup' and
+	 cmscpg.discriminator = 'MultiDocumentGroup'
+
 
 UPDATE @CPGroups SET
 	cpg.cmsId = cmscpg.Id
 	FROM @CPGroups cpg
-	LEFT JOIN [CMS].[dbo].[ChangeProposalGroup] cmscpg on cmscpg.Number =cpg.number and cpg.Discriminator = 'CompanionSetChangeProposalGroup' and cpg.discriminator = 'CompanionSetChangeProposalGroup'
-
+	LEFT JOIN [CMS].[dbo].[ChangeProposalGroup] cmscpg on cmscpg.Number =cpg.number 
+	WHERE cpg.Discriminator = 'CompanionSetChangeProposalGroup' and 
+	cmscpg.discriminator = 'CompanionSetChangeProposalGroup'
 ---------------------------------------------------------------------------------------------------------------------------
 ----Migrate Change Proposals-----------------------------------------------------------------------------------------------
 --Any left joins to a CMS table where a is not null where clause is added later is to prevent missing data stopping the import process
@@ -654,15 +654,18 @@ IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
 
 --Gather change proposals from CMDB
-	DECLARE @CMDBChangeProposals TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),classification int,releasbility int,meeting int,status int,dlcpId int,revisionId int,longNumber nvarchar(100),revisionNumber int, acceptedDate datetime,dlcpNumber int,CoordinatedImplementationRequired bit,NatoEffectiveDate datetime,TargetEdition int,ConfigurationItem int,EditionIncorporatedIn int)
-	INSERT INTO @CMDBChangeProposals (FileName,UploadedDate,extension,originator,title,classification,releasbility,meeting,status,dlcpId,revisionId,longNumber,revisionNumber,acceptedDate,dlcpNumber,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition,ConfigurationItem,EditionIncorporatedIn)
+	DECLARE @CMDBChangeProposals TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),classification int,releasbility int,meeting int,status int,
+		dlcpId int,revisionId int,longNumber nvarchar(100),revisionNumber int, acceptedDate datetime,dlcpNumber int,CoordinatedImplementationRequired bit,NatoEffectiveDate datetime,TargetEdition int,ConfigurationItem int,EditionIncorporatedIn int, multilinkgroup int,companionSet int)
+	INSERT INTO @CMDBChangeProposals (FileName,UploadedDate,extension,originator,title,classification,releasbility,meeting,status,dlcpId,revisionId,longNumber,revisionNumber,acceptedDate,dlcpNumber,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition,ConfigurationItem,EditionIncorporatedIn,multilinkgroup,companionSet)
 	SELECT REVERSE(SUBSTRING(REVERSE(r.ElectronicDocument), 
 						   CHARINDEX('.', REVERSE(r.ElectronicDocument)) + 1, 999)) as FileName,
 				r.SubmissionDate,
 				replace(reverse(left(reverse(r.ElectronicDocument),charindex('.',reverse(r.ElectronicDocument),-1))),'.','') as extension,
-				d.SponsoringNation,d.Title,r.SecurityClassificationID,r.DistributionCaveatID,r.SubmissionMeetingID,r.SubmissionStatusID,d.DLCPID,r.DLCPRevisionID,d.DLCPLongNumber,r.RevisionNumber,r.AcceptedDate,d.DLCPNumber,d.CoordinatedImplementationFlag,d.NatoEffectiveDate,d.TargetCIEdition,d.ConfigurationItemID,d.IncorporatedInCIEdition
+				d.SponsoringNation,d.Title,r.SecurityClassificationID,r.DistributionCaveatID,r.SubmissionMeetingID,r.SubmissionStatusID,d.DLCPID,r.DLCPRevisionID,d.DLCPLongNumber,r.RevisionNumber,r.AcceptedDate,d.DLCPNumber,d.CoordinatedImplementationFlag,d.NatoEffectiveDate,d.TargetCIEdition,d.ConfigurationItemID,d.IncorporatedInCIEdition,ml.MultilinkID,co.CompanionSetID
 		FROM [DLWGCMDB].[dbo].[DLCP] d
 		LEFT JOIN [DLWGCMDB].[dbo].[DLCPRevision] r on d.DLCPID = r.DLCPID
+		LEFT JOIN [DLWGCMDB].[dbo].[MultilinkMembership] ml on d.DLCPID = ml.DLCPID
+		LEFT JOIN [DLWGCMDB].[dbo].[CompanionSetMembership] co on d.DLCPID = co.DLCPID
 		WHERE d.active = 1
 		AND r.Active = 1
 
@@ -695,11 +698,15 @@ BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
 --Add to Change Proposal
 
-		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id)
-		SELECT d.dlcpId,d.longNumber, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn
+		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,ChangeProposalGroupBase_Id)
+		SELECT d.dlcpId,d.longNumber, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,
+			CASE WHEN ml.CMDBId IS NOT NULL THEN ml.cmsId
+			ELSE CASE WHEN co.CMDBId IS NOT NULL THEN co.cmsId ELSE Null END END	
 			FROM @CMDBChangeProposals d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
-			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id		
+			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
+			LEFT JOIN @CPGroups ml on d.multilinkgroup = ml.CMDBId
+			LEFT JOIN @CPGroups co on d.companionSet = co.CMDBId		
 			WHERE d.revisionNumber = 0
 			AND ci.id is not null
 --Add to Revision
