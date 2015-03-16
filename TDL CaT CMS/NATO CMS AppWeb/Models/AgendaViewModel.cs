@@ -20,16 +20,22 @@ namespace Nato.Cms.App.Web.Models
         public Int32 Section_Header_Id { get; set; }
 
         [Required(ErrorMessage = "Section Header name is required")]
-        public String Section_Header_Name { get; set; }
+        public string Section_Header_Name { get; set; }
 
         [Required]
-        public Int32 Section_Header_Position { get; set; }
+        public int Section_Header_Position { get; set; }
 
         [Required]
-        public Int32 Section_Header_Meeting_Id { get; set; }
+        public int Section_Header_Meeting_Id { get; set; }
 
-        public Int32 Section_Header_Meeting_Number { get; set; }
+        public int Section_Header_Meeting_Number { get; set; }
+
+        public int MeetingId { get; set; }
 
         public int Group_Id { get; set; }
+
+        public bool IsAgendaClosedAndAgreed { get; set; }
+
+        public int ReportId { get; set; }
     }
 }

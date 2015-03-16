@@ -17,12 +17,12 @@ namespace Nato.Cms.App.Web.Filters
     /// <summary>
     /// Attribute to make sure the current user is within the passed group id with the passed role from a Meeting object.
     /// </summary>
-    public class RequireUserInGroupWithRoleFromMeetingAttribute : AuthorizeAttribute
+    public class RequireUserInGroupWithRoleFromReportAttribute : AuthorizeAttribute
     {
         /// <summary>
         /// The name of the property containing the database ID of the group the user needs to be in.
         /// </summary>
-        public string MeetingIdProperty { get; set; }
+        public string ReportIdProperty { get; set; }
 
         /// <summary>
         /// The required role within the group the user needs.
@@ -34,24 +34,24 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         /// <param name="meetingIdProperty">The name of the property containing the ID of the meeting containing the group.</param>
         /// <param name="role">The role the user needs to access the page.</param>
-        public RequireUserInGroupWithRoleFromMeetingAttribute(string meetingIdProperty, Account.Roles role)
+        public RequireUserInGroupWithRoleFromReportAttribute(string reportIdProperty, Account.Roles role)
         {
-            MeetingIdProperty = meetingIdProperty;
+            ReportIdProperty = reportIdProperty;
             Role = role;
         }
 
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
-            var meetingId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(MeetingIdProperty).AttemptedValue);
+            var reportId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(ReportIdProperty).AttemptedValue);
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var groupRepository = kernel.Get<IGroupRepository>();
-            var meetingRepository = kernel.Get<IMeetingRepository>();
+            var reportRepository = kernel.Get<IReportRepository>();
 
             var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<IUserRepository>(), kernel.Get<IAccountRepository>());
-            var meeting = meetingRepository.Get(meetingId);
+            var report = reportRepository.Get(reportId);
 
-            var group = groupRepository.Get(meeting.Group.Id);
+            var group = groupRepository.Get(report.Meeting.Group.Id);
             
             if(!currentUser.IsActiveInGroupWithRole(group, Role))
             {
