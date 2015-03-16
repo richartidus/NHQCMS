@@ -77,15 +77,15 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     meeting.HasExistingReports = true;
                 }
-                if (meeting.Id == currentMeeting.Id)
+                if (currentMeeting!=null && meeting.Id == currentMeeting.Id)
                 {
                     meeting.MeetingState = MeetingStatus.Open;
                 }
-                else if (meeting.End < currentMeeting.End)
+                else if (meeting.End < DateTime.UtcNow)
                 {
                     meeting.MeetingState = MeetingStatus.Closed;
                 }
-                else if (meeting.End > currentMeeting.End)
+                else if (meeting.End > DateTime.Now)
                 {
                     meeting.MeetingState = MeetingStatus.Planned;
                 }

@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockMovementHistory = new Mock<IMovementHistoryRepository>();
             var mockMovement = new Mock<IMovementRepository>();
             var mockNatoRankTitle = new Mock<INatoRankTitleRepository>();
-            var mockParticipatingEntity = new Mock<IDocumentOwnerRepository>();
+            var mockDocumentOwner = new Mock<IDocumentOwnerRepository>();
             var mockCommunity = new Mock<ICommunityRepository>();
             var mockConfigurationItemEdition = new Mock<IConfigurationItemEditionRepository>();
             var mockFileType = new Mock<IFileTypeRepository>();
@@ -73,6 +73,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockDocumentVotingLink.Object,
                 mockAccountRejection.Object,
                 mockVotingHistory.Object,
+                mockDocumentOwner.Object,
                 mockFileBase.Object,
                 mockSectionHeader.Object,
                 mockAgendaItem.Object,
