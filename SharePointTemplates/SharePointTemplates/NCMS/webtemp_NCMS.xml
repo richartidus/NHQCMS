@@ -6,7 +6,7 @@
       Title="NATO CMS Group Site"
       Hidden="FALSE"
       ImageUrl="/_layouts/images/CPVW.gif"
-      Description="IMPORTANT: These template sites should only be created via the NATO CMS application. A site for a group within the NATO CMS application."
+      Description="IMPORTANT: This template site should only be created via the NATO CMS application. A site for a group within the NATO CMS application."
       DisplayCategory="NATO CMS">
     </Configuration>
     <Configuration
@@ -14,7 +14,15 @@
       Title="NATO CMS Site Collection"
       Hidden="FALSE"
       ImageUrl="/_layouts/images/CPVW.gif"
-      Description="IMPORTANT: These template sites should only be created via the NATO CMS application. An empty site for a collection of other sub-sites."
+      Description="IMPORTANT: This template site should only be created via the NATO CMS application. An empty site for a collection of other sub-sites."
+      DisplayCategory="NATO CMS">
+    </Configuration>
+    <Configuration
+      ID="2"
+      Title="NATO CMS Top-Level Site"
+      Hidden="FALSE"
+      ImageUrl="/_layouts/images/CPVW.gif"
+      Description="Top-level site for the NATO CMS application. The CMS configuration needs to point to this SharePoint site."
       DisplayCategory="NATO CMS">
     </Configuration>
   </Template>
