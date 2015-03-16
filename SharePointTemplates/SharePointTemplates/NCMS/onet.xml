@@ -26,11 +26,11 @@
               OnQuickLaunch="TRUE"
               QuickLaunchHeading="TRUE"
               EmailAlias="$Resources:core,calendar_EmailAlias;" />
-        <!-- Announcements -->
-        <List FeatureId="00BFEA71-E717-4E80-AA17-D0C71B360101"
-              Type="101"
-              Title="$Resources:core,shareddocuments_Title_15;"
-              Url="$Resources:core,shareddocuments_Folder;"
+        <!-- Document Revisions -->
+        <List FeatureId="851133EC-6716-42B2-98C1-33C4A0A6F7E4"
+              Type="15001"
+              Title="Document Revisions"
+              Url="DocumentRevisions"
               OnQuickLaunch="TRUE"
               QuickLaunchHeading="TRUE" />
       </Lists>

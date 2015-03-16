@@ -54,6 +54,27 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="DocumentRevisions\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{ab1beed1-4026-47c3-b24b-0cf4c2ef2949}</SharePointProjectItemId>
+    </None>
+    <None Include="DocumentRevisions\DocumentRevision\DocumentNumber\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{ecbb6ddf-da86-4bb4-99de-947e1d9abbe3}</SharePointProjectItemId>
+    </None>
+    <None Include="DocumentRevisions\DocumentRevision\DocumentDate\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{0d912f9b-1712-4884-bec5-4924ec0263af}</SharePointProjectItemId>
+    </None>
+    <None Include="DocumentRevisions\DocumentRevision\Classification\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{6f02586a-8cbe-464e-a24f-b1636c45637a}</SharePointProjectItemId>
+    </None>
+    <None Include="DocumentRevisions\DocumentRevision\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{ea77d912-7bbf-45fb-a802-e4700154dfa5}</SharePointProjectItemId>
+    </None>
+    <None Include="DocumentRevisions\DocumentRevision\DocumentType\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{2a260247-853c-40ed-9bd5-36e81f8f6c89}</SharePointProjectItemId>
+    </None>
+    <None Include="Features\DocumentRevisionsFeature\DocumentRevisionsFeature.feature">
+      <FeatureId>{cb204cbc-0f87-499f-a360-da6463421899}</FeatureId>
+    </None>
     <None Include="key.snk" />
     <None Include="NCMS\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{ab56a967-e402-4adb-8ed1-f065a1e23144}</SharePointProjectItemId>
@@ -64,14 +85,26 @@
     <None Include="Package\Package.Template.xml">
       <DependentUpon>Package.package</DependentUpon>
     </None>
+    <None Include="DocumentRevisions\DocumentRevision\Releasability\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{ae853552-b04c-46f4-be41-70cc11892cd2}</SharePointProjectItemId>
+    </None>
   </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
-    <Folder Include="Features\" />
-  </ItemGroup>
-  <ItemGroup>
+    <Content Include="DocumentRevisions\Elements.xml" />
+    <Content Include="DocumentRevisions\Schema.xml" />
+    <Content Include="DocumentRevisions\DocumentRevision\DocumentNumber\Elements.xml" />
+    <Content Include="DocumentRevisions\DocumentRevision\DocumentDate\Elements.xml" />
+    <Content Include="DocumentRevisions\DocumentRevision\Classification\Elements.xml" />
+    <Content Include="DocumentRevisions\DocumentRevision\Elements.xml" />
+    <Content Include="DocumentRevisions\DocumentRevision\DocumentType\Elements.xml" />
+    <Content Include="Features\DocumentRevisionsFeature\DocumentRevisionsFeature.Template.xml">
+      <DependentUpon>DocumentRevisionsFeature.feature</DependentUpon>
+    </Content>
     <Content Include="NCMS\default.aspx" />
     <Content Include="NCMS\onet.xml" />
     <Content Include="NCMS\webtemp_NCMS.xml" />
+    <Content Include="DocumentRevisions\DocumentRevision\Releasability\Elements.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

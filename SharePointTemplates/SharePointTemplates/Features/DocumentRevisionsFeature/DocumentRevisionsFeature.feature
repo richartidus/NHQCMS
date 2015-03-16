@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feature xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="851133ec-6716-42b2-98c1-33c4a0a6f7e4" description="Adds columns, content types and lists for Document Revisions within the NATO CMS application." featureId="851133ec-6716-42b2-98c1-33c4a0a6f7e4" imageUrl="" scope="Site" solutionId="00000000-0000-0000-0000-000000000000" title="NATO CMS Document Revisions" version="" deploymentPath="$SharePoint.Project.FileNameWithoutExtension$_$SharePoint.Feature.FileNameWithoutExtension$" xmlns="http://schemas.microsoft.com/VisualStudio/2008/SharePointTools/FeatureModel">
+  <projectItems>
+    <projectItemReference itemId="ea77d912-7bbf-45fb-a802-e4700154dfa5" />
+    <projectItemReference itemId="6f02586a-8cbe-464e-a24f-b1636c45637a" />
+    <projectItemReference itemId="ae853552-b04c-46f4-be41-70cc11892cd2" />
+    <projectItemReference itemId="0d912f9b-1712-4884-bec5-4924ec0263af" />
+    <projectItemReference itemId="ecbb6ddf-da86-4bb4-99de-947e1d9abbe3" />
+    <projectItemReference itemId="2a260247-853c-40ed-9bd5-36e81f8f6c89" />
+    <projectItemReference itemId="ab1beed1-4026-47c3-b24b-0cf4c2ef2949" />
+  </projectItems>
+</feature>
