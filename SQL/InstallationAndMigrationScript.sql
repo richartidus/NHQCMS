@@ -1,6 +1,24 @@
-BEGIN TRY
+
+
+SET NOCOUNT ON
 Print 'CMDB Migration beginning...'
---SET NOCOUNT ON
+Print '.....adding temporary migration columns'
+ALTER TABLE [cms].[dbo].[File]
+	ADD cmdbId INT
+
+ALTER TABLE [cms].[dbo].[Document]
+	ADD cmdbId INT
+
+
+ALTER TABLE [cms].[dbo].[ChangeProposalGroup]
+	ADD cmdbid INT
+
+ALTER TABLE [cms].[dbo].[ChangeProposal]
+	ADD cmdbid INT
+
+GO
+BEGIN TRY
+
 
 ---- INSERT standard data INTO the new DB  --------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Classification])
@@ -629,7 +647,7 @@ INSERT INTO @badMeetings VALUES (-1)
 
 ---------------------------------------------------------------------------------------------------------------------------
 ----Migrate Change Proposal Groups-----------------------------------------------------------------------------------------------
-DECLARE @CPGroups TABLE(CMDBId int, discriminator nvarchar(128),number int, active bit, cmsId int) 
+DECLARE @CPGroups TABLE(CMDBId int, discriminator nvarchar(128),number int, active bit) 
 
 INSERT INTO @CPGroups (CMDBId,discriminator,number,active)
 	SELECT ml.MultilinkID,'MultiDocumentGroup',ml.MultilinkNumber,ml.Active
@@ -640,8 +658,9 @@ INSERT INTO @CPGroups(CMDBId,discriminator,number,active)
 		FROM [DLWGCMDB].[dbo].[CompanionSet] co
 
 Print 'Migrating ML and CO groups...'
-INSERT [cms].[dbo].[ChangeProposalGroup](Number,Group_Id,Discriminator,Archived)
-SELECT number,@TDLCatId,discriminator,~active 
+
+INSERT [cms].[dbo].[ChangeProposalGroup](Number,Group_Id,Discriminator,cmdbid,Archived)
+SELECT number,@TDLCatId,discriminator,CMDBId,~active 
 	FROM @CPGroups
 
 DECLARE @CPGroupCount INT
@@ -649,20 +668,7 @@ DECLARE @CPGroupCount INT
 
  Print 'Migrated ' + cast(@CPGroupCount as nvarchar(max)) + ' Change proposal groups'
 
-UPDATE @CPGroups SET
-	cpg.cmsId = cmscpg.Id
-	FROM @CPGroups cpg
-	LEFT JOIN [CMS].[dbo].[ChangeProposalGroup] cmscpg on cmscpg.Number =cpg.number 
-	WHERE cpg.Discriminator = 'MultiDocumentGroup' and
-	 cmscpg.discriminator = 'MultiDocumentGroup'
 
-
-UPDATE @CPGroups SET
-	cpg.cmsId = cmscpg.Id
-	FROM @CPGroups cpg
-	LEFT JOIN [CMS].[dbo].[ChangeProposalGroup] cmscpg on cmscpg.Number =cpg.number 
-	WHERE cpg.Discriminator = 'CompanionSetChangeProposalGroup' and 
-	cmscpg.discriminator = 'CompanionSetChangeProposalGroup'
 ---------------------------------------------------------------------------------------------------------------------------
 ----Migrate Change Proposals-----------------------------------------------------------------------------------------------
 --Any left joins to a CMS table where a is not null where clause is added later is to prevent missing data stopping the import process
@@ -704,36 +710,36 @@ Print cast(@CMDBCPCount as nvarchar(max)) + ' change proposals from CMDB to migr
 		Where FileName = 'null'
 
 --Add to file
-		SET IDENTITY_INSERT [cms].[dbo].[File] ON
-	INSERT INTO [cms].[dbo].[File](id,Name,UploadedDate,[Type_Id],Archived)
-		SELECT cp.revisionId,cp.[FileName],cp.UploadedDate,1,0
+
+	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
+		SELECT cp.[FileName],cp.UploadedDate,1,cp.revisionId,0
 			FROM @CMDBChangeProposals cp
 			LEFT JOIN [cms].[dbo].[FileType] t on cp.extension = t.extension
 			WHERE cp.FileName is not null	
-	SET IDENTITY_INSERT [cms].[dbo].[File] OFF
+
 
 
 --Add to Document
-		SET IDENTITY_INSERT [cms].[dbo].[Document] ON 
-	 INSERT INTO [cms].[dbo].[Document](id,Originator_Id,Title,[Type_Id],Archived)
-		SELECT d.dlcpId,n.newNationId,d.title,6,0
+	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
+		SELECT n.newNationId,d.title,6,d.dlcpId,0
 			FROM @CMDBChangeProposals d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
 			WHERE d.revisionNumber = 0
 			AND ci.id is not null
-	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
+
 --Add to Change Proposal
 
-		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,ChangeProposalGroupBase_Id)
-		SELECT d.dlcpId,d.longNumber, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,
-			CASE WHEN ml.CMDBId IS NOT NULL THEN ml.cmsId
-			ELSE CASE WHEN co.CMDBId IS NOT NULL THEN co.cmsId ELSE Null END END	
+		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroupBase_Id)
+		SELECT db.Id,d.longNumber, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,db.cmdbid,
+			CASE WHEN ml.Id IS NOT NULL THEN ml.Id ELSE
+			CASE WHEN co.id	IS NOT NULL THEN co.Id ELSE NULL END END
 			FROM @CMDBChangeProposals d
+			LEFT JOIN [cms].[dbo].[Document] db on d.dlcpId = db.cmdbid 
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
-			LEFT JOIN @CPGroups ml on d.multilinkgroup = ml.CMDBId
-			LEFT JOIN @CPGroups co on d.companionSet = co.CMDBId		
+			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] ml on d.multilinkgroup = ml.cmdbId
+			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] co on d.companionSet = co.cmdbid	
 			WHERE d.revisionNumber = 0
 			AND ci.id is not null
 
@@ -745,41 +751,48 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 
 
 --Add to Revision
-	SET IDENTITY_INSERT [cms].[dbo].[Revision] ON
-   INSERT INTO [cms].[dbo].[Revision](id,Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
-		SELECT d.revisionId,
+	
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
+		SELECT
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
-			0,d.meeting
+			d.revisionNumber,d.meeting
 			,nd.id
 			,f.Id
 			,CASE WHEN d.acceptedDate is null THEN d.UploadedDate ELSE d.acceptedDate END
 			FROM @CMDBChangeProposals d 
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
-			LEFT JOIN [cms].[dbo].[Document] nd on d.dlcpId = nd.id
-			LEFT JOIN [cms].[dbo].[File] f on d.revisionId= f.id
+			LEFT JOIN [cms].[dbo].[Document] nd on d.dlcpId = nd.cmdbid
+			LEFT JOIN [cms].[dbo].[File] f on d.revisionId= f.cmdbid
 			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
 			LEFT JOIN [cms].[dbo].[Meeting] m on d.meeting = m.Id
 			WHERE ci.id is not null
 			AND m.Id is not null
-		SET IDENTITY_INSERT [cms].[dbo].[Revision] OFF
+
+	--Clean migration columns to prevent id collisions corrupting data
+	UPDATE [cms].[dbo].[File]
+		SET cmdbid = null
+	UPDATE [cms].[dbo].[Document]
+		SET cmdbid = null
+
+
 END
 
 ----------------------------------------------------------------------------------------------------------------------------
 ---- migrate the comment sheet data ----------------------------------------------------------------------------------------
---IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS  (SELECT * FROM [cms].[dbo].[ChangeProposal])
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[CommentSheet]) AND EXISTS  (SELECT * FROM [cms].[dbo].[ChangeProposal])
 BEGIN
 
 	DECLARE @CommentSheets TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int,cpId int,mlId int,acceptedDate datetime)
 		INSERT INTO @CommentSheets (FileName,UploadedDate,extension,originator,classification,releasbility,meeting,status,id,cpId,mlId,acceptedDate)
-	SELECT REVERSE(SUBSTRING(REVERSE(cs.ElectronicDocument), 
+	SELECT DISTINCT REVERSE(SUBSTRING(REVERSE(cs.ElectronicDocument), 
 						   CHARINDEX('.', REVERSE(cs.ElectronicDocument)) + 1, 999)) as FileName,
 				cs.DateCreated,
 				replace(reverse(left(reverse(cs.ElectronicDocument),charindex('.',reverse(cs.ElectronicDocument),-1))),'.','') as extension,
 				cs.OriginatingNationID,cs.SecurityClassification,cs.DistributionCaveat,cs.MeetingID,cs.SubmissionStatusID,cs.DLCPCommentSheetID,cs.DLCPID,ml.MultilinkID,cs.AcceptedDate
 		FROM [DLWGCMDB].[dbo].[DLCPCommentSheet] cs
-		LEFT JOiN [DLWGCMDB].[dbo].[DLCP] d on cs.DLCPID = d.DLCPID
+		LEFT JOIN [DLWGCMDB].[dbo].[DLCP] d on cs.DLCPID = d.DLCPID
 		LEFT JOIN [DLWGCMDB].[dbo].[MLCommentSheet] ml on cs.DLCPCommentSheetID = ml.DLCPCommentSheetID
 		WHERE cs.Active = 1
 		AND d.Active = 1
@@ -796,36 +809,45 @@ BEGIN
 		SELECT @cmdbcsCount = count(*) from @CommentSheets
 		Print cast(@cmdbcsCount as nvarchar(max))+ ' comment sheets to migrate from CMDB....'
 
---	--Insert Files
---	SET IDENTITY_INSERT [cms].[dbo].[File] ON
---	INSERT INTO [cms].[dbo].[File](id,Name,UploadedDate,[Type_Id],Archived)
---		SELECT d.id,d.[FileName],d.UploadedDate,1,0
---			FROM @CommentSheets d
---			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
---			WHERE d.FileName != ''
---	SET IDENTITY_INSERT [cms].[dbo].[File] OFF
-
---	--A document
---	SET IDENTITY_INSERT [cms].[dbo].[Document] ON 
---	 INSERT INTO [cms].[dbo].[Document](id,Originator_Id,Title,[Type_Id],Archived)
---		SELECT d.id,n.newNationId,d.title,7,0
---			FROM @CommentSheets d
---			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
---	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
-
---	--Insert CommentSheet
---	INSERT INTO [cms].[dbo].[CommentSheet](id,ChangeProposal_Id,ChangeProposalGroupBase_Id)
---		SELECT cs.id,
---				CASE WHEN cs.mlId is null THEN cs.cpId ELSE NULL END,
---				cs.mlId 
---			FROM @CommentSheets cs
+	--Insert Files
+	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
+		SELECT d.[FileName],d.UploadedDate,1,d.id,0
+			FROM @CommentSheets d
+			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
+			WHERE d.FileName != ''
 
 
---DECLARE @commentSheetMigratedCount INT
---SELECT @commentSheetMigratedCount = count(*) FROM [cms].[dbo].[CommentSheet]
---Print cast(@commentSheetMigratedCount as nvarchar(max)) + ' comment sheets migrated'
+	--A document
+	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
+		SELECT n.newNationId,d.FileName,7,d.id,0
+			FROM @CommentSheets d
+			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
+			
+	--Insert CommentSheet
+	INSERT INTO [cms].[dbo].[CommentSheet](id,ChangeProposal_Id,ChangeProposalGroupBase_Id)
+		SELECT d.id,
+				CASE WHEN cs.mlId is null THEN cp.Id ELSE NULL END,
+				cg.Id 
+			FROM @CommentSheets cs
+			LEFT JOIN [cms].[dbo].[Document] d on cs.id = d.cmdbid
+			LEFT JOIN [cms].[dbo].[ChangeProposal] cp on cs.cpId = cp.cmdbid
+			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] cg on cs.mlId = cg.cmdbid
+
+
+DECLARE @commentSheetMigratedCount INT
+SELECT @commentSheetMigratedCount = count(*) FROM [cms].[dbo].[CommentSheet]
+Print cast(@commentSheetMigratedCount as nvarchar(max)) + ' comment sheets migrated'
 
 --Insert Revision
+
+
+
+--clean migration columns to prevent collisisons
+UPDATE [cms].[dbo].[document]
+	SET cmdbid = null
+UPDATE [cms].[dbo].[file]
+	SET cmdbid = null
+
 	
 END
 ----------------------------------------------------------------------------------------------------------------------------
@@ -958,33 +980,32 @@ BEGIN
 					END
 
 	--Insert into file
-	SET IDENTITY_INSERT [cms].[dbo].[File] ON
-	INSERT INTO [cms].[dbo].[File](id,Name,UploadedDate,[Type_Id],Archived)
-		SELECT d.id,d.[FileName],d.UploadedDate,1,0
+
+	INSERT INTO [cms].[dbo].[File](Name,UploadedDate,[Type_Id],cmdbid,Archived)
+		SELECT d.[FileName],d.UploadedDate,1,d.id,0
 			FROM @CMDBDocuments d
 			LEFT JOIN [cms].[dbo].[FileType] t on d.extension = t.extension
 			WHERE d.FileName != ''
-	SET IDENTITY_INSERT [cms].[dbo].[File] OFF
+
 
 	--A document
-	SET IDENTITY_INSERT [cms].[dbo].[Document] ON 
-	 INSERT INTO [cms].[dbo].[Document](id,Originator_Id,Title,[Type_Id],Archived)
-		SELECT d.id,n.newNationId,d.title,t.Id,0
+
+	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
+		SELECT n.newNationId,d.title,t.Id,d.id,0
 			FROM @CMDBDocuments d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[DocumentType] t on d.type = t.Name
-	SET IDENTITY_INSERT [cms].[dbo].[Document] OFF
 	
 	--A paper
 	
 	INSERT INTO [cms].[dbo].[Paper](Id)
-		SELECT Id
-			FROM @CMDBDocuments
+		SELECT nd.id
+			FROM @CMDBDocuments d
+			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
 
 -- A revision
-   SET IDENTITY_INSERT [cms].[dbo].[Revision] ON
-   INSERT INTO [cms].[dbo].[Revision](id,Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
-		SELECT d.id,
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
+		SELECT 
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
 			0,d.meeting
@@ -994,17 +1015,38 @@ BEGIN
 			FROM @CMDBDocuments d 
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
-			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.id
-			LEFT JOIN [cms].[dbo].[File] f on d.id = f.id
-		SET IDENTITY_INSERT [cms].[dbo].[Revision] OFF
+			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
+			LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
 
-Print '....Migration completed'
-	
+
+
+	--clean migration columns to prevent collisisons
+	UPDATE [cms].[dbo].[document]
+		SET cmdbid = null
+	UPDATE [cms].[dbo].[file]
+		SET cmdbid = null
 END
 
 END TRY
 BEGIN CATCH
 Print 'Error - ' + Error_Message()
---SET NOCOUNT OFF
+
 
 END CATCH
+
+Print '.....Removing temporary migration columns'
+
+ALTER TABLE [cms].[dbo].[File]
+	DROP COLUMN cmdbId
+
+ALTER TABLE [cms].[dbo].[Document]
+	DROP COLUMN cmdbId
+
+ALTER TABLE [cms].[dbo].[ChangeProposalGroup]
+	DROP COLUMN cmdbid
+
+ALTER TABLE [cms].[dbo].[ChangeProposal]
+	DROP COLUMN cmdbid
+
+SET NOCOUNT OFF
+Print '....Migration completed'
