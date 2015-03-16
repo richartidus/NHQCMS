@@ -43,42 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         #region View Actions
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
-        [GroupSideBar("groupId")]
-        public ActionResult Index(int groupId)
-        {
-            throw new NotImplementedException();
-            // User user = _repositoryFacade.UserRepository.Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
-            //                     _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            // var fullDocList = _repositoryFacade.RevisionRepository.Get(r=>r.Meeting.Group.Id == groupId &&
-            //     (r.Status == RevisionStatus.Accepted || r.Document.SourceId ==user.Nationality.Id))
-            //     .OrderBy(f => f.DocumentId);
-
-            //List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
-
-            // if (documents.Any())
-            // {
-            //     documents.First().Group = _repositoryFacade.GroupRepository.Get(groupId).Name;
-            //     documents.First().GroupId = groupId;
-            //     documents.First().StartIndex = 0;
-            //     documents.First().MaxCount = fullDocList.Count();
-            // }
-            // else
-            // {
-            //     documents.Add(new DocumentsViewModel
-            //     {
-            //         Name = "No Documents in this group available for viewing.",
-            //         Group = _repositoryFacade.GroupRepository.Get(groupId).Name,
-            //         GroupId = groupId
-            //     });
-            // }
-            // return View(documents);
-        }
-
+       
         /// <summary>
         /// display list of pending documents
         /// </summary>
