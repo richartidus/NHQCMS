@@ -42,9 +42,13 @@ namespace Nato.Cms.Models.Domain
         public int ActionItemId { get; set; }
 
         /// <summary>
-        /// Object relational link to a meeting.
+        /// Object relational link to an Action Item.
         /// </summary>
         public virtual ActionItem ActionItem { get; set; }
 
+        [ForeignKey("RecordOfMeeting")]
+        public int RecordOfMeetingId { get; set; }
+
+        public virtual Report RecordOfMeeting { get; set; }
     }
 }
