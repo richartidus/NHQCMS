@@ -210,7 +210,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     _repositoryFacade.GroupRepository.Save(group);
                     
-                    view = RedirectToAction("Index");
+                    view = RedirectToAction("Manage");
                 }
                 catch (Exception ex)
                 {
