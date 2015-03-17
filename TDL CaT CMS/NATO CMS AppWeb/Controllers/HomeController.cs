@@ -26,20 +26,28 @@ namespace Nato.Cms.App.Web.Controllers
             HomeGroupModel homeModel;
             try
             {
-                homeModel = m_repo.Get(0);
+                homeModel = m_repo.Get(1);
                 homeModel.WelcomeMessage = ParseBBCode(homeModel.WelcomeMessage);
             }
             catch (EntityNotFoundException ex)
             {
               homeModel =  NewHomeModel();
+              m_repo.Save(homeModel);
             }
 
             return View(homeModel);
         }
 
-        private HomeGroupModel NewHomeModel()
+        private HomeGroupModel NewHomeModel(Group group = null)
     {
-        return new HomeGroupModel();
+        var newModel = new HomeGroupModel()
+        {
+            WelcomeMessageHeader = "Welcome",
+            WelcomeMessage = "Welcome to the landing page",
+            Group = group,
+            QuickLinks = new List<HomeGroupLinkModel>()
+        };
+        return newModel;
     }
 
         public ActionResult TravelersInfo()
@@ -61,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Edit()
         {
-            HomeGroupModel homeModel = m_repo.Get(0);
+            HomeGroupModel homeModel = m_repo.Get(1);
             return View(homeModel);
         }
 
@@ -77,23 +85,23 @@ namespace Nato.Cms.App.Web.Controllers
 
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
-            var model = m_repo.Get(0);
+            var model = m_repo.Get(1);
             if(!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
             {
                 var newLink = new HomeGroupLinkModel()
                 {
-                    Id = 4,
                     DisplayText = linkText,
                     RedirectLink = linkUrl
                 };
                 model.QuickLinks.Add(newLink);
+                m_repo.Save(model);
             }
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
         }
 
         public PartialViewResult RemoveLink(int linkID)
         {
-            var model = m_repo.Get(0);
+            var model = m_repo.Get(1);
             var link = model.QuickLinks.Find(m => m.Id == linkID);
             if(link != null)
             {
