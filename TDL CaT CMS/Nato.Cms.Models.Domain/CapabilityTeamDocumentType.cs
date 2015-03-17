@@ -11,6 +11,14 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class CapabilityTeamDocumentType:DocumentType
     {
+
+        /// <summary>
+        /// EF constructor
+        /// </summary>
+        protected CapabilityTeamDocumentType() : base()
+        {
+        }
+
         /// <summary>
         /// Constructor
         /// </summary>

@@ -12,6 +12,14 @@ namespace Nato.Cms.Models.Domain
     public class PaperDocumentType:CapabilityTeamDocumentType
     {
         /// <summary>
+        /// EF constructor
+        /// </summary>
+        protected PaperDocumentType() : base()
+        {
+        }
+
+
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="name">Name of document type</param>
