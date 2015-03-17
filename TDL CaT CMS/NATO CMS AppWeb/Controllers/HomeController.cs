@@ -1,4 +1,5 @@
 using CodeKicker.BBCode;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
@@ -31,13 +32,18 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-              homeModel =  NewHomeModel();
+              homeModel = NewHomeModel();
               m_repo.Save(homeModel);
             }
 
             return View(homeModel);
         }
 
+        /// <summary>
+        /// Create a new Home Model
+        /// </summary>
+        /// <param name="group">Group to be attributed to the Home Model</param>
+        /// <returns>New Home Group Model</returns>
         private HomeGroupModel NewHomeModel(Group group = null)
     {
         var newModel = new HomeGroupModel()
@@ -69,20 +75,27 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Edit()
         {
-            HomeGroupModel homeModel = m_repo.Get(1);
-            return View(homeModel);
+            var viewModel = ConvertToViewModel(m_repo.Get(1)); 
+            return View(viewModel);
         }
 
         [HttpPost]
-        public ActionResult Edit(HomeGroupModel model)
+        public ActionResult Edit(HomeGroupViewModel model)
         {
             if (ModelState.IsValid)
             {
-                m_repo.Save(model);
+                var domainModel = model.ConvertToDomainModel();
+                m_repo.Save(domainModel);
             }
             return View("Edit", model);
         }
 
+        /// <summary>
+        /// Add a quicklink to the model
+        /// </summary>
+        /// <param name="linkText">Display text of the new quicklink</param>
+        /// <param name="linkUrl">Link Url of the new quicklink</param>
+        /// <returns></returns>
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
             var model = m_repo.Get(1);
@@ -96,9 +109,15 @@ namespace Nato.Cms.App.Web.Controllers
                 model.QuickLinks.Add(newLink);
                 m_repo.Save(model);
             }
-            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
+            var viewModel = ConvertToViewModel(model);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
+        /// <summary>
+        /// Remove a quicklink from the model
+        /// </summary>
+        /// <param name="linkID">Id of the link to remove</param>
+        /// <returns>Partial view, rendering the new quicklinks</returns>
         public PartialViewResult RemoveLink(int linkID)
         {
             var model = m_repo.Get(1);
@@ -106,10 +125,17 @@ namespace Nato.Cms.App.Web.Controllers
             if(link != null)
             {
                 model.QuickLinks.Remove(link);
+
             }
-            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
+            var viewModel = ConvertToViewModel(model);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
+        /// <summary>
+        /// Parse bb code into renderable HTML
+        /// </summary>
+        /// <param name="bbCode">BBcode to parse</param>
+        /// <returns>Renderable HTML, parsed from BBcode</returns>
         private string ParseBBCode(string bbCode)
         {
             bbCode = bbCode.Replace("\r\n", "[br]");
@@ -130,7 +156,29 @@ namespace Nato.Cms.App.Web.Controllers
 
             return parser.ToHtml(bbCode);
         }
-        
+
+
+        private HomeGroupViewModel ConvertToViewModel(HomeGroupModel homeModel)
+        {
+            var viewModel = new HomeGroupViewModel()
+            {
+                GroupId = homeModel.GroupId,
+                WelcomeMessage = homeModel.WelcomeMessage,
+                WelcomeMessageHeader = homeModel.WelcomeMessageHeader
+            };
+
+            foreach(var link in homeModel.QuickLinks)
+            {
+                viewModel.QuickLinks.Add(new HomeGroupLinkViewModel()
+                {
+                    Id = link.Id,
+                    RedirectLink = link.RedirectLink,
+                    DisplayText = link.DisplayText
+                });
+            }
+
+            return viewModel;
+        }
 
     }
 

@@ -166,6 +166,7 @@
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute.cs" />
     <Compile Include="Helpers\AccountHelper.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
+    <Compile Include="Models\HomeGroupViewModel.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Controllers\VotingController.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
@@ -192,6 +193,7 @@
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\HomeGroupLinkViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
     <Compile Include="Ninject\HomeGroupRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />

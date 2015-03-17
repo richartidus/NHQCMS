@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// The id of the group owner of the Home page. 
         /// Null is assumed as the Home page for the application
         /// </summary>
-        public int? GroupId { get; private set; }
+        public int? GroupId { get; set; }
 
         /// <summary>
         /// The group that the page belongs to.
@@ -47,5 +47,7 @@ namespace Nato.Cms.Models.Domain
         {
             QuickLinks = new List<HomeGroupLinkModel>();
         }
+
+
     }
 }
