@@ -188,10 +188,10 @@ namespace Nato.Cms.App.Web.Controllers
             var previousMeetingId = viewModel.MeetingId - 1;
 
             var meetingActionItems = repository.MeetingActionItemRepository
-                .Get(mai => mai.ActionItem.MeetingId == previousMeetingId);
+                .Get(mai => mai.MeetingId == previousMeetingId);
 
             var meetingActionItemNations = repository.ActionItemNationsRepository
-                .Get(ai => ai.MeetingActionItem.ActionItem.MeetingId == previousMeetingId);
+                .Get(ai => ai.MeetingActionItem.MeetingId == previousMeetingId);
 
             // Create view model for returning to the view.
             var response = new List<ActionItemViewModel>();

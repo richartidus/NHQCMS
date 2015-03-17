@@ -2,6 +2,7 @@ using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
 using Nato.Cms.Data.NTDLIP.ModelMapping;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
@@ -24,6 +25,10 @@ namespace Nato.Cms.Data
         {
             SetUpDatabaseEntityMaps(modelBuilder);
             SetUpDatabaseConventions(modelBuilder);
+            modelBuilder.Entity<MeetingActionItem>()
+                .HasRequired(r => r.Meeting)
+                .WithMany()
+                .WillCascadeOnDelete(false);
         }
 
         /// <summary>
