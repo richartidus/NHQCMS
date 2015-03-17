@@ -54,8 +54,17 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="DocumentRevisions\DocumentRevision\Meeting\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{cc2624f9-461f-4027-9e06-49c6ea92f934}</SharePointProjectItemId>
+    </None>
+    <None Include="DocumentRevisions\DocumentRevision\Originator\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{36df58d2-5c00-4432-bb50-7ed90fb4269d}</SharePointProjectItemId>
+    </None>
+    <None Include="DocumentRevisions\DocumentRevision\Revision\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{52abf116-11b5-481b-8347-c4e3da4e55fe}</SharePointProjectItemId>
+    </None>
     <None Include="DocumentRevisions\SharePointProjectItem.spdata">
-      <SharePointProjectItemId>{ab1beed1-4026-47c3-b24b-0cf4c2ef2949}</SharePointProjectItemId>
+      <SharePointProjectItemId>{5c9060d8-48c2-4c5f-af68-856a0f02eeb9}</SharePointProjectItemId>
     </None>
     <None Include="DocumentRevisions\DocumentRevision\DocumentNumber\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{ecbb6ddf-da86-4bb4-99de-947e1d9abbe3}</SharePointProjectItemId>
@@ -91,8 +100,15 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
+    <Content Include="DocumentRevisions\DocumentRevision\Meeting\Elements.xml" />
+    <Content Include="DocumentRevisions\DocumentRevision\Originator\Elements.xml" />
+    <Content Include="DocumentRevisions\DocumentRevision\Revision\Elements.xml" />
+    <Content Include="DocumentRevisions\EditDlg.htm" />
     <Content Include="DocumentRevisions\Elements.xml" />
+    <Content Include="DocumentRevisions\FileDlg.htm" />
+    <Content Include="DocumentRevisions\Repair.aspx" />
     <Content Include="DocumentRevisions\Schema.xml" />
+    <Content Include="DocumentRevisions\Upload.aspx" />
     <Content Include="DocumentRevisions\DocumentRevision\DocumentNumber\Elements.xml" />
     <Content Include="DocumentRevisions\DocumentRevision\DocumentDate\Elements.xml" />
     <Content Include="DocumentRevisions\DocumentRevision\Classification\Elements.xml" />

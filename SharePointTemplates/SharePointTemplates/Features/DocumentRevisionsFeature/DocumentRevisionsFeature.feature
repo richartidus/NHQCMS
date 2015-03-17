@@ -7,6 +7,9 @@
     <projectItemReference itemId="0d912f9b-1712-4884-bec5-4924ec0263af" />
     <projectItemReference itemId="ecbb6ddf-da86-4bb4-99de-947e1d9abbe3" />
     <projectItemReference itemId="2a260247-853c-40ed-9bd5-36e81f8f6c89" />
-    <projectItemReference itemId="ab1beed1-4026-47c3-b24b-0cf4c2ef2949" />
+    <projectItemReference itemId="5c9060d8-48c2-4c5f-af68-856a0f02eeb9" />
+    <projectItemReference itemId="cc2624f9-461f-4027-9e06-49c6ea92f934" />
+    <projectItemReference itemId="52abf116-11b5-481b-8347-c4e3da4e55fe" />
+    <projectItemReference itemId="36df58d2-5c00-4432-bb50-7ed90fb4269d" />
   </projectItems>
 </feature>

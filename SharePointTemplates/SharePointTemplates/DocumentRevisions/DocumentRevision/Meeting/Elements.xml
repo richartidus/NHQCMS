@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}"
+       Name="Meeting"
+       DisplayName="Meeting"
+       Type="Number"
+       Required="TRUE"
+       Group="NATO CMS Columns">
+  </Field>
+</Elements>
