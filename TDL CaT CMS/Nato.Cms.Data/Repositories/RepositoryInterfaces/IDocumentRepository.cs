@@ -15,6 +15,19 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
         /// <returns></returns>
         IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(int groupId, int typeId);
 
+        /// <summary>
+        /// Returns all published documents for the specified group
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        IEnumerable<TDocument> GetPublished<TDocument>(Group group) where TDocument:Document; 
+
+        /// <summary>
+        /// Gets the document with the specified Id
+        /// </summary>
+        /// <typeparam name="TDocument"></typeparam>
+        /// <param name="id"></param>
+        /// <returns></returns>
         TDocument Get<TDocument>(int id) where TDocument : Document;
     }
 }

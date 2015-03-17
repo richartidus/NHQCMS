@@ -11,20 +11,22 @@
 <h2>@ViewBag.Title</h2>
 
 <h3>Search Criteria</h3>
-
+<div class="form-group">
+    @Html.LabelFor(m=>m.)
+</div>
 
 <h3>Results</h3>
 @{ Html.RenderPartial("_PaperResultsPartial", Model.Results); }
 
 
-@*@section scripts{
+@section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
     <script type="text/javascript">
         $(document).ready(function () {
             //Default sort table by the 1st column.
-            //$(".sortable-table").DataTable().order([0, "asc"]).draw();
+            $(".sortable-table").DataTable().order([0, "asc"]).draw();
         });
-    </script>*@
+    </script>
 }
 
 

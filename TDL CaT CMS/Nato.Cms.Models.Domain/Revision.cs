@@ -17,9 +17,9 @@ namespace Nato.Cms.Models.Domain
         private Releasability m_releasability;
 
         /// <summary>
-        /// Time the revision was accepted for community viewing
+        /// Time the revision was approved for community viewing
         /// </summary>
-        public DateTime? AcceptedDate { get; private set; }
+        public DateTime? ApprovedDate { get; private set; }
 
         /// <summary>
         /// Revision number of the document

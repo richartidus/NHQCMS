@@ -51,26 +51,35 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupName = group.Name
             };
 
-            var papers = m_facade.DocumentRepository.Get<Paper>();
+            var papers = m_facade.DocumentRepository.GetPublished<Paper>(group);
 
 
-            var results = papers.Where(m => m.GetPublishedRevisions().Any()).Select
-            (paper =>
-                new PaperSearchHitViewModel()
-                {
-                    Id = paper.Id,
-                    Title = paper.Title,
-                    DateSubmitted = paper.GetLatestRevision().AcceptedDate != null ? paper.GetLatestRevision().AcceptedDate.Value.Date : DateTime.MinValue,
-                    DocumentType = paper.Type.Name,
-                    MeetingSubmitted = paper.GetLatestRevision().Meeting.Number.ToString(),
-                    MeetingSubmittedId = paper.GetLatestRevision().Meeting.Id,
-                    SubmittingNation = paper.Originator.Abbreviation
-                }
-            );
+            var results = papers.Select
+            (ConvertToViewModel
+            ).OrderBy(p => p.Title);
 
-            viewModel.Results = results.OrderBy(p =>p.Title);
+            viewModel.Results = results;
 
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Converts paper domain model into paper search view model
+        /// </summary>
+        /// <param name="paper"></param>
+        /// <returns></returns>
+        private static PaperSearchHitViewModel ConvertToViewModel(Paper paper)
+        {
+            return new PaperSearchHitViewModel()
+            {
+                Id = paper.Id,
+                Title = paper.Title,
+                DateSubmitted = paper.GetLatestRevision().ApprovedDate != null ? paper.GetLatestRevision().ApprovedDate.Value.Date : DateTime.MinValue,
+                DocumentType = paper.Type.Name,
+                MeetingSubmitted = paper.GetLatestRevision().Meeting.Number.ToString(),
+                MeetingSubmittedId = paper.GetLatestRevision().Meeting.Id,
+                SubmittingNation = paper.Originator.Abbreviation
+            };
         }
     }
 }

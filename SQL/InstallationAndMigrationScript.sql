@@ -726,7 +726,9 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 
 --Add to Document
 	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
-		SELECT n.newNationId,d.title,6,d.dlcpId,0
+		SELECT n.newNationId,
+			LTRIM(RTRIM(d.title)),
+			6,d.dlcpId,0
 			FROM @CMDBChangeProposals d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
@@ -757,7 +759,7 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 
 --Add to Revision
 	
-   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],AcceptedDate)
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
 		SELECT
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
@@ -930,7 +932,9 @@ BEGIN
 
 	--A document
 	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
-		SELECT n.newNationId,d.FileName,7,d.id,0
+		SELECT n.newNationId,
+			LTRIM(RTRIM(d.FileName)),
+			7,d.id,0
 			FROM @CommentSheets d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			
@@ -951,7 +955,7 @@ BEGIN
 
 	--Insert Revision
 
-	INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],AcceptedDate)
+	INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
 		SELECT 
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
@@ -1019,7 +1023,9 @@ BEGIN
 	--A document
 
 	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
-		SELECT n.newNationId,d.title,t.Id,d.id,0
+		SELECT n.newNationId,
+			LTRIM(RTRIM(d.title)),
+			t.Id,d.id,0
 			FROM @CMDBDocuments d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[DocumentType] t on d.type = t.Name
@@ -1038,15 +1044,15 @@ BEGIN
 
 
 -- A revision
-   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],AcceptedDate)
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
 		SELECT 
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
 			0,d.meeting
 			,nd.id
 			,f.Id,
-			s.NewStatusId
-			,d.UploadedDate
+			s.NewStatusId,
+			CASE WHEN s.NewStatusId = 0 OR s.NewStatusId = 1 THEN NULL ELSE d.UploadedDate END
 			FROM @CMDBDocuments d 
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId

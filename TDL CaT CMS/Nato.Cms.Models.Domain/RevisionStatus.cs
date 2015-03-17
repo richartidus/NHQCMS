@@ -15,8 +15,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Document is a draft and is only visible to the Nation/entity that submitted it
         /// </summary>
-        [Display(Name = "Draft")]
-        
+        [Display(Name = "Draft")]      
         Draft = 0,
 
         /// <summary>

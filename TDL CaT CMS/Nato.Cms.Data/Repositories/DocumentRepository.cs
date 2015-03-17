@@ -1,14 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using LinqKit;
 using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class DocumentRepository:EntityFrameworkRepositoryBase<Document,int>,IDocumentRepository
+    public class DocumentRepository : EntityFrameworkRepositoryBase<Document, int>, IDocumentRepository
     {
-        public DocumentRepository(CmsDbContext dbContext) : base(dbContext)
+        public DocumentRepository(CmsDbContext dbContext)
+            : base(dbContext)
         {
         }
 
@@ -20,28 +22,49 @@ namespace Nato.Cms.Data.Repositories
         public TDocument Get<TDocument>(int id) where TDocument : Document
         {
             Document doc = base.Get(id);
-            return (TDocument) doc;
+            return (TDocument)doc;
         }
 
         /// <summary>
-        /// moar documentation purlease!
+        /// Gets the published documents of specified type from the database
         /// </summary>
         /// <param name="group"></param>
         /// <param name="type"></param>
         /// <returns></returns>
+        /// <remarks>Being deprecated please use the GetPublished to get by type </remarks>
         public IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(int groupId, int typeId)
         {
-            //var publishedGroupDocuments = this.Get(
-            //    document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
-            //    && document.DocumentTypeId == typeId
-            //    && document.Revisions.Count() > 0
-            //    );
-            //publishedGroupDocuments = publishedGroupDocuments
-            //    .Where(document => document.GetPublishedRevisions().Count() > 0
-            //   );
+            var publishedGroupDocuments = this.Get(
+                document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
+                && document.Type.Id == typeId
+                && document.Revisions.Any()
+                );
+            publishedGroupDocuments = publishedGroupDocuments
+                .Where(document => document.GetPublishedRevisions().Any()
+               );
 
-            //return publishedGroupDocuments;
-            throw new NotImplementedException();
+            return publishedGroupDocuments;
+        }
+
+        /// <summary>
+        /// Gets published documents for specified group
+        /// </summary>
+        /// <typeparam name="TDocument"></typeparam>
+        /// <param name="group"></param>
+        /// <param name="filter"></param>
+        /// <returns></returns>
+        public IEnumerable<TDocument> GetPublished<TDocument>(Group group) where TDocument : Document
+        {
+            IQueryable<TDocument> query = m_DbContext.Set<TDocument>().AsQueryable();
+            
+            
+            var specBuilder = new SpecificationBuilder<TDocument>(d => d.Archived == false);
+            specBuilder.AddAnd(d => d.Revisions.FirstOrDefault().Meeting.Group.Id == group.Id);
+            specBuilder.AddAnd(d => d.Revisions.Any(r => r.Status == RevisionStatus.Approved));
+            var specification = specBuilder.ToSpecification();
+
+            return query.AsExpandable().Where(specification.Predicate).ToList();
+
         }
     }
 }
