@@ -1964,8 +1964,9 @@
                             .data('actionees', value.Nations)
                             .data('action-item-number', value.ActionItemNumber);
                         $('#existingActionItems').append(option);
-                    });
 
+                    });
+                    $('#existingActionItems').trigger('change');
                 };
             });
         };

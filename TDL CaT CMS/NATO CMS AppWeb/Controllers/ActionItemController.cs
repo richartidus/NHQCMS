@@ -137,7 +137,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ActionItemId = actionItem.Id,
                 Deadline = Convert.ToDateTime(viewModel.Deadline),
                 Description = viewModel.ActionDescription,
-                SilenceProcedure = viewModel.SilenceProcedure
+                SilenceProcedure = viewModel.SilenceProcedure,
+                MeetingId = viewModel.MeetingId
             };
             repository.MeetingActionItemRepository.Save(meetingActionItem);
             return meetingActionItem;
@@ -177,57 +178,151 @@ namespace Nato.Cms.App.Web.Controllers
             return actionItem;
         }
 
-
-
-
-
-
-
+        /// <summary>
+        /// Returns Meeting Actions for a given previous meeting, formatted as JSON.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
         public JsonResult GetPreviousMeetingActions(ActionItemViewModel viewModel)
         {
             var previousMeetingId = viewModel.MeetingId - 1;
+            var response = FindMeetingActionsForMeeting(previousMeetingId);
+            response = OrderMeetingActions(response);
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
 
-            var meetingActionItems = repository.MeetingActionItemRepository
-                .Get(mai => mai.MeetingId == previousMeetingId);
+        /// <summary>
+        /// Orders the list from the view based on the Action Item Number.
+        /// </summary>
+        /// <param name="response"></param>
+        /// <returns></returns>
+        private static List<ActionItemViewModel> OrderMeetingActions(List<ActionItemViewModel> response)
+        {
+            return response.OrderBy(r => r.ActionItemNumber).ToList();
+        }
 
-            var meetingActionItemNations = repository.ActionItemNationsRepository
-                .Get(ai => ai.MeetingActionItem.MeetingId == previousMeetingId);
+        /// <summary>
+        /// Get Meeting Actions for a Meeting Id formatted as JSON.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
+        public JsonResult GetMeetingActions(ActionItemViewModel viewModel)
+        {
+            var response = FindMeetingActionsForMeeting(viewModel.MeetingId);
+            response = OrderMeetingActions(response);
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
 
-            // Create view model for returning to the view.
+        /// <summary>
+        /// Finds all the Meeting Action Items for a given Meeting Id.
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
+        private List<ActionItemViewModel> FindMeetingActionsForMeeting(int meetingId)
+        {
+            var meetingActionItems = GetMeetingActionItems(meetingId);
+            var meetingActionItemNations = GetMeetingActionItemsNations(meetingId);
+            var response = FormulateActionItemViewModel(meetingActionItems, meetingActionItemNations);
+            return response;
+        }
+
+        /// <summary>
+        /// Creates an Action Item View Model with Nations.
+        /// </summary>
+        /// <param name="meetingActionItems"></param>
+        /// <param name="meetingActionItemNations"></param>
+        /// <returns></returns>
+        private static List<ActionItemViewModel> FormulateActionItemViewModel(IEnumerable<MeetingActionItem> meetingActionItems, IEnumerable<ActionItemNations> meetingActionItemNations)
+        {
             var response = new List<ActionItemViewModel>();
             foreach (var meetingActionItem in meetingActionItems)
             {
-                var nations = meetingActionItemNations
-                    .Where(main => main.MeetingActionItemId == meetingActionItem.Id);
-                var nationsViewModel = new List<DocumentOwnerViewModel>();
-                foreach (var nation in nations)
-	            {
-                    var nationViewModel = new DocumentOwnerViewModel
-                    {
-                        Id = nation.NationId,
-                        IsIncluded = nation.IsIncluded,
-                        Abbreviation = nation.DocumentOwner.Abbreviation
-                    };
-                    nationsViewModel.Add(nationViewModel);
-	            }
-
-                var actionItemViewModel = new ActionItemViewModel
-                {
-                    ActionItemId = meetingActionItem.ActionItemId,
-                    MeetingId = meetingActionItem.ActionItem.MeetingId,
-                    ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
-                    ActionDescription = meetingActionItem.Description,
-                    Deadline            = Convert.ToString(meetingActionItem.Deadline),
-                    Nations = nationsViewModel,
-                    SilenceProcedure = meetingActionItem.SilenceProcedure,
-                    MeetingNumber = meetingActionItem.ActionItem.Meeting.Number
-                };
-
+                var nations = GetNationsBasedOnMeetingActionItemId(meetingActionItemNations, meetingActionItem);
+                var nationsViewModel = CreateNationsViewModel(nations);
+                var actionItemViewModel = CreateActionItemViewModel(meetingActionItem, nationsViewModel);
                 response.Add(actionItemViewModel);
             }
+            return response;
+        }
 
-            response = response.OrderBy(r => r.ActionItemNumber).ToList();
-            return Json(response, JsonRequestBehavior.AllowGet);
+        /// <summary>
+        /// Creates an Action Item View Model without Nations. Used in <see cref="FormulateActionItemViewModel"/>.
+        /// </summary>
+        /// <param name="meetingActionItem"></param>
+        /// <param name="nationsViewModel"></param>
+        /// <returns></returns>
+        private static ActionItemViewModel CreateActionItemViewModel(MeetingActionItem meetingActionItem, List<DocumentOwnerViewModel> nationsViewModel)
+        {
+            var actionItemViewModel = new ActionItemViewModel
+            {
+                ActionItemId = meetingActionItem.ActionItemId,
+                MeetingId = meetingActionItem.ActionItem.MeetingId,
+                ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
+                ActionDescription = meetingActionItem.Description,
+                Deadline = Convert.ToString(meetingActionItem.Deadline),
+                Nations = nationsViewModel,
+                SilenceProcedure = meetingActionItem.SilenceProcedure,
+                MeetingNumber = meetingActionItem.ActionItem.Meeting.Number
+            };
+            return actionItemViewModel;
+        }
+
+        /// <summary>
+        /// Returns all the nations for a given Meeting Action Item Id.
+        /// </summary>
+        /// <param name="meetingActionItemNations"></param>
+        /// <param name="meetingActionItem"></param>
+        /// <returns></returns>
+        private static IEnumerable<ActionItemNations> GetNationsBasedOnMeetingActionItemId(IEnumerable<ActionItemNations> meetingActionItemNations, MeetingActionItem meetingActionItem)
+        {
+            var nations = meetingActionItemNations
+                .Where(main => main.MeetingActionItemId == meetingActionItem.Id);
+            return nations;
+        }
+
+        /// <summary>
+        /// Converts Action Item Nations domain model into a document owner view model.
+        /// </summary>
+        /// <param name="nations"></param>
+        /// <returns></returns>
+        private static List<DocumentOwnerViewModel> CreateNationsViewModel(IEnumerable<ActionItemNations> nations)
+        {
+            var nationsViewModel = new List<DocumentOwnerViewModel>();
+            foreach (var nation in nations)
+            {
+                var nationViewModel = new DocumentOwnerViewModel
+                {
+                    Id = nation.NationId,
+                    IsIncluded = nation.IsIncluded,
+                    Abbreviation = nation.DocumentOwner.Abbreviation
+                };
+                nationsViewModel.Add(nationViewModel);
+            }
+            return nationsViewModel;
+        }
+
+        /// <summary>
+        /// Get all the Nations for a Meeting.
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
+        private IEnumerable<ActionItemNations> GetMeetingActionItemsNations(int meetingId)
+        {
+            var meetingActionItemNations = repository.ActionItemNationsRepository
+                .Get(ai => ai.MeetingActionItem.MeetingId == meetingId);
+            return meetingActionItemNations;
+        }
+
+        /// <summary>
+        /// Get all the Action Items for a meeting.
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
+        private IEnumerable<MeetingActionItem> GetMeetingActionItems(int meetingId)
+        {
+            var meetingActionItems = repository.MeetingActionItemRepository
+                .Get(mai => mai.MeetingId == meetingId);
+            return meetingActionItems;
         }
 
     }
