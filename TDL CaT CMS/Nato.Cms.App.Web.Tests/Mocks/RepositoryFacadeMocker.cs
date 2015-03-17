@@ -14,62 +14,77 @@ namespace Nato.Cms.App.Web.Tests.Mocks
     {
         public static Mock<RepositoryFacade> MockFacade()
         {
+
             var mockGroup = new Mock<IGroupRepository>();
-            var mockConfig = new Mock<IConfigurationItemRepository>();
             var mockMeeting = new Mock<IMeetingRepository>();
-            var mockDnco = new Mock<IDocumentNumberComponentOrderingRepository>();
-            var mockDocType = new Mock<IDocumentTypeRepository>();
             var mockDocument = new Mock<IDocumentRepository>();
-            var mockClassification = new Mock<IClassificationRepository>() { DefaultValue = DefaultValue.Mock };
-            var mockRelease = new Mock<IReleasabilityRepository>();
+            var mockClassification = new Mock<IClassificationRepository>();
+            var mockDocumentNumberComponentOrdering = new Mock<IDocumentNumberComponentOrderingRepository>();
+            var mockConfigurationItem = new Mock<IConfigurationItemRepository>();
+            var mockDocumentType = new Mock<IDocumentTypeRepository>();
+            var mockReleasability = new Mock<IReleasabilityRepository>();
             var mockUser = new Mock<IUserRepository>();
-            var mockMovementHist = new Mock<IMovementHistoryRepository>();
+            var mockMovementHistory = new Mock<IMovementHistoryRepository>();
             var mockMovement = new Mock<IMovementRepository>();
-            var mockParticipatingEntity = new Mock<IDocumentOwnerRepository>();
-            var mockNato = new Mock<INatoRankTitleRepository>();
+            var mockNatoRankTitle = new Mock<INatoRankTitleRepository>();
+            var mockDocumentOwner = new Mock<IDocumentOwnerRepository>();
             var mockCommunity = new Mock<ICommunityRepository>();
-            var mockConfigItemEdition = new Mock<IConfigurationItemEditionRepository>();
-            var mockFileTypeRepository = new Mock<IFileTypeRepository>();
+            var mockConfigurationItemEdition = new Mock<IConfigurationItemEditionRepository>();
+            var mockFileType = new Mock<IFileTypeRepository>();
             var mockAccount = new Mock<IAccountRepository>();
             var mockNotification = new Mock<INotificationRepository>();
             var mockVotingPeriod = new Mock<IVotingPeriodRepository>();
-            var mockDocVotingLink = new Mock<IDocumentVotingLinkRepository>();
+            var mockDocumentVotingLink = new Mock<IDocumentVotingLinkRepository>();
             var mockAccountRejection = new Mock<IAccountRejectionRepository>();
             var mockVotingHistory = new Mock<IVotingHistoryRepository>();
-            var mockAgendaItems = new Mock<IAgendaItemRepository>();
-            var mockSectionHeader = new Mock<ISectionHeaderRepository>();
             var mockFileBase = new Mock<IFileBaseRepository>();
+            var mockSectionHeader = new Mock<ISectionHeaderRepository>();
+            var mockAgendaItem = new Mock<IAgendaItemRepository>();
+            var mockAgendaAction = new Mock<IAgendaActionRepository>();
             var mockAgendaReference = new Mock<IAgendaReferenceRepository>();
-            var mockActionItem = new Mock<IAgendaActionRepository>();
+            var mockReportSectionHeader = new Mock<IReportSectionHeaderRepository>();
+            var mockReportAgendaItem = new Mock<IReportAgendaItemRepository>();
+            var mockReportReferences = new Mock<IReportReferencesRepository>();
+            var mockReportActions = new Mock<IReportActionsRepository>();
+            var mockReport = new Mock<IReportRepository>();
+            var mockAgenda = new Mock<IAgendaRepository>();
+
 
             return new Mock<RepositoryFacade>(
                 mockGroup.Object,
                 mockMeeting.Object,
                 mockDocument.Object,
                 mockClassification.Object,
-                mockDnco.Object,
-                mockConfig.Object,
-                mockDocType.Object,
-                mockRelease.Object,
+                mockDocumentNumberComponentOrdering.Object,
+                mockConfigurationItem.Object,
+                mockDocumentType.Object,
+                mockReleasability.Object,
                 mockUser.Object,
-                mockMovementHist.Object,
+                mockMovementHistory.Object,
                 mockMovement.Object,
-                mockNato.Object,
+                mockNatoRankTitle.Object,
                 mockCommunity.Object,
-                mockConfigItemEdition.Object,
-                mockFileTypeRepository.Object,
+                mockConfigurationItemEdition.Object,
+                mockFileType.Object,
                 mockAccount.Object,
                 mockNotification.Object,
                 mockVotingPeriod.Object,
-                mockDocVotingLink.Object,
+                mockDocumentVotingLink.Object,
                 mockAccountRejection.Object,
                 mockVotingHistory.Object,
-                mockParticipatingEntity.Object,
+                mockDocumentOwner.Object,
                 mockFileBase.Object,
                 mockSectionHeader.Object,
-                mockAgendaItems.Object,
-                mockActionItem.Object,
-                mockAgendaReference.Object);
+                mockAgendaItem.Object,
+                mockAgendaAction.Object,
+                mockAgendaReference.Object,
+                mockReportSectionHeader.Object,
+                mockReportAgendaItem.Object,
+                mockReportReferences.Object,
+                mockReportActions.Object,
+                mockReport.Object,
+                mockAgenda.Object
+                );
         }
 
         public static Mock<IGroupRepository> MockGroupSetup()
@@ -119,7 +134,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
 
             nationRepo.Setup(n => n.Get<Nation>(nation.Id)).Returns(nation);
 
-            nationRepo.Setup(n => n.Get<Nation>(false)).Returns(new List<Nation> {nation});
+            nationRepo.Setup(n => n.Get<Nation>(false)).Returns(new List<Nation> { nation });
 
             return nationRepo;
         }

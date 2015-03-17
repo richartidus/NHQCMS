@@ -326,6 +326,10 @@
     <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.Designer.cs">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201502191036012_AddedMeetingReportModels.cs" />
+    <Compile Include="Migrations\201502191036012_AddedMeetingReportModels.Designer.cs">
+      <DependentUpon>201502191036012_AddedMeetingReportModels.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201501260956192_ExpandNcnMaxLength.cs" />
     <Compile Include="Migrations\201501260956192_ExpandNcnMaxLength.Designer.cs">
       <DependentUpon>201501260956192_ExpandNcnMaxLength.cs</DependentUpon>
@@ -382,6 +386,10 @@
     <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.Designer.cs">
       <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503061608038_AddIsDeletedToReportActionModel.cs" />
+    <Compile Include="Migrations\201503061608038_AddIsDeletedToReportActionModel.Designer.cs">
+      <DependentUpon>201503061608038_AddIsDeletedToReportActionModel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201503021129536_RenamePartcipatingEntities.cs" />
     <Compile Include="Migrations\201503021129536_RenamePartcipatingEntities.Designer.cs">
       <DependentUpon>201503021129536_RenamePartcipatingEntities.cs</DependentUpon>
@@ -397,6 +405,9 @@
     <Compile Include="Migrations\201503121704518_AddHomePageModel.cs" />
     <Compile Include="Migrations\201503121704518_AddHomePageModel.Designer.cs">
       <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    <Compile Include="Migrations\201503091733295_add-agenda.cs" />
+    <Compile Include="Migrations\201503091733295_add-agenda.Designer.cs">
+      <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -468,6 +479,7 @@
       <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
     </Compile>
     <Compile Include="ModelMapping\ActionMap.cs" />
+    <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\FileBaseMap.cs" />
     <Compile Include="ModelMapping\FileRevisionMap.cs" />
@@ -495,7 +507,12 @@
     <Compile Include="ModelMapping\MovementHistoryMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\MultiLinkDocumentMap.cs" />
+    <Compile Include="ModelMapping\ReportActionsMap.cs" />
     <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
+    <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
+    <Compile Include="ModelMapping\ReportMap.cs" />
+    <Compile Include="ModelMapping\ReportReferencesMap.cs" />
+    <Compile Include="ModelMapping\ReportSectionHeaderMap.cs" />
     <Compile Include="ModelMapping\SupportStaffMap.cs" />
     <Compile Include="ModelMapping\NatoBodyMap.cs" />
     <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
@@ -537,6 +554,7 @@
     <Compile Include="Repositories\AccountRejectionRepository.cs" />
     <Compile Include="Repositories\AgendaActionRepository.cs" />
     <Compile Include="Repositories\AgendaReferenceRepository.cs" />
+    <Compile Include="Repositories\AgendaRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemEditionRepository.cs" />
     <Compile Include="Repositories\ConfigurationItemRepository.cs" />
     <Compile Include="Repositories\DocumentRepository.cs" />
@@ -544,7 +562,12 @@
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\HomeGroupModelRepository.cs" />
+    <Compile Include="Repositories\ReportActionsRepository.cs" />
     <Compile Include="Repositories\NatoAgencyRepository.cs" />
+    <Compile Include="Repositories\ReportAgendaItemRepository.cs" />
+    <Compile Include="Repositories\ReportReferencesRepository.cs" />
+    <Compile Include="Repositories\ReportRepository.cs" />
+    <Compile Include="Repositories\ReportSectionHeaderRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAgendaActionRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentVotingLinkRepository.cs" />
     <Compile Include="Repositories\FileBaseRepository.cs" />
@@ -573,6 +596,12 @@
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentOwnerRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IAccountRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INotificationRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IAgendaRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IReportActionsRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IReportAgendaItemRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IReportReferencesRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IReportRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IReportSectionHeaderRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IUserRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\INatoRankTitleRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IReleasabilityRepository.cs" />
@@ -865,6 +894,9 @@
     <EmbeddedResource Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.resx">
       <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502191036012_AddedMeetingReportModels.resx">
+      <DependentUpon>201502191036012_AddedMeetingReportModels.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201501260956192_ExpandNcnMaxLength.resx">
       <DependentUpon>201501260956192_ExpandNcnMaxLength.cs</DependentUpon>
     </EmbeddedResource>
@@ -907,6 +939,9 @@
     <EmbeddedResource Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.resx">
       <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503061608038_AddIsDeletedToReportActionModel.resx">
+      <DependentUpon>201503061608038_AddIsDeletedToReportActionModel.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503021129536_RenamePartcipatingEntities.resx">
       <DependentUpon>201503021129536_RenamePartcipatingEntities.cs</DependentUpon>
     </EmbeddedResource>
@@ -918,6 +953,8 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
       <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
+      <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

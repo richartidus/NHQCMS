@@ -7,8 +7,8 @@ namespace Nato.Cms.Data
         public IGroupRepository GroupRepository;
         public IConfigurationItemRepository ConfigItemRepository;
         public IMeetingRepository MeetingRepository;
-        public IDocumentNumberComponentOrderingRepository DncoRepository;
-        public IDocumentTypeRepository DocTypeRepository;
+        public IDocumentNumberComponentOrderingRepository DocumentNumberComponentOrderingRepository;
+        public IDocumentTypeRepository DocumentTypeRepository;
         public IDocumentRepository DocumentRepository;
         public IClassificationRepository ClassificationRepository;
         public IReleasabilityRepository ReleasabilityRepository;
@@ -30,17 +30,23 @@ namespace Nato.Cms.Data
         public ISectionHeaderRepository SectionHeaderRepository;
         public IFileBaseRepository FileBaseRepository;
         public IAgendaActionRepository AgendaActionRepository = default(IAgendaActionRepository);
+        public IReportSectionHeaderRepository ReportSectionHeaderRepository;
         public IAgendaReferenceRepository AgendaReferenceRepository;
         public IHomeGroupModelRepository HomeGroupRepository;
+        public IReportAgendaItemRepository ReportAgendaItemRepository;
+        public IReportReferencesRepository ReportReferencesRepository;
+        public IReportActionsRepository ReportActionsRepository;
+        public IReportRepository ReportRepository;
+        public IAgendaRepository AgendaRepository;
 
         public RepositoryFacade(
-            IGroupRepository grpRepo,
-            IMeetingRepository meetRepo,
+            IGroupRepository groupRepository,
+            IMeetingRepository meetingRepository,
             IDocumentRepository documentRepository,
             IClassificationRepository classificationRepository,
-            IDocumentNumberComponentOrderingRepository dncoRepo,
-            IConfigurationItemRepository configRepo,
-            IDocumentTypeRepository docTypeRepository,
+            IDocumentNumberComponentOrderingRepository documentNumberComponentOrderingRepository,
+            IConfigurationItemRepository configurationItemRepository,
+            IDocumentTypeRepository documentTypeRepository,
             IReleasabilityRepository releasabilityRepository,
             IUserRepository userRepository,
             IMovementHistoryRepository movementHistoryRepository,
@@ -62,14 +68,20 @@ namespace Nato.Cms.Data
             IAgendaActionRepository agendaActionRepository,
             IAgendaReferenceRepository agendaReferenceRepository,
             IHomeGroupModelRepository homeGroupModelRepository)
+            IReportSectionHeaderRepository reportSectionHeaderRepository,
+            IReportAgendaItemRepository reportAgendaItemRepository,
+            IReportReferencesRepository reportReferencesRepository,
+            IReportActionsRepository reportActionsRepository,
+            IReportRepository reportRepository,
+            IAgendaRepository agendaRepository)
         {
-            GroupRepository = grpRepo;
-            MeetingRepository = meetRepo;
+            GroupRepository = groupRepository;
+            MeetingRepository = meetingRepository;
             DocumentRepository = documentRepository;
             ClassificationRepository = classificationRepository;
-            DncoRepository = dncoRepo;
-            ConfigItemRepository = configRepo;
-            DocTypeRepository = docTypeRepository;
+            DocumentNumberComponentOrderingRepository = documentNumberComponentOrderingRepository;
+            ConfigItemRepository = configurationItemRepository;
+            DocumentTypeRepository = documentTypeRepository;
             ReleasabilityRepository = releasabilityRepository;
             UserRepository = userRepository;
             MovementHistoryRepository = movementHistoryRepository;
@@ -91,6 +103,12 @@ namespace Nato.Cms.Data
             AgendaActionRepository = agendaActionRepository;            
             AgendaReferenceRepository = agendaReferenceRepository;
             HomeGroupRepository = homeGroupModelRepository;
+            ReportSectionHeaderRepository = reportSectionHeaderRepository;
+            ReportAgendaItemRepository = reportAgendaItemRepository;
+            ReportReferencesRepository = reportReferencesRepository;
+            ReportActionsRepository = reportActionsRepository;
+            ReportRepository = reportRepository;
+            AgendaRepository = agendaRepository;
         }
     }
 }
