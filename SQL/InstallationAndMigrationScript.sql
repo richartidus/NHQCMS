@@ -757,13 +757,13 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 
 --Add to Revision
 	
-   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],AcceptedDate)
 		SELECT
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
 			d.revisionNumber,d.meeting
 			,nd.id
-			,f.Id
+			,f.Id,s.NewStatusId
 			,CASE WHEN d.acceptedDate is null THEN d.UploadedDate ELSE d.acceptedDate END
 			FROM @CMDBChangeProposals d 
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
@@ -772,6 +772,7 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 			LEFT JOIN [cms].[dbo].[File] f on d.revisionId= f.cmdbid
 			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
 			LEFT JOIN [cms].[dbo].[Meeting] m on d.meeting = m.Id
+			LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
 			WHERE ci.id is not null
 			AND m.Id is not null
 
@@ -950,19 +951,21 @@ BEGIN
 
 	--Insert Revision
 
-	INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
+	INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],AcceptedDate)
 		SELECT 
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
 			0,d.meeting
 			,nd.id
 			,f.Id
+			,s.NewStatusId
 			,d.UploadedDate
 			FROM @CommentSheets d 
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
 			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
 			LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
+			LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
 		
 
 	--clean migration columns to prevent collisisons
@@ -1035,19 +1038,21 @@ BEGIN
 
 
 -- A revision
-   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],AcceptedDate)
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],AcceptedDate)
 		SELECT 
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
 			0,d.meeting
 			,nd.id
-			,f.Id
+			,f.Id,
+			s.NewStatusId
 			,d.UploadedDate
 			FROM @CMDBDocuments d 
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
 			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
 			LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
+			LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
 
 
 
