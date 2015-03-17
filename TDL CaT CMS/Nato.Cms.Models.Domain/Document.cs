@@ -99,8 +99,15 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public Revision GetLatestRevision()
         {
-            var latestRevisionNumber = GetPublishedRevisions().Max(r => r.RevisionNumber);
-            return GetPublishedRevisions().FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
+            Revision latestRevision = default(Revision);
+            var publishedRevisions = GetPublishedRevisions();
+
+            if (publishedRevisions.Any())
+            {
+                var latestRevisionNumber = publishedRevisions.Max(r => r.RevisionNumber);
+                latestRevision =publishedRevisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
+            }
+            return latestRevision;
         }
 
     }

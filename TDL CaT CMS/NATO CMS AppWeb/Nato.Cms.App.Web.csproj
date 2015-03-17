@@ -189,6 +189,8 @@
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\PaperSearchHitViewModel.cs" />
+    <Compile Include="Models\PaperSearchViewModel.cs" />
     <Compile Include="Ninject\RevisionRepositoryDependancyResolver.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewWorkingPaperViewModel.cs" />
@@ -658,6 +660,7 @@
     <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
     <Content Include="Views\Search\Papers.cshtml" />
     <Content Include="Views\Search\ChangeProposals.cshtml" />
+    <Content Include="Views\Search\_PaperResultsPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

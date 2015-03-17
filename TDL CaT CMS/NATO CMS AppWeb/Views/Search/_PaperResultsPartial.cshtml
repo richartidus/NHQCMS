@@ -1,0 +1,35 @@
+@model IEnumerable<Nato.Cms.App.Web.Models.PaperSearchHitViewModel>
+
+
+
+<table class ="table table-hover table-middle sortable-table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date Submitted</th>
+            <th>Nation</th>
+            <th>Meeting</th>
+            <th>Document Type</th>
+        </tr>
+    </thead>
+    @foreach (var hit in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(m => hit.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(m => hit.DateSubmitted)
+            </td>
+            <td>
+                @Html.DisplayFor(m => hit.SubmittingNation)
+            </td>
+            <td>
+                @Html.DisplayFor(m => hit.MeetingSubmitted)
+            </td>
+            <td>
+                @Html.DisplayFor(m => hit.DocumentType)
+            </td>
+        </tr>
+    }
+</table>

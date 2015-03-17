@@ -1,7 +1,30 @@
-
+@model Nato.Cms.App.Web.Models.PaperSearchViewModel
 @{
-    ViewBag.Title = "Papers";
+    ViewBag.Title = string.Format("{0} Documents",Model.GroupName);
 }
 
-<h2>Papers</h2>
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+
+
+<h2>@ViewBag.Title</h2>
+
+<h3>Search Criteria</h3>
+
+
+<h3>Results</h3>
+@{ Html.RenderPartial("_PaperResultsPartial", Model.Results); }
+
+
+@*@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //Default sort table by the 1st column.
+            //$(".sortable-table").DataTable().order([0, "asc"]).draw();
+        });
+    </script>*@
+}
+
 
