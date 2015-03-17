@@ -11,10 +11,37 @@
 <h2>@ViewBag.Title</h2>
 
 <h3>Search Criteria</h3>
-<div class="form-group">
-    @Html.LabelFor(m=>m.)
+<div class="form-horizontal">
+    <div class="form-group">
+        @Html.LabelFor(m => m.Title, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.Title, new {@class = "form-control"})
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <select class="form-control"><option>11</option></select>
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.OriginatorId, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            <select class="form-control"><option>Wales</option></select>
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Type, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            <select class="form-control"><option>Working Paper</option></select>
+        </div>
+    </div>
+    <div class="form-group">       
+        <div class="col-md-10 col-md-offset-2">
+            <button class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Search</button>
+        </div>
+    </div>
 </div>
-
 <h3>Results</h3>
 @{ Html.RenderPartial("_PaperResultsPartial", Model.Results); }
 
