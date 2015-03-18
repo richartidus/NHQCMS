@@ -12,6 +12,11 @@ namespace Nato.Cms.App.Web.Models
     public class ActionItemViewModel
     {
         /// <summary>
+        /// An Id (usually for deleting).
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// Identifies the Action Item
         /// </summary>
         public int ActionItemId { get; set; }

@@ -4,8 +4,8 @@ using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Entity.Infrastructure;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -77,6 +77,32 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.ExceptionMessage = ex.Message;
             }
             return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult DeleteActionItem(ActionItemViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                repository.MeetingActionItemRepository.Delete(viewModel.Id);
+                returnable.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Get Action Items for a meeting.
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <returns></returns>
+        public JsonResult GetActionItemsForMeeting(ActionItemViewModel viewModel)
+        {
+            var response = FindMeetingActionsForMeeting(viewModel.MeetingId);
+            return Json(response, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -324,6 +350,5 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(mai => mai.MeetingId == meetingId);
             return meetingActionItems;
         }
-
     }
 }
