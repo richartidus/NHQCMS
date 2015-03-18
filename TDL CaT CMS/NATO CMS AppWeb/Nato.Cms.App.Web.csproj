@@ -146,12 +146,14 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\MeetingDocuments\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
+    <Compile Include="Controllers\MeetingDocumentsController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
