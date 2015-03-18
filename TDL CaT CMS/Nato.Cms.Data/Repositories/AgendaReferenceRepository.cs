@@ -11,7 +11,7 @@ namespace Nato.Cms.Data.Repositories
         /// <summary>
         /// Constructor.
         /// </summary>
-        /// <param name="dbContext">NAme of the connection string in the config file.</param>
-        public AgendaReferenceRepository(CmsDbContext dbContext) : base(dbContext) { }
+        /// <param name="context">NAme of the connection string in the config file.</param>
+        public AgendaReferenceRepository(CmsDbContext context) : base(context) { }
     }
 }

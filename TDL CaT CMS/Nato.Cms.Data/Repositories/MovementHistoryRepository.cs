@@ -5,7 +5,7 @@ namespace Nato.Cms.Data.Repositories
 {
     public class MovementHistoryRepository:EntityFrameworkRepositoryBase<MovementHistory>,IMovementHistoryRepository
     {
-        public MovementHistoryRepository(CmsDbContext dbContext) : base(dbContext)
+        public MovementHistoryRepository(CmsDbContext context) : base(context)
         {
             
         }

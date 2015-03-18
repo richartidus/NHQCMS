@@ -5,6 +5,6 @@ namespace Nato.Cms.Data.Repositories
 {
     public class ReportSectionHeaderRepository : EntityFrameworkRepositoryBase<ReportSectionHeader>, IReportSectionHeaderRepository
     {
-        public ReportSectionHeaderRepository(CmsDbContext dbContext) : base(dbContext) { }
+        public ReportSectionHeaderRepository(CmsDbContext context) : base(context) { }
     }
 }

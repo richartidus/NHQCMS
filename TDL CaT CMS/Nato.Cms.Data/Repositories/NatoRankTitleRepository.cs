@@ -11,7 +11,7 @@ namespace Nato.Cms.Data.Repositories
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="dbContext">Name of the connection string in the config file</param>
-        public NatoRankTitleRepository(CmsDbContext dbContext) : base(dbContext) { }
+        /// <param name="context">Name of the connection string in the config file</param>
+        public NatoRankTitleRepository(CmsDbContext context) : base(context) { }
     }
 }

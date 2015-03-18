@@ -5,6 +5,6 @@ namespace Nato.Cms.Data.Repositories
 {
     public class AgendaActionRepository : EntityFrameworkRepositoryBase<AgendaAction>, IAgendaActionRepository
     {
-        public AgendaActionRepository(CmsDbContext dbContext) : base(dbContext) { }
+        public AgendaActionRepository(CmsDbContext context) : base(context) { }
     }
 }

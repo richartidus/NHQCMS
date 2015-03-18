@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Repositories
 {
     public class DocumentRepository:EntityFrameworkRepositoryBase<Document>,IDocumentRepository
     {
-        public DocumentRepository(CmsDbContext dbContext) : base(dbContext)
+        public DocumentRepository(CmsDbContext context) : base(context)
         {
         }
 
         public IEnumerable<TDocument> Get<TDocument>(bool includeArchive = false) where TDocument : Document
         {
-            return m_DbContext.Set<TDocument>().Where(d => d.Archived.Equals(includeArchive)).ToList();
+            return context.Set<TDocument>().Where(d => d.Archived.Equals(includeArchive)).ToList();
         }
 
         public TDocument Get<TDocument>(int id) where TDocument : Document

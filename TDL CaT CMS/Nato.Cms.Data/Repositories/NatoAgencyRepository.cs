@@ -16,8 +16,8 @@ namespace Nato.Cms.Data.Repositories
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="dbContext">context</param>
-        public NatoAgencyRepository(CmsDbContext dbContext) : base(dbContext)
+        /// <param name="context">context</param>
+        public NatoAgencyRepository(CmsDbContext context) : base(context)
         {
         }
     }

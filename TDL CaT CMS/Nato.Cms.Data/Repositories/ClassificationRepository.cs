@@ -8,7 +8,7 @@ namespace Nato.Cms.Data.Repositories
     /// </summary>
     public class ClassificationRepository : EntityFrameworkRepositoryBase<Classification>, IClassificationRepository
     {
-        public ClassificationRepository(CmsDbContext dbContext) : base(dbContext)
+        public ClassificationRepository(CmsDbContext context) : base(context)
         {
         }
     }

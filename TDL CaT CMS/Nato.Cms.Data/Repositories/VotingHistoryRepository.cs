@@ -5,6 +5,6 @@ namespace Nato.Cms.Data.Repositories
 {
     public class VotingHistoryRepository: EntityFrameworkRepositoryBase<VotingHistory>,IVotingHistoryRepository
     {
-        public VotingHistoryRepository(CmsDbContext dbContext) : base(dbContext) { }
+        public VotingHistoryRepository(CmsDbContext context) : base(context) { }
     }
 }

@@ -9,13 +9,13 @@ namespace Nato.Cms.Data.Repositories
 {
     public class FileBaseRepository:EntityFrameworkRepositoryBase<FileBase>,IFileBaseRepository
     {
-        public FileBaseRepository(CmsDbContext dbContext) : base(dbContext)
+        public FileBaseRepository(CmsDbContext context) : base(context)
         {
         }
 
         public IEnumerable<TFile> Get<TFile>(bool includeArchive = false) where TFile : FileBase
         {
-            return m_DbContext.Set<TFile>().Where(f => f.Archived.Equals(includeArchive)).ToList();
+            return context.Set<TFile>().Where(f => f.Archived.Equals(includeArchive)).ToList();
         }
 
         public TFile Get<TFile>(int id) where TFile : FileBase
@@ -26,7 +26,7 @@ namespace Nato.Cms.Data.Repositories
 
         public IEnumerable<TFile> Get<TFile>(Expression<Func<TFile, bool>> filter, bool includeArchived = false) where TFile : FileBase
         {
-            return m_DbContext.Set<TFile>().Where(filter).Where(f => f.Archived.Equals(includeArchived)).ToList();
+            return context.Set<TFile>().Where(filter).Where(f => f.Archived.Equals(includeArchived)).ToList();
         }
     }
 }

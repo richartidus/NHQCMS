@@ -7,7 +7,7 @@ namespace Nato.Cms.Data.Repositories
 {
     public class VotingPeriodRepository:EntityFrameworkRepositoryBase<VotingPeriod>,IVotingPeriodRepository
     {
-        public VotingPeriodRepository(CmsDbContext dbContext) : base(dbContext) { }
+        public VotingPeriodRepository(CmsDbContext context) : base(context) { }
 
         /// <summary>
         /// get the voting periods associated with a group

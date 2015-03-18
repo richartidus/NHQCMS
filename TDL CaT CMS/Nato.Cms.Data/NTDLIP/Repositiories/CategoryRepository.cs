@@ -5,7 +5,7 @@ namespace Nato.Cms.Data.NTDLIP.Repositiories
 {
     public class CategoryRepository : EntityFrameworkRepositoryBase<DataLinkCategory>, ICategoryRepository
     {
-        public CategoryRepository(CmsDbContext dbContext) : base(dbContext)
+        public CategoryRepository(CmsDbContext context) : base(context)
         {
 
         }

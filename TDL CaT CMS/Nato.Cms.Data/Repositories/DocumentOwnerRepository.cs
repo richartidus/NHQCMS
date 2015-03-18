@@ -20,15 +20,15 @@ namespace Nato.Cms.Data.Repositories
         /// <returns></returns>
         public IEnumerable<TPartcipatingEntity> Get<TPartcipatingEntity>(bool includeArchive =false) where TPartcipatingEntity : DocumentOwner
         {
-            return m_DbContext.Set<TPartcipatingEntity>().Where(entity => entity.Archived == includeArchive).ToList();
+            return context.Set<TPartcipatingEntity>().Where(entity => entity.Archived == includeArchive).ToList();
         }
 
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="dbContext">Db context of repository will use</param>
-        public DocumentOwnerRepository(CmsDbContext dbContext)
-            : base(dbContext)
+        /// <param name="context">Db context of repository will use</param>
+        public DocumentOwnerRepository(CmsDbContext context)
+            : base(context)
         {
 
         }

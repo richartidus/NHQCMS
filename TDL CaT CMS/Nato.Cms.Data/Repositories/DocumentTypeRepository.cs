@@ -5,7 +5,7 @@ namespace Nato.Cms.Data.Repositories
 {
     public class DocumentTypeRepository:EntityFrameworkRepositoryBase<DocumentType>, IDocumentTypeRepository
     {
-        public DocumentTypeRepository(CmsDbContext dbContext) : base(dbContext)
+        public DocumentTypeRepository(CmsDbContext context) : base(context)
         {
         }
     }

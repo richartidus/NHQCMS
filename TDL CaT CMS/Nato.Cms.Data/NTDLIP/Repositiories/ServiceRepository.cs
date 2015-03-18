@@ -5,7 +5,7 @@ namespace Nato.Cms.Data.NTDLIP.Repositiories
 {
     public class ServiceRepository : EntityFrameworkRepositoryBase<Service>, IServiceRepository
     {
-        public ServiceRepository(CmsDbContext dbContext) : base(dbContext)
+        public ServiceRepository(CmsDbContext context) : base(context)
         {
             
         }

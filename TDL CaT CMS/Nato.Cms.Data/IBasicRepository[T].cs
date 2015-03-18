@@ -38,10 +38,10 @@ namespace Nato.Cms.Data
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <returns>Entities matching criteria</returns>
         IEnumerable<TEntity> Get(
-            Expression<Func<TEntity, bool>> filter,          
+            Expression<Func<TEntity, bool>> filter,
             bool includeArchived = false);
 
-            /// <summary>
+        /// <summary>
         /// Returns the entity that matches the supplied Id
         /// </summary>
         /// <param name="id">Id of the entity</param>
@@ -49,8 +49,16 @@ namespace Nato.Cms.Data
         /// <returns>Retrieved entity</returns>
         TEntity Get(int id);
 
+        /// <summary>
+        /// Archives the object
+        /// </summary>
+        /// <param name="id"></param>
         void Archive(int id);
 
+        /// <summary>
+        /// Begin a transaction
+        /// </summary>
+        /// <returns></returns>
         ITransaction BeginTransaction();
     }
 }

@@ -5,7 +5,7 @@ namespace Nato.Cms.Data.Repositories
 {
     public class FileTypeRepository:EntityFrameworkRepositoryBase<FileType>,IFileTypeRepository
     {
-        public FileTypeRepository(CmsDbContext dbContext) : base(dbContext)
+        public FileTypeRepository(CmsDbContext context) : base(context)
         {
         }
     }

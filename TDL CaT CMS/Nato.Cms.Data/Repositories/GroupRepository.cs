@@ -11,8 +11,8 @@ namespace Nato.Cms.Data.Repositories
         /// <summary>
         ///Constructor 
         /// </summary>
-        /// <param name="dbContext">Db context of repository will use</param>
-        public GroupRepository(CmsDbContext dbContext):base(dbContext)
+        /// <param name="context">Db context of repository will use</param>
+        public GroupRepository(CmsDbContext context):base(context)
         {
 
         }

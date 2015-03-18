@@ -12,6 +12,6 @@ namespace Nato.Cms.Data.Repositories
         /// Constructor
         /// </summary>
         /// <param name="connectionStringName">Name of the connection string in the config file</param>
-        public ReleasabilityRepository(CmsDbContext dbContext) : base(dbContext) { }
+        public ReleasabilityRepository(CmsDbContext context) : base(context) { }
     }
 }

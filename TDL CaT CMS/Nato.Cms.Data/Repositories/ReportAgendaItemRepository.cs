@@ -5,6 +5,6 @@ namespace Nato.Cms.Data.Repositories
 {
     public class ReportAgendaItemRepository : EntityFrameworkRepositoryBase<ReportAgendaItem>, IReportAgendaItemRepository
     {
-        public ReportAgendaItemRepository(CmsDbContext dbContext) : base(dbContext) { }
+        public ReportAgendaItemRepository(CmsDbContext context) : base(context) { }
     }
 }

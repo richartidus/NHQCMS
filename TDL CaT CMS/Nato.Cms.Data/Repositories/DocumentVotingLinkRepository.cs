@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
 {
     public class DocumentVotingLinkRepository : EntityFrameworkRepositoryBase<DocumentVotingLink>, IDocumentVotingLinkRepository
     {
-        public DocumentVotingLinkRepository(CmsDbContext dbContext) : base(dbContext) { }
+        public DocumentVotingLinkRepository(CmsDbContext context) : base(context) { }
 
         public void Save(List<DocumentVotingLink> docLinks)
         {

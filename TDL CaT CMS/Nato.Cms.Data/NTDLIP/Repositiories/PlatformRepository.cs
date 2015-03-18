@@ -5,7 +5,7 @@ namespace Nato.Cms.Data.NTDLIP.Repositiories
 {
     public class PlatformRepository:EntityFrameworkRepositoryBase<Platform>,IPlatformRepository
     {
-        public PlatformRepository(CmsDbContext dbContext) : base(dbContext)
+        public PlatformRepository(CmsDbContext context) : base(context)
         {
             
         }
