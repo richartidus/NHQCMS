@@ -11,7 +11,7 @@ namespace Nato.Cms.Data
     /// <summary>
     /// Generic Interface for basic repository
     /// </summary>
-    public interface IBasicRepository<TEntity> : IDisposable where TEntity : IDataStoreEntity
+    public interface IRepository<TEntity> : IDisposable where TEntity : IDataStoreEntity
     {
         /// <summary>
         /// Inserts the entity into the repository

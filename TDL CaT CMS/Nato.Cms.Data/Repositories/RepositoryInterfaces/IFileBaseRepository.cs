@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
-    public interface IFileBaseRepository:IBasicRepository<FileBase>
+    public interface IFileBaseRepository:IRepository<FileBase>
     {
         IEnumerable<TFile> Get<TFile>(bool includeArchive = false) where TFile : FileBase;
 

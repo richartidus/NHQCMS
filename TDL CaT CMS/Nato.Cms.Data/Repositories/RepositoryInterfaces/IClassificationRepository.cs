@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
     /// <summary>
-    /// Additional operations a nation repository must support over the <see cref="IBasicRepository"/>
+    /// Additional operations a nation repository must support over the <see cref="IRepository{TEntity}"/>
     /// </summary>
-    public interface IClassificationRepository : IBasicRepository<Classification> { }
+    public interface IClassificationRepository : IRepository<Classification> { }
 }

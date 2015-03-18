@@ -2,7 +2,7 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.NTDLIP.Repositiories.Interfaces
 {
-    public interface IPlatformRoleRepository : IBasicRepository<PlatformRole>
+    public interface IPlatformRoleRepository : IRepository<PlatformRole>
     {
     }
 }

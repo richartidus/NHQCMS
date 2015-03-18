@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
-    public interface IAgendaRepository : IBasicRepository<Agenda>
+    public interface IAgendaRepository : IRepository<Agenda>
     {
     }
 }

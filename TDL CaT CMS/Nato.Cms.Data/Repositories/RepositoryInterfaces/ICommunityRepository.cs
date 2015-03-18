@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
     /// <summary>
-    /// Additional operations a community repository must support over the <see cref="IBasicRepository"/>
+    /// Additional operations a community repository must support over the <see cref="IRepository{TEntity}"/>
     /// </summary>
-    public interface ICommunityRepository : IBasicRepository<Community> { }
+    public interface ICommunityRepository : IRepository<Community> { }
 }

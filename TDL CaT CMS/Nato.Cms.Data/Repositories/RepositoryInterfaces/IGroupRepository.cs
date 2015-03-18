@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
     /// <summary>
-    /// Additional functionality that group repository must implement over a <see cref="IBasicRepository"/>
+    /// Additional functionality that group repository must implement over a <see cref="IRepository{TEntity}"/>
     /// </summary>
-    public interface IGroupRepository:IBasicRepository<Group>
+    public interface IGroupRepository:IRepository<Group>
     {
 
     }

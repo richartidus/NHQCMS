@@ -13,7 +13,7 @@ namespace Nato.Cms.Data
     /// Generic base class for Entity framework repositories
     /// </summary>
     /// <typeparam name="TEntity">Type for Entity repository is for</typeparam>
-    public class GenericRepository<TEntity> : IBasicRepository<TEntity> where TEntity : DataStoreEntityBase
+    public class GenericRepository<TEntity> : IRepository<TEntity> where TEntity : DataStoreEntityBase
     {
         /// <summary>
         /// member variable for <see cref="Entities"/>

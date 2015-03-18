@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
     /// <summary>
     /// Additional functionality an repository for participating entities 
     /// </summary>
-    public interface IDocumentOwnerRepository:IBasicRepository<DocumentOwner>
+    public interface IDocumentOwnerRepository:IRepository<DocumentOwner>
     {
         
         /// <summary>

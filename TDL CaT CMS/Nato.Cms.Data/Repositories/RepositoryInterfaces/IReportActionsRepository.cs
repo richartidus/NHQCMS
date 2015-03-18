@@ -1,5 +1,5 @@
 using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
-    public interface IReportActionsRepository : IBasicRepository<ReportAction> { }
+    public interface IReportActionsRepository : IRepository<ReportAction> { }
 }

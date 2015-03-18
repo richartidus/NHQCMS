@@ -2,5 +2,5 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
-    public interface IReportAgendaItemRepository : IBasicRepository<ReportAgendaItem> { }
+    public interface IReportAgendaItemRepository : IRepository<ReportAgendaItem> { }
 }

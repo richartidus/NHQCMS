@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <typeparam name="TEntity">Entity type the controller uses</typeparam>
     /// <typeparam name="TId">Type of the unique identifier for both the entity and view model</typeparam>
     public abstract class StandardMvcControllerBase<TPrimaryRepository,TViewModel,TEntity> : Controller
-        where TPrimaryRepository : IBasicRepository<TEntity>
+        where TPrimaryRepository : IRepository<TEntity>
         where TEntity: DataStoreEntityBase
     {
         /// <summary>
