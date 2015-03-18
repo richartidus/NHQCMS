@@ -21,17 +21,17 @@
     <div class="form-group">
         @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
         <div class="col-md-10">
-            <select class="form-control"><option>11</option></select>
+            @Html.DropDownListFor(m=>m.MeetingId,Model.Meetings,string.Empty,new{@class="form-control"})
         </div>
     </div>
     <div class="form-group">
         @Html.LabelFor(m => m.OriginatorId, new {@class = "control-label col-md-2"})
         <div class="col-md-10">
-            <select class="form-control"><option>Wales</option></select>
+            @Html.DropDownListFor(m=>m.OriginatorId,Model.Originators,string.Empty,new {@class= "form-control"})
         </div>
     </div>
     <div class="form-group">
-        @Html.LabelFor(m => m.Type, new {@class = "control-label col-md-2"})
+        @Html.LabelFor(m => m.Types, new {@class = "control-label col-md-2"})
         <div class="col-md-10">
             <select class="form-control"><option>Working Paper</option></select>
         </div>

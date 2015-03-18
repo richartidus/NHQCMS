@@ -44,23 +44,38 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult Papers(int groupId)
         {
+            var viewModel = BuildViewModel(groupId);
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Builds the view model to return
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        private PaperSearchViewModel BuildViewModel(int groupId)
+        {
             var group = m_facade.GroupRepository.Get(groupId);
+            
             var viewModel = new PaperSearchViewModel()
             {
-                GroupId = group.Id,
-                GroupName = group.Name
+                GroupId = @group.Id,
+                GroupName = @group.Name
             };
 
-            var papers = m_facade.DocumentRepository.GetPublished<Paper>(group);
-
-
+            var papers = m_facade.DocumentRepository.GetPublished<Paper>(@group);            
+            
             var results = papers.Select
-            (ConvertToViewModel
-            ).OrderBy(p => p.Title);
+                (ConvertToViewModel
+                ).OrderBy(p => p.Title);
 
+            viewModel.Originators = new SelectList(m_facade.DocumentOwnerRepository.Get<DocumentOwner>().OrderBy(o=>o.GetType().Name).ThenBy(o=>o.Name),"Id","Name");
+            viewModel.Meetings =
+                new SelectList(m_facade.MeetingRepository.Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id",
+                    "Number");
+            
             viewModel.Results = results;
-
-            return View(viewModel);
+            return viewModel;
         }
 
         /// <summary>

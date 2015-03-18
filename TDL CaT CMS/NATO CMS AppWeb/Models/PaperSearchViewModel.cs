@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Web;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -18,8 +19,16 @@ namespace Nato.Cms.App.Web.Models
         public int MeetingId { get; set; }
         [DisplayName("Originator")]
         public int OriginatorId { get; set; }
-        public int Type { get; set; }
-    
+        [DisplayName("Type")]
+        public int TypeId { get; set; }
+
+
+        public SelectList Meetings { get; set; }
+        public SelectList Originators { get; set; }
+        public SelectList Types { get; set; }
+        
+       
+
         public IEnumerable<PaperSearchHitViewModel> Results
         {
             get { return m_results; }
