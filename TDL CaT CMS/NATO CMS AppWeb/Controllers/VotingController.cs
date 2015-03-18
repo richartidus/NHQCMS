@@ -238,7 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
             //    VotingPeriod vote = activeVotes.First();
             //    List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv => dv.RevisionId).ToList();
 
-            //    int changePropDocTypeId = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id;
+                //int changePropDocTypeId = _repositoryFacade.DocumentTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id;
 
             //    List<int> latestRevisions = _repositoryFacade.RevisionRepository.Get().OrderByDescending(fr => fr.RevisionNumber)
             //            .DistinctBy(fr => fr.DocumentId).Select(fr => fr.Id).ToList();

@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             //GenerateDocumentViewModel model = new GenerateDocumentViewModel
             //{
-            //    DocumentTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
+                //DocumentTypes = _repositoryFacade.DocumentTypeRepository.Get().ToList(),
             //    Id = groupId,
             //    Groups = new List<Group> { _repositoryFacade.GroupRepository.Get(groupId) },
             //};
@@ -404,9 +404,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CreateDocument(string docNumber)
         {
             //DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            //model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
+            //model.DocType = _repositoryFacade.DocumentTypeRepository.Get(model.DocType.Id);
             //model.DocNumber = GenerateDocumentNumber(model);
-            //model.DocType = _repositoryFacade.DocTypeRepository.Get(model.DocType.Id);
+            //model.DocType = _repositoryFacade.DocumentTypeRepository.Get(model.DocType.Id);
             //model.Title = model.Title ?? string.Empty;
             //string result = LocalAndSharePointFileManager.Success;
             //ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
@@ -453,6 +453,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             //string newName = oldRevision.File.Name.Substring(0, oldRevision.File.Name.LastIndexOf("-", StringComparison.Ordinal)) + "-R" + newRevision;
 
+            //DocumentType docType = _repositoryFacade.DocumentTypeRepository.Get(oldRevision.Document.DocTypeId);
 
             //var file = new File(newName, oldRevision.Document.DocumentType.FileType, user, null);
 
@@ -532,7 +533,7 @@ namespace Nato.Cms.App.Web.Controllers
             //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
             //Revision mainDoc = _repositoryFacade.RevisionRepository.Get(docId);
-            //DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
+            //DocumentType docType = _repositoryFacade.DocumentTypeRepository.Get().First(dt => dt.Abbreviation.Equals("C"));
             //Meeting meeting = GetCurrentMeeting(mainDoc.Meeting.Group);
             //string nation = user.Nationality.Abbreviation;
             //List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().ToList();
@@ -638,6 +639,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="configItemId"></param>
         private int SaveDocumentToDatabase(Revision file,List<Revision> documentLink,string docRelevancy,int? currentMl,int? configItemId)
         {
+                //file.Document.DocType = _repositoryFacade.DocumentTypeRepository.Get(file.Document.DocTypeId);
             
             //if (file.DocumentId == 0)
             //{

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{4dd6c143-adfd-4407-b9f3-c623418908c6}"
+       Name="DocumentType"
+       DisplayName="Document Type"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns">
+  </Field>
+</Elements>

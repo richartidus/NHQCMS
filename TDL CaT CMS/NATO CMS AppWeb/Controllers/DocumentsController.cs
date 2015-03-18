@@ -436,7 +436,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             //MultiLinkDocumentsViewModel model = new MultiLinkDocumentsViewModel
             //{
-            //    DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
+                //DocTypes = _repositoryFacade.DocumentTypeRepository.Get().ToList(),
             //    Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
             //    Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m => m.Start).ToList(),
             //    Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
