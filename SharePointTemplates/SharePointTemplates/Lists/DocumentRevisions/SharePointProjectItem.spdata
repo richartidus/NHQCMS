@@ -9,6 +9,7 @@
     <ProjectItemFile Source="Upload.aspx" Target="DocumentRevisions\" Type="ElementFile" />
   </Files>
   <ExtensionData>
-    <ExtensionDataItem Key="Microsoft.VisualStudio.SharePoint.ListSettings.ListFieldsContentTypeID" Value="0x010100a5f2030e474349548b26919b846b68e7" />
+    <ExtensionDataItem Key="Microsoft.VisualStudio.SharePoint.ListSettings.DocumentTemplateContentTypeId" Value="0x0101008A8FDC367B74476689AA42EA190CDE3C" />
+    <ExtensionDataItem Key="Microsoft.VisualStudio.SharePoint.ListSettings.ListFieldsContentTypeID" Value="0x010100308274bf4bb142f7a607e27f7ac382f5" />
   </ExtensionData>
 </ProjectItem>

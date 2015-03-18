@@ -4,9 +4,7 @@
     <ContentTypes>
       
       
-    <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3" Name="Document Revision" Group="NATO CMS Types" Description="Represents a revision of a document within the NATO CMS application." Inherits="TRUE" Version="0"><FieldRefs><FieldRef ID="{eb0f2c28-ed86-4a80-89c3-bb9948cd2367}" DisplayName="Classification" Required="TRUE" Name="Classification" /><FieldRef ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" DisplayName="Releasability" Required="TRUE" Name="Releasability" /><FieldRef ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" DisplayName="Document Date" Required="TRUE" Name="DocumentDate" Format="DateOnly" /><FieldRef ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" DisplayName="Document Number" Required="TRUE" Name="DocumentNumber" /><FieldRef ID="{4dd6c143-adfd-4407-b9f3-c623418908c6}" DisplayName="Document Type" Required="TRUE" Name="DocumentType" /><FieldRef ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" DisplayName="Meeting" Required="TRUE" Name="Meeting" /><FieldRef ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}" DisplayName="Revision" Required="TRUE" Name="Revision" /><FieldRef ID="{7b56854f-3efd-4703-a39f-c3455880e604}" DisplayName="Originator" Required="TRUE" Name="Originator" /></FieldRefs></ContentType><ContentTypeRef ID="0x0101">
-        <Folder TargetName="Forms/Document" />
-      </ContentTypeRef></ContentTypes>
+    <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3006349C0E906D44376B9A4BF54E2DAEB4E" Name="Working Paper" Group="NATO CMS Types" Description="A Working Paper within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE"><DocumentTemplate TargetName="~site/OfficeDocuments/WorkingPaper.dotx" /></ContentType></ContentTypes>
     <Fields>
       
       
@@ -14,18 +12,7 @@
       
       
       
-    <Field ID="{fa564e0f-0c70-4ab9-b863-0177e6ddd247}" Type="Text" Name="Title" ShowInNewForm="FALSE" ShowInFileDlg="FALSE" DisplayName="$Resources:core,Title;" Sealed="TRUE" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="Title" Required="TRUE"></Field><Field ID="{4b1bf6c6-4f39-45ac-acd5-16fe7a214e5e}" Type="Text" Name="TemplateUrl" DisplaceOnUpgrade="TRUE" DisplayName="$Resources:core,Template_Link;" XName="TemplateUrl" Filterable="TRUE" Sortable="TRUE" Hidden="TRUE" FromBaseType="TRUE" PITarget="mso-infoPathSolution" PIAttribute="href" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="TemplateUrl"></Field><Field ID="{cd1ecb9f-dd4e-4f29-ab9e-e9ff40048d64}" Type="Text" Name="xd_ProgID" DisplaceOnUpgrade="TRUE" DisplayName="$Resources:core,Html_File_Link;" XName="ProgID" Filterable="TRUE" Sortable="TRUE" Hidden="TRUE" FromBaseType="TRUE" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="xd_ProgID"></Field><Field ID="{fbf29b2d-cae5-49aa-8e0a-29955b540122}" Type="Boolean" Group="_Hidden" Name="xd_Signature" DisplaceOnUpgrade="TRUE" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="xd_Signature" DisplayName="$Resources:core,Xml_signed;" XName="{FBF29B2D-CAE5-49aa-8E0A-29955B540122}" Filterable="TRUE" Sortable="TRUE" Sealed="TRUE" Hidden="TRUE" FromBaseType="TRUE" ReadOnly="TRUE"></Field><Field ID="{e52012a0-51eb-4c0c-8dfb-9b8a0ebedcb6}" ReadOnly="TRUE" Type="Computed" Name="Combine" DisplaceOnUpgrade="TRUE" DisplayName="$Resources:core,Merge;" Filterable="FALSE" Sortable="FALSE" Hidden="TRUE" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="Combine">
-        <FieldRefs>
-          <FieldRef Name="FSObjType" Key="Primary" />
-          <FieldRef Name="EncodedAbsUrl" />
-          <FieldRef Name="TemplateUrl" />
-        </FieldRefs>
-      </Field><Field ID="{5d36727b-bcb2-47d2-a231-1f0bc63b7439}" ReadOnly="TRUE" Type="Computed" Name="RepairDocument" DisplaceOnUpgrade="TRUE" DisplayName="$Resources:core,Relink;" Filterable="FALSE" Sortable="FALSE" Hidden="TRUE" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="RepairDocument">
-        <FieldRefs>
-          <FieldRef Name="FSObjType" Key="Primary" />
-          <FieldRef Name="ID" />
-        </FieldRefs>
-      </Field><Field ID="{eb0f2c28-ed86-4a80-89c3-bb9948cd2367}" Name="Classification" DisplayName="Classification" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" Name="Releasability" DisplayName="Releasability" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" Name="DocumentDate" DisplayName="Document Date" Type="DateTime" Format="DateOnly" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" Name="DocumentNumber" DisplayName="Document Number" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{4dd6c143-adfd-4407-b9f3-c623418908c6}" Name="DocumentType" DisplayName="Document Type" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" Name="Meeting" DisplayName="Meeting" Type="Number" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}" Name="Revision" DisplayName="Revision" Type="Number" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{7b56854f-3efd-4703-a39f-c3455880e604}" Name="Originator" DisplayName="Originator" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field></Fields>
+    <Field ID="{eb0f2c28-ed86-4a80-89c3-bb9948cd2367}" Name="Classification" DisplayName="Classification" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" Name="Releasability" DisplayName="Releasability" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" Name="DocumentDate" DisplayName="Document Date" Type="DateTime" Format="DateOnly" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" Name="DocumentNumber" DisplayName="Document Number" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{4dd6c143-adfd-4407-b9f3-c623418908c6}" Name="DocumentType" DisplayName="Document Type" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" Name="Meeting" DisplayName="Meeting" Type="Number" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}" Name="Revision" DisplayName="Revision" Type="Number" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{7b56854f-3efd-4703-a39f-c3455880e604}" Name="Originator" DisplayName="Originator" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{fa564e0f-0c70-4ab9-b863-0177e6ddd247}" Type="Text" Name="Title" ShowInNewForm="TRUE" ShowInFileDlg="FALSE" DisplayName="$Resources:core,Title;" Sealed="TRUE" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="Title" Required="TRUE" ShowInEditForm="TRUE"></Field></Fields>
     <Views>
       
       
@@ -92,7 +79,7 @@
           
           
           
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef><FieldRef Name="Classification" /><FieldRef Name="Releasability" /><FieldRef Name="DocumentDate" /><FieldRef Name="DocumentNumber" /><FieldRef Name="DocumentType" /><FieldRef Name="Meeting" /><FieldRef Name="Revision" /><FieldRef Name="Originator" /></ViewFields>
+        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef><FieldRef Name="Classification" /><FieldRef Name="Releasability" /><FieldRef Name="DocumentDate" /><FieldRef Name="DocumentNumber" /><FieldRef Name="DocumentType" /><FieldRef Name="Meeting" /><FieldRef Name="Revision" /><FieldRef Name="Originator" /><FieldRef Name="Title" /></ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />
@@ -170,7 +157,7 @@
           
           
           
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Combine"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef></ViewFields>
+        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef></ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />
@@ -192,7 +179,7 @@
           
           
           
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilenameNoMenu"></FieldRef><FieldRef Name="RepairDocument"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef><FieldRef Name="ContentType"></FieldRef><FieldRef Name="TemplateUrl"></FieldRef></ViewFields>
+        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilenameNoMenu"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef><FieldRef Name="ContentType"></FieldRef></ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />

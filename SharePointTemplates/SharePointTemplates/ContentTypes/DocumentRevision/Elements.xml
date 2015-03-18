@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">
   <!-- Parent ContentType: Document (0x0101) -->
-  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3" Name="Document Revision" Group="NATO CMS Types" Description="Represents a revision of a document within the NATO CMS application." Inherits="TRUE" Version="0">
+  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3"
+               Name="Document Revision"
+               Group="NATO CMS Types"
+               Description="Represents a revision of a document within the NATO CMS application."
+               Inherits="TRUE"
+               Version="0"
+               ReadOnly="TRUE"
+               Hidden="TRUE">
     <FieldRefs>
       <FieldRef ID="{eb0f2c28-ed86-4a80-89c3-bb9948cd2367}" DisplayName="Classification" Required="TRUE" Name="Classification" />
       <FieldRef ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" DisplayName="Releasability" Required="TRUE" Name="Releasability" />

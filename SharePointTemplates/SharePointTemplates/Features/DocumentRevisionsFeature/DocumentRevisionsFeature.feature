@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feature xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="851133ec-6716-42b2-98c1-33c4a0a6f7e4" description="Adds columns, content types and lists for Document Revisions within the NATO CMS application." featureId="851133ec-6716-42b2-98c1-33c4a0a6f7e4" imageUrl="" scope="Site" solutionId="00000000-0000-0000-0000-000000000000" title="NATO CMS Document Revisions" version="" deploymentPath="$SharePoint.Project.FileNameWithoutExtension$_$SharePoint.Feature.FileNameWithoutExtension$" xmlns="http://schemas.microsoft.com/VisualStudio/2008/SharePointTools/FeatureModel">
+<feature xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="851133ec-6716-42b2-98c1-33c4a0a6f7e4" creator="borwell Ltd." description="Adds columns, content types and lists for Document Revisions within the NATO CMS application." featureId="851133ec-6716-42b2-98c1-33c4a0a6f7e4" imageUrl="" scope="Site" solutionId="00000000-0000-0000-0000-000000000000" title="NATO CMS Document Revisions" version="" deploymentPath="$SharePoint.Project.FileNameWithoutExtension$_$SharePoint.Feature.FileNameWithoutExtension$" xmlns="http://schemas.microsoft.com/VisualStudio/2008/SharePointTools/FeatureModel">
   <projectItems>
     <projectItemReference itemId="ea77d912-7bbf-45fb-a802-e4700154dfa5" />
     <projectItemReference itemId="6f02586a-8cbe-464e-a24f-b1636c45637a" />
@@ -11,5 +11,7 @@
     <projectItemReference itemId="cc2624f9-461f-4027-9e06-49c6ea92f934" />
     <projectItemReference itemId="52abf116-11b5-481b-8347-c4e3da4e55fe" />
     <projectItemReference itemId="36df58d2-5c00-4432-bb50-7ed90fb4269d" />
+    <projectItemReference itemId="11d9e171-970d-4d53-aaff-fb397e279985" />
+    <projectItemReference itemId="52033148-e5d4-4f8e-8709-16c909b9a841" />
   </projectItems>
 </feature>
