@@ -360,7 +360,7 @@ namespace DocumentMigrationTool
                     Description = string.Format("Site for {0} documents within the NATO CMS application.", group.Name),
                     WebTemplate = TEMPLATE_NAME + "#0",
                     Url = GetUrlOfString(group.Name),
-                    UseSamePermissionsAsParentSite = false
+                    UseSamePermissionsAsParentSite = true
                 };
 
                 var resultingWeb = groupContainerWeb.Webs.Add(webCreationInformation);
@@ -391,7 +391,7 @@ namespace DocumentMigrationTool
                     Description = string.Format("Site for {0} draft documents within the NATO CMS application.", nation.Name),
                     WebTemplate = TEMPLATE_NAME + "#1",
                     Url = GetUrlOfString(nation.Name),
-                    UseSamePermissionsAsParentSite = false
+                    UseSamePermissionsAsParentSite = true
                 };
 
                 var resultingWeb = nationContainerWeb.Webs.Add(webCreationInformation);
@@ -422,7 +422,7 @@ namespace DocumentMigrationTool
                     Description = string.Format("Site for {0} draft documents within the NATO CMS application.", natoBody.Name),
                     WebTemplate = TEMPLATE_NAME + "#1",
                     Url = GetUrlOfString(natoBody.Name),
-                    UseSamePermissionsAsParentSite = false
+                    UseSamePermissionsAsParentSite = true
                 };
 
                 var resultingWeb = natoBodiesContainerWeb.Webs.Add(webCreationInformation);
@@ -483,7 +483,7 @@ namespace DocumentMigrationTool
                     Description = string.Format("Container site for {0} within the NATO CMS application.", containerSite),
                     WebTemplate = TEMPLATE_NAME + "#1",
                     Url = GetUrlOfString(containerSite),
-                    UseSamePermissionsAsParentSite = false
+                    UseSamePermissionsAsParentSite = true
                 };
 
                 var resultingWeb = m_SharePointContext.Web.Webs.Add(webCreationInformation);
@@ -547,7 +547,13 @@ namespace DocumentMigrationTool
                 new SectionHeaderRepository(context),
                 new AgendaItemRepository(context),
                 new AgendaActionRepository(context),
-                new AgendaReferenceRepository(context)
+                new AgendaReferenceRepository(context),
+                new ReportSectionHeaderRepository(context), 
+                new ReportAgendaItemRepository(context), 
+                new ReportReferencesRepository(context), 
+                new ReportActionsRepository(context), 
+                new ReportRepository(context), 
+                new AgendaRepository(context)
             );
         }
     }
