@@ -6,7 +6,7 @@
     <ProjectGuid>{29DE14D7-C848-459F-9E70-81066E2E9813}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Nato.Cms.Data.Tests</RootNamespace>
+    <RootNamespace>Nato.Cms.Domain.Repositories.Tests</RootNamespace>
     <AssemblyName>Nato.Cms.Data.Tests</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
@@ -74,9 +74,9 @@
     <Compile Include="RepositoryMockingHelpers.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
+    <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Domain.Repositories.csproj">
       <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
-      <Name>Nato.Cms.Data</Name>
+      <Name>Nato.Cms.Domain.Repositories</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
