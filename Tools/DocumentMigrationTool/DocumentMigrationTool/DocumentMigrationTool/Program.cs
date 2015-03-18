@@ -42,13 +42,14 @@ namespace DocumentMigrationTool
                 CreateSites();
                 WriteTitle("Finished creating group sites");
 
-                WriteTitle("Migrating documents");
-                MigrateDocuments();
-                WriteTitle("Finished migrating documents");
+                //TODO: Finish this once documents are ready.
+                //WriteTitle("Migrating documents");
+                //MigrateDocuments();
+                //WriteTitle("Finished migrating documents");
 
-                WriteTitle("Creating initial user");
-                CreateInitialUser();
-                WriteTitle("Finished creating initial user");
+                //WriteTitle("Creating initial user");
+                //CreateInitialUser();
+                //WriteTitle("Finished creating initial user");
 
                 Console.Write("Cleaning up... ");
                 m_SharePointContext.Dispose();
