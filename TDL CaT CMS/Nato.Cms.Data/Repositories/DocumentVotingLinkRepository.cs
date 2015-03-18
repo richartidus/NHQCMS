@@ -4,7 +4,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class DocumentVotingLinkRepository : EntityFrameworkRepositoryBase<DocumentVotingLink>, IDocumentVotingLinkRepository
+    public class DocumentVotingLinkRepository : GenericRepository<DocumentVotingLink>, IDocumentVotingLinkRepository
     {
         public DocumentVotingLinkRepository(CmsDbContext context) : base(context) { }
 

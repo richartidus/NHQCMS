@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class DocumentRepository:EntityFrameworkRepositoryBase<Document>,IDocumentRepository
+    public class DocumentRepository:GenericRepository<Document>,IDocumentRepository
     {
         public DocumentRepository(CmsDbContext context) : base(context)
         {

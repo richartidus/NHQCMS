@@ -11,7 +11,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for retrieving partcipating entites
     /// </summary>
-    public class DocumentOwnerRepository:EntityFrameworkRepositoryBase<DocumentOwner>, IDocumentOwnerRepository
+    public class DocumentOwnerRepository:GenericRepository<DocumentOwner>, IDocumentOwnerRepository
     {
         /// <summary>
         /// Returns all participating entities 

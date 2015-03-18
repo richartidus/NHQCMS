@@ -7,7 +7,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for configuration item editions
     /// </summary>
-    public class ConfigurationItemEditionRepository:EntityFrameworkRepositoryBase<ConfigurationItemEdition>,IConfigurationItemEditionRepository
+    public class ConfigurationItemEditionRepository:GenericRepository<ConfigurationItemEdition>,IConfigurationItemEditionRepository
     {
         /// <summary>
         /// constructor

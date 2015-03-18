@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class VotingHistoryRepository: EntityFrameworkRepositoryBase<VotingHistory>,IVotingHistoryRepository
+    public class VotingHistoryRepository: GenericRepository<VotingHistory>,IVotingHistoryRepository
     {
         public VotingHistoryRepository(CmsDbContext context) : base(context) { }
     }

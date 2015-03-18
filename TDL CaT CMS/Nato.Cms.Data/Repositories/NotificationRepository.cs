@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the Notification model
     /// </summary>
-    public class NotificationRepository : EntityFrameworkRepositoryBase<Notification>, INotificationRepository
+    public class NotificationRepository : GenericRepository<Notification>, INotificationRepository
     {
         /// <summary>
         /// Constructor

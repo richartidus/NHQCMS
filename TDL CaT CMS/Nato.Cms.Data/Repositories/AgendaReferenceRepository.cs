@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the user model.
     /// </summary>
-    public class AgendaReferenceRepository : EntityFrameworkRepositoryBase<AgendaReferences>, IAgendaReferenceRepository
+    public class AgendaReferenceRepository : GenericRepository<AgendaReferences>, IAgendaReferenceRepository
     {
         /// <summary>
         /// Constructor.

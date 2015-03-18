@@ -13,7 +13,7 @@ namespace Nato.Cms.Data
     /// Generic base class for Entity framework repositories
     /// </summary>
     /// <typeparam name="TEntity">Type for Entity repository is for</typeparam>
-    public abstract class EntityFrameworkRepositoryBase<TEntity> : IBasicRepository<TEntity> where TEntity : DataStoreEntityBase
+    public class GenericRepository<TEntity> : IBasicRepository<TEntity> where TEntity : DataStoreEntityBase
     {
         /// <summary>
         /// member variable for <see cref="Entities"/>
@@ -29,7 +29,7 @@ namespace Nato.Cms.Data
         /// Context to be used by the repository
         /// </summary>
         /// <param name="dbContext">Context that this repository will use to access the database</param>
-        protected EntityFrameworkRepositoryBase(CmsDbContext dbContext)
+        public GenericRepository(CmsDbContext dbContext)
         {
             context = dbContext;
             entities = context.Set<TEntity>();
@@ -127,7 +127,6 @@ namespace Nato.Cms.Data
             var entry = context.Entry(entityToUpdate);
             entry.State = EntityState.Modified;
             context.SaveChanges();
-
         }
 
         /// <summary>

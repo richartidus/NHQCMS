@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class FileTypeRepository:EntityFrameworkRepositoryBase<FileType>,IFileTypeRepository
+    public class FileTypeRepository:GenericRepository<FileType>,IFileTypeRepository
     {
         public FileTypeRepository(CmsDbContext context) : base(context)
         {

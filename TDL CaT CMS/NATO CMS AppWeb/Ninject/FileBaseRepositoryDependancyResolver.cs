@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Ninject
     {
         public override void Load()
         {
-            Bind<IFileBaseRepository>().To<FileBaseRepository>();
+            Bind<IFileBaseRepository>().To<FileRepository>();
         }
     }
 }

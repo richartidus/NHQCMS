@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class ReportAgendaItemRepository : EntityFrameworkRepositoryBase<ReportAgendaItem>, IReportAgendaItemRepository
+    public class ReportAgendaItemRepository : GenericRepository<ReportAgendaItem>, IReportAgendaItemRepository
     {
         public ReportAgendaItemRepository(CmsDbContext context) : base(context) { }
     }

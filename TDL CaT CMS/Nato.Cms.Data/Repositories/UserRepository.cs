@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the User model
     /// </summary>
-    public class UserRepository : EntityFrameworkRepositoryBase<User>, IUserRepository
+    public class UserRepository : GenericRepository<User>, IUserRepository
     {
         /// <summary>
         /// Constructor

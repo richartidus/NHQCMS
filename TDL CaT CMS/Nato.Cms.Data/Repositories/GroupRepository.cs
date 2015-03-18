@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the <see cref="Group"/> entity
     /// </summary>
-    public class GroupRepository : EntityFrameworkRepositoryBase<Group>, IGroupRepository
+    public class GroupRepository : GenericRepository<Group>, IGroupRepository
     {
         /// <summary>
         ///Constructor 

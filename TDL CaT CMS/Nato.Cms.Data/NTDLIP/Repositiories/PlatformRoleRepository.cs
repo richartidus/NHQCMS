@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.NTDLIP.Repositiories
 {
-    public class PlatformRoleRepository : EntityFrameworkRepositoryBase<PlatformRole>, IPlatformRoleRepository
+    public class PlatformRoleRepository : GenericRepository<PlatformRole>, IPlatformRoleRepository
     {
         public PlatformRoleRepository(CmsDbContext context) : base(context)
         {

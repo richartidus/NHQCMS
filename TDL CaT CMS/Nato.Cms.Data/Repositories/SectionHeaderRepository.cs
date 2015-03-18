@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the Service model
     /// </summary>
-    public class SectionHeaderRepository : EntityFrameworkRepositoryBase<SectionHeader>, ISectionHeaderRepository
+    public class SectionHeaderRepository : GenericRepository<SectionHeader>, ISectionHeaderRepository
     {
         /// <summary>
         /// Constructor

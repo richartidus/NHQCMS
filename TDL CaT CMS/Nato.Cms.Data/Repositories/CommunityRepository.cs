@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the Community model
     /// </summary>
-    public class CommunityRepository : EntityFrameworkRepositoryBase<Community>, ICommunityRepository
+    public class CommunityRepository : GenericRepository<Community>, ICommunityRepository
     {
         /// <summary>
         /// Constructor

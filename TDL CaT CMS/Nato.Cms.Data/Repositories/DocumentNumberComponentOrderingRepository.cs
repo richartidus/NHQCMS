@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class DocumentNumberComponentOrderingRepository:EntityFrameworkRepositoryBase<DocumentNumberComponentOrdering>,IDocumentNumberComponentOrderingRepository
+    public class DocumentNumberComponentOrderingRepository:GenericRepository<DocumentNumberComponentOrdering>,IDocumentNumberComponentOrderingRepository
     {
         public DocumentNumberComponentOrderingRepository(CmsDbContext context) : base(context)
         {
