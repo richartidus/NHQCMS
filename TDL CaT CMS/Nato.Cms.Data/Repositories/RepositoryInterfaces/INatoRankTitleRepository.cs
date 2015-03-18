@@ -10,5 +10,5 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
     /// <summary>
     /// Additional functionality that repository must implement over a <see cref="IBasicRepository"/>
     /// </summary>
-    public interface INatoRankTitleRepository : IBasicRepository<NatoRankTitle, int> { }
+    public interface INatoRankTitleRepository : IBasicRepository<NatoRankTitle> { }
 }

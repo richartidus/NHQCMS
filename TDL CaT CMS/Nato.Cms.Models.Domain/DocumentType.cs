@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Document Types supported by CMS
     /// </summary>
-    public class DocumentType : DataStoreEntityBase< int>
+    public class DocumentType : DataStoreEntityBase
     {
         public string Name { get; private set; }
         public string Abbreviation { get; private set; }

@@ -56,10 +56,8 @@
     <Compile Include="CmsDbContext.cs" />
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
-    <Compile Include="EntityFrameworkRepositoryBase.cs" />
     <Compile Include="EntityFrameworkRepositoryBase[T].cs" />
     <Compile Include="EntityNotFoundException.cs" />
-    <Compile Include="IBasicRepository.cs" />
     <Compile Include="IBasicRepository[T].cs" />
     <Compile Include="ITransaction.cs" />
     <Compile Include="Migrations\201408191627084_InitialCreate.cs" />

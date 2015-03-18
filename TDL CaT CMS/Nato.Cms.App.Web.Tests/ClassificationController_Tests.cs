@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Tests
             var passedObject = new Classification("TemporaryName", false); //Will hold the object passed to repository.Save()
 
             //When m_repository.Save is called using a Classification object, run the callback.
-            //Callback captures paramater passed to m_repository.Save and stores it in local variable.
+            //Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Classification>()))
                 .Callback<Classification>(passedToMethod => passedObject = passedToMethod);
             mockFacade.ClassificationRepository = mockContext.Object;

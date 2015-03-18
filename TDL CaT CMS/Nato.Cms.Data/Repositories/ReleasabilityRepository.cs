@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the Releasability model
     /// </summary>
-    public class ReleasabilityRepository : EntityFrameworkRepositoryBase<Releasability, int>, IReleasabilityRepository
+    public class ReleasabilityRepository : EntityFrameworkRepositoryBase<Releasability>, IReleasabilityRepository
     {
         /// <summary>
         /// Constructor

@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for meeting views
     /// </summary>
-    public class MeetingController : StandardMvcControllerBase<IMeetingRepository,MeetingViewModel,Meeting,int>
+    public class MeetingController : StandardMvcControllerBase<IMeetingRepository,MeetingViewModel,Meeting>
     {
 
         /// <summary>

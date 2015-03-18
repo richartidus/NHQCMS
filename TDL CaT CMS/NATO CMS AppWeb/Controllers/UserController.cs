@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for working with User actions and views.
     /// </summary>
-    public class UserController : StandardMvcControllerBase<IUserRepository, UserViewModel, User, int>
+    public class UserController : StandardMvcControllerBase<IUserRepository, UserViewModel, User>
     {
         /// <summary>
         /// The length of the creation token.

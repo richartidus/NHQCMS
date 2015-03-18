@@ -13,7 +13,7 @@ namespace Nato.Cms.Data
     /// Generic base class for Entity framework repositories
     /// </summary>
     /// <typeparam name="TEntity">Type for Entity repository is for</typeparam>
-    public abstract class EntityFrameworkRepositoryBase<TEntity, TId> : EntityFrameworkRepositoryBase, IBasicRepository<TEntity, TId> where TEntity : class ,IDataStoreEntity<TId>
+    public abstract class EntityFrameworkRepositoryBase<TEntity> : IBasicRepository<TEntity> where TEntity : DataStoreEntityBase
     {
         /// <summary>
         /// member variable for <see cref="Entities"/>
@@ -29,16 +29,6 @@ namespace Nato.Cms.Data
             {
                 return m_entities;
             }
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="dbContext">Context this repository will use to access the database</param>
-        protected EntityFrameworkRepositoryBase(CmsDbContext dbContext)
-            : base(dbContext)
-        {
-            m_entities = m_DbContext.Set<TEntity>();
         }
 
         /// <summary>
@@ -101,7 +91,7 @@ namespace Nato.Cms.Data
         /// <param name="id">Id of the entity</param>
         /// <exception cref="EntityNotFoundException">Throw when an entity matching the Id is not found</exception>
         /// <returns>Retrieved entity</returns>
-        public TEntity Get(TId id)
+        public TEntity Get(int id)
         {
             var entity = Entities.Find(id);
 
@@ -121,7 +111,7 @@ namespace Nato.Cms.Data
         /// </summary>
         /// <param name="id">ID of the entity to delete</param>
         /// <exception cref="EntityNotFoundException">Throw when an entity matching the ID is not found</exception>
-        public void Delete(TId id)
+        public void Delete(int id)
         {
             var entity = Entities.Find(id);
 
@@ -137,7 +127,7 @@ namespace Nato.Cms.Data
             }
         }
 
-        public void Archive(TId id)
+        public void Archive(int id)
         {
             var entity = Entities.Find(id);
 
@@ -162,7 +152,7 @@ namespace Nato.Cms.Data
         /// </summary>
         /// <param name="filter">Linq expression to filter results by</param>
         /// <param name="includeArchived">Whether to include archived or not</param>
-        /// <returns>Entities matchgin criteria</returns>
+        /// <returns>Entities matching criteria</returns>
         public IEnumerable<TEntity> Get(
             System.Linq.Expressions.Expression<Func<TEntity, bool>> filter, 
             bool includeArchived = false)
@@ -177,5 +167,66 @@ namespace Nato.Cms.Data
             }
             return query.ToList();          
         }
+
+        /// <summary>
+        /// Context to the database
+        /// </summary>
+        protected CmsDbContext m_DbContext
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
+        /// Context to be used by the repository
+        /// </summary>
+        /// <param name="dbContext">Context that this repository will use to access the database</param>
+        protected EntityFrameworkRepositoryBase(CmsDbContext dbContext)
+        {
+            this.m_DbContext = dbContext;
+            m_entities = m_DbContext.Set<TEntity>();
+        }
+
+        /// <summary>
+        /// Begins a new transaction on the database and returns the transactions context.
+        /// </summary>
+        /// <returns>Context for working with the transaction.</returns>
+        public ITransaction BeginTransaction()
+        {
+            return new EntityFrameworkTransaction(m_DbContext.Database.BeginTransaction());
+        }
+
+        /// <summary>
+        /// Whether object has been disposed
+        /// </summary>
+        private bool m_disposed = false;
+
+        /// <summary>
+        /// Disposes of repository
+        /// </summary>
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        /// Carries our disposal of this object
+        /// </summary>
+        /// <param name="disposing">True when use called</param>
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!this.m_disposed)
+            {
+                if (disposing)
+                {
+                    //managed resources
+                    m_DbContext.Dispose();
+                }
+                //unmanaged resources
+            }
+            m_disposed = true;
+        }            
+
     }
 }

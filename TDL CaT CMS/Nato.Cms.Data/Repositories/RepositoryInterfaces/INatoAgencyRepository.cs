@@ -10,6 +10,6 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
     /// <summary>
     /// Additional interface required that a Nato Agency repository must implement
     /// </summary>
-    public interface INatoAgencyRepository: IBasicRepository<NatoAgency, int> { }
+    public interface INatoAgencyRepository: IBasicRepository<NatoAgency> { }
   
 }

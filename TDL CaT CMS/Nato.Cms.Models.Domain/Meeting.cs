@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents the physical sit down meeting of a meeting period
     /// </summary>
-    public class Meeting : DataStoreEntityBase< int>
+    public class Meeting : DataStoreEntityBase
     {
         /// <summary>
         /// Member variable for property <see cref="Start"/>

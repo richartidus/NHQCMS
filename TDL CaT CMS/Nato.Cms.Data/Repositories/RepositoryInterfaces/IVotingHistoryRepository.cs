@@ -2,7 +2,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
-    public interface IVotingHistoryRepository:IBasicRepository<VotingHistory,int>
+    public interface IVotingHistoryRepository:IBasicRepository<VotingHistory>
     {
     }
 }

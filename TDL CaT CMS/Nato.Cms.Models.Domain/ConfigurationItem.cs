@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents an item that is under configuration management
     /// </summary>
-    public class ConfigurationItem : DataStoreEntityBase< int>
+    public class ConfigurationItem : DataStoreEntityBase
     {
         /// <summary>
         /// Member variable for property <see cref="Name"/>

@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the AccountRejection model
     /// </summary>
-    public class AccountRejectionRepository : EntityFrameworkRepositoryBase<AccountRejection, int>, IAccountRejectionRepository
+    public class AccountRejectionRepository : EntityFrameworkRepositoryBase<AccountRejection>, IAccountRejectionRepository
     {
         /// <summary>
         /// Constructor

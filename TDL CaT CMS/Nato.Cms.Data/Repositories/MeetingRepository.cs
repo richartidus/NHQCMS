@@ -9,7 +9,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Meeting repository 
     /// </summary>
-    public class MeetingRepository:EntityFrameworkRepositoryBase<Meeting,int>,IMeetingRepository
+    public class MeetingRepository:EntityFrameworkRepositoryBase<Meeting>,IMeetingRepository
     {
         /// <summary>
         /// Constructor

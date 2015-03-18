@@ -11,7 +11,7 @@ namespace Nato.Cms.Data
     /// <summary>
     /// Generic Interface for basic repository
     /// </summary>
-    public interface IBasicRepository<TEntity,TId> : IBasicRepository where TEntity : IDataStoreEntity<TId>
+    public interface IBasicRepository<TEntity> : IDisposable where TEntity : IDataStoreEntity
     {
         /// <summary>
         /// Inserts the entity into the repository
@@ -23,7 +23,7 @@ namespace Nato.Cms.Data
         /// Deletes the entity from the repository
         /// </summary>
         /// <param name="id">ID of entity to delete</param>
-        void Delete(TId id);
+        void Delete(int id);
 
         /// <summary>
         /// Returns all entities in the data store
@@ -47,8 +47,10 @@ namespace Nato.Cms.Data
         /// <param name="id">Id of the entity</param>
         /// <exception cref="EntityNotFoundException">Throw when an entity matching the Id is not found</exception>
         /// <returns>Retrieved entity</returns>
-        TEntity Get(TId id);
+        TEntity Get(int id);
 
-        void Archive(TId id);
+        void Archive(int id);
+
+        ITransaction BeginTransaction();
     }
 }

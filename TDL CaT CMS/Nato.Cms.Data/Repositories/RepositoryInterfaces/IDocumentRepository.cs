@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
 {
-    public interface IDocumentRepository : IBasicRepository<Document,int>
+    public interface IDocumentRepository : IBasicRepository<Document>
     {
         IEnumerable<TDocument> Get<TDocument>(bool includeArchive = false) where TDocument : Document;
 

@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for the configuration item edition views
     /// </summary>
-    public class ConfigurationItemEditionController : StandardMvcControllerBase<IConfigurationItemEditionRepository,ConfigurationItemEditionViewModel,ConfigurationItemEdition,int>
+    public class ConfigurationItemEditionController : StandardMvcControllerBase<IConfigurationItemEditionRepository,ConfigurationItemEditionViewModel,ConfigurationItemEdition>
     {
         /// <summary>
         /// Repository used by the controller for configuration items

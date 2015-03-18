@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Releasability actions
     /// </summary>
     [RequireSuperUser]
-    public class ReleasabilityController : StandardMvcControllerBase<IReleasabilityRepository, ReleasabilityViewModel, Releasability, int>
+    public class ReleasabilityController : StandardMvcControllerBase<IReleasabilityRepository, ReleasabilityViewModel, Releasability>
     {
         /// <summary>
         /// Repository facade to use for data access.

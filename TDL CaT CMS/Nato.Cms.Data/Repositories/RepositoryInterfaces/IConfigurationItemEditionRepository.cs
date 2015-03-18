@@ -10,7 +10,7 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
     /// <summary>
     /// Additional functionality repository for configuration items must support
     /// </summary>
-    public interface IConfigurationItemEditionRepository:IBasicRepository<ConfigurationItemEdition,int>
+    public interface IConfigurationItemEditionRepository:IBasicRepository<ConfigurationItemEdition>
     {
     }
 }

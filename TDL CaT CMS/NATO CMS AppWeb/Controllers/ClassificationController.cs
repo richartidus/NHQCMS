@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Classification actions.
     /// </summary>
     [RequireSuperUser]
-    public class ClassificationController : StandardMvcControllerBase<IClassificationRepository, ClassificationViewModel, Classification, int>
+    public class ClassificationController : StandardMvcControllerBase<IClassificationRepository, ClassificationViewModel, Classification>
     {
         /// <summary>
         /// Repository this controller will use.

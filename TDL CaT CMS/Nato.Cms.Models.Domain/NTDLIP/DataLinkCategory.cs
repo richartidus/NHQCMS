@@ -3,7 +3,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Represents a category of data link
     /// </summary>
-    public class DataLinkCategory : DataStoreEntityBase< int>
+    public class DataLinkCategory : DataStoreEntityBase
     {
         /// <summary>
         /// Name of the category

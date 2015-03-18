@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the NatoRankTitle model
     /// </summary>
-    public class NatoRankTitleRepository : EntityFrameworkRepositoryBase<NatoRankTitle, int>, INatoRankTitleRepository
+    public class NatoRankTitleRepository : EntityFrameworkRepositoryBase<NatoRankTitle>, INatoRankTitleRepository
     {
         /// <summary>
         /// Constructor

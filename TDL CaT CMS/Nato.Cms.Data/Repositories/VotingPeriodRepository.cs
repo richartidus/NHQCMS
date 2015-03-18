@@ -5,7 +5,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class VotingPeriodRepository:EntityFrameworkRepositoryBase<VotingPeriod,int>,IVotingPeriodRepository
+    public class VotingPeriodRepository:EntityFrameworkRepositoryBase<VotingPeriod>,IVotingPeriodRepository
     {
         public VotingPeriodRepository(CmsDbContext dbContext) : base(dbContext) { }
 

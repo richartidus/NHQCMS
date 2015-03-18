@@ -12,12 +12,12 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Base class that standard database object can interact with
     /// </summary>    
-    public abstract class DataStoreEntityBase<TIdentifier> : IDataStoreEntity<TIdentifier>
+    public abstract class DataStoreEntityBase : IDataStoreEntity
     {
         /// <summary>
         /// Unique identifier for an entity in the datastore
         /// </summary>
-        public TIdentifier Id
+        public int Id
         {
             get;
             private set;
@@ -35,14 +35,14 @@ namespace Nato.Cms.Models.Domain
         /// <remarks>Considered to be from the data store if the id is not set to default value</remarks>
         public bool IsFromDataStore()
         {
-            return !Id.Equals(default(TIdentifier));
+            return !Id.Equals(default(int));
         }
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="id">Id of the item in the database</param>
-        protected DataStoreEntityBase(TIdentifier id = default(TIdentifier))
+        protected DataStoreEntityBase(int id = default(int))
         {
             Id = id;
         }
@@ -54,7 +54,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>Result of equality check</returns>
         public override bool Equals(object obj)
         {
-            if (!(obj is DataStoreEntityBase<TIdentifier>))
+            if (!(obj is DataStoreEntityBase))
             {
                 return false;
             }
@@ -64,8 +64,8 @@ namespace Nato.Cms.Models.Domain
             }
             if (GetType() == obj.GetType())
             {
-                var dbEntity = obj as DataStoreEntityBase<TIdentifier>;
-                if (Id.Equals(default(TIdentifier)) || dbEntity.Id.Equals(default(TIdentifier)))
+                var dbEntity = obj as DataStoreEntityBase;
+                if (Id.Equals(default(int)) || dbEntity.Id.Equals(default(int)))
                     //if both have default ids then neither on in the database
                 {
                     return false;

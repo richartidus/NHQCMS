@@ -6,7 +6,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Repository for the Account model
     /// </summary>
-    public class AccountRepository : EntityFrameworkRepositoryBase<Account, int>, IAccountRepository
+    public class AccountRepository : EntityFrameworkRepositoryBase<Account>, IAccountRepository
     {
         /// <summary>
         /// Constructor

@@ -11,7 +11,7 @@ namespace Nato.Cms.Data.Repositories
     /// <summary>
     /// Nato Agency repository
     /// </summary>
-    public class NatoAgencyRepository:EntityFrameworkRepositoryBase<NatoAgency,int>,INatoAgencyRepository
+    public class NatoAgencyRepository:EntityFrameworkRepositoryBase<NatoAgency>,INatoAgencyRepository
     {
         /// <summary>
         /// Constructor

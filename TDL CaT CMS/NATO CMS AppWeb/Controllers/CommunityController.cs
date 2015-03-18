@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Community actions
     /// </summary>
     [RequireSuperUser]
-    public class CommunityController : StandardMvcControllerBase<ICommunityRepository, CommunityViewModel, Community, int>
+    public class CommunityController : StandardMvcControllerBase<ICommunityRepository, CommunityViewModel, Community>
     {
         /// <summary>
         /// Repository for the controller

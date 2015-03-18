@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.NTDLIP.Repositiories
 {
-    public class CategoryRepository : EntityFrameworkRepositoryBase<DataLinkCategory, int>, ICategoryRepository
+    public class CategoryRepository : EntityFrameworkRepositoryBase<DataLinkCategory>, ICategoryRepository
     {
         public CategoryRepository(CmsDbContext dbContext) : base(dbContext)
         {

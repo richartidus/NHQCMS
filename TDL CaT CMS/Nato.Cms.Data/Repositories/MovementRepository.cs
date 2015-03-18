@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.Repositories
 {
-    public class MovementRepository:EntityFrameworkRepositoryBase<Movement,int>,IMovementRepository
+    public class MovementRepository:EntityFrameworkRepositoryBase<Movement>,IMovementRepository
     {
         public MovementRepository(CmsDbContext dbContext) : base(dbContext)
         {

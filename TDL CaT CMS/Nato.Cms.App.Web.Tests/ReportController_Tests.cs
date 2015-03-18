@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Script.Serialization;
+using Nato.Cms.Data.Tests;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -20,35 +21,6 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class ReportController_Tests
     {
-        /// <summary>
-        /// Mocks the Get() part of the repository based on the Repository Interface, the Model to be mocked
-        /// and the sample model passed into the arguments. Example usage is as follows:
-        ///     var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-        ///     var mockReportRepository = GetMockedRepositoryWithSamples<IReportRepository, Report>(listOfReports);
-        ///     mockFacade.ReportRepository = mockReportRepository.Object;
-        /// </summary>
-        /// <typeparam name="TRepository">The type of repository to mock.</typeparam>
-        /// <typeparam name="TModel">The model to use in the mock repository.</typeparam>
-        /// <param name="samples">List of sample models that the repository will return.</param>
-        /// <returns>Mocked repository containing passed samples.</returns>
-        private static Mock<TRepository> GetMockedRepositoryWithSamples<TRepository, TModel>(List<TModel> samples)
-            where TRepository : class, IBasicRepository<TModel, int>
-            where TModel : DataStoreEntityBase<int>
-        {
-            var repository = new Mock<TRepository>();
-
-            repository.Setup(repo => repo.Get(false)).Returns(samples);
-            repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false))
-                .Returns<Expression<Func<TModel, bool>>, bool>((expression, includeArchived) =>
-                    samples.Where(expression.Compile()));
-
-            foreach (var sample in samples)
-            {
-                repository.Setup(repo => repo.Get(sample.Id)).Returns(sample);
-            }
-
-            return repository;
-        }
 
         /// <summary>
         /// There should be a method that returns a JSON representation of all the 
@@ -78,8 +50,8 @@ namespace Nato.Cms.App.Web.Tests
             // This must be the same as the id within the mockReportRepository.
             var reportViewModel = new ReportViewModel { Id = 1 };
             // Mock items within the Facade.
-            var mockReportRepository = GetMockedRepositoryWithSamples<IReportRepository, Report>(listOfReports);
-            var mockReportSectionHeader = GetMockedRepositoryWithSamples<IReportSectionHeaderRepository, ReportSectionHeader>(listOfReportSectionHeaders);
+            var mockReportRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<IReportRepository, Report>(listOfReports);
+            var mockReportSectionHeader = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<IReportSectionHeaderRepository, ReportSectionHeader>(listOfReportSectionHeaders);
             mockFacade.ReportRepository = mockReportRepository.Object;
             mockFacade.ReportSectionHeaderRepository = mockReportSectionHeader.Object;
             var controller = new ReportController(mockFacade);
@@ -251,8 +223,8 @@ namespace Nato.Cms.App.Web.Tests
             // This must be the same as the id within the mockReportRepository.
             var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel { Id = 2 };
             // Mock items within the Facade.
-            var mockReportSectionHeader = GetMockedRepositoryWithSamples<IReportSectionHeaderRepository, ReportSectionHeader>(listOfReportSectionHeaders);
-            var mockReportAgendaItems = GetMockedRepositoryWithSamples<IReportAgendaItemRepository, ReportAgendaItem>(listOfReportAgendaItems);
+            var mockReportSectionHeader = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<IReportSectionHeaderRepository, ReportSectionHeader>(listOfReportSectionHeaders);
+            var mockReportAgendaItems = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<IReportAgendaItemRepository, ReportAgendaItem>(listOfReportAgendaItems);
 
             mockFacade.ReportSectionHeaderRepository = mockReportSectionHeader.Object;
             mockFacade.ReportAgendaItemRepository = mockReportAgendaItems.Object;

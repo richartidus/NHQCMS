@@ -17,9 +17,9 @@ namespace Nato.Cms.App.Web.Controllers
     /// <typeparam name="TViewModel">View model type the controller uses</typeparam>
     /// <typeparam name="TEntity">Entity type the controller uses</typeparam>
     /// <typeparam name="TId">Type of the unique identifier for both the entity and view model</typeparam>
-    public abstract class StandardMvcControllerBase<TPrimaryRepository,TViewModel,TEntity,TId> : Controller
-        where TPrimaryRepository : IBasicRepository<TEntity,TId>
-        where TEntity: DataStoreEntityBase<TId>
+    public abstract class StandardMvcControllerBase<TPrimaryRepository,TViewModel,TEntity> : Controller
+        where TPrimaryRepository : IBasicRepository<TEntity>
+        where TEntity: DataStoreEntityBase
     {
         /// <summary>
         /// Primary repository the controller uses 
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the entity to update</param>
         /// <returns></returns>
         [HttpGet]
-        public virtual ActionResult Update(TId id)
+        public virtual ActionResult Update(int id)
         {
             ActionResult view;
             try
@@ -137,7 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected abstract RedirectToRouteResult PrepareDeleteActionSuccessRedirect(TViewModel model);
 
         [HttpGet]
-        public virtual ActionResult Delete(TId id)
+        public virtual ActionResult Delete(int id)
         {
             var view = default(ActionResult);
             var model = default(TViewModel);

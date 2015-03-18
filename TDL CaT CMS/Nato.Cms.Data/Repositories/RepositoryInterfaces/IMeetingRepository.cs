@@ -10,7 +10,7 @@ namespace Nato.Cms.Data.Repositories.RepositoryInterfaces
     /// <summary>
     /// Additional functionality that a meeting repository requires
     /// </summary>
-    public interface IMeetingRepository:IBasicRepository<Meeting,int>
+    public interface IMeetingRepository:IBasicRepository<Meeting>
     {
         /// <summary>
         /// Returns the meetings for a given group

@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for configuration items
     /// </summary>
-    public class ConfigurationItemController : StandardMvcControllerBase<IConfigurationItemRepository,ConfigurationItemViewModel,ConfigurationItem,int>
+    public class ConfigurationItemController : StandardMvcControllerBase<IConfigurationItemRepository,ConfigurationItemViewModel,ConfigurationItem>
     {
 
         private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
