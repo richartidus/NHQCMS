@@ -5,7 +5,9 @@ using System.Net;
 using System.Web;
 using System.Web.ModelBinding;
 using System.Web.Mvc;
+using System.Web.UI.WebControls;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -17,14 +19,13 @@ namespace Nato.Cms.App.Web.Controllers
     /// <typeparam name="TViewModel">View model type the controller uses</typeparam>
     /// <typeparam name="TEntity">Entity type the controller uses</typeparam>
     /// <typeparam name="TId">Type of the unique identifier for both the entity and view model</typeparam>
-    public abstract class StandardMvcControllerBase<TPrimaryRepository,TViewModel,TEntity> : Controller
-        where TPrimaryRepository : IRepository<TEntity>
+    public abstract class StandardMvcControllerBase<TViewModel,TEntity> : Controller
         where TEntity: DataStoreEntityBase
     {
         /// <summary>
         /// Primary repository the controller uses 
         /// </summary>
-        protected TPrimaryRepository PrimaryRepository { get; set; }
+        public readonly UnitOfWork UnitOfWork;
 
         /// <summary>
         /// Has this been disposed
@@ -48,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);   
-                    PrimaryRepository.Save(entity);
+                    GetRepository().Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
@@ -65,6 +66,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns a repository for entity for specified Type
+        /// </summary>
+        /// <returns></returns>
+        protected GenericRepository<TEntity> GetRepository()
+        {
+            var repository = UnitOfWork.GetRepository<TEntity>();
+            return repository;
+        }
+
+            /// <summary>
         /// Returns a view for updating an entity
         /// </summary>
         /// <param name="id">Id of the entity to update</param>
@@ -75,7 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view;
             try
             {
-                var entity = PrimaryRepository.Get(id);
+                var entity = GetRepository().Get(id);
                 var model = ConvertToViewModel(entity);
                 view = PrepareUpdateView(model);
             }
@@ -117,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    PrimaryRepository.Save(entity);
+                    GetRepository().Save(entity);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch(Exception ex)
@@ -144,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var entity = PrimaryRepository.Get(id);
+                var entity = GetRepository().Get(id);
                 model = ConvertToViewModel(entity);
 
                 view = PrepareDeleteView(model);
@@ -173,7 +184,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    PrimaryRepository.Archive(entity.Id);
+                    GetRepository().Archive(entity.Id);
 
                     view = PrepareDeleteActionSuccessRedirect(model);
                 }
@@ -220,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (disposing)
             {
-                PrimaryRepository.Dispose();
+                UnitOfWork.Dispose();
             }
             m_disposed = true;
             base.Dispose(disposing);
@@ -230,9 +241,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Standard constructor
         /// </summary>
         /// <param name="primaryRepository">Primary controller repository</param>
-        protected StandardMvcControllerBase(TPrimaryRepository primaryRepository)
+        protected StandardMvcControllerBase(UnitOfWork unitOfWork)
         {
-            PrimaryRepository = primaryRepository;
+            UnitOfWork = unitOfWork;
         }
 
         /// <summary>

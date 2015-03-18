@@ -8,6 +8,7 @@ using System;
 using System.Net;
 using System.Web.Mvc;
 using System.Linq;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,20 +16,16 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Community actions
     /// </summary>
     [RequireSuperUser]
-    public class CommunityController : StandardMvcControllerBase<ICommunityRepository, CommunityViewModel, Community>
+    public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
     {
-        /// <summary>
-        /// Repository for the controller
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
-
+   
         /// <summary>
         /// Create the controller with the passed repository
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public CommunityController(RepositoryFacade repositoryFacade) : base(repositoryFacade.CommunityRepository)
+        public CommunityController(UnitOfWork unitOfWork) : base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>
@@ -37,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with all communities listed</returns>
         public ActionResult Index()
         {
-            var communities = _repositoryFacade.CommunityRepository.Get()
+            var communities = UnitOfWork.GetRepository<Community>().Get()
                 .Select(community => new CommunityViewModel
                 {
                     Id = community.Id,

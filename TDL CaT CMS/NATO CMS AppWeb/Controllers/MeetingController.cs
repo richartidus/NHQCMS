@@ -10,27 +10,25 @@ using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using System.Collections.Generic;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Controller for meeting views
     /// </summary>
-    public class MeetingController : StandardMvcControllerBase<IMeetingRepository,MeetingViewModel,Meeting>
+    public class MeetingController : StandardMvcControllerBase<MeetingViewModel,Meeting>
     {
 
-        /// <summary>
-        /// Group Repository
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
+        
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public MeetingController(RepositoryFacade repositoryFacade):base(repositoryFacade.MeetingRepository)
+        public MeetingController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+          
         }
 
         /// <summary>
@@ -46,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = _repositoryFacade.GroupRepository.Get(id);
+                var group = GetRepository().Get(id);
 
                 var currentMeeting = _repositoryFacade.MeetingRepository.GetCurrentMeetingForGroup(group);
 
