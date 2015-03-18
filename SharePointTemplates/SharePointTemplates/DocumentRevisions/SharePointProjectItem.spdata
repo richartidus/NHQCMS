@@ -3,5 +3,12 @@
   <Files>
     <ProjectItemFile Source="Elements.xml" Target="DocumentRevisions\" Type="ElementManifest" />
     <ProjectItemFile Source="Schema.xml" Target="DocumentRevisions\" Type="ElementFile" />
+    <ProjectItemFile Source="EditDlg.htm" Target="DocumentRevisions\" Type="ElementFile" />
+    <ProjectItemFile Source="FileDlg.htm" Target="DocumentRevisions\" Type="ElementFile" />
+    <ProjectItemFile Source="Repair.aspx" Target="DocumentRevisions\" Type="ElementFile" />
+    <ProjectItemFile Source="Upload.aspx" Target="DocumentRevisions\" Type="ElementFile" />
   </Files>
+  <ExtensionData>
+    <ExtensionDataItem Key="Microsoft.VisualStudio.SharePoint.ListSettings.ListFieldsContentTypeID" Value="0x010100a5f2030e474349548b26919b846b68e7" />
+  </ExtensionData>
 </ProjectItem>

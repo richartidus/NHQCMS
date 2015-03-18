@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}"
+       Name="Revision"
+       DisplayName="Revision"
+       Type="Number"
+       Required="TRUE"
+       Group="NATO CMS Columns">
+  </Field>
+</Elements>
