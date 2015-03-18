@@ -534,9 +534,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-            return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
-            var documentsWithMatchingType = repository.DocumentRepository
-            return repository.DocumentRepository
+            //return repository.FileBaseRepository.Get<FileRevision>(file => file.Meeting.GroupId == groupId);
+            //var documentsWithMatchingType = repository.DocumentRepository
+            //return repository.DocumentRepository
         /// Save a Reference to an Agenda Item.
         ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
         /// </summary>
@@ -725,7 +725,7 @@ namespace Nato.Cms.App.Web.Controllers
                 reportAgendaReferences.Add(new ReportReference
                 {
                     DocumentId = reference.DocumentId,
-                    DocumentTypeId = reference.DocumentTypeId,
+                    DocumentTypeId = reference.Document.File.Type.Id,
                     Order = reference.Order,
                 });
             }

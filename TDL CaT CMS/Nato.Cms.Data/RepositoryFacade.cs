@@ -8,7 +8,7 @@ namespace Nato.Cms.Data
         public IConfigurationItemRepository ConfigItemRepository;
         public IMeetingRepository MeetingRepository;
         public IDocumentNumberComponentOrderingRepository DocumentNumberComponentOrderingRepository;
-        public IDocumentTypeRepository DocumentTypeRepository;
+        //public IDocumentTypeRepository DocumentTypeRepository;
         public IDocumentRepository DocumentRepository;
         public IClassificationRepository ClassificationRepository;
         public IReleasabilityRepository ReleasabilityRepository;
@@ -47,7 +47,7 @@ namespace Nato.Cms.Data
             IClassificationRepository classificationRepository,
             IDocumentNumberComponentOrderingRepository documentNumberComponentOrderingRepository,
             IConfigurationItemRepository configurationItemRepository,
-            IDocumentTypeRepository documentTypeRepository,
+            //IDocumentTypeRepository documentTypeRepository,
             IReleasabilityRepository releasabilityRepository,
             IUserRepository userRepository,
             IMovementHistoryRepository movementHistoryRepository,
@@ -68,7 +68,7 @@ namespace Nato.Cms.Data
             IAgendaItemRepository agendaItemRepository,
             IAgendaActionRepository agendaActionRepository,
             IAgendaReferenceRepository agendaReferenceRepository,
-            IRevisionRepository revisionRepository)
+            IRevisionRepository revisionRepository,
             IReportSectionHeaderRepository reportSectionHeaderRepository,
             IReportAgendaItemRepository reportAgendaItemRepository,
             IReportReferencesRepository reportReferencesRepository,
@@ -82,7 +82,7 @@ namespace Nato.Cms.Data
             ClassificationRepository = classificationRepository;
             DocumentNumberComponentOrderingRepository = documentNumberComponentOrderingRepository;
             ConfigItemRepository = configurationItemRepository;
-            DocumentTypeRepository = documentTypeRepository;
+            //DocumentTypeRepository = documentTypeRepository;
             ReleasabilityRepository = releasabilityRepository;
             UserRepository = userRepository;
             MovementHistoryRepository = movementHistoryRepository;

@@ -342,7 +342,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Order = reference.Order,
                         Group = reference.Document.Meeting.Group.Name,
                         Type = reference.DocumentType.Name,
-                        RevisionName = reference.Document.Name,
+                        RevisionName = reference.Document.File.Name,
                         Id = reference.Id,
                         IsDeleted = reference.IsDeleted
                     });

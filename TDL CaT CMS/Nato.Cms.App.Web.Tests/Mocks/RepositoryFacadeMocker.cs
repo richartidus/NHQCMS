@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             var mockClassification = new Mock<IClassificationRepository>();
             var mockDocumentNumberComponentOrdering = new Mock<IDocumentNumberComponentOrderingRepository>();
             var mockConfigurationItem = new Mock<IConfigurationItemRepository>();
-            var mockDocumentType = new Mock<IDocumentTypeRepository>();
+            //var mockDocumentType = new Mock<IDocumentTypeRepository>();
             var mockReleasability = new Mock<IReleasabilityRepository>();
             var mockUser = new Mock<IUserRepository>();
             var mockMovementHistory = new Mock<IMovementHistoryRepository>();
@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 mockClassification.Object,
                 mockDocumentNumberComponentOrdering.Object,
                 mockConfigurationItem.Object,
-                mockDocumentType.Object,
+                //mockDocumentType.Object,
                 mockReleasability.Object,
                 mockUser.Object,
                 mockMovementHistory.Object,
