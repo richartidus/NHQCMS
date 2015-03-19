@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var domainModel = ConvertToDomainModel(viewModel);
-                    GetRepository<DocumentOwner>().Save(domainModel);
+                    GetRepository<SupportStaff>().Save(domainModel);
 
                     result = RedirectToAction("Index");
                 }
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(viewModel);
-                   GetRepository<DocumentOwner>().Save(entity);
+                   GetRepository<SupportStaff>().Save(entity);
                     result = RedirectToAction("Index");
                 }
                 catch (DbUpdateException ex)

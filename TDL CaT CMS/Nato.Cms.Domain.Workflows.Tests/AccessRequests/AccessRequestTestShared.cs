@@ -141,7 +141,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Valid Nation.</returns>
         public static Nation GetSampleNation()
         {
-            var nation = new Nation("United Kingdom", 1);
+            var nation = new Nation("United Kingdom", 3);
             return nation;
         }
 

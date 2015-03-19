@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
@@ -59,21 +60,21 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareSampleNationRepository()
         {
-            var mockNationRepo = new Mock<GenericRepository<DocumentOwner>>();
-            mockNationRepo.Setup(r => r.Get(false))
-                .Returns
-                (
-                    new List<Nation>()
+            var nations = new List<Nation>()
                     {
                         new Nation("United States",0){Abbreviation = "USA",ShortAbbreviation = "US"},
                         new Nation("United Kingdom",1){Abbreviation = "GBR",ShortAbbreviation = "GB"},
                         new Nation("France",2){Abbreviation = "FRA",ShortAbbreviation = "FR"}
-                    }
+                    };
+
+            var mockNationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>(nations);
+            mockNationRepo.Setup(r => r.Get(false))
+                .Returns
+                (
+                    nations
                 );
 
-            mockNationRepo.Setup(r => r.Get(m_SampleCustodian.Id))
-                .Returns(m_SampleCustodian);
-
+            ;
             unitOfWorkMock.RegisterMockRepository(mockNationRepo.Object);
         }
 

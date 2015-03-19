@@ -150,7 +150,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
             participatingEntityRepo
                 .Setup(repo => repo.Save(It.IsAny<SupportStaff>()))
-                .Callback<DocumentOwner>(passedParam => passedId = passedParam.Id);
+                .Callback<SupportStaff>(passedParam => passedId = passedParam.Id);
 
             var supportStaff = new SupportStaffViewModel
             {
