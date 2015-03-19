@@ -32,8 +32,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var platformRepository = new Mock<GenericRepository<Platform>>();
             platformRepository.Setup(repo => repo.Get(28)).Returns(CreateTestPlatform());
-            platformRepository.Setup(repo => repo.Get(40000)).Throws<EntityNotFoundException>
-                ();
+            platformRepository.Setup(repo => repo.Get(40000)).Throws<EntityNotFoundException>();
             mockUnitOfWork.RegisterMockRepository(platformRepository.Object);
             controller = new PlatformController(mockUnitOfWork.Object);
         }
@@ -68,8 +67,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         [TestMethod]
         public void PlatformNotExist()
         {
-            
-            
             var result = controller.ViewDetails(40000) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)result.StatusCode);
         }

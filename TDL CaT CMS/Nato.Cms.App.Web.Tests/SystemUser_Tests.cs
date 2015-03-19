@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Tests
             mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
 
             var mockUser = SystemUser.GetCurrentUser(mockMembershipService.Object, mockProfileService.Object,
-                mockRepositories.Object.GetRepository<User>(), mockRepositories.Object.GetRepository<Account>());
+                new Mock<GenericRepository<User>>().Object, new Mock<GenericRepository<Account>>().Object);
 
             Assert.IsNotNull(mockUser);
         }

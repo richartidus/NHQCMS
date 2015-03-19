@@ -7,7 +7,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Migrations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-
+using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
@@ -24,6 +24,48 @@ namespace Nato.Cms.App.Web.Tests.Mocks
         public static Mock<UnitOfWork> MockUnitOfWork()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
+
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Platform>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Service>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLinkCategory>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLinkImplementationPriority>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLink>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentOwner>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<PlatformRole>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Group>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Meeting>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Document>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentNumberComponentOrdering>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ConfigurationItem>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Cms.Models.Domain.DocumentType>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<User>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<MovementHistory>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Movement>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoRankTitle>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentOwner>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Community>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ConfigurationItemEdition>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<FileType>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Account>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Notification>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingPeriod>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentVotingLink>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AccountRejection>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingHistory>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<FileBase>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<SectionHeader>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaItem>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaAction>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaReferences>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ReportSectionHeader>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ReportAgendaItem>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ReportReference>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ReportAction>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Report>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Cms.Models.Domain.Agenda>>().Object);
+
             return mockUnitOfWork;
         }
 
@@ -178,12 +220,13 @@ namespace Nato.Cms.App.Web.Tests.Mocks
                 },
             };
 
-            var mockMeeting = new Mock<GenericRepository<Meeting>>();
+
+            var mockMeeting=RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Meeting>,Meeting>(meetings);
 
             mockMeeting.Setup(m => m.Get(false)).Returns(meetings);
             mockMeeting.Setup(m => m.Get(1)).Returns(meetings[1]);
             mockMeeting.Setup(m => m.Get(2)).Returns(meetings[2]);
-            mockMeeting.Setup(r => r.Get(group)).Returns(meetings);
+            //mockMeeting.Setup(r => r.Get(group)).Returns(meetings);
 
             return mockMeeting;
         }

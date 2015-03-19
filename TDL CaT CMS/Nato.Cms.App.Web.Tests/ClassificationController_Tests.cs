@@ -22,9 +22,10 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexActionReturnsIndexView_Test()
         {
-            var mockContext = UnitOfWorkMocker.MockUnitOfWork().Object;
+            var mockContext = UnitOfWorkMocker.MockUnitOfWork();
+            mockContext.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object );
 
-            var controller = new ClassificationController(mockContext);
+            var controller = new ClassificationController(mockContext.Object);
             var view = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", view.ViewName);
@@ -37,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionReturnsNewView_Test()
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
-
+            mockContext.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
             var controller = new ClassificationController(mockContext.Object);
             var view = controller.New() as ViewResult;
 

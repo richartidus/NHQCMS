@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Tests
         public void IndexActionReturnsIndexView_Test()
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
-
+            mockContext.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
             var controller = new ReleasabilityController(mockContext.Object);
             var view = controller.Index() as ViewResult;
 
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionReturnsNewView_Test()
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
-
+            mockContext.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
             var controller = new ReleasabilityController(mockContext.Object);
             var view = controller.New() as ViewResult;
 
