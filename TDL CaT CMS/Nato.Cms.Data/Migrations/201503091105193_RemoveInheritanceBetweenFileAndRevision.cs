@@ -10,6 +10,7 @@ namespace Nato.Cms.Data.Migrations
             DropForeignKey("dbo.DocumentVotingLink", "FK_dbo.DocumentVotingLink_dbo.FileRevision_RevisionId");
             DropForeignKey("dbo.References", "FK_dbo.References_dbo.FileRevision_DocumentId");
             DropForeignKey("dbo.Revision", "FK_dbo.FileRevision_dbo.FileBase_Id");
+            DropForeignKey("dbo.ReportReference", "FK_dbo.ReportReference_dbo.FileRevision_DocumentId");
             DropIndex("dbo.Revision", new[] { "Id" });
             RenameColumn(table: "dbo.File", name: "CurrentFileTypeId", newName: "TypeId");
             RenameIndex(table: "dbo.File", name: "IX_CurrentFileTypeId", newName: "IX_TypeId");
@@ -26,6 +27,7 @@ namespace Nato.Cms.Data.Migrations
             Sql(@"UPDATE dbo.Revision  
                     SET FileId = Id");
             AddForeignKey("dbo.Revision", "FileId", "dbo.File", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.ReportReference", "DocumentId", "dbo.File", "Id", cascadeDelete: false);
             DropColumn("dbo.File", "AcceptedDate");
             DropColumn("dbo.File", "Status");
         }
@@ -37,6 +39,7 @@ namespace Nato.Cms.Data.Migrations
             DropForeignKey("dbo.Revision", "FileId", "dbo.File");
             DropForeignKey("dbo.References", "DocumentId", "dbo.Revision");
             DropForeignKey("dbo.DocumentVotingLink", "RevisionId", "dbo.Revision");
+            DropForeignKey("dbo.ReportReference", "DocumentId", "dbo.Revision");
             DropIndex("dbo.Revision", new[] { "FileId" });
             DropPrimaryKey("dbo.Revision");
             AlterColumn("dbo.Revision", "Id", c => c.Int(nullable: false));
@@ -51,6 +54,7 @@ namespace Nato.Cms.Data.Migrations
             AddForeignKey("dbo.Revision", "Id", "dbo.File", "Id", name: "FK_dbo.FileRevision_dbo.FileBase_Id");
             AddForeignKey("dbo.References", "DocumentId", "dbo.Revision", "Id", name: "FK_dbo.References_dbo.FileRevision_DocumentId");
             AddForeignKey("dbo.DocumentVotingLink", "RevisionId", "dbo.Revision", "Id",name:"FK_dbo.DocumentVotingLink_dbo.FileRevision_RevisionId");
+            AddForeignKey("dbo.ReportReference", "DocumentId", "dbo.Revision", "Id", name: "FK_dbo.ReportReference_dbo.FileRevision_DocumentId");
         }
     }
 }

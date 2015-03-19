@@ -29,7 +29,7 @@ namespace Nato.Cms.Data.Migrations
             DropIndex("dbo.File", new[] { "Author_Id" });
             AlterColumn("dbo.File", "Author_Id", c => c.Int(nullable: false));
             CreateIndex("dbo.File", "Author_Id");
-            AddForeignKey("dbo.File", "Author_Id", "dbo.User", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.File", "Author_Id", "dbo.User", "Id", cascadeDelete: false);
         }
     }
 }

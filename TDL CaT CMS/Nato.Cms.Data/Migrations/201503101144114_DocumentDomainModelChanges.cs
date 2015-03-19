@@ -14,6 +14,8 @@ namespace Nato.Cms.Data.Migrations
             DropForeignKey("dbo.Revision", "DocumentId", "dbo.Document");
             DropForeignKey("dbo.Revision", "FileId", "dbo.File");
             DropForeignKey("dbo.Document", "OriginatorId", "dbo.DocumentOwner");
+            DropForeignKey("dbo.References", "FK_dbo.References_dbo.DocumentType_DocumentTypeId");
+            DropForeignKey("dbo.ReportReference", "FK_dbo.ReportReference_dbo.DocumentType_DocumentTypeId");
             DropIndex("dbo.DocumentType", "unique_Name");
             DropIndex("dbo.DocumentType", "unique_Abbreviation");
             DropIndex("dbo.DocumentType", new[] { "FileTypeId" });
@@ -112,13 +114,14 @@ namespace Nato.Cms.Data.Migrations
             CreateIndex("dbo.DocumentType", "FileTypeId");
             CreateIndex("dbo.DocumentType", "Abbreviation", unique: true, name: "unique_Abbreviation");
             CreateIndex("dbo.DocumentType", "Name", unique: true, name: "unique_Name");
-            AddForeignKey("dbo.Document", "OriginatorId", "dbo.DocumentOwner", "Id", cascadeDelete: true);
-            AddForeignKey("dbo.Revision", "FileId", "dbo.File", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.Document", "OriginatorId", "dbo.DocumentOwner", "Id");
+            AddForeignKey("dbo.Revision", "FileId", "dbo.File", "Id");
             AddForeignKey("dbo.Revision", "DocumentId", "dbo.Document", "Id", cascadeDelete: true);
             AddForeignKey("dbo.References", "DocumentTypeId", "dbo.DocumentType", "Id", cascadeDelete: true);
             AddForeignKey("dbo.Document", "DocumentTypeId", "dbo.DocumentType", "Id",name:"FK_dbo.Document_dbo.DocumentType_DocTypeId", cascadeDelete: true);
             AddForeignKey("dbo.DocumentType", "FileTypeId", "dbo.FileTypes", "Id", cascadeDelete: true);
             AddForeignKey("dbo.DocumentType", "DocNumberOrderId", "dbo.DocumentNumberComponentOrdering", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.ReportReference", "DocumentTypeId", "dbo.DocumentType", "Id");
         }
     }
 }
