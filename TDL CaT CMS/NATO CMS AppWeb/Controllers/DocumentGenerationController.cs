@@ -10,7 +10,9 @@ using System.Runtime.Serialization;
 using System.Security.Permissions;
 using System.Text;
 using System.Web.Mvc;
+using System.Xml;
 using Antlr.Runtime.Tree;
+using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Models;
@@ -256,17 +258,38 @@ namespace Nato.Cms.App.Web.Controllers
             spContext.Load(documentTemplate);
             spContext.ExecuteQuery();
 
-            using (var memoryStream = new MemoryStream())
+            var memoryStream = new MemoryStream();
+            
+            var serverstream = Microsoft.SharePoint.Client.File.OpenBinaryDirect(spContext, documentTemplate.DocumentTemplateUrl.Substring(1)).Stream;
+            serverstream.CopyTo(memoryStream);
+            using (var document = WordprocessingDocument.Open(memoryStream, true))
             {
-                var serverstream = Microsoft.SharePoint.Client.File.OpenBinaryDirect(spContext, documentTemplate.DocumentTemplateUrl.Substring(1)).Stream;
-                serverstream.CopyTo(memoryStream);
-                using (var document = WordprocessingDocument.Open(memoryStream, false))
+                foreach (var xmlPart in document.MainDocumentPart.CustomXmlParts)
                 {
+                    var xmlDocument = new XmlDocument();
+                    xmlDocument.Load(xmlPart.GetStream());
 
+                    var nsmgr = new XmlNamespaceManager(xmlDocument.NameTable);
+                    nsmgr.AddNamespace("p", "http://schemas.microsoft.com/office/2006/metadata/properties");
+                    nsmgr.AddNamespace("xsi", "http://www.w3.org/2001/XMLSchema-instance");
+                    nsmgr.AddNamespace("pc", "http://schemas.microsoft.com/office/infopath/2007/PartnerControls");
+                    nsmgr.AddNamespace("sp", "89F623BB-A44F-43F7-87CC-39ADE3D33226");
+
+                    var node = xmlDocument.SelectSingleNode("/p:properties/documentManagement/sp:DocumentNumber", nsmgr);
+                    if (node != null)
+                    {
+                        node.InnerText = "GBR";
+                    }
+                    xmlDocument.Save(xmlPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
                 }
+
+                document.ChangeDocumentType(WordprocessingDocumentType.Document);
+                document.MainDocumentPart.Document.Save();
+                document.Close();
             }
 
-            return null;
+            memoryStream.Position = 0;
+            return new FileStreamResult(memoryStream, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
         }
 
         /// <summary>
