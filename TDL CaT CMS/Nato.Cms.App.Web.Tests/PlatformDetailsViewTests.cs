@@ -1,6 +1,6 @@
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Tests.NTDLIP.Mocks;
+
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using System.Web;
 using System.Net;
@@ -12,7 +12,9 @@ using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Models.Domain.NTDLIP;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP
 {
@@ -20,20 +22,20 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
     public class PlatformDetailsViewTests
     {
 
-        private Mock<NtdlipFacade> facade { get; set; }
+        private Mock<UnitOfWork> mockUnitOfWork { get; set; }
         private PlatformController controller { get; set; }
 
 
         [TestInitialize]
         public void TestInitialize()
         {
-            facade = FacadeMocker.MockFacade();
-            var platformRepository = new Mock<IPlatformRepository>();
+            mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            var platformRepository = new Mock<GenericRepository<Platform>>();
             platformRepository.Setup(repo => repo.Get(28)).Returns(CreateTestPlatform());
             platformRepository.Setup(repo => repo.Get(40000)).Throws<EntityNotFoundException>
                 ();
-            facade.Object.PlatformRepository = platformRepository.Object;
-            controller = new PlatformController(facade.Object);
+            mockUnitOfWork.RegisterMockRepository(platformRepository.Object);
+            controller = new PlatformController(mockUnitOfWork.Object);
         }
 
         /// <summary>
@@ -95,7 +97,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             Assert.IsNotNull(result);
             var model = result.Model as PlatformDetailsViewModel;
             Assert.IsNotNull(model);
-            var expectedPlatform = facade.Object.PlatformRepository.Get(28);
+            var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(28);
 
             AssertDataDisplayedIsCorrect(expectedPlatform, model);
 
@@ -109,7 +111,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         {
             var expectedPlatform = CreateTestPlatform();
             expectedPlatform.Role.Name = "";
-            facade.Object.PlatformRepository.Get(28).Role = null;
+            mockUnitOfWork.Object.GetRepository<Platform>().Get(28).Role = null;
 
             var result = controller.ViewDetails(28) as PartialViewResult;
             var model = result.Model as PlatformDetailsViewModel;
@@ -126,7 +128,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         {
             var expectedPlatform = CreateTestPlatform();
             expectedPlatform.RetirementDate = null;
-            facade.Object.PlatformRepository.Get(28).RetirementDate = null;
+            mockUnitOfWork.Object.GetRepository<Platform>().Get(28).RetirementDate = null;
 
             var result = controller.ViewDetails(28) as PartialViewResult;
             var model = result.Model as PlatformDetailsViewModel;

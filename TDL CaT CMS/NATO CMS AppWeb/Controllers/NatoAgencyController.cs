@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Handles requests from views for the NATO Agency object
     /// </summary>
     [RequireSuperUser]
-    public class NatoAgencyController : CmsController
+    public class NatoAgencyController : Controller
     {
         /// <summary>
         /// Agency repository
@@ -33,10 +33,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor
         /// </summary>
         /// <param name="controller"></param>
-        public NatoAgencyController(UnitOfWork unitofWork):base(unitofWork)
+        public NatoAgencyController(GenericRepository<NatoAgency> agencyRepository,GenericRepository<DocumentOwner> documentOwner )
         {
-            m_AgencyRepository = unitofWork.GetRepository<NatoAgency>();
-            m_documentOwnerRepository = unitofWork.GetRepository<DocumentOwner>();
+            m_AgencyRepository = agencyRepository;
+            m_documentOwnerRepository = documentOwner;
         }
 
         /// <summary>

@@ -24,7 +24,12 @@ namespace Nato.Cms.Data
         /// Context to the database
         /// </summary>
         protected readonly CmsDbContext context;
-      
+
+        /// <summary>
+        /// For unit testing
+        /// </summary>
+        protected GenericRepository() { } 
+
         /// <summary>
         /// Context to be used by the repository
         /// </summary>
@@ -41,7 +46,7 @@ namespace Nato.Cms.Data
         /// <param name="id">Id of the entity</param>
         /// <exception cref="EntityNotFoundException">Throw when an entity matching the Id is not found</exception>
         /// <returns>Retrieved entity</returns>
-        public TEntity Get(int id)
+        public virtual TEntity Get(int id)
         {
             var query = entities.AsQueryable();
             var entity = query.FirstOrDefault(e => e.Id == id);
@@ -86,7 +91,7 @@ namespace Nato.Cms.Data
         /// <param name="filter">Linq expression to filter results by</param>
         /// <param name="includeArchived">Whether to include archived or not</param>
         /// <returns>Entities matching criteria</returns>
-        public IEnumerable<TEntity> Get(
+        public virtual IEnumerable<TEntity> Get(
             System.Linq.Expressions.Expression<Func<TEntity, bool>> filter,
             bool includeArchived = false)
         {
@@ -144,7 +149,7 @@ namespace Nato.Cms.Data
         /// </summary>
         /// <param name="id">ID of the entity to delete</param>
         /// <exception cref="EntityNotFoundException">Throw when an entity matching the ID is not found</exception>
-        public void Delete(int id)
+        public virtual void Delete(int id)
         {
             var entity = Get(id);
             entities.Remove(entity);
@@ -155,7 +160,7 @@ namespace Nato.Cms.Data
         /// Marks the object matching the id as archived
         /// </summary>
         /// <param name="id"></param>
-        public void Archive(int id)
+        public virtual void Archive(int id)
         {
             var entity = Get(id);
             entity.Archived = true;
@@ -171,7 +176,7 @@ namespace Nato.Cms.Data
         /// Begins a new transaction on the database and returns the transactions context.
         /// </summary>
         /// <returns>Context for working with the transaction.</returns>
-        public ITransaction BeginTransaction()
+        public virtual ITransaction BeginTransaction()
         {
             return new EntityFrameworkTransaction(context.Database.BeginTransaction());
         }
@@ -184,7 +189,7 @@ namespace Nato.Cms.Data
         /// <summary>
         /// Disposes of repository
         /// </summary>
-        public void Dispose()
+        public virtual void Dispose()
         {
             Dispose(true);
             GC.SuppressFinalize(this);

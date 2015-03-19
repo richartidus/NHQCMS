@@ -95,9 +95,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a mocked accounts repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked account repository with test data.</returns>
-        public static Mock<IAccountRepository> GetPreparedMockAccountRepository()
+        public static Mock<GenericRepository<Account>> GetPreparedMockAccountRepository()
         {
-            var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<IAccountRepository, Account>(GetSampleAccounts());
+            var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(GetSampleAccounts());
             return mockAccountRepo;
         }
 
@@ -191,9 +191,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a mocked rank/title repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked NatoRankTitle repository with test data.</returns>
-        public static Mock<INatoRankTitleRepository> GetPreparedMockNatoRankTitleRepository()
+        public static Mock<GenericRepository<NatoRankTitle>> GetPreparedMockNatoRankTitleRepository()
         {
-            var mockRankTitleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<INatoRankTitleRepository, NatoRankTitle>(GetSampleRankTitles());
+            var mockRankTitleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(GetSampleRankTitles());
             return mockRankTitleRepo;
         }
 
@@ -212,18 +212,18 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
         /// </summary>
         /// <returns>Mocked Participating Entity repository with test data.</returns>
-        public static Mock<IDocumentOwnerRepository> GetPreparedMockParticipatingEntityRepo()
+        public static Mock<GenericRepository<DocumentOwner>> GetPreparedMockParticipatingEntityRepo()
         {
-            var mockParticipatingEntityRepo = new Mock<IDocumentOwnerRepository>();
+            var mockParticipatingEntityRepo = new Mock<GenericRepository<DocumentOwner>>();
 
             var testSupportStaff = GetSampleSupportStaff();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get<SupportStaff>(testSupportStaff.Id)).Returns(testSupportStaff);
+            mockParticipatingEntityRepo.Setup(repo => repo.Get(testSupportStaff.Id)).Returns(testSupportStaff);
 
             var testNatoOrganisation = GetSampleNatoOrganisation();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get<NatoBody>(testNatoOrganisation.Id)).Returns(testNatoOrganisation);
+            mockParticipatingEntityRepo.Setup(repo => repo.Get(testNatoOrganisation.Id)).Returns(testNatoOrganisation);
 
             var testNation = GetSampleNation();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get<Nation>(testNation.Id)).Returns(testNation);
+            mockParticipatingEntityRepo.Setup(repo => repo.Get(testNation.Id)).Returns(testNation);
 
             return mockParticipatingEntityRepo;
         }

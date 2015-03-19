@@ -621,8 +621,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockParticipatingEntityRepo = AccessRequestTestShared.GetPreparedMockParticipatingEntityRepo();
             var mockAccountRepo = AccessRequestTestShared.GetPreparedMockAccountRepository();
             var mockGroupRepo = AccessRequestTestShared.GetPreparedMockGroupRepository();
-            var mockUserRepo = new Mock<IUserRepository>();
-            var mockNotificationRepo = new Mock<INotificationRepository>();
+            var mockUserRepo = new Mock<GenericRepository<User>>();
+            var mockNotificationRepo = new Mock<GenericRepository<Notification>>();
 
             var workflow = new AccessRequestUserHodWorkflow(mockRankTitleRepo.Object,
                 mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,

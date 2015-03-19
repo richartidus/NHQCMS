@@ -11,6 +11,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -23,7 +24,7 @@ namespace Nato.Cms.App.Web.Filters
         {
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
 
-            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<IUserRepository>(), kernel.Get<IAccountRepository>());
+            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<User>>(), kernel.Get<GenericRepository<Account>>());
             
             if (!currentUser.SuperUser)
             {

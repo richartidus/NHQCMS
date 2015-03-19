@@ -9,7 +9,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
-
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 
@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private int m_SampleNationRepositoryCallCount { get; set; }
 
-        private RepositoryFacade MockRepositoryFacade { get; set; }
+        private Mock<UnitOfWork> mockRepositoryFacade { get; set; }
 
 
         /// <summary>
@@ -36,8 +36,8 @@ namespace Nato.Cms.App.Web.Tests
         [TestInitialize]
         public void InitialiseTests()
         {
-            MockRepositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
-            MockRepositoryFacade.CommunityRepository = RepositoryFacadeMocker.MockCommunitySetup().Object;
+            mockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
+            mockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockCommunitySetup().Object);
             PrepareSampleNationRepository();
         }
 
@@ -47,10 +47,10 @@ namespace Nato.Cms.App.Web.Tests
         private void PrepareSampleNationRepository()
         {
             m_SampleNationRepositoryCallCount = 0;
-            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
-            mockNationRepo.Setup(repo => repo.Save(It.IsAny<DocumentOwner>())).Callback<DocumentOwner>
+            var mockNationRepo = new Mock<GenericRepository<Nation>>();
+            mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>
                 (n => m_SampleNationRepositoryCallCount++);
-            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
+            mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
         }
 
         /// <summary>
@@ -58,17 +58,17 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareSampleCommunityRepository()
         {
-            var mockCommunityRepo = new Mock<ICommunityRepository>();
-            mockCommunityRepo.Setup(m => m.Get(false)).Returns
-                (
-                    new List<Community>()
-                    {
-                        new Community("NATO"),
-                        new Community("EAPC"),
-                        new Community("PfP")
-                    }
-                );
-            MockRepositoryFacade.CommunityRepository = mockCommunityRepo.Object;
+            //var mockCommunityRepo = new Mock<ICommunityRepository>();
+            //mockCommunityRepo.Setup(m => m.Get(false)).Returns
+            //    (
+            //        new List<Community>()
+            //        {
+            //            new Community("NATO"),
+            //            new Community("EAPC"),
+            //            new Community("PfP")
+            //        }
+            //    );
+            //mockRepositoryFacade.CommunityRepository = mockCommunityRepo.Object;
         }
 
         /// <summary>
@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionReturnsNewView_Test()
         {
             //TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
-            var controller = new NationController(MockRepositoryFacade);
+            var controller = new NationController(mockRepositoryFacade.Object);
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
-            var controller = new NationController(MockRepositoryFacade);
+            var controller = new NationController(mockRepositoryFacade.Object);
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var viewModel = new NationViewModel() { Abbreviation = "GBR", ShortAbbreviation = "UK", CommunityId = 2, Name = "United Kingdom" };
-            var controller = new NationController(MockRepositoryFacade);
+            var controller = new NationController(mockRepositoryFacade.Object);
 
             var returnedAction = controller.New(viewModel);
 
@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionFailValidation_Test()
         {
             var viewModel = new NationViewModel();
-            var controller = new NationController(MockRepositoryFacade);
+            var controller = new NationController(mockRepositoryFacade.Object);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
@@ -144,11 +144,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexAction_Test()
         {
-            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
+            var mockNationRepo = new Mock<GenericRepository<Nation>>();
 
             var nato = new Community("NATO");
 
-            mockNationRepo.Setup(m => m.Get<Nation>(false)).Returns
+            mockNationRepo.Setup(m => m.Get(false)).Returns
                 (
                     new List<Nation>()
                     {
@@ -162,8 +162,8 @@ namespace Nato.Cms.App.Web.Tests
 
                     }
                 );
-            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
-            var controller = new NationController(MockRepositoryFacade);
+            mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
+            var controller = new NationController(mockRepositoryFacade.Object);
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -179,10 +179,10 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdatingNationNotExistRequest()
         {
 
-            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
-            mockNationRepo.Setup(repo => repo.Get<Nation>(It.IsAny<int>())).Throws<EntityNotFoundException>();
-            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
-            var controller = new NationController(MockRepositoryFacade);
+            var mockNationRepo = new Mock<GenericRepository<Nation>>();
+            mockNationRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
+            mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
+            var controller = new NationController(mockRepositoryFacade.Object);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);
@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var viewModel = new NationViewModel() { Id = 1, Name = "United Kingdom", Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            var controller = new NationController(MockRepositoryFacade);
+            var controller = new NationController(mockRepositoryFacade.Object);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
@@ -213,7 +213,7 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateNationModelFailsValidation_Test()
         {
             var viewModel = new NationViewModel();
-            var controller = new NationController(MockRepositoryFacade);
+            var controller = new NationController(mockRepositoryFacade.Object);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -230,13 +230,13 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateNationExceptionThrown_Test()
         {
-            var mockNationRepo = new Mock<IDocumentOwnerRepository>();
+            var mockNationRepo = new Mock<GenericRepository<Nation>>();
 
             mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
                 .Throws<Exception>();
-            MockRepositoryFacade.DocumentOwnerRepository = mockNationRepo.Object;
+            mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
             var viewModel = new NationViewModel() { Name = "Test", Abbreviation = "TES", ShortAbbreviation = "TE" };
-            var controller = new NationController(MockRepositoryFacade);
+            var controller = new NationController(mockRepositoryFacade.Object);
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 

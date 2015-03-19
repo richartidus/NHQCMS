@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller used for managing partcipating entities
     /// </summary>
     [RequireSuperUser]
-    public class NatoBodyController : CmsController
+    public class NatoBodyController : Controller
     {
         /// <summary>
         /// Repository for modifying participating entities
@@ -32,9 +32,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor
         /// </summary>
         /// <param name="documentOwnerRepository">Repositroy this controller will use to store entity</param>
-        public NatoBodyController(UnitOfWork unitOfWork):base(unitOfWork)
+        public NatoBodyController(GenericRepository<NatoBody> repository )
         {
-            m_documentOwnerRepository = unitOfWork.GetRepository<NatoBody>();
+            m_documentOwnerRepository = repository;
         }
 
 

@@ -3,11 +3,12 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Ninject;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
-
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
@@ -115,10 +116,10 @@ namespace Nato.Cms.App.Web.Tests
             var mockMailHandler = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
 
-            var userRepository = new Mock<IUserRepository>();
+            var userRepository = new Mock<GenericRepository<User>>();
             userRepository.Setup(a => a.Get(It.IsAny<int>())).Returns(new Mock<User> { DefaultValue = DefaultValue.Mock }.Object);
-            var mock = RepositoryFacadeMocker.MockFacade();
-            mock.Object.UserRepository = userRepository.Object;
+            var mock = UnitOfWorkMocker.MockUnitOfWork();
+            mock.RegisterMockRepository(userRepository.Object);
 
             var mockLogger = new Mock<ILogger>();
 

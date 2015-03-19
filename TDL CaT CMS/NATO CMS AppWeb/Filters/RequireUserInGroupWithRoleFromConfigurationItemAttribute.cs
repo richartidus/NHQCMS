@@ -8,6 +8,7 @@ using Ninject;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
@@ -41,9 +42,9 @@ namespace Nato.Cms.App.Web.Filters
             var configurationItemId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(ConfigurationItemIdProperty).AttemptedValue);
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var configurationItemRepository = kernel.Get<IConfigurationItemRepository>();
+            var configurationItemRepository = kernel.Get<GenericRepository<ConfigurationItem>>();
 
-            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<IUserRepository>(), kernel.Get<IAccountRepository>());
+            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<User>>(), kernel.Get<GenericRepository<Account>>());
             var configurationItem = configurationItemRepository.Get(configurationItemId);
             
             if(!currentUser.IsActiveInGroupWithRole(configurationItem.Group, Role))
