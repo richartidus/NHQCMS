@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareSampleNationRepository()
         {
-            var mockNationRepo = new Mock<GenericRepository<Nation>>();
+            var mockNationRepo = new Mock<GenericRepository<DocumentOwner>>();
             mockNationRepo.Setup(r => r.Get(false))
                 .Returns
                 (
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsNotNull(view);
             Assert.AreEqual("New", view.ViewName);
-            Assert.AreEqual(3, ((IEnumerable<Nation>)controller.ViewBag.Custodians).Count());
+            Assert.AreEqual(3, ((IEnumerable<DocumentOwner>)controller.ViewBag.Custodians).Count());
         }
 
         /// <summary>

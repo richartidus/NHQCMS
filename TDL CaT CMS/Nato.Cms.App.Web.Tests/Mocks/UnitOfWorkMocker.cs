@@ -24,7 +24,6 @@ namespace Nato.Cms.App.Web.Tests.Mocks
         public static Mock<UnitOfWork> MockUnitOfWork()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
-
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Platform>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Service>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLinkCategory>>().Object);
@@ -65,6 +64,12 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ReportAction>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Report>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Cms.Models.Domain.Agenda>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Nation>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<SupportStaff>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoAgency>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoBody>>().Object);
+            
+
 
             return mockUnitOfWork;
         }
