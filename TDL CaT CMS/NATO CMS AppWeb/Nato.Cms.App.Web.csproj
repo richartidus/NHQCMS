@@ -190,6 +190,8 @@
     <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
+    <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
+    <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />

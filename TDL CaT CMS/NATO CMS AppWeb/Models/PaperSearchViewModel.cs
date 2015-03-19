@@ -16,11 +16,11 @@ namespace Nato.Cms.App.Web.Models
 
         public string Title { get; set; }
         [DisplayName("Meeting")]
-        public int MeetingId { get; set; }
+        public int? MeetingId { get; set; }
         [DisplayName("Originator")]
-        public int OriginatorId { get; set; }
+        public int? OriginatorId { get; set; }
         [DisplayName("Type")]
-        public int TypeId { get; set; }
+        public int? TypeId { get; set; }
 
 
         public SelectList Meetings { get; set; }
