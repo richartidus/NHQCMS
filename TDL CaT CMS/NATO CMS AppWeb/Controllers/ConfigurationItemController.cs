@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableCustodiansToViewBag()
         {
-            var custodians = GetRepository<DocumentOwner>().Get(o=>(o.GetType() ==typeof(Nation))||(o.GetType()==typeof(NatoBody))  ).OrderBy(nation => nation.Abbreviation);
+            var custodians = GetRepository<DocumentOwner>().Get().OrderByDescending(custodian=>custodian.GetType().ToString()).ThenBy(custodian => custodian.Name);
             ViewBag.Custodians = custodians;
         }
 
