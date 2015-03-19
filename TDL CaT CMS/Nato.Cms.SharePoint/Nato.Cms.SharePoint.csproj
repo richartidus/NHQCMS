@@ -56,6 +56,7 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SharePointAdmin.cs" />
+    <Compile Include="SharePointContentTypes.cs" />
     <Compile Include="SharePointFileHandler.cs" />
     <Compile Include="SharePointContextFactory.cs" />
     <Compile Include="SharePointHelper.cs" />

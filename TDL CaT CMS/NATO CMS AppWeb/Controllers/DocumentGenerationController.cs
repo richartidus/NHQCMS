@@ -2,13 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
+using System.Security.Permissions;
 using System.Text;
 using System.Web.Mvc;
 using Antlr.Runtime.Tree;
+using DocumentFormat.OpenXml.Packaging;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -246,7 +249,24 @@ namespace Nato.Cms.App.Web.Controllers
         {
             //var result = default(ActionResult);
 
-            return View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(model));
+            //return View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(model));
+
+            var spContext = new SharePointContextFactory(this.GetSharePointCookie(), m_logger).GetSharePointContext();
+            var documentTemplate = spContext.Web.AvailableContentTypes.GetById(SharePointContentTypes.WORKING_PAPER.GetId());
+            spContext.Load(documentTemplate);
+            spContext.ExecuteQuery();
+
+            using (var memoryStream = new MemoryStream())
+            {
+                var serverstream = Microsoft.SharePoint.Client.File.OpenBinaryDirect(spContext, documentTemplate.DocumentTemplateUrl.Substring(1)).Stream;
+                serverstream.CopyTo(memoryStream);
+                using (var document = WordprocessingDocument.Open(memoryStream, false))
+                {
+
+                }
+            }
+
+            return null;
         }
 
         /// <summary>
