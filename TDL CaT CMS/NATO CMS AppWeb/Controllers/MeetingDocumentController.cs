@@ -76,10 +76,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
-        public ActionResult GetRecordOfMeetingDocument(int meetingId)
+        public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
-            throw new NotImplementedException();
-            var recordOfMeeting = GetRecordOfMeeting(meetingId);
+            ViewBag.MeetingId = id;
+            var recordOfMeetingViewModel = new MeetingDocumentViewModel();
+            try
+            {
+                var recordOfMeeting = GetRecordOfMeeting(id);
+                recordOfMeetingViewModel = ConvertRecordOfMeetingToViewModel(recordOfMeeting);
+            }
+            catch(NullReferenceException)
+            {
+
+            }
+            catch (EntityException)
+            {
+
+            }
+            return PartialView("_Document", recordOfMeetingViewModel);
         }
 
         /// <summary>
@@ -114,7 +128,6 @@ namespace Nato.Cms.App.Web.Controllers
             
             var headingsViewModel = new List<HeadingViewModel>();
 
-            
             foreach (var heading in headings)
             {
                 var subHeadings = repository.AgendaItemRepository.Get(a => a.SectionHeaderId == heading.Id);
@@ -166,6 +179,71 @@ namespace Nato.Cms.App.Web.Controllers
             return meetingDocumentViewModel;
         }
 
+        private MeetingDocumentViewModel ConvertRecordOfMeetingToViewModel(IEnumerable<ReportSectionHeader> recordOfMeeting)
+        {
+            if (recordOfMeeting.Count() <= uint.MinValue)
+            {
+                throw new NullReferenceException();
+            }
+            var meetingNumber = recordOfMeeting.FirstOrDefault().Report.Meeting.Number;
+            var meetingId = recordOfMeeting.FirstOrDefault().Report.MeetingId;
+            var group = recordOfMeeting.FirstOrDefault().Report.Meeting.Group.Name;
+            var headings = repository.ReportSectionHeaderRepository.Get(s => s.Report.MeetingId == meetingId);
+
+            var headingsViewModel = new List<HeadingViewModel>();
+
+            foreach (var heading in headings)
+            {
+                var subHeadings = repository.ReportAgendaItemRepository.Get(a => a.ReportSectionHeaderId == heading.Id);
+                var subHeadingsViewModel = new List<SubHeadingViewModel>();
+                foreach (var subHeading in subHeadings)
+                {
+                    var references = repository.ReportReferencesRepository.Get(r => r.ReportAgendaItemId == subHeading.Id);
+                    var referencesViewModel = new List<DocumentReferencesViewModel>();
+                    var actions = repository.ReportActionsRepository.Get(r => r.ReportAgendaItemId == subHeading.Id);
+                    var actionsViewModel = new List<DocumentActionsViewModel>();
+
+                    foreach (var reference in references)
+                    {
+                        referencesViewModel.Add(new DocumentReferencesViewModel
+                        {
+                            Title = reference.Document.Name,
+                            Url = ""
+                        });
+                    }
+
+                    foreach (var action in actions)
+                    {
+                        actionsViewModel.Add(new DocumentActionsViewModel
+                        {
+                            Title = action.Description
+                        });
+                    }
+
+                    subHeadingsViewModel.Add(new SubHeadingViewModel
+                    {
+                        SubHeading = subHeading.Name,
+                        Actions = actionsViewModel,
+                        References = referencesViewModel,
+                    });
+                }
+
+                headingsViewModel.Add(new HeadingViewModel
+                {
+                    Heading = heading.Name,
+                    SubHeading = subHeadingsViewModel
+                });
+            }
+
+            var meetingDocumentViewModel = new MeetingDocumentViewModel
+            {
+                DocumentTitle = AddOrdinal(meetingNumber) + " " + group + " Record of Meeting",
+                Heading = headingsViewModel
+            };
+
+            return meetingDocumentViewModel;
+        }
+
         /// <summary>
         /// Appends Ordinal to a number.
         /// </summary>
@@ -208,10 +286,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets a Record of Meeting from the database where the ROM is for a given Meeting.
         /// </summary>
-        private IEnumerable<Report> GetRecordOfMeeting(int meetingId)
+        private IEnumerable<ReportSectionHeader> GetRecordOfMeeting(int meetingId)
         {
-            return repository.ReportRepository
-                .Get(r => r.MeetingId == meetingId);
+            return repository.ReportSectionHeaderRepository
+                .Get(r => r.Report.MeetingId == meetingId);
         }
     }
 }
