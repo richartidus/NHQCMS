@@ -146,14 +146,13 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Views\MeetingDocuments\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
-    <Compile Include="Controllers\MeetingDocumentsController.cs" />
+    <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
@@ -189,13 +188,19 @@
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\DocumentActionItemsViewModel.cs" />
+    <Compile Include="Models\DocumentActionsViewModel.cs" />
+    <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\HeadingViewModel.cs" />
+    <Compile Include="Models\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\ReportActionsViewModel.cs" />
     <Compile Include="Models\ReportAgendaViewModel.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Ninject\AgendaRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
@@ -672,6 +677,8 @@
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Archive.cshtml" />
     <Content Include="Views\Meeting\ManageMeeting.cshtml" />
+    <Content Include="Views\MeetingDocument\_Document.cshtml" />
+    <Content Include="Views\MeetingDocument\Action.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
