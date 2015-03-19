@@ -1,5 +1,5 @@
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using Ninject;
 using System;

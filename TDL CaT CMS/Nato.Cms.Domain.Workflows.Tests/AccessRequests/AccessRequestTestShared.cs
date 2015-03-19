@@ -6,7 +6,7 @@ using System.Net.Mail;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
@@ -201,9 +201,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a mocked group repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked Group repository with test data.</returns>
-        public static Mock<IGroupRepository> GetPreparedMockGroupRepository()
+        public static Mock<GenericRepository<Group>> GetPreparedMockGroupRepository()
         {
-            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<IGroupRepository, Group>(GetSampleGroups());
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(GetSampleGroups());
             return mockGroupRepo;
         }
 

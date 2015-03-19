@@ -2,12 +2,12 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -17,15 +17,13 @@ namespace Nato.Cms.App.Web.Controllers
     public class ConfigurationItemController : StandardMvcControllerBase<ConfigurationItemViewModel,ConfigurationItem>
     {
 
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
-
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public ConfigurationItemController(RepositoryFacade repositoryFacade):base(repositoryFacade.ConfigItemRepository)
+        public ConfigurationItemController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>
@@ -41,10 +39,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = _repositoryFacade.GroupRepository.Get(id);
+                var group = GetRepository<Group>().Get(id);
                 ViewBag.GroupName = group.Name;
                 ViewBag.GroupId = group.Id;
-                var configurationItems = _repositoryFacade.ConfigItemRepository.Get()
+                var configurationItems =  GetRepository<ConfigurationItem>().Get()
                     .Where(ci => ci.Group == group).Select(ConvertToViewModel);
                 view = View("Index", configurationItems);
             }
@@ -106,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableCustodiansToViewBag()
         {
-            var custodians = _repositoryFacade.DocumentOwnerRepository.Get<Nation>().OrderBy(nation => nation.Abbreviation);
+            var custodians = GetRepository<DocumentOwner>().Get(o=>(o.GetType() ==typeof(Nation))||(o.GetType()==typeof(NatoBody))  ).OrderBy(nation => nation.Abbreviation);
             ViewBag.Custodians = custodians;
         }
 
@@ -117,9 +115,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Converted Model</returns>
         protected override ConfigurationItem ConvertToDomainModel(ConfigurationItemViewModel model)
         {
-            var custodian = _repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.CustodianId);
+            var custodian = GetRepository<DocumentOwner>().Get(model.CustodianId);
             var domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian);
-            domainModel.SetGroup(_repositoryFacade.GroupRepository.Get(model.GroupId));
+            domainModel.SetGroup(GetRepository<Group>().Get(model.GroupId));
             return domainModel;
         }
 
@@ -130,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected override ConfigurationItemViewModel ConvertToViewModel(ConfigurationItem item)
         {
-            var converter = new ConfigurationItemModelConverter(_repositoryFacade.ConfigurationItemEditionRepository);
+            var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>());
             return converter.ToViewModel(item);
         }
 

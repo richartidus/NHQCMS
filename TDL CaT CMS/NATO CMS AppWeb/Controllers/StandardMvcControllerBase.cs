@@ -19,14 +19,10 @@ namespace Nato.Cms.App.Web.Controllers
     /// <typeparam name="TViewModel">View model type the controller uses</typeparam>
     /// <typeparam name="TEntity">Entity type the controller uses</typeparam>
     /// <typeparam name="TId">Type of the unique identifier for both the entity and view model</typeparam>
-    public abstract class StandardMvcControllerBase<TViewModel,TEntity> : Controller
+    public abstract class StandardMvcControllerBase<TViewModel,TEntity> : CmsController
         where TEntity: DataStoreEntityBase
     {
-        /// <summary>
-        /// Primary repository the controller uses 
-        /// </summary>
-        public readonly UnitOfWork UnitOfWork;
-
+        
         /// <summary>
         /// Has this been disposed
         /// </summary>
@@ -49,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);   
-                    GetRepository().Save(entity);
+                    GetRepository<TEntity>().Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
@@ -65,17 +61,8 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        /// <summary>
-        /// Returns a repository for entity for specified Type
-        /// </summary>
-        /// <returns></returns>
-        protected GenericRepository<TEntity> GetRepository()
-        {
-            var repository = UnitOfWork.GetRepository<TEntity>();
-            return repository;
-        }
 
-            /// <summary>
+        /// <summary>
         /// Returns a view for updating an entity
         /// </summary>
         /// <param name="id">Id of the entity to update</param>
@@ -86,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view;
             try
             {
-                var entity = GetRepository().Get(id);
+                var entity = GetRepository<TEntity>().Get(id);
                 var model = ConvertToViewModel(entity);
                 view = PrepareUpdateView(model);
             }
@@ -128,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    GetRepository().Save(entity);
+                    GetRepository<TEntity>().Save(entity);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch(Exception ex)
@@ -155,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var entity = GetRepository().Get(id);
+                var entity = GetRepository<TEntity>().Get(id);
                 model = ConvertToViewModel(entity);
 
                 view = PrepareDeleteView(model);
@@ -184,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    GetRepository().Archive(entity.Id);
+                    GetRepository<TEntity>().Archive(entity.Id);
 
                     view = PrepareDeleteActionSuccessRedirect(model);
                 }
@@ -241,9 +228,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Standard constructor
         /// </summary>
         /// <param name="primaryRepository">Primary controller repository</param>
-        protected StandardMvcControllerBase(UnitOfWork unitOfWork)
+        protected StandardMvcControllerBase(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            UnitOfWork = unitOfWork;
         }
 
         /// <summary>

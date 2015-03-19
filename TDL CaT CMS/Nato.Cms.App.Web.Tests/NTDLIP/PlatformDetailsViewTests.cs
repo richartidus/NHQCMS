@@ -6,9 +6,9 @@ using System.Web;
 using System.Net;
 using System.Web.Mvc;
 using Moq;
-using Nato.Cms.Data.NTDLIP;
+
 using Nato.Cms.App.Web.NTDLIP.Models;
-using Nato.Cms.Data.NTDLIP.Repositiories.Interfaces;
+
 using Nato.Cms.Models.Domain.NTDLIP;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;

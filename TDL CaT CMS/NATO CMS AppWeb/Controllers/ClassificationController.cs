@@ -1,8 +1,7 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using System;
 using System.Linq;
@@ -34,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing Index page.</returns>
         public ActionResult Index()
         {
-            var classifications = GetRepository().Get()
+            var classifications = GetRepository<Classification>().Get()
                 .Select(classification => new ClassificationViewModel
                 {
                     Id = classification.Id,

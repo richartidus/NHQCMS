@@ -5,10 +5,10 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Ninject;
-using Nato.Cms.Data.Repositories;
+
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Filters

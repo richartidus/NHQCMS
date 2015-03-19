@@ -2,7 +2,7 @@ using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using System.Web.Mvc;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Moq;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Models;

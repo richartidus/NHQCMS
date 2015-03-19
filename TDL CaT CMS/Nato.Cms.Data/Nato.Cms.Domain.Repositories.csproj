@@ -56,6 +56,8 @@
     <Compile Include="CmsDbContext.cs" />
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
+    <Compile Include="Extensions\DocumentOwnerRepository.cs" />
+    <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
     <Compile Include="Extensions\DocumentRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
     <Compile Include="GenericRepository.cs" />
@@ -533,8 +535,6 @@
     <Compile Include="ModelMapping\DataLinkImplementationPriorityMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
-    <Compile Include="Repositories\MeetingRepository.cs" />
     <Compile Include="Extensions\VotingPeriodRepository.cs" />
     <Compile Include="UnitOfWork.cs" />
     <Compile Include="Specification.cs" />

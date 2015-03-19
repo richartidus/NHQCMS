@@ -12,7 +12,7 @@ using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 
 namespace Nato.Cms.App.Web.Tests
 {

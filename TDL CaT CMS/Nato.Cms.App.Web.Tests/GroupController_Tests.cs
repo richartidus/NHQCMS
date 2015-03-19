@@ -9,10 +9,10 @@ using System.Collections.Generic;
 using System.Web.Security;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Data.Repositories;
+
 using Nato.Cms.Data;
 using Nato.Cms.App.Web.Users;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services;
@@ -197,9 +197,9 @@ namespace Nato.Cms.App.Web.Tests
         /// Gets a mock account repository with a account in it and callbacks set up on save.
         /// </summary>
         /// <returns>Mock account repository containing an account and with callbacks set up on it.</returns>
-        private Mock<IAccountRepository> GetMockAccountRepoWithAccountAndCallback()
+        private Mock<GenericRepository<Account>> GetMockAccountRepoWithAccountAndCallback()
         {
-            var mockAccountRepo = new Mock<IAccountRepository> { DefaultValue = DefaultValue.Mock };
+            var mockAccountRepo = new Mock<GenericRepository<Account>> { DefaultValue = DefaultValue.Mock };
             mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback((Account account) =>
             {
                 Assert.AreEqual(GetMockGroup().Id, account.Group.Id);
@@ -259,9 +259,9 @@ namespace Nato.Cms.App.Web.Tests
         /// Gets a group repository with no groups in it.
         /// </summary>
         /// <returns></returns>
-        private Mock<IGroupRepository> GetGroupRepoWithNoGroup()
+        private Mock<GenericRepository<Group>> GetGroupRepoWithNoGroup()
         {
-            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
+            var mockGroupRepo = new Mock<GenericRepository<Group>> { DefaultValue = DefaultValue.Mock };
             mockGroupRepo.Setup(repo => repo.Get(false)).Returns(new List<Group>());
             mockGroupRepo.Setup(r => r.Get((int)1)).Throws<EntityNotFoundException>();
 
@@ -315,7 +315,7 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         /// <param name="includeUserInGroup">Whether the mock group should include a mock account.</param>
         /// <returns>Mock group repository containing a mocked group.</returns>
-        private Mock<IGroupRepository> GetMockGroupRepoWithGroup(bool includeUserInGroup)
+        private Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(bool includeUserInGroup)
         {
             var mockGroup = GetMockGroup();
             if (includeUserInGroup)
@@ -323,7 +323,7 @@ namespace Nato.Cms.App.Web.Tests
                 mockGroup.Accounts.Add(GetMockAccount());
             }
 
-            var mockGroupRepo = new Mock<IGroupRepository> { DefaultValue = DefaultValue.Mock };
+            var mockGroupRepo = new Mock<GenericRepository<Group>> { DefaultValue = DefaultValue.Mock };
             mockGroupRepo.Setup(groupRepo => groupRepo.Get(1)).Returns(mockGroup);
 
             return mockGroupRepo;
@@ -333,9 +333,9 @@ namespace Nato.Cms.App.Web.Tests
         /// Gets a mock user repository with a mock user in it.
         /// </summary>
         /// <returns>Mock of a UserRepository with a user in it.</returns>
-        private Mock<IUserRepository> GetMockUserRepoWithUser()
+        private Mock<GenericRepository<User>> GetMockUserRepoWithUser()
         {
-            var mockUserRepo = new Mock<IUserRepository> { DefaultValue = DefaultValue.Mock };
+            var mockUserRepo = new Mock<GenericRepository<User>> { DefaultValue = DefaultValue.Mock };
             mockUserRepo.Setup(userRepo => userRepo.Get(false)).Returns(new List<User> { GetMockUser() });
 
             return mockUserRepo;

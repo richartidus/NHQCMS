@@ -6,7 +6,8 @@ using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
+
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
@@ -679,22 +680,22 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             /// <summary>
             /// The NatoRankTitle repository used in the work flow.
             /// </summary>
-            public Mock<INatoRankTitleRepository> MockRankTitleRepo { get; set; }
+            public Mock<GenericRepository<NatoRankTitle>> MockRankTitleRepo { get; set; }
 
             /// <summary>
             /// The ParticipatingEntity repository used in the work flow.
             /// </summary>
-            public Mock<IDocumentOwnerRepository> MockParticipatingEntityRepo { get; set; }
+            public Mock<GenericRepository<DocumentOwner>> MockParticipatingEntityRepo { get; set; }
 
             /// <summary>
             /// The user repository used in the work flow.
             /// </summary>
-            public Mock<IUserRepository> MockUserRepo { get; set; }
+            public Mock<GenericRepository<User>> MockUserRepo { get; set; }
 
             /// <summary>
             /// The account repository used in the work flow.
             /// </summary>
-            public Mock<IAccountRepository> MockAccountRepo { get; set; }
+            public Mock<GenericRepository<Account>> MockAccountRepo { get; set; }
 
             /// <summary>
             /// The mail handler used in the work flow.

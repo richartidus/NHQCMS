@@ -2,9 +2,8 @@ using System;
 using System.Collections.Generic;
 using Moq;
 using Nato.Cms.App.Web.Tests.Mocks;
-using Nato.Cms.Data.NTDLIP;
-using Nato.Cms.Data.NTDLIP.Repositiories.Interfaces;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
 
@@ -12,30 +11,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
 {
     class FacadeMocker
     {
-        public static Mock<NtdlipFacade> MockFacade()
+        public static Mock<GenericRepository<DataLink>> MockDataLinkSetup()
         {
-            var mockService = new Mock<IServiceRepository>();
-            var mockPlatform = new Mock<IPlatformRepository>();
-            var mockCategory = new Mock<ICategoryRepository>();
-            var mockPriority = new Mock<IDataLinkImplementationPriorityRepository>();
-            var mockDataLink = new Mock<IDataLinkRepository>();
-            var mockParticipatingEntity = new Mock<IDocumentOwnerRepository>();
-            var mockPlatformRole = new Mock<IPlatformRoleRepository>();
-          
-
-            return new Mock<NtdlipFacade>(mockService.Object,
-                mockPlatform.Object,
-                mockPlatformRole.Object,
-                mockPriority.Object,
-                mockCategory.Object,
-                mockDataLink.Object,
-          
-                mockParticipatingEntity.Object);
-        }
-
-        public static Mock<IDataLinkRepository> MockDataLinkSetup()
-        {
-            var mockDataLink = new Mock<IDataLinkRepository>();
+            var mockDataLink = new Mock<GenericRepository<DataLink>>();
 
             DataLink link = new DataLink("test",null,1);
 
@@ -44,37 +22,37 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
             return mockDataLink;
         }
 
-        public static Mock<IPlatformRepository> MockPlatformSetup()
+        public static Mock<GenericRepository<Platform>> MockPlatformSetup()
         {
             List<Platform> mockPlatforms = new List<Platform>
             {
-                new Platform("SSSB",RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),MockServiceSetup().Object.Get(1),1)
+                new Platform("SSSB",RepositoryFacadeMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),1)
                 {
                     Role = MockRoleSetup().Object.Get(114)
                 },
-                new Platform("ARS", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1),MockServiceSetup().Object.Get(1),2)
+                new Platform("ARS", RepositoryFacadeMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),2)
                 {
                     Role = MockRoleSetup().Object.Get(91),
                 },
-                new Platform("MASE/CSI", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1), MockServiceSetup().Object.Get(1),3)
+                new Platform("MASE/CSI", RepositoryFacadeMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),3)
                 {
                     Role = MockRoleSetup().Object.Get(34),
                 },
-                new Platform("HERIKKS", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1), MockServiceSetup().Object.Get(3),4)
+                new Platform("HERIKKS", RepositoryFacadeMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(3),4)
                 {
                     Role = MockRoleSetup().Object.Get(37)
                 },
-                new Platform("TMRC", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1), MockServiceSetup().Object.Get(1),5)
+                new Platform("TMRC", RepositoryFacadeMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),5)
                 {
                     Role = MockRoleSetup().Object.Get(95),
                 },
-                new Platform("PEACE EAGLE", RepositoryFacadeMocker.MockNationSetup().Object.Get<Nation>(1), MockServiceSetup().Object.Get(1),6)
+                new Platform("PEACE EAGLE", RepositoryFacadeMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),6)
                 {
                     Role = MockRoleSetup().Object.Get(46),
                 }
             };
 
-            var mockPlatform = new Mock<IPlatformRepository>();
+            var mockPlatform = new Mock<GenericRepository<Platform>>();
 
             mockPlatform.Setup(m => m.Get(false)).Returns(mockPlatforms);
             mockPlatform.Setup(m => m.Get(1)).Returns(mockPlatforms[0]);
@@ -87,7 +65,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
             return mockPlatform;
         }
 
-        public static Mock<IServiceRepository> MockServiceSetup()
+        public static Mock<GenericRepository<Service>> MockServiceSetup()
         {
             var services = new List<Service>
             {
@@ -96,7 +74,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
                 new Service("ARMY",3)
             };
 
-            var mockService = new Mock<IServiceRepository>();
+            var mockService = new Mock<GenericRepository<Service>>();
 
             mockService.Setup(s => s.Get(false)).Returns(services);
             mockService.Setup(s => s.Get(1)).Returns(services[0]);
@@ -106,7 +84,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
             return mockService;
         }
 
-        public static Mock<IPlatformRoleRepository> MockRoleSetup()
+        public static Mock<GenericRepository<PlatformRole>> MockRoleSetup()
         {
             var roles = new List<PlatformRole>
             {
@@ -118,7 +96,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Mocks
                 new PlatformRole("EW / DATA FORWARDING", 114)
             };
 
-            var mockRoleSetup = new Mock<IPlatformRoleRepository>();
+            var mockRoleSetup = new Mock<GenericRepository<PlatformRole>>();
 
             mockRoleSetup.Setup(r => r.Get(34)).Returns(roles[0]);
             mockRoleSetup.Setup(r => r.Get(37)).Returns(roles[1]);

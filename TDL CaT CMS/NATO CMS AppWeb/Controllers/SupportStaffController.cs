@@ -6,26 +6,24 @@ using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Controller for managing Support Staff.
     /// </summary>
-    public class SupportStaffController : Controller
+    public class SupportStaffController : CmsController
     {
-        /// <summary>
-        /// Repository facade to use for database access.
-        /// </summary>
-        private RepositoryFacade m_repositoryFacade;
+     
 
         /// <summary>
         /// Creates a new SupportStaffController with the passed parameters.
         /// </summary>
         /// <param name="repositoryFacade">The repositories to use for data access.</param>
-        public SupportStaffController(RepositoryFacade repositoryFacade)
+        public SupportStaffController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            m_repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>
@@ -34,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing a table of support staff.</returns>
         public ActionResult Index()
         {
-            var supportStaffs = m_repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>();
+            var supportStaffs = GetRepository<SupportStaff>().Get();
             return View("Index", supportStaffs);
         }
 
@@ -64,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var domainModel = ConvertToDomainModel(viewModel);
-                    m_repositoryFacade.DocumentOwnerRepository.Save(domainModel);
+                    GetRepository<DocumentOwner>().Save(domainModel);
 
                     result = RedirectToAction("Index");
                 }
@@ -101,7 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var entity = m_repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>(id);
+                var entity = GetRepository<SupportStaff>().Get(id);
                 var viewModel = ConvertToViewModel(entity);
                 result = View("Update", viewModel);
             }
@@ -128,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(viewModel);
-                    m_repositoryFacade.DocumentOwnerRepository.Save(entity);
+                   GetRepository<DocumentOwner>().Save(entity);
                     result = RedirectToAction("Index");
                 }
                 catch (DbUpdateException ex)
