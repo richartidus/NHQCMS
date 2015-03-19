@@ -17,6 +17,11 @@ namespace Nato.Cms.Domain.Repositories
         private readonly CmsDbContext context;
 
         /// <summary>
+        /// For unit test mocking
+        /// </summary>
+        protected UnitOfWork() { }
+        
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="dbContext"></param>
@@ -30,7 +35,7 @@ namespace Nato.Cms.Domain.Repositories
         /// </summary>
         /// <typeparam name="TEntity">Entity repository is for</typeparam>
         /// <returns>Repository for use with this entity</returns>
-        public GenericRepository<TEntity> GetRepository<TEntity>() where TEntity:DataStoreEntityBase
+        public virtual GenericRepository<TEntity> GetRepository<TEntity>() where TEntity:DataStoreEntityBase
         {
             return new GenericRepository<TEntity>(context);
         }
