@@ -51,29 +51,34 @@ namespace Nato.Cms.App.Web.Controllers
             //build query
             var group = GetRepository<Group>().Get(criteria.GroupId);
             var groupPapers =   GetRepository<Paper>().GetPublished<Paper>(group);
+            var specification = BuildSearchSpecification(criteria);
+            var results = groupPapers.Where(specification.Predicate.Compile()).Select(ConvertToViewModel);    
+            return PartialView("_PaperResultsPartial",results);
+        }
+
+        private static Specification<Paper> BuildSearchSpecification(PaperSearchViewModel criteria)
+        {
             var specificationBuilder = new SpecificationBuilder<Paper>();
 
             if (!string.IsNullOrEmpty(criteria.Title))
             {
-                specificationBuilder.AddAnd(p=>p.Title.ToLower().Contains(criteria.Title.ToLower()));
+                specificationBuilder.AddAnd(p => p.Title.ToLower().Contains(criteria.Title.ToLower()));
             }
             if (criteria.MeetingId != null)
             {
-                specificationBuilder.AddAnd(p=>p.GetPublishedRevisions().Any(r => r.Meeting.Id ==criteria.MeetingId));
+                specificationBuilder.AddAnd(p => p.GetPublishedRevisions().Any(r => r.Meeting.Id == criteria.MeetingId));
             }
             if (criteria.OriginatorId != null)
             {
-                specificationBuilder.AddAnd(p=>p.Originator.Id==criteria.OriginatorId);
+                specificationBuilder.AddAnd(p => p.Originator.Id == criteria.OriginatorId);
             }
             if (criteria.TypeId != null)
             {
-                specificationBuilder.AddAnd(p=>p.Type.Id==criteria.TypeId);
+                specificationBuilder.AddAnd(p => p.Type.Id == criteria.TypeId);
             }
 
-            var results = groupPapers.Where(specificationBuilder.ToSpecification().Predicate.Compile()).Select(ConvertToViewModel);
-
-               
-            return PartialView("_PaperResultsPartial",results);
+            var specification = specificationBuilder.ToSpecification();
+            return specification;
         }
 
         /// <summary>
@@ -97,14 +102,33 @@ namespace Nato.Cms.App.Web.Controllers
                 (ConvertToViewModel
                 ).OrderBy(p => p.Title);
 
-            viewModel.Originators = new SelectList(GetRepository<DocumentOwner>().Get().OrderBy(o=>o.GetType().Name).ThenBy(o=>o.Name),"Id","Name");
-            viewModel.Meetings =
-                new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id",
-                    "Number");
-            viewModel.Types = new SelectList(GetRepository<DocumentType>().Get().Where(t=>t.GetType() == typeof(PaperDocumentType)),"Id","Name");
+            PopulateOriginatorSelectList(viewModel);
+            PopulateMeetingSelectList(groupId, viewModel);
+            PopulateDocumentTypesSelectList(viewModel);
             
             viewModel.Results = results;
             return viewModel;
+        }
+
+        private void PopulateDocumentTypesSelectList(PaperSearchViewModel viewModel)
+        {
+            viewModel.Types =
+                new SelectList(GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof (PaperDocumentType)), "Id",
+                    "Name");
+        }
+
+        private void PopulateMeetingSelectList(int groupId, PaperSearchViewModel viewModel)
+        {
+            viewModel.Meetings =
+                new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id",
+                    "Number");
+        }
+
+        private void PopulateOriginatorSelectList(PaperSearchViewModel viewModel)
+        {
+            viewModel.Originators =
+                new SelectList(GetRepository<DocumentOwner>().Get().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id",
+                    "Name");
         }
 
         /// <summary>
@@ -124,6 +148,6 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingSubmittedId = paper.GetLatestRevision().Meeting.Id,
                 SubmittingNation = paper.Originator.Abbreviation
             };
-        }
+        }      
     }
 }
