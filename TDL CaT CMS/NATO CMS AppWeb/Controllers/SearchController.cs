@@ -48,6 +48,32 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        public PartialViewResult SearchPapers(PaperSearchViewModel criteria)
+        {
+            //build query
+            var group = m_facade.GroupRepository.Get(criteria.GroupId);
+            var groupPapers = m_facade.DocumentRepository.GetPublished<Paper>(group);
+            var specificationBuilder = new SpecificationBuilder<Paper>();
+
+            if (!string.IsNullOrEmpty(criteria.Title))
+            {
+                specificationBuilder.AddAnd(p=>p.Title.ToLower().Contains(criteria.Title.ToLower()));
+            }
+            if (criteria.MeetingId != null)
+            {
+                specificationBuilder.AddAnd(p=>p.GetPublishedRevisions().Any(r => r.Meeting.Id ==criteria.MeetingId));
+            }
+            if (criteria.OriginatorId != null)
+            {
+                specificationBuilder.AddAnd(p=>p.Originator.Id==criteria.OriginatorId);
+            }
+
+            var results = groupPapers.Where(specificationBuilder.ToSpecification().Predicate.Compile()).Select(ConvertToViewModel);
+
+               
+            return PartialView("_PaperResultsPartial",results);
+        }
+
         /// <summary>
         /// Builds the view model to return
         /// </summary>

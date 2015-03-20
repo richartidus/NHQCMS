@@ -6,6 +6,9 @@ using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// Contains display data on a paper that matched the search criteria 
+    /// </summary>
     public class PaperSearchHitViewModel
     {
         public int Id { get; set; }

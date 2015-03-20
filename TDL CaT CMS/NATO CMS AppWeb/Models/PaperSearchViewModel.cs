@@ -7,6 +7,9 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// View model for the paper search view
+    /// </summary>
     public class PaperSearchViewModel
     {
         private IEnumerable<PaperSearchHitViewModel> m_results = new List<PaperSearchHitViewModel>();
