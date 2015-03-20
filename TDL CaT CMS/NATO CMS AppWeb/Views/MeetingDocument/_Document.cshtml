@@ -23,14 +23,30 @@ foreach (var heading in Model.Heading)
     var subHeadingCount = 0;
     headingCount++;
     <h2 class="text-uppercase">
-        @headingCount. @heading.Heading
+        @if (heading.Strike)
+        {
+            <s>@headingCount. @heading.Heading</s>
+        }
+        else
+        {
+            <p>@headingCount. @heading.Heading</p>
+        }
     </h2>
 
     foreach (var subHeading in heading.SubHeading)
     {
         subHeadingCount++;
     <h3 class="text-capitalize">
-        @headingCount.@subHeadingCount. @subHeading.SubHeading
+        @if (subHeading.Strike)
+        {
+            <s>
+                @headingCount.@subHeadingCount. @subHeading.SubHeading
+            </s>
+        }
+        else
+        {
+            <p>@headingCount. @subHeadingCount. @subHeading.SubHeading</p>
+        }
     </h3>
 
     <h4>
@@ -40,7 +56,17 @@ foreach (var heading in Model.Heading)
         @foreach (var reference in subHeading.References)
             {
             <li>
-                @reference.Title
+                @if (reference.Strike)
+                {
+                    <s>
+                        @reference.Title
+                    </s>
+                }
+                else
+                {
+                    @reference.Title
+                }
+                
             </li>
             }
     </ol>
@@ -52,7 +78,16 @@ foreach (var heading in Model.Heading)
         @foreach (var reference in subHeading.Actions)
             {
             <li>
-                @reference.Title
+                @if (reference.Strike)
+                {
+                    <s>
+                        @reference.Title
+                    </s>
+                }
+                else
+                {
+                    @reference.Title
+                }
             </li>
             }
     </ol>

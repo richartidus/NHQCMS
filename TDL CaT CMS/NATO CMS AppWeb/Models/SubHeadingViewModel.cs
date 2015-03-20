@@ -14,5 +14,7 @@ namespace Nato.Cms.App.Web.Models
         public IEnumerable<DocumentActionsViewModel> Actions { get; set; }
 
         public IEnumerable<DocumentActionItemsViewModel> ActionItems { get; set; }
+
+        public bool Strike { get; set; }
     }
 }

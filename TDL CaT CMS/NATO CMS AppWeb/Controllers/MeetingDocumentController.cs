@@ -275,6 +275,7 @@ namespace Nato.Cms.App.Web.Controllers
             headingsViewModel.Add(new HeadingViewModel
             {
                 Heading = heading.Name,
+                Strike = heading.IsDeleted,
                 SubHeading = subHeadingsViewModel
             });
         }
@@ -286,6 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
                 SubHeading = subHeading.Name,
                 Actions = actionsViewModel,
                 References = referencesViewModel,
+                Strike = subHeading.IsDeleted
             });
         }
 
@@ -295,7 +297,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 actionsViewModel.Add(new DocumentActionsViewModel
                 {
-                    Title = action.Description
+                    Title = action.Description,
+                    Strike = action.IsDeleted
                 });
             }
         }
@@ -307,7 +310,8 @@ namespace Nato.Cms.App.Web.Controllers
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {
                     Title = reference.Document.Name,
-                    Url = ""
+                    Url = "",
+                    Strike = reference.IsDeleted
                 });
             }
         }

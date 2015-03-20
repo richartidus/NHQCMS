@@ -10,5 +10,7 @@ namespace Nato.Cms.App.Web.Models
         public string Heading { get; set; }
 
         public IEnumerable<SubHeadingViewModel> SubHeading { get; set; }
+
+        public bool Strike { get; set; }
     }
 }

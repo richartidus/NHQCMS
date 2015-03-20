@@ -8,5 +8,7 @@ namespace Nato.Cms.App.Web.Models
     public class DocumentActionsViewModel
     {
         public string Title { get; set; }
+
+        public bool Strike { get; set; }
     }
 }

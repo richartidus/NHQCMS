@@ -10,5 +10,7 @@ namespace Nato.Cms.App.Web.Models
         public string Title { get; set; }
 
         public string Url { get; set; }
+
+        public bool Strike { get; set; }
     }
 }
