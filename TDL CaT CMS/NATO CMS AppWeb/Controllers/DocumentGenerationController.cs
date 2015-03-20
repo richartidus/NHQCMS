@@ -11,6 +11,7 @@ using System.Security.Permissions;
 using System.Text;
 using System.Web.Mvc;
 using System.Xml;
+using System.Xml.Linq;
 using Antlr.Runtime.Tree;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
@@ -26,6 +27,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Ninject;
 using Nato.Cms.Data.Repositories;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -264,24 +266,21 @@ namespace Nato.Cms.App.Web.Controllers
             serverstream.CopyTo(memoryStream);
             using (var document = WordprocessingDocument.Open(memoryStream, true))
             {
-                foreach (var xmlPart in document.MainDocumentPart.CustomXmlParts)
-                {
-                    var xmlDocument = new XmlDocument();
-                    xmlDocument.Load(xmlPart.GetStream());
+                var propertiesPart = GetCustomXmlPartByNamespace(document.MainDocumentPart.CustomXmlParts,
+                    "http://schemas.microsoft.com/office/2006/metadata/properties");
+                var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
 
-                    var nsmgr = new XmlNamespaceManager(xmlDocument.NameTable);
-                    nsmgr.AddNamespace("p", "http://schemas.microsoft.com/office/2006/metadata/properties");
-                    nsmgr.AddNamespace("xsi", "http://www.w3.org/2001/XMLSchema-instance");
-                    nsmgr.AddNamespace("pc", "http://schemas.microsoft.com/office/infopath/2007/PartnerControls");
-                    nsmgr.AddNamespace("sp", "89F623BB-A44F-43F7-87CC-39ADE3D33226");
+                propertiesXDocument.SetElementValue("Classification", "SOMEDOCNUMBER");
+                propertiesXDocument.SetElementValue("Releasability", "SOMEDOCNUMBER");
+                propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", DateTime.Now));
+                propertiesXDocument.SetElementValue("DocumentNumber", "SOMEDOCNUMBER");
+                propertiesXDocument.SetElementValue("Meeting", "11");
+                propertiesXDocument.SetElementValue("Revision", "0");
+                propertiesXDocument.SetElementValue("Originator", "SOMEDOCNUMBER");
+                
+                propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
 
-                    var node = xmlDocument.SelectSingleNode("/p:properties/documentManagement/sp:DocumentNumber", nsmgr);
-                    if (node != null)
-                    {
-                        node.InnerText = "GBR";
-                    }
-                    xmlDocument.Save(xmlPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
-                }
+                document.PackageProperties.Title = model.Title;
 
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
                 document.MainDocumentPart.Document.Save();
@@ -290,6 +289,25 @@ namespace Nato.Cms.App.Web.Controllers
 
             memoryStream.Position = 0;
             return new FileStreamResult(memoryStream, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+        }
+
+        private CustomXmlPart GetCustomXmlPartByNamespace(IEnumerable<CustomXmlPart> customXmlParts, string namespaceName)
+        {
+            foreach (var xmlPart in customXmlParts)
+            {
+                using (var xmlPartStream = xmlPart.GetStream(FileMode.Open, FileAccess.Read))
+                {
+                    var xDocument = XDocument.Load(xmlPartStream);
+
+                    if (xDocument.Root != null && xDocument.Root.Name.Namespace == namespaceName)
+                    {
+                        return xmlPart;
+                    }
+                }
+            }
+
+            throw new CustomXmlPartNotFoundException(string.Format(
+                "The root namespace {0} could not be found in any of the passed Custom XML Parts.", namespaceName));
         }
 
         /// <summary>

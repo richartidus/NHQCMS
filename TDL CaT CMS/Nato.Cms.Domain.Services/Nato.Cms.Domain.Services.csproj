@@ -45,6 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DocumentService\CustomXmlPartNotFoundException.cs" />
     <Compile Include="MembershipService\IMembershipService.cs" />
     <Compile Include="MembershipService\AspMembershipService.cs" />
     <Compile Include="UrlService\MvcUrlService.cs" />
