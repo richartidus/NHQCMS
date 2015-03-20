@@ -170,9 +170,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var entity = ConvertToDomainModel(model);
-                    Archive(entity);
-
+                    var entity = ConvertToDomainModel(model);              
+                    GetRepository<TEntity>().Archive(entity);
                     view = PrepareDeleteActionSuccessRedirect(model);
                 }
                 catch (EntityNotFoundException)
@@ -193,15 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        /// <summary>
-        /// Archives the entity
-        /// </summary>
-        /// <param name="entity"></param>
-        protected virtual void Archive(TEntity entity)
-        {
-            GetRepository<TEntity>().Archive(entity.Id);
-        }
-
+ 
         /// <summary>
         /// Prepares the redirect following successful update of an entity
         /// </summary>

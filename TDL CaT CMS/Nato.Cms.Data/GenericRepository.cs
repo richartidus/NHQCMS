@@ -2,6 +2,7 @@ using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Data.Entity.Core;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -163,13 +164,17 @@ namespace Nato.Cms.Data
         public virtual void Archive(int id)
         {
             var entity = Get(id);
-            entity.Archived = true;
-            
-            var entry = context.Entry(entity);
-            entry.State = EntityState.Modified;
-            
-            context.SaveChanges();
+            Archive(entity);
+        }
 
+        /// <summary>
+        /// Archives the supplied entity
+        /// </summary>
+        /// <param name="entity"></param>
+        public virtual void Archive(TEntity entity)
+        {
+            entity.Archived = true;
+            Save(entity);
         }
     
         /// <summary>

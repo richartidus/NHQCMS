@@ -174,5 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return RedirectToAction("Index", new { id = model.GroupId });
         }
+
+     
     }
 }
