@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models
         public SelectList Meetings { get; set; }
         public SelectList Originators { get; set; }
 
-        public IEnumerable<TSearchHitResult> ResultsResults
+        public IEnumerable<TSearchHitResult> Results
         {
             get { return m_results; }
             set { m_results = value; }
