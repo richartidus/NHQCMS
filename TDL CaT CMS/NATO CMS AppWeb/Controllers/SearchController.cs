@@ -18,12 +18,10 @@ namespace Nato.Cms.App.Web.Controllers
     public class SearchController : CmsController
     {
 
-
         public SearchController(UnitOfWork unitOfWork):base(unitOfWork)
         {
             
         }
-
 
         /// <summary>
         /// Returns view for searching a groups change proposals
@@ -67,6 +65,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 specificationBuilder.AddAnd(p=>p.Originator.Id==criteria.OriginatorId);
             }
+            if (criteria.TypeId != null)
+            {
+                specificationBuilder.AddAnd(p=>p.Type.Id==criteria.TypeId);
+            }
 
             var results = groupPapers.Where(specificationBuilder.ToSpecification().Predicate.Compile()).Select(ConvertToViewModel);
 
@@ -99,6 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.Meetings =
                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id",
                     "Number");
+            viewModel.Types = new SelectList(GetRepository<DocumentType>().Get().Where(t=>t.GetType() == typeof(PaperDocumentType)),"Id","Name");
             
             viewModel.Results = results;
             return viewModel;
