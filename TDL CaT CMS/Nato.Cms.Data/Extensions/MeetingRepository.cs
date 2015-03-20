@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
         public static IEnumerable<Meeting> Get(this GenericRepository<Meeting> repository, Group group)
         {
-            var meetingsForGroup = repository.Get(meeting => meeting.Group.Equals(group));     
+            var meetingsForGroup = repository.Get(meeting => meeting.Group.Id == group.Id);     
             return meetingsForGroup;
         }
 
