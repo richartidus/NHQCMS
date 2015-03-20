@@ -1,10 +1,10 @@
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -18,9 +18,9 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         private ConfigurationItemEditionModelConverter m_configurationItemEditionConverter = new ConfigurationItemEditionModelConverter();
 
-        private IConfigurationItemEditionRepository m_configurationItemEditionRepository;
+        private GenericRepository<ConfigurationItemEdition> m_configurationItemEditionRepository;
 
-        public ConfigurationItemModelConverter(IConfigurationItemEditionRepository configurationItemEditionRepository)
+        public ConfigurationItemModelConverter(GenericRepository<ConfigurationItemEdition> configurationItemEditionRepository)
         {
             m_configurationItemEditionRepository = configurationItemEditionRepository;
         }

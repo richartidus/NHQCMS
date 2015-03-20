@@ -1,6 +1,6 @@
 using System;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
@@ -25,9 +25,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupRepository">Repository for working with groups.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflowFromAccessRequest(IAccessRequest request,
-            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository,
-            INotificationRepository notificationRepository, IGroupRepository groupRepository,
+             GenericRepository<NatoRankTitle>  rankTitleRepository, GenericRepository<DocumentOwner>documentOwnerRepository,
+            GenericRepository<User> userRepository, GenericRepository<Account> accountRepository,
+            GenericRepository<Notification> notificationRepository, GenericRepository<Group> groupRepository,
             IUrlService urlService, IMailHandler mailHandler)
         {
             return GetWorkflow(request.Status, request.OrganisationId,
@@ -51,9 +51,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="groupRepository">Repository for working with groups.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         public static IAccessRequestWorkflow GetWorkflowForAccount(Account account,
-            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository,
-            INotificationRepository notificationRepository, IGroupRepository groupRepository,
+            GenericRepository<NatoRankTitle> rankTitleRepository, GenericRepository<DocumentOwner> documentOwnerRepository,
+            GenericRepository<User> userRepository, GenericRepository<Account>  accountRepository,
+            GenericRepository<Notification> notificationRepository, GenericRepository<Group> groupRepository,
             IUrlService urlService, IMailHandler mailHandler)
         {
             var organisationId = default(int);
@@ -87,9 +87,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
         private static IAccessRequestWorkflow GetWorkflow(User.Statuses? status, int? organisationId,
-            INatoRankTitleRepository rankTitleRepository, IDocumentOwnerRepository documentOwnerRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository,
-            INotificationRepository notificationRepository, IGroupRepository groupRepository,
+            GenericRepository<NatoRankTitle> rankTitleRepository, GenericRepository<DocumentOwner> documentOwnerRepository,
+            GenericRepository<User> userRepository, GenericRepository<Account> accountRepository,
+            GenericRepository<Notification> notificationRepository, GenericRepository<Group> groupRepository,
             IUrlService urlService, IMailHandler mailHandler, Account account = null)
         {
             var workflow = default(IAccessRequestWorkflow);

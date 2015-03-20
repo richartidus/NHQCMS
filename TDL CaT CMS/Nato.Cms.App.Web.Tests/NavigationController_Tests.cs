@@ -7,7 +7,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
-            var controller = new NavigationController(mockMembershipService.Object, mockProfileService.Object, RepositoryFacadeMocker.MockFacade().Object);
+            var controller = new NavigationController(mockMembershipService.Object, mockProfileService.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
 
             var result = controller.SideBar() as PartialViewResult;
 
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NtdlipActiveTest()
         {
-            var mockMembership = RepositoryFacadeMocker.MockMembershipService().Object;
+            var mockMembership = UnitOfWorkMocker.MockMembershipService().Object;
             var mockProfile = new Mock<IProfileService>().Object;
             
             var mockFacade = SetUpRepositoryFacadeForNtdlipActiveTest();
@@ -58,23 +58,23 @@ namespace Nato.Cms.App.Web.Tests
         /// Helper function for the Ntdlip active test
         /// </summary>
         /// <returns>New repository facade for test</returns>
-        private RepositoryFacade SetUpRepositoryFacadeForNtdlipActiveTest()
+        private UnitOfWork SetUpRepositoryFacadeForNtdlipActiveTest()
         {
             Group sampleGroup = new Group(3, "TDL CaT")
             {
                 DocumentPrefix = "TDL",
                 GroupType = GroupType.CATLevel
             };
-            var groupRepo = new Mock<IGroupRepository>();
+            var groupRepo = new Mock<GenericRepository<Group>>();
 
             groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
 
-            var accRepo = new Mock<IAccountRepository>();
+            var accRepo = new Mock<GenericRepository<Account>>();
             Account account = new Account
             {
                 Group = sampleGroup,
                 Role = Account.Roles.Manager,
-                User = RepositoryFacadeMocker.MockUserSetup().Object.Get(1),
+                User = UnitOfWorkMocker.MockUserSetup().Object.Get(1),
                 Approved = true,
                 Activated = true,
                 Status = Account.AccountStatus.Activated
@@ -85,11 +85,14 @@ namespace Nato.Cms.App.Web.Tests
                 account
             });
 
-            var mockFacade = RepositoryFacadeMocker.MockFacade().Object;
-            mockFacade.GroupRepository = groupRepo.Object;
-            mockFacade.AccountRepository = accRepo.Object;
-            mockFacade.UserRepository = RepositoryFacadeMocker.MockUserSetup().Object;
-            return mockFacade;
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            
+            mockUnitOfWork.RegisterMockRepository(groupRepo.Object)
+                .RegisterMockRepository(accRepo.Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+
+
+            return mockUnitOfWork.Object;
         }
     }
 }

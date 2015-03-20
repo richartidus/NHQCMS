@@ -4,26 +4,24 @@ using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Data;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Controller for Notifications
     /// </summary>
-    public class NotificationController : Controller
+    public class NotificationController : CmsController
     {
-        /// <summary>
-        /// Repositories to use for DB access
-        /// </summary>
-        private readonly RepositoryFacade m_repositoryFacade = default(RepositoryFacade);
-
+       
         /// <summary>
         /// Creates a new NotificationController and sets the repository facade to use.
         /// </summary>
         /// <param name="repositoryFacade">The repository facade to use for data access.</param>
-        public NotificationController(RepositoryFacade repositoryFacade)
+        public NotificationController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            m_repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>
@@ -33,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var userEmail = Membership.GetUser().Email;
-            var notifications = m_repositoryFacade.NotificationRepository.Get().Where(x => x.User.Email == userEmail).OrderByDescending(x => x.Time);
+            var notifications =  GetRepository<Notification>().Get().Where(x => x.User.Email == userEmail).OrderByDescending(x => x.Time);
 
             return View("Index", notifications);
         }
@@ -46,9 +44,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Open(int id)
         {
             ActionResult action;
-            var currentUser = m_repositoryFacade.UserRepository.Get().FirstOrDefault(x => x.Email == Membership.GetUser().Email);
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email == Membership.GetUser().Email);
 
-            var notification = m_repositoryFacade.NotificationRepository.Get(id);
+            var notification = GetRepository<Notification>().Get(id);
 
             if (notification == null || notification.User.Email != currentUser.Email)
             {
@@ -57,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 notification.Read = true;
-                m_repositoryFacade.NotificationRepository.Save(notification);
+                GetRepository<Notification>().Save(notification);
 
                 if (!string.IsNullOrWhiteSpace(notification.Action)
                     && !string.IsNullOrWhiteSpace(notification.Controller))
@@ -81,9 +79,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Delete(int id)
         {
             ActionResult action;
-            var currentUser = m_repositoryFacade.UserRepository.Get().FirstOrDefault(x => x.Email == Membership.GetUser().Email);
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email == Membership.GetUser().Email);
 
-            var notification = m_repositoryFacade.NotificationRepository.Get(id);
+            var notification = GetRepository<Notification>().Get(id);
 
             if (notification == null || notification.User.Email != currentUser.Email)
             {
@@ -92,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
 
-                m_repositoryFacade.NotificationRepository.Delete(notification.Id);
+                GetRepository<Notification>().Delete(notification.Id);
 
                 action = RedirectToAction("Index", "Notification");
             }

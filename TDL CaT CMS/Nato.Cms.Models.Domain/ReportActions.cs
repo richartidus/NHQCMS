@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
     /// Object representation of an Acton for the Report.
     /// A ReportAction belongs to an Agenda Item.
     /// </summary>
-    public class ReportAction : DataStoreEntityBase<int>
+    public class ReportAction : DataStoreEntityBase
     {
         protected ReportAction() { }
 
