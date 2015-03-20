@@ -1,16 +1,13 @@
-using System;
+
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Base class from which change proposal document groups can inherit from 
     /// </summary>
-    public abstract class ChangeProposalGroupBase:DataStoreEntityBase<int>
+    public abstract class ChangeProposalGroupBase:DataStoreEntityBase
     {
         private ICollection<ChangeProposal> m_changeProposals = new Collection<ChangeProposal>();
         private ICollection<CommentSheet> m_commentSheets = new Collection<CommentSheet>();

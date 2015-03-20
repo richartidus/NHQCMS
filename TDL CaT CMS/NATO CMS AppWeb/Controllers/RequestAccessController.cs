@@ -11,6 +11,7 @@ using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
@@ -24,13 +25,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     [AllowAnonymous]
     [RequireAnonymous]
-    public class RequestAccessController : Controller
-    {
-        /// <summary>
-        /// Repositories to use for DB access.
-        /// </summary>
-        private readonly RepositoryFacade m_repositoryFacade = default(RepositoryFacade);
-
+    public class RequestAccessController : CmsController
+    {     
         /// <summary>
         /// Service for working with URLs.
         /// </summary>
@@ -53,9 +49,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="logger">Service for adding log entries.</param>
-        public RequestAccessController(RepositoryFacade repositoryFacade, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
+        public RequestAccessController(UnitOfWork unitOfWork , IUrlService urlService, IMailHandler mailHandler, ILogger logger):base(unitOfWork)
         {
-            m_repositoryFacade = repositoryFacade;
+            
             m_urlService = urlService;
             m_mailHandler = mailHandler;
             m_logger = logger;
@@ -99,9 +95,9 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(model,
-                            m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.DocumentOwnerRepository,
-                            m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
-                            m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
+                            GetRepository<NatoRankTitle>(), GetRepository<DocumentOwner>(),
+                            GetRepository<User>(), GetRepository<Account>(),
+                            GetRepository<Notification>(), GetRepository<Group>(),
                             m_urlService, m_mailHandler);
                         
                         workflow.CreateRequest(model);
@@ -175,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>New DbContextTransaction via the repository facade.</returns>
         private ITransaction NewDbTransaction()
         {
-            return m_repositoryFacade.UserRepository.BeginTransaction();
+            return GetRepository<User>().BeginTransaction();
         }
 
         /// <summary>
@@ -185,20 +181,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            model.Groups = new SelectList(m_repositoryFacade.GroupRepository.Get(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
+            model.Groups = new SelectList(GetRepository<Group>().Get(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
 
-            model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+            model.Titles = new SelectList(GetRepository<NatoRankTitle>().Get()
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
                 .OrderBy(title => title.Name), "Id", "Name");
-            model.Ranks = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+            model.Ranks = new SelectList(GetRepository<NatoRankTitle>().Get()
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
                 .OrderBy(title => title.Name), "Id", "Name");
 
-            model.Nations = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>()
+            model.SupportStaffs = new SelectList(GetRepository<SupportStaff>().Get()
                 .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
 
             return model;
@@ -210,7 +206,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of NATO organisations.</returns>
         private List<NatoBody> GetOrganisations()
         {
-            var organisations = m_repositoryFacade.DocumentOwnerRepository.Get<NatoBody>().ToList();
+            var organisations = GetRepository<NatoBody>().Get().ToList();
             organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
             organisations.OrderBy(natoBody => natoBody.Name);
 

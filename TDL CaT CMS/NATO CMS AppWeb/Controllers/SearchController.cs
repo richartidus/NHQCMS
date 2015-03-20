@@ -6,6 +6,8 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -13,15 +15,13 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for document search views
     /// </summary>
-    public class SearchController : Controller
+    public class SearchController : CmsController
     {
 
-        private RepositoryFacade m_facade;
 
-
-        public SearchController(RepositoryFacade facade)
+        public SearchController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            m_facade = facade;
+            
         }
 
 
@@ -48,6 +48,32 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        public PartialViewResult SearchPapers(PaperSearchViewModel criteria)
+        {
+            //build query
+            var group = GetRepository<Group>().Get(criteria.GroupId);
+            var groupPapers =   GetRepository<Paper>().GetPublished<Paper>(group);
+            var specificationBuilder = new SpecificationBuilder<Paper>();
+
+            if (!string.IsNullOrEmpty(criteria.Title))
+            {
+                specificationBuilder.AddAnd(p=>p.Title.ToLower().Contains(criteria.Title.ToLower()));
+            }
+            if (criteria.MeetingId != null)
+            {
+                specificationBuilder.AddAnd(p=>p.GetPublishedRevisions().Any(r => r.Meeting.Id ==criteria.MeetingId));
+            }
+            if (criteria.OriginatorId != null)
+            {
+                specificationBuilder.AddAnd(p=>p.Originator.Id==criteria.OriginatorId);
+            }
+
+            var results = groupPapers.Where(specificationBuilder.ToSpecification().Predicate.Compile()).Select(ConvertToViewModel);
+
+               
+            return PartialView("_PaperResultsPartial",results);
+        }
+
         /// <summary>
         /// Builds the view model to return
         /// </summary>
@@ -55,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private PaperSearchViewModel BuildViewModel(int groupId)
         {
-            var group = m_facade.GroupRepository.Get(groupId);
+            var group = GetRepository<Group>().Get(groupId);
             
             var viewModel = new PaperSearchViewModel()
             {
@@ -63,15 +89,15 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupName = @group.Name
             };
 
-            var papers = m_facade.DocumentRepository.GetPublished<Paper>(@group);            
+            var papers = GetRepository<Paper>().GetPublished<Paper>(@group);            
             
             var results = papers.Select
                 (ConvertToViewModel
                 ).OrderBy(p => p.Title);
 
-            viewModel.Originators = new SelectList(m_facade.DocumentOwnerRepository.Get<DocumentOwner>().OrderBy(o=>o.GetType().Name).ThenBy(o=>o.Name),"Id","Name");
+            viewModel.Originators = new SelectList(GetRepository<DocumentOwner>().Get().OrderBy(o=>o.GetType().Name).ThenBy(o=>o.Name),"Id","Name");
             viewModel.Meetings =
-                new SelectList(m_facade.MeetingRepository.Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id",
+                new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id",
                     "Number");
             
             viewModel.Results = results;

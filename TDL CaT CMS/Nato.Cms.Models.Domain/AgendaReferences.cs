@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Model for the References in the Meeting Management Module.
     /// </summary>
-    public class AgendaReferences : DataStoreEntityBase< int>
+    public class AgendaReferences : DataStoreEntityBase
     {
         /// <summary>
         /// Order that the item should appear on the view.

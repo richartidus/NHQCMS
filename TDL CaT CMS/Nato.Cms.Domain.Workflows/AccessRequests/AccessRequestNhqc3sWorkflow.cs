@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
@@ -26,11 +26,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        public AccessRequestNhqc3sWorkflow(INatoRankTitleRepository rankTitleRepository,
-            IDocumentOwnerRepository documentOwnerRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository,
-            INotificationRepository notificationRepository,
-            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler,
+        public AccessRequestNhqc3sWorkflow(GenericRepository<NatoRankTitle> rankTitleRepository,
+            GenericRepository<DocumentOwner> documentOwnerRepository,
+            GenericRepository<User> userRepository, GenericRepository<Account> accountRepository,
+            GenericRepository<Notification> notificationRepository,
+            GenericRepository<Group> groupRepository, IUrlService urlService, IMailHandler mailHandler,
             Account account = null)
             : base(
                 rankTitleRepository, documentOwnerRepository, userRepository, accountRepository,

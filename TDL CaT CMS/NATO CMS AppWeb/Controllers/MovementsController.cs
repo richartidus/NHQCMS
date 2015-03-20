@@ -1,25 +1,27 @@
 using System;
 using System.Linq;
 using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     [RequireSuperUser]
-    public class MovementsController : Controller
+    public class MovementsController : CmsController
     {
-        private readonly RepositoryFacade _repositoryFacade;
+        
 
         /// <summary>
         /// constructor
         /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public MovementsController(RepositoryFacade repositoryFacade)
+        /// <param name="unitOfWork"></param>
+        public MovementsController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+           
         }
      
         #region Movement History
@@ -60,10 +62,10 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     MovementHistory history = ConvertToMovementHistory(model);
-                    history.Movemnt = _repositoryFacade.MovementRepository.Get(history.MovementId);
-                    history.ChangeProp = _repositoryFacade.DocumentRepository.Get<ChangeProposal>(history.ChangePropId);
+                    history.Movemnt = GetRepository<Movement>().Get(history.MovementId);
+                    history.ChangeProp = GetRepository<ChangeProposal>().Get(history.ChangePropId);
                     
-                    _repositoryFacade.MovementHistoryRepository.Save(history);
+                    GetRepository<MovementHistory>().Save(history);
 
                     view = RedirectToAction("Document", "Documents", new { docId = model.DocumentId });
                 }

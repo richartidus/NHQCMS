@@ -1,7 +1,5 @@
 using System;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations.Schema;
-using DocumentFormat.OpenXml.Office2010.Word;
+
 
 
 namespace Nato.Cms.Models.Domain
@@ -9,7 +7,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Revision of a document
     /// </summary>
-    public class Revision : DataStoreEntityBase< int>
+    public class Revision : DataStoreEntityBase
     {
         private Meeting m_meeting;
         private File m_file;

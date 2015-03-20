@@ -7,6 +7,9 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// View model for the paper search view
+    /// </summary>
     public class PaperSearchViewModel
     {
         private IEnumerable<PaperSearchHitViewModel> m_results = new List<PaperSearchHitViewModel>();
@@ -16,11 +19,11 @@ namespace Nato.Cms.App.Web.Models
 
         public string Title { get; set; }
         [DisplayName("Meeting")]
-        public int MeetingId { get; set; }
+        public int? MeetingId { get; set; }
         [DisplayName("Originator")]
-        public int OriginatorId { get; set; }
+        public int? OriginatorId { get; set; }
         [DisplayName("Type")]
-        public int TypeId { get; set; }
+        public int? TypeId { get; set; }
 
 
         public SelectList Meetings { get; set; }

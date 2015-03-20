@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Represents a Data Link
     /// </summary>
-    public class DataLink : DataStoreEntityBase< int>
+    public class DataLink : DataStoreEntityBase
     {
         /// <summary>
         /// Name of the Data Link

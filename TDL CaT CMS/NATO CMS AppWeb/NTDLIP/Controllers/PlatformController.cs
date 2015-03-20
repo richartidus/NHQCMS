@@ -3,30 +3,33 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.NTDLIP;
+
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
 using Nato.Cms.Common;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
     /// <summary>
     /// Controller responsible NTDLIP main view
     /// </summary>
-    public class PlatformController : Controller
+    public class PlatformController : CmsController
     {
-        private readonly NtdlipFacade _facade;
+        
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="facade">The facade this controller will use to interact with the database</param>
-        public PlatformController(NtdlipFacade facade)
+        public PlatformController(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            _facade = facade;
+            
         }
 
         /// <summary>
@@ -41,7 +44,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             MainViewModel model = CreateMainViewModel();
 
-            var platforms = _facade.PlatformRepository.Get();
+            var platforms =GetRepository<Platform>().Get();
             model.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
 
             return View("../../NTDLIP/Views/Platform/Index", model);
@@ -144,7 +147,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Boolean value indicating whether a platform exists</returns>
         private bool PlatformExists(int platformId)
         {
-            var platform = _facade.PlatformRepository.Get(platformId);
+            var platform = GetRepository<Platform>().Get(platformId);
             return platform != null;
         }
 
@@ -156,7 +159,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private PlatformDetailsViewModel CreateDetailsViewModel(int platformID)
         {
      
-            var platform = _facade.PlatformRepository.Get(platformID);
+            var platform = GetRepository<Platform>().Get(platformID);
           
                 var model = new PlatformDetailsViewModel()
                 {
@@ -185,7 +188,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>JSON object containing the Data Link object</returns>
         public JsonResult GetModelDataLink(int platformId, int dataLinkId)
         {
-           var platform = _facade.PlatformRepository.Get(platformId);
+           var platform = GetRepository<Platform>().Get(platformId);
            var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
             return Json(new 
             { 
@@ -236,11 +239,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             if (searchCriteria == default(Specification<Platform>))
             {
-                platforms = _facade.PlatformRepository.Get();
+                platforms = GetRepository<Platform>().Get();
             }
             else
             {
-                platforms = _facade.PlatformRepository.Get(searchCriteria.Predicate);
+                platforms = GetRepository<Platform>().Get(searchCriteria.Predicate);
             }
             return platforms;
         }
@@ -320,10 +323,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
 
-            var nations = _facade.DocumentOwnerRepository.Get<Nation>().OrderBy(n => n.Name);
+            var nations =GetRepository<Nation>().Get().OrderBy(n => n.Name);
             searchModel.Nations = new SelectList(nations, "Id", "Name");
 
-            var datalinks = _facade.DataLinkRepository.Get().OrderBy(dl => dl.Name);
+            var datalinks =GetRepository<DataLink>().Get().OrderBy(dl => dl.Name);
             searchModel.DataLinks = new SelectList(datalinks, "Id", "Name");
         }
     }

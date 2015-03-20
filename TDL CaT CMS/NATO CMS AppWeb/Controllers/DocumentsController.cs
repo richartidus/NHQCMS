@@ -14,14 +14,16 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.MembershipService;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class DocumentsController : Controller
+    public class DocumentsController : CmsController
     {
-        private readonly RepositoryFacade _repositoryFacade;
+       
         private readonly IMembershipService _membershipService;
         private readonly ProfileService _profileService;
 
@@ -34,9 +36,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
         /// <param name="logger"></param>
-        public DocumentsController(RepositoryFacade repositoryFacade, IMembershipService membershipService, ProfileService profileService, ILogger logger)
+        public DocumentsController(UnitOfWork unitOfWork, IMembershipService membershipService, ProfileService profileService, ILogger logger):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
             _membershipService = membershipService;
             _profileService = profileService;
             m_logger = logger;
@@ -166,9 +168,10 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("documentId", GroupSource.DocumentFileId)]
         public ActionResult CheckedOutDocument(int documentId, bool uploaded)
         {
-            DocumentsViewModel model = ConvertToViewModel(_repositoryFacade.RevisionRepository.Get(documentId));
+            DocumentsViewModel model = ConvertToViewModel(GetRepository<Revision>().Get(documentId));
             string fileLocation = string.Empty;
-            string fileName = string.Format("{0}{1}", model.Name, _repositoryFacade.FileRepository.Get(documentId).Type.Extension);
+            var extension = GetRepository<Cms.Models.Domain.File>().Get(documentId).Type.Extension;
+            string fileName = string.Format("{0}{1}", model.Name, extension);
             string result = string.Empty;
 
             if (!uploaded)
@@ -186,10 +189,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult RejectDocument(int docId)
         {
-            Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
+            Revision doc =GetRepository<Revision>().Get(docId);
             doc.Status=RevisionStatus.Draft;
-            _repositoryFacade.RevisionRepository.Save(doc);
-            return RedirectToAction("PendingDocuments", "Documents", new { groupId = _repositoryFacade.RevisionRepository.Get(docId).Meeting.GroupId });
+            GetRepository<Revision>().Save(doc);
+            return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
         }
 
         /// <summary>
@@ -199,9 +202,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult RequestPublish(int docId)
         {
-            Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
+            Revision doc = GetRepository<Revision>().Get(docId);
             doc.Status=RevisionStatus.ApprovalPending;
-            _repositoryFacade.RevisionRepository.Save(doc);
+            GetRepository<Revision>().Save(doc);
 
             return RedirectToAction("Document", new { docId });
         }
@@ -279,7 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult EditDocument(string docName, int docId)
         {
-            Revision docFile = _repositoryFacade.RevisionRepository.Get(docId);
+            Revision docFile = GetRepository<Revision>().Get(docId);
             string fileLocation;
             string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
             string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
@@ -301,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult ViewDocument(string docName, int docId)
         {
-            Revision docFile = _repositoryFacade.RevisionRepository.Get(docId);        
+            Revision docFile = GetRepository<Revision>().Get(docId);        
             string fileLocation;
             string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
             string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
@@ -324,7 +327,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult ButtonAction(int docId, int action, string message)
         {
-            Revision docFile = _repositoryFacade.RevisionRepository.Get(docId);
+            Revision docFile = GetRepository<Revision>().Get(docId);
             ActionResult view = null;
             string result;
             string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
@@ -338,8 +341,8 @@ namespace Nato.Cms.App.Web.Controllers
                 case (int)SharepointActionEnum.CheckIn:
                     result =
                         LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name, fileName, message,
-                            _repositoryFacade.UserRepository.Get()
-                            .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
+                            GetRepository<User>().Get()
+                            .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,GetRepository<User>(), GetRepository<Account>()).CmsUser))
                             .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
 
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
@@ -369,7 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (file == null || file.ContentLength <= 0)
                 return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded = true });
 
-            var docfile = _repositoryFacade.RevisionRepository.Get(docId);
+            var docfile = GetRepository<Revision>().Get(docId);
             
             if (docfile != null)
             {

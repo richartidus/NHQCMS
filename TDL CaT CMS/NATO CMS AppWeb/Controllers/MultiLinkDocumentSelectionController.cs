@@ -5,24 +5,22 @@ using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class MultiLinkDocumentSelectionController:Controller
+    public class MultiLinkDocumentSelectionController:CmsController
     {
-        /// <summary>
-        /// private vars for connecting to the repositories
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade;
+     
 
         /// <summary>
         /// constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public MultiLinkDocumentSelectionController(RepositoryFacade repositoryFacade)
+        public MultiLinkDocumentSelectionController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>
@@ -98,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddSelectedFileToDocumentsLinkList(int fileId)
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            Revision file = _repositoryFacade.RevisionRepository.Get(fileId);
+            Revision file = GetRepository<Revision>().Get(fileId);
             if (model.DocumentLink == null)
                 model.DocumentLink = new List<Revision> {file};
             else if(!model.DocumentLink.Exists(f=>f.Id.Equals(file.Id)))

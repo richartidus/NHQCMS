@@ -3,13 +3,12 @@ using Moq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.App.Web.Tests;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -26,7 +25,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ConvertToConfigurationItemViewModel_Test()
         {
-            var mockRepository = new Mock<IConfigurationItemEditionRepository>() { DefaultValue = DefaultValue.Mock };
+            var mockRepository = new Mock<GenericRepository<ConfigurationItemEdition>>() { DefaultValue = DefaultValue.Mock };
 
             var domainModel = CreateConfigurationItem();
             var converter = new ConfigurationItemModelConverter(mockRepository.Object);
