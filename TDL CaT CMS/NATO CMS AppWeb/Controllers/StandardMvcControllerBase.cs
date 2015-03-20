@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    GetRepository<TEntity>().Archive(entity.Id);
+                    Archive(entity);
 
                     view = PrepareDeleteActionSuccessRedirect(model);
                 }
@@ -191,6 +191,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Archives the entity
+        /// </summary>
+        /// <param name="entity"></param>
+        protected virtual void Archive(TEntity entity)
+        {
+            GetRepository<TEntity>().Archive(entity.Id);
         }
 
         /// <summary>
