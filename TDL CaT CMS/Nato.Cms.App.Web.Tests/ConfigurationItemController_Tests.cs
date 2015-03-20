@@ -21,7 +21,6 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class ConfigurationItemController_Tests
     {
-
         /// <summary>
         /// Number of times the save method of the sample nation repository has been called
         /// </summary>
