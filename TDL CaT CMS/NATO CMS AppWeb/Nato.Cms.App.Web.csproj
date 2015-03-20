@@ -174,7 +174,6 @@
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Controllers\NatoBodyController.cs" />
     <Compile Include="Helpers\ModelStateExtensions.cs" />
-    <Compile Include="Helpers\XDocumentExtensions.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />

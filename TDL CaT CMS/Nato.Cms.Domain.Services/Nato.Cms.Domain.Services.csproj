@@ -30,6 +30,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.SharePoint.Client, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.SharePoint.Client.Runtime, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Web" />
@@ -43,9 +46,13 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DocumentService\CustomXmlPartNotFoundException.cs" />
+    <Compile Include="DocumentService\WorkingPaperModel.cs" />
+    <Compile Include="DocumentService\WorkingPaperFactory.cs" />
+    <Compile Include="DocumentService\XDocumentExtensions.cs" />
     <Compile Include="MembershipService\IMembershipService.cs" />
     <Compile Include="MembershipService\AspMembershipService.cs" />
     <Compile Include="UrlService\MvcUrlService.cs" />
@@ -65,6 +72,10 @@
     <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
       <Project>{26ACE502-DCAA-4046-B780-BB67F0248A0E}</Project>
       <Name>Nato.Cms.Models.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
+      <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>
+      <Name>Nato.Cms.SharePoint</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

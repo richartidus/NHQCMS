@@ -251,78 +251,50 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("GroupId")]
         public ActionResult NewWorkingPaper(NewWorkingPaperViewModel model)
         {
-            //var result = default(ActionResult);
+            var result = default(ActionResult);
 
-            //return View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(model));
-
-            var classification = GetRepository<Classification>().Get(model.ClassificationId);
-            var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
-
-            var group = GetRepository<Group>().Get(model.GroupId);
-
-            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
-                GetRepository<User>(), GetRepository<Account>()).CmsUser;
-
-            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-
-            var documentNumber = GetWorkingPaperDocumentNumberPrefix(currentMeeting, currentUser.GetParticipatingEntity());
-
-            documentNumber += model.Title;
-
-            var spContext = new SharePointContextFactory(this.GetSharePointCookie(), m_logger).GetSharePointContext();
-            var documentTemplate = spContext.Web.AvailableContentTypes.GetById(SharePointContentTypes.WORKING_PAPER.GetId());
-            spContext.Load(documentTemplate);
-            spContext.ExecuteQuery();
-
-            var memoryStream = new MemoryStream();
-            
-            var serverstream = Microsoft.SharePoint.Client.File.OpenBinaryDirect(spContext, documentTemplate.DocumentTemplateUrl.Substring(1)).Stream;
-            serverstream.CopyTo(memoryStream);
-            using (var document = WordprocessingDocument.Open(memoryStream, true))
+            if (ModelState.IsValid)
             {
-                var propertiesPart = GetCustomXmlPartByNamespace(document.MainDocumentPart.CustomXmlParts,
-                    "http://schemas.microsoft.com/office/2006/metadata/properties");
-                var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                propertiesXDocument.SetElementValue("Classification", classification.Name);
-                propertiesXDocument.SetElementValue("Releasability", releasability.Name);
-                propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", DateTime.Now));
-                propertiesXDocument.SetElementValue("DocumentNumber", documentNumber);
-                propertiesXDocument.SetElementValue("Meeting", GetCurrentMeeting(group).Number.ToString());
-                propertiesXDocument.SetElementValue("Revision", "0");
-                propertiesXDocument.SetElementValue("Originator", currentUser.GetParticipatingEntity().Abbreviation);
-                
-                propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
+                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
+                var group = GetRepository<Group>().Get(model.GroupId);
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+                var originator = currentUser.GetParticipatingEntity();
 
-                document.PackageProperties.Title = model.Title;
+                var documentNumber = GetWorkingPaperDocumentNumberPrefix(currentMeeting, originator);
+                documentNumber += model.Title;
 
-                document.ChangeDocumentType(WordprocessingDocumentType.Document);
-                document.MainDocumentPart.Document.Save();
-                document.Close();
-            }
-
-            memoryStream.Position = 0;
-            return new FileStreamResult(memoryStream, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"){ FileDownloadName = documentNumber + ".docx" };
-        }
-
-        private CustomXmlPart GetCustomXmlPartByNamespace(IEnumerable<CustomXmlPart> customXmlParts, string namespaceName)
-        {
-            foreach (var xmlPart in customXmlParts)
-            {
-                using (var xmlPartStream = xmlPart.GetStream(FileMode.Open, FileAccess.Read))
+                var workingPaperModel = new WorkingPaperModel
                 {
-                    var xDocument = XDocument.Load(xmlPartStream);
+                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+                    Originator = currentUser.GetParticipatingEntity(),
+                    Meeting = currentMeeting,
+                    DocumentNumber = documentNumber,
+                    DocumentDate = DateTime.Now,
+                    Revision = 0,
+                    Title = model.Title
+                };
 
-                    if (xDocument.Root != null && xDocument.Root.Name.Namespace == namespaceName)
-                    {
-                        return xmlPart;
-                    }
-                }
+                var workingPaperCreator = new WorkingPaperFactory(sharePointFactory.GetSharePointContext(),
+                    workingPaperModel);
+
+                result = new FileStreamResult(workingPaperCreator.GenerateDocumentStream(), WorkingPaperFactory.WORD_DOCUMENT_CONTENT_TYPE)
+                {
+                    FileDownloadName = workingPaperCreator.GenerateFileName()
+                };
+            }
+            else
+            {
+                result = View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(model));
             }
 
-            throw new CustomXmlPartNotFoundException(string.Format(
-                "The root namespace {0} could not be found in any of the passed Custom XML Parts.", namespaceName));
+            return result;
         }
+
+        
 
         /// <summary>
         /// Populates the NewWorkingPaperViewModel with data needed by the view.
