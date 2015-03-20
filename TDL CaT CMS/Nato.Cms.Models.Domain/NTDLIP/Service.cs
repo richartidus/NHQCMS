@@ -3,7 +3,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
     /// <summary>
     /// Represents a Military service
     /// </summary>
-    public class Service: DataStoreEntityBase<int>
+    public class Service: DataStoreEntityBase
     {
         /// <summary>
         /// Name of the service

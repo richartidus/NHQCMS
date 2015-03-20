@@ -1,7 +1,7 @@
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
-using Nato.Cms.Data.NTDLIP.ModelMapping;
+using System.Data.Entity.ModelConfiguration.Conventions;
 
 namespace Nato.Cms.Data
 {
@@ -89,6 +89,7 @@ namespace Nato.Cms.Data
         private void SetUpDatabaseConventions(DbModelBuilder modelBuilder)
         {
             modelBuilder.Conventions.Add(new DateConvention());
+            modelBuilder.Conventions.Remove(new PluralizingEntitySetNameConvention());
         }
 
     }

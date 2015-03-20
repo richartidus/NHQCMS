@@ -6,7 +6,10 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Services;
 using System;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Models.Domain;
+using User = Microsoft.SharePoint.Client.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -14,26 +17,22 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for navigation menus.
     /// </summary>
     [AllowAnonymous]
-    public class NavigationController : Controller
+    public class NavigationController : CmsController
     {
         private readonly IMembershipService m_membershipService;
 
         private readonly IProfileService m_profileService;
 
-        /// <summary>
-        /// Repository for groups
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
-
+        
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public NavigationController(IMembershipService membershipService, IProfileService profileService, RepositoryFacade repositoryFacade)
+        public NavigationController(IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork):base(unitOfWork)
         {
             m_membershipService = membershipService;
             m_profileService = profileService;
-            _repositoryFacade = repositoryFacade;
+           
         }
 
         /// <summary>
@@ -52,13 +51,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var userEmail = Membership.GetUser().Email;
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<Cms.Models.Domain.User>(),GetRepository<Account>());
                 var groups = currentUser.GetActiveGroups();
 
                 var navBarModel = new NavBarModel
                 {
                     Groups = groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name }).OrderBy(x => x.Name),
-                    UnreadNotifications = _repositoryFacade.NotificationRepository.Get().Where(x => x.User.Email == userEmail && x.Read == false).OrderByDescending(x => x.Time),
+                    UnreadNotifications = GetRepository<Notification>().Get().Where(x => x.User.Email == userEmail && x.Read == false).OrderByDescending(x => x.Time),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
                     CurrentUserId = currentUser.CmsUser.Id
                 };
@@ -83,8 +82,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var group = _repositoryFacade.GroupRepository.Get(Convert.ToInt32(TempData["SideBar_GroupId"]));
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+                var group = GetRepository<Group>().Get(Convert.ToInt32(TempData["SideBar_GroupId"]));
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<Cms.Models.Domain.User>(), GetRepository<Account>());
 
                 var viewModel = new SideBarViewModel
                 {

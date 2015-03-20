@@ -4,11 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Ninject;
-using Nato.Cms.Data.Repositories;
+
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Filters
@@ -34,9 +35,9 @@ namespace Nato.Cms.App.Web.Filters
             var userId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(UserIdProperty).AttemptedValue);
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var groupRepository = kernel.Get<IGroupRepository>();
+            var groupRepository = kernel.Get<GenericRepository<Cms.Models.Domain.Group>>();
 
-            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<IUserRepository>(), kernel.Get<IAccountRepository>());
+            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<Cms.Models.Domain.User>>(), kernel.Get<GenericRepository<Cms.Models.Domain.Account>>());
             
             if(currentUser.CmsUser.Id != userId)
             {

@@ -1,13 +1,13 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,20 +15,16 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Classification actions.
     /// </summary>
     [RequireSuperUser]
-    public class ClassificationController : StandardMvcControllerBase<IClassificationRepository, ClassificationViewModel, Classification, int>
+    public class ClassificationController : StandardMvcControllerBase< ClassificationViewModel, Classification>
     {
-        /// <summary>
-        /// Repository this controller will use.
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
-
+  
         /// <summary>
         /// Constructor.
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public ClassificationController(RepositoryFacade repositoryFacade) : base(repositoryFacade.ClassificationRepository)
+        public ClassificationController(UnitOfWork unitOfWork) : base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+           
         }
 
         /// <summary>
@@ -37,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing Index page.</returns>
         public ActionResult Index()
         {
-            var classifications = _repositoryFacade.ClassificationRepository.Get()
+            var classifications = GetRepository<Classification>().Get()
                 .Select(classification => new ClassificationViewModel
                 {
                     Id = classification.Id,

@@ -1,7 +1,5 @@
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +7,7 @@ using System.Web;
 using System.Web.Mvc;
 using Ninject;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
@@ -45,10 +44,10 @@ namespace Nato.Cms.App.Web.Filters
             var reportId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(ReportIdProperty).AttemptedValue);
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var groupRepository = kernel.Get<IGroupRepository>();
-            var reportRepository = kernel.Get<IReportRepository>();
+            var groupRepository = kernel.Get<GenericRepository<Group>>();
+            var reportRepository = kernel.Get<GenericRepository<Report>>();
 
-            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<IUserRepository>(), kernel.Get<IAccountRepository>());
+            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<User>>(), kernel.Get<GenericRepository<Account>>());
             var report = reportRepository.Get(reportId);
 
             var group = groupRepository.Get(report.Meeting.Group.Id);

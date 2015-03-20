@@ -1,7 +1,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
@@ -122,14 +122,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Work flow from the factory.</returns>
         private IAccessRequestWorkflow GetAccessRequestWorkflowWithMockedRepos(IAccessRequest model)
         {
-            var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
-            var participatingEntityRepo = new Mock<IDocumentOwnerRepository>().Object;
-            var userRepo = new Mock<IUserRepository>().Object;
-            var accountRepo = new Mock<IAccountRepository>().Object;
-            var notificationRepo = new Mock<INotificationRepository>().Object;
+            var mockRankTitleRepo = new Mock<GenericRepository<NatoRankTitle>>().Object;
+            var participatingEntityRepo = new Mock<GenericRepository<DocumentOwner>>().Object;
+            var userRepo = new Mock<GenericRepository<User>>().Object;
+            var accountRepo = new Mock<GenericRepository<Account>>().Object;
+            var notificationRepo = new Mock<GenericRepository<Notification>>().Object;
             var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
-            var mockGroupRepo = new Mock<IGroupRepository>().Object;
+            var mockGroupRepo = new Mock<GenericRepository<Group>>().Object;
 
             return AccessRequestFactory.GetWorkflowFromAccessRequest(model,
                 mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo,
@@ -143,14 +143,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Work flow from the factory.</returns>
         private IAccessRequestWorkflow GetAccessRequestWorkflowWithMockedRepos(Account account)
         {
-            var mockRankTitleRepo = new Mock<INatoRankTitleRepository>().Object;
-            var participatingEntityRepo = new Mock<IDocumentOwnerRepository>().Object;
-            var userRepo = new Mock<IUserRepository>().Object;
-            var accountRepo = new Mock<IAccountRepository>().Object;
-            var notificationRepo = new Mock<INotificationRepository>().Object;
+            var mockRankTitleRepo = new Mock<GenericRepository<NatoRankTitle>>().Object;
+            var participatingEntityRepo = new Mock<GenericRepository<DocumentOwner>>().Object;
+            var userRepo = new Mock<GenericRepository<User>>().Object;
+            var accountRepo = new Mock<GenericRepository<Account>>().Object;
+            var notificationRepo = new Mock<GenericRepository<Notification>>().Object;
             var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
-            var mockGroupRepo = new Mock<IGroupRepository>().Object;
+            var mockGroupRepo = new Mock<GenericRepository<Group>>().Object;
 
             return AccessRequestFactory.GetWorkflowForAccount(account,
                 mockRankTitleRepo, participatingEntityRepo, userRepo, accountRepo,
