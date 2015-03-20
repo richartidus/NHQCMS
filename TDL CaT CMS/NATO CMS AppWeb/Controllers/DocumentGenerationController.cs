@@ -25,7 +25,9 @@ using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Ninject;
-using Nato.Cms.Data.Repositories;
+
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -68,9 +70,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            User user = _repositoryFacade.UserRepository.Get()
-                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-            var userAccount = _repositoryFacade.AccountRepository.Get().Where(ua => ua.User.Equals(user));
+            User user = GetRepository<User>().Get()
+                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser));
+            var userAccount = GetRepository<Account>().Get().Where(ua => ua.User.Equals(user));
 
             GenerateDocumentViewModel model = new GenerateDocumentViewModel
             {
@@ -310,12 +312,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model with data populated.</returns>
         private NewWorkingPaperViewModel PopulateNewWorkingPaperViewModel(NewWorkingPaperViewModel model)
         {
-            var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
+            var group = GetRepository<Group>().Get(model.GroupId);
 
             var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
-                _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser;
+                GetRepository<User>(), GetRepository<Account>()).CmsUser;
 
-            var currentMeeting = _repositoryFacade.MeetingRepository.GetCurrentMeetingForGroup(group);
+            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
             if (currentMeeting == null)
             {
@@ -340,7 +342,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>SelectList of classifications ordered by name.</returns>
         private SelectList GetClassificationsSelectList()
         {
-            var classificationsList = new SelectList(_repositoryFacade.ClassificationRepository.Get()
+            var classificationsList = new SelectList(GetRepository<Classification>().Get()
                 .OrderBy(classification => classification.Name), "Id", "Name");
             return classificationsList;
         }
@@ -351,7 +353,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>SelectList of releasabilities ordered by name.</returns>
         private SelectList GetReleasabilitiesSelectList()
         {
-            var releasabilitiesList = new SelectList(_repositoryFacade.ReleasabilityRepository.Get()
+            var releasabilitiesList = new SelectList(GetRepository<Releasability>().Get()
                 .OrderBy(releasability => releasability.Name), "Id", "Name");
             return releasabilitiesList;
         }
@@ -384,7 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The next number to be used for a working paper.</returns>
         private int GetNextWorkingPaperNumber(Meeting meeting, DocumentOwner owner)
         {
-            var currentWpCount = _repositoryFacade.DocumentRepository.Get(document =>
+            var currentWpCount = GetRepository<Document>().Get(document =>
                     document.Type.Name == "WorkingPaper"
                     && document.Originator.Id == owner.Id
                     && document.Revisions.Count(revision => revision.Meeting.Id == meeting.Id && revision.RevisionNumber == 0) > 0)
@@ -848,7 +850,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private Meeting GetCurrentMeeting(Group group)
         {
-            return _repositoryFacade.MeetingRepository.Get(group).First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
+            return GetRepository<Meeting>().Get(group).First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
         }
 
     }

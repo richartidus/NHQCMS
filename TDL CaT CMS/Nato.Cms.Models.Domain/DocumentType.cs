@@ -1,15 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Abstract class that 
     /// </summary>
-    public abstract class DocumentType:DataStoreEntityBase<int>
+    public abstract class DocumentType:DataStoreEntityBase
     {
         /// <summary>
         /// Name of the document type

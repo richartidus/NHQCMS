@@ -196,7 +196,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     dlcps.RemoveAll(alreadyVoted.Contains);
 
-                    model.Documents = GetRepository<FileRevision>().Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
+                    model.Documents = GetRepository<Revision>().Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
                     model.Movements = GetRepository<Movement>().Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
@@ -217,7 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
 
             model.NationName = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality.Name;
-            model.GroupId = GetRepository<FileRevision>().Get(model.Documents.First().Value.DocId).Meeting.GroupId;
+            model.GroupId = GetRepository<Revision>().Get(model.Documents.First().Value.DocId).Meeting.GroupId;
             model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
             return View("ConfirmVotes", model);
         }
@@ -457,7 +457,7 @@ namespace Nato.Cms.App.Web.Controllers
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
             List<int> docs = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(periodId)).Select(dv => dv.Id).ToList();
             Dictionary<int, string> nations = GetRepository<Nation>().Get().Where(n => n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
-            Dictionary<int, string> fileTypes = GetRepository<FileType>().Get().ToDictionary(k => k.Id, v => v.FileExtension);
+            Dictionary<int, string> fileTypes = GetRepository<FileType>().Get().ToDictionary(k => k.Id, v => v.Extension);
             docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, periodId, nations, fileTypes)));
 
             return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);

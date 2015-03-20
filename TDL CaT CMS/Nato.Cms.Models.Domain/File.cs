@@ -1,10 +1,9 @@
 using System;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations.Schema;
+
 
 namespace Nato.Cms.Models.Domain
 {
-    public class File : DataStoreEntityBase<int>
+    public class File : DataStoreEntityBase
     {
         public static readonly DateTime MinDateTime = new DateTime(1910, 01, 01, 00, 00, 00);
 

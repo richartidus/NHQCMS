@@ -1,8 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Diagnostics;
+
 using System.Linq;
 
 namespace Nato.Cms.Models.Domain
@@ -10,7 +9,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents Documents
     /// </summary>
-    public abstract class Document : DataStoreEntityBase<int>
+    public abstract class Document : DataStoreEntityBase
     {
         /// <summary>
         /// Private collection behind <see cref="Revisions"/>

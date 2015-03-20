@@ -505,7 +505,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentTypeViewModel = new List<DocumentTypeViewModel>();
             foreach (var item in documentTypes)
             {
-                documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Title });
+                documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Name });
             }
             documentTypeViewModel = documentTypeViewModel.OrderByDescending(type => type.Title).ToList();
 
