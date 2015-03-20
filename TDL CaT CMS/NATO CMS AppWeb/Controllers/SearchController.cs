@@ -18,12 +18,10 @@ namespace Nato.Cms.App.Web.Controllers
     public class SearchController : CmsController
     {
 
-
         public SearchController(UnitOfWork unitOfWork):base(unitOfWork)
         {
             
         }
-
 
         /// <summary>
         /// Returns view for searching a groups change proposals
