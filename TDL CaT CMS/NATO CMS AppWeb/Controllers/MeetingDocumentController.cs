@@ -108,10 +108,12 @@ namespace Nato.Cms.App.Web.Controllers
                 meetingsViewModel.Add(new MeetingViewModel
                 {
                     Id = meeting.Id,
-                    Number = meeting.Number
+                    Number = meeting.Number,
+                    Start = meeting.Start
                 });
             }
-            return Json(meetingsViewModel.OrderBy(m => m.End), JsonRequestBehavior.AllowGet);
+            meetingsViewModel = meetingsViewModel.OrderByDescending(m => m.Start).ToList();
+            return Json(meetingsViewModel, JsonRequestBehavior.AllowGet);
         }
 
         private MeetingDocumentViewModel ConvertAgendaMeetingToViewModel(IEnumerable<SectionHeader> agendaMeetings)
