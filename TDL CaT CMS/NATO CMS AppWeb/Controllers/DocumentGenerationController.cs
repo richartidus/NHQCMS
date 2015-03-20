@@ -15,6 +15,7 @@ using System.Xml.Linq;
 using Antlr.Runtime.Tree;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
@@ -31,6 +32,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.MembershipService;
+using Document = Nato.Cms.Models.Domain.Document;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -253,6 +255,20 @@ namespace Nato.Cms.App.Web.Controllers
 
             //return View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(model));
 
+            var classification = GetRepository<Classification>().Get(model.ClassificationId);
+            var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
+
+            var group = GetRepository<Group>().Get(model.GroupId);
+
+            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                GetRepository<User>(), GetRepository<Account>()).CmsUser;
+
+            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+
+            var documentNumber = GetWorkingPaperDocumentNumberPrefix(currentMeeting, currentUser.GetParticipatingEntity());
+
+            documentNumber += model.Title;
+
             var spContext = new SharePointContextFactory(this.GetSharePointCookie(), m_logger).GetSharePointContext();
             var documentTemplate = spContext.Web.AvailableContentTypes.GetById(SharePointContentTypes.WORKING_PAPER.GetId());
             spContext.Load(documentTemplate);
@@ -268,13 +284,13 @@ namespace Nato.Cms.App.Web.Controllers
                     "http://schemas.microsoft.com/office/2006/metadata/properties");
                 var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
 
-                propertiesXDocument.SetElementValue("Classification", "SOMEDOCNUMBER");
-                propertiesXDocument.SetElementValue("Releasability", "SOMEDOCNUMBER");
+                propertiesXDocument.SetElementValue("Classification", classification.Name);
+                propertiesXDocument.SetElementValue("Releasability", releasability.Name);
                 propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", DateTime.Now));
-                propertiesXDocument.SetElementValue("DocumentNumber", "SOMEDOCNUMBER");
-                propertiesXDocument.SetElementValue("Meeting", "11");
+                propertiesXDocument.SetElementValue("DocumentNumber", documentNumber);
+                propertiesXDocument.SetElementValue("Meeting", GetCurrentMeeting(group).Number.ToString());
                 propertiesXDocument.SetElementValue("Revision", "0");
-                propertiesXDocument.SetElementValue("Originator", "SOMEDOCNUMBER");
+                propertiesXDocument.SetElementValue("Originator", currentUser.GetParticipatingEntity().Abbreviation);
                 
                 propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
 
@@ -286,7 +302,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             memoryStream.Position = 0;
-            return new FileStreamResult(memoryStream, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+            return new FileStreamResult(memoryStream, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"){ FileDownloadName = documentNumber + ".docx" };
         }
 
         private CustomXmlPart GetCustomXmlPartByNamespace(IEnumerable<CustomXmlPart> customXmlParts, string namespaceName)
