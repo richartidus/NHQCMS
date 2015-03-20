@@ -111,7 +111,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Number = meeting.Number
                 });
             }
-            return Json(meetingsViewModel.OrderByDescending(m => m.End), JsonRequestBehavior.AllowGet);
+            return Json(meetingsViewModel.OrderBy(m => m.End), JsonRequestBehavior.AllowGet);
         }
 
         private MeetingDocumentViewModel ConvertAgendaMeetingToViewModel(IEnumerable<SectionHeader> agendaMeetings)
