@@ -17,7 +17,5 @@ namespace Nato.Cms.App.Web.Models
         public Account.Roles GroupUserRole { get; set; }
 
         public bool NtdlipActive { get; set; }
-
-        public int LatestMeetingId { get; set; }
     }
 }

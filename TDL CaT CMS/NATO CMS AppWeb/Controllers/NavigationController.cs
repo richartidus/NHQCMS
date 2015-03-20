@@ -87,7 +87,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var viewModel = new SideBarViewModel
                 {
-                    LatestMeetingId = GetCurrentMeeting(),
                     GroupId = group.Id,
                     GroupName = group.Name,
                     GroupLogo = "C3_Staff.png",
@@ -102,11 +101,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
-        }
-
-        private int GetCurrentMeeting()
-        {
-            return GetRepository<Meeting>().Get().Max(m => m.Id);
         }
 	}
 }

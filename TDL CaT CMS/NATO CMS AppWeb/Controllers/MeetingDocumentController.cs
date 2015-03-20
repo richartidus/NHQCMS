@@ -25,12 +25,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting.</param>
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
         [GroupSideBar("id", GroupSource.MeetingId)]
-        public ActionResult Action(int id)
+        public ActionResult Action(int? id)
         {
-            ViewBag.MeetingId = id;
-            return View();
+            var view = default(ActionResult);
+            if (id == null)
+            {
+                id = UnitOfWork.GetRepository<Meeting>().Get().Max(m => m.Id);
+                view = RedirectToAction("Action", "MeetingDocument", new { id = id });
+            }
+            else
+            {
+                ViewBag.MeetingId = id;
+                view = View();
+            }
+            return view;
         }
 
         /// <summary>
