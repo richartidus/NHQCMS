@@ -6,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -220,63 +219,97 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new NullReferenceException();
             }
+            var meetingDocumentViewModel = CreateRecordOfMeetingDocument(recordOfMeeting);
+            return meetingDocumentViewModel;
+        }
+
+        private MeetingDocumentViewModel CreateRecordOfMeetingDocument(IEnumerable<ReportSectionHeader> recordOfMeeting)
+        {
             var meetingNumber = recordOfMeeting.FirstOrDefault().Report.Meeting.Number;
             var meetingId = recordOfMeeting.FirstOrDefault().Report.MeetingId;
             var group = recordOfMeeting.FirstOrDefault().Report.Meeting.Group.Name;
             var headings = repository.ReportSectionHeaderRepository.Get(s => s.Report.MeetingId == meetingId);
-
             var headingsViewModel = new List<HeadingViewModel>();
+            CreateRecordOfMeetingHeading(headings, headingsViewModel);
+            var meetingDocumentViewModel = CreateRecordOfMeetingDocument(meetingNumber, group, headingsViewModel);
+            return meetingDocumentViewModel;
+        }
 
-            foreach (var heading in headings)
-            {
-                var subHeadings = repository.ReportAgendaItemRepository.Get(a => a.ReportSectionHeaderId == heading.Id);
-                var subHeadingsViewModel = new List<SubHeadingViewModel>();
-                foreach (var subHeading in subHeadings)
-                {
-                    var references = repository.ReportReferencesRepository.Get(r => r.ReportAgendaItemId == subHeading.Id);
-                    var referencesViewModel = new List<DocumentReferencesViewModel>();
-                    var actions = repository.ReportActionsRepository.Get(r => r.ReportAgendaItemId == subHeading.Id);
-                    var actionsViewModel = new List<DocumentActionsViewModel>();
-
-                    foreach (var reference in references)
-                    {
-                        referencesViewModel.Add(new DocumentReferencesViewModel
-                        {
-                            Title = reference.Document.Name,
-                            Url = ""
-                        });
-                    }
-
-                    foreach (var action in actions)
-                    {
-                        actionsViewModel.Add(new DocumentActionsViewModel
-                        {
-                            Title = action.Description
-                        });
-                    }
-
-                    subHeadingsViewModel.Add(new SubHeadingViewModel
-                    {
-                        SubHeading = subHeading.Name,
-                        Actions = actionsViewModel,
-                        References = referencesViewModel,
-                    });
-                }
-
-                headingsViewModel.Add(new HeadingViewModel
-                {
-                    Heading = heading.Name,
-                    SubHeading = subHeadingsViewModel
-                });
-            }
-
+        private static MeetingDocumentViewModel CreateRecordOfMeetingDocument(int meetingNumber, string group, List<HeadingViewModel> headingsViewModel)
+        {
             var meetingDocumentViewModel = new MeetingDocumentViewModel
             {
                 DocumentTitle = AddOrdinal(meetingNumber) + " " + group + " Record of Meeting",
                 Heading = headingsViewModel
             };
-
             return meetingDocumentViewModel;
+        }
+
+        private void CreateRecordOfMeetingHeading(IEnumerable<ReportSectionHeader> headings, List<HeadingViewModel> headingsViewModel)
+        {
+            foreach (var heading in headings)
+            {
+                var subHeadings = repository.ReportAgendaItemRepository.Get(a => a.ReportSectionHeaderId == heading.Id);
+                var subHeadingsViewModel = new List<SubHeadingViewModel>();
+                CreateRecordOfMeetingSubHeading(subHeadings, subHeadingsViewModel);
+                AddRecordOfMeetingHeadingsViewModel(headingsViewModel, heading, subHeadingsViewModel);
+            }
+        }
+
+        private void CreateRecordOfMeetingSubHeading(IEnumerable<ReportAgendaItem> subHeadings, List<SubHeadingViewModel> subHeadingsViewModel)
+        {
+            foreach (var subHeading in subHeadings)
+            {
+                var references = repository.ReportReferencesRepository.Get(r => r.ReportAgendaItemId == subHeading.Id);
+                var referencesViewModel = new List<DocumentReferencesViewModel>();
+                var actions = repository.ReportActionsRepository.Get(r => r.ReportAgendaItemId == subHeading.Id);
+                var actionsViewModel = new List<DocumentActionsViewModel>();
+                CreateRecordOfMeetingReferences(references, referencesViewModel);
+                CreateRecordOfMeetingActions(actions, actionsViewModel);
+                AddRecordOfMeetingSubHeading(subHeadingsViewModel, subHeading, referencesViewModel, actionsViewModel);
+            }
+        }
+
+        private static void AddRecordOfMeetingHeadingsViewModel(List<HeadingViewModel> headingsViewModel, ReportSectionHeader heading, List<SubHeadingViewModel> subHeadingsViewModel)
+        {
+            headingsViewModel.Add(new HeadingViewModel
+            {
+                Heading = heading.Name,
+                SubHeading = subHeadingsViewModel
+            });
+        }
+
+        private static void AddRecordOfMeetingSubHeading(List<SubHeadingViewModel> subHeadingsViewModel, ReportAgendaItem subHeading, List<DocumentReferencesViewModel> referencesViewModel, List<DocumentActionsViewModel> actionsViewModel)
+        {
+            subHeadingsViewModel.Add(new SubHeadingViewModel
+            {
+                SubHeading = subHeading.Name,
+                Actions = actionsViewModel,
+                References = referencesViewModel,
+            });
+        }
+
+        private static void CreateRecordOfMeetingActions(IEnumerable<ReportAction> actions, List<DocumentActionsViewModel> actionsViewModel)
+        {
+            foreach (var action in actions)
+            {
+                actionsViewModel.Add(new DocumentActionsViewModel
+                {
+                    Title = action.Description
+                });
+            }
+        }
+
+        private static void CreateRecordOfMeetingReferences(IEnumerable<ReportReference> references, List<DocumentReferencesViewModel> referencesViewModel)
+        {
+            foreach (var reference in references)
+            {
+                referencesViewModel.Add(new DocumentReferencesViewModel
+                {
+                    Title = reference.Document.Name,
+                    Url = ""
+                });
+            }
         }
 
         /// <summary>
