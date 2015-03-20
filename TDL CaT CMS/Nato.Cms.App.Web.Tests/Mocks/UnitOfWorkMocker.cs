@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentNumberComponentOrdering>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ConfigurationItem>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Cms.Models.Domain.DocumentType>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentType>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<User>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<MovementHistory>>().Object);
@@ -60,14 +60,11 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ReportReference>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ReportAction>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Report>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Cms.Models.Domain.Agenda>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Agenda>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Nation>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<SupportStaff>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoAgency>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoBody>>().Object);
-            
-
-
             return mockUnitOfWork;
         }
 
