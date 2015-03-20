@@ -121,62 +121,97 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new NullReferenceException();
             }
+            var meetingDocumentViewModel = CreateAgendaMeetingDocumentViewModel(agendaMeetings);
+            return meetingDocumentViewModel;
+        }
+
+        private MeetingDocumentViewModel CreateAgendaMeetingDocumentViewModel(IEnumerable<SectionHeader> agendaMeetings)
+        {
             var meetingNumber = agendaMeetings.FirstOrDefault().Meeting.Number;
             var meetingId = agendaMeetings.FirstOrDefault().MeetingId;
             var group = agendaMeetings.FirstOrDefault().Meeting.Group.Name;
             var headings = repository.SectionHeaderRepository.Get(s => s.MeetingId == meetingId);
-            
             var headingsViewModel = new List<HeadingViewModel>();
+            CreateAgendaHeadings(headings, headingsViewModel);
+            var meetingDocumentViewModel = CreateAgendaDocumentViewModel(meetingNumber, group, headingsViewModel);
+            return meetingDocumentViewModel;
+        }
 
-            foreach (var heading in headings)
-            {
-                var subHeadings = repository.AgendaItemRepository.Get(a => a.SectionHeaderId == heading.Id);
-                var subHeadingsViewModel = new List<SubHeadingViewModel>();
-                foreach (var subHeading in subHeadings)
-	            {
-                    var references = repository.AgendaReferenceRepository.Get(r => r.AgendaItemId == subHeading.Id);
-                    var referencesViewModel = new List<DocumentReferencesViewModel>();
-                    var actions = repository.AgendaActionRepository.Get(r => r.Agenda_Item_Id == subHeading.Id);
-                    var actionsViewModel = new List<DocumentActionsViewModel>();
-
-                    foreach (var reference in references)
-	                {
-		                referencesViewModel.Add(new DocumentReferencesViewModel
-                        {
-                            Title = reference.Document.Name,
-                            Url = ""
-                        });
-	                }
-
-                    foreach (var action in actions)
-	                {
-		                actionsViewModel.Add(new DocumentActionsViewModel{
-                            Title = action.Description
-                        });
-	                }
-
-		            subHeadingsViewModel.Add(new SubHeadingViewModel
-                    {
-                        SubHeading = subHeading.Name,
-                        Actions = actionsViewModel,
-                        References = referencesViewModel,
-                    });
-	            }
-
-                headingsViewModel.Add(new HeadingViewModel 
-                { 
-                    Heading = heading.Name,
-                    SubHeading = subHeadingsViewModel
-                });
-            }
-
+        private static MeetingDocumentViewModel CreateAgendaDocumentViewModel(int meetingNumber, string group, List<HeadingViewModel> headingsViewModel)
+        {
             var meetingDocumentViewModel = new MeetingDocumentViewModel
             {
                 DocumentTitle = AddOrdinal(meetingNumber) + " " + group + " Meeting Agenda",
                 Heading = headingsViewModel
             };
-
             return meetingDocumentViewModel;
+        }
+
+        private void CreateAgendaHeadings(IEnumerable<SectionHeader> headings, List<HeadingViewModel> headingsViewModel)
+        {
+            foreach (var heading in headings)
+            {
+                var subHeadings = repository.AgendaItemRepository.Get(a => a.SectionHeaderId == heading.Id);
+                var subHeadingsViewModel = new List<SubHeadingViewModel>();
+                CreateAgendaSubHeading(subHeadings, subHeadingsViewModel);
+                AddAgendaHeadingViewModel(headingsViewModel, heading, subHeadingsViewModel);
+            }
+        }
+
+        private static void AddAgendaHeadingViewModel(List<HeadingViewModel> headingsViewModel, SectionHeader heading, List<SubHeadingViewModel> subHeadingsViewModel)
+        {
+            headingsViewModel.Add(new HeadingViewModel
+            {
+                Heading = heading.Name,
+                SubHeading = subHeadingsViewModel
+            });
+        }
+
+        private void CreateAgendaSubHeading(IEnumerable<AgendaItem> subHeadings, List<SubHeadingViewModel> subHeadingsViewModel)
+        {
+            foreach (var subHeading in subHeadings)
+            {
+                var references = repository.AgendaReferenceRepository.Get(r => r.AgendaItemId == subHeading.Id);
+                var referencesViewModel = new List<DocumentReferencesViewModel>();
+                var actions = repository.AgendaActionRepository.Get(r => r.Agenda_Item_Id == subHeading.Id);
+                var actionsViewModel = new List<DocumentActionsViewModel>();
+                ConvertAgendaReferenceToViewModel(references, referencesViewModel);
+                ConvertAgendaActionToViewModel(actions, actionsViewModel);
+                AddAgendaSubHeading(subHeadingsViewModel, subHeading, referencesViewModel, actionsViewModel);
+            }
+        }
+
+        private static void AddAgendaSubHeading(List<SubHeadingViewModel> subHeadingsViewModel, AgendaItem subHeading, List<DocumentReferencesViewModel> referencesViewModel, List<DocumentActionsViewModel> actionsViewModel)
+        {
+            subHeadingsViewModel.Add(new SubHeadingViewModel
+            {
+                SubHeading = subHeading.Name,
+                Actions = actionsViewModel,
+                References = referencesViewModel,
+            });
+        }
+
+        private static void ConvertAgendaActionToViewModel(IEnumerable<AgendaAction> actions, List<DocumentActionsViewModel> actionsViewModel)
+        {
+            foreach (var action in actions)
+            {
+                actionsViewModel.Add(new DocumentActionsViewModel
+                {
+                    Title = action.Description
+                });
+            }
+        }
+
+        private static void ConvertAgendaReferenceToViewModel(IEnumerable<AgendaReferences> references, List<DocumentReferencesViewModel> referencesViewModel)
+        {
+            foreach (var reference in references)
+            {
+                referencesViewModel.Add(new DocumentReferencesViewModel
+                {
+                    Title = reference.Document.Name,
+                    Url = ""
+                });
+            }
         }
 
         private MeetingDocumentViewModel ConvertRecordOfMeetingToViewModel(IEnumerable<ReportSectionHeader> recordOfMeeting)
