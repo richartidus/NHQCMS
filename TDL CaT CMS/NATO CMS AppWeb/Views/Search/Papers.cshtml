@@ -37,7 +37,7 @@
         <div class="form-group">
             @Html.LabelFor(m => m.Types, new {@class = "control-label col-md-2"})
             <div class="col-md-10">
-                <select class="form-control"><option>Working Paper</option></select>
+                @Html.DropDownListFor(m=>m.TypeId,Model.Types,string.Empty,new {@class="form-control"})
             </div>
         </div>
         <div class="form-group">
