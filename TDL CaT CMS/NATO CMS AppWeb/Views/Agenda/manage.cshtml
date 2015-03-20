@@ -18,6 +18,7 @@
                 setInterval(function () {
                     $(".btn").attr("disabled", "disabled");
                     $(".reportButton").removeAttr("disabled");
+                    $(".quickReportButtons").removeAttr("disabled");
                 }, 50);
             };
             getPreview();
@@ -83,7 +84,7 @@
             <h3 class="panel-title">Quick Reports</h3>
         </div>
         <div class="panel-body">
-            @Html.ActionLink("View Agenda", "Action", "MeetingDocument",  new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })
+            @Html.ActionLink("View Agenda", "Action", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default quickReportButtons", target = "_blank" })
 
             @*@Html.ActionLink("View Action Item Status List", "action", "controller", null, new { @class = "btn btn-default" })
 

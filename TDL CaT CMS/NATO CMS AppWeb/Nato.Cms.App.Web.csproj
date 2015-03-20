@@ -680,6 +680,7 @@
     <Content Include="Views\MeetingDocument\_Document.cshtml" />
     <Content Include="Views\MeetingDocument\Action.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
+    <Content Include="Views\MeetingDocument\_QuickReports.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
