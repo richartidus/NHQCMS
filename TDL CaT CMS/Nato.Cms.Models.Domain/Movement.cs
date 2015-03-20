@@ -1,7 +1,7 @@
 
 namespace Nato.Cms.Models.Domain
 {
-    public class Movement : DataStoreEntityBase< int>
+    public class Movement : DataStoreEntityBase
     {
         public string Name { get; private set; }
         public bool Active { get; private set; }

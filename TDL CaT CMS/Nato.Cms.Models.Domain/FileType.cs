@@ -3,7 +3,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a file Type
     /// </summary>
-    public class FileType: DataStoreEntityBase<int>
+    public class FileType: DataStoreEntityBase
     {
         /// <summary>
         /// The extension for the file

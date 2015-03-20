@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// This Model extends the AgendaItem Model as functionality is added to the model in the Report.
     /// </summary>
-    public class ReportAgendaItem : DataStoreEntityBase<int>
+    public class ReportAgendaItem : DataStoreEntityBase
     {
         protected ReportAgendaItem() { }
 

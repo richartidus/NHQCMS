@@ -1,25 +1,27 @@
 using System;
 using System.Linq;
 using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     [RequireSuperUser]
-    public class MovementsController : Controller
+    public class MovementsController : CmsController
     {
-        private readonly RepositoryFacade _repositoryFacade;
+        
 
         /// <summary>
         /// constructor
         /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public MovementsController(RepositoryFacade repositoryFacade)
+        /// <param name="unitOfWork"></param>
+        public MovementsController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+           
         }
      
         #region Movement History

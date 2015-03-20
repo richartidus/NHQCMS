@@ -39,12 +39,9 @@ namespace Nato.Cms.App.Web.Controllers
         public NoCurrentMeetingException(string message) : base(message) { }
     }
 
-    public class DocumentGenerationController : Controller
+    public class DocumentGenerationController : CmsController
     {
-        /// <summary>
-        /// private vars for connecting to the repositories
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade;
+
         private readonly IMembershipService _membershipService;
         private readonly IProfileService _profileService;
 
@@ -57,9 +54,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
         /// <param name="logger"></param>
-        public DocumentGenerationController(RepositoryFacade repositoryFacade,IMembershipService membershipService,IProfileService profileService, ILogger logger)
+        public DocumentGenerationController(UnitOfWork unitOfWork, IMembershipService membershipService,IProfileService profileService, ILogger logger):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
             _membershipService = membershipService;
             _profileService = profileService;
             m_logger = logger;

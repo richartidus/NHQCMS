@@ -14,14 +14,16 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.MembershipService;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class DocumentsController : Controller
+    public class DocumentsController : CmsController
     {
-        private readonly RepositoryFacade _repositoryFacade;
+       
         private readonly IMembershipService _membershipService;
         private readonly ProfileService _profileService;
 
@@ -34,9 +36,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService"></param>
         /// <param name="profileService"></param>
         /// <param name="logger"></param>
-        public DocumentsController(RepositoryFacade repositoryFacade, IMembershipService membershipService, ProfileService profileService, ILogger logger)
+        public DocumentsController(UnitOfWork unitOfWork, IMembershipService membershipService, ProfileService profileService, ILogger logger):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
             _membershipService = membershipService;
             _profileService = profileService;
             m_logger = logger;

@@ -7,8 +7,8 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -22,21 +22,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Agency repository
         /// </summary>
-        private readonly INatoAgencyRepository m_AgencyRepository;
+        private readonly GenericRepository<NatoAgency> m_AgencyRepository;
 
         /// <summary>
         /// Document owner repository
         /// </summary>
-        private readonly IDocumentOwnerRepository m_documentOwnerRepository;
+        private readonly  GenericRepository<DocumentOwner> m_documentOwnerRepository;
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="controller"></param>
-        public NatoAgencyController(INatoAgencyRepository agencyRepository,IDocumentOwnerRepository documentOwnerRepository)
+        public NatoAgencyController(GenericRepository<NatoAgency> agencyRepository,GenericRepository<DocumentOwner> documentOwner )
         {
             m_AgencyRepository = agencyRepository;
-            m_documentOwnerRepository = documentOwnerRepository;
+            m_documentOwnerRepository = documentOwner;
         }
 
         /// <summary>

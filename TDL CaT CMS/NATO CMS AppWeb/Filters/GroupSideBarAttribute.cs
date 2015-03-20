@@ -1,5 +1,5 @@
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using Ninject;
 using System;
@@ -89,31 +89,31 @@ namespace Nato.Cms.App.Web.Filters
 
         private int GetGroupId_ViaMeeting(int meetingId)
         {
-            var meetingRepo = m_kernel.Get<IMeetingRepository>();
+            var meetingRepo = m_kernel.Get<GenericRepository<Meeting>>();
             return meetingRepo.Get(meetingId).GroupId;
         }
 
         private int GetGroupId_ViaConfigurationItemId(int configurationItemId)
         {
-            var configurationItemRepo = m_kernel.Get<IConfigurationItemRepository>();
+            var configurationItemRepo = m_kernel.Get<GenericRepository<ConfigurationItem>>();
             return configurationItemRepo.Get(configurationItemId).GroupId;
         }
 
         private int GetGroupId_ViaConfigurationItemEditionId(int configurationItemEditionId)
         {
-            var configurationItemEditionRepo = m_kernel.Get<IConfigurationItemEditionRepository>();
+            var configurationItemEditionRepo = m_kernel.Get<GenericRepository<ConfigurationItemEdition>>();
             return configurationItemEditionRepo.Get(configurationItemEditionId).ConfigurationItem.GroupId;
         }
 
         private int GetGroupId_ViaDocumentFileId(int documentId)
         {
-            var documentRepo = m_kernel.Get<IRevisionRepository>();
+            var documentRepo = m_kernel.Get<GenericRepository<FileRevision>>();
             return documentRepo.Get(documentId).Meeting.GroupId;
         }
 
         private int GetGroupId_ViaReportId(int reportId)
         {
-            var reportRepo = m_kernel.Get<IReportRepository>();
+            var reportRepo = m_kernel.Get<GenericRepository<Report>>();
             return reportRepo.Get(reportId).Meeting.GroupId;
         }
     }

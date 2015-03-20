@@ -5,6 +5,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -13,20 +14,17 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller responsible for Nation views
     /// </summary>
     [RequireSuperUser]
-    public class NationController:Controller
+    public class NationController:CmsController
     {
-        /// <summary>
-        /// Repository this controller will use to get community information
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade;
+      
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public NationController(RepositoryFacade repositoryFacade)
+        public NationController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>
@@ -35,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>      
         public ActionResult Index()
         {
-            var nations = _repositoryFacade.DocumentOwnerRepository.Get<Nation>().Select(nation => new NationViewModel
+            var nations = GetRepository<Nation>().Get().Select(nation => new NationViewModel
             {
                 Id = nation.Id,
                 Name = nation.Name,
@@ -76,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CommunityId = nation.CommunityId
             };
 
-            model.Communities = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", model.CommunityId);
+            model.Communities = new SelectList(GetRepository<Community>().Get(), "Id", "Name", model.CommunityId);
             return model;
         }
 
@@ -104,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A SelectList of communities</returns>
         private SelectList GetCommunitiesList(int initialSelection = 0)
         {
-            var communityList = new SelectList(_repositoryFacade.CommunityRepository.Get(), "Id", "Name", initialSelection);
+            var communityList = new SelectList(GetRepository<Community>().Get(), "Id", "Name", initialSelection);
             return communityList;
         }
 
@@ -152,7 +150,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         protected  ActionResult PrepareDeleteView(NationViewModel model)
         {
-            var nation = _repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.Id);
+            var nation = GetRepository<Nation>().Get(model.Id);
             model.CommunityName = nation.Community.Name;
 
             return View(model);
@@ -186,7 +184,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);   
-                    _repositoryFacade.DocumentOwnerRepository.Save(entity);
+                    GetRepository<Nation>().Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
@@ -213,7 +211,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view;
             try
             {
-                var entity = _repositoryFacade.DocumentOwnerRepository.Get<Nation>(id);
+                var entity = GetRepository<Nation>().Get(id);
                 var model = ConvertToViewModel(entity);
                 view = PrepareUpdateView(model);
             }
@@ -239,7 +237,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    _repositoryFacade.DocumentOwnerRepository.Save(entity);
+                    GetRepository<Nation>().Save(entity);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch(Exception ex)
@@ -265,7 +263,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var entity = _repositoryFacade.DocumentOwnerRepository.Get<Nation>(id);
+                var entity = GetRepository<Nation>().Get(id);
                 model = ConvertToViewModel(entity);
 
                 view = PrepareDeleteView(model);
@@ -294,7 +292,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    _repositoryFacade.DocumentOwnerRepository.Archive(entity.Id);
+                    GetRepository<Nation>().Archive(entity.Id);
 
                     view = PrepareDeleteActionSuccessRedirect(model);
                 }
@@ -328,7 +326,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (disposing)
             {
-                _repositoryFacade.DocumentOwnerRepository.Dispose();
+                GetRepository<Nation>().Dispose();
             }
             m_disposed = true;
             base.Dispose(disposing);

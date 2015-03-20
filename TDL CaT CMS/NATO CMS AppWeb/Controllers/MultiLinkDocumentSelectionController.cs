@@ -9,20 +9,17 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class MultiLinkDocumentSelectionController:Controller
+    public class MultiLinkDocumentSelectionController:CmsController
     {
-        /// <summary>
-        /// private vars for connecting to the repositories
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade;
+     
 
         /// <summary>
         /// constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public MultiLinkDocumentSelectionController(RepositoryFacade repositoryFacade)
+        public MultiLinkDocumentSelectionController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>

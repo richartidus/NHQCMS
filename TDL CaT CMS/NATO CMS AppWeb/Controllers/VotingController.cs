@@ -8,20 +8,22 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class VotingController : Controller
+    public class VotingController : CmsController
     {
-        private readonly RepositoryFacade _repositoryFacade;
+     
         private readonly IMembershipService _membershipService;
         private readonly IProfileService _profileService;
 
-        public VotingController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService)
+        public VotingController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+          
             _membershipService = membershipService;
             _profileService = profileService;
         }
@@ -34,9 +36,9 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
         {
-            Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            Account account = _repositoryFacade.AccountRepository.Get()
-                .First(a => a.User.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
+            Group group = GetRepository<Group>().Get(groupId);
+            Account account = GetRepository<Account>().Get()
+                .First(a => a.User.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser));
             VotingIndexViewModel model = new VotingIndexViewModel
             {
                 GroupId = group.Id,
@@ -55,12 +57,12 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult VotingPeriodsIndex(int groupId)
         {
-            Group group = _repositoryFacade.GroupRepository.Get(groupId);
+            Group group = GetRepository<Group>().Get(groupId);
 
             VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
             {
                 GroupName = group.Name,
-                Meetings = _repositoryFacade.MeetingRepository.Get(group).OrderByDescending(m => m.Id).ToList(),
+                Meetings = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).ToList(),
             };
 
             return View("VotingPeriodsIndex", model);
@@ -74,12 +76,12 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
-            Group group = _repositoryFacade.GroupRepository.Get(groupId);
+            Group group = GetRepository<Group>().Get(groupId);
 
             VotingPeriodIndexViewModel model = new VotingPeriodIndexViewModel
             {
                 GroupName = group.Name,
-                Meetings = _repositoryFacade.MeetingRepository.Get(group).OrderByDescending(m => m.Id).ToList(),
+                Meetings = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).ToList(),
             };
 
             return View("VotingPeriodDocumentsIndex", model);
@@ -97,8 +99,8 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult result;
             try
             {
-                Group group = _repositoryFacade.GroupRepository.Get(groupId);
-                List<VotingPeriod> periods = _repositoryFacade.VotingRepository.Get(group).OrderByDescending(p => p.Id).ToList();
+                Group group = GetRepository<Group>().Get(groupId);
+                List<VotingPeriod> periods =GetRepository<VotingPeriod>().Get(group).OrderByDescending(p => p.Id).ToList();
                 VotingResultsViewModel model = new VotingResultsViewModel
                 {
                     GroupName = group.Name,
@@ -111,7 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
                {
                     new VoteResultsViewModel
                     {
-                        Nations = _repositoryFacade.DocumentOwnerRepository.Get<Nation>().Where(n=>n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation)
+                        Nations = GetRepository<Nation>().Get().Where(n=>n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation)
                     }
                };
 
@@ -136,8 +138,8 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult NewVotingPeriod(int groupId)
         {
-            Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            List<MeetingViewModel> meetings = _repositoryFacade.MeetingRepository.Get(group).Where(m => m.End > DateTime.UtcNow).Select(ConvertToMeetingViewModel).ToList();
+            Group group = GetRepository<Group>().Get(groupId);
+            List<MeetingViewModel> meetings = GetRepository<Meeting>().Get(group).Where(m => m.End > DateTime.UtcNow).Select(ConvertToMeetingViewModel).ToList();
 
             VotingPeriodViewModel model = new VotingPeriodViewModel { Meetings = meetings, StartDate = DateTime.UtcNow, EndDate = DateTime.UtcNow.AddDays(1) };
 
@@ -155,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult EditPeriod(int periodId, int groupId)
         {
-            VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(_repositoryFacade.VotingRepository.Get(periodId));
+            VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(periodId));
 
             return View("EditPeriod", model);
         }
@@ -170,8 +172,8 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult ActiveVotingPeriodIndex(int groupId)
         {
-            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality;
-            Group group = _repositoryFacade.GroupRepository.Get(groupId);
+            Nation nation = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality;
+            Group group = GetRepository<Group>().Get(groupId);
 
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
             {
@@ -181,21 +183,21 @@ namespace Nato.Cms.App.Web.Controllers
             };
             if (nation.Community.CanVote())
             {
-                List<VotingPeriod> activePeriod = _repositoryFacade.VotingRepository.Get(group).Where(v => v.Active).ToList();
+                List<VotingPeriod> activePeriod =GetRepository<VotingPeriod>().Get(group).Where(v => v.Active).ToList();
                 if (activePeriod.Any())
                 {
                     int activePeriodId = activePeriod.First().Id;
 
-                    List<int> dlcps = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(activePeriodId) && dv.VotingEnded > DateTime.UtcNow)
+                    List<int> dlcps = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(activePeriodId) && dv.VotingEnded > DateTime.UtcNow)
                             .Select(dv => dv.RevisionId).ToList();
 
-                    List<int> alreadyVoted = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.RevisionId))
+                    List<int> alreadyVoted =  GetRepository<VotingHistory>().Get().Where(vh => vh.NationId.Equals(nation.Id) && dlcps.Contains(vh.DocumentVoting.RevisionId))
                             .Select(vh => vh.DocumentVoting.RevisionId).ToList();
 
                     dlcps.RemoveAll(alreadyVoted.Contains);
 
-                    model.Documents = _repositoryFacade.RevisionRepository.Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
-                    model.Movements = _repositoryFacade.MovementRepository.Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
+                    model.Documents = GetRepository<FileRevision>().Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
+                    model.Movements = GetRepository<Movement>().Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
@@ -214,8 +216,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
 
-            model.NationName = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality.Name;
-            model.GroupId = _repositoryFacade.RevisionRepository.Get(model.Documents.First().Value.DocId).Meeting.GroupId;
+            model.NationName = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality.Name;
+            model.GroupId = GetRepository<FileRevision>().Get(model.Documents.First().Value.DocId).Meeting.GroupId;
             model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
             return View("ConfirmVotes", model);
         }
@@ -287,7 +289,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 VotingPeriod period = ConvertToVotingPeriodDomainModel(model);
-                _repositoryFacade.VotingRepository.Save(period);
+               GetRepository<VotingPeriod>().Save(period);
 
                 result = RedirectToAction("Index", new { groupId = model.Meetings.First().GroupId });
             }
@@ -313,10 +315,10 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 VotingPeriod updates = ConvertToVotingPeriodDomainModel(model);
-                VotingPeriod period = _repositoryFacade.VotingRepository.Get(updates.Id);
+                VotingPeriod period =GetRepository<VotingPeriod>().Get(updates.Id);
                 period.ChangePeriodStart(updates.PeriodStart);
                 period.ChangePeriodEnd(updates.PeriodEnd);
-                _repositoryFacade.VotingRepository.Save(period);
+               GetRepository<VotingPeriod>().Save(period);
 
                 view = RedirectToAction("Index", new { groupId = period.Meeting.GroupId });
             }
@@ -345,14 +347,14 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
             List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
-            Nation nation = _repositoryFacade.UserRepository.Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser)).Nationality;
+            Nation nation = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality;
 
             foreach (int dlcp in confirmedDLCPs)
             {
-                int docVoteLink = _repositoryFacade.DocumentVotingLinkRepository.Get().Last(x => x.Revision.Id.Equals(model.Documents[dlcp].DocId)).Id;
+                int docVoteLink = GetRepository<DocumentVotingLink>().Get().Last(x => x.Revision.Id.Equals(model.Documents[dlcp].DocId)).Id;
                 VotingHistory record = new VotingHistory(docVoteLink, nation.Id, model.VotedMovementIds[dlcp]);
 
-                _repositoryFacade.VotingHistoryRepository.Save(record);
+                GetRepository<VotingHistory>().Save(record);
             }
 
             return RedirectToAction("Index", new { groupId = model.GroupId });
@@ -370,7 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult ChangeStatus(int periodId, bool docs, int groupId)
         {
-            VotingPeriod period = _repositoryFacade.VotingRepository.Get(periodId);
+            VotingPeriod period =GetRepository<VotingPeriod>().Get(periodId);
 
             if (period.Active)
             {
@@ -381,7 +383,7 @@ namespace Nato.Cms.App.Web.Controllers
                 period.ActivatePeriod();
             }
 
-            _repositoryFacade.VotingRepository.Save(period);
+           GetRepository<VotingPeriod>().Save(period);
 
             var result = docs ? DocumentsByVotingPeriodByMeeting(period.MeetingId) : VotingPeriodByMeeting(period.MeetingId);
 
@@ -396,7 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult VotingPeriodByMeeting(int meetingId)
         {
-            List<VotingPeriodViewModel> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meetingId)).Select(ConvertToVotingPeriodViewModel).ToList();
+            List<VotingPeriodViewModel> votingPeriods =GetRepository<VotingPeriod>().Get().Where(v => v.MeetingId.Equals(meetingId)).Select(ConvertToVotingPeriodViewModel).ToList();
 
             return PartialView("DisplayTemplates/_VotingPeriodDetailsPartialView", votingPeriods);
         }
@@ -409,11 +411,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult DocumentsByVotingPeriodByMeeting(int meetingId)
         {
-            List<VotingPeriod> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meetingId)).ToList();
+            List<VotingPeriod> votingPeriods =GetRepository<VotingPeriod>().Get().Where(v => v.MeetingId.Equals(meetingId)).ToList();
             List<VotingPeriodDocumentsViewModel> periodDocuments = new List<VotingPeriodDocumentsViewModel>();
             foreach (VotingPeriod period in votingPeriods)
             {
-                List<DocumentVotingLink> documents = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(d => d.VotingPeriodId.Equals(period.Id)).ToList();
+                List<DocumentVotingLink> documents = GetRepository<DocumentVotingLink>().Get().Where(d => d.VotingPeriodId.Equals(period.Id)).ToList();
                 periodDocuments.Add(new VotingPeriodDocumentsViewModel { documents = documents, VotingPeriod = ConvertToVotingPeriodViewModel(period) });
             }
 
@@ -437,11 +439,11 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 List<int> addToVotePeriod = model.Where(m => m.AddToVotes).Select(m => m.DocId).ToList();
-                VotingPeriod activePeriod = _repositoryFacade.VotingRepository.Get().First(v => v.Active && v.Meeting.GroupId.Equals(groupId));
+                VotingPeriod activePeriod =GetRepository<VotingPeriod>().Get().First(v => v.Active && v.Meeting.GroupId.Equals(groupId));
 
                 List<DocumentVotingLink> docLinks = addToVotePeriod.Select(docId => new DocumentVotingLink(docId, activePeriod.Id, activePeriod.PeriodEnd)).ToList();
 
-                _repositoryFacade.DocumentVotingLinkRepository.Save(docLinks);
+                GetRepository<DocumentVotingLink>().Save(docLinks);
 
                 view = RedirectToAction("Index", new { groupId });
             }
@@ -453,9 +455,9 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult VotingResultsCollector(int periodId)
         {
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
-            List<int> docs = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(periodId)).Select(dv => dv.Id).ToList();
-            Dictionary<int, string> nations = _repositoryFacade.DocumentOwnerRepository.Get<Nation>().Where(n => n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
-            Dictionary<int, string> fileTypes = _repositoryFacade.FileTypeRepository.Get().ToDictionary(k => k.Id, v => v.Extension);
+            List<int> docs = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(periodId)).Select(dv => dv.Id).ToList();
+            Dictionary<int, string> nations = GetRepository<Nation>().Get().Where(n => n.Community.CanVote()).ToDictionary(k => k.Id, v => v.Abbreviation);
+            Dictionary<int, string> fileTypes = GetRepository<FileType>().Get().ToDictionary(k => k.Id, v => v.FileExtension);
             docs.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, periodId, nations, fileTypes)));
 
             return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
@@ -492,7 +494,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return new VotingPeriod(model.StartDate, model.EndDate, model.MeetingId, model.Id)
             {
-                Meeting = _repositoryFacade.MeetingRepository.Get(model.MeetingId),
+                Meeting = GetRepository<Meeting>().Get(model.MeetingId),
             };
         }
 
@@ -617,8 +619,8 @@ namespace Nato.Cms.App.Web.Controllers
         private void VerifyRestraints(VotingPeriodViewModel model)
         {
 
-            Meeting meeting = _repositoryFacade.MeetingRepository.Get(model.MeetingId);
-            Meeting meeting2 = _repositoryFacade.MeetingRepository.Get(model.MeetingId - 1);
+            Meeting meeting = GetRepository<Meeting>().Get(model.MeetingId);
+            Meeting meeting2 = GetRepository<Meeting>().Get(model.MeetingId - 1);
 
             if (model.StartDate < meeting2.End)
                 ModelState.AddModelError("", "Voting Period cannot start before end of previous meeting");
@@ -629,7 +631,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (meeting.End < DateTime.UtcNow || meeting.Start < DateTime.UtcNow)
                 ModelState.AddModelError("", "Cannot create Voting Periods for meetings that have already started or finished");
 
-            List<VotingPeriod> votingPeriods = _repositoryFacade.VotingRepository.Get().Where(v => v.MeetingId.Equals(meeting.Id) && !v.Id.Equals(model.Id)).ToList();
+            List<VotingPeriod> votingPeriods =GetRepository<VotingPeriod>().Get().Where(v => v.MeetingId.Equals(meeting.Id) && !v.Id.Equals(model.Id)).ToList();
 
             foreach (VotingPeriod period in votingPeriods)
             {

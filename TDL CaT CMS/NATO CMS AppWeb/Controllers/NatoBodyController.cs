@@ -11,8 +11,8 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -26,15 +26,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository for modifying participating entities
         /// </summary>
-        private readonly IDocumentOwnerRepository m_documentOwnerRepository;
+        private readonly GenericRepository<NatoBody> m_documentOwnerRepository;
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="documentOwnerRepository">Repositroy this controller will use to store entity</param>
-        public NatoBodyController(IDocumentOwnerRepository documentOwnerRepository)
+        public NatoBodyController(GenericRepository<NatoBody> repository )
         {
-            m_documentOwnerRepository = documentOwnerRepository;
+            m_documentOwnerRepository = repository;
         }
 
 
@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all </returns>
         public ActionResult Index()
         {
-            var natoBodies = m_documentOwnerRepository.Get<NatoBody>().Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
+            var natoBodies = m_documentOwnerRepository.Get().Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
             return View(natoBodies);
         }
 
@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var natoBody = m_documentOwnerRepository.Get<NatoBody>(id);
+                var natoBody = m_documentOwnerRepository.Get(id);
                 var viewModel = new NatoBodyViewModel()
                 {
                     Id = natoBody.Id,
@@ -167,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var natoBody = m_documentOwnerRepository.Get<NatoBody>(id);
+                var natoBody = m_documentOwnerRepository.Get(id);
                 var viewModel = new NatoBodyViewModel()
                 {
                     Id = natoBody.Id,
