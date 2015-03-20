@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private int GetCurrentMeeting()
         {
-            return _repositoryFacade.MeetingRepository.Get().Max(m => m.Id);
+            return GetRepository<Meeting>().Get().Max(m => m.Id);
         }
 	}
 }

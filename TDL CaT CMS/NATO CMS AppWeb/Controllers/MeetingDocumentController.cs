@@ -7,16 +7,17 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class MeetingDocumentController : Controller
+    public class MeetingDocumentController : CmsController
     {
-        private readonly RepositoryFacade repository = default(RepositoryFacade);
+       
 
-        public MeetingDocumentController(RepositoryFacade repository)
+        public MeetingDocumentController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            this.repository = repository;
+            
         }
 
         /// <summary>
@@ -102,7 +103,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetMeetings()
         {
             var meetingsViewModel = new List<MeetingViewModel>();
-            var meetings = repository.MeetingRepository.Get();
+            var meetings = GetRepository<Meeting>().Get();
             foreach (var meeting in meetings)
             {
                 meetingsViewModel.Add(new MeetingViewModel
@@ -131,7 +132,7 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingNumber = agendaMeetings.FirstOrDefault().Meeting.Number;
             var meetingId = agendaMeetings.FirstOrDefault().MeetingId;
             var group = agendaMeetings.FirstOrDefault().Meeting.Group.Name;
-            var headings = repository.SectionHeaderRepository.Get(s => s.MeetingId == meetingId);
+            var headings = GetRepository<SectionHeader>().Get(s => s.MeetingId == meetingId);
             var headingsViewModel = new List<HeadingViewModel>();
             CreateAgendaHeadings(headings, headingsViewModel);
             var meetingDocumentViewModel = CreateAgendaDocumentViewModel(meetingNumber, group, headingsViewModel);
@@ -152,7 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             foreach (var heading in headings)
             {
-                var subHeadings = repository.AgendaItemRepository.Get(a => a.SectionHeaderId == heading.Id);
+                var subHeadings = GetRepository<AgendaItem>().Get(a => a.SectionHeaderId == heading.Id);
                 var subHeadingsViewModel = new List<SubHeadingViewModel>();
                 CreateAgendaSubHeading(subHeadings, subHeadingsViewModel);
                 AddAgendaHeadingViewModel(headingsViewModel, heading, subHeadingsViewModel);
@@ -172,9 +173,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             foreach (var subHeading in subHeadings)
             {
-                var references = repository.AgendaReferenceRepository.Get(r => r.AgendaItemId == subHeading.Id);
+                var references = GetRepository<AgendaReferences>().Get(r => r.AgendaItemId == subHeading.Id);
                 var referencesViewModel = new List<DocumentReferencesViewModel>();
-                var actions = repository.AgendaActionRepository.Get(r => r.Agenda_Item_Id == subHeading.Id);
+                var actions = GetRepository<AgendaAction>().Get(r => r.Agenda_Item_Id == subHeading.Id);
                 var actionsViewModel = new List<DocumentActionsViewModel>();
                 ConvertAgendaReferenceToViewModel(references, referencesViewModel);
                 ConvertAgendaActionToViewModel(actions, actionsViewModel);
@@ -230,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingNumber = recordOfMeeting.FirstOrDefault().Report.Meeting.Number;
             var meetingId = recordOfMeeting.FirstOrDefault().Report.MeetingId;
             var group = recordOfMeeting.FirstOrDefault().Report.Meeting.Group.Name;
-            var headings = repository.ReportSectionHeaderRepository.Get(s => s.Report.MeetingId == meetingId);
+            var headings = GetRepository<ReportSectionHeader>().Get(s => s.Report.MeetingId == meetingId);
             var headingsViewModel = new List<HeadingViewModel>();
             CreateRecordOfMeetingHeading(headings, headingsViewModel);
             var meetingDocumentViewModel = CreateRecordOfMeetingDocument(meetingNumber, group, headingsViewModel);
@@ -251,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             foreach (var heading in headings)
             {
-                var subHeadings = repository.ReportAgendaItemRepository.Get(a => a.ReportSectionHeaderId == heading.Id);
+                var subHeadings = GetRepository<ReportAgendaItem>().Get(a => a.ReportSectionHeaderId == heading.Id);
                 var subHeadingsViewModel = new List<SubHeadingViewModel>();
                 CreateRecordOfMeetingSubHeading(subHeadings, subHeadingsViewModel);
                 AddRecordOfMeetingHeadingsViewModel(headingsViewModel, heading, subHeadingsViewModel);
@@ -262,9 +263,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             foreach (var subHeading in subHeadings)
             {
-                var references = repository.ReportReferencesRepository.Get(r => r.ReportAgendaItemId == subHeading.Id);
+                var references = GetRepository<ReportReference>().Get(r => r.ReportAgendaItemId == subHeading.Id);
                 var referencesViewModel = new List<DocumentReferencesViewModel>();
-                var actions = repository.ReportActionsRepository.Get(r => r.ReportAgendaItemId == subHeading.Id);
+                var actions = GetRepository<ReportAction>().Get(r => r.ReportAgendaItemId == subHeading.Id);
                 var actionsViewModel = new List<DocumentActionsViewModel>();
                 CreateRecordOfMeetingReferences(references, referencesViewModel);
                 CreateRecordOfMeetingActions(actions, actionsViewModel);
@@ -353,7 +354,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private IEnumerable<SectionHeader> GetAgendaMeeting(int meetingId)
         {
-            return repository.SectionHeaderRepository
+            return GetRepository<SectionHeader>()
                 .Get(sh => sh.MeetingId == meetingId);
         }
 
@@ -362,7 +363,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private IEnumerable<ReportSectionHeader> GetRecordOfMeeting(int meetingId)
         {
-            return repository.ReportSectionHeaderRepository
+            return GetRepository<ReportSectionHeader>()
                 .Get(r => r.Report.MeetingId == meetingId);
         }
     }
