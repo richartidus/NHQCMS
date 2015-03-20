@@ -160,7 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void CreateAgendaHeadings(IEnumerable<SectionHeader> headings, List<HeadingViewModel> headingsViewModel)
         {
-            foreach (var heading in headings)
+            foreach (var heading in headings.OrderBy(h => h.Position))
             {
                 var subHeadings = GetRepository<AgendaItem>().Get(a => a.SectionHeaderId == heading.Id);
                 var subHeadingsViewModel = new List<SubHeadingViewModel>();
@@ -180,7 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void CreateAgendaSubHeading(IEnumerable<AgendaItem> subHeadings, List<SubHeadingViewModel> subHeadingsViewModel)
         {
-            foreach (var subHeading in subHeadings)
+            foreach (var subHeading in subHeadings.OrderBy(s => s.Position))
             {
                 var references = GetRepository<AgendaReferences>().Get(r => r.AgendaItemId == subHeading.Id);
                 var referencesViewModel = new List<DocumentReferencesViewModel>();
@@ -204,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private static void ConvertAgendaActionToViewModel(IEnumerable<AgendaAction> actions, List<DocumentActionsViewModel> actionsViewModel)
         {
-            foreach (var action in actions)
+            foreach (var action in actions.OrderBy(a => a.Order))
             {
                 actionsViewModel.Add(new DocumentActionsViewModel
                 {
@@ -215,7 +215,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private static void ConvertAgendaReferenceToViewModel(IEnumerable<AgendaReferences> references, List<DocumentReferencesViewModel> referencesViewModel)
         {
-            foreach (var reference in references)
+            foreach (var reference in references.OrderBy(r => r.Order))
             {
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {
@@ -259,7 +259,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void CreateRecordOfMeetingHeading(IEnumerable<ReportSectionHeader> headings, List<HeadingViewModel> headingsViewModel)
         {
-            foreach (var heading in headings)
+            foreach (var heading in headings.OrderBy(h => h.Position))
             {
                 var subHeadings = GetRepository<ReportAgendaItem>().Get(a => a.ReportSectionHeaderId == heading.Id);
                 var subHeadingsViewModel = new List<SubHeadingViewModel>();
@@ -270,7 +270,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void CreateRecordOfMeetingSubHeading(IEnumerable<ReportAgendaItem> subHeadings, List<SubHeadingViewModel> subHeadingsViewModel)
         {
-            foreach (var subHeading in subHeadings)
+            foreach (var subHeading in subHeadings.OrderBy(s => s.Position))
             {
                 var references = GetRepository<ReportReference>().Get(r => r.ReportAgendaItemId == subHeading.Id);
                 var referencesViewModel = new List<DocumentReferencesViewModel>();
@@ -305,7 +305,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private static void CreateRecordOfMeetingActions(IEnumerable<ReportAction> actions, List<DocumentActionsViewModel> actionsViewModel)
         {
-            foreach (var action in actions)
+            foreach (var action in actions.OrderBy(a => a.Order))
             {
                 actionsViewModel.Add(new DocumentActionsViewModel
                 {
@@ -317,7 +317,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private static void CreateRecordOfMeetingReferences(IEnumerable<ReportReference> references, List<DocumentReferencesViewModel> referencesViewModel)
         {
-            foreach (var reference in references)
+            foreach (var reference in references.OrderBy(r => r.Order))
             {
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {
