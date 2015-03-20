@@ -10,16 +10,19 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 
 namespace Nato.Cms.App.Web.Tests
 {
     [TestClass]
     public class VotingControllerTests
     {
-        private RepositoryFacade _dbContext;
+
+
         private VotingController _controller;
         private IMembershipService _membershipService;
         private IProfileService _profileService;
@@ -45,16 +48,21 @@ namespace Nato.Cms.App.Web.Tests
         [TestInitialize]
         public void InitializeObjects()
         {
-            _dbContext = RepositoryFacadeMocker.MockFacade().Object;
-            _dbContext.GroupRepository = RepositoryFacadeMocker.MockGroupSetup().Object;
-            _dbContext.AccountRepository = RepositoryFacadeMocker.MockAccountSetup().Object;
-            _dbContext.UserRepository = RepositoryFacadeMocker.MockUserSetup().Object;
-            _dbContext.MeetingRepository = RepositoryFacadeMocker.MockMeetingSetup().Object;
-            _dbContext.VotingRepository = RepositoryFacadeMocker.MockVotingPeriodSetup().Object;
-            _membershipService = RepositoryFacadeMocker.MockMembershipService().Object;
+            var unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+
+            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockAccountSetup().Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockMeetingSetup().Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockVotingPeriodSetup().Object);
+
+            
+            _membershipService = UnitOfWorkMocker.MockMembershipService().Object;
             _profileService = new Mock<IProfileService>().Object;
 
-            _controller = new VotingController(_dbContext,_membershipService,_profileService)
+         
+
+            _controller = new VotingController(unitOfWork.Object,_membershipService,_profileService)
             {
                 ControllerContext = MockControllerContext()
             };
@@ -104,24 +112,20 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void VotingResultsNoGroupTest()
         {
-            var repositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
-            var groupRepo =new  Mock<IGroupRepository>();
+            var groupRepo =new  Mock<GenericRepository<Group>>();
             groupRepo.Setup(repo => repo.Get(It.IsAny<int>()))
                 .Throws(new EntityNotFoundException("Could not find group"));
 
-            repositoryFacade.GroupRepository = groupRepo.Object;
+            mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
 
-            var controller = new VotingController(repositoryFacade,_membershipService,_profileService);
+
+            var controller = new VotingController(mockUnitOfWork.Object,_membershipService,_profileService);
             var httpResult = controller.VotingResults(4000) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpResult);
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpResult.StatusCode);
-
-            
-           
-                     
-
         }
        
 

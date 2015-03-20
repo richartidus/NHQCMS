@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -23,7 +24,7 @@ namespace Nato.Cms.App.Web.Tests
     {
         private DocumentGenerationViewModel _model;
         private DocumentGenerationController _controller;
-        private RepositoryFacade _repositoryFacade;
+        private UnitOfWork _unitOfWork;
         private IMembershipService _membershipService;
         private IProfileService _profileService;
         private ILogger _logger;
@@ -51,9 +52,9 @@ namespace Nato.Cms.App.Web.Tests
                 Dnco = new List<string> { "Group", "-", "Relevancy", "-", "Number", "ConfigurationItem", "-", "Nation", "-", "Meeting", "-", "Revision" }
             };
 
-            _repositoryFacade = RepositoryFacadeMocker.MockFacade().Object;
+            _unitOfWork = UnitOfWorkMocker.MockUnitOfWork().Object;
             _profileService = new Mock<IProfileService>().Object;
-            _membershipService = RepositoryFacadeMocker.MockMembershipService().Object;
+            _membershipService = UnitOfWorkMocker.MockMembershipService().Object;
             _logger = new Mock<ILogger>().Object;
 
             var mockCookie = new Cookie()
@@ -71,7 +72,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             _mockHttpContext.Setup(c => c.Session["model"]).Returns(_model);
 
-            _controller = new DocumentGenerationController(_repositoryFacade, _membershipService, _profileService, _logger)
+            _controller = new DocumentGenerationController(_unitOfWork, _membershipService, _profileService, _logger)
             {
                 ControllerContext = new ControllerContext(_mockHttpContext.Object, new RouteData(), new Mock<ControllerBase>().Object)
             };

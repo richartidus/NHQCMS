@@ -2,31 +2,26 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Controller for the configuration item edition views
     /// </summary>
-    public class ConfigurationItemEditionController : StandardMvcControllerBase<IConfigurationItemEditionRepository,ConfigurationItemEditionViewModel,ConfigurationItemEdition,int>
+    public class ConfigurationItemEditionController : StandardMvcControllerBase<ConfigurationItemEditionViewModel,ConfigurationItemEdition>
     {
-        /// <summary>
-        /// Repository used by the controller for configuration items
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
-
+      
         /// <summary>
         /// Constructor 
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public ConfigurationItemEditionController(RepositoryFacade repositoryFacade):base(repositoryFacade.ConfigurationItemEditionRepository)
+        public ConfigurationItemEditionController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+          
         }
 
         /// <summary>
@@ -42,9 +37,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var configurationItem = _repositoryFacade.ConfigItemRepository.Get(id);
+                var configurationItem = GetRepository<ConfigurationItem>().Get(id);
 
-                var converter = new ConfigurationItemModelConverter(_repositoryFacade.ConfigurationItemEditionRepository);
+                var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>());
                 var viewModel = converter.ToViewModel(configurationItem);
                 view = View("Index", viewModel);
             }
@@ -69,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view;
             try
             {
-                var configurationItem = _repositoryFacade.ConfigItemRepository.Get(id);
+                var configurationItem =  GetRepository<ConfigurationItem>().Get(id);
                 var newEdition = new ConfigurationItemEditionViewModel
                 {
                     ConfigurationItemId = configurationItem.Id
@@ -140,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
         {
             var edition = new ConfigurationItemEdition(item.Id, item.Name);
-            edition.SetConfigurationItem(_repositoryFacade.ConfigItemRepository.Get(item.ConfigurationItemId));
+            edition.SetConfigurationItem(GetRepository<ConfigurationItem>().Get(item.ConfigurationItemId));
             return edition;
         }
 

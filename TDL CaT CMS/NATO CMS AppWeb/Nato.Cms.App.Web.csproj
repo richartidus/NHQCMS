@@ -153,6 +153,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\MeetingDocumentController.cs" />
+    <Compile Include="Controllers\CmsController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
@@ -201,8 +202,6 @@
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
-    <Compile Include="Ninject\AgendaRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
@@ -210,24 +209,8 @@
     <Compile Include="Models\ReportSectionHeaderViewModel.cs" />
     <Compile Include="Models\ReportViewModel.cs" />
     <Compile Include="Models\SaveResultViewModel.cs" />
-    <Compile Include="Ninject\AgendaActionRepositoryDependancyResolver.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
     <Compile Include="Models\SupportStaffViewModel.cs" />
-    <Compile Include="Ninject\AgendaItemRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\AgendaReferencesRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\FileBaseRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\ReportActionsDependancyResolver.cs" />
-    <Compile Include="Ninject\ReportAgendaItemDependancyResolver.cs" />
-    <Compile Include="Ninject\ReportDependancyResolver.cs" />
-    <Compile Include="Ninject\ReportReferencesDependancyResolver.cs" />
-    <Compile Include="Ninject\ReportSectionHeaderDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\CategoryRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\DataLinkRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\PlatformRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\PlatformRoleRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\DataLinkImplementationPriorityRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NTDLIP\ServiceRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\SectionHeaderRepositoryDependancyResolver.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
     <Compile Include="Models\VoteResultsViewModel.cs" />
@@ -236,13 +219,8 @@
     <Compile Include="Models\VotingPeriodIndexViewModel.cs" />
     <Compile Include="Models\VotingPeriodViewModel.cs" />
     <Compile Include="Models\VotingResultsViewModel.cs" />
-    <Compile Include="Ninject\DocumentVotingLinkRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\VotingHistoryRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\VotingPeriodRepositoryDependancyResolver.cs" />
     <Compile Include="Models\NatoBodyViewModel.cs" />
     <Compile Include="Models\PendingDocumentsViewModel.cs" />
-    <Compile Include="Ninject\AccountRejectionRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\ParticipatingEntityRepositoryDependancyResolver.cs" />
     <Compile Include="Models\GenerateDocumentViewModel.cs" />
     <Compile Include="Models\JoinGroupListViewModel.cs" />
     <Compile Include="Models\RequestAccountViewModel.cs" />
@@ -306,25 +284,8 @@
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\ReleasabilityViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
-    <Compile Include="Ninject\ClassificationRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\CommunityRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\ConfigurationItemEditionRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\ConfigurationItemRepositoryDependencyResolver.cs" />
-    <Compile Include="Ninject\DocumentRepositoryResolver.cs" />
-    <Compile Include="Ninject\DocumentNumberComponentOrderingRepositoryDependencyResolver.cs" />
-    <Compile Include="Ninject\DocumentTypeRepositoryResolver.cs" />
-    <Compile Include="Ninject\FileTypeRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\GroupRepositoryDependencyResolver.cs" />
-    <Compile Include="Ninject\MeetingRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
-    <Compile Include="Ninject\MovementHistoryDependancyResolver.cs" />
-    <Compile Include="Ninject\MovementRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NatoRankTitleRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\ReleasabilityRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\AccountRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\NotificationRepositoryDependancyResolver.cs" />
-    <Compile Include="Ninject\UserRepositoryDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\IProfileService.cs" />
     <Compile Include="Services\ProfileService.cs" />
@@ -686,9 +647,9 @@
       <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
       <Name>Nato.Cms.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Data.csproj">
+    <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Domain.Repositories.csproj">
       <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
-      <Name>Nato.Cms.Data</Name>
+      <Name>Nato.Cms.Domain.Repositories</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
       <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>

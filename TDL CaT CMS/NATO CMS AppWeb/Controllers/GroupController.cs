@@ -14,6 +14,7 @@ using System.Net;
 using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
 
@@ -31,12 +32,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for the group entity
     /// </summary>
-    public class GroupController : Controller
+    public class GroupController : CmsController
     {
-        /// <summary>
-        /// Repository for the controller
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// Service to use to work with ASP.NET membership.
@@ -66,9 +63,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Group controller constructor
         /// </summary>
-        public GroupController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
+        public GroupController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, ILogger logger):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
             m_urlService = urlService;
@@ -83,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Manage()
         {
-            var groups = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
+            var groups = GetRepository<Group>().Get().Select(ConvertToViewModel);
             return View("Manage", groups);
         }
 
@@ -105,7 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddAvailableParentsToViewBag()
         {
-            var availableParents = _repositoryFacade.GroupRepository.Get().Select(ConvertToViewModel);
+            var availableParents = GetRepository<Group>().Get().Select(ConvertToViewModel);
             ViewBag.ParentSelection = availableParents;
         }
 
@@ -114,7 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            var supportGroups = _repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>().Select(m => new { Id = m.Id, Name = m.Name });
+            var supportGroups = GetRepository<SupportStaff>().Get().Select(m => new { Id = m.Id, Name = m.Name });
             ViewBag.SupportStaffSelection = supportGroups;
         }
 
@@ -137,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 try
                 {
-                    _repositoryFacade.GroupRepository.Save(group);
+                    GetRepository<Group>().Save(group);
 
                     SharePointAdmin.CreateWeb(model.Name, string.Empty);
 
@@ -171,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = _repositoryFacade.GroupRepository.Get(id);
+                var group = GetRepository<Group>().Get(id);
                 var viewModel = ConvertToViewModel(group);
                 AddAvailableParentsToViewBag();
                 AddSupportGroupsToViewBag();
@@ -208,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var sharePointHelper = new SharePointHelper((Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
                     sharePointHelper.RenameSite(model.ExistingName, group.Name);
 
-                    _repositoryFacade.GroupRepository.Save(group);
+                    GetRepository<Group>().Save(group);
                     
                     view = RedirectToAction("Manage");
                 }
@@ -278,7 +274,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ParentId != null)
             {
-                group.ChangeParent(_repositoryFacade.GroupRepository.Get(viewModel.ParentId.Value));
+                group.ChangeParent(GetRepository<Group>().Get(viewModel.ParentId.Value));
             }
 
             if (viewModel.SupportStaffId != null)
@@ -302,11 +298,11 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
-            var group = _repositoryFacade.GroupRepository.Get(id);
+            var group = GetRepository<Group>().Get(id);
             var groupView = ConvertToViewModel(group);
-            groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
+            groupView.DocumentTypes = GetRepository<DocumentType>().Get().Select(dt => dt).ToList();
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(),GetRepository<Account>());
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
 
             return View("Index", groupView);
@@ -337,7 +333,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool AllowMoreUserDetails(int groupId)
         {
             var moreUserDetailsAllowed = false;
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
 
             if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Account.Roles.Manager)
             {
@@ -355,7 +351,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The users role within the group.</returns>
         private Account.Roles GetUserRoleInGroup(User user, int groupId)
         {
-            var roleInGroup = _repositoryFacade.AccountRepository.Get(account =>
+            var roleInGroup = GetRepository<Account>().Get(account =>
                 account.User.Id == user.Id
                 && account.Status == Account.AccountStatus.Activated
                 && account.Group.Id == groupId).Select(account => account.Role).First();
@@ -372,7 +368,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participantsList = new List<ParticipantsViewModel>();
 
-            var accounts = _repositoryFacade.AccountRepository.Get()
+            var accounts = GetRepository<Account>().Get()
                 .Where(account =>
                     account.Group.Id == groupId
                     && account.Status == Account.AccountStatus.Activated)
@@ -385,7 +381,7 @@ namespace Nato.Cms.App.Web.Controllers
                 participantsList.Add(participantViewModel);
             }
 
-            ViewBag.GroupName = _repositoryFacade.GroupRepository.Get(groupId).Name;
+            ViewBag.GroupName = GetRepository<Group>().Get(groupId).Name;
             return participantsList;
         }
 
@@ -421,9 +417,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult JoinList()
         {
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+               GetRepository<User>(), GetRepository<Account>());
 
-            var groupViewModels = _repositoryFacade.GroupRepository.Get()
+            var groupViewModels = GetRepository<Group>().Get()
                 //Where groups have an active manager
                 .Where(group => group.Accounts.Any(account => account.Role == Account.Roles.Manager))
                 .Select(group => new JoinGroupListViewModel
@@ -448,7 +444,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = _repositoryFacade.GroupRepository.Get(id);
+                var group = GetRepository<Group>().Get(id);
 
                 if (CurrentUserHasGroupAccount(group))
                 {
@@ -496,7 +492,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
+                    var group = GetRepository<Group>().Get(model.GroupId);
 
                     if (CurrentUserHasGroupAccount(group))
                     {
@@ -504,9 +500,9 @@ namespace Nato.Cms.App.Web.Controllers
                             "Group {0} already contains an account for the current user.", group.Name));
                     }
 
-                    var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
-                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, _repositoryFacade);
-                    AccountHelper.NotifyApprovalUsers(newAccount, m_membershipService, m_profileService, m_urlService, m_mailHandler, _repositoryFacade);
+                    var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, UnitOfWork);
+                    AccountHelper.NotifyApprovalUsers(newAccount, m_membershipService, m_profileService, m_urlService, m_mailHandler, UnitOfWork);
 
                     result = RedirectToAction("JoinList");
                 }
@@ -530,7 +526,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if the user has an account in the passed group, false otherwise.</returns>
         private bool CurrentUserHasGroupAccount(Group group)
         {
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
 
             return group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser));
         }
@@ -542,7 +538,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Populated view model.</returns>
         private RequestAccountViewModel PopulateJoinGroupRequestViewModel(RequestAccountViewModel model)
         {
-            var group = _repositoryFacade.GroupRepository.Get(model.GroupId);
+            var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
             model.UserTypes = EnumHelper.GetSelectListWithOnlyAttributes<Account.Roles>(typeof(ShowOnRequestAccessPageAttribute));
@@ -597,7 +593,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var group = _repositoryFacade.GroupRepository.Get(id);
+            var group = GetRepository<Group>().Get(id);
 
 
             if (group == null)
@@ -627,21 +623,21 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                model = ConvertToRemoveGroupViewModel(_repositoryFacade.GroupRepository.Get(model.Id));
+                model = ConvertToRemoveGroupViewModel(GetRepository<Group>().Get(model.Id));
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository);
+                    GetRepository<User>(), GetRepository<Account>());
 
-                using (var transaction = _repositoryFacade.AccountRepository.BeginTransaction())
+                using (var transaction = GetRepository<Account>().BeginTransaction())
                 {
                     try
                     {
-                        var accountId = _repositoryFacade.AccountRepository.Get(account =>
+                        var accountId = GetRepository<Account>().Get(account =>
                             account.User.Id == currentUser.CmsUser.Id
                             && account.Group.Id == model.Id
                             && account.Status == Account.AccountStatus.Activated)
                             .Select(account => account.Id).First();
 
-                        _repositoryFacade.AccountRepository.Delete(accountId);
+                        GetRepository<Account>().Delete(accountId);
                         transaction.Commit();
 
                         TempData["AccountRemoved"] = model.Name;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{eb0f2c28-ed86-4a80-89c3-bb9948cd2367}"
+       Name="Classification"
+       DisplayName="Classification"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns">
+  </Field>
+</Elements>
