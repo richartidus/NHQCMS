@@ -77,7 +77,9 @@
 }
 
 <h3>Results</h3>
-
+<div class="SearchResults">
+@{ Html.RenderPartial("_ChangeProposalResultsPartial", Model.Results);}
+    </div>
 @section scripts
 {
 @Scripts.Render("~/bundles/jqueryajax")

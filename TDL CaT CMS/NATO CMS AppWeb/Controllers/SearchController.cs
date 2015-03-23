@@ -18,6 +18,10 @@ namespace Nato.Cms.App.Web.Controllers
     public class SearchController : CmsController
     {
 
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to be used by the </param>
         public SearchController(UnitOfWork unitOfWork):base(unitOfWork)
         {
             
@@ -46,6 +50,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Searches system for 
+        /// </summary>
+        /// <param name="criteria"></param>
+        /// <returns></returns>
         public PartialViewResult SearchProposals(ChangeProposalSearchViewModel criteria)
         {           
             return PartialView("_ChangeProposalResultsPartial");
