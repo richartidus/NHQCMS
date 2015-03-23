@@ -38,6 +38,14 @@ namespace Nato.Cms.Models.Domain
         public virtual ConfigurationItemEdition TargetEdition { get; set; }
 
         /// <summary>
+        /// Unique identifier for the document
+        /// </summary>
+        public override string DocumentNumber
+        {
+            get { return string.Format("{0}-R{1}", LongNumber, GetLatestRevision().RevisionNumber); }
+        }
+
+        /// <summary>
         /// The configuration item the change proposal is being raised against
         /// </summary>
         public virtual ConfigurationItem ConfigurationItem { get; private set; }
@@ -75,5 +83,7 @@ namespace Nato.Cms.Models.Domain
         }
 
 
+
+        
     }
 }

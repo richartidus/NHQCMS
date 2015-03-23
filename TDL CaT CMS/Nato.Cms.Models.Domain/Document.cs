@@ -27,6 +27,11 @@ namespace Nato.Cms.Models.Domain
         public string Title { get; set; }
         
         /// <summary>
+        /// Identifying number for the document 
+        /// </summary>
+        public abstract string DocumentNumber { get; }
+    
+        /// <summary>
         /// Revisions for this document
         /// </summary>
         public virtual ICollection<Revision> Revisions

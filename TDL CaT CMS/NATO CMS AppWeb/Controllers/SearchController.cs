@@ -46,6 +46,18 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.ConfigurationItems = new SelectList(
                 GetRepository<ConfigurationItem>().Get(c => c.Group.Id == groupId).OrderBy(c => c.CiOrder),"Id","Name");
             viewModel.Sections = new SelectList(GetRepository<Movement>().Get().OrderBy(s=>s.MovementOrder),"Id","Name");
+
+            var groupChangeProposals = GetRepository<ChangeProposal>().GetPublished(group);
+
+            var results = groupChangeProposals.Select(cp => new ChangeProposalSearchHitViewModel()
+            {
+                Id = cp.Id,
+                ChangeProposalNumber = cp.DocumentNumber,
+                Title = cp.Title,
+            });
+
+            viewModel.Results = results;
+
             
             return View(viewModel);
         }
@@ -56,8 +68,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="criteria"></param>
         /// <returns></returns>
         public PartialViewResult SearchProposals(ChangeProposalSearchViewModel criteria)
-        {           
-            return PartialView("_ChangeProposalResultsPartial");
+        {
+            var group = GetRepository<Group>().Get(criteria.GroupId);
+            var groupChangeProposals = GetRepository<ChangeProposal>().GetPublished(group);
+
+            //var results = groupChangeProposals.Select(cp => new ChangeProposalSearchHitViewModel()
+            //{
+            //    Id = cp.Id,
+            //    Title = cp.Title,
+            //});
+
+            var results = new List<ChangeProposalSearchHitViewModel>();
+
+            
+            return PartialView("_ChangeProposalResultsPartial",results);
         }
 
         /// <summary>
