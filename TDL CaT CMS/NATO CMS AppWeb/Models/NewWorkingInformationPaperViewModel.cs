@@ -7,7 +7,7 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// View model used on the NewWorkingPaper view.
     /// </summary>
-    public class NewWorkingPaperViewModel
+    public class NewWorkingInformationPaperViewModel
     {
         /// <summary>
         /// The document number but without the document title (title is added client-side).

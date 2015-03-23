@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Model with values to use when creating a new Working Paper.
     /// </summary>
-    public class WorkingPaperModel
+    public class DocumentModel
     {
         /// <summary>
         /// The classification of the Working Paper.

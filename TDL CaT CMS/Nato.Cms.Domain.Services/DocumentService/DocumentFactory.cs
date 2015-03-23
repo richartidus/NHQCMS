@@ -11,9 +11,9 @@ using Nato.Cms.SharePoint;
 namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
-    /// Creates new Working Papers.
+    /// Creates new Documents from a template within SharePoint.
     /// </summary>
-    public class WorkingPaperFactory : IDisposable
+    public class DocumentFactory : IDisposable
     {
         /// <summary>
         /// The XML namespace that is used within the Office server properties XML document.
@@ -38,23 +38,30 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ClientContext m_sharePointContext;
 
         /// <summary>
-        /// Model defining the data the Working Paper should be created with.
+        /// The content type in SharePoint for the new document.
         /// </summary>
-        private readonly WorkingPaperModel m_model;
+        private readonly SharePointContentTypes m_sharePointContentType;
 
         /// <summary>
-        /// Get a new Working Paper factory.
+        /// Model defining the data the document should be created with.
+        /// </summary>
+        private readonly DocumentModel m_model;
+
+        /// <summary>
+        /// Get a new Document factory.
         /// </summary>
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
-        /// <param name="model">Data to create the Working Paper from.</param>
-        public WorkingPaperFactory(ClientContext sharePointContext, WorkingPaperModel model)
+        /// <param name="sharePointContentType">The Content Type of the document within SharePoint.</param>
+        /// <param name="model">Data to create the document from.</param>
+        public DocumentFactory(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, DocumentModel model)
         {
             m_sharePointContext = sharePointContext;
+            m_sharePointContentType = sharePointContentType;
             m_model = model;
         }
 
         /// <summary>
-        /// Generates the file name that should be used for this Working Paper.
+        /// Generates the file name that should be used for this document.
         /// </summary>
         /// <returns></returns>
         public string GenerateFileName()
@@ -63,7 +70,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets a stream containing a generated Working Paper as a Word document file.
+        /// Gets a stream containing a generated document as a Word document file.
         /// </summary>
         /// <returns>Stream containing generated Word document file.</returns>
         public Stream GenerateDocumentStream()
@@ -143,7 +150,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Relative URL to the document template file on the SharePoint server.</returns>
         private string GetTemplateRelativeUrl()
         {
-            var documentContentType = m_sharePointContext.Web.AvailableContentTypes.GetById(SharePointContentTypes.WORKING_PAPER.GetId());
+            var documentContentType = m_sharePointContext.Web.AvailableContentTypes.GetById(m_sharePointContentType.GetId());
             m_sharePointContext.Load(documentContentType, type => type.DocumentTemplateUrl);
             m_sharePointContext.ExecuteQuery();
 
