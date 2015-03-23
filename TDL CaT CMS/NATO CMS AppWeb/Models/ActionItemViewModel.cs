@@ -60,5 +60,14 @@ namespace Nato.Cms.App.Web.Models
         /// This can change from one meeting to another.
         /// </summary>
         public bool SilenceProcedure { get; set; }
+
+        /// <summary>
+        /// When editing an Action Item, the Action Item has to exist within the Database. 
+        /// If the element does exist, then the Success becomes true. On an Entity not found
+        /// exception, the success is not modified and stays as false.
+        /// </summary>
+        public bool Success { get; set; }
+
+        public bool Edited { get; set; }
     }
 }

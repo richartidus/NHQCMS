@@ -64,18 +64,52 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult SaveActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
-            var actionItem = new ActionItem();
-            try
+            if (viewModel.Edited)
             {
-                actionItem = CreateActionItem(viewModel);
-                var meetingActionItem = CreateNewMeetingActionItem(viewModel, actionItem);
-                CreateActionItemNations(viewModel, meetingActionItem);
-                returnable.Success = true;
+                var meetingActionItem = new MeetingActionItem(viewModel.Id)
+                {
+                    ActionItemId = viewModel.ActionItemId,
+                    Deadline = Convert.ToDateTime(viewModel.Deadline),
+                    Description = viewModel.ActionDescription,
+                    MeetingId = viewModel.MeetingId,
+                    SilenceProcedure = viewModel.SilenceProcedure,
+                };
+
+                try
+                {
+                    repository.MeetingActionItemRepository.Save(meetingActionItem);
+                    foreach (var nation in viewModel.Nations)
+                    {
+                        var nationItem = repository.ActionItemNationsRepository.Get(air => air.Id == nation.Id).FirstOrDefault();
+                        nationItem.IsIncluded = nation.IsIncluded;
+                        repository.ActionItemNationsRepository.Save(nationItem);
+                    }
+                    returnable.Success = true;
+                }
+                catch (DbUpdateException ex)
+                {
+                    returnable.ExceptionMessage = ex.Message;
+                }
+
             }
-            catch (DataException ex)
+            else
             {
-                returnable.ExceptionMessage = ex.Message;
+                
+                var actionItem = new ActionItem();
+                try
+                {
+                    actionItem = CreateActionItem(viewModel);
+                    var meetingActionItem = CreateNewMeetingActionItem(viewModel, actionItem);
+                    CreateActionItemNations(viewModel, meetingActionItem);
+                    returnable.Success = true;
+                }
+                catch (DataException ex)
+                {
+                    returnable.ExceptionMessage = ex.Message;
+                }
             }
+
+
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
@@ -103,6 +137,69 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var response = FindMeetingActionsForMeeting(viewModel.MeetingId);
             return Json(response, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Returns a requested Action Item.
+        /// </summary>
+        /// <param name="id">The Id of the Action Item to be returned.</param>
+        /// <returns>Json formated Meeting Action Item with the nations attached too.</returns>
+        public JsonResult GetActionItemForEditing(int id)
+        {
+            var returnable = new ActionItemViewModel();
+            try
+            {
+                var meetingActionItem = GetMeetingActionItem(id);
+                var nations = GetNationsForMeetingActionItem(meetingActionItem);
+                var nationsViewModel = ConvertNationsToViewModel(nations);
+                PopulateActionItemViewModel(returnable, meetingActionItem, nationsViewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                returnable.Success = false;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        private static void PopulateActionItemViewModel(ActionItemViewModel returnable, MeetingActionItem meetingActionItem, List<DocumentOwnerViewModel> nationsViewModel)
+        {
+            returnable.Id = meetingActionItem.Id;
+            returnable.ActionDescription = meetingActionItem.Description;
+            returnable.ActionItemId = meetingActionItem.ActionItemId;
+            returnable.ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber;
+            returnable.Deadline = meetingActionItem.Deadline.ToString();
+            returnable.SilenceProcedure = meetingActionItem.SilenceProcedure;
+            returnable.Nations = nationsViewModel;
+            returnable.Success = true;
+        }
+
+        private static List<DocumentOwnerViewModel> ConvertNationsToViewModel(IEnumerable<ActionItemNations> nations)
+        {
+            var nationsViewModel = new List<DocumentOwnerViewModel>();
+            foreach (var nation in nations)
+            {
+                nationsViewModel.Add(
+                    new DocumentOwnerViewModel
+                    {
+                        Abbreviation = nation.DocumentOwner.Abbreviation,
+                        Id = nation.Id,
+                        IsIncluded = nation.IsIncluded
+                    }
+                );
+            }
+            return nationsViewModel;
+        }
+
+        private IEnumerable<ActionItemNations> GetNationsForMeetingActionItem(MeetingActionItem meetingActionItem)
+        {
+            var nations = repository.ActionItemNationsRepository.Get(n => n.MeetingActionItemId == meetingActionItem.Id);
+            return nations;
+        }
+
+        private MeetingActionItem GetMeetingActionItem(int id)
+        {
+            var meetingActionItem = repository.MeetingActionItemRepository.Get(mai => mai.Id == id).FirstOrDefault();
+            return meetingActionItem;
         }
 
         /// <summary>
@@ -176,7 +273,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Contains the list of all the nations and whether they are included or not.</param>
         /// <param name="meetingActionItem">Takes the Id of this.</param>
         private void CreateActionItemNations(ActionItemViewModel viewModel, MeetingActionItem meetingActionItem)
-         {
+        {
             foreach (var nation in viewModel.Nations)
             {
                 var actionItemNation = new ActionItemNations
@@ -281,6 +378,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var actionItemViewModel = new ActionItemViewModel
             {
+                Id = meetingActionItem.Id,
                 ActionItemId = meetingActionItem.ActionItemId,
                 MeetingId = meetingActionItem.ActionItem.MeetingId,
                 ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
