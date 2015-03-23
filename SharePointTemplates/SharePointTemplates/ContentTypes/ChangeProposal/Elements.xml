@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: Document Revision (SharePointTemplates\DocumentRevision) (0x010100A4227B11226946D3AE103A1282F39DF3) -->
+  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF300471F83D7744A4CEAAB493A23C4F6C944" Name="Change Proposal" Group="NATO CMS Types" Description="A Change Proposal within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
+    <FieldRefs>
+      <FieldRef ID="{a2f30dbe-bfd0-45fc-b7b3-dfd070fa3a3c}" DisplayName="Configuration/Sponsored Item Version" Required="TRUE" Name="CiSiVersion" />
+      <FieldRef ID="{a6b97aa5-b683-4b6d-8981-3bc3cc628c5f}" DisplayName="Co-ordinated Implementation" Required="TRUE" Name="CoordinatedImplementation" />
+      <FieldRef ID="{793a0081-301c-491f-98e2-43a910315ec0}" DisplayName="National Code" Required="FALSE" Name="NationalCode" />
+    </FieldRefs>
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/ChangeProposal.dotx" />
+  </ContentType>
+</Elements>

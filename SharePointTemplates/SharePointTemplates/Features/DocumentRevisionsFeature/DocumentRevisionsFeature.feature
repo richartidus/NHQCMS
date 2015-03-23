@@ -6,7 +6,6 @@
     <projectItemReference itemId="ae853552-b04c-46f4-be41-70cc11892cd2" />
     <projectItemReference itemId="0d912f9b-1712-4884-bec5-4924ec0263af" />
     <projectItemReference itemId="ecbb6ddf-da86-4bb4-99de-947e1d9abbe3" />
-    <projectItemReference itemId="2a260247-853c-40ed-9bd5-36e81f8f6c89" />
     <projectItemReference itemId="5c9060d8-48c2-4c5f-af68-856a0f02eeb9" />
     <projectItemReference itemId="cc2624f9-461f-4027-9e06-49c6ea92f934" />
     <projectItemReference itemId="52abf116-11b5-481b-8347-c4e3da4e55fe" />
@@ -14,5 +13,10 @@
     <projectItemReference itemId="11d9e171-970d-4d53-aaff-fb397e279985" />
     <projectItemReference itemId="52033148-e5d4-4f8e-8709-16c909b9a841" />
     <projectItemReference itemId="b90c9776-6661-471e-8759-8bbba588f377" />
+    <projectItemReference itemId="7096b316-083f-4d80-b642-e20592f798f3" />
+    <projectItemReference itemId="2ef22829-20e8-4022-a056-a3b03034b3de" />
+    <projectItemReference itemId="98991888-7510-4238-b673-c471dfc618a7" />
+    <projectItemReference itemId="1a73f02f-7d40-4f55-a272-e726983c92a3" />
+    <projectItemReference itemId="e9572fb9-825b-4590-8514-d8f657fac944" />
   </projectItems>
 </feature>
