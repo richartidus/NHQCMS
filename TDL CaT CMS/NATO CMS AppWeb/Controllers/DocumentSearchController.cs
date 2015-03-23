@@ -72,29 +72,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Builds specification to search for papers in database
         /// </summary>
         /// <returns></returns>
-        protected override Specification<Paper> BuildSearchSpecificationFromViewModel()
+        protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Paper> specificationBuilder)
         {
-            var specificationBuilder = new SpecificationBuilder<Paper>();
-
-            if (!string.IsNullOrEmpty(ViewModel.Title))
-            {
-                specificationBuilder.AddAnd(p => p.Title.ToLower().Contains(ViewModel.Title.ToLower()));
-            }
-            if (ViewModel.MeetingId != null)
-            {
-                specificationBuilder.AddAnd(p => p.GetPublishedRevisions().Any(r => r.Meeting.Id == ViewModel.MeetingId));
-            }
-            if (ViewModel.OriginatorId != null)
-            {
-                specificationBuilder.AddAnd(p => p.Originator.Id == ViewModel.OriginatorId);
-            }
             if (ViewModel.TypeId != null)
             {
                 specificationBuilder.AddAnd(p => p.Type.Id == ViewModel.TypeId);
             }
-
-            var specification = specificationBuilder.ToSpecification();
-            return specification;
         }
     }
 }

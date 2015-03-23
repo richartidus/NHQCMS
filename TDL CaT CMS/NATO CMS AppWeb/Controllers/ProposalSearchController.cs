@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
@@ -68,9 +69,11 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
-        protected override Data.Specification<ChangeProposal> BuildSearchSpecificationFromViewModel()
+
+
+        protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<ChangeProposal> specificationBuilder)
         {
-            throw new NotImplementedException();
+      
         }
     }
 }

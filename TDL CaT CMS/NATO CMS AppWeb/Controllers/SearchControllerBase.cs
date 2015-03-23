@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -48,6 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// 
         /// </summary>
         /// <returns></returns>
+       [GroupSideBar("groupId")]
         public ActionResult Search(int groupId)
         {
             SetGroup(groupId);
@@ -142,9 +144,37 @@ namespace Nato.Cms.App.Web.Controllers
         /// Builds the specification from the view model 
         /// </summary>
         /// <returns></returns>
-        protected abstract Specification<TDocument> BuildSearchSpecificationFromViewModel();
-      
+        protected  Specification<TDocument> BuildSearchSpecificationFromViewModel()
+        {
+            var specificationBuilder = new SpecificationBuilder<TDocument>();
 
+            AddCommonSpecificationsToBuilder(specificationBuilder);
+            AddConcreteSpecificationsToBuilder(specificationBuilder);
 
+            return specificationBuilder.ToSpecification();
+        }
+
+        /// <summary>
+        /// Adds specification criteria common to all searches to the builder
+        /// </summary>
+        /// <param name="specificationBuilder"></param>
+        private void AddCommonSpecificationsToBuilder(SpecificationBuilder<TDocument> specificationBuilder)
+        {
+            if (!string.IsNullOrEmpty(ViewModel.Title))
+            {
+                specificationBuilder.AddAnd(p => p.Title.ToLower().Contains(ViewModel.Title.ToLower()));
+            }
+            if (ViewModel.MeetingId != null)
+            {
+                specificationBuilder.AddAnd(p => p.GetPublishedRevisions().Any(r => r.Meeting.Id == ViewModel.MeetingId));
+            }
+            if (ViewModel.OriginatorId != null)
+            {
+                specificationBuilder.AddAnd(p => p.Originator.Id == ViewModel.OriginatorId);
+            }
+        }
+
+        protected abstract void AddConcreteSpecificationsToBuilder(SpecificationBuilder<TDocument> specificationBuilder);
+       
     }
 }
