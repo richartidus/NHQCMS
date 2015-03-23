@@ -39,6 +39,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             PopulateSearchViewModelSelectLists(groupId,viewModel);
 
+            viewModel.ConfigurationItems = new SelectList(
+                GetRepository<ConfigurationItem>().Get(c => c.Group.Id == groupId).OrderBy(c => c.CiOrder),"Id","Name");
+            viewModel.Sections = new SelectList(GetRepository<Movement>().Get().OrderBy(s=>s.MovementOrder),"Id","Name");
             
             return View(viewModel);
         }

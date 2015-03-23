@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Change Proposal Number")]
         public int? ChangeProposalNumber { get; set; }
         
-        [DisplayName("ConfigurationItem")]
+        [DisplayName("Configuration Item")]
         public int? ConfigurationItemId { get; set; }
         [DisplayName("Incorporated In")]
         public int? IncorporatedIn { get; set; }
