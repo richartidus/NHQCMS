@@ -2,28 +2,26 @@
 <List xmlns:ows="Microsoft SharePoint" Title="DocumentRevisions" Direction="$Resources:Direction;" Url="DocumentRevisions" BaseType="1" xmlns="http://schemas.microsoft.com/sharepoint/" EnableContentTypes="TRUE">
   <MetaData>
     <ContentTypes>
-      
-      
-    <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3006349C0E906D44376B9A4BF54E2DAEB4E" Name="Working Paper" Group="NATO CMS Types" Description="A Working Paper within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE"><DocumentTemplate TargetName="~site/OfficeDocuments/WorkingPaper.dotx" /></ContentType></ContentTypes>
+      <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3006349C0E906D44376B9A4BF54E2DAEB4E" Name="Working Paper" Group="NATO CMS Types" Description="A Working Paper within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
+        <DocumentTemplate TargetName="~site/OfficeDocuments/WorkingPaper.dotx" />
+      </ContentType>
+      <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3008F782F8AD37442128CDEE94166427FDA" Name="Information Paper" Group="NATO CMS Types" Description="A Information Paper within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
+        <DocumentTemplate TargetName="~site/OfficeDocuments/InformationPaper.dotx" />
+      </ContentType>
+    </ContentTypes>
     <Fields>
-      
-      
-      
-      
-      
-      
-    <Field ID="{eb0f2c28-ed86-4a80-89c3-bb9948cd2367}" Name="Classification" DisplayName="Classification" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" Name="Releasability" DisplayName="Releasability" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" Name="DocumentDate" DisplayName="Document Date" Type="DateTime" Format="DateOnly" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" Name="DocumentNumber" DisplayName="Document Number" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{4dd6c143-adfd-4407-b9f3-c623418908c6}" Name="DocumentType" DisplayName="Document Type" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" Name="Meeting" DisplayName="Meeting" Type="Number" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}" Name="Revision" DisplayName="Revision" Type="Number" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{7b56854f-3efd-4703-a39f-c3455880e604}" Name="Originator" DisplayName="Originator" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field><Field ID="{fa564e0f-0c70-4ab9-b863-0177e6ddd247}" Type="Text" Name="Title" ShowInNewForm="TRUE" ShowInFileDlg="FALSE" DisplayName="$Resources:core,Title;" Sealed="TRUE" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="Title" Required="TRUE" ShowInEditForm="TRUE"></Field></Fields>
+      <Field ID="{eb0f2c28-ed86-4a80-89c3-bb9948cd2367}" Name="Classification" DisplayName="Classification" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field>
+      <Field ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" Name="Releasability" DisplayName="Releasability" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field>
+      <Field ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" Name="DocumentDate" DisplayName="Document Date" Type="DateTime" Format="DateOnly" Required="TRUE" Group="NATO CMS Columns"></Field>
+      <Field ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" Name="DocumentNumber" DisplayName="Document Number" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field>
+      <Field ID="{4dd6c143-adfd-4407-b9f3-c623418908c6}" Name="DocumentType" DisplayName="Document Type" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field>
+      <Field ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" Name="Meeting" DisplayName="Meeting" Type="Number" Required="TRUE" Group="NATO CMS Columns"></Field>
+      <Field ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}" Name="Revision" DisplayName="Revision" Type="Number" Required="TRUE" Group="NATO CMS Columns"></Field>
+      <Field ID="{7b56854f-3efd-4703-a39f-c3455880e604}" Name="Originator" DisplayName="Originator" Type="Text" Required="TRUE" Group="NATO CMS Columns"></Field>
+      <Field ID="{fa564e0f-0c70-4ab9-b863-0177e6ddd247}" Type="Text" Name="Title" ShowInNewForm="TRUE" ShowInFileDlg="FALSE" DisplayName="$Resources:core,Title;" Sealed="TRUE" SourceID="http://schemas.microsoft.com/sharepoint/v3" StaticName="Title" Required="TRUE" ShowInEditForm="TRUE"></Field>
+    </Fields>
     <Views>
-      
-      
-      
-      
-      
-      
-      
-      
-      
-    <View BaseViewID="0" Type="HTML" MobileView="TRUE" TabularView="FALSE" FreeForm="TRUE">
+      <View BaseViewID="0" Type="HTML" MobileView="TRUE" TabularView="FALSE" FreeForm="TRUE">
         <Toolbar Type="Standard" />
         <XslLink Default="TRUE">main.xsl</XslLink>
         <RowLimit Paged="TRUE">30</RowLimit>
@@ -54,10 +52,10 @@
           </IfHasRights>
         </Toolbar>
         <ViewFields>
-          
-          
-          
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilenameNoMenu"></FieldRef><FieldRef Name="Editor"></FieldRef></ViewFields>
+          <FieldRef Name="DocIcon"></FieldRef>
+          <FieldRef Name="LinkFilenameNoMenu"></FieldRef>
+          <FieldRef Name="Editor"></FieldRef>
+        </ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto)" />
@@ -66,128 +64,142 @@
         </ParameterBindings>
         <Query>
           <OrderBy>
-            
-          <FieldRef Name="Modified" Ascending="FALSE"></FieldRef></OrderBy>
+            <FieldRef Name="Modified" Ascending="FALSE"></FieldRef>
+          </OrderBy>
         </Query>
-      </View><View BaseViewID="1" Type="HTML" WebPartZoneID="Main" DisplayName="$Resources:core,All_Documents;" DefaultView="TRUE" MobileView="True" MobileDefaultView="True" SetupPath="pages\viewpage.aspx" ImageUrl="/_layouts/15/images/dlicon.png?rev=23" Url="Forms/AllItems.aspx">
+      </View>
+      <View BaseViewID="1" Type="HTML" WebPartZoneID="Main" DisplayName="$Resources:core,All_Documents;" DefaultView="TRUE" MobileView="True" MobileDefaultView="True" SetupPath="pages\viewpage.aspx" ImageUrl="/_layouts/15/images/dlicon.png?rev=23" Url="Forms/AllItems.aspx">
         <Toolbar Type="Standard" />
         <XslLink Default="TRUE">main.xsl</XslLink>
         <JSLink>clienttemplates.js</JSLink>
         <RowLimit Paged="TRUE">30</RowLimit>
         <ViewFields>
-          
-          
-          
-          
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef><FieldRef Name="Classification" /><FieldRef Name="Releasability" /><FieldRef Name="DocumentDate" /><FieldRef Name="DocumentNumber" /><FieldRef Name="DocumentType" /><FieldRef Name="Meeting" /><FieldRef Name="Revision" /><FieldRef Name="Originator" /><FieldRef Name="Title" /></ViewFields>
+          <FieldRef Name="DocIcon"></FieldRef>
+          <FieldRef Name="LinkFilename"></FieldRef>
+          <FieldRef Name="Modified"></FieldRef>
+          <FieldRef Name="Editor"></FieldRef>
+          <FieldRef Name="Classification" />
+          <FieldRef Name="Releasability" />
+          <FieldRef Name="DocumentDate" />
+          <FieldRef Name="DocumentNumber" />
+          <FieldRef Name="DocumentType" />
+          <FieldRef Name="Meeting" />
+          <FieldRef Name="Revision" />
+          <FieldRef Name="Originator" />
+          <FieldRef Name="Title" />
+        </ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />
         </ParameterBindings>
         <Query>
           <OrderBy>
-            
-          <FieldRef Name="FileLeafRef" /></OrderBy>
+            <FieldRef Name="FileLeafRef" />
+          </OrderBy>
         </Query>
-      </View><View BaseViewID="2" Type="HTML" FileDialog="TRUE" TabularView="FALSE" DisplayName="$Resources:core,File_Dialog_View;" Hidden="TRUE" Path="filedlg.htm" ModerationType="Moderator">
+      </View>
+      <View BaseViewID="2" Type="HTML" FileDialog="TRUE" TabularView="FALSE" DisplayName="$Resources:core,File_Dialog_View;" Hidden="TRUE" Path="filedlg.htm" ModerationType="Moderator">
         <Toolbar Type="Standard" />
         <ViewFields>
-          
-          
-          
-          
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="BaseName"></FieldRef><FieldRef Name="Editor" TextOnly="TRUE"></FieldRef><FieldRef Name="Modified" TextOnly="TRUE"></FieldRef></ViewFields>
+          <FieldRef Name="DocIcon"></FieldRef>
+          <FieldRef Name="BaseName"></FieldRef>
+          <FieldRef Name="Editor" TextOnly="TRUE"></FieldRef>
+          <FieldRef Name="Modified" TextOnly="TRUE"></FieldRef>
+        </ViewFields>
         <Query>
           <OrderBy>
-            
-            
-          <FieldRef Name="FSObjType" Key="Primary" /><FieldRef Name="FileLeafRef" /></OrderBy>
+            <FieldRef Name="FSObjType" Key="Primary" />
+            <FieldRef Name="FileLeafRef" />
+          </OrderBy>
         </Query>
-      </View><View BaseViewID="3" Type="HTML" WebPartZoneID="Main" DisplayName="$Resources:core,Explorer_View;" TabularView="FALSE" Url="Forms/WebFldr.aspx" SetupPath="pages\webfldr.aspx" RequiresClientIntegration="TRUE" ReadOnly="TRUE">
+      </View>
+      <View BaseViewID="3" Type="HTML" WebPartZoneID="Main" DisplayName="$Resources:core,Explorer_View;" TabularView="FALSE" Url="Forms/WebFldr.aspx" SetupPath="pages\webfldr.aspx" RequiresClientIntegration="TRUE" ReadOnly="TRUE">
         <Toolbar Type="Standard" />
         <XslLink>main.xsl</XslLink>
         <ViewFields />
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" />
         </ParameterBindings>
-      <Query /></View><View BaseViewID="50" Type="HTML" MobileView="TRUE" TabularView="TRUE">
+        <Query />
+      </View>
+      <View BaseViewID="50" Type="HTML" MobileView="TRUE" TabularView="TRUE">
         <Toolbar Type="Standard" />
         <XslLink Default="TRUE">main.xsl</XslLink>
         <JSLink>clienttemplates.js</JSLink>
         <RowLimit Paged="TRUE">15</RowLimit>
         <ViewFields>
-          
-          
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef></ViewFields>
+          <FieldRef Name="DocIcon"></FieldRef>
+          <FieldRef Name="LinkFilename"></FieldRef>
+        </ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />
         </ParameterBindings>
         <Query>
           <OrderBy>
-            
-          <FieldRef Name="Modified" Ascending="FALSE"></FieldRef></OrderBy>
+            <FieldRef Name="Modified" Ascending="FALSE"></FieldRef>
+          </OrderBy>
         </Query>
-      </View><View BaseViewID="6" Type="HTML" TabularView="FALSE">
+      </View>
+      <View BaseViewID="6" Type="HTML" TabularView="FALSE">
         <Toolbar Type="Standard" />
         <XslLink Default="TRUE">main.xsl</XslLink>
         <RowLimit Paged="TRUE">30</RowLimit>
         <ViewFields>
-          
-          
-          
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Editor"></FieldRef></ViewFields>
+          <FieldRef Name="DocIcon"></FieldRef>
+          <FieldRef Name="LinkFilename"></FieldRef>
+          <FieldRef Name="Editor"></FieldRef>
+        </ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />
         </ParameterBindings>
         <Query>
           <OrderBy>
-            
-          <FieldRef Name="Modified" Ascending="FALSE"></FieldRef></OrderBy>
+            <FieldRef Name="Modified" Ascending="FALSE"></FieldRef>
+          </OrderBy>
         </Query>
-      </View><View BaseViewID="7" AggregateView="TRUE" Type="HTML" WebPartZoneID="Main" DisplayName="$Resources:core,Merge_Documents;" TabularView="FALSE" ToolbarTemplate="MergeToolBar" DefaultView="FALSE" SetupPath="pages\viewpage.aspx" ImageUrl="/_layouts/15/images/dlicon.png?rev=23" Url="Forms/Combine.aspx" Hidden="TRUE">
+      </View>
+      <View BaseViewID="7" AggregateView="TRUE" Type="HTML" WebPartZoneID="Main" DisplayName="$Resources:core,Merge_Documents;" TabularView="FALSE" ToolbarTemplate="MergeToolBar" DefaultView="FALSE" SetupPath="pages\viewpage.aspx" ImageUrl="/_layouts/15/images/dlicon.png?rev=23" Url="Forms/Combine.aspx" Hidden="TRUE">
         <Toolbar Type="Standard" />
         <XslLink Default="TRUE">main.xsl</XslLink>
         <JSLink>clienttemplates.js</JSLink>
         <RowLimit Paged="TRUE">30</RowLimit>
         <ViewFields>
-          
-          
-          
-          
-          
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef></ViewFields>
+          <FieldRef Name="DocIcon"></FieldRef>
+          <FieldRef Name="LinkFilename"></FieldRef>
+          <FieldRef Name="Modified"></FieldRef>
+          <FieldRef Name="Editor"></FieldRef>
+        </ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />
         </ParameterBindings>
         <Query>
           <OrderBy>
-            
-          <FieldRef Name="FileLeafRef" /></OrderBy>
+            <FieldRef Name="FileLeafRef" />
+          </OrderBy>
         </Query>
-      </View><View BaseViewID="9" Type="HTML" WebPartZoneID="Main" DisplayName="$Resources:core,Relink_Documents;" ToolbarTemplate="RelinkToolBar" TabularView="FALSE" DefaultView="FALSE" Url="Forms/repair.aspx" ImageUrl="/_layouts/15/images/dlicon.png?rev=23" Hidden="TRUE">
+      </View>
+      <View BaseViewID="9" Type="HTML" WebPartZoneID="Main" DisplayName="$Resources:core,Relink_Documents;" ToolbarTemplate="RelinkToolBar" TabularView="FALSE" DefaultView="FALSE" Url="Forms/repair.aspx" ImageUrl="/_layouts/15/images/dlicon.png?rev=23" Hidden="TRUE">
         <Toolbar Type="Standard" />
         <XslLink Default="TRUE">main.xsl</XslLink>
         <RowLimit Paged="TRUE">30</RowLimit>
         <ViewFields>
-          
-          
-          
-          
-          
-          
-          
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilenameNoMenu"></FieldRef><FieldRef Name="Modified"></FieldRef><FieldRef Name="Editor"></FieldRef><FieldRef Name="ContentType"></FieldRef></ViewFields>
+          <FieldRef Name="DocIcon"></FieldRef>
+          <FieldRef Name="LinkFilenameNoMenu"></FieldRef>
+          <FieldRef Name="Modified"></FieldRef>
+          <FieldRef Name="Editor"></FieldRef>
+          <FieldRef Name="ContentType"></FieldRef>
+        </ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />
         </ParameterBindings>
         <Query>
           <OrderBy>
-            
-          <FieldRef Name="FileLeafRef" /></OrderBy>
+            <FieldRef Name="FileLeafRef" />
+          </OrderBy>
           <Where>
             <Neq>
               <FieldRef Name="xd_Signature" />
@@ -195,27 +207,31 @@
             </Neq>
           </Where>
         </Query>
-      </View><View BaseViewID="40" Type="HTML" WebPartZoneID="Main" DisplayName="assetLibTemp" DefaultView="FALSE" MobileView="FALSE" MobileDefaultView="FALSE" SetupPath="pages\viewpage.aspx" ImageUrl="/_layouts/15/images/dlicon.png?rev=23" Url="Forms/Thumbnails.aspx" Hidden="TRUE">
+      </View>
+      <View BaseViewID="40" Type="HTML" WebPartZoneID="Main" DisplayName="assetLibTemp" DefaultView="FALSE" MobileView="FALSE" MobileDefaultView="FALSE" SetupPath="pages\viewpage.aspx" ImageUrl="/_layouts/15/images/dlicon.png?rev=23" Url="Forms/Thumbnails.aspx" Hidden="TRUE">
         <Toolbar Type="Standard" />
         <ViewFields>
-          
-        <FieldRef Name="LinkFilename"></FieldRef></ViewFields>
+          <FieldRef Name="LinkFilename"></FieldRef>
+        </ViewFields>
         <RowLimit>20</RowLimit>
         <Query>
           <OrderBy>
-            
-          <FieldRef Name="LinkFilename" /></OrderBy>
+            <FieldRef Name="LinkFilename" />
+          </OrderBy>
         </Query>
-      </View></Views>
+      </View>
+    </Views>
     <Forms>
       <Form Type="DisplayForm" SetupPath="pages\form.aspx" Url="Forms/DispForm.aspx" WebPartZoneID="Main" />
       <Form Type="EditForm" SetupPath="pages\form.aspx" Url="Forms/EditForm.aspx" WebPartZoneID="Main" />
       <Form Type="NewForm" Url="Forms/Upload.aspx" WebPartZoneID="Main" />
       <Form Type="NewFormDialog" Path="EditDlg.htm">
         <ListFormOpening>
-          <HTML><![CDATA[
+          <HTML>
+            <![CDATA[
 <script type="text/javascript">
-var frm = new OWSForm(]]></HTML>
+var frm = new OWSForm(]]>
+          </HTML>
           <ScriptQuote>
             <Switch>
               <Expr>
@@ -234,11 +250,15 @@ var frm = new OWSForm(]]></HTML>
             <HttpVDir />
             <HTML>/_layouts/</HTML>
           </ScriptQuote>
-          <HTML><![CDATA[);
+          <HTML>
+            <![CDATA[);
 </script>
-]]></HTML>
-          <HTML><![CDATA[
-<script type="text/javascript">]]></HTML>
+]]>
+          </HTML>
+          <HTML>
+            <![CDATA[
+<script type="text/javascript">]]>
+          </HTML>
           <HTML><![CDATA[ frm.dopt.chDateSep = ]]></HTML>
           <ScriptQuote>
             <LocaleInfo LCTYPE="29" />
@@ -285,19 +305,27 @@ var frm = new OWSForm(]]></HTML>
             <LocaleInfo LCTYPE="16" />
           </ScriptQuote>
           <HTML><![CDATA[); ]]></HTML>
-          <HTML><![CDATA[
-frm.stFieldPrefix = ]]></HTML>
+          <HTML>
+            <![CDATA[
+frm.stFieldPrefix = ]]>
+          </HTML>
           <ScriptQuote>
             <FieldPrefix />
           </ScriptQuote>
-          <HTML><![CDATA[;
-frm.stImagesPath = ]]></HTML>
+          <HTML>
+            <![CDATA[;
+frm.stImagesPath = ]]>
+          </HTML>
           <ScriptQuote>/_layouts/15/images/</ScriptQuote>
-          <HTML><![CDATA[;
-frm.wBaseType = ]]></HTML>
+          <HTML>
+            <![CDATA[;
+frm.wBaseType = ]]>
+          </HTML>
           <ListProperty Select="BaseType" />
-          <HTML><![CDATA[;
-</script>]]></HTML>
+          <HTML>
+            <![CDATA[;
+</script>]]>
+          </HTML>
           <Switch>
             <Expr>
               <GetVar Name="HTMLFormName" />
@@ -308,24 +336,30 @@ frm.wBaseType = ]]></HTML>
               <HTML><![CDATA[" Method=POST onSubmit="return false;">]]></HTML>
             </Case>
           </Switch>
-          <HTML><![CDATA[
+          <HTML>
+            <![CDATA[
 <input type="Hidden" name="_charset_" value="utf-8">
 <input id="onetidCmd" type="Hidden" name="Cmd" value="Save">
 <input id="onetidIsFormValid" type="hidden" name="IsFormValid">
 <input id="onetidFormWasPosted" type="hidden" name="FormWasPosted">
 <input id="MustUpdateForm" type="hidden" name="MustUpdateForm" value="true">
 <input type="hidden" name="NextID" id="NextID" value="-1">
-<input type="hidden" name="NextUsing" id="NextUsing" value="]]></HTML>
+<input type="hidden" name="NextUsing" id="NextUsing" value="]]>
+          </HTML>
           <GetVar Name="Source" HTMLEncode="TRUE" />
-          <HTML><![CDATA[">
-]]></HTML>
+          <HTML>
+            <![CDATA[">
+]]>
+          </HTML>
           <HTML><![CDATA[<span id='part1'>]]></HTML>
           <Identity />
         </ListFormOpening>
         <ListFormBody>
-          <HTML><![CDATA[<table border="0" cellpadding="2">
+          <HTML>
+            <![CDATA[<table border="0" cellpadding="2">
 <script type="text/javascript">var _g_tp_fNewForm = true;</script>
-]]></HTML>
+]]>
+          </HTML>
           <Fields>
             <Switch>
               <Expr>
@@ -391,23 +425,29 @@ frm.wBaseType = ]]></HTML>
               <GetVar Name="HasRequired" />
             </Expr>
             <Case Value="TRUE">
-              <HTML><![CDATA[
+              <HTML>
+                <![CDATA[
           <table border="0" cellpadding="2">
           <tr>
             <td id="reqdFldTxt" class="ms-descriptiontext" colspan="2" height="150px" valign="top"><br><font color=red>*</font> 
-             &#160;]]></HTML>
+             &#160;]]>
+              </HTML>
               <HTML HTMLEncode="TRUE">$Resources:core,webview_editdlg_required_field;</HTML>
-              <HTML><![CDATA[
+              <HTML>
+                <![CDATA[
             </td>
           </tr>
           </table>
-          ]]></HTML>
+          ]]>
+              </HTML>
             </Case>
           </Switch>
           <ContentTypes>
-            <HTML><![CDATA[
+            <HTML>
+              <![CDATA[
     <script type = "text/javascript">
-        frmCurrent.MapCtName(]]></HTML>
+        frmCurrent.MapCtName(]]>
+            </HTML>
             <ScriptQuote>
               <Property Select="Name" />
             </ScriptQuote>
@@ -415,86 +455,112 @@ frm.wBaseType = ]]></HTML>
             <ScriptQuote>
               <Property Select="ID" />
             </ScriptQuote>
-            <HTML><![CDATA[);
-    </script>]]></HTML>
+            <HTML>
+              <![CDATA[);
+    </script>]]>
+            </HTML>
             <IfSubString>
               <Expr1>0x0120</Expr1>
               <Expr2>
                 <Property Select="ID" />
               </Expr2>
               <Then>
-                <HTML><![CDATA[
+                <HTML>
+                  <![CDATA[
             <script type="text/javascript">
             _tp_rgctfld = new Array;
             _g_tp_rgcts.push(_tp_rgctfld);
             var fldct = frmCurrent.FindField("ContentType");
             if (fldct != null)
-            	fldct.AddChoice(]]></HTML>
+            	fldct.AddChoice(]]>
+                </HTML>
                 <ScriptQuote>
                   <Property Select="Name" />
                 </ScriptQuote>
-                <HTML><![CDATA[);
+                <HTML>
+                  <![CDATA[);
             </script>
-            ]]></HTML>
+            ]]>
+                </HTML>
               </Then>
               <Else>
-                <HTML><![CDATA[
+                <HTML>
+                  <![CDATA[
             <script type="text/javascript">
             var fldct = frmCurrent.FindField("ContentType");
             if (fldct != null)
-            	fldct.AddChoice(]]></HTML>
+            	fldct.AddChoice(]]>
+                </HTML>
                 <ScriptQuote>
                   <Property Select="Name" />
                 </ScriptQuote>
-                <HTML><![CDATA[);
+                <HTML>
+                  <![CDATA[);
             _tp_rgctfld = new Array;            
-            ]]></HTML>
+            ]]>
+                </HTML>
                 <ForEach Select="FieldRefs/FieldRef">
                   <HTML>
-                _tp_ctfld = new Object(null);
-                _tp_ctfld.stName=</HTML>
+                    _tp_ctfld = new Object(null);
+                    _tp_ctfld.stName=
+                  </HTML>
                   <ScriptQuote>
                     <Property Select="Name" />
                   </ScriptQuote>
-                  <HTML>;
-                _tp_ctfld.fRequired = BoolFromString(</HTML>
+                  <HTML>
+                    ;
+                    _tp_ctfld.fRequired = BoolFromString(
+                  </HTML>
                   <ScriptQuote>
                     <Property Select="Required" />
                   </ScriptQuote>
-                  <HTML>);
-                _tp_ctfld.fHidden = BoolFromString(</HTML>
+                  <HTML>
+                    );
+                    _tp_ctfld.fHidden = BoolFromString(
+                  </HTML>
                   <ScriptQuote>
                     <Property Select="Hidden" />
                   </ScriptQuote>
-                  <HTML>);
-                _tp_ctfld.fShowInNewForm = BoolFromString2(</HTML>
+                  <HTML>
+                    );
+                    _tp_ctfld.fShowInNewForm = BoolFromString2(
+                  </HTML>
                   <ScriptQuote>
                     <Property Select="ShowInNewForm" />
                   </ScriptQuote>
-                  <HTML>, true);
-                _tp_ctfld.fShowInEditForm = BoolFromString2(</HTML>
+                  <HTML>
+                    , true);
+                    _tp_ctfld.fShowInEditForm = BoolFromString2(
+                  </HTML>
                   <ScriptQuote>
                     <Property Select="ShowInEditForm" />
                   </ScriptQuote>
-                  <HTML>, true);
-                _tp_ctfld.fShowInFileDlg = BoolFromString2(</HTML>
+                  <HTML>
+                    , true);
+                    _tp_ctfld.fShowInFileDlg = BoolFromString2(
+                  </HTML>
                   <ScriptQuote>
                     <Property Select="ShowInFileDlg" />
                   </ScriptQuote>
-                  <HTML>, true);                
-                _tp_ctfld.fReadOnly = BoolFromString(</HTML>
+                  <HTML>
+                    , true);
+                    _tp_ctfld.fReadOnly = BoolFromString(
+                  </HTML>
                   <ScriptQuote>
                     <Property Select="ReadOnly" />
                   </ScriptQuote>
-                  <HTML>);
-                _tp_ctfld.stDisplay =</HTML>
+                  <HTML>
+                    );
+                    _tp_ctfld.stDisplay =
+                  </HTML>
                   <ScriptQuote>
                     <Property Select="DisplayName" />
                   </ScriptQuote>
                   <HTML>;</HTML>
                   <ForEach Select="Default">
                     <HTML>
-                    _tp_ctfld.stDefault=</HTML>
+                      _tp_ctfld.stDefault=
+                    </HTML>
                     <ScriptQuote>
                       <Property Select="." />
                     </ScriptQuote>
@@ -502,26 +568,32 @@ frm.wBaseType = ]]></HTML>
                   </ForEach>
                   <HTML>
                     _tp_rgctfld.push(_tp_ctfld);
-                </HTML>
+                  </HTML>
                 </ForEach>
-                <HTML><![CDATA[
+                <HTML>
+                  <![CDATA[
             _g_tp_rgcts.push(_tp_rgctfld);
             </script>
-            ]]></HTML>
+            ]]>
+                </HTML>
               </Else>
             </IfSubString>
           </ContentTypes>
-          <HTML><![CDATA[
+          <HTML>
+            <![CDATA[
 <script type="text/javascript">
 var fldct = frmCurrent.FindField("ContentType");
 if (fldct != null)
 	fldct.BuildUI();
 </script>
-]]></HTML>
+]]>
+          </HTML>
         </ListFormBody>
         <ListFormClosing>
-          <HTML><![CDATA[
-</span>]]></HTML>
+          <HTML>
+            <![CDATA[
+</span>]]>
+          </HTML>
           <Switch>
             <Expr>
               <GetVar Name="HTMLFormName" />
@@ -530,10 +602,12 @@ if (fldct != null)
               <HTML><![CDATA[</form>]]></HTML>
             </Case>
           </Switch>
-          <HTML><![CDATA[
+          <HTML>
+            <![CDATA[
 <script type="text/javascript">
 </script>
-]]></HTML>
+]]>
+          </HTML>
         </ListFormClosing>
       </Form>
     </Forms>

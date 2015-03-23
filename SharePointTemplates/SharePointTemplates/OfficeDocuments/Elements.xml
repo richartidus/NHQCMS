@@ -2,5 +2,6 @@
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">
   <Module Name="OfficeDocuments">
     <File Path="OfficeDocuments\WorkingPaper.dotx" Url="OfficeDocuments/WorkingPaper.dotx" />
+    <File Path="OfficeDocuments\InformationPaper.dotx" Url="OfficeDocuments/InformationPaper.dotx" />
   </Module>
 </Elements>

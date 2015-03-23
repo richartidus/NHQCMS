@@ -3,5 +3,6 @@
   <Files>
     <ProjectItemFile Source="Elements.xml" Target="OfficeDocuments\" Type="ElementManifest" />
     <ProjectItemFile Source="WorkingPaper.dotx" Target="OfficeDocuments\" Type="ElementFile" />
+    <ProjectItemFile Source="InformationPaper.dotx" Target="OfficeDocuments\" Type="ElementFile" />
   </Files>
 </ProjectItem>
