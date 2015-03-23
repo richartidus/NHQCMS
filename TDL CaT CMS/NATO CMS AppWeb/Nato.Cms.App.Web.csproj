@@ -647,6 +647,7 @@
     <Content Include="Views\Search\Papers.cshtml" />
     <Content Include="Views\Search\ChangeProposals.cshtml" />
     <Content Include="Views\Search\_PaperResultsPartial.cshtml" />
+    <Content Include="Views\Search\_ChangeProposalResultsPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

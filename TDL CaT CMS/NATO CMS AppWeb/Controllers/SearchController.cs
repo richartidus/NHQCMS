@@ -46,6 +46,28 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        public PartialViewResult SearchProposals(ChangeProposalSearchViewModel criteria)
+        {           
+            return PartialView("_ChangeProposalResultsPartial");
+        }
+
+        /// <summary>
+        /// Returns editions for matching id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public JsonResult GetEditionsForConfigurationItem(int id)
+        {
+            var editions =
+                GetRepository<ConfigurationItemEdition>()
+                    .Get(ed => ed.ConfigurationItemId == id)
+                    .OrderBy(ed => ed.StatusOrder);
+
+            var dropDownData = editions.Select(ed => new {ed.Id, ed.Name});
+
+            return Json(dropDownData,JsonRequestBehavior.AllowGet);
+        }
+
         /// <summary>
         /// Returns a view for searching a groups papers
         /// </summary>

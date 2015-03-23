@@ -7,70 +7,129 @@
 
 <h3>Search Criteria</h3>
 
-@Html.HiddenFor(m=>m.GroupId)
 
-<div class="form-horizontal">
-    <div class="form-group">
-        <label class="control-label col-md-2">Change Proposal Type</label>
+@using (Ajax.BeginForm("SearchProposals", "Search", new AjaxOptions() {UpdateTargetId = "SearchResults", OnSuccess = "ApplyDataTablesToResults"}))
+{
+
+    @Html.HiddenFor(m => m.GroupId)
+
+    <div class="form-horizontal">
         <div class="form-group">
-            @Html.LabelFor(m => m.IncludeSingleDocuments, new { @class = "control-label" })
-            @Html.EditorFor(m=>m.IncludeSingleDocuments,new {@class="form-control"})
-            @Html.LabelFor(m => m.IncludeMultiDocuments, new { @class = "control-label" })
-            @Html.EditorFor(m => m.IncludeMultiDocuments, new { @class = "form-control" })
-            @Html.LabelFor(m => m.IncludeCompanionSetDocuments, new { @class = "control-label" })
-            @Html.EditorFor(m => m.IncludeCompanionSetDocuments, new { @class = "form-control" })
+            <label class="control-label col-md-2">Change Proposal Type</label>
+            <div class="form-group">
+                @Html.LabelFor(m => m.IncludeSingleDocuments, new {@class = "control-label"})
+                @Html.EditorFor(m => m.IncludeSingleDocuments, new {@class = "form-control"})
+                @Html.LabelFor(m => m.IncludeMultiDocuments, new {@class = "control-label"})
+                @Html.EditorFor(m => m.IncludeMultiDocuments, new {@class = "form-control"})
+                @Html.LabelFor(m => m.IncludeCompanionSetDocuments, new {@class = "control-label"})
+                @Html.EditorFor(m => m.IncludeCompanionSetDocuments, new {@class = "form-control"})
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.ChangeProposalNumber, new {@class = "control-label col-md-2"})
-        <div class="col-md-10">
-            @Html.TextBoxFor(m => m.ChangeProposalNumber, new {@class = "form-control"})
+        <div class="form-group">
+            @Html.LabelFor(m => m.ChangeProposalNumber, new {@class = "control-label col-md-2"})
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.ChangeProposalNumber, new {@class = "form-control"})
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.MeetingId, new {@class = "control-label col-md-2"})
-        <div class="col-md-10">
-            @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new {@class = "form-control"})
+        <div class="form-group">
+            @Html.LabelFor(m => m.MeetingId, new {@class = "control-label col-md-2"})
+            <div class="col-md-10">
+                @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new {@class = "form-control"})
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.Title, new {@class = "control-label col-md-2"})
-        <div class="col-md-10">
-            @Html.TextBoxFor(m => m.Title, new {@class = "form-control"})
+        <div class="form-group">
+            @Html.LabelFor(m => m.Title, new {@class = "control-label col-md-2"})
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.Title, new {@class = "form-control"})
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.ConfigurationItemId, new {@class = "control-label col-md-2"})
-        <div class="col-md-10">
-            @Html.DropDownListFor(m => m.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @class = "form-control" })
+        <div class="form-group">
+            @Html.LabelFor(m => m.ConfigurationItemId, new {@class = "control-label col-md-2"})
+            <div class="col-md-10">
+                @Html.DropDownListFor(m => m.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new {@id = "configurationItems", @class = "form-control"})
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.IncorporatedIn, new {@class = "control-label col-md-2"})
-        <div class="col-md-10">
-            @*@Html.DropDownListFor(m => m.IncorporatedIn, Model.Editions, string.Empty, new { @class = "form-control" })*@
+        <div class="form-group">
+            @Html.LabelFor(m => m.IncorporatedIn, new {@class = "control-label col-md-2"})
+            <div class="col-md-10">
+                @Html.DropDownListFor(m => m.IncorporatedIn, Enumerable.Empty<SelectListItem>(), string.Empty, new {@id = "editions", @class = "form-control"})
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.OriginatorId, new {@class = "control-label col-md-2"})
-        <div class="col-md-10">
-            @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new {@class = "form-control"})
+        <div class="form-group">
+            @Html.LabelFor(m => m.OriginatorId, new {@class = "control-label col-md-2"})
+            <div class="col-md-10">
+                @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new {@class = "form-control"})
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.SectionId, new {@class = "control-label col-md-2"})
-        <div class="col-md-10">
-            @Html.DropDownListFor(m => m.SectionId, Model.Sections, string.Empty, new { @class = "form-control" })
+        <div class="form-group">
+            @Html.LabelFor(m => m.SectionId, new {@class = "control-label col-md-2"})
+            <div class="col-md-10">
+                @Html.DropDownListFor(m => m.SectionId, Model.Sections, string.Empty, new {@class = "form-control"})
+            </div>
         </div>
-    </div>
-    <div class="form-group">
-        <div class="col-md-10 col-md-offset-2">
+        <div class="form-group">
+            <div class="col-md-10 col-md-offset-2">
 
-            <button class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Search</button>
+                <button class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Search</button>
+            </div>
         </div>
     </div>
-</div>
-
+}
 
 <h3>Results</h3>
+
+@section scripts
+{
+@Scripts.Render("~/bundles/jqueryajax")
+@Scripts.Render("~/bundles/DataTables-Generic")
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("#configurationItems").change(function() {
+                    $("#editions").empty();
+
+                    if ($("#configurationItems").val() !== "") {
+
+                        $.ajax(
+                        {
+                            type: 'POST',
+                            url: '@Url.Action("GetEditionsForConfigurationItem")',
+                            dataType: 'json',
+                            data: { id: $("#configurationItems").val() },
+                            success: function(editions) {
+                                $("#editions").append(
+                                    $("<option/>")
+                                );
+                                $.each(editions, function(i, edition) {
+                                        $("#editions").append(
+                                            $("<option/>", {
+                                                value: edition.Id,
+                                                text: edition.Name
+                                            }));
+                                    }
+                                );
+
+
+                            },
+                            error: function(ex) {
+                                alert('Failed to retrieve editions for configuration item');
+                            }
+                        });
+                    }
+                }
+            );
+            SortTable();
+        });
+
+        function ApplyDataTablesToResults() {
+            ApplyDatatableStyling();
+            //Default sort table by the 1st column.
+            SortTable();
+
+        }
+
+        function SortTable() {
+            $(".sortable-table").DataTable().order([0, "asc"]).draw();
+        }
+    </script>
+}
 
