@@ -204,7 +204,7 @@
     <Compile Include="Models\SearchViewModelBase.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
-    <Compile Include="Models\NewWorkingPaperViewModel.cs" />
+    <Compile Include="Models\NewWorkingInformationPaperViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
@@ -648,6 +648,7 @@
     <Content Include="Views\Search\ChangeProposals.cshtml" />
     <Content Include="Views\Search\_PaperResultsPartial.cshtml" />
     <Content Include="Views\Search\_ChangeProposalResultsPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

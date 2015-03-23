@@ -1,38 +1,21 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.Contracts;
 using System.Globalization;
-using System.IO;
 using System.Linq;
-using System.Net;
-using System.Runtime.InteropServices;
-using System.Runtime.Serialization;
-using System.Security.Permissions;
 using System.Text;
 using System.Web.Mvc;
-using System.Xml;
-using System.Xml.Linq;
-using Antlr.Runtime.Tree;
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
-using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint;
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Ninject;
-
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.MembershipService;
-using Document = Nato.Cms.Models.Domain.Document;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -229,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var model = PopulateNewWorkingPaperViewModel(id);
+                var model = PopulateNewWorkingInformationPaperViewModel(id, DocumentTypes.WorkingPaper);
                 result = View("_NewWorkingPaperPartial", model);
             }
             catch (NoCurrentMeetingException)
@@ -249,7 +232,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         [RequireUserInGroup("GroupId")]
         [GroupSideBar("GroupId")]
-        public ActionResult NewWorkingPaper(NewWorkingPaperViewModel model)
+        public ActionResult NewWorkingPaper(NewWorkingInformationPaperViewModel model)
         {
             var result = default(ActionResult);
 
@@ -263,10 +246,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
                 var originator = currentUser.GetParticipatingEntity();
 
-                var documentNumber = GetWorkingPaperDocumentNumberPrefix(currentMeeting, originator);
+                var documentNumber = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, DocumentTypes.WorkingPaper, originator);
                 documentNumber += model.Title;
 
-                var workingPaperModel = new WorkingPaperModel
+                var workingPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
                     Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
@@ -278,45 +261,125 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = model.Title
                 };
 
-                var workingPaperCreator = new WorkingPaperFactory(sharePointFactory.GetSharePointContext(),
-                    workingPaperModel);
+                var workingPaperCreator = new DocumentFactory(sharePointFactory.GetSharePointContext(),
+                    SharePointContentTypes.WORKING_PAPER, workingPaperModel);
 
-                result = new FileStreamResult(workingPaperCreator.GenerateDocumentStream(), WorkingPaperFactory.WORD_DOCUMENT_CONTENT_TYPE)
+                result = new FileStreamResult(workingPaperCreator.GenerateDocumentStream(), DocumentFactory.WORD_DOCUMENT_CONTENT_TYPE)
                 {
                     FileDownloadName = workingPaperCreator.GenerateFileName()
                 };
             }
             else
             {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingPaperViewModel(model));
+                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, DocumentTypes.WorkingPaper));
             }
 
             return result;
         }
 
-        
+        /// <summary>
+        /// Gets a view to create a new information paper document.
+        /// </summary>
+        /// <param name="id">The database ID of the group the information paper is for.</param>
+        /// <returns>View containing a form to generate a new information paper.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult NewInformationPaper(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var model = PopulateNewWorkingInformationPaperViewModel(id, DocumentTypes.InformationPaper);
+                result = View("_NewInformationPaperPartial", model);
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "There is no active meeting for the current group."
+                };
+                result = error.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("GroupId")]
+        [GroupSideBar("GroupId")]
+        public ActionResult NewInformationPaper(NewWorkingInformationPaperViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+
+                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
+                var group = GetRepository<Group>().Get(model.GroupId);
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+                var originator = currentUser.GetParticipatingEntity();
+
+                var documentNumber = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, DocumentTypes.InformationPaper, originator);
+                documentNumber += model.Title;
+
+                var informationPaperModel = new DocumentModel
+                {
+                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+                    Originator = currentUser.GetParticipatingEntity(),
+                    Meeting = currentMeeting,
+                    DocumentNumber = documentNumber,
+                    DocumentDate = DateTime.Now,
+                    Revision = 0,
+                    Title = model.Title
+                };
+
+                var informationPaperCreator = new DocumentFactory(sharePointFactory.GetSharePointContext(),
+                    SharePointContentTypes.INFORMATION_PAPER, informationPaperModel);
+
+                result = new FileStreamResult(informationPaperCreator.GenerateDocumentStream(), DocumentFactory.WORD_DOCUMENT_CONTENT_TYPE)
+                {
+                    FileDownloadName = informationPaperCreator.GenerateFileName()
+                };
+            }
+            else
+            {
+                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, DocumentTypes.InformationPaper));
+            }
+
+            return result;
+        }
 
         /// <summary>
         /// Populates the NewWorkingPaperViewModel with data needed by the view.
         /// </summary>
         /// <param name="groupId">The ID of the group the view is for.</param>
+        /// <param name="documentType">The type of document the model is for.</param>
         /// <returns>View model with data populated.</returns>
-        private NewWorkingPaperViewModel PopulateNewWorkingPaperViewModel(int groupId)
+        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel(int groupId, DocumentTypes documentType)
         {
-            var model = new NewWorkingPaperViewModel
+            var model = new NewWorkingInformationPaperViewModel
             {
                 GroupId = groupId
             };
 
-            return PopulateNewWorkingPaperViewModel(model);
+            return PopulateNewWorkingInformationPaperViewModel(model, documentType);
         }
-        
+
         /// <summary>
         /// Populates the NewWorkingPaperViewModel with data needed by the view.
         /// </summary>
         /// <param name="model">Existing view model to populate.</param>
+        /// <param name="documentType">The type of document the model is for.</param>
         /// <returns>View model with data populated.</returns>
-        private NewWorkingPaperViewModel PopulateNewWorkingPaperViewModel(NewWorkingPaperViewModel model)
+        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel
+            (NewWorkingInformationPaperViewModel model, DocumentTypes documentType)
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
@@ -330,13 +393,13 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new NoCurrentMeetingException("There is no current meeting for the group.");
             }
 
-            var populatedModel = new NewWorkingPaperViewModel
+            var populatedModel = new NewWorkingInformationPaperViewModel
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
                 GroupId = group.Id,
                 GroupName = group.Name,
-                DocumentNumberPrefix = GetWorkingPaperDocumentNumberPrefix(currentMeeting, currentUser.GetParticipatingEntity())
+                DocumentNumberPrefix = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, documentType, currentUser.GetParticipatingEntity())
             };
 
             return populatedModel;
@@ -365,21 +428,36 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the next working paper document number for the passed parameters.
+        /// Gets the next document number for the passed parameters.
         /// Does not return the title of the document.
         /// </summary>
-        /// <param name="meeting">The meeting the working paper is for.</param>
-        /// <param name="entity">The entity the working paper belongs to.</param>
-        /// <returns>First part of the working paper document number (e.g. TDL-GBR-M01-WP01-).</returns>
-        private string GetWorkingPaperDocumentNumberPrefix(Meeting meeting, DocumentOwner entity)
+        /// <param name="meeting">The meeting the document is for.</param>
+        /// <param name="documentType">The type of document.</param>
+        /// <param name="entity">The entity the document belongs to.</param>
+        /// <returns>First part of the document number (e.g. TDL-GBR-M01-WP01-).</returns>
+        private string GetWorkingInformationPaperDocumentNumberPrefix(Meeting meeting, DocumentTypes documentType, DocumentOwner entity)
         {
-            var nextWorkingPaperNumber = GetNextWorkingPaperNumber(meeting, entity);
+            var nextPaperNumber = default(int);
+            var paperTypeAbbreviation = default(string);
 
-            var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-WP{3:00}-",
+            switch (documentType)
+            {
+                case DocumentTypes.WorkingPaper:
+                    paperTypeAbbreviation = "WP";
+                    nextPaperNumber = GetNextWorkingPaperNumber(meeting, entity);
+                    break;
+                case DocumentTypes.InformationPaper:
+                    paperTypeAbbreviation = "IP";
+                    nextPaperNumber = GetNextInformationPaperNumber(meeting, entity);
+                    break;
+            }
+
+            var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}-",
                 meeting.Group.DocumentPrefix,
                 entity.Abbreviation,
                 meeting.Number,
-                nextWorkingPaperNumber);
+                paperTypeAbbreviation,
+                nextPaperNumber);
 
             return documentNumberPrefix;
         }
@@ -400,7 +478,24 @@ namespace Nato.Cms.App.Web.Controllers
 
             return currentWpCount + 1;
         }
-        
+
+        /// <summary>
+        /// Gets the next working paper number for the current meeting/owner.
+        /// </summary>
+        /// <param name="meeting">The meeting the working paper is for.</param>
+        /// <param name="owner">The owner of the document.</param>
+        /// <returns>The next number to be used for a working paper.</returns>
+        private int GetNextInformationPaperNumber(Meeting meeting, DocumentOwner owner)
+        {
+            var currentIpCount = GetRepository<Document>().Get(document =>
+                    document.Type.Name == "InformationPaper"
+                    && document.Originator.Id == owner.Id
+                    && document.Revisions.Count(revision => revision.Meeting.Id == meeting.Id && revision.RevisionNumber == 0) > 0)
+                .Count();
+
+            return currentIpCount + 1;
+        }
+
         /// <summary>
         /// update the document name
         /// </summary>

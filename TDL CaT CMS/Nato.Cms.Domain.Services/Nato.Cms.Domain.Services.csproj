@@ -50,8 +50,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DocumentService\CustomXmlPartNotFoundException.cs" />
-    <Compile Include="DocumentService\WorkingPaperModel.cs" />
-    <Compile Include="DocumentService\WorkingPaperFactory.cs" />
+    <Compile Include="DocumentService\DocumentModel.cs" />
+    <Compile Include="DocumentService\DocumentFactory.cs" />
+    <Compile Include="DocumentService\DocumentTypes.cs" />
     <Compile Include="DocumentService\XDocumentExtensions.cs" />
     <Compile Include="MembershipService\IMembershipService.cs" />
     <Compile Include="MembershipService\AspMembershipService.cs" />
