@@ -136,8 +136,16 @@ namespace Nato.Cms.App.Web.Controllers
             SetGroup(criteria.GroupId);
             var groupPapers = GetRepository<TDocument>().GetPublished<TDocument>(Group);
             var specification = BuildSearchSpecificationFromViewModel();
-            var results = groupPapers.Where(specification.Predicate.Compile()).Select(ConvertToSearchHitViewModel);
-            return PartialView("_PaperResultsPartial", results);
+
+            
+            
+            if (specification != null)
+            {
+                groupPapers =  groupPapers.Where(specification.Predicate.Compile());
+            }
+         
+            var results = groupPapers.Select(ConvertToSearchHitViewModel);
+            return PartialView(ResultsParialViewName, results);
         }
 
         /// <summary>
