@@ -357,6 +357,36 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a view to create a new change proposal document.
+        /// </summary>
+        /// <param name="id">The database ID of the group the change proposal is for.</param>
+        /// <returns>View containing a form to generate a new change proposal.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult NewChangeProposal(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var model = PopulateNewWorkingInformationPaperViewModel(id, DocumentTypes.ChangeProposal);
+                result = View("_NewChangeProposalPartial");
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "There is no active meeting for the current group."
+                };
+                result = error.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Populates the NewWorkingPaperViewModel with data needed by the view.
         /// </summary>
         /// <param name="groupId">The ID of the group the view is for.</param>

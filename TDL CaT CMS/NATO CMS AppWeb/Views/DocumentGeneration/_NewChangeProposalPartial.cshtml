@@ -1,0 +1,83 @@
+@model Nato.Cms.App.Web.Models.NewWorkingInformationPaperViewModel
+
+<h2>New Change Proposal for @Model.GroupName</h2>
+
+@using (Html.BeginForm("NewChangeProposal", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
+    
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.GroupId)
+    
+    <div class="form-group">
+        @Html.LabelFor(model => model.Title, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Title)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ClassificationId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ReleasabilityId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            <p class="form-control-static">
+                @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-sm-offset-2 col-sm-10">
+            <button type="submit" class="btn btn-primary"> Create Working Paper</button>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        var titleInput;
+        var documentNumberTitleSpan;
+
+        function assignInputsToGlobals() {
+            titleInput = $("#@Html.IdFor(model => model.Title)");
+            documentNumberTitleSpan = $("#DocumentNumberTitle");
+        }
+
+        function assignEventHandlers() {
+            $(titleInput).bind("propertychange change click keyup input paste", function () {
+                UpdateDocumentNumber();
+            });
+        }
+
+        function UpdateDocumentNumber() {
+            var newDocumentNumber = $(titleInput).val();
+            $(documentNumberTitleSpan).text(newDocumentNumber);
+        }
+
+        $(document).ready(function () {
+            assignInputsToGlobals();
+            assignEventHandlers();
+
+            UpdateDocumentNumber();
+            $(titleInput).focus();
+        });
+    </script>
+}
