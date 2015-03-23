@@ -19,5 +19,7 @@ namespace Nato.Cms.App.Web.Models
         public string MeetingSubmitted { get; set; }
         public string SubmittingNation { get; set; }
         public string DocumentType { get; set; }
+        public string Classification { get; set; }
+    
     }
 }
