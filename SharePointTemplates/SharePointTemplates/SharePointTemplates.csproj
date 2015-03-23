@@ -60,6 +60,7 @@
     <None Include="ContentTypes\InformationPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{b90c9776-6661-471e-8759-8bbba588f377}</SharePointProjectItemId>
     </None>
+    <None Include="OfficeDocuments\Templates\ChangeProposal.dotx" />
     <None Include="OfficeDocuments\Templates\InformationPaper.dotx" />
     <None Include="OfficeDocuments\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{52033148-e5d4-4f8e-8709-16c909b9a841}</SharePointProjectItemId>

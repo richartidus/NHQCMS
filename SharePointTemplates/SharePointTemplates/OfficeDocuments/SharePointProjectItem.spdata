@@ -4,5 +4,6 @@
     <ProjectItemFile Source="Elements.xml" Target="OfficeDocuments\" Type="ElementManifest" />
     <ProjectItemFile Source="Templates\WorkingPaper.dotx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\InformationPaper.dotx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
+    <ProjectItemFile Source="Templates\ChangeProposal.dotx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
   </Files>
 </ProjectItem>
