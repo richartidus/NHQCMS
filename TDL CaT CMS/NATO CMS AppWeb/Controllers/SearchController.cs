@@ -31,7 +31,16 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult ChangeProposals(int groupId)
         {
-            return View();
+            var viewModel = new ChangeProposalSearchViewModel();
+            var group = GetRepository<Group>().Get(groupId);
+
+            viewModel.GroupName = group.Name;
+            viewModel.GroupId = group.Id;
+
+            PopulateSearchViewModelSelectLists(groupId,viewModel);
+
+            
+            return View(viewModel);
         }
 
         /// <summary>
@@ -108,14 +117,38 @@ namespace Nato.Cms.App.Web.Controllers
                 (ConvertToViewModel
                 ).OrderBy(p => p.Title);
 
-            viewModel.Originators = new SelectList(GetRepository<DocumentOwner>().Get().OrderBy(o=>o.GetType().Name).ThenBy(o=>o.Name),"Id","Name");
-            viewModel.Meetings =
-                new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id",
-                    "Number");
-            viewModel.Types = new SelectList(GetRepository<DocumentType>().Get().Where(t=>t.GetType() == typeof(PaperDocumentType)),"Id","Name");
+            PopulateSearchViewModelSelectLists(groupId, viewModel);
+            PopulateDocumentTypesSelectList(viewModel);
             
             viewModel.Results = results;
             return viewModel;
+        }
+
+        private void PopulateSearchViewModelSelectLists<TSearchHitViewModel>(int groupId, SearchViewModelBase<TSearchHitViewModel> viewModel)
+        {
+            PopulateOriginatorSelectList(viewModel);
+            PopulateMeetingSelectList(groupId, viewModel);
+        }
+
+        private void PopulateDocumentTypesSelectList(PaperSearchViewModel viewModel)
+        {
+            viewModel.Types =
+                new SelectList(GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof (PaperDocumentType)), "Id",
+                    "Name");
+        }
+
+        private void PopulateMeetingSelectList<TSearchHitViewModel>(int groupId, SearchViewModelBase<TSearchHitViewModel> viewModel)
+        {
+            viewModel.Meetings =
+                new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id",
+                    "Number");
+        }
+
+        private void PopulateOriginatorSelectList<TSearchHitViewModel>(SearchViewModelBase<TSearchHitViewModel> viewModel)
+        {
+            viewModel.Originators =
+                new SelectList(GetRepository<DocumentOwner>().Get().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id",
+                    "Name");
         }
 
         /// <summary>

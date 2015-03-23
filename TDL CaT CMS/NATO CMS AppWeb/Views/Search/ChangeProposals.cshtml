@@ -1,7 +1,76 @@
-
+@model Nato.Cms.App.Web.Models.ChangeProposalSearchViewModel
 @{
-    ViewBag.Title = "ChangeProposals";
+    ViewBag.Title = "Change Proposals";
 }
 
-<h2>ChangeProposals</h2>
+<h2>@ViewBag.Title</h2>
+
+<h3>Search Criteria</h3>
+
+@Html.HiddenFor(m=>m.GroupId)
+
+<div class="form-horizontal">
+    <div class="form-group">
+        <label class="control-label col-md-2">Change Proposal Type</label>
+        <div class="form-group">
+            @Html.LabelFor(m => m.IncludeSingleDocuments, new { @class = "control-label" })
+            @Html.EditorFor(m=>m.IncludeSingleDocuments,new {@class="form-control"})
+            @Html.LabelFor(m => m.IncludeMultiDocuments, new { @class = "control-label" })
+            @Html.EditorFor(m => m.IncludeMultiDocuments, new { @class = "form-control" })
+            @Html.LabelFor(m => m.IncludeCompanionSetDocuments, new { @class = "control-label" })
+            @Html.EditorFor(m => m.IncludeCompanionSetDocuments, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.ChangeProposalNumber, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.ChangeProposalNumber, new {@class = "form-control"})
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.MeetingId, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new {@class = "form-control"})
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Title, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.Title, new {@class = "form-control"})
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.ConfigurationItemId, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            @*@Html.DropDownListFor(m => m.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @class = "form-control" })*@
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.IncorporatedIn, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            @*@Html.DropDownListFor(m => m.IncorporatedIn, Model.Editions, string.Empty, new { @class = "form-control" })*@
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.OriginatorId, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new {@class = "form-control"})
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.SectionId, new {@class = "control-label col-md-2"})
+        <div class="col-md-10">
+            @*@Html.DropDownListFor(m => m.SectionId, Model.Sections, string.Empty, new { @class = "form-control" })*@
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-md-10 col-md-offset-2">
+
+            <button class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Search</button>
+        </div>
+    </div>
+</div>
+
+
+<h3>Results</h3>
 
