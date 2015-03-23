@@ -154,11 +154,13 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
-    <Compile Include="Controllers\SearchController.cs" />
+    <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Controllers\ProposalSearchController.cs" />
     <Compile Include="Controllers\CmsController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
+    <Compile Include="Controllers\SearchControllerBase.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromReportAttribute.cs" />
@@ -644,10 +646,10 @@
     <Content Include="Views\NatoAgency\Archive.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
     <Content Include="Views\Meeting\ManageMeeting.cshtml" />
-    <Content Include="Views\Search\Papers.cshtml" />
-    <Content Include="Views\Search\ChangeProposals.cshtml" />
-    <Content Include="Views\Search\_PaperResultsPartial.cshtml" />
-    <Content Include="Views\Search\_ChangeProposalResultsPartial.cshtml" />
+    <Content Include="Views\DocumentSearch\Papers.cshtml" />
+    <Content Include="Views\ProposalSearch\ChangeProposals.cshtml" />
+    <Content Include="Views\DocumentSearch\_PaperResultsPartial.cshtml" />
+    <Content Include="Views\ProposalSearch\_ChangeProposalResultsPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
