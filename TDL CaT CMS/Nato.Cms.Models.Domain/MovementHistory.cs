@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain
             MeetingId = meetId;
         }
 
-        public virtual Movement Movemnt { get; set; }
+        public virtual Section Movemnt { get; set; }
 
         public virtual ChangeProposal ChangeProp { get; set; }
     }

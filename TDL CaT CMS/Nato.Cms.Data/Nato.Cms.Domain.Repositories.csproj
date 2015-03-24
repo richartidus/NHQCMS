@@ -476,6 +476,10 @@
     <Compile Include="Migrations\201503171356524_ChangeRevisionAcceptedToRevisionApproved.Designer.cs">
       <DependentUpon>201503171356524_ChangeRevisionAcceptedToRevisionApproved.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503241759496_RenameMovementToSection.cs" />
+    <Compile Include="Migrations\201503241759496_RenameMovementToSection.Designer.cs">
+      <DependentUpon>201503241759496_RenameMovementToSection.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -572,7 +576,7 @@
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementHistoryMap.cs" />
-    <Compile Include="ModelMapping\MovementMap.cs" />
+    <Compile Include="ModelMapping\SectionMap.cs" />
     <Compile Include="ModelMapping\ReportActionsMap.cs" />
     <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
@@ -988,6 +992,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503171356524_ChangeRevisionAcceptedToRevisionApproved.resx">
       <DependentUpon>201503171356524_ChangeRevisionAcceptedToRevisionApproved.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503241759496_RenameMovementToSection.resx">
+      <DependentUpon>201503241759496_RenameMovementToSection.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

@@ -106,7 +106,7 @@
     <Compile Include="LocalAndSharePointFileManager.cs" />
     <Compile Include="Meeting.cs" />
     <Compile Include="MeetingDateValidator.cs" />
-    <Compile Include="Movement.cs" />
+    <Compile Include="Section.cs" />
     <Compile Include="MovementHistory.cs" />
     <Compile Include="MultiDocumentGroup.cs" />
     <Compile Include="Nation.cs" />

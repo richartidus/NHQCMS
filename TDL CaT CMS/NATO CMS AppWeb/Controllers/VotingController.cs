@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
                     dlcps.RemoveAll(alreadyVoted.Contains);
 
                     model.Documents = GetRepository<Revision>().Get().Where(fr => dlcps.Contains(fr.Id)).ToDictionary(k => k.Id, ConvertToDocumentData);
-                    model.Movements = GetRepository<Movement>().Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
+                    model.Movements = GetRepository<Section>().Get().Where(m => m.AllowVote).Select(ConvertToMovementData).OrderBy(m => m.MoveOrder).ToList();
                     model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
                 }
             }
@@ -551,7 +551,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="move"></param>
         /// <returns></returns>
-        private static MovementData ConvertToMovementData(Movement move)
+        private static MovementData ConvertToMovementData(Section move)
         {
             return new MovementData
             {

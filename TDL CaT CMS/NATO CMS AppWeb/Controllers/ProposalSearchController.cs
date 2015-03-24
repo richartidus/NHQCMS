@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ViewModel.ConfigurationItems = new SelectList(
                  GetRepository<ConfigurationItem>().Get(c => c.Group.Id == Group.Id).OrderBy(c => c.CiOrder), "Id", "Name");
-            ViewModel.Sections = new SelectList(GetRepository<Movement>().Get().OrderBy(s => s.MovementOrder), "Id", "Name");
+            ViewModel.Sections = new SelectList(GetRepository<Section>().Get().OrderBy(s => s.MovementOrder), "Id", "Name");
         }
 
 

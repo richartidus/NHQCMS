@@ -5,11 +5,11 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class MovementMap:EntityTypeConfiguration<Movement>
+    class SectionMap:EntityTypeConfiguration<Section>
     {
-        public MovementMap()
+        public SectionMap()
         {
-            ToTable("Movement");
+            ToTable("Section");
             HasKey(m => m.Id);
             Property(m => m.Name)
                 .IsRequired()

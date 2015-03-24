@@ -1,7 +1,7 @@
 
 namespace Nato.Cms.Models.Domain
 {
-    public class Movement : DataStoreEntityBase
+    public class Section : DataStoreEntityBase
     {
         public string Name { get; private set; }
         public bool Active { get; private set; }
@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
         public bool AllowRevisions { get; private set; }
         public bool VoteFrom { get; private set; }
 
-        protected Movement(){ }
+        protected Section(){ }
 
         public void ChangeOrder(int order)
         {
@@ -27,7 +27,7 @@ namespace Nato.Cms.Models.Domain
             AllowVote = status;
         }
 
-        public Movement(string name, int order,bool revisable,bool allowVote,bool voteFrom, int id = default(int)) : base(id)
+        public Section(string name, int order,bool revisable,bool allowVote,bool voteFrom, int id = default(int)) : base(id)
         {
             Name = name;
             MovementOrder = order;
