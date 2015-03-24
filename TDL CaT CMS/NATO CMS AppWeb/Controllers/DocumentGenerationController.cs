@@ -421,10 +421,34 @@ namespace Nato.Cms.App.Web.Controllers
                 Releasabilities = GetReleasabilitiesSelectList(),
                 GroupId = group.Id,
                 GroupName = group.Name,
+                ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
+                ConfigurationItems = GetConfigurationItemsSelectList()
                 //DocumentNumberPrefix = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, documentType, currentUser.GetParticipatingEntity())
             };
 
             return populatedModel;
+        }
+
+        /// <summary>
+        /// Gets a SelectList of configuration items ordered by name.
+        /// </summary>
+        /// <returns>SelectList of configuration items ordered by name.</returns>
+        private SelectList GetConfigurationItemsSelectList()
+        {
+            var configurationItemsList = new SelectList(GetRepository<ConfigurationItem>().Get()
+                .OrderBy(configurationItem => configurationItem.Name), "Id", "Name");
+            return configurationItemsList;
+        }
+
+        /// <summary>
+        /// Gets a SelectList of existing multi link numbers ordered by number.
+        /// </summary>
+        /// <returns>SelectList of existing ML numbers ordered by number.</returns>
+        private SelectList GetExistingMultiLinkNumbersSelectList()
+        {
+            var existingMlList = new SelectList(GetRepository<MultiDocumentGroup>().Get()
+                .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number), "Id", "Number");
+            return existingMlList;
         }
 
         /// <summary>
@@ -565,6 +589,15 @@ namespace Nato.Cms.App.Web.Controllers
                 .Count();
 
             return currentIpCount + 1;
+        }
+
+        public JsonResult GetConfigurationItemEditions(int configurationItemId)
+        {
+            var configurationItemEditions = GetRepository<ConfigurationItemEdition>().Get(edition =>
+                edition.ConfigurationItem.Id == configurationItemId)
+                .Select(edition => new { edition.Id, edition.Name });
+
+            return Json(configurationItemEditions);
         }
 
         /// <summary>

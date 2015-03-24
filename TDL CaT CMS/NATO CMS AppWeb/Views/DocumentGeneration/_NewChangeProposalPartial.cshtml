@@ -24,10 +24,48 @@
     </div>
 
     <div class="form-group">
+        @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            <div class="btn-group" data-toggle="buttons">
+                <label class="btn btn-default">
+                    @Html.RadioButtonFor(model => model.ExistingMultilinkId, "SINGLE_LINK") New Multi Link
+                </label>
+                <label class="btn btn-default">
+                    @Html.RadioButtonFor(model => model.ExistingMultilinkId, "MULTI_LINK") Existing Multi Link
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ExistingMultilinkId, Model.ExistingMultiLinkNumbers, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ExistingMultilinkId)
+        </div>
+    </div>
+
+    <div class="form-group">
         @Html.LabelFor(model => model.Title, new { @class = "col-sm-2 control-label" })
         <div class="col-sm-10">
             @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Title)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ConfigurationItemId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ConfigurationItemId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ConfigurationItemEditionId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Enumerable.Empty<SelectListItem>(), string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ConfigurationItemEditionId)
         </div>
     </div>
 
@@ -47,14 +85,30 @@
         </div>
     </div>
 
-    @*<div class="form-group">
+    <div class="form-group">
+        @Html.LabelFor(model => model.Ned, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.TextBoxFor(model => model.Ned, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Ned)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Cir, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.CheckBoxFor(model => model.Cir)
+            @Html.ValidationMessageFor(model => model.Cir)
+        </div>
+    </div>
+
+    <div class="form-group">
         @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-2 control-label" })
         <div class="col-sm-10">
             <p class="form-control-static">
                 @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
             </p>
         </div>
-    </div>*@
+    </div>
 
     <div class="form-group">
         <div class="col-sm-offset-2 col-sm-10">
@@ -76,7 +130,7 @@
         }
 
         function assignEventHandlers() {
-            $(titleInput).bind("propertychange change click keyup input paste", function () {
+            $(titleInput).bind("propertychange change click keyup input paste", function() {
                 updateDocumentNumber();
             });
         }
@@ -86,12 +140,27 @@
             $(documentNumberTitleSpan).text(newDocumentNumber);
         }
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             assignInputsToGlobals();
             assignEventHandlers();
 
             updateDocumentNumber();
-            $(titleInput).focus();
+
+            loadConfigurationItemEditions();
         });
+
+        function loadConfigurationItemEditions() {
+            $("#ConfigurationItemEditionId").empty().append($("<option/>").text("Loading...")).attr("disabled", "disabled");
+            $.post("/DocumentGeneration/GetConfigurationItemEditions", { configurationItemId: 1 })
+                .done(function (response) {
+                    $("#ConfigurationItemEditionId").empty().removeAttr("disabled");
+
+                    $.each(response, function(index, value) {
+                        $("#ConfigurationItemEditionId").append($("<option/>").text(response.Name));
+                    });
+
+                    console.log(response);
+                });
+        }
     </script>
 }
