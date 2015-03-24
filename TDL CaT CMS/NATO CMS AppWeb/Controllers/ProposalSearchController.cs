@@ -73,7 +73,26 @@ namespace Nato.Cms.App.Web.Controllers
 
         protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<ChangeProposal> specificationBuilder)
         {
-      
+            //TODO Determine which are SL, ML or CO proposals
+
+            if (ViewModel.ChangeProposalNumber != null)
+            {
+                specificationBuilder.AddAnd(cp=>cp.Number == ViewModel.ChangeProposalNumber);
+                //TODO Determine group number.
+            }
+            if (ViewModel.ConfigurationItemId != null)
+            {
+                specificationBuilder.AddAnd(cp=>cp.ConfigurationItem.Id ==ViewModel.ConfigurationItemId);
+            }
+            if (ViewModel.IncorporatedIn != null)
+            {
+                specificationBuilder.AddAnd(cp => cp.EditionIncorporatedIn.Id == ViewModel.IncorporatedIn);
+            }
+            if (ViewModel.SectionId != null)
+            {
+                
+            }
+
         }
     }
 }

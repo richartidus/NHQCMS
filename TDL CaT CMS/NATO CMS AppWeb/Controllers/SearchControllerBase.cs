@@ -134,17 +134,18 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ViewModel = criteria;
             SetGroup(criteria.GroupId);
-            var groupPapers = GetRepository<TDocument>().GetPublished<TDocument>(Group);
+
+
+
             var specification = BuildSearchSpecificationFromViewModel();
 
+            var groupPapers = GetRepository<TDocument>().GetPublished<TDocument>(Group,specification);
             
-            
-            if (specification != null)
-            {
-                groupPapers =  groupPapers.Where(specification.Predicate.Compile());
-            }
-         
             var results = groupPapers.Select(ConvertToSearchHitViewModel);
+
+            //if (results == null)
+            //    results = new List<TSearchHit>();
+
             return PartialView(ResultsParialViewName, results);
         }
 
@@ -152,14 +153,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// Builds the specification from the view model 
         /// </summary>
         /// <returns></returns>
-        protected  Specification<TDocument> BuildSearchSpecificationFromViewModel()
+        protected  SpecificationBuilder<TDocument> BuildSearchSpecificationFromViewModel()
         {
             var specificationBuilder = new SpecificationBuilder<TDocument>();
 
             AddCommonSpecificationsToBuilder(specificationBuilder);
             AddConcreteSpecificationsToBuilder(specificationBuilder);
 
-            return specificationBuilder.ToSpecification();
+            return specificationBuilder;
         }
 
         /// <summary>
@@ -174,7 +175,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             if (ViewModel.MeetingId != null)
             {
-                specificationBuilder.AddAnd(p => p.GetPublishedRevisions().Any(r => r.Meeting.Id == ViewModel.MeetingId));
+                specificationBuilder.AddAnd(p => p.Revisions.FirstOrDefault(r => r.RevisionNumber==0).Meeting.Id ==ViewModel.MeetingId);
             }
             if (ViewModel.OriginatorId != null)
             {
