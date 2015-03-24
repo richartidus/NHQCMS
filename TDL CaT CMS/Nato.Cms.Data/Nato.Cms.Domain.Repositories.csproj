@@ -480,6 +480,10 @@
     <Compile Include="Migrations\201503241759496_RenameMovementToSection.Designer.cs">
       <DependentUpon>201503241759496_RenameMovementToSection.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503241814586_RenameMovementHistoryToMovement.cs" />
+    <Compile Include="Migrations\201503241814586_RenameMovementHistoryToMovement.Designer.cs">
+      <DependentUpon>201503241814586_RenameMovementHistoryToMovement.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -995,6 +999,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503241759496_RenameMovementToSection.resx">
       <DependentUpon>201503241759496_RenameMovementToSection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503241814586_RenameMovementHistoryToMovement.resx">
+      <DependentUpon>201503241814586_RenameMovementHistoryToMovement.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

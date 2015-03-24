@@ -7,7 +7,7 @@ namespace Nato.Cms.Data.ModelMapping
     {
         public MovementHistoryMap()
         {
-            ToTable("MovementHistory");
+            ToTable("Movement");
             HasKey(mh => mh.Id);
             Property(mh => mh.MovementId).IsRequired();
             Property(mh => mh.ChangePropId).IsRequired();
