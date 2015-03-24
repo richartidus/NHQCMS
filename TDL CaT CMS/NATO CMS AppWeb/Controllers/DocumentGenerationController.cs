@@ -370,8 +370,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var model = PopulateNewWorkingInformationPaperViewModel(id, DocumentTypes.ChangeProposal);
-                result = View("_NewChangeProposalPartial");
+                var model = PopulateNewChangeProposalViewModel(id);
+                result = View("_NewChangeProposalPartial", model);
             }
             catch (NoCurrentMeetingException)
             {
@@ -387,7 +387,48 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populates the NewWorkingPaperViewModel with data needed by the view.
+        /// Populates the NewChangeProposalViewModel with data needed by the view.
+        /// </summary>
+        /// <param name="groupId">The ID of the group the view is for.</param>
+        /// <returns>View model with data populated.</returns>
+        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(int groupId)
+        {
+            var model = new NewChangeProposalViewModel
+            {
+                GroupId = groupId
+            };
+
+            return PopulateNewChangeProposalViewModel(model);
+        }
+
+        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(NewChangeProposalViewModel model)
+        {
+            var group = GetRepository<Group>().Get(model.GroupId);
+
+            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                GetRepository<User>(), GetRepository<Account>()).CmsUser;
+
+            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+
+            if (currentMeeting == null)
+            {
+                throw new NoCurrentMeetingException("There is no current meeting for the group.");
+            }
+
+            var populatedModel = new NewChangeProposalViewModel
+            {
+                Classifications = GetClassificationsSelectList(),
+                Releasabilities = GetReleasabilitiesSelectList(),
+                GroupId = group.Id,
+                GroupName = group.Name,
+                //DocumentNumberPrefix = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, documentType, currentUser.GetParticipatingEntity())
+            };
+
+            return populatedModel;
+        }
+
+        /// <summary>
+        /// Populates the NewWorkingInformationPaperViewModel with data needed by the view.
         /// </summary>
         /// <param name="groupId">The ID of the group the view is for.</param>
         /// <param name="documentType">The type of document the model is for.</param>

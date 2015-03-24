@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.NewWorkingInformationPaperViewModel
+@model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
 
 <h2>New Change Proposal for @Model.GroupName</h2>
 
@@ -8,7 +8,21 @@
     
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.GroupId)
-    
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Type, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            <div class="btn-group" data-toggle="buttons">
+                <label class="btn btn-default">
+                    @Html.RadioButtonFor(model => model.Type, "SINGLE_LINK") Single Link
+                </label>
+                <label class="btn btn-default">
+                    @Html.RadioButtonFor(model => model.Type, "MULTI_LINK") Multi Link
+                </label>
+            </div>
+        </div>
+    </div>
+
     <div class="form-group">
         @Html.LabelFor(model => model.Title, new { @class = "col-sm-2 control-label" })
         <div class="col-sm-10">
@@ -33,18 +47,18 @@
         </div>
     </div>
 
-    <div class="form-group">
+    @*<div class="form-group">
         @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-2 control-label" })
         <div class="col-sm-10">
             <p class="form-control-static">
                 @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
             </p>
         </div>
-    </div>
+    </div>*@
 
     <div class="form-group">
         <div class="col-sm-offset-2 col-sm-10">
-            <button type="submit" class="btn btn-primary"> Create Working Paper</button>
+            <button type="submit" class="btn btn-primary"> Create Change Proposal</button>
         </div>
     </div>
 }
@@ -63,11 +77,11 @@
 
         function assignEventHandlers() {
             $(titleInput).bind("propertychange change click keyup input paste", function () {
-                UpdateDocumentNumber();
+                updateDocumentNumber();
             });
         }
 
-        function UpdateDocumentNumber() {
+        function updateDocumentNumber() {
             var newDocumentNumber = $(titleInput).val();
             $(documentNumberTitleSpan).text(newDocumentNumber);
         }
@@ -76,7 +90,7 @@
             assignInputsToGlobals();
             assignEventHandlers();
 
-            UpdateDocumentNumber();
+            updateDocumentNumber();
             $(titleInput).focus();
         });
     </script>
