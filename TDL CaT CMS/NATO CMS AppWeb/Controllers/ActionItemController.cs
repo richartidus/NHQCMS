@@ -66,51 +66,57 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             if (viewModel.Edited)
             {
-                var meetingActionItem = new MeetingActionItem(viewModel.Id)
-                {
-                    ActionItemId = viewModel.ActionItemId,
-                    Deadline = Convert.ToDateTime(viewModel.Deadline),
-                    Description = viewModel.ActionDescription,
-                    MeetingId = viewModel.MeetingId,
-                    SilenceProcedure = viewModel.SilenceProcedure,
-                };
-
-                try
-                {
-                    repository.MeetingActionItemRepository.Save(meetingActionItem);
-                    foreach (var nation in viewModel.Nations)
-                    {
-                        var nationItem = repository.ActionItemNationsRepository.Get(air => air.Id == nation.Id).FirstOrDefault();
-                        nationItem.IsIncluded = nation.IsIncluded;
-                        repository.ActionItemNationsRepository.Save(nationItem);
-                    }
-                    returnable.Success = true;
-                }
-                catch (DbUpdateException ex)
-                {
-                    returnable.ExceptionMessage = ex.Message;
-                }
-
+                EditActionItem(viewModel, returnable);
             }
             else
             {
-                
-                var actionItem = new ActionItem();
-                try
-                {
-                    actionItem = CreateActionItem(viewModel);
-                    var meetingActionItem = CreateNewMeetingActionItem(viewModel, actionItem);
-                    CreateActionItemNations(viewModel, meetingActionItem);
-                    returnable.Success = true;
-                }
-                catch (DataException ex)
-                {
-                    returnable.ExceptionMessage = ex.Message;
-                }
+                CreateNewActionItem(viewModel, returnable);
             }
-
-
             return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        private void CreateNewActionItem(ActionItemViewModel viewModel, SaveResultViewModel returnable)
+        {
+            var actionItem = new ActionItem();
+            try
+            {
+                actionItem = CreateActionItem(viewModel);
+                var meetingActionItem = CreateNewMeetingActionItem(viewModel, actionItem);
+                CreateActionItemNations(viewModel, meetingActionItem);
+                returnable.Success = true;
+            }
+            catch (DataException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+        }
+
+        private void EditActionItem(ActionItemViewModel viewModel, SaveResultViewModel returnable)
+        {
+            var meetingActionItem = new MeetingActionItem(viewModel.Id)
+            {
+                ActionItemId = viewModel.ActionItemId,
+                Deadline = Convert.ToDateTime(viewModel.Deadline),
+                Description = viewModel.ActionDescription,
+                MeetingId = viewModel.MeetingId,
+                SilenceProcedure = viewModel.SilenceProcedure,
+            };
+
+            try
+            {
+                repository.MeetingActionItemRepository.Save(meetingActionItem);
+                foreach (var nation in viewModel.Nations)
+                {
+                    var nationItem = repository.ActionItemNationsRepository.Get(air => air.Id == nation.Id).FirstOrDefault();
+                    nationItem.IsIncluded = nation.IsIncluded;
+                    repository.ActionItemNationsRepository.Save(nationItem);
+                }
+                returnable.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
         }
 
         public JsonResult DeleteActionItem(ActionItemViewModel viewModel)
