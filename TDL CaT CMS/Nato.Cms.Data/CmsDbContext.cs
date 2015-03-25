@@ -1,7 +1,7 @@
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
-using Nato.Cms.Data.NTDLIP.ModelMapping;
+using System.Data.Entity.ModelConfiguration.Conventions;
 
 namespace Nato.Cms.Data
 {
@@ -65,6 +65,11 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new FileRevisionMap());
             modelBuilder.Configurations.Add(new ActionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
+            modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
+            modelBuilder.Configurations.Add(new ReportAgendaItemMap());
+            modelBuilder.Configurations.Add(new ReportReferencesMap());
+            modelBuilder.Configurations.Add(new ReportActionsMap());
+            modelBuilder.Configurations.Add(new ReportMap());
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
@@ -76,6 +81,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
+            modelBuilder.Configurations.Add(new AgendaMap());
         }
 
         /// <summary>
@@ -85,6 +91,7 @@ namespace Nato.Cms.Data
         private void SetUpDatabaseConventions(DbModelBuilder modelBuilder)
         {
             modelBuilder.Conventions.Add(new DateConvention());
+            modelBuilder.Conventions.Remove(new PluralizingEntitySetNameConvention());
         }
 
     }

@@ -6,8 +6,7 @@ using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using System;
@@ -19,6 +18,7 @@ using System.Web.Mvc;
 using System.Web.Routing;
 using System.Web.Security;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
@@ -31,17 +31,13 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for working with User actions and views.
     /// </summary>
-    public class UserController : StandardMvcControllerBase<IUserRepository, UserViewModel, User, int>
+    public class UserController : StandardMvcControllerBase< UserViewModel, User>
     {
         /// <summary>
         /// The length of the creation token.
         /// </summary>
         private const int CREATION_TOKEN_LENGTH = 24;
 
-        /// <summary>
-        /// Repositories to use for DB access
-        /// </summary>
-        private readonly RepositoryFacade m_repositoryFacade = default(RepositoryFacade);
 
         /// <summary>
         /// MembershipService to use for working with ASP.NET memberships.
@@ -71,10 +67,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade">Repositories to use for data access.</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public UserController(RepositoryFacade repositoryFacade, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
-            : base(repositoryFacade.UserRepository)
+        public UserController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
+            : base(unitOfWork)
         {
-            m_repositoryFacade = repositoryFacade;
             m_membershipService = membershipService;
             m_profileService = profileService;
             m_urlService = urlService;
@@ -89,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Index()
         {
-            var users = PrimaryRepository.Get();
+            var users = GetRepository<User>().Get();
             return View("Index", users);
         }
 
@@ -130,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
             {
                 var membershipUser = Membership.GetUser(model.UserName);
-                if (!UserExistsInCmsDb(membershipUser.Email))
+                if (!UserExistsInCmsDb(membershipUser.Email.ToLower()))
                 {
                     m_logger.Warn(string.Format("User {0} exists in SharePoint but does not exist in the CMS database.", model.UserName));
                     ModelState.AddModelError("", "Incorrect user name or password.");
@@ -174,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing list of pending accounts.</returns>
         public ActionResult Pending()
         {
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
 
             var groupsWithHoDRole = currentUser.GetGroupsWithRole(Account.Roles.HeadOfDelegation);
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingApproval, currentUser.Nationality);
@@ -200,7 +195,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (currentUser.AssociatedBody != null && !currentUser.SuperUser)
             {
-                pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
+                pendingSupportStaffApprovals.AddRange(GetRepository<Account>().Get()
                     .Where(account =>
                         account.Role == Account.Roles.Manager
                         && account.Status == Account.AccountStatus.AwaitingActivation
@@ -210,11 +205,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (currentUser.SuperUser)
             {
-                pendingSupportStaffApprovals.AddRange(m_repositoryFacade.AccountRepository.Get()
+                pendingSupportStaffApprovals.AddRange(GetRepository<Account>().Get()
                     .Where(account =>
                         account.Role == Account.Roles.Manager
                         && account.Status == Account.AccountStatus.AwaitingActivation
-                        && !(m_repositoryFacade.AccountRepository.Get()
+                        && !(GetRepository<Account>().Get()
                             .Where(acc =>
                                 acc.Status == Account.AccountStatus.Activated
                                 && acc.User.AssociatedBody != null
@@ -242,16 +237,16 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var targetAccount = m_repositoryFacade.AccountRepository.Get(model.AccountId);
+                var targetAccount = GetRepository<Account>().Get(model.AccountId);
                 var workflow = AccessRequestFactory.GetWorkflowForAccount(targetAccount,
-                    m_repositoryFacade.NatoRankTitleRepository, m_repositoryFacade.DocumentOwnerRepository,
-                    m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository,
-                    m_repositoryFacade.NotificationRepository, m_repositoryFacade.GroupRepository,
+                    GetRepository<NatoRankTitle>(), GetRepository<DocumentOwner>(),
+                    GetRepository<User>(),GetRepository<Account>(),
+                    GetRepository<Notification>(), GetRepository<Group>(),
                     m_urlService, m_mailHandler);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
 
-                using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                using (var transaction = GetRepository<Account>().BeginTransaction())
                 {
                     try
                     {
@@ -300,14 +295,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
-            model.Titles = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+            model.Titles = new SelectList(GetRepository<NatoRankTitle>().Get()
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
                 .OrderBy(title => title.Name), "Id", "Name");
-            model.Ranks = new SelectList(m_repositoryFacade.NatoRankTitleRepository.Get()
+            model.Ranks = new SelectList(GetRepository<NatoRankTitle>().Get()
                 .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
                 .OrderBy(title => title.Name), "Id", "Name");
 
-            model.Nations = new SelectList(m_repositoryFacade.DocumentOwnerRepository.Get<Nation>().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             return model;
         }
@@ -326,7 +321,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 CheckUserCanViewDetails(id);
 
-                var user = m_repositoryFacade.UserRepository.Get(id);
+                var user = GetRepository<User>().Get(id);
 
                 var viewModel = new UserViewModel
                 {
@@ -358,13 +353,13 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
 
-                var activeGroups = m_repositoryFacade.AccountRepository.Get(account =>
+                var activeGroups = GetRepository<Account>().Get(account =>
                     account.User.Id == user.Id
                     && account.Status == Account.AccountStatus.Activated);
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                    GetRepository<User>(), GetRepository<Account>());
                 if (currentUser.CmsUser.Id == viewModel.Id)
                 {
                     viewModel.IsCurrentUser = true;
@@ -407,20 +402,20 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUserKey = Convert.ToString(m_membershipService.GetUser().ProviderUserKey);
             var currentUserGuid = new Guid(currentUserKey);
 
-            var currentUser = m_repositoryFacade.UserRepository.Get(user => user.AspNetMembershipId == currentUserGuid).First();
+            var currentUser = GetRepository<User>().Get(user => user.AspNetMembershipId == currentUserGuid).First();
 
             if (currentUser.Id == requestedId || currentUser.SuperUser == true)
             {
                 return;
             }
 
-            var currentUserAdminGroups = m_repositoryFacade.AccountRepository.Get(account =>
+            var currentUserAdminGroups = GetRepository<Account>().Get(account =>
                 account.Status == Account.AccountStatus.Activated
                 && account.User.AspNetMembershipId == currentUserGuid
                 && (account.Role == Account.Roles.Manager || account.Role == Account.Roles.Administrator));
 
-            var requestedUser = m_repositoryFacade.UserRepository.Get(requestedId);
-            var requestedUsersAccounts = m_repositoryFacade.AccountRepository.Get(account =>
+            var requestedUser = GetRepository<User>().Get(requestedId);
+            var requestedUsersAccounts = GetRepository<Account>().Get(account =>
                 account.Status == Account.AccountStatus.Activated
                 && account.User.Id == requestedUser.Id);
 
@@ -466,7 +461,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                    var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
 
                     //Prevent user from changing their own nationality by resetting it to their current nationality.
                     model.NationId = user.Nationality.Id;
@@ -499,10 +494,10 @@ namespace Nato.Cms.App.Web.Controllers
         private SystemUser UpdateUser(SystemUser user, UserViewModel model)
         {
             var rankTitleId = GetRankTitleId(model);
-            var rankOrTitle = m_repositoryFacade.NatoRankTitleRepository.Get(rankTitleId);
+            var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
 
-            var nationality = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.NationId);
-            var country = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>(model.CountryId);
+            var nationality =   GetRepository<Nation>().Get(model.NationId);
+            var country =  GetRepository<Nation>().Get(model.CountryId);
 
             user.Status = model.Status.Value;
             user.SubStatus = model.SubStatus;
@@ -548,7 +543,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
 
-            var creatingUser = SystemUser.GetByCreationToken(token, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+            var creatingUser = SystemUser.GetByCreationToken(token, m_membershipService, m_profileService,GetRepository<User>(), GetRepository<Account>());
             if (creatingUser == null)
             {
                 return HttpNotFound();
@@ -580,7 +575,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, m_membershipService, m_profileService, GetRepository<User>(),GetRepository<Account>());
                     systemUser.CreateMembershipUser(model.NewPassword, m_membershipService, m_profileService);
 
                     //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
@@ -620,7 +615,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var account = m_repositoryFacade.AccountRepository.Get(id);
+            var account = GetRepository<Account>().Get(id);
 
             if (account == null)
             {
@@ -656,11 +651,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                using (var transaction = m_repositoryFacade.AccountRepository.BeginTransaction())
+                using (var transaction = GetRepository<Account>().BeginTransaction())
                 {
                     try
                     {
-                        var account = m_repositoryFacade.AccountRepository.Get(model.AccountId);
+                        var account = GetRepository<Account>().Get(model.AccountId);
                         model.Account = account;
 
                         if (account == null)
@@ -673,7 +668,7 @@ namespace Nato.Cms.App.Web.Controllers
                             throw new UnauthorizedAccessException("Current user cannot reject this account.");
                         }
 
-                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(),GetRepository<Account>());
 
                         var accountRejection = new AccountRejection
                         {
@@ -682,11 +677,11 @@ namespace Nato.Cms.App.Web.Controllers
                             Rejector = currentUser.CmsUser,
                             RejectorRole = currentUser.GetRoleInGroup(account.Group)
                         };
-                        m_repositoryFacade.AccountRejectionRepository.Save(accountRejection);
+                        GetRepository<AccountRejection>().Save(accountRejection);
 
                         account.Status = Account.AccountStatus.Rejected;
                         account.AccountRejection = accountRejection;
-                        m_repositoryFacade.AccountRepository.Save(account);
+                        GetRepository<Account>().Save(account);
 
                         var email = m_mailHandler.NewMailMessageFromSystem(account.User.Email, account.User.AdditionalEmail);
                         email.Subject = "CMS Account Rejected";
@@ -730,7 +725,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var canApproveRejectAccount = false;
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
 
             if (account.Status == Account.AccountStatus.AwaitingApproval
                 && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
@@ -791,7 +786,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>UserDetailsViewModel from passed entity.</returns>
         private UserViewModel ConvertToDetailsViewModel(User entity)
         {
-            var groupAccounts = m_repositoryFacade.AccountRepository.Get().Where(account => Equals(account.User, entity))
+            var groupAccounts = GetRepository<Account>().Get().Where(account => Equals(account.User, entity))
                 .Select(account => new AccountViewModel
                 {
                     Id = account.Id,
@@ -901,7 +896,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of accounts matching passed parameters.</returns>
         private List<Account> GetAccountsInGroupsWithStatus(IEnumerable<Group> group, Account.AccountStatus status, Nation nationality = null)
         {
-            var accounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
+            var accounts = GetRepository<Account>().Get().Where(account =>
                 group.Contains(account.Group)
                 && account.Status == status
                 && account.Role != Account.Roles.Manager);
@@ -922,7 +917,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of SystemUsers for group managers.</returns>
         private List<SystemUser> GetGroupManagers(Group group)
         {
-            var groupManagerAccounts = m_repositoryFacade.AccountRepository.Get().Where(account =>
+            var groupManagerAccounts = GetRepository<Account>().Get().Where(account =>
                 account.Role == Account.Roles.Manager
                 && Equals(account.Group, group)
                 && account.Status == Account.AccountStatus.Activated);
@@ -942,7 +937,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, m_repositoryFacade.UserRepository, m_repositoryFacade.AccountRepository);
+                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
                 userList.Add(systemUser);
             }
 
@@ -957,7 +952,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>SystemUser containing the HoDs account or null if HoD is not found.</returns>
         private List<SystemUser> GetGroupNationHoD(Group group, Nation nation)
         {
-            var accountsOfHoD = m_repositoryFacade.AccountRepository.Get().Where(account =>
+            var accountsOfHoD = GetRepository<Account>().Get().Where(account =>
                 account.Role == Account.Roles.HeadOfDelegation
                 && Equals(account.Group, group)
                 && Equals(account.User.Nationality, nation)
@@ -1007,7 +1002,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult result;
 
-            var user = m_repositoryFacade.UserRepository.Get(model.Id);
+            var user = GetRepository<User>().Get(model.Id);
 
             if (user == null)
             {
@@ -1056,7 +1051,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool UserExistsInCmsDb(string email)
         {
             const int ONE_USER = 1;
-            return m_repositoryFacade.UserRepository.Get().Count(user => user.Email == email) == ONE_USER;
+            return GetRepository<User>().Get().Count(user => user.Email == email) == ONE_USER;
         }
 
         /// <summary>
@@ -1068,8 +1063,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             const int ONE_ACCOUNT = 1;
 
-            var targetUser = m_repositoryFacade.UserRepository.Get().First(user => user.Email == email);
-            var userAccountCount = m_repositoryFacade.AccountRepository.Get()
+            var targetUser = GetRepository<User>().Get().First(user => user.Email == email);
+            var userAccountCount = GetRepository<Account>().Get()
                     .Count(account => account.Status == Account.AccountStatus.Activated && Equals(account.User, targetUser));
 
             return userAccountCount >= ONE_ACCOUNT;

@@ -5,7 +5,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a notification.
     /// </summary>
-    public class Notification : DataStoreEntityBase< int>
+    public class Notification : DataStoreEntityBase
     {
         /// <summary>
         /// The categories that can be assigned to a notification.

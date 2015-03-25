@@ -5,13 +5,14 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using System;
 using System.Web.Mvc;
 using System.Web.UI;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
@@ -45,14 +46,16 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void ExceptionRollsBackAndThrows_Test()
         {
-            var mockFacade = default(Mock<RepositoryFacade>);
-            var controller = GetController(out mockFacade);
+            var mockUnitOfWork = default(Mock<UnitOfWork>);
+            var controller = GetController(out mockUnitOfWork);
 
-            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
+            var mockUserRepo = UnitOfWorkMocker.MockUserSetup();
             var mockTransaction = new Mock<ITransaction>();
             mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
             mockUserRepo.Setup(userRepo => userRepo.Save(It.IsAny<User>())).Throws(new Exception());
-            mockFacade.Object.UserRepository = mockUserRepo.Object;
+            
+            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
+
 
             try
             {
@@ -88,9 +91,9 @@ namespace Nato.Cms.App.Web.Tests
         /// Gets a mocked user repository with a mocked transaction in it.
         /// </summary>
         /// <returns></returns>
-        private Mock<IUserRepository> GetMockUserRepoWithMockTransaction()
+        private Mock<GenericRepository<User>> GetMockUserRepoWithMockTransaction()
         {
-            var mockUserRepo = RepositoryFacadeMocker.MockUserSetup();
+            var mockUserRepo = UnitOfWorkMocker.MockUserSetup();
 
             var mockTransaction = new Mock<ITransaction>();
             mockUserRepo.Setup(repo => repo.BeginTransaction()).Returns(mockTransaction.Object);
@@ -131,17 +134,18 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// Gets a request access controller with mocked services to use during testing.
         /// </summary>
-        /// <param name="mockFacade">RepositoryFacade used to construct controller. Can be used later to configure moq (setup, callback etc.).</param>
+        /// <param name="mockUnitOfWork">RepositoryFacade used to construct controller. Can be used later to configure moq (setup, callback etc.).</param>
         /// <returns>RequestAccessController with mocked facades and services.</returns>
-        private RequestAccessController GetController(out Mock<RepositoryFacade> mockFacade)
+        private RequestAccessController GetController(out Mock<UnitOfWork> mockUnitOfWork)
         {
-            mockFacade = RepositoryFacadeMocker.MockFacade();
-            mockFacade.Object.UserRepository = GetMockUserRepoWithMockTransaction().Object;
+            mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+
+            mockUnitOfWork.RegisterMockRepository(GetMockUserRepoWithMockTransaction().Object);
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new RequestAccessController(mockFacade.Object, mockUrlService.Object, mockMailHandler.Object, mockLogger.Object);
+            var controller = new RequestAccessController(mockUnitOfWork.Object, mockUrlService.Object, mockMailHandler.Object, mockLogger.Object);
 
             return controller;
         }
@@ -152,7 +156,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>RequestAccessController constructed with basic mocked facades and services.</returns>
         private RequestAccessController GetController()
         {
-            var mockFacade = default(Mock<RepositoryFacade>);
+            var mockFacade = default(Mock<UnitOfWork>);
             return GetController(out mockFacade);
         }
     }

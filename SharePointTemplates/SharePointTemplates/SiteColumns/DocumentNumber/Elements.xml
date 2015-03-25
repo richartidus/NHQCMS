@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{1467827b-43ce-4d12-b861-c729a6b6feee}"
+       Name="DocumentNumber"
+       DisplayName="Document Number"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns">
+  </Field>
+</Elements>

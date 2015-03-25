@@ -2,7 +2,7 @@ using System;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class AccountRejection : DataStoreEntityBase< int>
+    public class AccountRejection : DataStoreEntityBase
     {
         /// <summary>
         /// Member variable for the <see cref="RejectorRole"/> property

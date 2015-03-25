@@ -5,24 +5,22 @@ using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class MultiLinkDocumentSelectionController:Controller
+    public class MultiLinkDocumentSelectionController:CmsController
     {
-        /// <summary>
-        /// private vars for connecting to the repositories
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade;
+     
 
         /// <summary>
         /// constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public MultiLinkDocumentSelectionController(RepositoryFacade repositoryFacade)
+        public MultiLinkDocumentSelectionController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>
@@ -41,12 +39,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             //IEnumerable<Document> files = _repositoryFacade.DocumentRepository.Get().Where(f =>_repositoryFacade.FileBaseRepository.Get<FileRevision>()
             //                    .Where(fb => fb.Meeting.GroupId.Equals(groupId)).Select(fb => fb.DocumentId).ToList().Contains(f.Id));
-            IEnumerable<FileRevision> files = _repositoryFacade.FileBaseRepository.Get<FileRevision>().Where(f => f.Meeting.GroupId.Equals(groupId));
+            IEnumerable<FileRevision> files = GetRepository<FileRevision>().Get().Where(f => f.Meeting.GroupId.Equals(groupId));
             int count;
             List<ChangeProposal> changeProposals = null;
             if (configItemId != null)
             {
-                changeProposals = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().ToList();
+                changeProposals =   GetRepository<ChangeProposal>().Get().ToList();
             }
             files = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, files.ToList(), startDate, endDate, changeProposals, out count);
             LinkDocumentsListModel model = new LinkDocumentsListModel {Files = files.ToList()};
@@ -75,12 +73,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             MultiLinkDocumentsViewModel model = new MultiLinkDocumentsViewModel
             {
-                DocTypes = _repositoryFacade.DocTypeRepository.Get().ToList(),
-                Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
-                Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).ToList(),
-                Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),
+                DocTypes =   GetRepository<DocumentType>().Get().ToList(),
+                Items =   GetRepository<ConfigurationItem>().Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
+                Meetings = GetRepository<Meeting>().Get().Where(m => m.GroupId.Equals(groupId)).ToList(),
+                Classifications = GetRepository<Classification>().Get().ToList(),
                 NewMl = true,
-                NewMlNumber = _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>().Select(ml=>ml.MlNumber).Distinct().Last()+1,
+                NewMlNumber = GetRepository<MultiLinkDocument>().Get().Select(ml=>ml.MlNumber).Distinct().Last()+1,
                 StartDate = new DateTime(),
                 EndDate = new DateTime()
             };
@@ -96,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddSelectedFileToDocumentsLinkList(int fileId)
         {
             DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            FileRevision file = _repositoryFacade.FileBaseRepository.Get<FileRevision>(fileId);
+            FileRevision file =  GetRepository<FileRevision>().Get(fileId);
             if (model.DocumentLink == null)
                 model.DocumentLink = new List<FileRevision> {file};
             else if(!model.DocumentLink.Exists(f=>f.Id.Equals(file.Id)))
@@ -135,8 +133,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public PartialViewResult GetMlNumberList(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId)
         {
-            List<MultiLinkDocument> linkNumbers = (from ml in _repositoryFacade.DocumentRepository.Get<MultiLinkDocument>()
-                    join fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>() on ml.Id equals fr.DocumentId
+            List<MultiLinkDocument> linkNumbers = (from ml in  GetRepository<MultiLinkDocument>().Get()
+                    join fr in  GetRepository<FileRevision>().Get() on ml.Id equals fr.DocumentId
                     where fr.Meeting.GroupId.Equals(groupId) group ml by ml.MlNumber into m select m.First()).ToList();
 
             IEnumerable<MultiLinkDocument> tempfiles;
@@ -152,18 +150,20 @@ namespace Nato.Cms.App.Web.Controllers
             }
             if (meetingId != null)
             {
-                tempfiles = (from f in linkNumbers join fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>() on f.Id equals fr.DocumentId
+                tempfiles = (from f in linkNumbers join fr in GetRepository<FileRevision>().Get() on f.Id equals fr.DocumentId
                     where fr.MeetingId.Equals(meetingId) select f).DistinctBy(f=>f.MlNumber);
                 linkNumbers = tempfiles.ToList();
             }
             if (classificationId != null)
             {
-                tempfiles = (from f in linkNumbers join fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>() on f.Id equals fr.DocumentId
+                tempfiles = (from f in linkNumbers
+                             join fr in GetRepository<FileRevision>().Get() on f.Id equals fr.DocumentId
                              where fr.ClassificationId.Equals(classificationId) select f);
                 linkNumbers = tempfiles.ToList();
             }
-            
-            List<FileRevision> names = (from l in linkNumbers join fr in _repositoryFacade.FileBaseRepository.Get<FileRevision>() on l.Id equals fr.DocumentId
+
+            List<FileRevision> names = (from l in linkNumbers
+                                        join fr in GetRepository<FileRevision>().Get() on l.Id equals fr.DocumentId
                 where fr.RevisionNumber.Equals(0) select fr).ToList();
 
             List<LinkNumbersViewModel> docs = linkNumbers.Select(l=>ConvertToListModel(l,names.First(n=>n.DocumentId.Equals(l.Id)).Name)).ToList();

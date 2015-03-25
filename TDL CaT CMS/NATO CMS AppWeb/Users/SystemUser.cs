@@ -9,8 +9,6 @@ using Microsoft.SharePoint.Client.Sharing;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
@@ -49,12 +47,12 @@ namespace Nato.Cms.App.Web.Users
         /// <summary>
         /// Repository to work with user data.
         /// </summary>
-        private readonly IUserRepository m_userRepository;
+        private readonly GenericRepository<User> m_userRepository;
 
         /// <summary>
         /// Repository to work with user account data.
         /// </summary>
-        private readonly IAccountRepository m_accountRepository;
+        private readonly GenericRepository<Account> m_accountRepository;
 
         /// <summary>
         /// The users CMS entity.
@@ -727,7 +725,7 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="profile">The ASP.NET profile to use for the user.</param>
         /// <param name="cmsUser">The internal CMS account to use for the user.</param>
         /// <param name="userRepository">The user repository to use to save CMS User models.</param>
-        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser, IUserRepository userRepository, IAccountRepository accountRepository)
+        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser, GenericRepository<User> userRepository, GenericRepository<Account> accountRepository)
         {
             m_membershipUser = membershipUser;
             m_profile = profile;
@@ -1007,7 +1005,7 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
         /// <param name="repositoryFacade">The repoistory to use for accessing CMS data.</param>
         /// <returns>SystemUser for the user if found, null otherwise.</returns>
-        public static SystemUser GetByUser(User user, IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
+        public static SystemUser GetByUser(User user, IMembershipService membershipService, IProfileService profileService, GenericRepository<User> userRepository, GenericRepository<Account> accountRepository)
         {
             var membershipUser = default(MembershipUser);
             if (user.AspNetMembershipId != null)
@@ -1034,7 +1032,7 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="repositoryFacade">The repoistory to use for accessing CMS data.</param>
         /// <returns>SystemUser for the user if the creation token exists, null otherwise.</returns>
         public static SystemUser GetByCreationToken(string creationToken, IMembershipService membershipService,
-            IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
+            IProfileService profileService, GenericRepository<User> userRepository, GenericRepository<Account> accountRepository)
         {
             var cmsUser = userRepository.Get().FirstOrDefault(user => user.CreationToken == creationToken);
 
@@ -1048,7 +1046,7 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="profileService">The service to use for accessing ASP.NET profile data.</param>
         /// <param name="repositoryFacade">The repoistory to use for accessing CMS data.</param>
         /// <returns>SystemUser for the currently logged in user.</returns>
-        public static SystemUser GetCurrentUser(IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
+        public static SystemUser GetCurrentUser(IMembershipService membershipService, IProfileService profileService, GenericRepository<User> userRepository, GenericRepository<Account> accountRepository)
         {
                 var currentMembershipUser = GetCurrentMembershipUser(membershipService);
             var currentProfile = GetProfileForMembershipUser(profileService, currentMembershipUser);
@@ -1068,7 +1066,7 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="accountRepository">The repoistory to use for accessing CMS account data.</param>
         /// <returns>SystemUser for the passed CMS user id.</returns>
         public static SystemUser GetUserByCmsId(int id,
-            IMembershipService membershipService, IProfileService profileService, IUserRepository userRepository, IAccountRepository accountRepository)
+            IMembershipService membershipService, IProfileService profileService, GenericRepository<User> userRepository, GenericRepository<Account> accountRepository)
         {
             var user = userRepository.Get(id);
             if (user == null)
@@ -1085,7 +1083,7 @@ namespace Nato.Cms.App.Web.Users
         /// <param name="userRepository">The repoistory to use for accessing CMS User data.</param>
         /// <param name="membershipUser">The MembershipUser of the User to get.</param>
         /// <returns>User object for the passed MembershipUser or null if the user does not exist in the CMS.</returns>
-        private static User GetCmsUserByMembershipUser(IUserRepository userRepository, MembershipUser membershipUser)
+        private static User GetCmsUserByMembershipUser(GenericRepository<User> userRepository, MembershipUser membershipUser)
         {
             var providerKey = GetProviderUserKeyAsGuid(membershipUser);
             var cmsUser = userRepository.Get().FirstOrDefault(user => user.AspNetMembershipId == providerKey);

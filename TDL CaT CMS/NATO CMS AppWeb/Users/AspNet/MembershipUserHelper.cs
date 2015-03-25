@@ -2,8 +2,7 @@ using System;
 using System.Text.RegularExpressions;
 using System.Web.Security;
 using Nato.Cms.App.Web.Services;
-using Nato.Cms.Data.Repositories;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
@@ -24,7 +23,7 @@ namespace Nato.Cms.App.Web.Users.AspNet
         /// The new user will have no permissions to any SharePoint site and can only log in.
         /// </summary>
         /// <returns>MembershipUser object representing the new user.</returns>
-        public static MembershipUser CreateUser(User cmsUser, string password, IUserRepository userRepository, IMembershipService membershipService, IProfileService profileService)
+        public static MembershipUser CreateUser(User cmsUser, string password, GenericRepository<User> userRepository, IMembershipService membershipService, IProfileService profileService)
         {
             var userName = GetUniqueUsername(cmsUser.LastName, cmsUser.FirstName, membershipService);
             var membershipUser = CreateMembershipUser(userName, password, cmsUser, membershipService, profileService);

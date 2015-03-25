@@ -64,6 +64,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccountRejection.cs" />
+    <Compile Include="Agenda.cs" />
     <Compile Include="AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
     <Compile Include="AgendaReferences.cs" />
@@ -102,7 +103,6 @@
     <Compile Include="Document.cs" />
     <Compile Include="Group.cs" />
     <Compile Include="IDataStoreEntity.cs" />
-    <Compile Include="IDataStoreEntity[T].cs" />
     <Compile Include="Community.cs" />
     <Compile Include="LocalAndSharePointFileManager.cs" />
     <Compile Include="Meeting.cs" />
@@ -112,9 +112,14 @@
     <Compile Include="MultiLinkDocument.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="CommonRegex.cs" />
+    <Compile Include="Report.cs" />
+    <Compile Include="ReportActions.cs" />
+    <Compile Include="ReportAgendaItem.cs" />
+    <Compile Include="ReportReferences.cs" />
+    <Compile Include="ReportSectionHeader.cs" />
     <Compile Include="SectionHeader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="DataStoreEntityBase[T].cs" />
+    <Compile Include="DataStoreEntityBase.cs" />
     <Compile Include="NatoRankTitle.cs" />
     <Compile Include="Releasability.cs" />
     <Compile Include="SharepointActionEnum.cs" />
