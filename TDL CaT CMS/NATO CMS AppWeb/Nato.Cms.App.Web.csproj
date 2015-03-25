@@ -195,6 +195,7 @@
     <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\Enums\ChangeProposalType.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\JsonContainer.cs" />

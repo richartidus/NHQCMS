@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -14,7 +15,7 @@ namespace Nato.Cms.App.Web.Models
         /// Whether the proposal is a single or multi-link.
         /// </summary>
         [Required]
-        public string Type { get; set; }
+        public ChangeProposalType? Type { get; set; }
 
         /// <summary>
         /// The database ID of the existing multi link (not the ML number).
