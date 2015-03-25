@@ -219,7 +219,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {
-                    Title = reference.Document.Name,
+                    Title = reference.Document.Document.Title,
                     Url = ""
                 });
             }
@@ -321,7 +321,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {
-                    Title = reference.Document.Name,
+                    Title = reference.Document.Document.Title,
                     Url = "",
                     Strike = reference.IsDeleted
                 });

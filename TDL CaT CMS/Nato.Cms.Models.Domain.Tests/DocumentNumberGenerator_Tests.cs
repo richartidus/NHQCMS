@@ -235,19 +235,20 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void GenerateWorkingPaper_Test()
         {
-            Group group = MakeGroup();
-            List<string> docOrder = new List<string>{"Group","-","Nation","-","Meeting","-","DocType","Number","-","Title"};
-            Nation us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
-            Meeting meeting = new Meeting(1,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddDays(5),group,1);
+            //Group group = MakeGroup();
+            //List<string> docOrder = new List<string>{"Group","-","Nation","-","Meeting","-","DocType","Number","-","Title"};
+            //Nation us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
+            //Meeting meeting = new Meeting(1,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddDays(5),group,1);
             
-            const string title = "Testing";
-            List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
+            //const string title = "Testing";
+            //List<string> tagList = new List<string> { "[Title]", "[DocNumber]", "[ConfigItem]", "[Revisions]", "[GroupId]" };
 
 
-            string docNumber = GenerateMinutesDocumentNumber(docOrder, group, Number, meeting);
-            string expectedString = group.DocumentPrefix + "(" + DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number;
+            //string docNumber = GenerateMinutesDocumentNumber(docOrder, group, Number, meeting);
+            //string expectedString = group.DocumentPrefix + "(" + DateTime.UtcNow.Year + ")" + Number + "-" + meeting.Number;
 
-            Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
+            //Assert.AreEqual(docNumber, expectedString, "expected: " + expectedString + " returned: " + docNumber);
+            throw new NotImplementedException();
         }
 
         /// <summary>
