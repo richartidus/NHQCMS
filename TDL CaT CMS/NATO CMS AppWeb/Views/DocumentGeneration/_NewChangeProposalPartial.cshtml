@@ -99,7 +99,7 @@
         @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-2 control-label" })
         <div class="col-sm-10">
             <p class="form-control-static">
-                @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
+                <span id="DocumentNumber"></span>
             </p>
         </div>
     </div>
@@ -145,7 +145,9 @@
         var nedInput;
 
         /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the Document Number span element.</field>
-        var documentNumberTitleSpan;
+        var documentNumberSpan;
+
+        var documentNumberAjaxRequest = null;
 
         function assignInputsToGlobals() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
@@ -158,7 +160,7 @@
             configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
             cirInput = $("#@Html.IdFor(model => model.Cir)");
             nedInput = $("#@Html.IdFor(model => model.Ned)");
-            documentNumberTitleSpan = $("#DocumentNumberTitle");
+            documentNumberSpan = $("#DocumentNumber");
         }
 
         function assignEventHandlers() {
@@ -172,10 +174,6 @@
                 onMultiLinkChange();
             });
 
-            $(titleInput).bind("propertychange change click keyup input paste", function () {
-                updateDocumentNumber();
-            });
-
             $(configurationItemInput).change(function () {
                 onConfigurationItemChange();
             });
@@ -183,26 +181,6 @@
             $(cirInput).change(function() {
                 onCirChange();
             });
-        }
-
-        function updateDocumentNumber() {
-            /// <summary>Updates the document number that is displayed on the page.</summary>
-
-            var newDocumentNumber = $(titleInput).val();
-            $(documentNumberTitleSpan).text(newDocumentNumber);
-        }
-
-        function onConfigurationItemChange() {
-            /// <summary>Event handler for when the Configuration Item value is changed.</summary>
-
-            if (configurationItemInput.val() === "") {
-                clearDropdown(configurationItemEditionInput);
-
-                inputHelpers.changeInputRequired(configurationItemEditionInput, false);
-                setDisabledAttribute(configurationItemEditionInput, true);
-            } else {
-                loadConfigurationItemEditions();
-            }
         }
 
         function onTypeChange() {
@@ -216,6 +194,23 @@
                 var inputsToHide = [multiLinkInput, multiLinkNumberInput];
                 inputHelpers.hideInputs(inputsToHide);
             }
+
+            updateDocumentNumber();
+        }
+
+        function onConfigurationItemChange() {
+            /// <summary>Event handler for when the Configuration Item value is changed.</summary>
+
+            if (configurationItemInput.val() === "") {
+                clearDropdown(configurationItemEditionInput);
+
+                inputHelpers.changeInputRequired(configurationItemEditionInput, false);
+                setDisabledAttribute(configurationItemEditionInput, true);
+            } else {
+                loadConfigurationItemEditions();
+            }
+
+            updateDocumentNumber();
         }
 
         function onMultiLinkChange() {
@@ -340,14 +335,36 @@
             $(".datepicker").rules("remove", "date");
         }
 
+        function updateDocumentNumber() {
+            //Only try if both the type and configuration item fields have been selected.
+            if (typeInput.val() === "" || configurationItemInput.val() === "") {
+                return;
+            }
+
+            documentNumberSpan.text("Loading...");
+
+            if (documentNumberAjaxRequest !== null) {
+                documentNumberAjaxRequest.abort();
+            }
+
+            documentNumberAjaxRequest = $.post("@Url.Action("GetNewChangeProposalNumber", "DocumentGeneration")",
+                { Type: typeInput.val(), ConfigurationItemId: configurationItemInput.val() })
+                .done(function (response) {
+                    if (response.Success === true) {
+                        documentNumberSpan.text(response.Values);
+                    } else {
+                        alert(response.ErrorMessage);
+                    }
+                    documentNumberAjaxRequest = null;
+                });
+        }
+
         $(document).ready(function () {
             /// <summary>Initialise the page once the DOM is ready.</summary>
 
             assignInputsToGlobals();
             assignEventHandlers();
             initDatepicker();
-
-            updateDocumentNumber();
         });
     </script>
 }

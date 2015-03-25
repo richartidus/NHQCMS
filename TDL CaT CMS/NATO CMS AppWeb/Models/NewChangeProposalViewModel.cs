@@ -47,6 +47,12 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("CIR")]
         public bool Cir { get; set; }
 
+        public string GroupAbbreviation { get; set; }
+
+        public string OwnerAbbreviation { get; set; }
+
+        public int CurrentMeeting { get; set; }
+
         public SelectList ConfigurationItems { get; set; }
         public SelectList ExistingMultiLinkNumbers { get; set; }
     }

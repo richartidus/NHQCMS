@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -7,6 +8,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Enums;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
@@ -277,6 +279,85 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        [RequireUserInGroupFromConfigurationItem("ConfigurationItemId")]
+        public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
+        {
+            const int NEW_CHANGE_PROPOSAL_NUMBER = 0;
+
+            var result = new JsonContainer();
+
+            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                GetRepository<User>(), GetRepository<Account>()).CmsUser;
+            var configurationItem = GetRepository<ConfigurationItem>().Get(request.ConfigurationItemId);
+            var currentMeeting = GetCurrentMeeting(configurationItem.Group);
+
+            var newCpNumber = GetChangeProposalDocumentNumber(request.Type, configurationItem, currentUser,
+                currentMeeting, NEW_CHANGE_PROPOSAL_NUMBER);
+
+            result.Success = true;
+            result.Values = newCpNumber;
+
+            return Json(result);
+        }
+
+        private string GetChangeProposalDocumentNumber
+            (ChangeProposalType type, ConfigurationItem configurationItem, User user, Meeting meeting, int revision)
+        {
+            var documentRelevancy = GetDocumentRelevancyLetter(type);
+            var nextChangeProposalNumber = GetNextChangeProposalNumber(configurationItem);
+
+            var documentNumber = string.Format("{0}-{1}D-{2}-{3}-{4}-M{5}-R{6}",
+                configurationItem.Group.DocumentPrefix,
+                documentRelevancy,
+                nextChangeProposalNumber,
+                configurationItem.Abbreviation,
+                user.GetParticipatingEntity().Abbreviation,
+                meeting.Number,
+                revision);
+
+            return documentNumber;
+        }
+
+        private char GetDocumentRelevancyLetter(ChangeProposalType type)
+        {
+            var documentRelevancyCharacter = default(char);
+            
+            switch (type)
+            {
+                case ChangeProposalType.SingleLink:
+                    documentRelevancyCharacter = 'S';
+                    break;
+                case ChangeProposalType.MultiLink:
+                    documentRelevancyCharacter = 'M';
+                    break;
+            }
+
+            return documentRelevancyCharacter;
+        }
+
+        private int GetNextChangeProposalNumber(ConfigurationItem configurationItem)
+        {
+            var nextChangeProposalNumber = 1;
+            
+            var highestChangeProposal = GetHighestChangeProposal(configurationItem);
+            if (highestChangeProposal != null)
+            {
+                nextChangeProposalNumber = highestChangeProposal.Number + 1;
+            }
+
+            return nextChangeProposalNumber;
+        }
+
+        private ChangeProposal GetHighestChangeProposal(ConfigurationItem configurationItem)
+        {
+            var highestChangeProposal = GetRepository<ChangeProposal>()
+                .Get(changeProposal => changeProposal.ConfigurationItem.Id == configurationItem.Id)
+                .OrderByDescending(changeProposal => changeProposal.Number)
+                .FirstOrDefault();
+
+            return highestChangeProposal;
+        }
+
         /// <summary>
         /// Gets a view to create a new information paper document.
         /// </summary>
@@ -422,7 +503,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupId = group.Id,
                 GroupName = group.Name,
                 ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
-                ConfigurationItems = GetConfigurationItemsSelectList()
+                ConfigurationItems = GetConfigurationItemsSelectList(group.Id)
                 //DocumentNumberPrefix = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, documentType, currentUser.GetParticipatingEntity())
             };
 
@@ -432,10 +513,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets a SelectList of configuration items ordered by name.
         /// </summary>
+        /// <param name="groupId">The ID of the group the configuration items belong to.</param>
         /// <returns>SelectList of configuration items ordered by name.</returns>
-        private SelectList GetConfigurationItemsSelectList()
+        private SelectList GetConfigurationItemsSelectList(int groupId)
         {
-            var configurationItemsList = new SelectList(GetRepository<ConfigurationItem>().Get()
+            var configurationItemsList = new SelectList(GetRepository<ConfigurationItem>()
+                .Get(configurationItem => configurationItem.Group.Id == groupId)
                 .OrderBy(configurationItem => configurationItem.Name), "Id", "Name");
             return configurationItemsList;
         }

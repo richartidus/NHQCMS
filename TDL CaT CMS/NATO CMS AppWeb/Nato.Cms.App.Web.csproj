@@ -163,6 +163,7 @@
     <Compile Include="Controllers\SearchControllerBase.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupFromConfigurationItemAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromReportAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
@@ -193,6 +194,7 @@
     <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
+    <Compile Include="Models\ChangeProposalJsonDocumentNumberRequest.cs" />
     <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
     <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
