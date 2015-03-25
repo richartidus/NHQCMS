@@ -222,7 +222,9 @@ namespace Nato.Cms.App.Web.Controllers
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
 
             model.NationName = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality.Name;
-            model.GroupId = GetRepository<Revision>().Get(model.Documents.First().Value.DocId).Meeting.GroupId;
+            var group = GetRepository<Group>().Get(groupId);
+            model.GroupId = group.Id;
+            model.GroupName = group.Name;
             model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
             return View("ConfirmVotes", model);
         }
