@@ -139,9 +139,14 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewVotingPeriod(int groupId)
         {
             Group group = GetRepository<Group>().Get(groupId);
-            List<MeetingViewModel> meetings = GetRepository<Meeting>().Get(group).Where(m => m.End > DateTime.UtcNow).Select(ConvertToMeetingViewModel).ToList();
+            var meetings = new SelectList(GetRepository<Meeting>().Get(group).Where(m => m.End > DateTime.UtcNow).OrderByDescending(m=>m.End),"Id","Number");
 
-            VotingPeriodViewModel model = new VotingPeriodViewModel { Meetings = meetings, StartDate = DateTime.UtcNow, EndDate = DateTime.UtcNow.AddDays(1) };
+
+            if(!meetings.Any())
+                ModelState.AddModelError("","No current or planned meetings to create voting period for");
+
+
+            VotingPeriodViewModel model = new VotingPeriodViewModel { Meetings = meetings, StartDate = DateTime.UtcNow, EndDate = DateTime.UtcNow.AddDays(1), GroupName = group.Name};
 
             return View("NewVotingPeriod", model);
         }
@@ -217,7 +222,9 @@ namespace Nato.Cms.App.Web.Controllers
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
 
             model.NationName = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality.Name;
-            model.GroupId = GetRepository<Revision>().Get(model.Documents.First().Value.DocId).Meeting.GroupId;
+            var group = GetRepository<Group>().Get(groupId);
+            model.GroupId = group.Id;
+            model.GroupName = group.Name;
             model.ConfirmedVotes = model.Documents.Keys.ToDictionary(k => k, v => false);
             return View("ConfirmVotes", model);
         }
@@ -232,40 +239,38 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(int groupId)
         {
-            //List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get().Where(v => v.Meeting.GroupId.Equals(groupId) && v.Active).ToList();
-            //List<SuggestedVotingItemsViewModel> model = new List<SuggestedVotingItemsViewModel>();
+            List<VotingPeriod> activeVotes = GetRepository<VotingPeriod>().Get().Where(v => v.Meeting.GroupId.Equals(groupId) && v.Active).ToList();
+            List<SuggestedVotingItemsViewModel> model = new List<SuggestedVotingItemsViewModel>();
 
-            //if (activeVotes.Any())
-            //{
-            //    VotingPeriod vote = activeVotes.First();
-            //    List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv => dv.RevisionId).ToList();
+            if (activeVotes.Any())
+            {
+                VotingPeriod vote = activeVotes.First();
+                List<int> docList =   GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv => dv.RevisionId).ToList();
 
-                //int changePropDocTypeId = _repositoryFacade.DocumentTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id;
+                int changePropDocTypeId = GetRepository<DocumentType>().Get().First(dt => dt.Name.Equals("Change Proposal")).Id;
 
-            //    List<int> latestRevisions = _repositoryFacade.RevisionRepository.Get().OrderByDescending(fr => fr.RevisionNumber)
-            //            .DistinctBy(fr => fr.DocumentId).Select(fr => fr.Id).ToList();
+                List<int> latestRevisions = GetRepository<Revision>().Get().OrderByDescending(fr => fr.RevisionNumber)
+                        .DistinctBy(fr => fr.Document.Id).Select(fr => fr.Id).ToList();
 
 
-            //    //List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get(mh => latestRevisions.Contains(mh.ChangeProp.Id) && !mh.Movemnt.VoteFrom)
-            //    //        .DistinctBy(mh => mh.ChangeProp.Id).Select(mh => mh.ChangeProp.Id).ToList();
-            //    List<int> nonVotableDocs = (from mh in _repositoryFacade.MovementHistoryRepository.Get()
-            //                                join fr in _repositoryFacade.RevisionRepository.Get() on mh.ChangePropId equals fr.DocumentId
-            //                                where latestRevisions.Contains(fr.Id)
-            //                                where !mh.Movemnt.VoteFrom
-            //                                select mh.ChangePropId).Distinct().ToList();
+                List<int> nonVotableDocs = (from mh in GetRepository<Movement>().Get()
+                                            join fr in GetRepository<Revision>().Get() on mh.ChangeProposalId equals fr.Document.Id
+                                            where latestRevisions.Contains(fr.Id)
+                                            where !mh.Section.VoteFrom
+                                            select mh.ChangeProposalId).Distinct().ToList();
 
-            //    var votableDocs = _repositoryFacade.RevisionRepository.Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
-            //            .Where(fr => !nonVotableDocs.Contains(fr.DocumentId) && fr.Status.Equals(RevisionStatus.Accepted) && fr.Document.DocumentTypeId.Equals(changePropDocTypeId)).ToList();
+                var votableDocs =  GetRepository<Revision>().Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
+                        .Where(fr => !nonVotableDocs.Contains(fr.Document.Id) && fr.Status.Equals(RevisionStatus.Approved) && fr.Document.Type.Id.Equals(changePropDocTypeId)).ToList();
 
-            //    model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
-            //}
-            //else
-            //{
-            //    model.Add(new SuggestedVotingItemsViewModel { Name = "No Suggestions Available" });
-            //}
+                model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
+            }
+            else
+            {
+                model.Add(new SuggestedVotingItemsViewModel { Name = "No Suggestions Available" });
+            }
 
-            //return View("SuggestedVotingItems", model);
-            throw new NotImplementedException();
+            return View("SuggestedVotingItems", model);
+  
         }
 
         #endregion
@@ -288,10 +293,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                VotingPeriod period = ConvertToVotingPeriodDomainModel(model);
+               VotingPeriod period = ConvertToVotingPeriodDomainModel(model);
+                var meeting = GetRepository<Meeting>().Get(model.MeetingId);
                GetRepository<VotingPeriod>().Save(period);
 
-                result = RedirectToAction("Index", new { groupId = model.Meetings.First().GroupId });
+                result = RedirectToAction("Index", new { groupId = meeting.GroupId });
             }
 
             return result;
@@ -415,11 +421,35 @@ namespace Nato.Cms.App.Web.Controllers
             List<VotingPeriodDocumentsViewModel> periodDocuments = new List<VotingPeriodDocumentsViewModel>();
             foreach (VotingPeriod period in votingPeriods)
             {
-                List<DocumentVotingLink> documents = GetRepository<DocumentVotingLink>().Get().Where(d => d.VotingPeriodId.Equals(period.Id)).ToList();
-                periodDocuments.Add(new VotingPeriodDocumentsViewModel { documents = documents, VotingPeriod = ConvertToVotingPeriodViewModel(period) });
+                List<DocumentVotingLink> documentVotingLinks = GetRepository<DocumentVotingLink>().Get().Where(d => d.VotingPeriodId.Equals(period.Id)).ToList();
+
+
+                var documents = documentVotingLinks.Select(ConvertToRevisionVotingPeriodViewModel).ToList();
+
+
+                periodDocuments.Add(new VotingPeriodDocumentsViewModel { Documents = documents, VotingPeriod = ConvertToVotingPeriodViewModel(period) });
             }
 
             return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
+        }
+
+        private static RevisionVotingPeriodViewModel ConvertToRevisionVotingPeriodViewModel(DocumentVotingLink dvl)
+        {
+            var document = dvl.Revision.Document as ChangeProposal;
+                       
+            var proposalNumber = string.Format("{0}-R{1}",document.LongNumber,dvl.Revision.RevisionNumber);
+
+
+
+            return new RevisionVotingPeriodViewModel()
+            {
+                Id = dvl.Revision.Id,
+                ChangeProposalNumber = proposalNumber,
+                RevisionNumber = dvl.Revision.RevisionNumber,
+                VotingStarted = dvl.VotingStarted,
+                VotingEnded = dvl.VotingEnded,
+                           
+            };
         }
 
         /// <summary>
@@ -478,8 +508,7 @@ namespace Nato.Cms.App.Web.Controllers
                 EndDate = votePeriod.PeriodEnd,
                 Status = votePeriod.Active ? "Active" : "Closed",
                 Id = votePeriod.Id,
-                MeetingId = votePeriod.MeetingId,
-                Meetings = new List<MeetingViewModel> { new MeetingViewModel { GroupId = votePeriod.Meeting.GroupId } },
+                MeetingId = votePeriod.MeetingId,                
                 MeetingNumber = votePeriod.Meeting.Number
             };
             return model;
@@ -498,28 +527,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
-        /// <summary>
-        /// Convert  Meeting Entity to its ViewModel
-        /// </summary>
-        /// <param name="meeting"></param>
-        /// <returns></returns>
-        private MeetingViewModel ConvertToMeetingViewModel(Meeting meeting)
-        {
-            MeetingViewModel viewModel = new MeetingViewModel
-            {
-                Id = meeting.Id,
-                Number = meeting.Number,
-                HostId = meeting.HostId,
-                HostName = meeting.Host.Name,
-                Start = meeting.Start,
-                End = meeting.End,
-                GroupId = meeting.Group.Id,
-                Location = meeting.Location,
-                GroupName = meeting.Group.Name
-            };
-
-            return viewModel;
-        }
 
         /// <summary>
         /// Convert to the data model required for voting against a document
@@ -528,22 +535,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private VotingDocumentData ConvertToDocumentData(Revision doc)
         {
-            //MovementHistory movement = _repositoryFacade.MovementHistoryRepository.Get(history => history.ChangeProp.Id == doc.DocumentId)
-            //        .Last();
+            Movement movement =  GetRepository<Movement>().Get(history => history.ChangeProposal.Id == doc.Document.Id)
+                    .Last();
 
-            //string extension = !doc.File.TypeId.Equals(0) ? _repositoryFacade.FileTypeRepository.Get(fileType => fileType.Id == doc.File.TypeId).First().FileExtension : string.Empty;
+            string extension = !doc.File.Type.Id.Equals(0) ?  GetRepository<FileType>().Get(fileType => fileType.Id == doc.File.Type.Id).First().Extension : string.Empty;
 
-            //VotingDocumentData data = new VotingDocumentData
-            //{
-            //    DocId = doc.Id,
-            //    MovementId = movement.MovementId,
-            //    Section = movement.Movemnt.Name,            
-            //    Name = doc.File.Name.Replace(extension, string.Empty),
-            //    MoveOrder = movement.Movemnt.MovementOrder
-            //};
+            VotingDocumentData data = new VotingDocumentData
+            {
+                DocId = doc.Id,
+                SectionId = movement.Section.Id,
+                Section = movement.Section.Name,
+                Name = doc.File.Name.Replace(extension, string.Empty),
+                MoveOrder = movement.Section.MovementOrder
+            };
 
-            //return data;
-            throw new NotImplementedException();
+            return data;
+           
         }
 
         /// <summary>
@@ -569,18 +576,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(Revision doc)
         {
-            
-            //string fileType = "";
-            //if (doc.File.TypeId > 0)
-            //    fileType = _repositoryFacade.FileTypeRepository.Get(type => type.Id == doc.File.TypeId).Last().FileExtension;
 
-            //return new SuggestedVotingItemsViewModel
-            //{
-            //    Name = string.IsNullOrEmpty(fileType) ? doc.File.Name : doc.File.Name.Replace(fileType, ""),
-            //    DocId = doc.Id,
-            //    AddToVotes = false
-            //};
-            throw new NotImplementedException();
+            string fileType = "";
+            if (doc.File.Type.Id > 0)
+                fileType =   GetRepository<FileType>().Get(type => type.Id == doc.File.Type.Id).Last().Extension;
+
+            return new SuggestedVotingItemsViewModel
+            {
+                Name = string.IsNullOrEmpty(fileType) ? doc.File.Name : doc.File.Name.Replace(fileType, ""),
+                DocId = doc.Id,
+                AddToVotes = false
+            };
+          
         }
 
         /// <summary>
@@ -593,22 +600,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private VoteResultsViewModel ConvertToVoteResultsViewModel(int documentVotingLinkId, int period, Dictionary<int, string> nations, IReadOnlyDictionary<int, string> fileTypes)
         {
-            //VoteResultsViewModel result = new VoteResultsViewModel();
+            VoteResultsViewModel result = new VoteResultsViewModel();
 
-            //var docDetails = _repositoryFacade.DocumentVotingLinkRepository.Get(dv => dv.Id.Equals(documentVotingLinkId)).
-            //    Select(dv => new { dv.RevisionId, dv.Revision.File.Name, CurrentFileTypeId = dv.Revision.File.TypeId, dv.Id, dv.Revision.DocumentId }).First();
+            var docDetails =  GetRepository<DocumentVotingLink>().Get(dv => dv.Id.Equals(documentVotingLinkId)).
+                Select(dv => new { dv.RevisionId, dv.Revision.File.Name, CurrentFileTypeId = dv.Revision.File.Type.Id, dv.Id, DocumentId =dv.Revision.Document.Id }).First();
 
-            //int meetingId = _repositoryFacade.VotingRepository.Get(vp => vp.Id == period).First().MeetingId;
-            //string extension = !docDetails.CurrentFileTypeId.Equals(0) ? fileTypes[docDetails.CurrentFileTypeId] : string.Empty;
+            int meetingId = GetRepository<VotingPeriod>().Get(vp => vp.Id == period).First().MeetingId;
+            string extension = !docDetails.CurrentFileTypeId.Equals(0) ? fileTypes[docDetails.CurrentFileTypeId] : string.Empty;
 
-            //result.DlcpNumber = docDetails.Name.Replace(extension, string.Empty);
-            //result.DocId = docDetails.RevisionId;
-            //result.Nations = nations;
-            //result.Votes = _repositoryFacade.VotingHistoryRepository.Get().Where(vh => vh.DocumentVotingId.Equals(documentVotingLinkId)).ToDictionary(k => k.NationId, v => v.Movement);
-            //result.SectionName = _repositoryFacade.MovementHistoryRepository.Get(m => m.ChangeProp.Id.Equals(docDetails.DocumentId) && m.MeetingId <= meetingId).Last().Movemnt.Name;
+            result.DlcpNumber = docDetails.Name.Replace(extension, string.Empty);
+            result.DocId = docDetails.RevisionId;
+            result.Nations = nations;
+            result.Votes =  GetRepository<VotingHistory>().Get().Where(vh => vh.DocumentVotingId.Equals(documentVotingLinkId)).ToDictionary(k => k.NationId, v => v.Section);
+            result.SectionName = GetRepository<Movement>().Get(m => m.ChangeProposal.Id.Equals(docDetails.DocumentId) && m.MeetingId <= meetingId).Last().Section.Name;
 
-            //return result;
-            throw new NotImplementedException();
+            return result;
+           
         }
         #endregion
 

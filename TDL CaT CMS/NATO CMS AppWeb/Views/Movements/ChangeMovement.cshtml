@@ -16,7 +16,7 @@
             @Html.ValidationSummary(true)
             <div class="form-group">
                 @Html.LabelFor(model => model.MovementName)
-                @Html.DropDownListFor(model => model.MovementName, Model.Movements.Select(m => new SelectListItem()
+                @Html.DropDownListFor(model => model.MovementName, Model.Sections.Select(m => new SelectListItem()
                         {
                            Text = m.Name,
                            Value = m.Id.ToString() 

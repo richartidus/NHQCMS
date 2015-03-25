@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models
 
         public List<Meeting> RecentMeetingNumbers { get; set; }
 
-        public List<Section> Movements { get; set; }
+        public List<Section> Sections { get; set; }
 
         public string DocumentName { get; set; }
 
