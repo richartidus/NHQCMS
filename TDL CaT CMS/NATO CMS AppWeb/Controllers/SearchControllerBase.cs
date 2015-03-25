@@ -134,17 +134,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ViewModel = criteria;
             SetGroup(criteria.GroupId);
-
-
-
+            
             var specification = BuildSearchSpecificationFromViewModel();
 
             var groupPapers = GetRepository<TDocument>().GetPublished<TDocument>(Group,specification);
             
             var results = groupPapers.Select(ConvertToSearchHitViewModel);
-
-            //if (results == null)
-            //    results = new List<TSearchHit>();
 
             return PartialView(ResultsParialViewName, results);
         }
