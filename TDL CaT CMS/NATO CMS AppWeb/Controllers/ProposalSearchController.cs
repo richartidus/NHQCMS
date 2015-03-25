@@ -66,6 +66,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = document.Id,
                 ChangeProposalNumber = document.DocumentNumber,
                 Title = document.Title,
+                Section = document.CurrentSection()!=null?document.CurrentSection().Name:"-"
             };
         }
 
@@ -90,7 +91,9 @@ namespace Nato.Cms.App.Web.Controllers
             }
             if (ViewModel.SectionId != null)
             {
-                
+                specificationBuilder.AddAnd(
+                    cp=>cp.Movements.Where(m=>m.Archived==false).OrderByDescending(m=>m.MovedTime).
+                        ThenByDescending(m=>m.Section.MovementOrder).FirstOrDefault().Section.Id == ViewModel.SectionId);
             }
 
         }
