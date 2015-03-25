@@ -8,7 +8,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class HomeGroupModel : DataStoreEntityBase<int>
+    public class HomeGroupModel : DataStoreEntityBase
     {
 
         public int? GroupId { get; private set; }

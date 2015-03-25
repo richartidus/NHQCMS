@@ -541,8 +541,6 @@
     <Compile Include="ModelMapping\DataLinkImplementationPriorityMap.cs" />
     <Compile Include="ModelMapping\ServiceMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Repositories\HomeGroupModelRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IHomeGroupModelRepository.cs" />
     <Compile Include="Extensions\VotingPeriodRepository.cs" />
     <Compile Include="UnitOfWork.cs" />
     <Compile Include="Specification.cs" />
@@ -876,6 +874,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
       <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
     </EmbeddedResource>

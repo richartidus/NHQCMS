@@ -1,23 +1,24 @@
 using CodeKicker.BBCode;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.UI.HtmlControls;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : CmsController
     {
 
-        private IHomeGroupModelRepository m_repo;
+       
         
-        public HomeController(RepositoryFacade m_facade)
+        public HomeController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            m_repo = m_facade.HomeGroupRepository;
+        
         }
         
         [HttpGet]
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
             HomeGroupModel homeModel;
             try
             {
-                homeModel = m_repo.Get(0);
+                homeModel = GetRepository<HomeGroupModel>().Get(0);
                 homeModel.WelcomeMessage = ParseBBCode(homeModel.WelcomeMessage);
             }
             catch (EntityNotFoundException ex)
@@ -61,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Edit()
         {
-            HomeGroupModel homeModel = m_repo.Get(0);
+            HomeGroupModel homeModel = GetRepository<HomeGroupModel>().Get(0);
             return View(homeModel);
         }
 
@@ -70,14 +71,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                m_repo.Save(model);
+                GetRepository<HomeGroupModel>().Save(model);
             }
             return View("Edit", model);
         }
 
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
-            var model = m_repo.Get(0);
+            var model = GetRepository<HomeGroupModel>().Get(0);
             if(!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
             {
                 var newLink = new HomeGroupLinkModel()
@@ -93,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         public PartialViewResult RemoveLink(int linkID)
         {
-            var model = m_repo.Get(0);
+            var model = GetRepository<HomeGroupModel>().Get(0);
             var link = model.QuickLinks.Find(m => m.Id == linkID);
             if(link != null)
             {
