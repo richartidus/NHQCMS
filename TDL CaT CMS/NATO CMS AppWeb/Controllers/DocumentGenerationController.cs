@@ -357,7 +357,102 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populates the NewWorkingPaperViewModel with data needed by the view.
+        /// Gets a view to create a new change proposal document.
+        /// </summary>
+        /// <param name="id">The database ID of the group the change proposal is for.</param>
+        /// <returns>View containing a form to generate a new change proposal.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult NewChangeProposal(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var model = PopulateNewChangeProposalViewModel(id);
+                result = View("_NewChangeProposalPartial", model);
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "There is no active meeting for the current group."
+                };
+                result = error.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Populates the NewChangeProposalViewModel with data needed by the view.
+        /// </summary>
+        /// <param name="groupId">The ID of the group the view is for.</param>
+        /// <returns>View model with data populated.</returns>
+        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(int groupId)
+        {
+            var model = new NewChangeProposalViewModel
+            {
+                GroupId = groupId
+            };
+
+            return PopulateNewChangeProposalViewModel(model);
+        }
+
+        private NewChangeProposalViewModel PopulateNewChangeProposalViewModel(NewChangeProposalViewModel model)
+        {
+            var group = GetRepository<Group>().Get(model.GroupId);
+
+            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                GetRepository<User>(), GetRepository<Account>()).CmsUser;
+
+            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+
+            if (currentMeeting == null)
+            {
+                throw new NoCurrentMeetingException("There is no current meeting for the group.");
+            }
+
+            var populatedModel = new NewChangeProposalViewModel
+            {
+                Classifications = GetClassificationsSelectList(),
+                Releasabilities = GetReleasabilitiesSelectList(),
+                GroupId = group.Id,
+                GroupName = group.Name,
+                ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
+                ConfigurationItems = GetConfigurationItemsSelectList()
+                //DocumentNumberPrefix = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, documentType, currentUser.GetParticipatingEntity())
+            };
+
+            return populatedModel;
+        }
+
+        /// <summary>
+        /// Gets a SelectList of configuration items ordered by name.
+        /// </summary>
+        /// <returns>SelectList of configuration items ordered by name.</returns>
+        private SelectList GetConfigurationItemsSelectList()
+        {
+            var configurationItemsList = new SelectList(GetRepository<ConfigurationItem>().Get()
+                .OrderBy(configurationItem => configurationItem.Name), "Id", "Name");
+            return configurationItemsList;
+        }
+
+        /// <summary>
+        /// Gets a SelectList of existing multi link numbers ordered by number.
+        /// </summary>
+        /// <returns>SelectList of existing ML numbers ordered by number.</returns>
+        private SelectList GetExistingMultiLinkNumbersSelectList()
+        {
+            var existingMlList = new SelectList(GetRepository<MultiDocumentGroup>().Get()
+                .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number), "Id", "Number");
+            return existingMlList;
+        }
+
+        /// <summary>
+        /// Populates the NewWorkingInformationPaperViewModel with data needed by the view.
         /// </summary>
         /// <param name="groupId">The ID of the group the view is for.</param>
         /// <param name="documentType">The type of document the model is for.</param>
@@ -494,6 +589,32 @@ namespace Nato.Cms.App.Web.Controllers
                 .Count();
 
             return currentIpCount + 1;
+        }
+
+        /// <summary>
+        /// Gets a JSON object of configuration item editions for the passed configuration item.
+        /// </summary>
+        /// <param name="configurationItemId">The database ID of the configuration item the editions belong to.</param>
+        /// <returns>JSON object with results stored in the Values parameter.</returns>
+        public JsonResult GetConfigurationItemEditions(int configurationItemId)
+        {
+            var jsonContainer = new JsonContainer();
+
+            try
+            {
+                jsonContainer.Values = GetRepository<ConfigurationItemEdition>()
+                    .Get(edition => edition.ConfigurationItem.Id == configurationItemId)
+                    .Select(edition => new { edition.Id, edition.Name });
+                jsonContainer.Success = true;
+            }
+            catch(Exception ex)
+            {
+                m_logger.Fatal(ex.Message + Environment.NewLine + ex.StackTrace);
+                jsonContainer.Success = false;
+                jsonContainer.ErrorMessage = "An unknown error has occurred.";
+            }
+
+            return Json(jsonContainer);
         }
 
         /// <summary>

@@ -1,0 +1,273 @@
+@model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
+
+<h2>New Change Proposal for @Model.GroupName</h2>
+
+@using (Html.BeginForm("NewChangeProposal", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
+
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.GroupId)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Type, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            <div class="btn-group" data-toggle="buttons">
+                <label class="btn btn-default">
+                    @Html.RadioButtonFor(model => model.Type, "SINGLE_LINK") Single Link
+                </label>
+                <label class="btn btn-default">
+                    @Html.RadioButtonFor(model => model.Type, "MULTI_LINK") Multi Link
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            <div class="btn-group" data-toggle="buttons">
+                <label class="btn btn-default">
+                    @Html.RadioButtonFor(model => model.ExistingMultilinkId, "SINGLE_LINK") New Multi Link
+                </label>
+                <label class="btn btn-default">
+                    @Html.RadioButtonFor(model => model.ExistingMultilinkId, "MULTI_LINK") Existing Multi Link
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ExistingMultilinkId, Model.ExistingMultiLinkNumbers, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ExistingMultilinkId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Title, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Title)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ConfigurationItemId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ConfigurationItemId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ConfigurationItemEditionId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Enumerable.Empty<SelectListItem>(), string.Empty, new { @class = "form-control", @disabled = "disabled" })
+            @Html.ValidationMessageFor(model => model.ConfigurationItemEditionId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ClassificationId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ReleasabilityId)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Ned, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.TextBoxFor(model => model.Ned, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Ned)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Cir, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            @Html.CheckBoxFor(model => model.Cir)
+            @Html.ValidationMessageFor(model => model.Cir)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-2 control-label" })
+        <div class="col-sm-10">
+            <p class="form-control-static">
+                @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-sm-offset-2 col-sm-10">
+            <button type="submit" class="btn btn-primary"> Create Change Proposal</button>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
+        var titleInput;
+
+        /// <field name="configurationItemInput" type="Object">jQuery object of the Configuration Item input element.</field>
+        var configurationItemInput;
+
+        /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Configuration Item Edition input element.</field>
+        var configurationItemEditionInput;
+
+        /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the Document Number span element.</field>
+        var documentNumberTitleSpan;
+
+        function assignInputsToGlobals() {
+            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+            titleInput = $("#@Html.IdFor(model => model.Title)");
+            configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
+            configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
+            documentNumberTitleSpan = $("#DocumentNumberTitle");
+        }
+
+        function assignEventHandlers() {
+            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+
+            $(titleInput).bind("propertychange change click keyup input paste", function () {
+                updateDocumentNumber();
+            });
+
+            $(configurationItemInput).change(function () {
+                onConfigurationItemChange();
+            });
+        }
+
+        function updateDocumentNumber() {
+            /// <summary>Updates the document number that is displayed on the page.</summary>
+
+            var newDocumentNumber = $(titleInput).val();
+            $(documentNumberTitleSpan).text(newDocumentNumber);
+        }
+
+        function onConfigurationItemChange() {
+            /// <summary>Event handler for when the Configuration Item value is changed.</summary>
+
+            if (configurationItemInput.val() === "") {
+                clearDropdown(configurationItemEditionInput);
+                setDisabledAttribute(configurationItemInput, true);
+            } else {
+                loadConfigurationItemEditions();
+            }
+        }
+
+        function loadConfigurationItemEditions() {
+            /// <summary>Runs an AJAX request to get configuration item editions for the selected configuration item.</summary>
+
+            setDropdownLoading(configurationItemEditionInput);
+
+            $.post("@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")",
+                { configurationItemId: $(configurationItemInput).val() })
+                .done(function (response) {
+                    if (response.Success === true) {
+                        updateConfigurationItemEditions(response.Values);
+                    } else {
+                        alert(response.ErrorMessage);
+                    }
+                });
+        }
+
+        function updateConfigurationItemEditions(values) {
+            /// <summary>Iterates the passed values and adds them to the Configuration Item Editions drop-down.</summary>
+            /// <param name="values" type="object">The values to add to the drop-down.</param>
+
+            clearDropdown(configurationItemEditionInput);
+
+            if (values.length !== 0) {
+                setDisabledAttribute(configurationItemEditionInput, false);
+
+                $.each(values, function (index, value) {
+                    $(configurationItemEditionInput).append(createOption(value.Id, value.Name));
+                });
+            }
+        }
+
+        function createOption(value, text) {
+            /// <summary>Creates a option element for use in select elements.</summary>
+            /// <param name="value" type="string">The form value to give the option.</param>
+            /// <param name="text" type="string">The displayed text for the option.</param>
+            /// <returns type="Object">jQuery object containing the new option element.</returns>
+
+            var newOption = $("<option/>");
+            newOption.val(value);
+            newOption.text(text);
+
+            return newOption;
+        }
+
+        function setDisabledAttribute(input, disable) {
+            /// <summary>Sets the disabled attribute on the passed input.</summary>
+            /// <param name="input" type="Object">jQuery object of the input field to change the disabled status of.</param>
+            /// <param name="disable" type="Boolean">True to disable the input, false to enable.</param>
+
+            if (disable) {
+                $(input).attr("disabled", "disabled");
+            } else {
+                $(input).removeAttr("disabled", "disabled");
+            }
+        }
+
+        function setDropdownLoading(selectInput) {
+            /// <summary>Clears the passed drop-down input, adds a loading message and disables it.</summary>
+            /// <param name="selectInput" type="Object">The select element to change.</param>
+
+            $(selectInput)
+                .empty()
+                .append(getLoadingOption)
+                .attr("disabled", "disabled");
+        }
+
+        function clearDropdown(selectInput) {
+            /// <summary>Clears the passed drop-down input and adds a blank option to it.</summary>
+            /// <param name="selectInput" type="Object">The select element to change.</param>
+
+            $(selectInput)
+                .empty()
+                .append(getEmptyOption);
+        }
+
+        function getEmptyOption() {
+            /// <summary>Creates an empty option element.</summary>
+            /// <returns type="Object">jQuery object containing the new empty option element.</returns>
+
+            return $("<option/>");
+        }
+
+        function getLoadingOption() {
+            /// <summary>Creates an option element which displays 'Loading...'.</summary>
+            /// <returns type="Object">jQuery object containing the option element.</returns>
+
+            return getEmptyOption().text("Loading...");
+        }
+
+        $(document).ready(function () {
+            /// <summary>Initialise the page once the DOM is ready.</summary>
+
+            assignInputsToGlobals();
+            assignEventHandlers();
+
+            updateDocumentNumber();
+        });
+    </script>
+}

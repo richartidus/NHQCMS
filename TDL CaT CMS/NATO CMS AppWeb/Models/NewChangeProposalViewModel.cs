@@ -1,0 +1,43 @@
+using System;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
+
+namespace Nato.Cms.App.Web.Models
+{
+    /// <summary>
+    /// View model used on the NewWorkingPaper view.
+    /// </summary>
+    public class NewChangeProposalViewModel : NewWorkingInformationPaperViewModel
+    {
+        /// <summary>
+        /// Whether the proposal is a single or multi-link.
+        /// </summary>
+        [Required]
+        public string Type { get; set; }
+
+        /// <summary>
+        /// The database ID of the existing multi link (not the ML number).
+        /// </summary>
+        [DisplayName("Multi Link Number")]
+        public int ExistingMultilinkId { get; set; }
+
+        /// <summary>
+        /// Database ID of the configuration item the document is for.
+        /// </summary>
+        [DisplayName("Configuration Item")]
+        public int ConfigurationItemId { get; set; }
+
+        [DisplayName("Target Configuration Item Edition")]
+        public int ConfigurationItemEditionId { get; set; }
+
+        [DisplayName("NED")]
+        public DateTime Ned { get; set; }
+
+        [DisplayName("CIR")]
+        public bool Cir { get; set; }
+
+        public SelectList ConfigurationItems { get; set; }
+        public SelectList ExistingMultiLinkNumbers { get; set; }
+    }
+}

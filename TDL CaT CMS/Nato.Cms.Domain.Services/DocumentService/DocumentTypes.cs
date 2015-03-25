@@ -6,6 +6,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     public enum DocumentTypes
     {
         WorkingPaper,
-        InformationPaper
+        InformationPaper,
+        ChangeProposal
     }
 }

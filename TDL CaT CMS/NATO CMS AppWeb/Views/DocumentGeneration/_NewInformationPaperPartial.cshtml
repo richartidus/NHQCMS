@@ -63,11 +63,11 @@
 
         function assignEventHandlers() {
             $(titleInput).bind("propertychange change click keyup input paste", function () {
-                UpdateDocumentNumber();
+                updateDocumentNumber();
             });
         }
 
-        function UpdateDocumentNumber() {
+        function updateDocumentNumber() {
             var newDocumentNumber = $(titleInput).val();
             $(documentNumberTitleSpan).text(newDocumentNumber);
         }
@@ -76,7 +76,7 @@
             assignInputsToGlobals();
             assignEventHandlers();
 
-            UpdateDocumentNumber();
+            updateDocumentNumber();
             $(titleInput).focus();
         });
     </script>
