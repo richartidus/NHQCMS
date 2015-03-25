@@ -488,6 +488,10 @@
     <Compile Include="Migrations\201503250851451_CorrectPropertyNames.Designer.cs">
       <DependentUpon>201503250851451_CorrectPropertyNames.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503250856594_RenameChangeProposalPropertyName.cs" />
+    <Compile Include="Migrations\201503250856594_RenameChangeProposalPropertyName.Designer.cs">
+      <DependentUpon>201503250856594_RenameChangeProposalPropertyName.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1009,6 +1013,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503250851451_CorrectPropertyNames.resx">
       <DependentUpon>201503250851451_CorrectPropertyNames.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503250856594_RenameChangeProposalPropertyName.resx">
+      <DependentUpon>201503250856594_RenameChangeProposalPropertyName.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

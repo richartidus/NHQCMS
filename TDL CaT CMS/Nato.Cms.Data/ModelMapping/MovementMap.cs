@@ -10,7 +10,7 @@ namespace Nato.Cms.Data.ModelMapping
             ToTable("Movement");
             HasKey(mh => mh.Id);
             Property(mh => mh.SectionId).IsRequired();
-            Property(mh => mh.ChangePropId).IsRequired();
+            Property(mh => mh.ChangeProposalId).IsRequired();
             Property(mh => mh.MovedTime).IsRequired();
             Property(mh => mh.MeetingId).IsRequired();
         }

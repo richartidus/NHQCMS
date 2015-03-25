@@ -5,8 +5,8 @@ namespace Nato.Cms.Models.Domain
 {
     public class MovementHistory : DataStoreEntityBase
     {
-        [ForeignKey("ChangeProp")]
-        public int ChangePropId { get; private set; }
+        [ForeignKey("ChangeProposal")]
+        public int ChangeProposalId { get; private set; }
 
         [ForeignKey("Section")]
         public int SectionId { get; private set; }
@@ -24,7 +24,7 @@ namespace Nato.Cms.Models.Domain
 
         public MovementHistory(int cpId, int mId,int meetId, int id = default(int)) : base(id)
         {
-            ChangePropId = cpId;
+            ChangeProposalId = cpId;
             SectionId = mId;
             MovedTime = DateTime.UtcNow;
             MeetingId = meetId;
@@ -32,6 +32,6 @@ namespace Nato.Cms.Models.Domain
 
         public virtual Section Section { get; set; }
 
-        public virtual ChangeProposal ChangeProp { get; set; }
+        public virtual ChangeProposal ChangeProposal { get; set; }
     }
 }
