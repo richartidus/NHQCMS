@@ -79,5 +79,10 @@ namespace Nato.Cms.App.Web.Controllers
                 specificationBuilder.AddAnd(p => p.Type.Id == ViewModel.TypeId);
             }
         }
+
+        protected override IEnumerable<Paper> SortResults(IEnumerable<Paper> results)
+        {
+           return results;
+        }
     }
 }

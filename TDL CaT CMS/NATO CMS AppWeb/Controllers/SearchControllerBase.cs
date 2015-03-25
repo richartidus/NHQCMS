@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using DocumentFormat.OpenXml.Office.Excel;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
@@ -85,8 +86,12 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateResultsWithAllDocuments()
         {
-            var results = GetRepository<TDocument>().GetPublished<TDocument>(Group).Select(ConvertToSearchHitViewModel);     
-            ViewModel.Results = results;
+            var papers = GetRepository<TDocument>().GetPublished<TDocument>(Group);
+
+            papers = SortResults(papers);
+            
+            var result = papers.Select(ConvertToSearchHitViewModel);     
+            ViewModel.Results = result;
         }
 
         /// <summary>
@@ -137,12 +142,21 @@ namespace Nato.Cms.App.Web.Controllers
             
             var specification = BuildSearchSpecificationFromViewModel();
 
-            var groupPapers = GetRepository<TDocument>().GetPublished<TDocument>(Group,specification);
+            var documents = GetRepository<TDocument>().GetPublished<TDocument>(Group,specification);
             
-            var results = groupPapers.Select(ConvertToSearchHitViewModel);
+            documents = SortResults(documents);
+
+            var results = documents.Select(ConvertToSearchHitViewModel);
 
             return PartialView(ResultsParialViewName, results);
         }
+
+        /// <summary>
+        /// Opportunity for the base class to sort the results retrieved before sending 
+        /// </summary>
+        /// <param name="results"></param>
+        protected abstract IEnumerable<TDocument> SortResults(IEnumerable<TDocument> results);
+
 
         /// <summary>
         /// Builds the specification from the view model 

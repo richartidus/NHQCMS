@@ -123,9 +123,6 @@
 
         function ApplyDataTablesToResults() {
             ApplyDatatableStyling();
-            //Default sort table by the 1st column.
-            SortTable();
-
         }
 
         function ApplyDatatableStyling() {
@@ -133,17 +130,14 @@
             $(".sortable-table").dataTable({
                 paging: false,
                 searching: false,
+                 order:[],
                 columnDefs: [
                     { targets: "dt-no-sort", orderable: false },
                     { targets: "title", width: "75%" }
                 ]
             });
         }
-
-
-        function SortTable() {
-            $(".sortable-table").DataTable().order([0, "asc"]).draw();
-        }
+      
     </script>
 }
 

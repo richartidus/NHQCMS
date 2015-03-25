@@ -1,6 +1,8 @@
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
@@ -70,16 +72,32 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
-
-
+        /// <summary>
+        /// Adds additional filter parameters to the specification builder specific to change proposals
+        /// </summary>
+        /// <param name="specificationBuilder"></param>
         protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<ChangeProposal> specificationBuilder)
         {
             //TODO Determine which are SL, ML or CO proposals
-
+            if (ViewModel.IncludeSingleDocuments == false)
+            {
+                specificationBuilder.AddAnd(cp=>cp.ChangeProposalGroup != null);
+            }
+            if (ViewModel.IncludeMultiDocuments == false)
+            {
+                var mlGroupIds = GetRepository<MultiDocumentGroup>().Get().Select(mg => mg.Id);
+                specificationBuilder.AddAnd(cp=> !mlGroupIds.Contains(cp.ChangeProposalGroup.Id));
+            }
+            if (ViewModel.IncludeCompanionSetDocuments == false)
+            {
+                var coGroupIds = GetRepository<CompanionSetChangeProposalGroup>().Get().Select(cg => cg.Id);
+                specificationBuilder.AddAnd(cp => !coGroupIds.Contains(cp.ChangeProposalGroup.Id));
+            }
             if (ViewModel.ChangeProposalNumber != null)
             {
-                specificationBuilder.AddAnd(cp=>cp.Number == ViewModel.ChangeProposalNumber);
-                //TODO Determine group number.
+                specificationBuilder.AddAnd(cp=>
+                    cp.Number == ViewModel.ChangeProposalNumber || cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber
+                    );                
             }
             if (ViewModel.ConfigurationItemId != null)
             {
@@ -96,6 +114,14 @@ namespace Nato.Cms.App.Web.Controllers
                         ThenByDescending(m=>m.Section.MovementOrder).FirstOrDefault().Section.Id == ViewModel.SectionId);
             }
 
+        }
+
+        protected override IEnumerable<ChangeProposal> SortResults(IEnumerable<ChangeProposal> results)
+        {
+            return results.OrderBy(cp =>  cp.ChangeProposalGroup!=null?cp.ChangeProposalGroup.GetType().ToString():"")
+                .ThenByDescending(cp=> cp.ChangeProposalGroup!=null?cp.ChangeProposalGroup.Number:0)
+                .ThenBy(cp => cp.ConfigurationItem.CiOrder)
+                .ThenByDescending(cp => cp.Number);
         }
     }
 }
