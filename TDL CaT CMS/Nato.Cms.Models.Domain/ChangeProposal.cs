@@ -66,6 +66,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Group this change proposal is in
+        /// </summary>
+        public virtual ChangeProposalGroupBase ChangeProposalGroup { get; set; }
+
+        /// <summary>
         /// The movements of this change proposal
         /// </summary>
         public virtual ICollection<Movement> Movements

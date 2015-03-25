@@ -737,7 +737,7 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 
 --Add to Change Proposal
 
-		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroupBase_Id)
+		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroup_Id)
 		SELECT db.Id,d.longNumber, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,db.cmdbid,
 			CASE WHEN ml.Id IS NOT NULL THEN ml.Id ELSE
 			CASE WHEN co.id	IS NOT NULL THEN co.Id ELSE NULL END END
