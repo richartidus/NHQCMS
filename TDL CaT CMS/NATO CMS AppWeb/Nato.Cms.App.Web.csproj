@@ -197,6 +197,7 @@
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\JsonContainer.cs" />
     <Compile Include="Models\NewChangeProposalViewModel.cs" />
     <Compile Include="Models\PaperSearchHitViewModel.cs" />
     <Compile Include="Models\PaperSearchViewModel.cs" />

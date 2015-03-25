@@ -591,13 +591,30 @@ namespace Nato.Cms.App.Web.Controllers
             return currentIpCount + 1;
         }
 
+        /// <summary>
+        /// Gets a JSON object of configuration item editions for the passed configuration item.
+        /// </summary>
+        /// <param name="configurationItemId">The database ID of the configuration item the editions belong to.</param>
+        /// <returns>JSON object with results stored in the Values parameter.</returns>
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {
-            var configurationItemEditions = GetRepository<ConfigurationItemEdition>().Get(edition =>
-                edition.ConfigurationItem.Id == configurationItemId)
-                .Select(edition => new { edition.Id, edition.Name });
+            var jsonContainer = new JsonContainer();
 
-            return Json(configurationItemEditions);
+            try
+            {
+                jsonContainer.Values = GetRepository<ConfigurationItemEdition>()
+                    .Get(edition => edition.ConfigurationItem.Id == configurationItemId)
+                    .Select(edition => new { edition.Id, edition.Name });
+                jsonContainer.Success = true;
+            }
+            catch(Exception ex)
+            {
+                m_logger.Fatal(ex.Message + Environment.NewLine + ex.StackTrace);
+                jsonContainer.Success = false;
+                jsonContainer.ErrorMessage = "An unknown error has occurred.";
+            }
+
+            return Json(jsonContainer);
         }
 
         /// <summary>

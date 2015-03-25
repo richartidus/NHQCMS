@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
@@ -44,11 +45,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Open(int id)
         {
             ActionResult action;
-            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email == Membership.GetUser().Email);
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => String.Equals(x.Email, Membership.GetUser().Email, StringComparison.CurrentCultureIgnoreCase));
 
             var notification = GetRepository<Notification>().Get(id);
 
-            if (notification == null || notification.User.Email != currentUser.Email)
+            if (notification == null || !String.Equals(notification.User.Email, currentUser.Email, StringComparison.CurrentCultureIgnoreCase))
             {
                 action = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }

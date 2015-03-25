@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Configuration Item")]
         public int ConfigurationItemId { get; set; }
 
-        [DisplayName("Configuration Item Edition")]
+        [DisplayName("Target Configuration Item Edition")]
         public int ConfigurationItemEditionId { get; set; }
 
         [DisplayName("NED")]
