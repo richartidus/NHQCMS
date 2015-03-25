@@ -496,6 +496,10 @@
     <Compile Include="Migrations\201503251121303_ConfigureCPGroupProperty.Designer.cs">
       <DependentUpon>201503251121303_ConfigureCPGroupProperty.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503251345470_CorrectRevisionDocumentRelationship.cs" />
+    <Compile Include="Migrations\201503251345470_CorrectRevisionDocumentRelationship.Designer.cs">
+      <DependentUpon>201503251345470_CorrectRevisionDocumentRelationship.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1023,6 +1027,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503251121303_ConfigureCPGroupProperty.resx">
       <DependentUpon>201503251121303_ConfigureCPGroupProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503251345470_CorrectRevisionDocumentRelationship.resx">
+      <DependentUpon>201503251345470_CorrectRevisionDocumentRelationship.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

@@ -232,40 +232,38 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(int groupId)
         {
-            //List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get().Where(v => v.Meeting.GroupId.Equals(groupId) && v.Active).ToList();
-            //List<SuggestedVotingItemsViewModel> model = new List<SuggestedVotingItemsViewModel>();
+            List<VotingPeriod> activeVotes = GetRepository<VotingPeriod>().Get().Where(v => v.Meeting.GroupId.Equals(groupId) && v.Active).ToList();
+            List<SuggestedVotingItemsViewModel> model = new List<SuggestedVotingItemsViewModel>();
 
-            //if (activeVotes.Any())
-            //{
-            //    VotingPeriod vote = activeVotes.First();
-            //    List<int> docList = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv => dv.RevisionId).ToList();
+            if (activeVotes.Any())
+            {
+                VotingPeriod vote = activeVotes.First();
+                List<int> docList =   GetRepository<DocumentVotingLink>().Get().Where(dv => dv.VotingPeriodId.Equals(vote.Id)).Select(dv => dv.RevisionId).ToList();
 
-                //int changePropDocTypeId = _repositoryFacade.DocumentTypeRepository.Get().First(dt => dt.Abbreviation.Equals("CP")).Id;
+                int changePropDocTypeId = GetRepository<DocumentType>().Get().First(dt => dt.Name.Equals("Change Proposal")).Id;
 
-            //    List<int> latestRevisions = _repositoryFacade.RevisionRepository.Get().OrderByDescending(fr => fr.RevisionNumber)
-            //            .DistinctBy(fr => fr.DocumentId).Select(fr => fr.Id).ToList();
+                //List<int> latestRevisions =  GetRepository<Revision>().Get().OrderByDescending(fr => fr.RevisionNumber)
+                //        .DistinctBy(fr => fr.DocumentId).Select(fr => fr.Id).ToList();
 
+            
+                //List<int> nonVotableDocs = (from mh in  GetRepository<Movement>().Get()
+                //                            join fr in GetRepository<Revision>().Get() on mh.ChangeProposalId equals fr.DocumentId
+                //                            where latestRevisions.Contains(fr.Id)
+                //                            where !mh.Section.VoteFrom
+                //                            select mh.ChangeProposalId).Distinct().ToList();
 
-            //    //List<int> nonVotableDocs = _repositoryFacade.MovementHistoryRepository.Get(mh => latestRevisions.Contains(mh.ChangeProp.Id) && !mh.Movemnt.VoteFrom)
-            //    //        .DistinctBy(mh => mh.ChangeProp.Id).Select(mh => mh.ChangeProp.Id).ToList();
-            //    List<int> nonVotableDocs = (from mh in _repositoryFacade.MovementHistoryRepository.Get()
-            //                                join fr in _repositoryFacade.RevisionRepository.Get() on mh.ChangePropId equals fr.DocumentId
-            //                                where latestRevisions.Contains(fr.Id)
-            //                                where !mh.Movemnt.VoteFrom
-            //                                select mh.ChangePropId).Distinct().ToList();
+                //var votableDocs = _repositoryFacade.RevisionRepository.Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
+                //        .Where(fr => !nonVotableDocs.Contains(fr.DocumentId) && fr.Status.Equals(RevisionStatus.Accepted) && fr.Document.DocumentTypeId.Equals(changePropDocTypeId)).ToList();
 
-            //    var votableDocs = _repositoryFacade.RevisionRepository.Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
-            //            .Where(fr => !nonVotableDocs.Contains(fr.DocumentId) && fr.Status.Equals(RevisionStatus.Accepted) && fr.Document.DocumentTypeId.Equals(changePropDocTypeId)).ToList();
+                //model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
+            }
+            else
+            {
+                model.Add(new SuggestedVotingItemsViewModel { Name = "No Suggestions Available" });
+            }
 
-            //    model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
-            //}
-            //else
-            //{
-            //    model.Add(new SuggestedVotingItemsViewModel { Name = "No Suggestions Available" });
-            //}
-
-            //return View("SuggestedVotingItems", model);
-            throw new NotImplementedException();
+            return View("SuggestedVotingItems", model);
+  
         }
 
         #endregion

@@ -85,6 +85,12 @@ namespace Nato.Cms.Models.Domain
                 m_releasability = value;
             }
         }
+        
+        /// <summary>
+        /// Document this revision belongs to
+        /// </summary>
+        public virtual Document Document { get; private set; }
+
 
         /// <summary>
         /// Constructor for EF
