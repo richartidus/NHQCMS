@@ -205,7 +205,7 @@
         </li>
     </ul>
     <div class="panel-footer" id="sectionHeaderFreeText">
-            <button class="btn btn-sm btn-default " id="updateSectionHeader">Insert meeting comments</button>
+        <button class="btn btn-sm btn-default" id="">Insert meeting comments</button>
     </div>
 </div>
 <!--End Section Header-->
@@ -302,7 +302,7 @@
         </li>
     </ul>
     <div class="panel-footer" id="agendaItemFreeText">
-        <button class="btn btn-sm btn-default " id="updateSectionHeader">Insert meeting comments</button>
+        <button class="btn btn-sm btn-default" id="">Insert meeting comments</button>
     </div>
 </div>
 <!--End Agenda Item-->
@@ -815,6 +815,7 @@
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").hide();
             CheckSectionHeaderForCurrentlySelectedDeleted();
+            $("#sectionHeaderFreeText .btn").attr("id", id);
         });
 
         // [Agenda Item Drop Down Change]
@@ -1664,6 +1665,17 @@
                 Setting: true
             };
             StrikeSectionHeader(data);
+        });
+
+
+        $("#sectionHeaderFreeText .btn").on("click", function () {
+            console.log("dfjhsdfhskdjfhksd");
+            $('#dropDownHeader').trigger('change');
+        });
+
+        $("#sectionHeaderFreeText .btn").on("click", function () {
+            console.log("dfjhsdfhskdjfhksd");
+            $('#dropDownAgenda').trigger('change');
         });
 
     }());
