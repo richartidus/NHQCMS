@@ -2,6 +2,7 @@ using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -14,13 +15,19 @@ namespace Nato.Cms.App.Web.Models
         /// Whether the proposal is a single or multi-link.
         /// </summary>
         [Required]
-        public string Type { get; set; }
+        public ChangeProposalType? Type { get; set; }
+
+        /// <summary>
+        /// Whether the change proposal is creating a new multi link or using an existing one.
+        /// </summary>
+        [DisplayName("Multi Link")]
+        public ChangeProposalExistingMultiLink? ExistingMultiLink { get; set; }
 
         /// <summary>
         /// The database ID of the existing multi link (not the ML number).
         /// </summary>
-        [DisplayName("Multi Link Number")]
-        public int ExistingMultilinkId { get; set; }
+        [DisplayName("Existing Multi Link Number")]
+        public int? ExistingMultilinkId { get; set; }
 
         /// <summary>
         /// Database ID of the configuration item the document is for.
@@ -29,10 +36,13 @@ namespace Nato.Cms.App.Web.Models
         public int ConfigurationItemId { get; set; }
 
         [DisplayName("Target Configuration Item Edition")]
-        public int ConfigurationItemEditionId { get; set; }
+        public int? ConfigurationItemEditionId { get; set; }
 
+        
         [DisplayName("NED")]
-        public DateTime Ned { get; set; }
+        [DataType(DataType.Date)]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        public DateTime? Ned { get; set; }
 
         [DisplayName("CIR")]
         public bool Cir { get; set; }
