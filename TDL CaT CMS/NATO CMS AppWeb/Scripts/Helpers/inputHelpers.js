@@ -76,5 +76,13 @@ var inputHelpers = {
         /// <returns type="Number">Value of the field as an integer.</returns>
 
         return parseInt(field.val());
+    },
+
+    getCheckboxAsBool: function(field) {
+        /// <summary>Gets the value of the passed check box as a boolean.</summary>
+        /// <param name="field" type="Object">jQuery object of the check box field.</param>
+        /// <returns type="Number">Value of the field as a boolean.</returns>
+
+        return field.prop("checked");
     }
 };
