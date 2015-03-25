@@ -1,40 +1,37 @@
+using System;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
     public class Movement : DataStoreEntityBase
     {
-        public string Name { get; private set; }
-        public bool Active { get; private set; }
-        public bool AllowVote { get; private set; }
-        public int MovementOrder { get; private set; }
-        public bool AllowRevisions { get; private set; }
-        public bool VoteFrom { get; private set; }
+        [ForeignKey("ChangeProposal")]
+        public int ChangeProposalId { get; private set; }
 
-        protected Movement(){ }
+        [ForeignKey("Section")]
+        public int SectionId { get; private set; }
 
-        public void ChangeOrder(int order)
+        public int MeetingId { get; private set; }
+
+        public DateTime MovedTime { get; private set; }
+
+        protected Movement() { }
+
+        public void ChangeTime(DateTime time)
         {
-            MovementOrder = order;
+            MovedTime = time;
         }
 
-        public void ChangeAllowRevision(bool status)
+        public Movement(int cpId, int mId,int meetId, int id = default(int)) : base(id)
         {
-            AllowRevisions = status;
+            ChangeProposalId = cpId;
+            SectionId = mId;
+            MovedTime = DateTime.UtcNow;
+            MeetingId = meetId;
         }
 
-        public void ChangeVoteStatus(bool status)
-        {
-            AllowVote = status;
-        }
+        public virtual Section Section { get; set; }
 
-        public Movement(string name, int order,bool revisable,bool allowVote,bool voteFrom, int id = default(int)) : base(id)
-        {
-            Name = name;
-            MovementOrder = order;
-            Active = true;
-            AllowRevisions = revisable;
-            AllowVote = allowVote;
-            VoteFrom = voteFrom;
-        }
+        public virtual ChangeProposal ChangeProposal { get; set; }
     }
 }

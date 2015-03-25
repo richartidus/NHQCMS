@@ -20,6 +20,13 @@ namespace Nato.Cms.Models.Domain
         {
       
         }
-        
+
+        /// <summary>
+        /// Unique identifier for the document
+        /// </summary>
+        public override string DocumentNumber
+        {
+            get { throw new System.NotImplementedException(); }
+        }
     }
 }

@@ -1,0 +1,127 @@
+using System;
+using System.CodeDom;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Web;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller responsible for searching change proposals
+    /// </summary>
+    public class ProposalSearchController : SearchControllerBase<ChangeProposalSearchViewModel,ChangeProposalSearchHitViewModel,ChangeProposal>
+    {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="unitOfWork"></param>
+        public ProposalSearchController(UnitOfWork unitOfWork) : base(unitOfWork)
+        {
+        }
+
+        protected override string MainSearchViewName
+        {
+            get { return "ChangeProposals"; }
+        }
+
+        protected override string ResultsParialViewName
+        {
+            get { return "_ChangeProposalResultsPartial"; }
+        }
+
+        /// <summary>
+        /// Returns editions for matching id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public JsonResult GetEditionsForConfigurationItem(int id)
+        {
+            var editions =
+                GetRepository<ConfigurationItemEdition>()
+                    .Get(ed => ed.ConfigurationItemId == id)
+                    .OrderBy(ed => ed.StatusOrder);
+
+            var dropDownData = editions.Select(ed => new { ed.Id, ed.Name });
+
+            return Json(dropDownData, JsonRequestBehavior.AllowGet);
+        }
+
+
+        protected override void PopulateConcreteViewModelSpecificProperties()
+        {
+            ViewModel.ConfigurationItems = new SelectList(
+                 GetRepository<ConfigurationItem>().Get(c => c.Group.Id == Group.Id).OrderBy(c => c.CiOrder), "Id", "Name");
+            ViewModel.Sections = new SelectList(GetRepository<Section>().Get().OrderBy(s => s.MovementOrder), "Id", "Name");
+        }
+
+
+        protected override ChangeProposalSearchHitViewModel ConvertToSearchHitViewModel(ChangeProposal document)
+        {
+            return new ChangeProposalSearchHitViewModel()
+            {
+                Id = document.Id,
+                ChangeProposalNumber = document.DocumentNumber,
+                Title = document.Title,
+                Section = document.CurrentSection()!=null?document.CurrentSection().Name:"-"
+            };
+        }
+
+        /// <summary>
+        /// Adds additional filter parameters to the specification builder specific to change proposals
+        /// </summary>
+        /// <param name="specificationBuilder"></param>
+        protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<ChangeProposal> specificationBuilder)
+        {
+            //TODO Determine which are SL, ML or CO proposals
+            if (ViewModel.IncludeSingleDocuments == false)
+            {
+                specificationBuilder.AddAnd(cp=>cp.ChangeProposalGroup != null);
+            }
+            if (ViewModel.IncludeMultiDocuments == false)
+            {
+                var mlGroupIds = GetRepository<MultiDocumentGroup>().Get().Select(mg => mg.Id);
+                specificationBuilder.AddAnd(cp=> !mlGroupIds.Contains(cp.ChangeProposalGroup.Id));
+            }
+            if (ViewModel.IncludeCompanionSetDocuments == false)
+            {
+                var coGroupIds = GetRepository<CompanionSetChangeProposalGroup>().Get().Select(cg => cg.Id);
+                specificationBuilder.AddAnd(cp => !coGroupIds.Contains(cp.ChangeProposalGroup.Id));
+            }
+            if (ViewModel.ChangeProposalNumber != null)
+            {
+                specificationBuilder.AddAnd(cp=>
+                    cp.Number == ViewModel.ChangeProposalNumber || cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber
+                    );                
+            }
+            if (ViewModel.ConfigurationItemId != null)
+            {
+                specificationBuilder.AddAnd(cp=>cp.ConfigurationItem.Id ==ViewModel.ConfigurationItemId);
+            }
+            if (ViewModel.IncorporatedIn != null)
+            {
+                specificationBuilder.AddAnd(cp => cp.EditionIncorporatedIn.Id == ViewModel.IncorporatedIn);
+            }
+            if (ViewModel.SectionId != null)
+            {
+                specificationBuilder.AddAnd(
+                    cp=>cp.Movements.Where(m=>m.Archived==false).OrderByDescending(m=>m.MovedTime).
+                        ThenByDescending(m=>m.Section.MovementOrder).FirstOrDefault().Section.Id == ViewModel.SectionId);
+            }
+
+        }
+
+        protected override IEnumerable<ChangeProposal> SortResults(IEnumerable<ChangeProposal> results)
+        {
+            return results.OrderBy(cp =>  cp.ChangeProposalGroup!=null?cp.ChangeProposalGroup.GetType().ToString():"")
+                .ThenByDescending(cp=> cp.ChangeProposalGroup!=null?cp.ChangeProposalGroup.Number:0)
+                .ThenBy(cp => cp.ConfigurationItem.CiOrder)
+                .ThenByDescending(cp => cp.Number);
+        }
+    }
+}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -10,6 +11,7 @@ namespace Nato.Cms.Models.Domain
     public class ChangeProposal : Document
     {
         private ICollection<CommentSheet> m_CommentSheets = new List<CommentSheet>();
+        private ICollection<Movement> m_movements = new List<Movement>();
 
         /// <summary>
         /// 
@@ -38,6 +40,14 @@ namespace Nato.Cms.Models.Domain
         public virtual ConfigurationItemEdition TargetEdition { get; set; }
 
         /// <summary>
+        /// Unique identifier for the document
+        /// </summary>
+        public override string DocumentNumber
+        {
+            get { return string.Format("{0}-R{1}", LongNumber, GetLatestRevision().RevisionNumber); }
+        }
+
+        /// <summary>
         /// The configuration item the change proposal is being raised against
         /// </summary>
         public virtual ConfigurationItem ConfigurationItem { get; private set; }
@@ -47,11 +57,28 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual ConfigurationItemEdition EditionIncorporatedIn { get; set; }
 
+        /// <summary>
+        /// Comment made against the change proposal
+        /// </summary>
         public virtual ICollection<CommentSheet> CommentSheets {
             get { return m_CommentSheets; }
             private set { m_CommentSheets = value; }
-        } 
-    
+        }
+
+        /// <summary>
+        /// Group this change proposal is in
+        /// </summary>
+        public virtual ChangeProposalGroupBase ChangeProposalGroup { get; set; }
+
+        /// <summary>
+        /// The movements of this change proposal
+        /// </summary>
+        public virtual ICollection<Movement> Movements
+        {
+            get { return m_movements; }
+            private set { m_movements = value; }
+        }
+
         /// <summary>
         /// EF Constructor
         /// </summary>
@@ -74,6 +101,15 @@ namespace Nato.Cms.Models.Domain
             Number = number;
         }
 
-
+        /// <summary>
+        /// Current section change proposal
+        /// </summary>
+        /// <returns></returns>
+        public Section CurrentSection()
+        {
+            //code!
+            var nonArchivedSectionMovements = Movements.Where(m => m.Archived == false).OrderByDescending(m=>m.MovedTime).ThenByDescending(m=>m.Section.MovementOrder).Select(m=>m.Section);
+            return nonArchivedSectionMovements.FirstOrDefault();
+        }        
     }
 }

@@ -476,6 +476,26 @@
     <Compile Include="Migrations\201503171356524_ChangeRevisionAcceptedToRevisionApproved.Designer.cs">
       <DependentUpon>201503171356524_ChangeRevisionAcceptedToRevisionApproved.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503241759496_RenameMovementToSection.cs" />
+    <Compile Include="Migrations\201503241759496_RenameMovementToSection.Designer.cs">
+      <DependentUpon>201503241759496_RenameMovementToSection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503241814586_RenameMovementHistoryToMovement.cs" />
+    <Compile Include="Migrations\201503241814586_RenameMovementHistoryToMovement.Designer.cs">
+      <DependentUpon>201503241814586_RenameMovementHistoryToMovement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503250851451_CorrectPropertyNames.cs" />
+    <Compile Include="Migrations\201503250851451_CorrectPropertyNames.Designer.cs">
+      <DependentUpon>201503250851451_CorrectPropertyNames.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503250856594_RenameChangeProposalPropertyName.cs" />
+    <Compile Include="Migrations\201503250856594_RenameChangeProposalPropertyName.Designer.cs">
+      <DependentUpon>201503250856594_RenameChangeProposalPropertyName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503251121303_ConfigureCPGroupProperty.cs" />
+    <Compile Include="Migrations\201503251121303_ConfigureCPGroupProperty.Designer.cs">
+      <DependentUpon>201503251121303_ConfigureCPGroupProperty.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -571,8 +591,8 @@
     <Compile Include="ModelMapping\FileTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
-    <Compile Include="ModelMapping\MovementHistoryMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
+    <Compile Include="ModelMapping\SectionMap.cs" />
     <Compile Include="ModelMapping\ReportActionsMap.cs" />
     <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
@@ -988,6 +1008,21 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503171356524_ChangeRevisionAcceptedToRevisionApproved.resx">
       <DependentUpon>201503171356524_ChangeRevisionAcceptedToRevisionApproved.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503241759496_RenameMovementToSection.resx">
+      <DependentUpon>201503241759496_RenameMovementToSection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503241814586_RenameMovementHistoryToMovement.resx">
+      <DependentUpon>201503241814586_RenameMovementHistoryToMovement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503250851451_CorrectPropertyNames.resx">
+      <DependentUpon>201503250851451_CorrectPropertyNames.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503250856594_RenameChangeProposalPropertyName.resx">
+      <DependentUpon>201503250856594_RenameChangeProposalPropertyName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503251121303_ConfigureCPGroupProperty.resx">
+      <DependentUpon>201503251121303_ConfigureCPGroupProperty.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

@@ -19,7 +19,7 @@ namespace Nato.Cms.Data.ModelMapping
             HasRequired(g => g.Group);
 
             HasMany(g => g.ChangeProposals)
-                .WithOptional();
+                .WithOptional(cp=>cp.ChangeProposalGroup);
 
             HasMany(g => g.CommentSheets)
                 .WithOptional();

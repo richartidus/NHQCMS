@@ -589,13 +589,13 @@ END
 --------------------------------------------------------------------------------------------------------------------------
 
 ------ populate movement transfer table AND pass INTO the new DB----------------------------------------------------------
-IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Movement])
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Section])
 BEGIN
-	SET IDENTITY_INSERT [cms].[dbo].[Movement] ON;
-	INSERT INTO [cms].[dbo].[Movement] ("Id","Name","MovementOrder","Archived","Active","AllowVote","AllowRevisions","VoteFrom")
+	SET IDENTITY_INSERT [cms].[dbo].[Section] ON;
+	INSERT INTO [cms].[dbo].[Section] ("Id","Name","MovementOrder","Archived","Active","AllowVote","AllowRevisions","VoteFrom")
 	VALUES (2,'B',1,0,1,1,1,1),(3,'C',2,0,1,1,1,1),(4,'D',3,0,1,1,1,1),(5,'E',4,0,1,1,1,1),(6,'F',6,0,1,1,0,0),
-		   (7,'G',8,0,1,0,0,0),(8,'H',5,0,1,1,1,0),(9,'I',7,0,1,0,0,0),(10,'U',0,0,1,0,0,0),(11,'W',9,0,1,1,0,0)
-	SET IDENTITY_INSERT [cms].[dbo].[Movement] OFF;
+		   (7,'G',8,0,1,0,0,0),(8,'H',5,0,1,1,1,0),(9,'I',7,0,1,0,0,0),(10,'U',0,1,1,0,0,0),(11,'W',9,0,1,1,0,0)
+	SET IDENTITY_INSERT [cms].[dbo].[Section] OFF;
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -737,7 +737,7 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 
 --Add to Change Proposal
 
-		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroupBase_Id)
+		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroup_Id)
 		SELECT db.Id,d.longNumber, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,db.cmdbid,
 			CASE WHEN ml.Id IS NOT NULL THEN ml.Id ELSE
 			CASE WHEN co.id	IS NOT NULL THEN co.Id ELSE NULL END END
@@ -788,33 +788,16 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 END
 ----------------------------------------------------------------------------------------------------------------------------
 ---- migrate the movement history data -------------------------------------------------------------------------------------
---IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[MovementHistory])
---BEGIN
---	DECLARE @i int
---	SET @i=0
---	WHILE(@i<16)
---	BEGIN
---		INSERT INTO @TempMovementHistory("SectionId","CPId","MeetingId","MovementDate")
---		SELECT om.SectionID,rh.DocumentId,om.MeetingID,om.MovementDate
---		FROM [DLWGCMDB].[dbo].[DLCPMovement] om
---		JOIN [DLWGCMDB].[dbo].[Section] os ON om.SectionID=os.SectionID
---		JOIN [DLWGCMDB].[dbo].DLCP od ON om.DLCPID = od.DLCPID
---		JOIN [DLWGCMDB].[dbo].[DLCPRevision] olr ON od.DLCPID = olr.DLCPID
---		JOIN [cms].[dbo].[Revision] rh ON olr.DLCPID = rh.DocumentId
---		where rh.DocumentId IN (select id from [cms].[dbo].[ChangeProposal])
---		AND om.MeetingID IN (select id from [cms].[dbo].[Meeting])
---		AND olr.RevisionNumber=@i
---		AND rh.RevisionNumber=@i
---		and om.Active=1
---		ORDER BY OM.DLCPMovementID
-
---		SET @i=@i+1
---	END
-
---	INSERT INTO [cms].[dbo].[MovementHistory] ("ChangePropId","MovementId","MovedTime" ,"MeetingId")
---	SELECT mh.CPId,mh.SectionId,mh.MovementDate,mh.MeetingId FROM @TempMovementHistory mh
-
---END
+IF NOT EXISTS (SELECT Id FROM [cms].[dbo].[Movement])
+BEGIN
+	INSERT INTO [cms].[dbo].[Movement](ChangeProposalId,SectionId,MovedTime,MeetingId,Archived)
+		SELECT cp.Id,m.SectionID,m.MovementDate,m.MeetingID,0
+		FROM [DLWGCMDB].[dbo].[DLCPMovement] m
+			LEFT JOIN [CMS].[dbo].[ChangeProposal] cp on m.DLCPID = cp.cmdbid
+			WHERE m.Active = 1
+			AND m.MeetingID IN (SELECT Id FROM [cms].[dbo].[Meeting])
+			AND m.DLCPID IN (SELECT cmdbid FROM [cms].[dbo].[ChangeProposal])	
+END
 ----------------------------------------------------------------------------------------------------------------------------
 ---- migrate Voting Periods for meetings------------------------------------------------------------------------------------
 --IF NOT EXISTS (SELECT * FROM [cms].[dbo].[VotingPeriod])

@@ -45,9 +45,9 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new DocumentMap());
             modelBuilder.Configurations.Add(new NatoRankTitleMap());
             modelBuilder.Configurations.Add(new UserMap());
-            modelBuilder.Configurations.Add(new MovementMap());
+            modelBuilder.Configurations.Add(new SectionMap());
             modelBuilder.Configurations.Add(new ChangeProposalMap());
-            modelBuilder.Configurations.Add(new MovementHistoryMap());
+            modelBuilder.Configurations.Add(new MovementMap());
             modelBuilder.Configurations.Add(new CommentSheetMap());   
             modelBuilder.Configurations.Add(new AccountMap());
             modelBuilder.Configurations.Add(new NotificationMap());

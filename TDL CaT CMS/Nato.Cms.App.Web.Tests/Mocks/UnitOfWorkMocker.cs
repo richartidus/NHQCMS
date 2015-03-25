@@ -37,8 +37,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentType>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<User>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<MovementHistory>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Movement>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Section>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoRankTitle>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentOwner>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Community>>().Object);

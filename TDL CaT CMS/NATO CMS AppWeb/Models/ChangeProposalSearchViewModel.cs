@@ -13,7 +13,14 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class ChangeProposalSearchViewModel:SearchViewModelBase<ChangeProposalSearchHitViewModel>
     {
-        
+
+        public ChangeProposalSearchViewModel()
+        {
+            IncludeSingleDocuments = true;
+            IncludeMultiDocuments = true;
+            IncludeCompanionSetDocuments = true;
+        }
+
 
         [DisplayName("SD")]
         public bool IncludeSingleDocuments { get; set; }
@@ -25,14 +32,13 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Change Proposal Number")]
         public int? ChangeProposalNumber { get; set; }
         
-        [DisplayName("ConfigurationItem")]
+        [DisplayName("Configuration Item")]
         public int? ConfigurationItemId { get; set; }
         [DisplayName("Incorporated In")]
         public int? IncorporatedIn { get; set; }
        
         [DisplayName("Section")]
         public int? SectionId { get; set; }
-
         
         public SelectList ConfigurationItems { get; set;}
         public SelectList Editions { get; set; }

@@ -40,16 +40,26 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="group"></param>
         /// <param name="filter"></param>
         /// <returns></returns>
-        public static IEnumerable<TDocument> GetPublished<TDocument>(this  GenericRepository<TDocument> repository ,Group group) where TDocument : Document
+        public static IEnumerable<TDocument> GetPublished<TDocument>(this  GenericRepository<TDocument> repository, Group group, SpecificationBuilder<TDocument> specificationBuilder = null) where TDocument : Document
         {
-            var specBuilder = new SpecificationBuilder<TDocument>(d => d.Archived == false);
-            specBuilder.AddAnd(d => d.Revisions.FirstOrDefault().Meeting.Group.Id == group.Id);
-            specBuilder.AddAnd(d => d.Revisions.Any(r => r.Status == RevisionStatus.Approved));
-            var specification = specBuilder.ToSpecification();
+            if (specificationBuilder == null)
+            {
+                specificationBuilder = new SpecificationBuilder<TDocument>(d => d.Archived == false);
+            }
+            else
+            {
+                specificationBuilder.AddAnd(d => d.Archived == false);
+            }
+      
+            specificationBuilder.AddAnd(d => d.Revisions.FirstOrDefault().Meeting.Group.Id == group.Id);
+            specificationBuilder.AddAnd(d => d.Revisions.Any(r => r.Status == RevisionStatus.Approved));
+            var specification = specificationBuilder.ToSpecification();
 
             return repository.Get(specification.Predicate).ToList();
 
         }
+
+      
 
     }
 }

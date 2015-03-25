@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Models
 {
     public class ChangeProposalSearchHitViewModel
     {
-        public string Id { get; set; }
+        public int Id { get; set; }
         [DisplayName("Change Proposal number")]
         public string ChangeProposalNumber { get; set; }
         public string Title { get; set; }

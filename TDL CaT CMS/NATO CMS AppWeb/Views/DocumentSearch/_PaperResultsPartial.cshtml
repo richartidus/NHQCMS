@@ -8,6 +8,7 @@
             <th>Nation</th>
             <th>Meeting</th>
             <th>Document Type</th>
+            <th>Classification</th>
         </tr>
     </thead>
     @foreach (var hit in Model)
@@ -27,6 +28,9 @@
             </td>
             <td>
                 @Html.DisplayFor(m => hit.DocumentType)
+            </td>
+            <td>
+                @Html.DisplayFor(m=>hit.Classification)
             </td>
         </tr>
     }

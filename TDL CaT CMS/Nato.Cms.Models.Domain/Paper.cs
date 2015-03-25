@@ -27,6 +27,14 @@ namespace Nato.Cms.Models.Domain
         /// Parameterless constructor for EF lazy loading.
         /// </summary>
         protected Paper() : base() { }
+
+        /// <summary>
+        /// Unique document number for the paper
+        /// </summary>
+        public override string DocumentNumber
+        {
+            get { throw new NotImplementedException(); }
+        }
     }
 
     

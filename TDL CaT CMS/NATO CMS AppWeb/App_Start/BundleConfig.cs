@@ -67,6 +67,13 @@ namespace Nato.Cms.App.Web
                 "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
                 "~/Scripts/DataTable-GenericInit.js"));
 
+
+            bundles.Add(new ScriptBundle("~/bundles/DataTables-Basic").Include(
+                "~/Scripts/moment.min.js",
+                "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
+                "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js"));
+
             bundles.Add(new ScriptBundle("~/bundles/ltIE9helpers").Include(
                 "~/Scripts/html5shiv.js",
                 "~/Scripts/respond.js"));

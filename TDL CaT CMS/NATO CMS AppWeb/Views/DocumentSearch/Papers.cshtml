@@ -11,7 +11,7 @@
 <h2>@ViewBag.Title</h2>
 
 <h3>Search Criteria</h3>
-@using (Ajax.BeginForm("SearchPapers", "Search", new AjaxOptions { UpdateTargetId = "SearchResults", OnSuccess = "ApplyDataTablesToResults" }))
+@using (Ajax.BeginForm("GetResults", "DocumentSearch", new AjaxOptions { UpdateTargetId = "SearchResults", OnSuccess = "ApplyDataTablesToResults" }))
 {
     @Html.HiddenFor(m=>m.GroupId)
     
