@@ -43,7 +43,7 @@
                                     <td class="middle">
                                         @Model.Documents.ElementAt(i).Value.Section
                                         <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
-                                        <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.MovementId" />
+                                        <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
                                     </td>
                                     @foreach (MovementData move in Model.Movements)
                                     {
