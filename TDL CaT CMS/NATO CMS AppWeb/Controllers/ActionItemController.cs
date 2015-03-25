@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -61,6 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Database as the Meeting Action Item should belong to the existing Action Item.
         /// </param>
         /// <returns>A <see cref="SaveResultViewModel"/> that reflects the progress of the action in JSON format.</returns>
+        [RequireUserInGroupWithRoleFromMeetingAttribute("MeetingId", Cms.Models.Domain.Account.Roles.Manager)]
         public JsonResult SaveActionItem(ActionItemViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -108,6 +110,15 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (var nation in viewModel.Nations)
                 {
                     var nationItem = repository.ActionItemNationsRepository.Get(air => air.Id == nation.Id).FirstOrDefault();
+                    if (nationItem == null)
+                    {
+                        nationItem = new ActionItemNations()
+                        {
+                            NationId = nation.Id,
+                            IsIncluded = nation.IsIncluded,
+                            MeetingActionItemId = meetingActionItem.Id
+                        };
+                    }
                     nationItem.IsIncluded = nation.IsIncluded;
                     repository.ActionItemNationsRepository.Save(nationItem);
                 }

@@ -104,15 +104,27 @@
                         <label for="actionItemDeadline" class="control-label">Deadline:</label>
                         <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
                         <br />
-                        <label for="allNations" class="control-label">Manage Actionees:</label>
+                        <label for="allNations" class="control-label">Manage Actionees:</label><br />
 
+                        <label for="selectFromActionees" class="control-label">Select From Actionees</label><br />
+                        <div class="row">
+                            <div class="col-md-4 text-right">
+                                <select id="selectFromActionees" size="5" multiple="multiple"></select>
+                            </div>
+                            <div class="col-md-4 text-left">
+                                <div class="btn-group-vertical" role="group">
+                                    <button id="addNationToIncludedActionees" class="btn btn-default btn-sm">Include</button>
+                                    <button id="addNationToExemptActionees" class="btn btn-default btn-sm">Exempt</button>
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
                         <div class="row">
                             <div class="col-md-4">
                                 <center>
                                     <label for="selectActionees" class="control-label">Included Actionees</label><br />
                                     <select id="selectActionees" size="5" multiple="multiple">
                                         <!--Populate via Ajax-->
-
                                     </select>
                                 </center>
                             </div>
@@ -128,7 +140,7 @@
                             </div>
                             <div class="col-md-4">
                                 <center>
-                                    <label for="selectActionees" class="control-label">Exempt Actionees</label><br />
+                                    <label for="selectExemptions" class="control-label">Exempt Actionees</label><br />
                                     <select id="selectExemptions" size="5" multiple="multiple">
                                         <!--Populate via JS-->
 
@@ -139,7 +151,8 @@
 
                         <!--This is populated via Ajax-->
                         <br />
-                        <label for="silentProcedure" class="control-label">Silent Procedure:</label><br />
+                        <label for="silentProcedure" class="control-label">Silent Procedure:</label>
+                        <br />
                         <input name="silentProcedure" id="silentProcedure" type="checkbox">
 
 </form>
@@ -576,6 +589,11 @@
         $(document).ajaxSuccess(function () {
             $("#message").empty();
             $("#message").hide();
+        });
+
+        $(".close").on("click", function () {
+            $("#selectActionees").empty();
+            $("#selectExemptions").empty();
         });
 
         // [Generic Exception Message From Ajax]
@@ -1945,18 +1963,22 @@
             return (a.innerHTML > b.innerHTML) ? 1 : -1;
         }
 
-        function getActionees() {
+        function getActionees(id) {
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("GetListOfNations", "ActionItem")',
                 dataType: 'json',
                 data: '',
                 success: function (response) {
-                    EmptyAddActionForm();
+                    $('#selectFromActionees').empty();
                     $.each(response, function (key, value) {
-                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
-                        $("#selectActionees").append(option);
+                        
+                            var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                            $("#selectFromActionees").append(option);
+
                     });
+                    console.log(id);
+                    GetActionItemForEditing(id);
                 }
             })
 
@@ -2116,7 +2138,8 @@
         $("#actionItemTable").on("click", ".ActionItemEdit", function () {
             var id = $(this).data('edit-reference-id');
             EmptyAddActionForm();
-            GetActionItemForEditing(id);
+
+            getActionees(id);
         });
 
         function EmptyAddActionForm() {
@@ -2146,19 +2169,39 @@
                     $('#newActionItem #silentProcedure').attr('checked', response.SilenceProcedure);
                     editedActionItemId = response.ActionItemId;
                     editedActionItemNumber = response.ActionItemNumber;
-
+                    
+                    // This code removes nations that are already in the exempt or allowed list.
                     $.each(response.Nations, function (key, value) {
-                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
-                        if (value.IsIncluded) {
-                            $("#newActionItem #selectActionees").append(option);
-                        } else {
-                            $("#newActionItem #selectExemptions").append(option);
+                        if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
+                            $("select#selectFromActionees option:contains(" + value.Abbreviation + ")").remove();
                         }
+                            var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                            if (value.IsIncluded) {
+                                $("#newActionItem #selectActionees").append(option);
+                            } else {
+                                $("#newActionItem #selectExemptions").append(option);
+                            }
+
                     });
                     $("#newActionItem #saveActionItem").data('edit-id', response.Id);
                 };
 
             });
         };
+
+        $("#addActionItemForm").on("click", "#addNationToIncludedActionees", function (e) {
+            e.preventDefault();
+            if ($("#selectFromActionees option:selected")[0] != null) {
+                $("#selectActionees")[0].options.add($("#selectFromActionees option:selected")[0]);
+            }
+        });
+
+
+        $("#addActionItemForm").on("click", "#addNationToExemptActionees", function (e) {
+            e.preventDefault();
+            if ($("#selectFromActionees option:selected")[0] != null) {
+                $("#selectExemptions")[0].options.add($("#selectFromActionees option:selected")[0]);
+            }
+        });
     }());
 </script>
