@@ -139,9 +139,14 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewVotingPeriod(int groupId)
         {
             Group group = GetRepository<Group>().Get(groupId);
-            List<MeetingViewModel> meetings = GetRepository<Meeting>().Get(group).Where(m => m.End > DateTime.UtcNow).Select(ConvertToMeetingViewModel).ToList();
+            var meetings = new SelectList(GetRepository<Meeting>().Get(group).Where(m => m.End > DateTime.UtcNow).OrderByDescending(m=>m.End),"Id","Number");
 
-            VotingPeriodViewModel model = new VotingPeriodViewModel { Meetings = meetings, StartDate = DateTime.UtcNow, EndDate = DateTime.UtcNow.AddDays(1) };
+
+            if(!meetings.Any())
+                ModelState.AddModelError("","No current or planned meetings to create voting period for");
+
+
+            VotingPeriodViewModel model = new VotingPeriodViewModel { Meetings = meetings, StartDate = DateTime.UtcNow, EndDate = DateTime.UtcNow.AddDays(1), GroupName = group.Name};
 
             return View("NewVotingPeriod", model);
         }
@@ -286,10 +291,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                VotingPeriod period = ConvertToVotingPeriodDomainModel(model);
+               VotingPeriod period = ConvertToVotingPeriodDomainModel(model);
+                var meeting = GetRepository<Meeting>().Get(model.MeetingId);
                GetRepository<VotingPeriod>().Save(period);
 
-                result = RedirectToAction("Index", new { groupId = model.Meetings.First().GroupId });
+                result = RedirectToAction("Index", new { groupId = meeting.GroupId });
             }
 
             return result;
@@ -413,11 +419,35 @@ namespace Nato.Cms.App.Web.Controllers
             List<VotingPeriodDocumentsViewModel> periodDocuments = new List<VotingPeriodDocumentsViewModel>();
             foreach (VotingPeriod period in votingPeriods)
             {
-                List<DocumentVotingLink> documents = GetRepository<DocumentVotingLink>().Get().Where(d => d.VotingPeriodId.Equals(period.Id)).ToList();
-                periodDocuments.Add(new VotingPeriodDocumentsViewModel { documents = documents, VotingPeriod = ConvertToVotingPeriodViewModel(period) });
+                List<DocumentVotingLink> documentVotingLinks = GetRepository<DocumentVotingLink>().Get().Where(d => d.VotingPeriodId.Equals(period.Id)).ToList();
+
+
+                var documents = documentVotingLinks.Select(ConvertToRevisionVotingPeriodViewModel).ToList();
+
+
+                periodDocuments.Add(new VotingPeriodDocumentsViewModel { Documents = documents, VotingPeriod = ConvertToVotingPeriodViewModel(period) });
             }
 
             return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
+        }
+
+        private static RevisionVotingPeriodViewModel ConvertToRevisionVotingPeriodViewModel(DocumentVotingLink dvl)
+        {
+            var document = dvl.Revision.Document as ChangeProposal;
+                       
+            var proposalNumber = string.Format("{0}-R{1}",document.LongNumber,dvl.Revision.RevisionNumber);
+
+
+
+            return new RevisionVotingPeriodViewModel()
+            {
+                Id = dvl.Revision.Id,
+                ChangeProposalNumber = proposalNumber,
+                RevisionNumber = dvl.Revision.RevisionNumber,
+                VotingStarted = dvl.VotingStarted,
+                VotingEnded = dvl.VotingEnded,
+                           
+            };
         }
 
         /// <summary>
@@ -476,8 +506,7 @@ namespace Nato.Cms.App.Web.Controllers
                 EndDate = votePeriod.PeriodEnd,
                 Status = votePeriod.Active ? "Active" : "Closed",
                 Id = votePeriod.Id,
-                MeetingId = votePeriod.MeetingId,
-                Meetings = new List<MeetingViewModel> { new MeetingViewModel { GroupId = votePeriod.Meeting.GroupId } },
+                MeetingId = votePeriod.MeetingId,                
                 MeetingNumber = votePeriod.Meeting.Number
             };
             return model;
@@ -496,28 +525,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
-        /// <summary>
-        /// Convert  Meeting Entity to its ViewModel
-        /// </summary>
-        /// <param name="meeting"></param>
-        /// <returns></returns>
-        private MeetingViewModel ConvertToMeetingViewModel(Meeting meeting)
-        {
-            MeetingViewModel viewModel = new MeetingViewModel
-            {
-                Id = meeting.Id,
-                Number = meeting.Number,
-                HostId = meeting.HostId,
-                HostName = meeting.Host.Name,
-                Start = meeting.Start,
-                End = meeting.End,
-                GroupId = meeting.Group.Id,
-                Location = meeting.Location,
-                GroupName = meeting.Group.Name
-            };
-
-            return viewModel;
-        }
 
         /// <summary>
         /// Convert to the data model required for voting against a document

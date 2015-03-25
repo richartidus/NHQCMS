@@ -3,12 +3,19 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
     public class VotingPeriodViewModel
     {
         public int Id { get; set; }
+
+        /// <summary>
+        /// Name of the group
+        /// </summary>
+        public string GroupName { get; set; }
+    
 
         [DisplayName("Period Start")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
@@ -22,7 +29,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string Status { get; set; }
 
-        public List<MeetingViewModel> Meetings { get; set; }
+        public SelectList Meetings { get; set; }
 
         [Required]
         [DisplayName("Meeting")]
