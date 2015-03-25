@@ -1,3 +1,6 @@
+@using Nato.Cms.App.Web.Helpers
+@using Nato.Cms.App.Web.Models.Enums
+@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
 
 <h2>New Change Proposal for @Model.GroupName</h2>
@@ -108,6 +111,9 @@
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
     <script src="~/Scripts/Helpers/inputHelpers.js"></script>
+
+    @(Html.GetEnums<ChangeProposalType>())
+    @(Html.GetEnums<ChangeProposalExistingMultiLink>())
 
     <script type="text/javascript">
         /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
