@@ -91,7 +91,7 @@
         <td>{{group}}</td>
         <td>{{type}}</td>
         <td>{{documentname}}</td>
-        <td><span id="reportFreeText"><button class="btn btn-default btn-xs" id="{{comment}}">Insert Meeting Comments</button></span></td>
+        <td><span id="reportFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Reference">Insert Meeting Comments</button></span></td>
         <td><button class="{{strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">{{strike-button-name}}</button></td>
     </tr>
 </script>
@@ -102,7 +102,7 @@
         <td id="order{{orderid}}">{{order}}</td>
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
-        <td><span id="actionFreeText"><button class="btn btn-default btn-xs" id="{{comment}}">Insert Meeting Comments</button></span></td>
+        <td><span id="actionFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Action">Insert Meeting Comments</button></span></td>
         <td><button class="{{action-strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">{{action-strike-button-name}}</button></td>
     </tr>
 </script>
@@ -205,7 +205,7 @@
         </li>
     </ul>
     <div class="panel-footer" id="sectionHeaderFreeText">
-        <button class="btn btn-sm btn-default" id="">Insert meeting comments</button>
+        <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header">Insert meeting comments</button>
     </div>
 </div>
 <!--End Section Header-->
@@ -302,7 +302,7 @@
         </li>
     </ul>
     <div class="panel-footer" id="agendaItemFreeText">
-        <button class="btn btn-sm btn-default" id="">Insert meeting comments</button>
+        <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Agenda_Item">Insert meeting comments</button>
     </div>
 </div>
 <!--End Agenda Item-->
@@ -1669,13 +1669,18 @@
 
 
         $("#sectionHeaderFreeText .btn").on("click", function () {
-            console.log("dfjhsdfhskdjfhksd");
             $('#dropDownHeader').trigger('change');
+
         });
 
         $("#sectionHeaderFreeText .btn").on("click", function () {
-            console.log("dfjhsdfhskdjfhksd");
             $('#dropDownAgenda').trigger('change');
+        });
+
+        $(".freeText").on("click", function () {
+            var id = $(this).val();
+            var ReportSectionType = $(this).data('data-ident');
+            alert("yay" + id + ReportSectionType);
         });
 
     }());
