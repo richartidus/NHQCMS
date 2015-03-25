@@ -155,6 +155,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\ProposalSearchController.cs" />
     <Compile Include="Controllers\CmsController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
@@ -198,6 +199,9 @@
     <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
     <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\DocumentActionItemsViewModel.cs" />
+    <Compile Include="Models\DocumentActionsViewModel.cs" />
+    <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\RevisionVotingPeriodViewModel.cs" />
     <Compile Include="Models\Enums\ChangeProposalExistingMultiLink.cs" />
@@ -206,6 +210,8 @@
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\JsonContainer.cs" />
     <Compile Include="Models\NewChangeProposalViewModel.cs" />
+    <Compile Include="Models\HeadingViewModel.cs" />
+    <Compile Include="Models\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\PaperSearchHitViewModel.cs" />
     <Compile Include="Models\PaperSearchViewModel.cs" />
     <Compile Include="Models\ReportActionsViewModel.cs" />
@@ -214,6 +220,7 @@
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewWorkingInformationPaperViewModel.cs" />
+    <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
@@ -656,6 +663,9 @@
     <Content Include="Views\DocumentSearch\Papers.cshtml" />
     <Content Include="Views\ProposalSearch\ChangeProposals.cshtml" />
     <Content Include="Views\DocumentSearch\_PaperResultsPartial.cshtml" />
+    <Content Include="Views\MeetingDocument\_Document.cshtml" />
+    <Content Include="Views\MeetingDocument\Action.cshtml" />
+    <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
     <Content Include="Views\ProposalSearch\_ChangeProposalResultsPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewChangeProposalPartial.cshtml" />

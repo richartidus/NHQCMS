@@ -37,10 +37,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var report = GetRepository<Report>().Get(id);
             var groupId = report.Meeting.GroupId;
+            var meetingId = report.MeetingId;
             var viewModel = new ReportViewModel
             {
                 Id = id,
-                GroupId = groupId
+                GroupId = groupId,
+                MeetingId = meetingId
             };
             return View(viewModel);
         }

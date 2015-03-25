@@ -1,0 +1,111 @@
+@model Nato.Cms.App.Web.Models.MeetingDocumentViewModel
+
+<hr />
+
+<h1 class="text-center">
+    <strong>
+        @Model.DocumentTitle
+    </strong>
+</h1>
+
+<hr />
+
+@{
+    var headingCount = 0;
+}
+
+@if (Model.Heading != null)
+{
+
+
+foreach (var heading in Model.Heading)
+{
+    var subHeadingCount = 0;
+    headingCount++;
+    <h2 class="text-uppercase">
+        @if (heading.Strike)
+        {
+            <s>@headingCount. @heading.Heading</s>
+        }
+        else
+        {
+            <p>@headingCount. @heading.Heading</p>
+        }
+    </h2>
+
+    foreach (var subHeading in heading.SubHeading)
+    {
+        subHeadingCount++;
+    <h3 class="text-capitalize">
+        @if (subHeading.Strike)
+        {
+            <s>
+                @headingCount.@subHeadingCount. @subHeading.SubHeading
+            </s>
+        }
+        else
+        {
+            <p>@headingCount. @subHeadingCount. @subHeading.SubHeading</p>
+        }
+    </h3>
+
+    <h4>
+        References:
+    </h4>
+    <ol type="a">
+        @foreach (var reference in subHeading.References)
+            {
+            <li>
+                @if (reference.Strike)
+                {
+                    <s>
+                        @reference.Title
+                    </s>
+                }
+                else
+                {
+                    @reference.Title
+                }
+                
+            </li>
+            }
+    </ol>
+
+    <h4>
+        Actions:
+    </h4>
+    <ol type="a">
+        @foreach (var reference in subHeading.Actions)
+            {
+            <li>
+                @if (reference.Strike)
+                {
+                    <s>
+                        @reference.Title
+                    </s>
+                }
+                else
+                {
+                    @reference.Title
+                }
+            </li>
+            }
+    </ol>
+
+        if (subHeading.ActionItems != null)
+        {
+    <h4>
+        Action Items:
+    </h4>
+    <ol type="a">
+        @foreach (var actionItem in subHeading.ActionItems)
+                {
+            <li>
+                @actionItem.Title
+            </li>
+                }
+    </ol>
+        }
+    }
+}
+}
