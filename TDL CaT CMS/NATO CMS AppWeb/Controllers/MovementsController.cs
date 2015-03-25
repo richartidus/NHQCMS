@@ -24,30 +24,31 @@ namespace Nato.Cms.App.Web.Controllers
            
         }
      
-        #region Movement History
+      
         [HttpGet]
         [GroupSideBar("docId", GroupSource.DocumentFileId)]
         public ActionResult UpdateMovementHistory(int docId)
         {
-            
-            ////ChangeProposal doc = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().First(cp=>cp.Id.Equals(docId));
+
+            //ChangeProposal doc = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().First(cp=>cp.Id.Equals(docId));
             //Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
 
-            //Meeting currentMeeting = _repositoryFacade.MeetingRepository.Get().First(m => DateTime.Compare(m.End,DateTime.UtcNow)>=0);
+            //Meeting currentMeeting =  GetRepository<Meeting>().Get().First(m => DateTime.Compare(m.End, DateTime.UtcNow) >= 0);
             //MovementHistoryViewModel viewModel = new MovementHistoryViewModel
             //{
-            //    Movements=_repositoryFacade.MovementRepository.Get().ToList(),
-            //    RecentMeetingNumbers = _repositoryFacade.MeetingRepository.Get().Where(m=>(currentMeeting.Id-2)<=m.Id && m.Id<currentMeeting.Id).ToList(),
-            //    DocumentId=doc.Id,
+            //    Movements = _repositoryFacade.MovementRepository.Get().ToList(),
+            //    RecentMeetingNumbers = _repositoryFacade.MeetingRepository.Get().Where(m => (currentMeeting.Id - 2) <= m.Id && m.Id < currentMeeting.Id).ToList(),
+            //    DocumentId = doc.Id,
             //    DocumentName = doc.File.Name,
             //    MovedTime = DateTime.UtcNow,
-            //    MeetingNumber=currentMeeting.Number,
-            //    MovementId=_repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangePropId.Equals(doc.DocumentId)).MovementId,
+            //    MeetingNumber = currentMeeting.Number,
+            //    MovementId = _repositoryFacade.MovementHistoryRepository.Get().Last(mh => mh.ChangePropId.Equals(doc.DocumentId)).MovementId,
             //};
             //viewModel.RecentMeetingNumbers.Add(currentMeeting);
             //viewModel.MeetingId = currentMeeting.Id;
-            //return View("ChangeMovement",viewModel);
+            //return View("ChangeMovement", viewModel);
             throw new NotImplementedException();
+  
         }
 
         [HttpPost]
@@ -61,11 +62,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    MovementHistory history = ConvertToMovementHistory(model);
+                    Movement history = ConvertToMovementHistory(model);
                     history.Section = GetRepository<Section>().Get(history.SectionId);
                     history.ChangeProposal = GetRepository<ChangeProposal>().Get(history.ChangeProposalId);
                     
-                    GetRepository<MovementHistory>().Save(history);
+                    GetRepository<Movement>().Save(history);
 
                     view = RedirectToAction("Document", "Documents", new { docId = model.DocumentId });
                 }
@@ -78,13 +79,13 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }    
            
-        private static MovementHistory ConvertToMovementHistory(MovementHistoryViewModel movehist)
+        private static Movement ConvertToMovementHistory(MovementHistoryViewModel movehist)
         {
-            MovementHistory history = new MovementHistory(movehist.ChangePropId, movehist.MovementId, movehist.MeetingId);
+            Movement history = new Movement(movehist.ChangePropId, movehist.MovementId, movehist.MeetingId);
             history.ChangeTime(movehist.MovedTime);
 
             return history;
         }
-        #endregion
+
     }
 }

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class MovementHistory : DataStoreEntityBase
+    public class Movement : DataStoreEntityBase
     {
         [ForeignKey("ChangeProposal")]
         public int ChangeProposalId { get; private set; }
@@ -15,14 +15,14 @@ namespace Nato.Cms.Models.Domain
 
         public DateTime MovedTime { get; private set; }
 
-        protected MovementHistory() { }
+        protected Movement() { }
 
         public void ChangeTime(DateTime time)
         {
             MovedTime = time;
         }
 
-        public MovementHistory(int cpId, int mId,int meetId, int id = default(int)) : base(id)
+        public Movement(int cpId, int mId,int meetId, int id = default(int)) : base(id)
         {
             ChangeProposalId = cpId;
             SectionId = mId;

@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class MovementMap:EntityTypeConfiguration<MovementHistory>
+    class MovementMap:EntityTypeConfiguration<Movement>
     {
         public MovementMap()
         {
