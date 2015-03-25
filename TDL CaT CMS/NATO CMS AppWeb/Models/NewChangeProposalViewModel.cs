@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models
         /// The database ID of the existing multi link (not the ML number).
         /// </summary>
         [DisplayName("Existing Multi Link Number")]
-        public int ExistingMultilinkId { get; set; }
+        public int? ExistingMultilinkId { get; set; }
 
         /// <summary>
         /// Database ID of the configuration item the document is for.
@@ -36,10 +36,13 @@ namespace Nato.Cms.App.Web.Models
         public int ConfigurationItemId { get; set; }
 
         [DisplayName("Target Configuration Item Edition")]
-        public int ConfigurationItemEditionId { get; set; }
+        public int? ConfigurationItemEditionId { get; set; }
 
+        
         [DisplayName("NED")]
-        public DateTime Ned { get; set; }
+        [DataType(DataType.Date)]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        public DateTime? Ned { get; set; }
 
         [DisplayName("CIR")]
         public bool Cir { get; set; }
