@@ -91,6 +91,7 @@
         <td>{{group}}</td>
         <td>{{type}}</td>
         <td>{{documentname}}</td>
+        <td><span id="reportFreeText"><button class="btn btn-default btn-xs" id="{{comment}}">Insert Meeting Comments</button></span></td>
         <td><button class="{{strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">{{strike-button-name}}</button></td>
     </tr>
 </script>
@@ -101,6 +102,7 @@
         <td id="order{{orderid}}">{{order}}</td>
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
+        <td><span id="actionFreeText"><button class="btn btn-default btn-xs" id="{{comment}}">Insert Meeting Comments</button></span></td>
         <td><button class="{{action-strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">{{action-strike-button-name}}</button></td>
     </tr>
 </script>
@@ -133,6 +135,7 @@
             <button id="reportSectionHeaderEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
             <button id="reportSectionHeaderAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
         </div>
+
     </div>
 
     <!--Add Section-->
@@ -201,6 +204,9 @@
             <br>
         </li>
     </ul>
+    <div class="panel-footer" id="sectionHeaderFreeText">
+            <button class="btn btn-sm btn-default " id="updateSectionHeader">Insert meeting comments</button>
+    </div>
 </div>
 <!--End Section Header-->
 <!--======================================================================================-->
@@ -295,6 +301,9 @@
             <br>
         </li>
     </ul>
+    <div class="panel-footer" id="agendaItemFreeText">
+        <button class="btn btn-sm btn-default " id="updateSectionHeader">Insert meeting comments</button>
+    </div>
 </div>
 <!--End Agenda Item-->
 <!--======================================================================================-->
@@ -343,6 +352,7 @@
                         <th>Group</th>
                         <th>Type</th>
                         <th>Document Name</th>
+                        <th>Meeting Comments</th>
                         <th>Delete</th>
                     </tr>
                 </thead>
@@ -374,6 +384,7 @@
                     <th>Order</th>
                     <th>Description</th>
                     <th>Edit</th>
+                    <th>Meeting Comments</th>
                     <th>Delete</th>
                 </tr>
             </thead>
@@ -1266,7 +1277,8 @@
                     .replace('{{increase-id}}', value.Id)
                     .replace('{{strike-button-colour}}', "btn-danger")
                     .replace('{{strike-button-name}}', "Remove Strike")
-                    .replace('{{strike-button-class}}', "removeStrike");
+                    .replace('{{strike-button-class}}', "removeStrike")
+                    .replace('{{comment}}', value.Id);
                 } else {
                     var html = templateCopy
                         .replace('{{unique-id}}', value.RevisionId)
@@ -1279,7 +1291,8 @@
                         .replace('{{increase-id}}', value.Id)
                         .replace('{{strike-button-colour}}', "btn-default")
                         .replace('{{strike-button-name}}', "Strike Through")
-                        .replace('{{strike-button-class}}', "deleteReference");
+                        .replace('{{strike-button-class}}', "deleteReference")
+                        .replace('{{comment}}', value.Id);
                 }
 
                 $("#addedReference").append(html);
@@ -1356,7 +1369,8 @@
                                 .replace("{{descriptionid}}", value.Id)
                                 .replace("{{action-strike-button-class}}", "actionUnDelete")
                                 .replace("{{strike-button-colour}}", "btn-danger")
-                                .replace("{{action-strike-button-name}}", "Remove Strike");
+                                .replace("{{action-strike-button-name}}", "Remove Strike")
+                                .replace("{{comment}}", value.Id);
                             } else {
                                 var templateCopy = $("#reportActionsTemplate").clone().html();
                                 var action = templateCopy
@@ -1368,7 +1382,8 @@
                                 .replace("{{descriptionid}}", value.Id)
                                 .replace("{{action-strike-button-class}}", "strikeThroughAction")
                                 .replace("{{strike-button-colour}}", "btn-default")
-                                .replace("{{action-strike-button-name}}", "Strike Through");
+                                .replace("{{action-strike-button-name}}", "Strike Through")
+                                .replace("{{comment}}", value.Id);
                             }
                             $("#addedAction").append(action);
                         })

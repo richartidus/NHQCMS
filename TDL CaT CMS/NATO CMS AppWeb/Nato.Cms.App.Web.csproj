@@ -189,6 +189,7 @@
     <Compile Include="Models\AccountViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\ReportActionsViewModel.cs" />

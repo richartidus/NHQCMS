@@ -408,6 +408,10 @@
     <Compile Include="Migrations\201503091733295_add-agenda.Designer.cs">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503251528410_FreeTextPropertiesAdded.cs" />
+    <Compile Include="Migrations\201503251528410_FreeTextPropertiesAdded.Designer.cs">
+      <DependentUpon>201503251528410_FreeTextPropertiesAdded.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -868,6 +872,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503251528410_FreeTextPropertiesAdded.resx">
+      <DependentUpon>201503251528410_FreeTextPropertiesAdded.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
