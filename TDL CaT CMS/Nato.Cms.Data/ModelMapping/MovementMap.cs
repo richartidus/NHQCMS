@@ -3,13 +3,13 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class MovementHistoryMap:EntityTypeConfiguration<MovementHistory>
+    class MovementMap:EntityTypeConfiguration<MovementHistory>
     {
-        public MovementHistoryMap()
+        public MovementMap()
         {
             ToTable("Movement");
             HasKey(mh => mh.Id);
-            Property(mh => mh.MovementId).IsRequired();
+            Property(mh => mh.SectionId).IsRequired();
             Property(mh => mh.ChangePropId).IsRequired();
             Property(mh => mh.MovedTime).IsRequired();
             Property(mh => mh.MeetingId).IsRequired();

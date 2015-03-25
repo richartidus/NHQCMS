@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     MovementHistory history = ConvertToMovementHistory(model);
-                    history.Movemnt = GetRepository<Section>().Get(history.MovementId);
+                    history.Section = GetRepository<Section>().Get(history.SectionId);
                     history.ChangeProp = GetRepository<ChangeProposal>().Get(history.ChangePropId);
                     
                     GetRepository<MovementHistory>().Save(history);

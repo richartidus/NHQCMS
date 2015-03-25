@@ -8,8 +8,8 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("ChangeProp")]
         public int ChangePropId { get; private set; }
 
-        [ForeignKey("Movemnt")]
-        public int MovementId { get; private set; }
+        [ForeignKey("Section")]
+        public int SectionId { get; private set; }
 
         public int MeetingId { get; private set; }
 
@@ -25,12 +25,12 @@ namespace Nato.Cms.Models.Domain
         public MovementHistory(int cpId, int mId,int meetId, int id = default(int)) : base(id)
         {
             ChangePropId = cpId;
-            MovementId = mId;
+            SectionId = mId;
             MovedTime = DateTime.UtcNow;
             MeetingId = meetId;
         }
 
-        public virtual Section Movemnt { get; set; }
+        public virtual Section Section { get; set; }
 
         public virtual ChangeProposal ChangeProp { get; set; }
     }
