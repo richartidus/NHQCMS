@@ -31,7 +31,7 @@
         </div>
     </div>
 
-    <div class="form-group">
+    <div class="form-group hide">
         @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-2 control-label" })
         <div class="col-sm-10">
             @Html.DropDownListFor(model => model.ExistingMultilinkId, Model.ExistingMultiLinkNumbers, string.Empty, new { @class = "form-control" })
@@ -123,8 +123,11 @@
         /// <field name="typeInput" type="Object">jQuery object of the Type input element.</field>
         var typeInput;
 
-        /// <field name="typeInput" type="Object">jQuery object of the Multi Link input element.</field>
+        /// <field name="multiLinkInput" type="Object">jQuery object of the Multi Link input element.</field>
         var multiLinkInput;
+
+        /// <field name="multiLinkNumberInput" type="Object">jQuery object of the Existing Multi Link Number input element.</field>
+        var multiLinkNumberInput;
 
         /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
         var titleInput;
@@ -143,6 +146,7 @@
 
             typeInput = $("#@Html.IdFor(model => model.Type)");
             multiLinkInput = $("#@Html.IdFor(model => model.ExistingMultiLink)");
+            multiLinkNumberInput = $("#@Html.IdFor(model => model.ExistingMultilinkId)");
             titleInput = $("#@Html.IdFor(model => model.Title)");
             configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
             configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
@@ -154,6 +158,10 @@
 
             $(typeInput).change(function() {
                 onTypeChange();
+            });
+
+            $(multiLinkInput).change(function() {
+                onMultiLinkChange();
             });
 
             $(titleInput).bind("propertychange change click keyup input paste", function () {
@@ -177,7 +185,9 @@
 
             if (configurationItemInput.val() === "") {
                 clearDropdown(configurationItemEditionInput);
-                setDisabledAttribute(configurationItemInput, true);
+
+                inputHelpers.changeInputRequired(configurationItemEditionInput, false);
+                setDisabledAttribute(configurationItemEditionInput, true);
             } else {
                 loadConfigurationItemEditions();
             }
@@ -191,8 +201,20 @@
             if (selectedType === Enum.ChangeProposalType.MultiLink) {
                 inputHelpers.showAndRequireInput(multiLinkInput);
             } else {
-                var inputsToHide = [multiLinkInput];
+                var inputsToHide = [multiLinkInput, multiLinkNumberInput];
                 inputHelpers.hideInputs(inputsToHide);
+            }
+        }
+
+        function onMultiLinkChange() {
+            /// <summary>Updates required fields depending on selected multi link existence.</summary>
+
+            var selectedMultiLink = inputHelpers.getValueAsInt(multiLinkInput);
+
+            if (selectedMultiLink === Enum.ChangeProposalExistingMultiLink.Existing) {
+                inputHelpers.showAndRequireInput(multiLinkNumberInput);
+            } else {
+                inputHelpers.hideInput(multiLinkNumberInput);
             }
         }
 
@@ -221,7 +243,7 @@
             if (values.length !== 0) {
                 setDisabledAttribute(configurationItemEditionInput, false);
 
-                $.each(values, function (index, value) {
+                $.each(values, function(index, value) {
                     $(configurationItemEditionInput).append(createOption(value.Id, value.Name));
                 });
             }
