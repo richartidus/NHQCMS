@@ -125,7 +125,8 @@
                                     <label for="selectActionees" class="control-label">Included Actionees</label><br />
                                     <select id="selectActionees" size="5" multiple="multiple">
                                         <!--Populate via Ajax-->
-                                    </select>
+                                    </select><br />
+                                    <button id="deleteIncludedActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
                                 </center>
                             </div>
                             <div class="col-md-4">
@@ -135,6 +136,7 @@
                                         <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
                                         <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
                                         <button id="moveActioneeLeft" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></button>
+                                        
                                     </div>
                                 </center>
                             </div>
@@ -144,7 +146,8 @@
                                     <select id="selectExemptions" size="5" multiple="multiple">
                                         <!--Populate via JS-->
 
-                                    </select>
+                                    </select><br />
+                                    <button id="deleteExemptActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
                                 </center>
                             </div>
                         </div>
@@ -2135,10 +2138,12 @@
             console.log(id);
         });
 
+        var actionItemEditId;
+
         $("#actionItemTable").on("click", ".ActionItemEdit", function () {
             var id = $(this).data('edit-reference-id');
+            actionItemEditId = id;
             EmptyAddActionForm();
-
             getActionees(id);
         });
 
@@ -2166,7 +2171,10 @@
                     console.log("success");
                     $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
                     $("#newActionItem #actionItemDeadline").val(response.Deadline);
-                    $('#newActionItem #silentProcedure').attr('checked', response.SilenceProcedure);
+                    if (response.SilenceProcedure) {
+                        $('#newActionItem #silentProcedure').prop('checked', true);
+                    };
+                    
                     editedActionItemId = response.ActionItemId;
                     editedActionItemNumber = response.ActionItemNumber;
                     
@@ -2181,7 +2189,6 @@
                             } else {
                                 $("#newActionItem #selectExemptions").append(option);
                             }
-
                     });
                     $("#newActionItem #saveActionItem").data('edit-id', response.Id);
                 };
@@ -2203,5 +2210,50 @@
                 $("#selectExemptions")[0].options.add($("#selectFromActionees option:selected")[0]);
             }
         });
+
+        $("#addActionItemForm").on("click", "#deleteIncludedActionee", function (e) {
+            e.preventDefault();
+            if ($("#addActionItemForm #selectActionees option:selected")[0] != null) {
+                var id = $("#addActionItemForm #selectActionees option:selected").val();
+                var meetingId = '@Model.MeetingId';
+                var data = {
+                    Id: id,
+                    MeetingId: meetingId
+                };
+                $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
+                    if (response.Success) {
+                        $("#selectActionees").empty();
+                        $("#selectExemptions").empty();
+                        getActionees(actionItemEditId);
+                    } 
+                    else {
+                        ProcessExceptionMessage(response);
+                    };
+                });
+            }
+        });
+
+
+        $("#addActionItemForm").on("click", "#deleteExemptActionee", function (e) {
+            e.preventDefault();
+            if ($("#addActionItemForm #selectExemptions option:selected")[0] != null) {
+                var id = $("#addActionItemForm #selectExemptions option:selected").val();
+                var meetingId = '@Model.MeetingId';
+                var data = {
+                    Id: id,
+                    MeetingId: meetingId
+                };
+                $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
+                    if (response.Success) {
+                        $("#selectExemptions").empty();
+                        $("#selectActionees").empty();
+                        getActionees(actionItemEditId);
+                    } else {
+                        ProcessExceptionMessage(response);
+                    };
+                });
+            }
+        });
+
     }());
 </script>

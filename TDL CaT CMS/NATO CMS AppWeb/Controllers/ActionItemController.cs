@@ -5,6 +5,7 @@ using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.Entity.Core;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
@@ -77,6 +78,34 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Removes an Actionee from the Action Item Nations Table.
+        /// </summary>
+        /// <param name="viewModel">Containing the MeetingId and the Id of the element to delete.</param>
+        /// <returns>Whether this action was successful or not.</returns>
+        [RequireUserInGroupWithRoleFromMeetingAttribute("MeetingId", Cms.Models.Domain.Account.Roles.Manager)]
+        public JsonResult DeleteActionee(ActionItemViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                repository.ActionItemNationsRepository.Delete(viewModel.Id);
+                returnable.Success = true;
+            }
+            // If the Actionee was added but then removed without saving then the delete will throw
+            // a not found exception. This is expected behavior, send Success = true to allow the JS
+            // to remove the Actionee from the list anyway as they don't yet exist.
+            catch (EntityNotFoundException) 
+            {
+                returnable.Success = true;
+            }
+            catch (EntityException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
         private void CreateNewActionItem(ActionItemViewModel viewModel, SaveResultViewModel returnable)
         {
             var actionItem = new ActionItem();
@@ -107,21 +136,25 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 repository.MeetingActionItemRepository.Save(meetingActionItem);
-                foreach (var nation in viewModel.Nations)
+                if (viewModel.Nations != null)
                 {
-                    var nationItem = repository.ActionItemNationsRepository.Get(air => air.Id == nation.Id).FirstOrDefault();
-                    if (nationItem == null)
+                    foreach (var nation in viewModel.Nations)
                     {
-                        nationItem = new ActionItemNations()
+                        var nationItem = repository.ActionItemNationsRepository.Get(air => air.Id == nation.Id).FirstOrDefault();
+                        if (nationItem == null)
                         {
-                            NationId = nation.Id,
-                            IsIncluded = nation.IsIncluded,
-                            MeetingActionItemId = meetingActionItem.Id
-                        };
+                            nationItem = new ActionItemNations()
+                            {
+                                NationId = nation.Id,
+                                IsIncluded = nation.IsIncluded,
+                                MeetingActionItemId = meetingActionItem.Id
+                            };
+                        }
+                        nationItem.IsIncluded = nation.IsIncluded;
+                        repository.ActionItemNationsRepository.Save(nationItem);
                     }
-                    nationItem.IsIncluded = nation.IsIncluded;
-                    repository.ActionItemNationsRepository.Save(nationItem);
                 }
+
                 returnable.Success = true;
             }
             catch (DbUpdateException ex)
