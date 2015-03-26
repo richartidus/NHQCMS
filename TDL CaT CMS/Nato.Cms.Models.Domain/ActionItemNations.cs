@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class ActionItemNations : DataStoreEntityBase<int>
+    public class ActionItemNations : DataStoreEntityBase
     {
         /// <summary>
         /// Protected constructor for EF.

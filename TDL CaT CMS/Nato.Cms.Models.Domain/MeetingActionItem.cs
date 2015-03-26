@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class MeetingActionItem : DataStoreEntityBase<int>
+    public class MeetingActionItem : DataStoreEntityBase
     {
         protected MeetingActionItem()
         {
