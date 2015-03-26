@@ -18,7 +18,7 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(m => changeProposal.ChangeProposalNumber)
+                    @Html.ActionLink(changeProposal.ChangeProposalNumber,"Document","Documents",new{id=changeProposal.Id},null)           
                 </td>
                 <td>
                     @Html.DisplayFor(m => changeProposal.Title)

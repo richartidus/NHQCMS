@@ -11,6 +11,7 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Section")]
         public int SectionId { get; private set; }
 
+        [ForeignKey("Meeting")]
         public int MeetingId { get; private set; }
 
         public DateTime MovedTime { get; private set; }
@@ -29,6 +30,8 @@ namespace Nato.Cms.Models.Domain
             MovedTime = DateTime.UtcNow;
             MeetingId = meetId;
         }
+
+        public virtual Meeting Meeting { get; set; }
 
         public virtual Section Section { get; set; }
 
