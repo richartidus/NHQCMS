@@ -333,6 +333,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [RequireUserInGroupWithRole("groupId",Account.Roles.Manager)]
+        [GroupSideBar("groupId")]
         public ActionResult Edit(int groupid)
         {
             var homeGroupRepo = GetRepository<HomeGroupModel>();
@@ -361,7 +362,8 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 homeGroupRepo.Save(domainModel);
             }
-            return View("Index", model);
+
+            return RedirectToAction("Index", new {id = model.GroupId });
         }
 
         /// <summary>
