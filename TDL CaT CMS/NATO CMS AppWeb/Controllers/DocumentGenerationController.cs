@@ -290,7 +290,13 @@ namespace Nato.Cms.App.Web.Controllers
             var configurationItem = GetRepository<ConfigurationItem>().Get(request.ConfigurationItemId);
             var currentMeeting = GetCurrentMeeting(configurationItem.Group);
 
-            var newCpNumber = GetChangeProposalDocumentNumber(request.Type, configurationItem, currentUser,
+            var existingMultiDocumentGroup = default(MultiDocumentGroup);
+            if (request.MultiLinkId != null)
+            {
+                existingMultiDocumentGroup = GetRepository<MultiDocumentGroup>().Get((int)request.MultiLinkId);
+            }
+
+            var newCpNumber = GetChangeProposalDocumentNumber(request.Type, configurationItem, existingMultiDocumentGroup, currentUser,
                 currentMeeting, NEW_CHANGE_PROPOSAL_NUMBER);
 
             result.Success = true;
@@ -300,12 +306,12 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         private string GetChangeProposalDocumentNumber
-            (ChangeProposalType type, ConfigurationItem configurationItem, User user, Meeting meeting, int revision)
+            (ChangeProposalType type, ConfigurationItem configurationItem, MultiDocumentGroup existingMultiDocumentGroup, User user, Meeting meeting, int revision)
         {
-            var documentRelevancy = GetDocumentRelevancyLetter(type);
+            var documentRelevancy = GetDocumentRelevancyNumber(type, existingMultiDocumentGroup);
             var nextChangeProposalNumber = GetNextChangeProposalNumber(configurationItem);
 
-            var documentNumber = string.Format("{0}-{1}D-{2}-{3}-{4}-M{5}-R{6}",
+            var documentNumber = string.Format("{0}-{1}-{2:D3}-{3}-{4}-M{5}-R{6}",
                 configurationItem.Group.DocumentPrefix,
                 documentRelevancy,
                 nextChangeProposalNumber,
@@ -317,21 +323,26 @@ namespace Nato.Cms.App.Web.Controllers
             return documentNumber;
         }
 
-        private char GetDocumentRelevancyLetter(ChangeProposalType type)
+        private string GetDocumentRelevancyNumber(ChangeProposalType type, MultiDocumentGroup existingMultiDocumentGroup)
         {
-            var documentRelevancyCharacter = default(char);
+            var documentRelevancyNumber = default(string);
             
             switch (type)
             {
                 case ChangeProposalType.SingleLink:
-                    documentRelevancyCharacter = 'S';
+                    documentRelevancyNumber = "SD";
                     break;
                 case ChangeProposalType.MultiLink:
-                    documentRelevancyCharacter = 'M';
+                    var multiLinkNumber = 1;
+                    if (existingMultiDocumentGroup != null)
+                    {
+                        multiLinkNumber = existingMultiDocumentGroup.Number + 1;
+                    }
+                    documentRelevancyNumber = "MD" + multiLinkNumber;
                     break;
             }
 
-            return documentRelevancyCharacter;
+            return documentRelevancyNumber;
         }
 
         private int GetNextChangeProposalNumber(ConfigurationItem configurationItem)
@@ -491,9 +502,14 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<User>(), GetRepository<Account>()).CmsUser;
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
+                var existingMultiLink = default(MultiDocumentGroup);
+                if (model.ExistingMultilinkId != null)
+                {
+                    existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
+                }
 
                 var documentNumber = GetChangeProposalDocumentNumber(
-                    (ChangeProposalType)model.Type, configurationItem, currentUser, currentMeeting, 0);
+                    (ChangeProposalType)model.Type, configurationItem, existingMultiLink, currentUser, currentMeeting, 0);
 
                 var changeProposalModel = new ChangeProposalModel
                 {

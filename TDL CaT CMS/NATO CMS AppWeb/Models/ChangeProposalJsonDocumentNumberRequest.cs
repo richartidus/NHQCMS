@@ -11,5 +11,7 @@ namespace Nato.Cms.App.Web.Models
         public ChangeProposalType Type { get; set; }
 
         public int ConfigurationItemId { get; set; }
+
+        public int? MultiLinkId { get; set; }
     }
 }

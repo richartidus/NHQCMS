@@ -174,6 +174,10 @@
                 onMultiLinkChange();
             });
 
+            $(multiLinkNumberInput).change(function () {
+                onMultiLinkNumberChange();
+            });
+
             $(configurationItemInput).change(function () {
                 onConfigurationItemChange();
             });
@@ -223,6 +227,14 @@
             } else {
                 inputHelpers.hideInput(multiLinkNumberInput);
             }
+
+            updateDocumentNumber();
+        }
+
+        function onMultiLinkNumberChange() {
+            /// <summary>Updates required fields depending on selected multi link number.</summary>
+
+            updateDocumentNumber();
         }
 
         function onCirChange() {
@@ -338,7 +350,21 @@
         function updateDocumentNumber() {
             //Only try if both the type and configuration item fields have been selected.
             if (typeInput.val() === "" || configurationItemInput.val() === "") {
+                documentNumberSpan.empty();
                 return;
+            }
+
+            if (inputHelpers.getValueAsInt(typeInput) === Enum.ChangeProposalType.MultiLink) {
+                if (multiLinkInput.val() === "") {
+                    documentNumberSpan.empty();
+                    return;
+                }
+
+                if (inputHelpers.getValueAsInt(multiLinkInput) === Enum.ChangeProposalExistingMultiLink.Existing
+                    && multiLinkNumberInput.val() === "") {
+                    documentNumberSpan.empty();
+                    return;
+                }
             }
 
             documentNumberSpan.text("Loading...");
@@ -348,7 +374,7 @@
             }
 
             documentNumberAjaxRequest = $.post("@Url.Action("GetNewChangeProposalNumber", "DocumentGeneration")",
-                { Type: typeInput.val(), ConfigurationItemId: configurationItemInput.val() })
+                { Type: typeInput.val(), ConfigurationItemId: configurationItemInput.val(), MultiLinkId: multiLinkNumberInput.val() })
                 .done(function (response) {
                     if (response.Success === true) {
                         documentNumberSpan.text(response.Values);
