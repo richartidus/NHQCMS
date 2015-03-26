@@ -3,10 +3,10 @@
 
 <!--Styling for the jQuery Validator.-->
 <style type="text/css">
-
     label.error {
         color: #a94442;
     }
+
 </style>
 
 <!--Modals-->
@@ -25,7 +25,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 <button type="button" class="btn btn-danger" data-dismiss="modal" id="strikeThroughAgendaItem">Strike Through</button>
-                
+
             </div>
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
@@ -50,8 +50,27 @@
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 
-<!--End Modlas-->
+<div class="modal fade" id="freeTextModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Free Text</h4>
+            </div>
+            <div class="modal-body">
+                <span class="editable-wrap"><textarea class="editable-controls" rows="12"></textarea></span>
 
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-info" data-dismiss="modal" id="saveFreeTextModal">Save</button>
+
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!--End Modlas-->
 <!--The Ajax warning message-->
 <div id="message" class="alert alert-danger" role="alert" hidden>
     <!--Any Ajax messages will appear here.-->
@@ -88,7 +107,7 @@
         <td>{{group}}</td>
         <td>{{type}}</td>
         <td>{{documentname}}</td>
-        <td><span id="reportFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Reference">Insert Meeting Comments</button></span></td>
+        <td><span id="reportFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Reference" data-toggle="modal" data-target="#freeTextModal">Insert Meeting Comments</button></span></td>
         <td><button class="{{strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">{{strike-button-name}}</button></td>
     </tr>
 </script>
@@ -99,7 +118,7 @@
         <td id="order{{orderid}}">{{order}}</td>
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
-        <td><span id="actionFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Action">Insert Meeting Comments</button></span></td>
+        <td><span id="actionFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Action" data-toggle="modal" data-target="#freeTextModal">Insert Meeting Comments</button></span></td>
         <td><button class="{{action-strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">{{action-strike-button-name}}</button></td>
     </tr>
 </script>
@@ -223,9 +242,9 @@
                     <br>
                 </li>
             </ul>
-    <div class="panel-footer" id="sectionHeaderFreeText">
-        <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header">Insert meeting comments</button>
-    </div>
+            <div class="panel-footer" id="sectionHeaderFreeText">
+                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header" data-toggle="modal" data-target="#freeTextModal">Insert meeting comments</button>
+            </div>
         </div>
         <!--End Section Header-->
         <!--======================================================================================-->
@@ -320,9 +339,9 @@
                     <br>
                 </li>
             </ul>
-    <div class="panel-footer" id="agendaItemFreeText">
-        <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Agenda_Item">Insert meeting comments</button>
-    </div>
+            <div class="panel-footer" id="agendaItemFreeText">
+                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Agenda_Item" data-toggle="modal" data-target="#freeTextModal">Insert meeting comments</button>
+            </div>
         </div>
         <!--End Agenda Item-->
         <!--======================================================================================-->
@@ -371,7 +390,7 @@
                                 <th>Group</th>
                                 <th>Type</th>
                                 <th>Document Name</th>
-                        <th>Meeting Comments</th>
+                                <th>Meeting Comments</th>
                                 <th>Delete</th>
                             </tr>
                         </thead>
@@ -403,7 +422,7 @@
                             <th>Order</th>
                             <th>Description</th>
                             <th>Edit</th>
-                    <th>Meeting Comments</th>
+                            <th>Meeting Comments</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
@@ -869,6 +888,7 @@
             GetAgendaReferences();
             GetReportActions();
             CheckAgendaForCurrentlySelectedDeleted();
+            $("#agendaItemFreeText .btn").attr("id", id);
         });
 
         // [Populate the Section Header drop down]
@@ -902,7 +922,7 @@
                             } else {
                                 var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position);;
                             };
-                           
+
                             $("#dropDownHeader").append(option);
                         });
                         if (currentlySelectedId != null) {
@@ -1399,7 +1419,7 @@
                         $("#actionsEmpty").hide();
                         $("#actionsTable").show();
                         $("#addedAction").empty();
-                        
+
                         $.each(response, function (index, value) {
                             if (value.IsDeleted) {
                                 var templateCopy = $("#reportActionsTemplate").clone().html();
@@ -1514,84 +1534,84 @@
             SaveAction(data);
         });
 
-    $("#referenceTable").on("click", ".decrease", function () {
-        console.log("decrease");
-        var id = $(this).data("decrease-id");
-        console.log(id);
+        $("#referenceTable").on("click", ".decrease", function () {
+            console.log("decrease");
+            var id = $(this).data("decrease-id");
+            console.log(id);
 
-        var data = {
-            Id: id
-        }
-        $.ajax({
-            type: "POST",
-            url: '@Url.Action("DecreaseReferencePosition", "Report")',
-            data: data,
-            success: function () {
-                console.log("success");
-                GetAgendaReferences();
-            },
-            fail: function () {
-                console.log("fail");
+            var data = {
+                Id: id
             }
-        });
-    });
-
-    $("#referenceTable").on("click", ".increase", function () {
-        console.log("increase");
-        var id = $(this).data("increase-id");
-        console.log(id);
-
-        var data = {
-            Id: id
-        }
-        $.ajax({
-            type: "POST",
-            url: '@Url.Action("IncreaseReferencePosition", "Report")',
-            data: data,
-            success: function () {
-                console.log("success");
-                GetAgendaReferences();
-            },
-            fail: function () {
-                console.log("fail");
-            }
-        });
-    });
-
-    $("#ReferenceView").on("click", ".deleteReference", function () {
-        var data = {
-            Id: $(this).data("reference-id"),
-            Setting: true
-        };
-        StrikeReference(data);
-    });
-
-    $("#ReferenceView").on("click", ".removeStrike", function () {
-        var data = {
-            Id: $(this).data("reference-id"),
-            Setting: false
-        };
-        StrikeReference(data);
-    });
-
-    function StrikeReference(data) {
-        $.ajax({
-            type: "POST",
-            url: '@Url.Action("StrikeReference", "Report")',
-            data: data,
-            success: function (response) {
-                if (response.Success) {
-                    console.log("Removal of Strike Reference Successful");
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("DecreaseReferencePosition", "Report")',
+                data: data,
+                success: function () {
+                    console.log("success");
                     GetAgendaReferences();
-                } else {
-                    ProcessExceptionMessage(response);
+                },
+                fail: function () {
+                    console.log("fail");
                 }
-            },
-            fail: function () {
-                console.warn("Removal of Strike Reference entered Fail function!");
+            });
+        });
+
+        $("#referenceTable").on("click", ".increase", function () {
+            console.log("increase");
+            var id = $(this).data("increase-id");
+            console.log(id);
+
+            var data = {
+                Id: id
             }
-        })
-    }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("IncreaseReferencePosition", "Report")',
+                data: data,
+                success: function () {
+                    console.log("success");
+                    GetAgendaReferences();
+                },
+                fail: function () {
+                    console.log("fail");
+                }
+            });
+        });
+
+        $("#ReferenceView").on("click", ".deleteReference", function () {
+            var data = {
+                Id: $(this).data("reference-id"),
+                Setting: true
+            };
+            StrikeReference(data);
+        });
+
+        $("#ReferenceView").on("click", ".removeStrike", function () {
+            var data = {
+                Id: $(this).data("reference-id"),
+                Setting: false
+            };
+            StrikeReference(data);
+        });
+
+        function StrikeReference(data) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("StrikeReference", "Report")',
+                data: data,
+                success: function (response) {
+                    if (response.Success) {
+                        console.log("Removal of Strike Reference Successful");
+                        GetAgendaReferences();
+                    } else {
+                        ProcessExceptionMessage(response);
+                    }
+                },
+                fail: function () {
+                    console.warn("Removal of Strike Reference entered Fail function!");
+                }
+            })
+        }
 
         $("#actionsTable").on("click", ".strikeThroughAction", function () {
             var data = {
@@ -1618,7 +1638,7 @@
                     if (response.Success) {
                         console.log("Removal of Strike Action Successful");
                         GetReportActions();
-                        
+
                     } else {
                         ProcessExceptionMessage(response);
                     }
@@ -1715,15 +1735,18 @@
 
         });
 
-        $("#sectionHeaderFreeText .btn").on("click", function () {
+        $("#agendaItemFreeText .btn").on("click", function () {
             $('#dropDownAgenda').trigger('change');
         });
 
-        $(".freeText").on("click", function () {
-            var id = $(this).val();
-            var ReportSectionType = $(this).data('data-ident');
-            alert("yay" + id + ReportSectionType);
+        $(".page-content").on("click", ".freeText", function () {
+            var id = $(this).attr("id");
+            var ReportSectionType = $(this).data('ident');
+
         });
+
+        $.getJSON('@Url.Action("")')
+
 
     }());
 </script>
