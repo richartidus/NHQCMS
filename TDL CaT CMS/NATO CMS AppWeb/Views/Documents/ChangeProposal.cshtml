@@ -56,66 +56,114 @@
     </div>
 </div>
 
-<h3>Revisions</h3>
-<table class="table table-condensed">
-    <thead>
-        <tr>
-            <th>Revision Number</th>
-            <th>Meeting</th>
-            <th>Date</th>
-            <th>Electronic Copy</th>
-        </tr>
-    </thead>
-    @foreach (var revision in Model.Revisions)
-    {
-        <tr>
-            <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
-            <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
-            <td>@Html.DisplayFor(m => revision.Date)</td>
-            <td>@Html.DisplayFor(m => revision.FileName)</td>
-        </tr>
-
-    }
-</table>
-<h3>Comment Sheets</h3>
-<table class="table table-condensed">
-    <thead>
-        <tr>
-            <th>Meeting</th>
-            <th>Nation</th>
-            <th>Accepted Date</th>
-            <th>Electronic Copy</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    @foreach (var comment in Model.Comments)
-    {
-        <tr>
-            <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
-            <td>@Html.DisplayFor(m => comment.Nation)</td>
-            <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
-            <td>@Html.DisplayFor(m => comment.Name)</td>
-            <td>@Html.DisplayFor(m=>comment.Status)</td>
-        </tr>
-    }
-</table>
-<h3>Movements</h3>
-<table class="table table-condensed">
-    <thead>
-    <tr>
-        <th>Section</th>
-        <th>Meeting</th>
-        <th>Date</th>
-    </tr>
-    </thead>
-    
-        @foreach (var movement in Model.Movements)
-        {
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Revisions</h3>
+    </div>
+    <div class="panel-body">
+        <table class="table table-condensed">
+            <thead>
             <tr>
-                <td>@Html.DisplayFor(m => movement.Section)</td>
-                <td>@Html.DisplayFor(m => movement.Meeting)</td>
-                <td>@Html.DisplayFor(m=>movement.Date)</td>
-            </tr>            
-        }
-            
-</table>
+                <th>Revision Number</th>
+                <th>Meeting</th>
+                <th>Date</th>
+                <th>Electronic Copy</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var revision in Model.Revisions)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
+                    <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
+                    <td>@Html.DisplayFor(m => revision.Date)</td>
+                    <td>@Html.DisplayFor(m => revision.FileName)</td>
+                </tr>
+
+            }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4">
+                        <button class="btn btn-success">New Revision</button>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Comment Sheets</h3>
+    </div>
+    <div class="panel-body">
+        <table class="table table-condensed">
+            <thead>
+                <tr>
+                    <th>Meeting</th>
+                    <th>Nation</th>
+                    <th>Accepted Date</th>
+                    <th>Electronic Copy</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (var comment in Model.Comments)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
+                        <td>@Html.DisplayFor(m => comment.Nation)</td>
+                        <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
+                        <td>@Html.DisplayFor(m => comment.Name)</td>
+                        <td>@Html.DisplayFor(m => comment.Status)</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="5">
+                        <button class="btn btn-success">New Comment</button>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Movements</h3>
+    </div>
+    <div class="panel-body">
+        <table class="table table-condensed">
+            <thead>
+                <tr>
+                    <th>Section</th>
+                    <th>Meeting</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (var movement in Model.Movements)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => movement.Section)</td>
+                        <td>@Html.DisplayFor(m => movement.Meeting)</td>
+                        <td>@Html.DisplayFor(m => movement.Date)</td>
+                        <td> <button class="btn btn-danger"><span class="glyphicon glyphicon-trash"></span></button></td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4">
+                        <button class="btn btn-success"> New Movement</button>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
