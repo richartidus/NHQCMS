@@ -24,6 +24,7 @@ namespace Nato.Cms.Models.Domain
         public virtual Group Group{ get; set; }
         
 
+
         /// <summary>
         /// Header content of the home page
         /// </summary>
@@ -51,6 +52,24 @@ namespace Nato.Cms.Models.Domain
         public HomeGroupModel(int id=default(int)):base(id)
         {
             QuickLinks = new List<HomeGroupLinkModel>();
+        }
+
+
+        /// <summary>
+        /// Create a new Home Model
+        /// </summary>
+        /// <param name="group">Group to be attributed to the Home Model</param>
+        /// <returns>New Home Group Model</returns>
+        public static HomeGroupModel CreateInstance(Group group = null)
+        {
+            var newModel = new HomeGroupModel()
+            {
+                WelcomeMessageHeader = "Welcome",
+                WelcomeMessage = "Welcome to the landing page",
+                Group = group,
+                QuickLinks = new List<HomeGroupLinkModel>()
+            };
+            return newModel;
         }
 
 

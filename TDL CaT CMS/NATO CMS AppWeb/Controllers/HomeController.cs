@@ -10,6 +10,7 @@ using System.Web.Mvc;
 using System.Web.UI.HtmlControls;
 using Nato.Cms.Domain.Repositories;
 using System;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -33,33 +34,17 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 homeModel = GetRepository<HomeGroupModel>().Get(m => m.Group == null).FirstOrDefault();
             
-                homeModel.WelcomeMessage = ParseBBCode(homeModel.WelcomeMessage);
+                homeModel.WelcomeMessage = HomeViewHelper.ParseBBCode(homeModel.WelcomeMessage);
             }
             catch (NullReferenceException ex)
             {
-              homeModel = NewHomeModel();
+              homeModel = HomeGroupModel.CreateInstance();
               GetRepository<HomeGroupModel>().Save(homeModel);
             }
             var viewModel = ConvertToViewModel(homeModel);
             return View(viewModel);
         }
 
-        /// <summary>
-        /// Create a new Home Model
-        /// </summary>
-        /// <param name="group">Group to be attributed to the Home Model</param>
-        /// <returns>New Home Group Model</returns>
-        private HomeGroupModel NewHomeModel(Group group = null)
-    {
-        var newModel = new HomeGroupModel()
-        {
-            WelcomeMessageHeader = "Welcome",
-            WelcomeMessage = "Welcome to the landing page",
-            Group = group,
-            QuickLinks = new List<HomeGroupLinkModel>()
-        };
-        return newModel;
-    }
 
         public ActionResult TravelersInfo()
         {
@@ -131,30 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
-        private string ParseBBCode(string bbCode)
-        {
-            bbCode = bbCode.Replace("\r\n", "[br]");
-            var parser = new BBCodeParser(new[]
-                {
-                    new BBTag("b", "<b>", "</b>"),
-                    new BBTag("br", "<br/>",""),
-                    new BBTag("i", "<span style=\"font-style:italic;\">", "</span>"), 
-                    new BBTag("u", "<span style=\"text-decoration:underline;\">", "</span>"), 
-                    new BBTag("code", "<pre class=\"prettyprint\">", "</pre>"), 
-                    new BBTag("img", "<img src=\"${content}\" />", "", false, true), 
-                    new BBTag("quote", "<blockquote>", "</blockquote>"), 
-                    new BBTag("list", "<ul>", "</ul>"), 
-                    new BBTag("*", "<li>", "</li>", true, false), 
-                    new BBTag("url", "<a href=\"${href}\">", "</a>", new BBAttribute("href", ""), new BBAttribute("href", "href")), 
-                });
 
-
-            return parser.ToHtml(bbCode);
-        }
-
-
-
-      
         private HomeGroupViewModel ConvertToViewModel(HomeGroupModel homeModel)
         {
             var viewModel = new HomeGroupViewModel()

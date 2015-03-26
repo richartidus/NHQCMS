@@ -298,12 +298,27 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
+            HomeGroupModel homeModel;
+            var homeGroupRepo = GetRepository<HomeGroupModel>();
             var group = GetRepository<Group>().Get(id);
             var groupView = ConvertToViewModel(group);
             groupView.DocumentTypes = GetRepository<DocumentType>().Get().Select(dt => dt).ToList();
 
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(),GetRepository<Account>());
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
+
+            homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
+
+            if(homeModel != null)
+            {
+                homeModel.WelcomeMessage = HomeViewHelper.ParseBBCode(homeModel.WelcomeMessage);
+            }
+            else
+            {
+                homeModel = HomeGroupModel.CreateInstance();
+            }
+
+
 
             return View("Index", groupView);
         }
