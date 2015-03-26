@@ -7,50 +7,54 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Enums;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class NoCurrentMeetingException : Exception
-    {
-        /// <summary>
-        /// Thrown when there is no current meeting for a group.
-        /// </summary>
-        /// <param name="message">The exception message.</param>
-        public NoCurrentMeetingException(string message) : base(message) { }
-    }
-
+    /// <summary>
+    /// Controller with actions to generate new documents.
+    /// </summary>
     public class DocumentGenerationController : CmsController
     {
+        /// <summary>
+        /// Service to use for accessing ASP.NET Membership information.
+        /// </summary>
+        private readonly IMembershipService m_membershipService;
 
-        private readonly IMembershipService _membershipService;
-        private readonly IProfileService _profileService;
+        /// <summary>
+        /// Service to use for accessing ASP.NET Profile information.
+        /// </summary>
+        private readonly IProfileService m_profileService;
 
+        /// <summary>
+        /// Logger to write event messages to.
+        /// </summary>
         private readonly ILogger m_logger;
 
         /// <summary>
-        /// Constructor
+        /// Creates a new DocumentGenerationController.
         /// </summary>
-        /// <param name="repositoryFacade"></param>
-        /// <param name="membershipService"></param>
-        /// <param name="profileService"></param>
-        /// <param name="logger"></param>
-        public DocumentGenerationController(UnitOfWork unitOfWork, IMembershipService membershipService,IProfileService profileService, ILogger logger):base(unitOfWork)
+        /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
+        /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
+        /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
+        /// <param name="logger">Logger to write event messages to.</param>
+        public DocumentGenerationController(
+            UnitOfWork unitOfWork, IMembershipService membershipService,IProfileService profileService, ILogger logger)
+            : base(unitOfWork)
         {
-            _membershipService = membershipService;
-            _profileService = profileService;
+            m_membershipService = membershipService;
+            m_profileService = profileService;
             m_logger = logger;
         }
-
 
         /// <summary>
         /// Index for document generation, gets user to select the group they wish to generate a document for
@@ -58,16 +62,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            User user = GetRepository<User>().Get()
-                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser));
-            var userAccount = GetRepository<Account>().Get().Where(ua => ua.User.Equals(user));
+            //User user = GetRepository<User>().Get()
+            //    .First(u => u.Equals(SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser));
+            //var userAccount = GetRepository<Account>().Get().Where(ua => ua.User.Equals(user));
 
-            GenerateDocumentViewModel model = new GenerateDocumentViewModel
-            {
-                Groups = userAccount.Select(ua => ua.Group).ToList(),
-            };
+            //GenerateDocumentViewModel model = new GenerateDocumentViewModel
+            //{
+            //    Groups = userAccount.Select(ua => ua.Group).ToList(),
+            //};
 
-            return View(model);
+            //return View(model);
+
+            throw new NotImplementedException();
         }
 
         [GroupSideBar("groupId")]
@@ -227,8 +233,13 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
+        } 
 
+        /// <summary>
+        /// Handles a request to create a new working paper document.
+        /// </summary>
+        /// <param name="model">Data to use to create the document.</param>
+        /// <returns>FileStream containing the generated document or a view on error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireUserInGroup("GroupId")]
@@ -241,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                     GetRepository<User>(), GetRepository<Account>()).CmsUser;
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
@@ -285,7 +296,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var result = new JsonContainer();
 
-            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                 GetRepository<User>(), GetRepository<Account>()).CmsUser;
             var configurationItem = GetRepository<ConfigurationItem>().Get(request.ConfigurationItemId);
             var currentMeeting = GetCurrentMeeting(configurationItem.Group);
@@ -296,76 +307,14 @@ namespace Nato.Cms.App.Web.Controllers
                 existingMultiDocumentGroup = GetRepository<MultiDocumentGroup>().Get((int)request.MultiLinkId);
             }
 
-            var newCpNumber = GetChangeProposalDocumentNumber(request.Type, configurationItem, existingMultiDocumentGroup, currentUser,
-                currentMeeting, NEW_CHANGE_PROPOSAL_NUMBER);
+            var cpNumberBuilder = new ChangeProposalNumberBuilder(UnitOfWork);
+            var newCpNumber = cpNumberBuilder.GetChangeProposalDocumentNumber(
+                request.Type, configurationItem, existingMultiDocumentGroup, currentUser, currentMeeting, NEW_CHANGE_PROPOSAL_NUMBER);
 
             result.Success = true;
             result.Values = newCpNumber;
 
             return Json(result);
-        }
-
-        private string GetChangeProposalDocumentNumber
-            (ChangeProposalType type, ConfigurationItem configurationItem, MultiDocumentGroup existingMultiDocumentGroup, User user, Meeting meeting, int revision)
-        {
-            var documentRelevancy = GetDocumentRelevancyNumber(type, existingMultiDocumentGroup);
-            var nextChangeProposalNumber = GetNextChangeProposalNumber(configurationItem);
-
-            var documentNumber = string.Format("{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}-R{6}",
-                configurationItem.Group.DocumentPrefix,
-                documentRelevancy,
-                nextChangeProposalNumber,
-                configurationItem.Abbreviation,
-                user.GetParticipatingEntity().Abbreviation,
-                meeting.Number,
-                revision);
-
-            return documentNumber;
-        }
-
-        private string GetDocumentRelevancyNumber(ChangeProposalType type, MultiDocumentGroup existingMultiDocumentGroup)
-        {
-            var documentRelevancyNumber = default(string);
-            
-            switch (type)
-            {
-                case ChangeProposalType.SingleLink:
-                    documentRelevancyNumber = "SD";
-                    break;
-                case ChangeProposalType.MultiLink:
-                    var multiLinkNumber = 1;
-                    if (existingMultiDocumentGroup != null)
-                    {
-                        multiLinkNumber = existingMultiDocumentGroup.Number;
-                    }
-                    documentRelevancyNumber = string.Format("MD{0:D3}", multiLinkNumber);
-                    break;
-            }
-
-            return documentRelevancyNumber;
-        }
-
-        private int GetNextChangeProposalNumber(ConfigurationItem configurationItem)
-        {
-            var nextChangeProposalNumber = 1;
-            
-            var highestChangeProposal = GetHighestChangeProposal(configurationItem);
-            if (highestChangeProposal != null)
-            {
-                nextChangeProposalNumber = highestChangeProposal.Number + 1;
-            }
-
-            return nextChangeProposalNumber;
-        }
-
-        private ChangeProposal GetHighestChangeProposal(ConfigurationItem configurationItem)
-        {
-            var highestChangeProposal = GetRepository<ChangeProposal>()
-                .Get(changeProposal => changeProposal.ConfigurationItem.Id == configurationItem.Id)
-                .OrderByDescending(changeProposal => changeProposal.Number)
-                .FirstOrDefault();
-
-            return highestChangeProposal;
         }
 
         /// <summary>
@@ -410,7 +359,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                     GetRepository<User>(), GetRepository<Account>()).CmsUser;
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
@@ -498,7 +447,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                     GetRepository<User>(), GetRepository<Account>()).CmsUser;
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
@@ -508,7 +457,8 @@ namespace Nato.Cms.App.Web.Controllers
                     existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
                 }
 
-                var documentNumber = GetChangeProposalDocumentNumber(
+                var cpNumberBuilder = new ChangeProposalNumberBuilder(UnitOfWork);
+                var documentNumber = cpNumberBuilder.GetChangeProposalDocumentNumber(
                     (ChangeProposalType)model.Type, configurationItem, existingMultiLink, currentUser, currentMeeting, 0);
 
                 var changeProposalModel = new ChangeProposalModel
@@ -561,7 +511,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
-            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                 GetRepository<User>(), GetRepository<Account>()).CmsUser;
 
             var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
@@ -636,7 +586,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
-            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                 GetRepository<User>(), GetRepository<Account>()).CmsUser;
 
             var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);

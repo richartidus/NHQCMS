@@ -50,12 +50,15 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DocumentService\ChangeProposalCreator.cs" />
+    <Compile Include="DocumentService\ChangeProposalNumberBuilder.cs" />
     <Compile Include="DocumentService\CustomXmlPartNotFoundException.cs" />
     <Compile Include="DocumentService\ChangeProposalModel.cs" />
     <Compile Include="DocumentService\DocumentFactory.cs" />
     <Compile Include="DocumentService\DocumentModel.cs" />
     <Compile Include="DocumentService\BaseDocumentCreator.cs" />
     <Compile Include="DocumentService\DocumentTypes.cs" />
+    <Compile Include="DocumentService\Enums\ChangeProposalExistingMultiLink.cs" />
+    <Compile Include="DocumentService\Enums\ChangeProposalType.cs" />
     <Compile Include="DocumentService\IDocumentCreator.cs" />
     <Compile Include="DocumentService\UnhandledSharePointContentTypeException.cs" />
     <Compile Include="DocumentService\XDocumentExtensions.cs" />
