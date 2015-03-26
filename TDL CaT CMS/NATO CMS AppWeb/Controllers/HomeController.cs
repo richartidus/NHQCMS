@@ -11,6 +11,7 @@ using System.Web.UI.HtmlControls;
 using Nato.Cms.Domain.Repositories;
 using System;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -63,6 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Edit()
         {
             var viewModel = HomeViewHelper.ConvertToViewModel(
@@ -73,6 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
+        [RequireSuperUser]
         public ActionResult Edit(HomeGroupViewModel model)
         {
             var homeGroupRepo = GetRepository<HomeGroupModel>();

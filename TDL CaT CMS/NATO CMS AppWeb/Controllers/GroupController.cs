@@ -290,10 +290,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a view to manage a specifice group
+        /// Returns the landing page of a specific group
         /// </summary>
         /// <param name="id">Id of the group</param>
-        /// <returns>View for managing a group</returns>
+        /// <returns>Landing page of the group</returns>
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
@@ -323,6 +323,29 @@ namespace Nato.Cms.App.Web.Controllers
 
 
             return View("Index", viewModel);
+        }
+
+
+        /// <summary>
+        /// Returns a view for editing the landing page of a specific group
+        /// </summary>
+        /// <param name="groupid"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [RequireUserInGroupWithRole("groupId",Account.Roles.Manager)]
+        public ActionResult Edit(int groupid)
+        {
+            var homeGroupRepo = GetRepository<HomeGroupModel>();
+            var domainModel = homeGroupRepo.Get(m => m.GroupId == groupid).FirstOrDefault();
+            var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        public ActionResult Edit(HomeGroupViewModel model)
+        {
+            return View("Edit", model);
         }
 
         /// <summary>
