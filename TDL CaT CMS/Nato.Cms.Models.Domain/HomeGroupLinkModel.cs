@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class HomeGroupLinkModel : DataStoreEntityBase<int>
+    public class HomeGroupLinkModel : DataStoreEntityBase
     {
     
 

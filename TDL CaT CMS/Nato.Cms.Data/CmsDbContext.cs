@@ -82,7 +82,6 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
             modelBuilder.Configurations.Add(new AgendaMap());
-            modelBuilder.Configurations.Add(new HomePageLinklMap());
         }
 
         /// <summary>

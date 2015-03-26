@@ -404,10 +404,6 @@
     <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.Designer.cs">
       <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201503121704518_AddHomePageModel.cs" />
-    <Compile Include="Migrations\201503121704518_AddHomePageModel.Designer.cs">
-      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201503091733295_add-agenda.cs" />
     <Compile Include="Migrations\201503091733295_add-agenda.Designer.cs">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
@@ -415,6 +411,7 @@
     <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.cs" />
     <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.Designer.cs">
       <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201503121704518_AddHomePageModel.cs" />
     <Compile Include="Migrations\201503121704518_AddHomePageModel.Designer.cs">
       <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
@@ -550,10 +547,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Extensions\VotingPeriodRepository.cs" />
     <Compile Include="UnitOfWork.cs" />
-    <Compile Include="Repositories\HomeGroupLinkModelRepository.cs" />
-    <Compile Include="Repositories\HomeGroupModelRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IHomeGroupLinkRepository.cs" />
-    <Compile Include="Repositories\RepositoryInterfaces\IHomeGroupModelRepository.cs" />
     <Compile Include="Specification.cs" />
     <Compile Include="SpecificationBuilder.cs" />
     <Compile Include="SqlErrorHandler.cs" />
@@ -882,9 +875,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.resx">
       <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
-      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
