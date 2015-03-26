@@ -15,7 +15,6 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class ActionItemController : CmsController
     {
-       
 
         /// <summary>
         /// Constructor with simple repository pattern.
@@ -130,6 +129,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Description = viewModel.ActionDescription,
                 MeetingId = viewModel.MeetingId,
                 SilenceProcedure = viewModel.SilenceProcedure,
+                All = viewModel.All,
+                ReportAgendaItemId = viewModel.AgendaItemId
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             try
@@ -185,7 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public JsonResult GetActionItemsForMeeting(ActionItemViewModel viewModel)
         {
-            var response = FindMeetingActionsForMeeting(viewModel.MeetingId);
+            var response = FindMeetingActionsForMeeting(viewModel);
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
@@ -312,7 +313,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Deadline = Convert.ToDateTime(viewModel.Deadline),
                 Description = viewModel.ActionDescription,
                 SilenceProcedure = viewModel.SilenceProcedure,
-                MeetingId = viewModel.MeetingId
+                MeetingId = viewModel.MeetingId,
+                All = viewModel.All,
+                ReportAgendaItemId = viewModel.AgendaItemId
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             GetRepository<MeetingActionItem>().Save(meetingActionItem);
@@ -326,15 +329,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingActionItem">Takes the Id of this.</param>
         private void CreateActionItemNations(ActionItemViewModel viewModel, MeetingActionItem meetingActionItem)
         {
-            foreach (var nation in viewModel.Nations)
+            if (viewModel.Nations != null)
             {
-                var actionItemNation = new ActionItemNations
+                foreach (var nation in viewModel.Nations)
                 {
-                    IsIncluded = nation.IsIncluded,
-                    NationId = nation.Id,
-                    MeetingActionItemId = meetingActionItem.Id
-                };
-                GetRepository<ActionItemNations>().Save(actionItemNation);
+                    var actionItemNation = new ActionItemNations
+                    {
+                        IsIncluded = nation.IsIncluded,
+                        NationId = nation.Id,
+                        MeetingActionItemId = meetingActionItem.Id,
+
+                    };
+                    GetRepository<ActionItemNations>().Save(actionItemNation);
+                }
             }
         }
 
@@ -360,8 +367,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public JsonResult GetPreviousMeetingActions(ActionItemViewModel viewModel)
         {
-            var previousMeetingId = viewModel.MeetingId - 1;
-            var response = FindMeetingActionsForMeeting(previousMeetingId);
+            viewModel.MeetingId = viewModel.MeetingId - 1;
+            var response = FindMeetingActionsForMeeting(viewModel);
             response = OrderMeetingActions(response);
             return Json(response, JsonRequestBehavior.AllowGet);
         }
@@ -383,7 +390,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public JsonResult GetMeetingActions(ActionItemViewModel viewModel)
         {
-            var response = FindMeetingActionsForMeeting(viewModel.MeetingId);
+            var response = FindMeetingActionsForMeeting(viewModel);
             response = OrderMeetingActions(response);
             return Json(response, JsonRequestBehavior.AllowGet);
         }
@@ -393,10 +400,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
-        private List<ActionItemViewModel> FindMeetingActionsForMeeting(int meetingId)
+        private List<ActionItemViewModel> FindMeetingActionsForMeeting(ActionItemViewModel viewModel)
         {
-            var meetingActionItems = GetMeetingActionItems(meetingId);
-            var meetingActionItemNations = GetMeetingActionItemsNations(meetingId);
+            var meetingActionItems = GetMeetingActionItems(viewModel.MeetingId, viewModel.AgendaItemId);
+            var meetingActionItemNations = GetMeetingActionItemsNations(viewModel.MeetingId);
             var response = FormulateActionItemViewModel(meetingActionItems, meetingActionItemNations);
             return response;
         }
@@ -438,7 +445,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Deadline = Convert.ToString(meetingActionItem.Deadline),
                 Nations = nationsViewModel,
                 SilenceProcedure = meetingActionItem.SilenceProcedure,
-                MeetingNumber = meetingActionItem.ActionItem.Meeting.Number
+                MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
+                All = meetingActionItem.All
             };
             return actionItemViewModel;
         }
@@ -494,10 +502,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
-        private IEnumerable<MeetingActionItem> GetMeetingActionItems(int meetingId)
+        private IEnumerable<MeetingActionItem> GetMeetingActionItems(int meetingId, int agendaItemId)
         {
-            var meetingActionItems =  GetRepository<MeetingActionItem>()
-                .Get(mai => mai.MeetingId == meetingId);
+            var meetingActionItems = GetRepository<MeetingActionItem>()
+                .Get(mai => mai.MeetingId == meetingId)
+                .Where(m => m.ReportAgendaItemId == agendaItemId);
             return meetingActionItems;
         }
     }

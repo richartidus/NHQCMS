@@ -26,6 +26,11 @@ namespace Nato.Cms.Data.ModelMapping
              HasRequired(r => r.Meeting)
                 .WithMany()
                 .WillCascadeOnDelete(false);
+
+
+             HasRequired(r => r.ReportAgendaItem)
+                .WithMany()
+                .WillCascadeOnDelete(false);
         }
     }
 }

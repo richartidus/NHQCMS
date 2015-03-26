@@ -36,6 +36,11 @@ namespace Nato.Cms.Models.Domain
         public bool SilenceProcedure { get; set; }
 
         /// <summary>
+        /// All the nations and SC's
+        /// </summary>
+        public bool All { get; set; }
+
+        /// <summary>
         /// Foreign key for an Action Item.
         /// </summary>
         [ForeignKey("ActionItem")]
@@ -43,6 +48,12 @@ namespace Nato.Cms.Models.Domain
 
         [ForeignKey("Meeting")]
         public int MeetingId { get; set; }
+
+        /// <summary>
+        /// The Report Agenda Item that the Meeting Action Item belongs to.
+        /// </summary>
+        [ForeignKey("ReportAgendaItem")]
+        public int ReportAgendaItemId { get; set; }
 
         /// <summary>
         /// Object relational link to an Action Item.
@@ -53,5 +64,10 @@ namespace Nato.Cms.Models.Domain
         /// Object relational link to meeting.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
+
+        /// <summary>
+        /// Object relational link to a meeting.
+        /// </summary>
+        public virtual Report ReportAgendaItem { get; set; }
     }
 }

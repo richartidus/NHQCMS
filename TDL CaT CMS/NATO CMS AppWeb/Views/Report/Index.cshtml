@@ -102,6 +102,7 @@
                         <br />
                         <label for="allNations" class="control-label">Manage Actionees:</label><br />
 
+                        
                         <label for="selectFromActionees" class="control-label">Select From Actionees</label><br />
                         <div class="row">
                             <div class="col-md-4 text-right">
@@ -113,6 +114,12 @@
                                     <button id="addNationToExemptActionees" class="btn btn-default btn-sm">Exempt</button>
                                 </div>
                             </div>
+
+                            <label for="allNationsSCs" class="control-label">All nations and SC's:</label>
+                            <br />
+                            <input name="allNationsSCs" id="allNationsSCs" type="checkbox">
+                            <br />
+
                         </div>
                         <hr />
                         <div class="row">
@@ -604,6 +611,7 @@
         // Hide on initial setup.
         $("#reportSectionHeaderException").hide();
         $("#reportAgendaItem").hide();
+        $("#reportActions").hide();
         $("#ReferenceView").hide();
         $("#reportActions").hide();
         $("#agendaItemUnDeleteButton").hide();
@@ -670,7 +678,7 @@
                 item.preventDefault();
             });
 
-            GetActionItems(@Model.MeetingId);
+            
 
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
@@ -1067,6 +1075,7 @@
             GetAgendaReferences();
             GetReportActions();
             CheckAgendaForCurrentlySelectedDeleted();
+            GetActionItems('@Model.MeetingId', id);
         });
 
         // [Populate the Section Header drop down]
@@ -1160,13 +1169,17 @@
                         $("#dropDownAgenda").show();
                         $("#reportActions").show();
                         $("#ReferenceView").show();
+                        $("#reportSectionHeaders").show();
                         // Anything that belongs to an Agenda should now become visible within the DOM.
                         if (currentlySelectedId != null) {
                             $("#dropDownAgenda").val(currentlySelectedId);
+
                         }
                         CheckAgendaForCurrentlySelectedDeleted();
                         DisplayReferences();
                         GetReportActions();
+                        EnableActionItems();
+                        GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
                     } else {
                         console.warn("No Agenda Items Found!");
                         var message = "No Agenda Items Found!";
@@ -1174,6 +1187,8 @@
                         $("#dropDownAgenda").hide();
                         $("#ReferenceView").hide();
                         $("#reportActions").hide();
+                        $("#reportActions").hide();
+
                     }
                 },
                 fail: function (response) {
@@ -1183,6 +1198,11 @@
                     AgendaItemsNonexistent(message);
                 }
             });
+        };
+
+        function EnableActionItems() {
+            $("#reportActions").show();
+            GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
         };
 
         function CheckAgendaForCurrentlySelectedDeleted() {
@@ -1930,7 +1950,7 @@
 
         $("#saveActionItem").on("click", function () {
             var id = $(this).data('edit-id');
-            SaveActionItem(id);
+            SaveActionItem(id, $('select[id="dropDownAgenda"]').val());
         });
 
         $("#toggleActionee").on("click", function (e) {
@@ -2032,6 +2052,8 @@
             getActionees();
             $("#addActionItemForm").trigger("reset");
             $("#saveActionItem").data('edit-id', null);
+            $("#selectActionees").empty();
+            $("#selectExemptions").empty();
         });
 
         function SaveActionItem(id) {
@@ -2075,17 +2097,20 @@
                 SilenceProcedure: $('#silentProcedure').prop('checked'),
                 ActionItemId: actionItemId,
                 ActionItemNumber: actionItemNumber,
-                Edited: isEdited
+                Edited: isEdited,
+                All: $('#allNationsSCs').prop('checked'),
+                AgendaItemId: $('select[id="dropDownAgenda"]').val()
             };
             $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
                 $('.close').click();
-                GetActionItems(@Model.MeetingId);
+                GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
             });
         };
 
         function PopulateExistingActionItemsDropdown() {
             var data = {
                 meetingId: '@Model.MeetingId',
+
             };
             $.post('@Url.Action("GetPreviousMeetingActions", "ActionItem")', data, function (response) {
                 if (response === "") {
@@ -2130,9 +2155,10 @@
         });
 
 
-        function GetActionItems(meetingId) {
+        function GetActionItems(meetingId, agendaItemId) {
             var data = {
-                MeetingId: meetingId
+                MeetingId: meetingId,
+                AgendaItemId: agendaItemId
             };
             $.getJSON("@Url.Action("GetActionItemsForMeeting", "ActionItem")", data, function (response) {
                 $('#actionItemTable').empty();
@@ -2169,7 +2195,7 @@
                 Id: ActionItemId
             };
             $.post('@Url.Action("DeleteActionItem", "ActionItem")', data, function (data) {
-                GetActionItems(@Model.MeetingId);
+                GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
             });
         });
 

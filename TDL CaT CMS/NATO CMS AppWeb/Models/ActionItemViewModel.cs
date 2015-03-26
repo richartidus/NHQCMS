@@ -29,6 +29,11 @@ namespace Nato.Cms.App.Web.Models
         public int? ActionItemNumber { get; set; }
 
         /// <summary>
+        /// The Report Agenda Item that the Action Item belongs to.
+        /// </summary>
+        public int AgendaItemId { get; set; }
+
+        /// <summary>
         /// Meeting that the Action Item belongs to.
         /// </summary>
         public int MeetingId { get; set; }
@@ -60,6 +65,11 @@ namespace Nato.Cms.App.Web.Models
         /// This can change from one meeting to another.
         /// </summary>
         public bool SilenceProcedure { get; set; }
+
+        /// <summary>
+        /// When True, All Nations and SC's are selected.
+        /// </summary>
+        public bool All { get; set; }
 
         /// <summary>
         /// When editing an Action Item, the Action Item has to exist within the Database. 

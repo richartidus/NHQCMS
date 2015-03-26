@@ -420,6 +420,14 @@
     <Compile Include="Migrations\201503170936538_addMeetingIdToMeetingActionItem.Designer.cs">
       <DependentUpon>201503170936538_addMeetingIdToMeetingActionItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503261318472_AddAllNationsAndSCs.cs" />
+    <Compile Include="Migrations\201503261318472_AddAllNationsAndSCs.Designer.cs">
+      <DependentUpon>201503261318472_AddAllNationsAndSCs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503261346362_AddReportAgendaItemFKToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201503261346362_AddReportAgendaItemFKToMeetingActionItem.Designer.cs">
+      <DependentUpon>201503261346362_AddReportAgendaItemFKToMeetingActionItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -892,6 +900,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503170936538_addMeetingIdToMeetingActionItem.resx">
       <DependentUpon>201503170936538_addMeetingIdToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503261318472_AddAllNationsAndSCs.resx">
+      <DependentUpon>201503261318472_AddAllNationsAndSCs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503261346362_AddReportAgendaItemFKToMeetingActionItem.resx">
+      <DependentUpon>201503261346362_AddReportAgendaItemFKToMeetingActionItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
