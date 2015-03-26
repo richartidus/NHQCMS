@@ -341,11 +341,55 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Saves the model to the database
+        /// </summary>
+        /// <param name="model">Model to save to the database</param>
+        /// <returns>View with updated model details</returns>
         [HttpPost]
         [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
         public ActionResult Edit(HomeGroupViewModel model)
         {
+            var homeGroupRepo = GetRepository<HomeGroupModel>();
+            var homelinksRepo = GetRepository<HomeGroupLinkModel>();
+            if(ModelState.IsValid)
+            {
+                var domainModel = model.ConvertToDomainModel();
+                foreach(var link in domainModel.QuickLinks)
+                {
+                    homelinksRepo.Save(link);
+                }
+                homeGroupRepo.Save(domainModel);
+            }
             return View("Edit", model);
+        }
+
+        [HttpGet]
+        public PartialViewResult AddLink(string linkText, string linkUrl)
+        {
+            var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
+            if (!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
+            {
+                var newLink = new HomeGroupLinkModel()
+                {
+                    DisplayText = linkText,
+                    RedirectLink = linkUrl
+                };
+                model.QuickLinks.Add(newLink);
+                GetRepository<HomeGroupModel>().Save(model);
+            }
+
+            var viewModel = HomeViewHelper.ConvertToViewModel(model);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
+        }
+
+        [HttpGet]
+        public PartialViewResult RemoveLink(int linkID)
+        {
+            GetRepository<HomeGroupLinkModel>().Delete(linkID);
+            var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
+            var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
         /// <summary>
