@@ -7,7 +7,9 @@ namespace Nato.Cms.Models.Domain
 {
     public class HomeGroupLinkModel : DataStoreEntityBase
     {
-    
+
+
+        public int HomeGroupModelID { get; set; }
 
         /// <summary>
         /// The display text of the link

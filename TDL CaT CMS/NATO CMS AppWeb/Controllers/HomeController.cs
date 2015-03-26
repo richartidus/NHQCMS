@@ -5,7 +5,6 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Web;
-using System.Web;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.UI.HtmlControls;
@@ -33,12 +32,10 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 homeModel = GetRepository<HomeGroupModel>().Get(m => m.Group == null).FirstOrDefault();
-                var links = GetRepository<HomeGroupLinkModel>().Get(m => m.Id == homeModel.Id) as ICollection<HomeGroupLinkModel>;
-                homeModel.QuickLinks = links;
             
                 homeModel.WelcomeMessage = ParseBBCode(homeModel.WelcomeMessage);
             }
-            catch (EntityNotFoundException ex)
+            catch (NullReferenceException ex)
             {
               homeModel = NewHomeModel();
               GetRepository<HomeGroupModel>().Save(homeModel);
@@ -89,18 +86,27 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        public ActionResult Edit(HomeGroupModel model)
+        public ActionResult Edit(HomeGroupViewModel model)
         {
+            var homeGroupRepo = GetRepository<HomeGroupModel>();
+            var homeLinksRepo = GetRepository<HomeGroupLinkModel>();
             if (ModelState.IsValid)
             {
-                GetRepository<HomeGroupModel>().Save(model);
+                var domainModel = model.ConvertToDomainModel();
+                foreach (var link in domainModel.QuickLinks)
+                {
+                    homeLinksRepo.Save(link);
+                }
+                GetRepository<HomeGroupModel>().Save(domainModel);
             }
             return View("Edit", model);
         }
 
+    
+        [HttpGet]
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
-            var model = GetRepository<HomeGroupModel>().Get(0);
+            var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
             if(!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
             {
                 var newLink = new HomeGroupLinkModel()
@@ -109,19 +115,20 @@ namespace Nato.Cms.App.Web.Controllers
                     RedirectLink = linkUrl
                 };
                 model.QuickLinks.Add(newLink);
+                GetRepository<HomeGroupModel>().Save(model);
             }
-            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
+
+            var viewModel = ConvertToViewModel(model);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
+        [HttpGet]
         public PartialViewResult RemoveLink(int linkID)
         {
-            var model = GetRepository<HomeGroupModel>().Get(0);
-            var link = model.QuickLinks.Where(m => m.Id == linkID) as HomeGroupLinkModel;
-            if(link != null)
-            {
-                model.QuickLinks.Remove(link);
-            }
-            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
+            GetRepository<HomeGroupLinkModel>().Delete(linkID);
+            var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
+            var viewModel = ConvertToViewModel(domainModel);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
         private string ParseBBCode(string bbCode)
@@ -145,19 +152,6 @@ namespace Nato.Cms.App.Web.Controllers
             return parser.ToHtml(bbCode);
         }
 
-        [HttpPost]
-        public ActionResult Edit(HomeGroupViewModel model)
-        {
-            var repo = GetRepository<HomeGroupModel>();
-            if (ModelState.IsValid)
-            {
-                var domainModel = model.ConvertToDomainModel();
-                var links = domainModel.QuickLinks;
-                domainModel.QuickLinks = links;
-                repo.Save(domainModel);   
-            }
-            return View("Edit", model);
-        }
 
 
       

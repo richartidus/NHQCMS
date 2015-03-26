@@ -13,7 +13,8 @@ namespace Nato.Cms.Data.ModelMapping
         public HomePageLinklMap()
         {
             Property(m => m.DisplayText).IsRequired();
-            Property(m => m.RedirectLink).IsRequired();          
+            Property(m => m.RedirectLink).IsRequired();
+    
         }
     }
 }

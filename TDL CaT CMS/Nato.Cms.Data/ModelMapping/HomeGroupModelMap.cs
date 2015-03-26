@@ -16,12 +16,17 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("HomePage");
            
+       
             Property(m=>m.GroupId)
                 .IsOptional()
                 .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_group") { IsUnique = true }));
 
             HasMany(m => m.QuickLinks)
-                .WithRequired();
+                .WithRequired()
+                .HasForeignKey(x => x.HomeGroupModelID);
+
+            
+
         }
     }
 }

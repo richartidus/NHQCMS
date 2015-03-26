@@ -663,22 +663,20 @@
     <Content Include="Views\Agenda\_ActionItems.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\HomeGroupPartialView.cshtml" />
     <Content Include="Views\Home\Edit.cshtml" />
-    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
     <Content Include="Views\Report\Index.cshtml" />
     <Content Include="Views\Home\Edit.cshtml" />
-    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
     <Content Include="Views\Group\Remove.cshtml" />
     <Content Include="Views\NatoAgency\Index.cshtml" />
     <Content Include="Views\NatoAgency\Update.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Archive.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\HomeGroupLinkViewModel.cshtml" />
-    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
     <Content Include="Views\Meeting\ManageMeeting.cshtml" />
-    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
     <Content Include="Views\MeetingDocument\_Document.cshtml" />
     <Content Include="Views\MeetingDocument\Action.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
