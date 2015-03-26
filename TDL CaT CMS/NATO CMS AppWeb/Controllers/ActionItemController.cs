@@ -122,6 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void EditActionItem(ActionItemViewModel viewModel, SaveResultViewModel returnable)
         {
+            viewModel.Deadline = viewModel.Deadline;
             var meetingActionItem = new MeetingActionItem(viewModel.Id)
             {
                 ActionItemId = viewModel.ActionItemId,
@@ -130,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = viewModel.MeetingId,
                 SilenceProcedure = viewModel.SilenceProcedure,
             };
-
+            meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             try
             {
                 GetRepository<MeetingActionItem>().Save(meetingActionItem);
@@ -220,6 +221,7 @@ namespace Nato.Cms.App.Web.Controllers
             returnable.SilenceProcedure = meetingActionItem.SilenceProcedure;
             returnable.Nations = nationsViewModel;
             returnable.Success = true;
+            returnable.Deadline = returnable.Deadline.Replace("23:59:59", string.Empty);
         }
 
         private static List<DocumentOwnerViewModel> ConvertNationsToViewModel(IEnumerable<ActionItemNations> nations)
@@ -312,6 +314,7 @@ namespace Nato.Cms.App.Web.Controllers
                 SilenceProcedure = viewModel.SilenceProcedure,
                 MeetingId = viewModel.MeetingId
             };
+            meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             GetRepository<MeetingActionItem>().Save(meetingActionItem);
             return meetingActionItem;
         }
