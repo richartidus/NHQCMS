@@ -643,6 +643,34 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPost]
+        public JsonResult UpdateMeetingComments(FreeTextViewModel viewModel)
+        {
+            var repository = GetRepoForFreeText(viewModel.ReportSectionType, viewModel.Id);
+        }
+
+        private string GetRepoForFreeText(ReportSectionType reportSectionType, int id)
+        {
+            if (reportSectionType == ReportSectionType.Report_Action)
+            {
+                return GetRepository<ReportAction>().Get(reportAction => reportAction.Id == id).Select(ra => ra.FreeText).FirstOrDefault();
+            }
+            else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
+            {
+                return GetRepository<ReportAgendaItem>();
+            }
+            else if (reportSectionType == ReportSectionType.Report_Reference)
+            {
+                return GetRepository<ReportReference>();
+            }
+            else
+            {
+                return GetRepository<ReportSectionHeader>();
+            }
+        }
+
+       
+
         /// <summary>
         /// Fetches the Agenda Item <see cref="id"/> and changes the <see cref="IsDeleted"/> variable to the value of <see cref="setting"/>.
         /// </summary>
