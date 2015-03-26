@@ -1,0 +1,36 @@
+<script>
+    (function () {
+        $(document).ready(function () {
+            var data = {
+                id: '@ViewBag.MeetingId'
+            };
+
+            $.get('@Url.Action("GetRecordOfMeetingDocumentPartial", "MeetingDocument")', data, function (response) {
+                $('#action').empty().append(response);
+            });
+
+            $.getJSON('@Url.Action("GetMeetings","MeetingDocument")', null, function (response) {
+                $.each(response, function (index, value) {
+                    var option = $("<option/>").val(value.Id).text(value.Number);
+                    $("#meetings").append(option);
+                });
+                    $("#meetings").val(@ViewBag.MeetingId);
+
+            });
+            var url = '/MeetingDocument/RecordOfMeeting/';
+            $("#meetings").change(function () {
+                window.location.href = url + $("#meetings").val();
+            });
+        });
+
+
+    }());
+</script>
+
+<div id="meeting">
+    Select a meeting to generate report: <select id="meetings"></select>
+</div>
+
+<div id="action">
+
+</div>

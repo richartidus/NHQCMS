@@ -28,11 +28,13 @@ namespace Nato.Cms.App.Web.Models
         /// The status the user belongs to.
         /// </summary>
         [Required]
+        [DisplayName("Status- Mil/Civ/NATO/Industry")]
         public User.Statuses? Status { get; set; }
 
         /// <summary>
         /// The users sub-status within their status (e.g. Military, Civilian).
         /// </summary>
+        [DisplayName("Mil/Civ")]
         public User.SubStatuses? SubStatus { get; set; }
 
         /// <summary>

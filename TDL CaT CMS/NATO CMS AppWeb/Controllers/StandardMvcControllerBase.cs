@@ -5,7 +5,9 @@ using System.Net;
 using System.Web;
 using System.Web.ModelBinding;
 using System.Web.Mvc;
+using System.Web.UI.WebControls;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -17,15 +19,10 @@ namespace Nato.Cms.App.Web.Controllers
     /// <typeparam name="TViewModel">View model type the controller uses</typeparam>
     /// <typeparam name="TEntity">Entity type the controller uses</typeparam>
     /// <typeparam name="TId">Type of the unique identifier for both the entity and view model</typeparam>
-    public abstract class StandardMvcControllerBase<TPrimaryRepository,TViewModel,TEntity,TId> : Controller
-        where TPrimaryRepository : IBasicRepository<TEntity,TId>
-        where TEntity: DataStoreEntityBase<TId>
+    public abstract class StandardMvcControllerBase<TViewModel,TEntity> : CmsController
+        where TEntity: DataStoreEntityBase
     {
-        /// <summary>
-        /// Primary repository the controller uses 
-        /// </summary>
-        protected TPrimaryRepository PrimaryRepository { get; set; }
-
+        
         /// <summary>
         /// Has this been disposed
         /// </summary>
@@ -48,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);   
-                    PrimaryRepository.Save(entity);
+                    GetRepository<TEntity>().Save(entity);
                     view = PrepareNewActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
@@ -64,18 +61,19 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+
         /// <summary>
         /// Returns a view for updating an entity
         /// </summary>
         /// <param name="id">Id of the entity to update</param>
         /// <returns></returns>
         [HttpGet]
-        public virtual ActionResult Update(TId id)
+        public virtual ActionResult Update(int id)
         {
             ActionResult view;
             try
             {
-                var entity = PrimaryRepository.Get(id);
+                var entity = GetRepository<TEntity>().Get(id);
                 var model = ConvertToViewModel(entity);
                 view = PrepareUpdateView(model);
             }
@@ -117,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(model);
-                    PrimaryRepository.Save(entity);
+                    GetRepository<TEntity>().Save(entity);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch(Exception ex)
@@ -137,14 +135,14 @@ namespace Nato.Cms.App.Web.Controllers
         protected abstract RedirectToRouteResult PrepareDeleteActionSuccessRedirect(TViewModel model);
 
         [HttpGet]
-        public virtual ActionResult Delete(TId id)
+        public virtual ActionResult Delete(int id)
         {
             var view = default(ActionResult);
             var model = default(TViewModel);
 
             try
             {
-                var entity = PrimaryRepository.Get(id);
+                var entity = GetRepository<TEntity>().Get(id);
                 model = ConvertToViewModel(entity);
 
                 view = PrepareDeleteView(model);
@@ -172,9 +170,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var entity = ConvertToDomainModel(model);
-                    PrimaryRepository.Archive(entity.Id);
-
+                    var entity = ConvertToDomainModel(model);              
+                    GetRepository<TEntity>().Archive(entity);
                     view = PrepareDeleteActionSuccessRedirect(model);
                 }
                 catch (EntityNotFoundException)
@@ -195,6 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+ 
         /// <summary>
         /// Prepares the redirect following successful update of an entity
         /// </summary>
@@ -220,7 +218,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (disposing)
             {
-                PrimaryRepository.Dispose();
+                UnitOfWork.Dispose();
             }
             m_disposed = true;
             base.Dispose(disposing);
@@ -230,9 +228,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Standard constructor
         /// </summary>
         /// <param name="primaryRepository">Primary controller repository</param>
-        protected StandardMvcControllerBase(TPrimaryRepository primaryRepository)
+        protected StandardMvcControllerBase(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            PrimaryRepository = primaryRepository;
         }
 
         /// <summary>

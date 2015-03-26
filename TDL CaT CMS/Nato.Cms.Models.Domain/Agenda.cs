@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class Agenda : DataStoreEntityBase<int>
+    public class Agenda : DataStoreEntityBase
     {
         /// <summary>
         /// Protected for EF sake.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}"
+       Name="Releasability"
+       DisplayName="Releasability"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns">
+  </Field>
+</Elements>
