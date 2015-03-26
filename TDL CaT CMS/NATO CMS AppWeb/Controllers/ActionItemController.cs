@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
             // to remove the Actionee from the list anyway as they don't yet exist.
             catch (EntityNotFoundException) 
             {
-                returnable.Success = true;
+                
             }
             catch (EntityException ex)
             {

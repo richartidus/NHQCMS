@@ -2261,14 +2261,13 @@
                     Id: id,
                     MeetingId: meetingId
                 };
+                $("#addActionItemForm #selectActionees option:selected").remove();
+
                 $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
                     if (response.Success) {
                         $("#selectActionees").empty();
                         $("#selectExemptions").empty();
                         getActionees(actionItemEditId);
-                    } 
-                    else {
-                        ProcessExceptionMessage(response);
                     };
                 });
             }
@@ -2284,13 +2283,13 @@
                     Id: id,
                     MeetingId: meetingId
                 };
+                $("#addActionItemForm #selectExemptions option:selected").remove();
+
                 $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
                     if (response.Success) {
                         $("#selectExemptions").empty();
                         $("#selectActionees").empty();
                         getActionees(actionItemEditId);
-                    } else {
-                        ProcessExceptionMessage(response);
                     };
                 });
             }
