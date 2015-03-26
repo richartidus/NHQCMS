@@ -4,6 +4,7 @@
 <div class="row">
     <div class="panel panel-default col-md-8" id="WelcomeMessage">
         <div class="panel-heading">
+            @Html.HiddenFor(m => m.Id)
             @Html.DisplayFor(m => m.WelcomeMessageHeader)
         </div>
         <div class="panel-body">

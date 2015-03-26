@@ -6,8 +6,10 @@ using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Web;
+using System.Linq;
 using System.Web.Mvc;
 using System.Web.UI.HtmlControls;
+using System;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,10 +17,12 @@ namespace Nato.Cms.App.Web.Controllers
     {
 
         private IHomeGroupModelRepository m_repo;
+        private IHomeGroupLinkRepository l_repo;
         
         public HomeController(RepositoryFacade m_facade)
         {
             m_repo = m_facade.HomeGroupRepository;
+            l_repo = m_facade.HomeGroupLinkRepository;
         }
         
         [HttpGet]
@@ -27,16 +31,19 @@ namespace Nato.Cms.App.Web.Controllers
             HomeGroupModel homeModel;
             try
             {
-                homeModel = m_repo.Get(1);
+                homeModel = m_repo.Get(m => m.Group == null).FirstOrDefault();
+                var links = l_repo.Get(m => m.Id == homeModel.Id) as ICollection<HomeGroupLinkModel>;
+                homeModel.QuickLinks = links;
+            
                 homeModel.WelcomeMessage = ParseBBCode(homeModel.WelcomeMessage);
             }
-            catch (EntityNotFoundException ex)
+            catch (NullReferenceException ex)
             {
               homeModel = NewHomeModel();
               m_repo.Save(homeModel);
             }
-
-            return View(homeModel);
+            var viewModel = ConvertToViewModel(homeModel);
+            return View(viewModel);
         }
 
         /// <summary>
@@ -75,7 +82,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Edit()
         {
-            var viewModel = ConvertToViewModel(m_repo.Get(1)); 
+            var viewModel = ConvertToViewModel(m_repo.Get(m => m.Group == null ).FirstOrDefault());
+         
             return View(viewModel);
         }
 
@@ -85,7 +93,13 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var domainModel = model.ConvertToDomainModel();
+                var links = domainModel.QuickLinks;
                 m_repo.Save(domainModel);
+                foreach (var link in links)
+                {
+                    l_repo.Save(link);
+                }
+           
             }
             return View("Edit", model);
         }
@@ -98,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
-            var model = m_repo.Get(1);
+            var model = m_repo.Get(m => m.Group == null).FirstOrDefault();
             if(!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
             {
                 var newLink = new HomeGroupLinkModel()
@@ -108,6 +122,10 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 model.QuickLinks.Add(newLink);
                 m_repo.Save(model);
+               foreach(var link in model.QuickLinks)
+               {
+                   l_repo.Save(link);
+               }
             }
             var viewModel = ConvertToViewModel(model);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
@@ -118,15 +136,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="linkID">Id of the link to remove</param>
         /// <returns>Partial view, rendering the new quicklinks</returns>
+        [HttpPost]
         public PartialViewResult RemoveLink(int linkID)
         {
-            var model = m_repo.Get(1);
-            var link = model.QuickLinks.Find(m => m.Id == linkID);
-            if(link != null)
-            {
-                model.QuickLinks.Remove(link);
+            var model = m_repo.Get(m => m.Group == null).FirstOrDefault();
+            var link = model.QuickLinks.FirstOrDefault(m => m.Id == linkID);
+            l_repo.Delete(link.Id);
+            //if(link != null)
+            //{
 
-            }
+            //    //model.QuickLinks.Remove(link);
+            //    //foreach(var l in model.QuickLinks)
+            //    //{
+            //    //    l_repo.Delete(l.Id);
+            //    //}
+            //}
             var viewModel = ConvertToViewModel(model);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
@@ -162,10 +186,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new HomeGroupViewModel()
             {
+                Id = homeModel.Id,
                 GroupId = homeModel.GroupId,
                 WelcomeMessage = homeModel.WelcomeMessage,
                 WelcomeMessageHeader = homeModel.WelcomeMessageHeader
             };
+
 
             foreach(var link in homeModel.QuickLinks)
             {

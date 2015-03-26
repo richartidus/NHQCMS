@@ -405,9 +405,14 @@
     <Compile Include="Migrations\201503121704518_AddHomePageModel.cs" />
     <Compile Include="Migrations\201503121704518_AddHomePageModel.Designer.cs">
       <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201503091733295_add-agenda.cs" />
     <Compile Include="Migrations\201503091733295_add-agenda.Designer.cs">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.cs" />
+    <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.Designer.cs">
+      <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -561,6 +566,7 @@
     <Compile Include="Repositories\DocumentNumberComponentOrderingRepository.cs" />
     <Compile Include="Repositories\DocumentTypeRepository.cs" />
     <Compile Include="Repositories\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Repositories\HomeGroupLinkModelRepository.cs" />
     <Compile Include="Repositories\HomeGroupModelRepository.cs" />
     <Compile Include="Repositories\ReportActionsRepository.cs" />
     <Compile Include="Repositories\NatoAgencyRepository.cs" />
@@ -586,6 +592,7 @@
     <Compile Include="Repositories\RepositoryInterfaces\IDocumentTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IFileTypeRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IGroupRepository.cs" />
+    <Compile Include="Repositories\RepositoryInterfaces\IHomeGroupLinkRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IHomeGroupModelRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMeetingRepository.cs" />
     <Compile Include="Repositories\RepositoryInterfaces\IMovementHistoryRepository.cs" />
@@ -953,8 +960,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
       <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503171207295_RemovedIdHomeLinks.resx">
+      <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -65,7 +65,7 @@ namespace Nato.Cms.Data
         {
             m_entities.Attach(entityToUpdate);
             var entry = m_DbContext.Entry(entityToUpdate);
-            entry.State = EntityState.Modified;       
+            entry.State = EntityState.Modified;
             this.m_DbContext.SaveChanges();
 
         }

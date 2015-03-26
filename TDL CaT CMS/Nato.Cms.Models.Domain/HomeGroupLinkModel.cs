@@ -5,12 +5,9 @@ using System.Text;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class HomeGroupLinkModel
+    public class HomeGroupLinkModel : DataStoreEntityBase<int>
     {
-        /// <summary>
-        /// Id of the link
-        /// </summary>
-        public int Id { get; set; }
+    
 
         /// <summary>
         /// The display text of the link
@@ -21,5 +18,12 @@ namespace Nato.Cms.Models.Domain
         /// The URL the link will redirect to
         /// </summary>
         public string RedirectLink { get; set; }
+
+        protected HomeGroupLinkModel() : this(default(int)) { }
+
+        public HomeGroupLinkModel(int id=default(int)):base(id)
+        {
+         
+        }
     }
 }

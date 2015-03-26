@@ -3,6 +3,7 @@ using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Web;
 
@@ -10,6 +11,8 @@ namespace Nato.Cms.App.Web.Models
 {
     public class HomeGroupViewModel
     {
+
+        public int Id { get; set; }
         public int? GroupId { get;  set; }
 
         [Display(Name = "Message Header")]
@@ -19,7 +22,8 @@ namespace Nato.Cms.App.Web.Models
         public string WelcomeMessage { get; set; }
 
         [Display(Name = "Quick Links")]
-        public virtual List<HomeGroupLinkViewModel> QuickLinks { get; set; }
+        [ForeignKey("id")]
+        public virtual ICollection<HomeGroupLinkViewModel> QuickLinks { get; set; }
 
         public HomeGroupViewModel()
         {
@@ -32,7 +36,7 @@ namespace Nato.Cms.App.Web.Models
         /// <returns>Domain HomeGroupModel</returns>
         public HomeGroupModel ConvertToDomainModel()
         {
-            var domainModel = new HomeGroupModel()
+            var domainModel = new HomeGroupModel(Id)
             {
                 GroupId = this.GroupId,
                 WelcomeMessage = this.WelcomeMessage,
@@ -41,9 +45,8 @@ namespace Nato.Cms.App.Web.Models
 
             foreach (var link in this.QuickLinks)
             {
-                domainModel.QuickLinks.Add(new HomeGroupLinkModel()
+                domainModel.QuickLinks.Add(new HomeGroupLinkModel(link.Id)
                 {
-                    Id = link.Id,
                     RedirectLink = link.RedirectLink,
                     DisplayText = link.DisplayText
                 });

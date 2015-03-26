@@ -201,6 +201,7 @@
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
     <Compile Include="Ninject\AgendaRepositoryDependancyResolver.cs" />
+    <Compile Include="Ninject\HomeGroupLinkRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\HomeGroupRepositoryDependancyResolver.cs" />
     <Compile Include="Ninject\NatoAgencyRepositoryDependancyResolver.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
@@ -703,7 +704,7 @@
     <Content Include="Views\NatoAgency\Update.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Archive.cshtml" />
-    <Content Include="Views\Shared\EditorTemplates\HomeGroupLinkModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\HomeGroupLinkViewModel.cshtml" />
     <Content Include="Views\Meeting\ManageMeeting.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
   </ItemGroup>

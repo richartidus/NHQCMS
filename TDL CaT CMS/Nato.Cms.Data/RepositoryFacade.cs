@@ -38,6 +38,7 @@ namespace Nato.Cms.Data
         public IReportActionsRepository ReportActionsRepository;
         public IReportRepository ReportRepository;
         public IAgendaRepository AgendaRepository;
+        public IHomeGroupLinkRepository HomeGroupLinkRepository;
 
         public RepositoryFacade(
             IGroupRepository groupRepository,
@@ -67,13 +68,14 @@ namespace Nato.Cms.Data
             IAgendaItemRepository agendaItemRepository,
             IAgendaActionRepository agendaActionRepository,
             IAgendaReferenceRepository agendaReferenceRepository,
-            IHomeGroupModelRepository homeGroupModelRepository)
+            IHomeGroupModelRepository homeGroupModelRepository,
             IReportSectionHeaderRepository reportSectionHeaderRepository,
             IReportAgendaItemRepository reportAgendaItemRepository,
             IReportReferencesRepository reportReferencesRepository,
             IReportActionsRepository reportActionsRepository,
             IReportRepository reportRepository,
-            IAgendaRepository agendaRepository)
+            IAgendaRepository agendaRepository,
+            IHomeGroupLinkRepository homeGroupLinkRepository)
         {
             GroupRepository = groupRepository;
             MeetingRepository = meetingRepository;
@@ -109,6 +111,7 @@ namespace Nato.Cms.Data
             ReportActionsRepository = reportActionsRepository;
             ReportRepository = reportRepository;
             AgendaRepository = agendaRepository;
+            HomeGroupLinkRepository = homeGroupLinkRepository;
         }
     }
 }

@@ -10,6 +10,8 @@ namespace Nato.Cms.Models.Domain
 {
     public class HomeGroupModel : DataStoreEntityBase<int>
     {
+
+
         /// <summary>
         /// The id of the group owner of the Home page. 
         /// Null is assumed as the Home page for the application
@@ -38,12 +40,15 @@ namespace Nato.Cms.Models.Domain
         /// List of quick links for the home page
         /// </summary>
         [Display(Name= "Quick Links")]
-        public virtual List<HomeGroupLinkModel> QuickLinks { get; set; }
+        public virtual ICollection<HomeGroupLinkModel> QuickLinks { get; set; }
+
+
+        protected HomeGroupModel() : this(default(int)) { }
 
         /// <summary>
         /// Instantiate the list of quick links
         /// </summary>
-        public HomeGroupModel()
+        public HomeGroupModel(int id=default(int)):base(id)
         {
             QuickLinks = new List<HomeGroupLinkModel>();
         }
