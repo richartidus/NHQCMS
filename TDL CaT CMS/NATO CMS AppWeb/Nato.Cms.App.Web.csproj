@@ -155,6 +155,11 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
+    <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
+    <Compile Include="Models\Documents\IDocumentViewModelBuilder.cs" />
     <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\ProposalSearchController.cs" />
     <Compile Include="Controllers\CmsController.cs" />
@@ -204,6 +209,11 @@
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\DocumentViewModel.cs" />
+    <Compile Include="Models\MovementViewModel.cs" />
+    <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
+    <Compile Include="Models\MultiDocumentViewModel.cs" />
+    <Compile Include="Models\PaperViewModel.cs" />
+    <Compile Include="Models\RevisionViewModel.cs" />
     <Compile Include="Models\RevisionVotingPeriodViewModel.cs" />
     <Compile Include="Models\Enums\ChangeProposalExistingMultiLink.cs" />
     <Compile Include="Models\Enums\ChangeProposalType.cs" />
