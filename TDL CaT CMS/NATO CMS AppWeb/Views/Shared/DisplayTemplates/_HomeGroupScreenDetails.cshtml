@@ -58,35 +58,52 @@
     <link rel="stylesheet" href="~/Content/BootstrapExtensions.css"/>
     <script type="text/javascript">
 
-        $(function () {
-            var wbbOpt = {
-                buttons: "bold,italic,underline,|,img,link,|,code,quote"
-            }
-            $("#WelcomeMessage").wysibb(wbbOpt);
-        })
-        $('#addLink').click(function () {
-            var LinkText = $('#NewLinkText').val();
-            var LinkUrl = $('#NewLinkUrl').val();
+    $(function () {
+        var wbbOpt = {
+            buttons: "bold,italic,underline,|,img,link,|,code,quote"
+        }
+        $("#WelcomeMessage").wysibb(wbbOpt);
+    })
+    $('#addLink').click(function () {
+        var LinkText = $('#NewLinkText').val();
+        var LinkUrl = $('#NewLinkUrl').val();
 
+ 
 
-            $.ajax({
-                url: '@Url.Action("AddLink")',
-                type: 'GET',
-                datatype: 'json',
-                data: {
-                    linkText: LinkText,
-                    linkUrl: LinkUrl,
-                    groupID: @Model.GroupId
+        $.ajax({
+            url: '@Url.Action("AddLink")',
+            type: 'GET',
+            datatype: 'json',
+            data: {
+                linkText: LinkText,
+                linkUrl: LinkUrl,
+                groupID: getGroupId()
                 },
-                success: function (returnData) {
-                    $('#links').html(returnData);
-                    $('#NewLinkText').val("");
-                    $('#NewLinkUrl').val("");
-                }
-            })
-        });
+            success: function (returnData) {
+                $('#links').html(returnData);
+                $('#NewLinkText').val("");
+                $('#NewLinkUrl').val("");
+            }
+        })
+    });
 
-  
+
+        function getGroupId()
+        {
+             
+          @if(Model.GroupId != null){
+                @:var groupId = @Model.GroupId;
+          }
+          else
+          {
+              @:var groupId = null;
+          }
+
+
+            return groupId;
+        }
+
+
     </script>
 
 

@@ -20,12 +20,27 @@
             url: '@Url.Action("RemoveLink")',
             type: 'GET',
             datatype: 'json',
-            data: { linkID: linkId, groupID: @Model.GroupID },
+            data: { linkID: linkId, groupID: getGroupId() },
             success: function (returnData) {
                 $('#links').html(returnData);
             }
-        })
+        });
     });
+
+    function getGroupId()
+    {
+      
+          @if(Model.GroupID != null){
+            @:var groupId = @Model.GroupID;
+          }
+          else
+          {
+              @:var groupId = null;
+          }
+
+        return groupId;
+    }
+
 </script>
 
 

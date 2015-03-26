@@ -31,13 +31,12 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             HomeGroupModel homeModel;
-            try
-            {
-                homeModel = GetRepository<HomeGroupModel>().Get(m => m.Group == null).FirstOrDefault();
-            
+            homeModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).FirstOrDefault() as HomeGroupModel;
+             if(homeModel != null) 
+             {
                 homeModel.WelcomeMessage = HomeViewHelper.ParseBBCode(homeModel.WelcomeMessage);
-            }
-            catch (NullReferenceException ex)
+              }
+             else
             {
               homeModel = HomeGroupModel.CreateInstance();
               GetRepository<HomeGroupModel>().Save(homeModel);

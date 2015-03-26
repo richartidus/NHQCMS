@@ -91,6 +91,8 @@ namespace Nato.Cms.App.Web.Tests.Mocks
             return groupRepo;
         }
 
+    
+
         public static Mock<GenericRepository<Account>> MockAccountSetup()
         {
             var accRepo = new Mock<GenericRepository<Account>>();

@@ -20,13 +20,20 @@
         <div class="panel panel-primary" id="quickLinks">
             <div class="panel-heading">Quick Links</div>
             <div class="panel-body">
-            @foreach (var link in Model.QuickLinks)
-            {
-                <ul>
-                    <li><a href="@link.RedirectLink">@link.DisplayText</a></li>
-                </ul>
+                @if (Model.QuickLinks.Count < 1)
+                {
+                    <p>There are no links to display.</p>
+                }
+                else
+                {
+                    foreach (var link in Model.QuickLinks)
+                    {
+                        <ul>
+                            <li><a href="@link.RedirectLink">@link.DisplayText</a></li>
+                        </ul>
 
-            }
+                    }
+                }
         </div>
        </div>
     </div>
