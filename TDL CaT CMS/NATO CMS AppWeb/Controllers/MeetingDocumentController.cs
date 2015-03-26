@@ -275,9 +275,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var references = GetRepository<ReportReference>().Get(r => r.ReportAgendaItemId == subHeading.Id);
                 var referencesViewModel = new List<DocumentReferencesViewModel>();
                 var actions = GetRepository<ReportAction>().Get(r => r.ReportAgendaItemId == subHeading.Id);
+                var actionItems = GetRepository<MeetingActionItem>().Get(ai => ai.ReportAgendaItemId == subHeading.Id);
                 var actionsViewModel = new List<DocumentActionsViewModel>();
                 CreateRecordOfMeetingReferences(references, referencesViewModel);
-                CreateRecordOfMeetingActions(actions, actionsViewModel);
+                CreateRecordOfMeetingActions(actions, actionItems, actionsViewModel);
                 AddRecordOfMeetingSubHeading(subHeadingsViewModel, subHeading, referencesViewModel, actionsViewModel);
             }
         }
@@ -303,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
             });
         }
 
-        private static void CreateRecordOfMeetingActions(IEnumerable<ReportAction> actions, List<DocumentActionsViewModel> actionsViewModel)
+        private static void CreateRecordOfMeetingActions(IEnumerable<ReportAction> actions, IEnumerable<MeetingActionItem> meetingActionItems, List<DocumentActionsViewModel> actionsViewModel)
         {
             foreach (var action in actions.OrderBy(a => a.Order))
             {
@@ -312,6 +313,24 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = action.Description,
                     Strike = action.IsDeleted
                 });
+            }
+
+            foreach (var actionItem in meetingActionItems.OrderBy(a => a.Deadline))
+            {
+                if (actionItem.ActionItem.Meeting.Number == actionItem.Meeting.Number)
+                {
+                    actionsViewModel.Add(new DocumentActionsViewModel
+                    {
+                        Title = "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                    });
+                }
+                else
+                {
+                    actionsViewModel.Add(new DocumentActionsViewModel
+                    {
+                        Title = "Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                    });
+                }
             }
         }
 

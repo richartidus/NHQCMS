@@ -20,9 +20,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor with simple repository pattern.
         /// </summary>
         /// <param name="repository"></param>
-        public ActionItemController(UnitOfWork unitofWork):base(unitofWork)
+        public ActionItemController(UnitOfWork unitofWork)
+            : base(unitofWork)
         {
-           
+
         }
 
         /// <summary>
@@ -32,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetListOfNations()
         {
             var returnable = new List<DocumentOwnerViewModel>();
-            var documentOwners =  GetRepository<DocumentOwner>().Get();
+            var documentOwners = GetRepository<DocumentOwner>().Get();
             foreach (var documentOwner in documentOwners)
             {
                 returnable.Add(
@@ -92,9 +93,9 @@ namespace Nato.Cms.App.Web.Controllers
             // If the Actionee was added but then removed without saving then the delete will throw
             // a not found exception. This is expected behavior, send Success = true to allow the JS
             // to remove the Actionee from the list anyway as they don't yet exist.
-            catch (EntityNotFoundException) 
+            catch (EntityNotFoundException)
             {
-                
+
             }
             catch (EntityException ex)
             {
@@ -140,7 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     foreach (var nation in viewModel.Nations)
                     {
-                        var nationItem =  GetRepository<ActionItemNations>().Get(air => air.Id == nation.Id).FirstOrDefault();
+                        var nationItem = GetRepository<ActionItemNations>().Get(air => air.Id == nation.Id).FirstOrDefault();
                         if (nationItem == null)
                         {
                             nationItem = new ActionItemNations()
@@ -168,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             try
             {
-                
+
                 GetRepository<MeetingActionItem>().Delete(viewModel.Id);
                 returnable.Success = true;
             }
@@ -244,7 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private IEnumerable<ActionItemNations> GetNationsForMeetingActionItem(MeetingActionItem meetingActionItem)
         {
-            var nations =  GetRepository<ActionItemNations>().Get(n => n.MeetingActionItemId == meetingActionItem.Id);
+            var nations = GetRepository<ActionItemNations>().Get(n => n.MeetingActionItemId == meetingActionItem.Id);
             return nations;
         }
 
@@ -285,7 +286,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="actionItem">Takes the empty action item.</param>
         private void CreateNewActionItemAndSave(ActionItemViewModel viewModel, ActionItem actionItem)
         {
-            var listOfActionItemsForMeeting =  GetRepository<ActionItem>()
+            var listOfActionItemsForMeeting = GetRepository<ActionItem>()
                 .Get(air => air.MeetingId == viewModel.MeetingId);
             int NextActionItemNumber = 1;
             if (listOfActionItemsForMeeting.Count() > uint.MinValue)
@@ -492,7 +493,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private IEnumerable<ActionItemNations> GetMeetingActionItemsNations(int meetingId)
         {
-            var meetingActionItemNations =  GetRepository<ActionItemNations>()
+            var meetingActionItemNations = GetRepository<ActionItemNations>()
                 .Get(ai => ai.MeetingActionItem.MeetingId == meetingId);
             return meetingActionItemNations;
         }
@@ -504,9 +505,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private IEnumerable<MeetingActionItem> GetMeetingActionItems(int meetingId, int agendaItemId)
         {
+
             var meetingActionItems = GetRepository<MeetingActionItem>()
-                .Get(mai => mai.MeetingId == meetingId)
-                .Where(m => m.ReportAgendaItemId == agendaItemId);
+                .Get(mai => mai.MeetingId == meetingId);
+            if (agendaItemId != 0)
+            {
+                meetingActionItems = meetingActionItems.Where(m => m.ReportAgendaItemId == agendaItemId);
+            }
             return meetingActionItems;
         }
     }
