@@ -361,7 +361,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 homeGroupRepo.Save(domainModel);
             }
-            return View("Edit", model);
+            return View("Index", model);
         }
 
         [HttpGet]

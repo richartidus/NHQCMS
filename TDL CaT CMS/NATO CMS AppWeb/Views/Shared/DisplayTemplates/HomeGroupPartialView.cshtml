@@ -1,27 +1,33 @@
 @using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.HomeGroupViewModel
 
+
 <div class="row">
-    <div class="panel panel-default col-md-8" id="WelcomeMessage">
-        <div class="panel-heading">
-            @Html.HiddenFor(m => m.Id)
-            @Html.DisplayFor(m => m.WelcomeMessageHeader)
+    <div class="col-md-9">
+        <div class="panel panel-primary" id="WelcomeMessage">
+            <div class="panel-heading">
+                @Html.HiddenFor(m => m.Id)
+                @Html.DisplayFor(m => m.WelcomeMessageHeader)
+            </div>
+            <div class="panel-body">
+
+                @Html.Raw(Model.WelcomeMessage)
+
+            </div>
         </div>
-        <div class="panel-body">
-      
-        @Html.Raw(Model.WelcomeMessage)
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-primary" id="quickLinks">
+            <div class="panel-heading">Quick Links</div>
+            <div class="panel-body">
+            @foreach (var link in Model.QuickLinks)
+            {
+                <ul>
+                    <li><a href="@link.RedirectLink">@link.DisplayText</a></li>
+                </ul>
 
-    </div>
-    </div>
-    <div class="panel panel-default col-md-3" id="quickLinks">
-       <div class="panel-heading">Quick Links</div>
-       @foreach(var link in Model.QuickLinks)
-       {
-           <ul>
-               <li><a href="@link.RedirectLink">@link.DisplayText</a></li>
-           </ul>
-    
-       }
+            }
+        </div>
        </div>
-
     </div>
+</div>

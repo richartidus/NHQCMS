@@ -18,8 +18,11 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>Valid Html, parsed from the provided BB Code</returns>
         public static string ParseBBCode(string bbCode)
         {
-            bbCode = bbCode.Replace("\r\n", "[br]");
-            var parser = new BBCodeParser(new[]
+            string parsedCode = "";
+            if (bbCode != null)
+            {
+                bbCode = bbCode.Replace("\r\n", "[br]");
+                var parser = new BBCodeParser(new[]
                 {
                     new BBTag("b", "<b>", "</b>"),
                     new BBTag("br", "<br/>",""),
@@ -33,8 +36,13 @@ namespace Nato.Cms.App.Web.Helpers
                     new BBTag("url", "<a href=\"${href}\">", "</a>", new BBAttribute("href", ""), new BBAttribute("href", "href")), 
                 });
 
+                parsedCode = parser.ToHtml(bbCode);
 
-            return parser.ToHtml(bbCode);
+     
+
+            }
+
+            return parsedCode;
         }
 
 
