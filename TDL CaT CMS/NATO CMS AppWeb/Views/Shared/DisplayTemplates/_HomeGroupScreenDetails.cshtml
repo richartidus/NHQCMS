@@ -36,20 +36,19 @@
     @Html.EditorFor(m => m.QuickLinks)
     </div>
     <div class="row">
-        <div class="col-xs-12 col-md-2">
-            <input type="text" id="NewLinkText" class="form-control col-md-12" />
+        <div class="col-xs-1 col-md-2">
+            <input type="text" id="NewLinkText" class="form-control col-md-12" placeholder="Example Link" value="Example Link" />
         </div>
-        <div class="col-xs-6 col-md-4">
-            <input type="text" id="NewLinkUrl" class="form-control col-md-12" />
+        <div class="col-xs-2 col-md-5">
+            <input type="text" id="NewLinkUrl" class="form-control col-md-8" placeholder="http://example.com" value="http://example.com"/>
+            <button type="button" id="addLink" class="btn btn-default col-lg-offset-1 col-md-2" >Save Link</button>
         </div>
+      
     </div>
 
     <div class="row">
         <div class="col-xs-12 col-md-1">
             <input type="submit" value="Save" class="btn btn-default form-control" />
-        </div>
-        <div class="col-xs-6 col-md-3">
-            <button type="button" id="addLink" class="btn btn-default">New Link</button>
         </div>
     </div>
     <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
@@ -58,7 +57,9 @@
     <link rel="stylesheet" href="~/Content/BootstrapExtensions.css"/>
     <script type="text/javascript">
 
-    $(function () {
+        $(function () {
+       
+
         var wbbOpt = {
             buttons: "bold,italic,underline,|,img,link,|,code,quote"
         }
@@ -83,6 +84,7 @@
                 $('#links').html(returnData);
                 $('#NewLinkText').val("");
                 $('#NewLinkUrl').val("");
+   
             }
         })
     });
