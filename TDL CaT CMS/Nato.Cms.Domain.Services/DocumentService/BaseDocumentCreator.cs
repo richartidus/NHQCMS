@@ -13,12 +13,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Creates new Documents from a template within SharePoint.
     /// </summary>
-    public class DocumentFactory : IDisposable
+    public class BaseDocumentCreator : IDocumentCreator
     {
         /// <summary>
         /// The XML namespace that is used within the Office server properties XML document.
         /// </summary>
-        private const string WORD_SERVER_PROPERTIES_XML_NAMESPACE =
+        protected const string WORD_SERVER_PROPERTIES_XML_NAMESPACE =
             "http://schemas.microsoft.com/office/2006/metadata/properties";
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Model defining the data the document should be created with.
         /// </summary>
-        private readonly DocumentModel m_model;
+        protected readonly DocumentModel m_model;
 
         /// <summary>
         /// Get a new Document factory.
@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
         /// <param name="sharePointContentType">The Content Type of the document within SharePoint.</param>
         /// <param name="model">Data to create the document from.</param>
-        public DocumentFactory(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, DocumentModel model)
+        public BaseDocumentCreator(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, DocumentModel model)
         {
             m_sharePointContext = sharePointContext;
             m_sharePointContentType = sharePointContentType;
@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets a stream containing a generated document as a Word document file.
         /// </summary>
         /// <returns>Stream containing generated Word document file.</returns>
-        public Stream GenerateDocumentStream()
+        public virtual Stream GenerateDocumentStream()
         {
             var templateStream = GetTemplate();
 
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the template file to use from the SharePoint server.
         /// </summary>
         /// <returns>Stream containing Word template file from SharePoint.</returns>
-        private Stream GetTemplate()
+        protected Stream GetTemplate()
         {
             var localStream = new MemoryStream();
 
@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="namespaceUri">The root XML namespace to find.</param>
         /// <returns>Custom XML Part that contains the passed root namespace.</returns>
         /// <exception cref="CustomXmlPartNotFoundException">Thrown if the Custom XML Part cannot be found.</exception>
-        private CustomXmlPart GetCustomXmlPartByNamespace(IEnumerable<CustomXmlPart> customXmlParts, string namespaceUri)
+        protected CustomXmlPart GetCustomXmlPartByNamespace(IEnumerable<CustomXmlPart> customXmlParts, string namespaceUri)
         {
             foreach (var xmlPart in customXmlParts)
             {

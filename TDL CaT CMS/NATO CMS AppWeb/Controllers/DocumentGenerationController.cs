@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -263,10 +262,10 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = model.Title
                 };
 
-                var workingPaperCreator = new DocumentFactory(sharePointFactory.GetSharePointContext(),
+                var workingPaperCreator = new BaseDocumentCreator(sharePointFactory.GetSharePointContext(),
                     SharePointContentTypes.WORKING_PAPER, workingPaperModel);
 
-                result = new FileStreamResult(workingPaperCreator.GenerateDocumentStream(), DocumentFactory.WORD_DOCUMENT_CONTENT_TYPE)
+                result = new FileStreamResult(workingPaperCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
                 {
                     FileDownloadName = workingPaperCreator.GenerateFileName()
                 };
@@ -421,10 +420,10 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = model.Title
                 };
 
-                var informationPaperCreator = new DocumentFactory(sharePointFactory.GetSharePointContext(),
+                var informationPaperCreator = new BaseDocumentCreator(sharePointFactory.GetSharePointContext(),
                     SharePointContentTypes.INFORMATION_PAPER, informationPaperModel);
 
-                result = new FileStreamResult(informationPaperCreator.GenerateDocumentStream(), DocumentFactory.WORD_DOCUMENT_CONTENT_TYPE)
+                result = new FileStreamResult(informationPaperCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
                 {
                     FileDownloadName = informationPaperCreator.GenerateFileName()
                 };
@@ -462,6 +461,66 @@ namespace Nato.Cms.App.Web.Controllers
                     Message = "There is no active meeting for the current group."
                 };
                 result = error.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a view to create a new change proposal document.
+        /// </summary>
+        /// <returns>View containing a form to generate a new change proposal.</returns>
+        [HttpPost]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                if (model.Type == null)
+                {
+                    throw new NullReferenceException("Type is required.");
+                }
+
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+
+                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
+                var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
+
+                var documentNumber = GetChangeProposalDocumentNumber(
+                    (ChangeProposalType)model.Type, configurationItem, currentUser, currentMeeting, 0);
+
+                var changeProposalModel = new ChangeProposalModel
+                {
+                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+                    Originator = currentUser.GetParticipatingEntity(),
+                    Meeting = currentMeeting,
+                    DocumentNumber = documentNumber,
+                    DocumentDate = DateTime.Now,
+                    Revision = 0,
+                    Title = model.Title,
+                    ConfigurationItemVersion = configurationItem.Name,
+                    GroupAbbreviation = configurationItem.Group.DocumentPrefix,
+                    CoordinatedImplementation = model.Cir
+                };
+
+                var changeProposalCreator = DocumentFactory.GetChangeProposalDocumentCreator(
+                    sharePointFactory.GetSharePointContext(), changeProposalModel);
+
+                result = new FileStreamResult(changeProposalCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+                {
+                    FileDownloadName = changeProposalCreator.GenerateFileName()
+                };
+            }
+            else
+            {
+                result = View("_NewChangeProposalPartial", PopulateNewChangeProposalViewModel(model));
             }
 
             return result;

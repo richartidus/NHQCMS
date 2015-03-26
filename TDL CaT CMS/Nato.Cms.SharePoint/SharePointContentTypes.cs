@@ -23,6 +23,12 @@ namespace Nato.Cms.SharePoint
             new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF3008F782F8AD37442128CDEE94166427FDA");
 
         /// <summary>
+        /// Content type for Change Proposals.
+        /// </summary>
+        public static readonly SharePointContentTypes CHANGE_PROPOSAL =
+            new SharePointContentTypes("0x010100A4227B11226946D3AE103A1282F39DF300471F83D7744A4CEAAB493A23C4F6C944");
+
+        /// <summary>
         /// Creates a new SharePoint Content Type.
         /// </summary>
         /// <param name="contentTypeId">The ID of the content type within SharePoint.</param>
