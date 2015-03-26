@@ -1,10 +1,11 @@
 using System;
 using System.Linq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -42,32 +43,32 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Repository to access Rank/Title data.
         /// </summary>
-        protected readonly INatoRankTitleRepository RankTitleRepository;
+        protected readonly GenericRepository<NatoRankTitle> RankTitleRepository;
 
         /// <summary>
         /// Repository to access Participating Entities data.
         /// </summary>
-        protected readonly IDocumentOwnerRepository DocumentOwnerRepository;
+        protected readonly GenericRepository<DocumentOwner> DocumentOwnerRepository;
 
         /// <summary>
         /// Repository to access user data.
         /// </summary>
-        protected readonly IUserRepository UserRepository;
+        protected readonly GenericRepository<User> UserRepository;
 
         /// <summary>
         /// Repository to access account data.
         /// </summary>
-        protected readonly IAccountRepository AccountRepository;
+        protected readonly GenericRepository<Account> AccountRepository;
 
         /// <summary>
         /// Repository to access group data.
         /// </summary>
-        protected readonly IGroupRepository GroupRepository;
+        protected readonly GenericRepository<Group> GroupRepository;
 
         /// <summary>
         /// Repository to access notification data.
         /// </summary>
-        protected readonly INotificationRepository NotificationRepository;
+        protected readonly GenericRepository<Notification> NotificationRepository;
 
         /// <summary>
         /// Service for working with URLs.
@@ -91,11 +92,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        protected AccessRequestBaseWorkflow(INatoRankTitleRepository rankTitleRepository,
-            IDocumentOwnerRepository documentOwnerRepository,
-            IUserRepository userRepository, IAccountRepository accountRepository,
-            INotificationRepository notificationRepository,
-            IGroupRepository groupRepository, IUrlService urlService, IMailHandler mailHandler,
+        protected AccessRequestBaseWorkflow(GenericRepository<NatoRankTitle> rankTitleRepository,
+            GenericRepository<DocumentOwner> documentOwnerRepository,
+            GenericRepository<User> userRepository, GenericRepository<Account> accountRepository,
+            GenericRepository<Notification> notificationRepository,
+            GenericRepository<Group> groupRepository, IUrlService urlService, IMailHandler mailHandler,
             Account account = null)
         {
             RankTitleRepository = rankTitleRepository;

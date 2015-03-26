@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void IsFromDataStore_Test()
         {
-            var entity = new DatabaseEntityBaseMock(Guid.NewGuid());
+            var entity = new DatabaseEntityBaseMock(5);
             Assert.IsTrue(entity.IsFromDataStore());
         }
 
@@ -27,7 +27,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void IsNotFromDataStore_Test()
         {
-            var entity = new DatabaseEntityBaseMock(default(Guid));
+            var entity = new DatabaseEntityBaseMock(default(int));
             Assert.IsFalse(entity.IsFromDataStore());
         }
 
@@ -37,7 +37,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ReferenceEqualityCheck_Test()
         {
-            var entity = new DatabaseEntityBaseMock(default(Guid));
+            var entity = new DatabaseEntityBaseMock(default(int));
             Assert.AreEqual(entity,entity);
         }
 
@@ -47,7 +47,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void NullEqualityCheckNoException_Test()
         {
-            var entity = new DatabaseEntityBaseMock(default(Guid));
+            var entity = new DatabaseEntityBaseMock(default(int));
             Assert.AreNotEqual(entity,null);
         }
 
@@ -57,7 +57,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void DatabaseIdEqualityCheck_Test()
         {
-            var id = Guid.NewGuid();
+            const int id = 6;
             var entityone = new DatabaseEntityBaseMock(id);
             var entityTwo = new DatabaseEntityBaseMock(id);
 
@@ -70,7 +70,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void DifferentEntityTypesSameIdNotEqual_Test()
         {
-            var id = Guid.NewGuid();
+            const int id = 2;
             var entityOne = new DatabaseEntityBaseMock(id);
             var entityTwo = new DatabaseEntityBaseMockTwo(id);
 

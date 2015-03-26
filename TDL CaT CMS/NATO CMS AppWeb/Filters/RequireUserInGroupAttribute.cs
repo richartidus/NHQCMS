@@ -3,7 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.MembershipService;
 using Ninject;
 
@@ -40,9 +40,9 @@ namespace Nato.Cms.App.Web.Filters
             var groupId = IdProperty ?? Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(GroupIdProperty).AttemptedValue);
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var groupRepository = kernel.Get<IGroupRepository>();
+            var groupRepository = kernel.Get<GenericRepository<Cms.Models.Domain.Group>>();
 
-            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<IUserRepository>(), kernel.Get<IAccountRepository>());
+            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<Cms.Models.Domain.User>>(), kernel.Get<GenericRepository<Cms.Models.Domain.Account>>());
 
             var group = groupRepository.Get(groupId);
             

@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a group within the C3 board structure
     /// </summary>
-    public class Group : DataStoreEntityBase<int>
+    public class Group : DataStoreEntityBase
     {
 
         /// <summary>

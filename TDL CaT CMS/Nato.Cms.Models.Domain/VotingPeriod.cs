@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
-    public class VotingPeriod : DataStoreEntityBase< int>
+    public class VotingPeriod : DataStoreEntityBase
     {
         [DisplayName("Period Start")]
         public DateTime PeriodStart { get; private set; }

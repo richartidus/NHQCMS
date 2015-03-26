@@ -1,6 +1,6 @@
 namespace Nato.Cms.Models.Domain
 {
-    public class FileType: DataStoreEntityBase<int>
+    public class FileType: DataStoreEntityBase
     {
         public string FileExtension { get; private set; }
         public string TemplateExtension { get; private set; }

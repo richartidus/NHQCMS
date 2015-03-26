@@ -7,7 +7,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// class for representing how a document number's components are ordered when creating a new document
     /// </summary>
-    public class DocumentNumberComponentOrdering:DataStoreEntityBase< int>
+    public class DocumentNumberComponentOrdering:DataStoreEntityBase
     {
         
         public List<string> OrderList

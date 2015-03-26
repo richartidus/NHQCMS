@@ -1,29 +1,30 @@
 using CodeKicker.BBCode;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
+
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using System.Web;
 using System.Web;
 using System.Linq;
 using System.Web.Mvc;
 using System.Web.UI.HtmlControls;
+using Nato.Cms.Domain.Repositories;
 using System;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : CmsController
     {
 
-        private IHomeGroupModelRepository m_repo;
-        private IHomeGroupLinkRepository l_repo;
+       
         
-        public HomeController(RepositoryFacade m_facade)
+        public HomeController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            m_repo = m_facade.HomeGroupRepository;
-            l_repo = m_facade.HomeGroupLinkRepository;
+        
         }
+        
+        [HttpGet]
         
         [HttpGet]
         public ActionResult Index()
@@ -85,6 +86,63 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = ConvertToViewModel(m_repo.Get(m => m.Group == null ).FirstOrDefault());
          
             return View(viewModel);
+
+        [HttpPost]
+        public ActionResult Edit(HomeGroupModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                GetRepository<HomeGroupModel>().Save(model);
+            }
+            return View("Edit", model);
+        }
+
+        public PartialViewResult AddLink(string linkText, string linkUrl)
+        {
+            var model = GetRepository<HomeGroupModel>().Get(0);
+            if(!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
+            {
+                var newLink = new HomeGroupLinkModel()
+                {
+                    Id = 4,
+                    DisplayText = linkText,
+                    RedirectLink = linkUrl
+                };
+                model.QuickLinks.Add(newLink);
+            }
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
+        }
+
+        public PartialViewResult RemoveLink(int linkID)
+        {
+            var model = GetRepository<HomeGroupModel>().Get(0);
+            var link = model.QuickLinks.Find(m => m.Id == linkID);
+            if(link != null)
+            {
+                model.QuickLinks.Remove(link);
+            }
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", model);
+        }
+
+        private string ParseBBCode(string bbCode)
+        {
+            bbCode = bbCode.Replace("\r\n", "[br]");
+            var parser = new BBCodeParser(new[]
+                {
+                    new BBTag("b", "<b>", "</b>"),
+                    new BBTag("br", "<br/>",""),
+                    new BBTag("i", "<span style=\"font-style:italic;\">", "</span>"), 
+                    new BBTag("u", "<span style=\"text-decoration:underline;\">", "</span>"), 
+                    new BBTag("code", "<pre class=\"prettyprint\">", "</pre>"), 
+                    new BBTag("img", "<img src=\"${content}\" />", "", false, true), 
+                    new BBTag("quote", "<blockquote>", "</blockquote>"), 
+                    new BBTag("list", "<ul>", "</ul>"), 
+                    new BBTag("*", "<li>", "</li>", true, false), 
+                    new BBTag("url", "<a href=\"${href}\">", "</a>", new BBAttribute("href", ""), new BBAttribute("href", "href")), 
+                });
+
+
+            return parser.ToHtml(bbCode);
         }
 
         [HttpPost]

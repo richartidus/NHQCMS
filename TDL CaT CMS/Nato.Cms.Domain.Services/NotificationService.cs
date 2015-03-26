@@ -1,6 +1,6 @@
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data.Repositories.RepositoryInterfaces;
 using System;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
 
@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
-        public static void CreateNotification(INotificationRepository repository, IMailHandler mailHandler, IUrlService urlService, User user,
+        public static void CreateNotification(GenericRepository<Notification> repository, IMailHandler mailHandler, IUrlService urlService, User user,
             Notification.Categories category, string message, string controller = null, string action = null)
         {
             var notification = new Notification

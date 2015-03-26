@@ -7,6 +7,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -14,20 +15,17 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for managing NATO Ranks and/or Titles.
     /// </summary>
     [RequireSuperUser]
-    public class NatoRankTitleController : Controller
+    public class NatoRankTitleController : CmsController
     {
-        /// <summary>
-        /// Repository this controller will use
-        /// </summary>
-        private readonly RepositoryFacade _repositoryFacade = default (RepositoryFacade);
+
 
         /// <summary>
         /// Constructor.
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public NatoRankTitleController(RepositoryFacade repositoryFacade)
+        public NatoRankTitleController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-            _repositoryFacade = repositoryFacade;
+            
         }
 
         /// <summary>
@@ -36,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all NATO Ranks and Titles</returns>      
         public ActionResult Index()
         {
-            var ranks = _repositoryFacade.NatoRankTitleRepository.Get().OrderBy(natoRankTitle => natoRankTitle.Name);
+            var ranks = GetRepository<NatoRankTitle>().Get().OrderBy(natoRankTitle => natoRankTitle.Name);
             return View("Index", ranks);
         }
 
@@ -73,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
                         throw new NotUniqueException(String.Format("The name \"{0}\" already exists.", model.Name));
                     }
 
-                    _repositoryFacade.NatoRankTitleRepository.Save(ConvertToEntity(model));
+                    GetRepository<NatoRankTitle>().Save(ConvertToEntity(model));
 
                     returnResult = RedirectToAction("Index");
                 }
@@ -98,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
             
             try
             {
-                var natoRankTitle = _repositoryFacade.NatoRankTitleRepository.Get(id);
+                var natoRankTitle = GetRepository<NatoRankTitle>().Get(id);
 
                 var model = new NatoRankTitleViewModel
                 {
@@ -132,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var existingNatoRankTitle = _repositoryFacade.NatoRankTitleRepository.Get(model.Id);
+                    var existingNatoRankTitle = GetRepository<NatoRankTitle>().Get(model.Id);
 
                     if (!existingNatoRankTitle.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase)
                         && !CheckNameIsUnique(model.Name))
@@ -144,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
                     existingNatoRankTitle.Name = model.Name;
                     existingNatoRankTitle.RankOrTitle = model.RankOrTitle;
 
-                    _repositoryFacade.NatoRankTitleRepository.Save(existingNatoRankTitle);
+                    GetRepository<NatoRankTitle>().Save(existingNatoRankTitle);
                     returnView = RedirectToAction("Index");
                 }
                 catch (Exception ex)
@@ -176,7 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if the name is unique, false otherwise.</returns>
         private bool CheckNameIsUnique(string name)
         {
-            var nameIsUnique = !_repositoryFacade.NatoRankTitleRepository.Get().Any(rankTitle => rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+            var nameIsUnique = !GetRepository<NatoRankTitle>().Get().Any(rankTitle => rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
             return nameIsUnique;
         }
     }

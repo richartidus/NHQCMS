@@ -1,7 +1,7 @@
 using Nato.Cms.Data.Conventions;
 using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
-using Nato.Cms.Data.NTDLIP.ModelMapping;
+using System.Data.Entity.ModelConfiguration.Conventions;
 
 namespace Nato.Cms.Data
 {
@@ -80,6 +80,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
+            modelBuilder.Configurations.Add(new HomePageLinklMap());
             modelBuilder.Configurations.Add(new AgendaMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
         }
@@ -91,6 +92,7 @@ namespace Nato.Cms.Data
         private void SetUpDatabaseConventions(DbModelBuilder modelBuilder)
         {
             modelBuilder.Conventions.Add(new DateConvention());
+            modelBuilder.Conventions.Remove(new PluralizingEntitySetNameConvention());
         }
 
     }

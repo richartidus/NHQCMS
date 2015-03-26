@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents an item that is under configuration management
     /// </summary>
-    public class ConfigurationItem : DataStoreEntityBase< int>
+    public class ConfigurationItem : DataStoreEntityBase
     {
         /// <summary>
         /// Member variable for property <see cref="Name"/>
@@ -196,7 +196,7 @@ namespace Nato.Cms.Models.Domain
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
         /// <param name="custodian">Custodian for the CI</param>
-        public ConfigurationItem(int id, string name, string abbreviation, Nation custodian)
+        public ConfigurationItem(int id, string name, string abbreviation, DocumentOwner custodian)
             : base(id)
         {
             this.Name = name;
