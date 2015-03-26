@@ -22,6 +22,10 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(meetingActionItem => meetingActionItem.SilenceProcedure)
                 .IsRequired();
+
+             HasRequired(r => r.Meeting)
+                .WithMany()
+                .WillCascadeOnDelete(false);
         }
     }
 }

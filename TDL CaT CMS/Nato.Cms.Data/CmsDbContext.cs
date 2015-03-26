@@ -24,11 +24,7 @@ namespace Nato.Cms.Data
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             SetUpDatabaseEntityMaps(modelBuilder);
-            SetUpDatabaseConventions(modelBuilder);
-            modelBuilder.Entity<MeetingActionItem>()
-                .HasRequired(r => r.Meeting)
-                .WithMany()
-                .WillCascadeOnDelete(false);
+            SetUpDatabaseConventions(modelBuilder);         
         }
 
         /// <summary>
