@@ -2054,6 +2054,7 @@
             $("#saveActionItem").data('edit-id', null);
             $("#selectActionees").empty();
             $("#selectExemptions").empty();
+            $("#existingActionItemNo").prop("checked", true).trigger("click");
         });
 
         function SaveActionItem(id) {

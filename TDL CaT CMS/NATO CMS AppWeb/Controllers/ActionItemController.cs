@@ -449,6 +449,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
                 All = meetingActionItem.All
             };
+            actionItemViewModel.Deadline = actionItemViewModel.Deadline.Replace("23:59:59", String.Empty);
             return actionItemViewModel;
         }
 
