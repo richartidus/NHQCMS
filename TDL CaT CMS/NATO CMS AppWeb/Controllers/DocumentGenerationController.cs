@@ -311,7 +311,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentRelevancy = GetDocumentRelevancyNumber(type, existingMultiDocumentGroup);
             var nextChangeProposalNumber = GetNextChangeProposalNumber(configurationItem);
 
-            var documentNumber = string.Format("{0}-{1}-{2:D3}-{3}-{4}-M{5}-R{6}",
+            var documentNumber = string.Format("{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}-R{6}",
                 configurationItem.Group.DocumentPrefix,
                 documentRelevancy,
                 nextChangeProposalNumber,
@@ -336,9 +336,9 @@ namespace Nato.Cms.App.Web.Controllers
                     var multiLinkNumber = 1;
                     if (existingMultiDocumentGroup != null)
                     {
-                        multiLinkNumber = existingMultiDocumentGroup.Number + 1;
+                        multiLinkNumber = existingMultiDocumentGroup.Number;
                     }
-                    documentRelevancyNumber = "MD" + multiLinkNumber;
+                    documentRelevancyNumber = string.Format("MD{0:D3}", multiLinkNumber);
                     break;
             }
 
