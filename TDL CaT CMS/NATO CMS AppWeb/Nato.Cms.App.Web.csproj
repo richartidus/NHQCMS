@@ -202,8 +202,10 @@
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\DocumentActionItemsViewModel.cs" />
     <Compile Include="Models\DocumentActionsViewModel.cs" />
+    <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\NewDocumentPartialViewModel.cs" />
     <Compile Include="Models\RevisionVotingPeriodViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
@@ -629,7 +631,7 @@
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />
-    <Content Include="Views\DocumentGeneration\Index.cshtml" />
+    <Content Include="Views\DocumentGeneration\Index.old.cshtml" />
     <Content Include="Views\DocumentGeneration\DocumentTypeChooser.cshtml" />
     <Content Include="Views\RequestAccess\Index.cshtml" />
     <Content Include="Views\Voting\SuggestedVotingItems.cshtml" />
@@ -668,6 +670,7 @@
     <Content Include="Views\ProposalSearch\_ChangeProposalResultsPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewChangeProposalPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

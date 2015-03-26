@@ -1,20 +1,167 @@
-@using Nato.Cms.App.Web.Models;
-@using Nato.Cms.Models.Domain;
-@model GenerateDocumentViewModel
-
+@model Nato.Cms.App.Web.Models.DocumentGenerationIndexViewModel
 @{
-    ViewBag.Title = "Document Generation";
+    ViewBag.Title = "Create Document";
 }
 
 <h2>@ViewBag.Title</h2>
 
-<div class="row-fluid">
-    <p>
-        Which group do you wish to generate a document for:
-    </p>
-    @foreach (Group group in Model.Groups)
-    {
-        @Html.ActionLink(group.Name, "DocumentTypeChooser", new {groupId = group.Id})
-        <br/>
-    }
+<div class="row">
+    <div class="col-sm-12">
+        <p>Complete the following steps to download a template for a new document.</p>
+    </div>
 </div>
+
+<div class="row">
+    <div class="col-sm-6">
+        <div id="group-panel" class="panel panel-primary">
+            <div class="panel-heading">
+                <span class="show">1) Select Group</span>
+                <span class="hide">Selected Group: <strong class="header-variable"></strong></span>
+            </div>
+            <div class="list-group">
+                @foreach (var group in Model.AvailableGroups)
+                {
+                    <a href="#" class="list-group-item group-item" data-groupid="@group.Id">@group.Name</a>
+                }
+            </div>
+        </div>
+
+        <div id="documentType-panel" class="panel panel-default">
+            <div class="panel-heading">
+                <span class="show">2) Select Document Type</span>
+                <span class="hide">Selected Document Type: <strong class="header-variable"></strong></span>
+            </div>
+            <div class="list-group hide">
+                @foreach (var documentType in Model.AvailableDocumentTypes)
+                {
+                    <a href="#" class="list-group-item" data-documenttypeid="@documentType.Id">@documentType.Name</a>
+                }
+            </div>
+            <div class="panel-body">Select a Group first.</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div id="documentDetails-panel" class="panel panel-default">
+            <div class="panel-heading">3) Document Details</div>
+            <div class="panel-body">Select a Document Type first.</div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        var groupPanelElement;
+        var documentTypePanelElement;
+        var documentDetailsPanelElement;
+
+        function bindElements() {
+            groupPanelElement = $("#group-panel");
+            documentTypePanelElement = $("#documentType-panel");
+            documentDetailsPanelElement = $("#documentDetails-panel");
+        }
+
+        function loadDocumentDetailsPartial() {
+            $.post("@Url.Action("NewDocumentPartial", "DocumentGeneration")",
+                {
+                    GroupId: getDataValueFromActiveItemInList(groupPanelElement.children(".list-group"), "groupid"),
+                    DocumentTypeId: getDataValueFromActiveItemInList(documentTypePanelElement.children(".list-group"), "documenttypeid")
+                })
+                .done(function (response) {
+                    setPanelBodyContent(documentDetailsPanelElement, response);
+                });
+        }
+
+        function onGroupSelection(selectedGroupElement) {
+            setListItemActive(selectedGroupElement);
+
+            setPanelHeaderVariable(groupPanelElement, selectedGroupElement.text());
+            togglePanelHeaderText(groupPanelElement);
+            setPanelListVisibility(groupPanelElement, false);
+            setPanelActive(groupPanelElement, false);
+
+            setPanelActive(documentTypePanelElement, true);
+            setPanelBodyVisibility(documentTypePanelElement, false);
+            setPanelListVisibility(documentTypePanelElement, true);
+        }
+
+        function onDocumentTypeSelection(selectedTypeElement) {
+            setListItemActive(selectedTypeElement);
+
+            setPanelHeaderVariable(documentTypePanelElement, selectedTypeElement.text());
+            togglePanelHeaderText(documentTypePanelElement);
+            setPanelListVisibility(documentTypePanelElement, false);
+            setPanelActive(documentTypePanelElement, false);
+
+            setPanelActive(documentDetailsPanelElement, true);
+            setPanelBodyContent(documentDetailsPanelElement, "Loading...");
+
+            loadDocumentDetailsPartial();
+        }
+
+        function setPanelBodyContent(panel, content) {
+            var panelBody = panel.children(".panel-body");
+            panelBody.html(content);
+        }
+
+        function setPanelListVisibility(panel, visible) {
+            var panelListElement = panel.children(".list-group");
+            setElementVisibility(panelListElement, visible);
+        }
+
+        function setPanelHeaderVariable(panel, newContent) {
+            var headerVariableElements = $(panel).find(".header-variable");
+            headerVariableElements.text(newContent);
+        }
+
+        function setPanelBodyVisibility(panel, visible) {
+            var panelBodyElement = panel.children(".panel-body");
+            setElementVisibility(panelBodyElement, visible);
+        }
+
+        function setPanelActive(panel, activate) {
+            if (activate) {
+                panel.removeClass("panel-default").addClass("panel-primary");
+            } else {
+                panel.removeClass("panel-primary").addClass("panel-default");
+            }
+        }
+
+        function setListItemActive(listItem) {
+            listItem.addClass("active");
+        }
+
+        function getDataValueFromActiveItemInList(listElement, dataVariable) {
+            var activeItem = listElement.children(".active");
+            return activeItem.data(dataVariable);
+        }
+
+        function togglePanelHeaderText(panel) {
+            var shownElements = $(panel).find(".panel-heading > .show");
+            var hiddenElements = $(panel).find(".panel-heading > .hide");
+
+            shownElements.removeClass("show").addClass("hide");
+            hiddenElements.removeClass("hide").addClass("show");
+        }
+
+        function setElementVisibility(element, visible) {
+            if (visible) {
+                element.removeClass("hide").addClass("show");
+            } else {
+                element.removeClass("show").addClass("hide");
+            }
+        }
+
+        $(document).ready(function () {
+            bindElements();
+
+            groupPanelElement.children(".list-group").children("a").bind("click", function () {
+                onGroupSelection($(this));
+            });
+
+            documentTypePanelElement.children(".list-group").children("a").bind("click", function () {
+                onDocumentTypeSelection($(this));
+            });
+        });
+    </script>
+}

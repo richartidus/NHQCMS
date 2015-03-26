@@ -1,7 +1,5 @@
 @model Nato.Cms.App.Web.Models.NewWorkingInformationPaperViewModel
 
-<h2>New Working Paper for @Model.GroupName</h2>
-
 @using (Html.BeginForm("NewWorkingPaper", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
 {
     @Html.ValidationSummary(true, "Unable to create new working paper.", new { @class = "alert alert-danger" }, "strong")
@@ -49,35 +47,33 @@
     </div>
 }
 
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
 
-    <script type="text/javascript">
-        var titleInput;
-        var documentNumberTitleSpan;
+@Scripts.Render("~/bundles/jqueryval")
+<script type="text/javascript">
+    var titleInput;
+    var documentNumberTitleSpan;
 
-        function assignInputsToGlobals() {
-            titleInput = $("#@Html.IdFor(model => model.Title)");
-            documentNumberTitleSpan = $("#DocumentNumberTitle");
-        }
+    function assignInputsToGlobals() {
+        titleInput = $("#@Html.IdFor(model => model.Title)");
+        documentNumberTitleSpan = $("#DocumentNumberTitle");
+    }
 
-        function assignEventHandlers() {
-            $(titleInput).bind("propertychange change click keyup input paste", function () {
-                updateDocumentNumber();
-            });
-        }
-
-        function updateDocumentNumber() {
-            var newDocumentNumber = $(titleInput).val();
-            $(documentNumberTitleSpan).text(newDocumentNumber);
-        }
-
-        $(document).ready(function () {
-            assignInputsToGlobals();
-            assignEventHandlers();
-
+    function assignEventHandlers() {
+        $(titleInput).bind("propertychange change click keyup input paste", function () {
             updateDocumentNumber();
-            $(titleInput).focus();
         });
-    </script>
-}
+    }
+
+    function updateDocumentNumber() {
+        var newDocumentNumber = $(titleInput).val();
+        $(documentNumberTitleSpan).text(newDocumentNumber);
+    }
+
+    $(document).ready(function () {
+        assignInputsToGlobals();
+        assignEventHandlers();
+
+        updateDocumentNumber();
+        $(titleInput).focus();
+    });
+</script>

@@ -49,35 +49,33 @@
     </div>
 }
 
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/jqueryval")
 
-    <script type="text/javascript">
-        var titleInput;
-        var documentNumberTitleSpan;
+<script type="text/javascript">
+    var titleInput;
+    var documentNumberTitleSpan;
 
-        function assignInputsToGlobals() {
-            titleInput = $("#@Html.IdFor(model => model.Title)");
-            documentNumberTitleSpan = $("#DocumentNumberTitle");
-        }
+    function assignInputsToGlobals() {
+        titleInput = $("#@Html.IdFor(model => model.Title)");
+        documentNumberTitleSpan = $("#DocumentNumberTitle");
+    }
 
-        function assignEventHandlers() {
-            $(titleInput).bind("propertychange change click keyup input paste", function () {
-                updateDocumentNumber();
-            });
-        }
-
-        function updateDocumentNumber() {
-            var newDocumentNumber = $(titleInput).val();
-            $(documentNumberTitleSpan).text(newDocumentNumber);
-        }
-
-        $(document).ready(function () {
-            assignInputsToGlobals();
-            assignEventHandlers();
-
+    function assignEventHandlers() {
+        $(titleInput).bind("propertychange change click keyup input paste", function () {
             updateDocumentNumber();
-            $(titleInput).focus();
         });
-    </script>
-}
+    }
+
+    function updateDocumentNumber() {
+        var newDocumentNumber = $(titleInput).val();
+        $(documentNumberTitleSpan).text(newDocumentNumber);
+    }
+
+    $(document).ready(function () {
+        assignInputsToGlobals();
+        assignEventHandlers();
+
+        updateDocumentNumber();
+        $(titleInput).focus();
+    });
+</script>
