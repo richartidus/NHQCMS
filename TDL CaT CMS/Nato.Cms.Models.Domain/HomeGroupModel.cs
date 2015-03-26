@@ -67,10 +67,14 @@ namespace Nato.Cms.Models.Domain
                 WelcomeMessageHeader = "Welcome",
                 WelcomeMessage = "Welcome to the landing page",
                 Group = group,
+                GroupId = group.Id,
                 QuickLinks = new List<HomeGroupLinkModel>()
             };
             return newModel;
         }
+
+
+
 
 
     }

@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
               homeModel = HomeGroupModel.CreateInstance();
               GetRepository<HomeGroupModel>().Save(homeModel);
             }
-            var viewModel = ConvertToViewModel(homeModel);
+            var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
             return View(viewModel);
         }
 
@@ -65,7 +65,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Edit()
         {
-            var viewModel = ConvertToViewModel(GetRepository<HomeGroupModel>().Get(m => m.Group == null).FirstOrDefault());
+            var viewModel = HomeViewHelper.ConvertToViewModel(
+                GetRepository<HomeGroupModel>().Get(
+                m => m.Group == null).FirstOrDefault());
 
             return View(viewModel);
         }
@@ -103,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<HomeGroupModel>().Save(model);
             }
 
-            var viewModel = ConvertToViewModel(model);
+            var viewModel = HomeViewHelper.ConvertToViewModel(model);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
@@ -112,34 +114,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             GetRepository<HomeGroupLinkModel>().Delete(linkID);
             var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
-            var viewModel = ConvertToViewModel(domainModel);
+            var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
-
-        private HomeGroupViewModel ConvertToViewModel(HomeGroupModel homeModel)
-        {
-            var viewModel = new HomeGroupViewModel()
-            {
-                Id = homeModel.Id,
-                GroupId = homeModel.GroupId,
-                WelcomeMessage = homeModel.WelcomeMessage,
-                WelcomeMessageHeader = homeModel.WelcomeMessageHeader
-            };
-
-
-            foreach(var link in homeModel.QuickLinks)
-            {
-                viewModel.QuickLinks.Add(new HomeGroupLinkViewModel()
-                {
-                    Id = link.Id,
-                    RedirectLink = link.RedirectLink,
-                    DisplayText = link.DisplayText
-                });
-            }
-
-            return viewModel;
-        }
 
     }
 

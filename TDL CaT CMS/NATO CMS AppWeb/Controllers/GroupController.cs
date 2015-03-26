@@ -315,12 +315,14 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                homeModel = HomeGroupModel.CreateInstance();
+                homeModel = HomeGroupModel.CreateInstance(group);
+                homeGroupRepo.Save(homeModel);
             }
+            var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
 
 
 
-            return View("Index", groupView);
+            return View("Index", viewModel);
         }
 
         /// <summary>

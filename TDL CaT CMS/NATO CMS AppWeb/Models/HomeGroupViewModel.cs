@@ -14,6 +14,7 @@ namespace Nato.Cms.App.Web.Models
 
         public int Id { get; set; }
         public int? GroupId { get;  set; }
+        public string GroupName { get; set; }
 
         [Display(Name = "Message Header")]
         public string WelcomeMessageHeader { get; set; }

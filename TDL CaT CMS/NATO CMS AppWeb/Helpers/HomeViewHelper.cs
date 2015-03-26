@@ -1,4 +1,6 @@
 using CodeKicker.BBCode;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,6 +37,30 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
 
+        public static HomeGroupViewModel ConvertToViewModel(HomeGroupModel homeModel)
+        {
+            var viewModel = new HomeGroupViewModel()
+            {
+                Id = homeModel.Id,
+                GroupId = homeModel.GroupId,
+                GroupName = (homeModel.Group == null) ? "" : homeModel.Group.Name,   
+                WelcomeMessage = homeModel.WelcomeMessage,
+                WelcomeMessageHeader = homeModel.WelcomeMessageHeader
+            };
+
+
+            foreach (var link in homeModel.QuickLinks)
+            {
+                viewModel.QuickLinks.Add(new HomeGroupLinkViewModel()
+                {
+                    Id = link.Id,
+                    RedirectLink = link.RedirectLink,
+                    DisplayText = link.DisplayText
+                });
+            }
+
+            return viewModel;
+        }
 
     }
 }
