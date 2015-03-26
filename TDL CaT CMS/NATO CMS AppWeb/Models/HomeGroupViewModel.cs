@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models
                 {
                     RedirectLink = link.RedirectLink,
                     DisplayText = link.DisplayText,
-                    HomeGroupModelID = Id
+                    HomeGroupModelID = Id,
                 });
             }
 

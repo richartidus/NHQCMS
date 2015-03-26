@@ -64,7 +64,8 @@ namespace Nato.Cms.App.Web.Helpers
                 {
                     Id = link.Id,
                     RedirectLink = link.RedirectLink,
-                    DisplayText = link.DisplayText
+                    DisplayText = link.DisplayText,
+                    GroupID = homeModel.GroupId
                 });
             }
 

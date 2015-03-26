@@ -1,7 +1,6 @@
 @using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.HomeGroupViewModel
 
-
     @Html.AntiForgeryToken()
 <h2>Web Content Management</h2>
 @Html.HiddenFor(m => m.Id)
@@ -77,6 +76,7 @@
                 data: {
                     linkText: LinkText,
                     linkUrl: LinkUrl,
+                    groupID: @Model.GroupId
                 },
                 success: function (returnData) {
                     $('#links').html(returnData);

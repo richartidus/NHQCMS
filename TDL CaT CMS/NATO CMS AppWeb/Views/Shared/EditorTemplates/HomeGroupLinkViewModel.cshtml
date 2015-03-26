@@ -20,7 +20,7 @@
             url: '@Url.Action("RemoveLink")',
             type: 'GET',
             datatype: 'json',
-            data: { linkID: linkId },
+            data: { linkID: linkId, groupID: @Model.GroupID },
             success: function (returnData) {
                 $('#links').html(returnData);
             }

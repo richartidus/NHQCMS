@@ -364,11 +364,17 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", model);
         }
 
+        /// <summary>
+        /// Add a link to the Home Group Model
+        /// </summary>
+        /// <param name="linkText"></param>
+        /// <param name="linkUrl"></param>
+        /// <returns></returns>
         [HttpGet]
-        public PartialViewResult AddLink(string linkText, string linkUrl)
-        {
-            var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
-            if (!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
+        public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
+        {    
+            var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
+            if (!string.IsNullOrWhiteSpace(linkText) && !string.IsNullOrWhiteSpace(linkUrl))
             {
                 var newLink = new HomeGroupLinkModel()
                 {
@@ -378,16 +384,17 @@ namespace Nato.Cms.App.Web.Controllers
                 model.QuickLinks.Add(newLink);
                 GetRepository<HomeGroupModel>().Save(model);
             }
-
+        
+            
             var viewModel = HomeViewHelper.ConvertToViewModel(model);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
         [HttpGet]
-        public PartialViewResult RemoveLink(int linkID)
+        public PartialViewResult RemoveLink(int linkID, int? groupID)
         {
             GetRepository<HomeGroupLinkModel>().Delete(linkID);
-            var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
+            var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
             var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
