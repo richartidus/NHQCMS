@@ -19,8 +19,10 @@
     <div class="col-sm-6">
         <div id="group-panel" class="panel panel-primary">
             <div class="panel-heading">
-                <span class="show">1) Select Group</span>
-                <span class="hide">Selected Group: <strong class="header-variable"></strong></span>
+                <span class="show heading-select">1) Select Group</span>
+                <span class="hide heading-selected">Selected Group: <strong class="header-variable"></strong> 
+                    <button id="group-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
+                </span>
             </div>
             <div class="list-group">
                 @foreach (var group in Model.AvailableGroups)
@@ -32,8 +34,11 @@
 
         <div id="documentType-panel" class="panel panel-default">
             <div class="panel-heading">
-                <span class="show">2) Select Document Type</span>
-                <span class="hide">Selected Document Type: <strong class="header-variable"></strong></span>
+                <span class="show heading-select">2) Select Document Type</span>
+                <span class="hide heading-selected">
+                    Selected Document Type: <strong class="header-variable"></strong>
+                    <button id="document-type-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
+                </span>
             </div>
             <div class="list-group hide">
                 @foreach (var documentType in Model.AvailableDocumentTypes)
@@ -58,8 +63,14 @@
         /// <field name="groupPanelElement" type="Object">jQuery object of the panel element for group selection.</field>
         var groupPanelElement;
 
+        /// <field name="groupChangeButton" type="Object">jQuery object of the change button for the group section.</field>
+        var groupChangeButton;
+
         /// <field name="documentTypePanelElement" type="Object">jQuery object of the panel element for document type selection.</field>
         var documentTypePanelElement;
+
+        /// <field name="documentTypeChangeButton" type="Object">jQuery object of the change button for the document type section.</field>
+        var documentTypeChangeButton;
 
         /// <field name="documentDetailsPanelElement" type="Object">jQuery object of the panel element for document details.</field>
         var documentDetailsPanelElement;
@@ -68,7 +79,9 @@
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
             groupPanelElement = $("#group-panel");
+            groupChangeButton = $("#group-change");
             documentTypePanelElement = $("#documentType-panel");
+            documentTypeChangeButton = $("#document-type-change");
             documentDetailsPanelElement = $("#documentDetails-panel");
         }
 
@@ -92,7 +105,7 @@
             setListItemActive(selectedGroupElement);
 
             setPanelHeaderVariable(groupPanelElement, selectedGroupElement.text());
-            togglePanelHeaderText(groupPanelElement);
+            togglePanelHeaderText(groupPanelElement, false);
             setPanelListVisibility(groupPanelElement, false);
             setPanelActive(groupPanelElement, false);
 
@@ -108,7 +121,7 @@
             setListItemActive(selectedTypeElement);
 
             setPanelHeaderVariable(documentTypePanelElement, selectedTypeElement.text());
-            togglePanelHeaderText(documentTypePanelElement);
+            togglePanelHeaderText(documentTypePanelElement, false);
             setPanelListVisibility(documentTypePanelElement, false);
             setPanelActive(documentTypePanelElement, false);
 
@@ -173,6 +186,11 @@
             listItem.addClass("active");
         }
 
+        function removeActiveFromListItems(panel) {
+            var panelListElement = panel.children(".list-group");
+            panelListElement.children(".active").removeClass("active");
+        }
+
         function getDataValueFromActiveItemInList(listElement, dataVariable) {
             /// <summary>Gets the data value for the active item in a list.</summary>
             /// <param name="listElement" type="Object">jQuery object of the list to find the active element in.</param>
@@ -183,15 +201,20 @@
             return activeItem.data(dataVariable);
         }
 
-        function togglePanelHeaderText(panel) {
+        function togglePanelHeaderText(panel, selected) {
             /// <summary>Toggles the show and hide classed on elements in a panel-heading.</summary>
             /// <param name="panel" type="Object">jQuery object of the panel containing the headings to toggle.</param>
 
-            var shownElements = $(panel).find(".panel-heading > .show");
-            var hiddenElements = $(panel).find(".panel-heading > .hide");
+            var selectHeading = $(panel).find(".panel-heading > .heading-select");
+            var selectedHeading = $(panel).find(".panel-heading > .heading-selected");
 
-            shownElements.removeClass("show").addClass("hide");
-            hiddenElements.removeClass("hide").addClass("show");
+            if (selected) {
+                selectHeading.removeClass("hide").addClass("show");
+                selectedHeading.removeClass("show").addClass("hide");
+            } else {
+                selectHeading.addClass("hide").removeClass("show");
+                selectedHeading.addClass("show").removeClass("hide");
+            }
         }
 
         function setElementVisibility(element, visible) {
@@ -226,6 +249,35 @@
                 event.preventDefault();
                 onDocumentTypeSelection($(this));
             });
+
+            groupChangeButton.click(onGroupChangeButton);
+
+            documentTypeChangeButton.click(onDocumentTypeChangeButton);
+        }
+
+        function onGroupChangeButton() {
+            togglePanelHeaderText(groupPanelElement, true);
+            removeActiveFromListItems(groupPanelElement);
+            setPanelListVisibility(groupPanelElement, true);
+            setPanelActive(groupPanelElement, true);
+
+            togglePanelHeaderText(documentTypePanelElement, true);
+            removeActiveFromListItems(documentTypePanelElement);
+            setPanelListVisibility(documentTypePanelElement, false);
+            setPanelActive(documentTypePanelElement, false);
+
+            setPanelActive(documentDetailsPanelElement, false);
+            setPanelBodyContent(documentDetailsPanelElement, "Select a Document Type first.");
+        }
+
+        function onDocumentTypeChangeButton() {
+            togglePanelHeaderText(documentTypePanelElement, true);
+            removeActiveFromListItems(documentTypePanelElement);
+            setPanelListVisibility(documentTypePanelElement, true);
+            setPanelActive(documentTypePanelElement, true);
+
+            setPanelActive(documentDetailsPanelElement, false);
+            setPanelBodyContent(documentDetailsPanelElement, "Select a Document Type first.");
         }
 
         function oneGroupCheck() {

@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Web.Mvc;
@@ -64,9 +62,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = SystemUser.GetCurrentUser(
                 m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
-            var activeGroups = currentUser.GetActiveGroups();
+            var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var availableDocumentTypes = GetRepository<DocumentType>().Get(documentType => documentType.IsDeprecated == false);
+            var availableDocumentTypes = GetRepository<DocumentType>().Get(documentType => documentType.IsDeprecated == false).OrderBy(type => type.Name);
 
             var model = new DocumentGenerationIndexViewModel()
             {
@@ -75,20 +73,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return View("Index", model);
-        }
-
-        [GroupSideBar("groupId")]
-        public ActionResult DocumentTypeChooser(int groupId)
-        {
-            //GenerateDocumentViewModel model = new GenerateDocumentViewModel
-            //{
-                //DocumentTypes = _repositoryFacade.DocumentTypeRepository.Get().ToList(),
-            //    Id = groupId,
-            //    Groups = new List<Group> { _repositoryFacade.GroupRepository.Get(groupId) },
-            //};
-
-            //return View(model);
-            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -397,9 +381,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                GetRepository<User>(), GetRepository<Account>()).CmsUser;
-
             var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
             if (currentMeeting == null)
@@ -415,7 +396,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupName = group.Name,
                 ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
                 ConfigurationItems = GetConfigurationItemsSelectList(group.Id)
-                //DocumentNumberPrefix = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, documentType, currentUser.GetParticipatingEntity())
             };
 
             return populatedModel;
@@ -645,43 +625,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// creates the new Document File and inserts the information into the database
-        /// </summary>
-        /// <param name="docNumber">The Number of the Document generated from the user inputs</param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult CreateDocument(string docNumber)
-        {
-            //DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            //model.DocType = _repositoryFacade.DocumentTypeRepository.Get(model.DocType.Id);
-            //model.DocNumber = GenerateDocumentNumber(model);
-            //model.DocType = _repositoryFacade.DocumentTypeRepository.Get(model.DocType.Id);
-            //model.Title = model.Title ?? string.Empty;
-            //string result = LocalAndSharePointFileManager.Success;
-            //ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
-            //int id=0;
-            //if (ModelState.IsValid)
-            //{
-            //    try
-            //    {
-            //        result=GenerateDocument(model,out id);
-            //        view = Json(Url.Action("CheckedOutDocument", "Documents", new { documentId = id, uploaded = false }));
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        view = null;
-            //        ModelState.AddModelError("",ex.Message);
-            //    }
-            //}
-
-            //if (!result.Equals(LocalAndSharePointFileManager.Success) && id!=0)
-            //    view = Json(result.Equals(LocalAndSharePointFileManager.Success) ? "Could not create Document" : result);
-
-            //return view;
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
         /// create new document revision
         /// </summary>
         /// <param name="docName"></param>
@@ -846,209 +789,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             string finalMessage = returnMessage.ToString();
             return string.IsNullOrEmpty(finalMessage) ? "passed Validation" : finalMessage;
-        }
-
-        /// <summary>
-        /// generate the document
-        /// </summary>
-        /// <param name="model"></param>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        private string GenerateDocument(DocumentGenerationViewModel model, out int id)
-        {
-            //User user = _repositoryFacade.UserRepository.Get()
-            //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-
-            //File file = new File(model.Title,model.DocType.FileType,user,DateTime.UtcNow);
-            
-            //Revision revision = new Revision(model.Title,model.Document.RevisionNumber,model.Meeting, model.Classification, model.Releasability,file)
-            //{
-            //    Document = new Document(model.DocType.Id,model.Document.Document.SourceId),
-            //};
-            
-            //id = 0;
-            //Dictionary<string,string> metaTags = GenerateMetaTags(model, revision);
-            //string result = LocalAndSharePointFileManager.NewDocument(revision, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
-            //if (result.Equals(LocalAndSharePointFileManager.Success))
-            //{
-            //    int? itemId = model.Item!=null?(int?)model.Item.Id:null;
-            //    id=SaveDocumentToDatabase(revision,model.DocumentLink,model.DocRelevancy,model.MlNumber,itemId);
-            //}
-            //return result;
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// save the document details to the DB
-        /// </summary>
-        /// <param name="file"></param>
-        /// <param name="documentLink"></param>
-        /// <param name="docRelevancy"></param>
-        /// <param name="currentMl"></param>
-        /// <param name="configItemId"></param>
-        private int SaveDocumentToDatabase(Revision file,List<Revision> documentLink,string docRelevancy,int? currentMl,int? configItemId)
-        {
-                //file.Document.DocType = _repositoryFacade.DocumentTypeRepository.Get(file.Document.DocTypeId);
-            
-            //if (file.DocumentId == 0)
-            //{
-            //    file.Document.DocumentType = _repositoryFacade.DocTypeRepository.Get(file.Document.DocumentTypeId);
-            //    if (file.Document.DocumentType.Abbreviation.Equals("CP"))
-            //    {
-            //        var previousCps = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().Where(c=>c.ConfigurationItemId.Equals(configItemId)).ToList();
-
-            //        int cpNumber = (previousCps.Any() ? previousCps.Last().Number : 0) + 1;
-            //        int ci = configItemId ?? 0;
-            //        ChangeProposal cp = new ChangeProposal(ci, cpNumber, file.Document.DocumentTypeId, file.Document.SourceId);
-
-            //        if (docRelevancy.Equals(DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument)))
-            //        {
-            //            int mlNumber;
-            //            if (currentMl != null)
-            //            {
-            //                mlNumber = (int) currentMl;
-            //            }
-            //            else
-            //            {
-            //                //mlNumber = _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>().OrderBy(mld => mld.GroupNumber)
-            //                //        .Last().GroupNumber + 1;
-            //            }
-            //            //cp = new MultiDocumentGroup(mlNumber, cp.ConfigurationItemId, cp.Number,
-            //            //    cp.DocumentTypeId, cp.OriginatorId);
-            //            //_repositoryFacade.DocumentRepository.Save(cp);
-            //            //file.DocumentId=cp.Id;
-            //        }
-            //        else
-            //        {
-            //            _repositoryFacade.DocumentRepository.Save(cp);
-            //            file.DocumentId=cp.Id;
-            //        }
-            //        MovementHistory mh = new MovementHistory(cp.Id, _repositoryFacade.MovementRepository.Get().First(mr => mr.Name.Equals("B")).Id, file.MeetingId);
-            //        _repositoryFacade.MovementHistoryRepository.Save(mh);
-            //    }
-            //    else if (file.Document.DocumentType.Abbreviation.Equals("C") && documentLink != null)
-            //    {
-            //        int changePropId = documentLink.First().DocumentId;
-            //        var csdocument = new CommentSheet(false, changePropId, file.Document.SourceId, file.Document.DocumentTypeId);
-            //        _repositoryFacade.DocumentRepository.Save(csdocument);
-            //        file.DocumentId=csdocument.Id;
-            //    }
-            //    else
-            //    {
-            //        var document = new Document(file.Document.DocumentTypeId, file.Document.SourceId);
-            //        _repositoryFacade.DocumentRepository.Save(document);
-            //        file.DocumentId = document.Id;
-            //    }
-            //}
-            //file.Document = null;
-            //_repositoryFacade.RevisionRepository.Save(file);
-
-            //return file.Id;
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// generate the meta data for passing into the document
-        /// </summary>
-        /// <param name="model"></param>
-        /// <param name="file"></param>
-        /// <returns></returns>
-        private Dictionary<string, string> GenerateMetaTags(DocumentGenerationViewModel model, Revision file)
-        {
-            //Dictionary<string, string> metaTags = new Dictionary<string, string>();
-
-            //foreach (string tag in model.DocType.ParagraphTags)
-            //{
-            //    string value = "";
-            //    StringBuilder builder;
-            //    switch (tag)
-            //    {
-            //        case "Title":
-            //            value = model.Title;
-            //            break;
-            //        case "Group":
-            //            value = model.Group.DocumentPrefix;
-            //            break;
-            //        case "Classification2":
-            //        case "Classification":
-            //            value = model.Classification.Name;
-            //            break;
-            //        case "Releasability":
-            //            value = model.Releasability.Name;
-            //            break;
-            //        case "GroupId":
-            //            value = model.Group.Id.ToString(CultureInfo.InvariantCulture);
-            //            break;
-            //        case "Revisions":
-            //            builder = new StringBuilder();
-            //            _repositoryFacade.RevisionRepository.Get().Where(fr => fr.DocumentId.Equals(file.DocumentId))
-            //                .Select(fr => fr.RevisionNumber).ForEach(r => builder.AppendLine("R" + r));
-            //            value = builder.ToString();
-            //            break;
-            //        case "ConfigItem":
-            //            value = model.Item.Name;
-            //            break;
-            //        case "DocNumber":
-            //            value = model.DocNumber;
-            //            break;
-            //        case "RelatedDocs":
-            //            builder = new StringBuilder();
-            //            model.DocumentLink.ForEach(dl=> builder.AppendLine(dl.File.Name.Replace(model.DocType.FileType.FileExtension,"")));
-            //            value = builder.ToString();
-            //            break;
-            //        case "Date":
-            //            value = DateTime.UtcNow.ToShortDateString();
-            //            break;
-            //    }
-            //    metaTags.Add(tag, value);
-            //}
-            //return metaTags;
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// generate the document number
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        private static string GenerateDocumentNumber(DocumentGenerationViewModel model)
-        {
-            Dictionary<string,string> components = new Dictionary<string, string>();
-
-            foreach (string component in model.Dnco)
-            {
-                switch (component)
-                {
-                    case"Group":
-                        components.Add(component,model.Group.DocumentPrefix);
-                        break;
-                    case"Nation":
-                        components.Add(component,model.Nation);
-                        break;
-                    case"Meeting":
-                        components.Add(component,"M"+model.Meeting.Number);
-                        break;
-                    case "Revision":
-                        components.Add(component,"R"+model.Document.RevisionNumber);
-                        break;
-                    case "ConfigurationItem":
-                        components.Add(component,model.Item.Abbreviation);
-                        break;
-                    case "Number":
-                        components.Add(component,model.ConfigNumber.ToString(CultureInfo.InvariantCulture));
-                        break;
-                    case "Title":
-                        components.Add(component,model.Title);
-                        break;
-                    case "Relevancy":
-                        components.Add(component,model.DocRelevancy+model.MlNumber);
-                        break;
-                    case "CPNumber":
-                        //components.Add(component,model.DocumentLink.First().File.Name.Replace(model.DocType.FileType.FileExtension,""));
-                        break;                   
-                }
-            }
-            return DocumentNumberGenerator.BuildDocNumberString(model.Dnco,components);
         }
 
         /// <summary>
