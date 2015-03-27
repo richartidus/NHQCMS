@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
             if (document is Paper)
             {
-                throw new NotSupportedException("Papers currently not supported");
+                return new PaperDocumentViewModelBuilder();
             }
 
             throw new NotSupportedException("Supplied document type not supported");

@@ -207,6 +207,7 @@
     <Compile Include="Models\DocumentActionItemsViewModel.cs" />
     <Compile Include="Models\DocumentActionsViewModel.cs" />
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
+    <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\DocumentViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
@@ -681,6 +682,8 @@
     <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewChangeProposalPartial.cshtml" />
     <Content Include="Views\Documents\ChangeProposal.cshtml" />
+    <Content Include="Views\Documents\Paper.cshtml" />
+    <Content Include="Views\Documents\_RevisionPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

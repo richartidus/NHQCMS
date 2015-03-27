@@ -15,7 +15,7 @@
     {
         <tr>
             <td>
-                @Html.DisplayFor(m => hit.Title)
+                @Html.ActionLink(hit.Title, "Document", "Documents", new { id=hit.Id},null)             
             </td>
             <td>
                 @Html.DisplayFor(m => hit.DateSubmitted)

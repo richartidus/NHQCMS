@@ -12,6 +12,7 @@ namespace Nato.Cms.App.Web.Models
         public int RevisionNumber { get; set; }
 
         [DisplayName("Meeting")]
+        [DisplayFormat(DataFormatString = "{0:D2}")]
         public int MeetingNumber { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
