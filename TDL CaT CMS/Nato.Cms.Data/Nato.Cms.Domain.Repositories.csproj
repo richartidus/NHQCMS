@@ -423,7 +423,7 @@
     <Compile Include="Migrations\201503091810468_RemoveCurrentMultilinkTable.cs" />
     <Compile Include="Migrations\201503091810468_RemoveCurrentMultilinkTable.Designer.cs">
       <DependentUpon>201503091810468_RemoveCurrentMultilinkTable.cs</DependentUpon>
-    </Compile
+    </Compile>
     <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.cs" />
     <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.Designer.cs">
       <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
