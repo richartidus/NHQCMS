@@ -1,7 +1,5 @@
 @model Nato.Cms.App.Web.Models.NewWorkingInformationPaperViewModel
 
-<h2>New Working Paper for @Model.GroupName</h2>
-
 @using (Html.BeginForm("NewWorkingPaper", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
 {
     @Html.ValidationSummary(true, "Unable to create new working paper.", new { @class = "alert alert-danger" }, "strong")
@@ -10,32 +8,32 @@
     @Html.HiddenFor(model => model.GroupId)
     
     <div class="form-group">
-        @Html.LabelFor(model => model.Title, new { @class = "col-sm-2 control-label" })
-        <div class="col-sm-10">
+        @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
             @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Title)
         </div>
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-2 control-label" })
-        <div class="col-sm-10">
+        @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
             @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ClassificationId)
         </div>
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-2 control-label" })
-        <div class="col-sm-10">
+        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
             @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ReleasabilityId)
         </div>
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-2 control-label" })
-        <div class="col-sm-10">
+        @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
             <p class="form-control-static">
                 @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
             </p>
@@ -43,41 +41,50 @@
     </div>
 
     <div class="form-group">
-        <div class="col-sm-offset-2 col-sm-10">
+        <div class="col-sm-offset-5 col-sm-7">
             <button type="submit" class="btn btn-primary"> Create Working Paper</button>
         </div>
     </div>
 }
 
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/jqueryval")
 
-    <script type="text/javascript">
-        var titleInput;
-        var documentNumberTitleSpan;
+<script type="text/javascript">
+    /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
+    var titleInput;
 
-        function assignInputsToGlobals() {
-            titleInput = $("#@Html.IdFor(model => model.Title)");
-            documentNumberTitleSpan = $("#DocumentNumberTitle");
-        }
+    /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
+    var documentNumberTitleSpan;
 
-        function assignEventHandlers() {
-            $(titleInput).bind("propertychange change click keyup input paste", function () {
-                updateDocumentNumber();
-            });
-        }
+    function assignInputsToGlobals() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
-        function updateDocumentNumber() {
-            var newDocumentNumber = $(titleInput).val();
-            $(documentNumberTitleSpan).text(newDocumentNumber);
-        }
+        titleInput = $("#@Html.IdFor(model => model.Title)");
+        documentNumberTitleSpan = $("#DocumentNumberTitle");
+    }
 
-        $(document).ready(function () {
-            assignInputsToGlobals();
-            assignEventHandlers();
+    function assignEventHandlers() {
+        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
+        $(titleInput).bind("propertychange change click keyup input paste", function () {
             updateDocumentNumber();
-            $(titleInput).focus();
         });
-    </script>
-}
+    }
+
+    function updateDocumentNumber() {
+        /// <summary>Updates the document number title.</summary>
+
+        var newDocumentNumber = $(titleInput).val();
+        $(documentNumberTitleSpan).text(newDocumentNumber);
+    }
+
+    $(document).ready(function () {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        assignInputsToGlobals();
+        assignEventHandlers();
+
+        updateDocumentNumber();
+        $(titleInput).focus();
+    });
+</script>

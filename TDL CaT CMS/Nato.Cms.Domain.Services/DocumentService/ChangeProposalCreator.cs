@@ -1,18 +1,17 @@
-using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
-    class ChangeProposalCreator : BaseDocumentCreator
+    public class ChangeProposalCreator : BaseDocumentCreator
     {
         private readonly ChangeProposalModel m_changeProposalModel;
 

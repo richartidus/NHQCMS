@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using Nato.Cms.App.Web.Models.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -11,5 +7,7 @@ namespace Nato.Cms.App.Web.Models
         public ChangeProposalType Type { get; set; }
 
         public int ConfigurationItemId { get; set; }
+
+        public int? MultiLinkId { get; set; }
     }
 }

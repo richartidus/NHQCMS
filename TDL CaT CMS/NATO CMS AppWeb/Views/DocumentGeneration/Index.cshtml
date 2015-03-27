@@ -1,20 +1,341 @@
-@using Nato.Cms.App.Web.Models;
-@using Nato.Cms.Models.Domain;
-@model GenerateDocumentViewModel
-
+@model Nato.Cms.App.Web.Models.DocumentGenerationIndexViewModel
 @{
-    ViewBag.Title = "Document Generation";
+    ViewBag.Title = "Create Document";
+}
+@section styles{
+    @* Required for calendar in Change Proposal partial. *@
+    @Styles.Render("~/Content/jquery-ui")
 }
 
 <h2>@ViewBag.Title</h2>
 
-<div class="row-fluid">
-    <p>
-        Which group do you wish to generate a document for:
-    </p>
-    @foreach (Group group in Model.Groups)
-    {
-        @Html.ActionLink(group.Name, "DocumentTypeChooser", new {groupId = group.Id})
-        <br/>
-    }
+<div class="row">
+    <div class="col-sm-12">
+        <p>Complete the following steps to download a template for a new document.</p>
+    </div>
 </div>
+
+<div class="row">
+    <div class="col-sm-6">
+        <div id="group-panel" class="panel panel-primary">
+            <div class="panel-heading">
+                <span class="show heading-select">1) Select Group</span>
+                <span class="hide heading-selected">Selected Group: <strong class="header-variable"></strong> 
+                    <button id="group-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
+                </span>
+            </div>
+            <div class="list-group">
+                @foreach (var group in Model.AvailableGroups)
+                {
+                    <a href="#" class="list-group-item group-item" data-groupid="@group.Id">@group.Name</a>
+                }
+            </div>
+        </div>
+
+        <div id="documentType-panel" class="panel panel-default">
+            <div class="panel-heading">
+                <span class="show heading-select">2) Select Document Type</span>
+                <span class="hide heading-selected">
+                    Selected Document Type: <strong class="header-variable"></strong>
+                    <button id="document-type-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
+                </span>
+            </div>
+            <div class="list-group hide">
+                @foreach (var documentType in Model.AvailableDocumentTypes)
+                {
+                    <a href="#" class="list-group-item" data-documenttypeid="@documentType.Id">@documentType.Name</a>
+                }
+            </div>
+            <div class="panel-body">Select a Group first.</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div id="documentDetails-panel" class="panel panel-default">
+            <div class="panel-heading">3) Document Details</div>
+            <div class="panel-body">Select a Document Type first.</div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        /// <field name="groupPanelElement" type="Object">jQuery object of the panel element for group selection.</field>
+        var groupPanelElement;
+
+        /// <field name="groupChangeButton" type="Object">jQuery object of the change button for the group section.</field>
+        var groupChangeButton;
+
+        /// <field name="documentTypePanelElement" type="Object">jQuery object of the panel element for document type selection.</field>
+        var documentTypePanelElement;
+
+        /// <field name="documentTypeChangeButton" type="Object">jQuery object of the change button for the document type section.</field>
+        var documentTypeChangeButton;
+
+        /// <field name="documentDetailsPanelElement" type="Object">jQuery object of the panel element for document details.</field>
+        var documentDetailsPanelElement;
+
+        function assignInputsToVars() {
+            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+            groupPanelElement = $("#group-panel");
+            groupChangeButton = $("#group-change");
+            documentTypePanelElement = $("#documentType-panel");
+            documentTypeChangeButton = $("#document-type-change");
+            documentDetailsPanelElement = $("#documentDetails-panel");
+        }
+
+        function loadDocumentDetailsPartial() {
+            /// <summary>Loads the form to create a new document for the selected group / type.</summary>
+
+            $.post("@Url.Action("NewDocumentPartial", "DocumentGeneration")",
+                {
+                    GroupId: getDataValueFromActiveItemInList(groupPanelElement.children(".list-group"), "groupid"),
+                    DocumentTypeId: getDataValueFromActiveItemInList(documentTypePanelElement.children(".list-group"), "documenttypeid")
+                })
+                .done(function (response) {
+                    setPanelBodyContent(documentDetailsPanelElement, response);
+                });
+        }
+
+        function onGroupSelection(selectedGroupElement) {
+            /// <summary>Event handler for when a group is selected.</summary>
+            /// <param name="selectedGroupElement" type="Object">jQuery object of the element that was clicked.</param>
+
+            setListItemActive(selectedGroupElement);
+
+            setPanelHeaderVariable(groupPanelElement, selectedGroupElement.text());
+            togglePanelHeaderText(groupPanelElement, false);
+            setPanelListVisibility(groupPanelElement, false);
+            setPanelActive(groupPanelElement, false);
+
+            setPanelActive(documentTypePanelElement, true);
+            setPanelBodyVisibility(documentTypePanelElement, false);
+            setPanelListVisibility(documentTypePanelElement, true);
+        }
+
+        function onDocumentTypeSelection(selectedTypeElement) {
+            /// <summary>Event handler for when a type is selected.</summary>
+            /// <param name="selectedTypeElement" type="Object">jQuery object of the element that was clicked.</param>
+
+            setListItemActive(selectedTypeElement);
+
+            setPanelHeaderVariable(documentTypePanelElement, selectedTypeElement.text());
+            togglePanelHeaderText(documentTypePanelElement, false);
+            setPanelListVisibility(documentTypePanelElement, false);
+            setPanelActive(documentTypePanelElement, false);
+
+            setPanelActive(documentDetailsPanelElement, true);
+            setPanelBodyContent(documentDetailsPanelElement, "Loading...");
+
+            loadDocumentDetailsPartial();
+        }
+
+        function setPanelBodyContent(panel, content) {
+            /// <summary>Updates the content of a panel-body with the passed content.</summary>
+            /// <param name="panel" type="Object">jQuery object of the panel containing the panel-body to update.</param>
+            /// <param name="content" type="String">Content to replace the panel-body with.</param>
+
+            var panelBody = panel.children(".panel-body");
+            panelBody.html(content);
+        }
+
+        function setPanelListVisibility(panel, visible) {
+            /// <summary>Changes the visibility of .list-group within a panel.</summary>
+            /// <param name="panel" type="Object">jQuery object of the panel containing the list-group to show/hide.</param>
+            /// <param name="visible" type="Boolean">True to show the list, false to hide.</param>
+
+            var panelListElement = panel.children(".list-group");
+            setElementVisibility(panelListElement, visible);
+        }
+
+        function setPanelHeaderVariable(panel, newContent) {
+            /// <summary>Changes the content of any .header-variable within the passed panel.</summary>
+            /// <param name="panel" type="Object">jQuery object of the panel containing the header-variable to change.</param>
+            /// <param name="newContent" type="String">The text to use in the header-variable.</param>
+
+            var headerVariableElements = $(panel).find(".header-variable");
+            headerVariableElements.text(newContent);
+        }
+
+        function setPanelBodyVisibility(panel, visible) {
+            /// <summary>Changes the visibility of .panel-body within a panel.</summary>
+            /// <param name="panel" type="Object">jQuery object of the panel containing the panel-body to show/hide.</param>
+            /// <param name="visible" type="Boolean">True to show the panel-body, false to hide.</param>
+
+            var panelBodyElement = panel.children(".panel-body");
+            setElementVisibility(panelBodyElement, visible);
+        }
+
+        function setPanelActive(panel, activate) {
+            /// <summary>Updates CSS classes on a panel to make the panel appear active.</summary>
+            /// <param name="panel" type="Object">jQuery object of the panel to change the style of.</param>
+            /// <param name="activate" type="Boolean">True to add the active styling, false to remove.</param>
+
+            if (activate) {
+                panel.removeClass("panel-default").addClass("panel-primary");
+            } else {
+                panel.removeClass("panel-primary").addClass("panel-default");
+            }
+        }
+
+        function setListItemActive(listItem) {
+            /// <summary>Adds the active class to the passed list item.</summary>
+            /// <param name="listItem" type="Object">jQuery object of the list item to make active.</param>
+
+            listItem.addClass("active");
+        }
+
+        function removeActiveFromListItems(panel) {
+            var panelListElement = panel.children(".list-group");
+            panelListElement.children(".active").removeClass("active");
+        }
+
+        function getDataValueFromActiveItemInList(listElement, dataVariable) {
+            /// <summary>Gets the data value for the active item in a list.</summary>
+            /// <param name="listElement" type="Object">jQuery object of the list to find the active element in.</param>
+            /// <param name="dataVariable" type="String">Name of the data variable holding the required data.</param>
+            /// <returns type="String">Value of the data variable in the active item.</returns>
+
+            var activeItem = listElement.children(".active");
+            return activeItem.data(dataVariable);
+        }
+
+        function togglePanelHeaderText(panel, selected) {
+            /// <summary>Toggles the show and hide classed on elements in a panel-heading.</summary>
+            /// <param name="panel" type="Object">jQuery object of the panel containing the headings to toggle.</param>
+
+            var selectHeading = $(panel).find(".panel-heading > .heading-select");
+            var selectedHeading = $(panel).find(".panel-heading > .heading-selected");
+
+            if (selected) {
+                selectHeading.removeClass("hide").addClass("show");
+                selectedHeading.removeClass("show").addClass("hide");
+            } else {
+                selectHeading.addClass("hide").removeClass("show");
+                selectedHeading.addClass("show").removeClass("hide");
+            }
+        }
+
+        function setElementVisibility(element, visible) {
+            /// <summary>Changes an elements visibility by adding/removing Bootstrap CSS classes.</summary>
+            /// <param name="element" type="Object">jQuery object of the element to show/hide.</param>
+            /// <param name="visible" type="Boolean">True to show the element, false to hide.</param>
+
+            if (visible) {
+                element.removeClass("hide").addClass("show");
+            } else {
+                element.removeClass("show").addClass("hide");
+            }
+        }
+
+        function getAllListItemLinks(panel) {
+            /// <summary>Gets all a elements in a list-group within a panel.</summary>
+            /// <param name="panel" type="Object">jQuery object of the panel to get linked list items from.</param>
+            /// <returns type="Object">jQuery object containing all a elements in the panels list-group.</returns>
+
+            return panel.children(".list-group").children("a");
+        }
+
+        function bindEventHandlers() {
+            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+
+            getAllListItemLinks(groupPanelElement).bind("click", function (event) {
+                event.preventDefault();
+                onGroupSelection($(this));
+            });
+
+            getAllListItemLinks(documentTypePanelElement).bind("click", function (event) {
+                event.preventDefault();
+                onDocumentTypeSelection($(this));
+            });
+
+            groupChangeButton.click(onGroupChangeButton);
+
+            documentTypeChangeButton.click(onDocumentTypeChangeButton);
+        }
+
+        function onGroupChangeButton() {
+            togglePanelHeaderText(groupPanelElement, true);
+            removeActiveFromListItems(groupPanelElement);
+            setPanelListVisibility(groupPanelElement, true);
+            setPanelActive(groupPanelElement, true);
+
+            togglePanelHeaderText(documentTypePanelElement, true);
+            removeActiveFromListItems(documentTypePanelElement);
+            setPanelListVisibility(documentTypePanelElement, false);
+            setPanelActive(documentTypePanelElement, false);
+
+            setPanelActive(documentDetailsPanelElement, false);
+            setPanelBodyContent(documentDetailsPanelElement, "Select a Document Type first.");
+        }
+
+        function onDocumentTypeChangeButton() {
+            togglePanelHeaderText(documentTypePanelElement, true);
+            removeActiveFromListItems(documentTypePanelElement);
+            setPanelListVisibility(documentTypePanelElement, true);
+            setPanelActive(documentTypePanelElement, true);
+
+            setPanelActive(documentDetailsPanelElement, false);
+            setPanelBodyContent(documentDetailsPanelElement, "Select a Document Type first.");
+        }
+
+        function oneGroupCheck() {
+            /// <summary>Checks if there is only one available group, and if there is selects it.</summary>
+            /// <returns type="Boolean">True if there was only one group and it was selected, false otherwise.</returns>
+
+            var initialGroupLinks = getAllListItemLinks(groupPanelElement);
+            if (initialGroupLinks.length === 1) {
+                onGroupSelection(initialGroupLinks);
+                return true;
+            }
+
+            return false;
+        }
+
+        function parseParms(str) {
+            /// <summary>Splits a query string into an JavaScript object.</summary>
+            /// <param name="str">The query string to process.</param>
+            /// <returns type="Object">Object containing key values pairs.</returns>
+            /// Taken from: http://stackoverflow.com/questions/23481979/function-to-convert-url-hash-parameters-into-object-key-value-pairs
+
+            var pieces = str.split("&"), data = {}, i, parts;
+            for (i = 0; i < pieces.length; i++) {
+                parts = pieces[i].split("=");
+                if (parts.length < 2) {
+                    parts.push("");
+                }
+                data[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1]);
+            }
+            return data;
+        }
+
+        function selectGroupFromUrl() {
+            /// <summary>Attempts to set the initial group via any URL hash parameters.</summary>
+
+            var hashKeyValues = parseParms(getUrlHashValue());
+            if (hashKeyValues.group !== undefined) {
+                var groupListItem = $(document).find('[data-groupid="' + hashKeyValues.group + '"]');
+                onGroupSelection(groupListItem);
+            }
+        }
+
+        function getUrlHashValue() {
+            /// <summary>Splits a query string into an JavaScript object.</summary>
+            /// <returns type="String">Hash value from the URL with the # removed.</returns>
+
+            return window.location.hash.substring(1);
+        }
+
+        $(document).ready(function () {
+            /// <summary>Runs initialisation functions once the DOM is ready.</summary>
+
+            assignInputsToVars();
+            bindEventHandlers();
+
+            if (!oneGroupCheck()) {
+                selectGroupFromUrl();
+            }
+        });
+    </script>
+}

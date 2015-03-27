@@ -1,56 +1,58 @@
 using System;
-using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Enums;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class NoCurrentMeetingException : Exception
-    {
-        /// <summary>
-        /// Thrown when there is no current meeting for a group.
-        /// </summary>
-        /// <param name="message">The exception message.</param>
-        public NoCurrentMeetingException(string message) : base(message) { }
-    }
-
+    /// <summary>
+    /// Controller with actions to generate new documents.
+    /// </summary>
     public class DocumentGenerationController : CmsController
     {
+        /// <summary>
+        /// Service to use for accessing ASP.NET Membership information.
+        /// </summary>
+        private readonly IMembershipService m_membershipService;
 
-        private readonly IMembershipService _membershipService;
-        private readonly IProfileService _profileService;
+        /// <summary>
+        /// Service to use for accessing ASP.NET Profile information.
+        /// </summary>
+        private readonly IProfileService m_profileService;
 
+        /// <summary>
+        /// Logger to write event messages to.
+        /// </summary>
         private readonly ILogger m_logger;
 
         /// <summary>
-        /// Constructor
+        /// Creates a new DocumentGenerationController.
         /// </summary>
-        /// <param name="repositoryFacade"></param>
-        /// <param name="membershipService"></param>
-        /// <param name="profileService"></param>
-        /// <param name="logger"></param>
-        public DocumentGenerationController(UnitOfWork unitOfWork, IMembershipService membershipService,IProfileService profileService, ILogger logger):base(unitOfWork)
+        /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
+        /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
+        /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
+        /// <param name="logger">Logger to write event messages to.</param>
+        public DocumentGenerationController(
+            UnitOfWork unitOfWork, IMembershipService membershipService,IProfileService profileService, ILogger logger)
+            : base(unitOfWork)
         {
-            _membershipService = membershipService;
-            _profileService = profileService;
+            m_membershipService = membershipService;
+            m_profileService = profileService;
             m_logger = logger;
         }
-
 
         /// <summary>
         /// Index for document generation, gets user to select the group they wish to generate a document for
@@ -58,145 +60,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            User user = GetRepository<User>().Get()
-                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser));
-            var userAccount = GetRepository<Account>().Get().Where(ua => ua.User.Equals(user));
+            var currentUser = SystemUser.GetCurrentUser(
+                m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+            var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            GenerateDocumentViewModel model = new GenerateDocumentViewModel
+            var availableDocumentTypes = GetRepository<DocumentType>().Get(documentType => documentType.IsDeprecated == false).OrderBy(type => type.Name);
+
+            var model = new DocumentGenerationIndexViewModel()
             {
-                Groups = userAccount.Select(ua => ua.Group).ToList(),
+                AvailableGroups = activeGroups,
+                AvailableDocumentTypes = availableDocumentTypes
             };
 
-            return View(model);
-        }
-
-        [GroupSideBar("groupId")]
-        public ActionResult DocumentTypeChooser(int groupId)
-        {
-            //GenerateDocumentViewModel model = new GenerateDocumentViewModel
-            //{
-                //DocumentTypes = _repositoryFacade.DocumentTypeRepository.Get().ToList(),
-            //    Id = groupId,
-            //    Groups = new List<Group> { _repositoryFacade.GroupRepository.Get(groupId) },
-            //};
-
-            //return View(model);
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Action for starting the Document Generation process, collects basic info to aid wih Document Number Generation
-        /// </summary>
-        /// <param name="docTypeId">get the type of the Document to be generated</param>
-        /// <param name="groupId"></param>
-        /// <param name="revision"></param>
-        /// <returns></returns>
-        [HttpGet]
-        [GroupSideBar("groupId")]
-        public ActionResult NewDocument(int docTypeId,int groupId, int revision)
-        {
-            //User user = SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser;
-            //Group group = _repositoryFacade.GroupRepository.Get(groupId);
-            //List<ConfigurationItem> configItems = _repositoryFacade.ConfigItemRepository.Get().Where(c => !c.Id.Equals(0) && c.GroupId.Equals(groupId)).ToList();
-
-            //if (!configItems.Any())
-            //{
-            //    string error = string.Format("No Configuration Items available");
-            //    if (Session["error"] != null)
-            //        Session["error"] = error;
-            //    else
-            //        Session.Add("error", error);
-
-            //    return RedirectToAction("Error", "Home");
-            //}
-
-            //List<Meeting> meetings = _repositoryFacade.MeetingRepository.Get(group).ToList();
-
-            //if (!meetings.Any() || !meetings.Any(m => (DateTime.Compare(m.End, DateTime.UtcNow) >= 0)))
-            //{
-            //    string error = string.Format("No Meetings Available for group {0}", group.Name);
-            //    if (Session["error"] != null)
-            //        Session["error"] = error;
-            //    else
-            //        Session.Add("error", error);
-
-            //    return RedirectToAction("Error", "Home");
-            //}
-            //Meeting meeting = meetings.First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
-
-            //DocumentType docType = _repositoryFacade.DocTypeRepository.Get().First(dt => dt.Id.Equals(docTypeId));
-            //List<string> docOrdering = docType.DocNumberOrder.OrderList;
-            //List<string> documentRelevancies = Enum.GetNames(typeof(DocumentRelevancy)).ToList();
-            //Dictionary<string, string> docRelevancies = new Dictionary<string, string>();
-            //documentRelevancies.ForEach(r => docRelevancies.Add(r, DocumentRelevancyAbbreviations
-            //    .GetDocumentRelevancyAbbreviations((DocumentRelevancy)Enum.Parse(typeof(DocumentRelevancy), r))));
-            //List<Classification> classifications = _repositoryFacade.ClassificationRepository.Get().ToList();
-            //List<Releasability> releasabilities = _repositoryFacade.ReleasabilityRepository.Get().ToList();
-            //int nationality = user.Nationality.Id;
-
-            //var file = new File(string.Empty, docType.FileType, user);
-
-            //Revision document = new Revision(string.Empty, 0, meeting, classifications.First(), releasabilities.First(),
-            //    file);
-
-            //Dictionary<int, int> configNumbers = new Dictionary<int, int>();
-
-
-            //Nation nation = _repositoryFacade.UserRepository.Get()
-            //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser))
-            //    .Nationality;
-
-            //if (docType.Tags.Contains("ConfigItem"))
-            //{
-            //    foreach (ConfigurationItem configItem in configItems)
-            //    {
-            //        ConfigurationItem item = configItem;
-
-            //        var lastDoc = (from fr in _repositoryFacade.RevisionRepository.Get()
-            //                       join cp in _repositoryFacade.DocumentRepository.Get<ChangeProposal>() on fr.DocumentId equals cp.Id
-            //                       where cp.ConfigurationItemId.Equals(item.Id)
-            //                       where fr.RevisionNumber.Equals(0)
-            //                       select cp).OrderBy(cp => cp.Number);
-
-            //        int dlcpNumber = lastDoc.Any() ? (lastDoc.Last().Number) : 0;
-
-            //        configNumbers.Add(configItem.Id, dlcpNumber + 1);
-            //    }
-            //}
-
-            //DocumentGenerationViewModel docGenerator = new DocumentGenerationViewModel
-            //{
-            //    Group = group,
-            //    DocType = docType,
-            //    Items = configItems,
-            //    Meeting = meeting,
-            //    Dnco = docOrdering,
-            //    DocRelevancies = docRelevancies,
-            //    Document = document,
-            //    Classifications = classifications,
-            //    Releasabilities = releasabilities,
-            //    Nation = nation.Abbreviation
-            //};
-
-            //if (docType.Tags.Contains("ConfigItem"))
-            //{
-            //    docGenerator.ConfigNumbers = configNumbers;
-            //}
-            //else
-            //{
-            //    docGenerator.ConfigNumber = (from fr in _repositoryFacade.RevisionRepository.Get()
-            //                                 join d in _repositoryFacade.DocumentRepository.Get() on fr.DocumentId equals d.Id
-            //                                 where fr.MeetingId.Equals(meeting.Id)
-            //                                 select d).Count(d => d.SourceId.Equals(nation.Id) && d.DocumentTypeId.Equals(docTypeId)) + 1;
-            //}
-
-            //if (Session["model"] != null)
-            //    Session["model"] = docGenerator;
-            //else
-            //    Session.Add("model", docGenerator);
-
-            //return View("NewDocument", docGenerator);
-            throw new NotImplementedException();
+            return View("Index", model);
         }
 
         /// <summary>
@@ -207,14 +83,14 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
-        public ActionResult NewWorkingPaper(int id)
+        public PartialViewResult NewWorkingPaper(int id)
         {
-            var result = default(ActionResult);
+            var result = default(PartialViewResult);
 
             try
             {
                 var model = PopulateNewWorkingInformationPaperViewModel(id, DocumentTypes.WorkingPaper);
-                result = View("_NewWorkingPaperPartial", model);
+                result = PartialView("_NewWorkingPaperPartial", model);
             }
             catch (NoCurrentMeetingException)
             {
@@ -223,12 +99,17 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = "No Current Meeting",
                     Message = "There is no active meeting for the current group."
                 };
-                result = error.ErrorViewResult;
+                result = error.ErrorPartialViewResult;
             }
 
             return result;
         }
 
+        /// <summary>
+        /// Handles a request to create a new working paper document.
+        /// </summary>
+        /// <param name="model">Data to use to create the document.</param>
+        /// <returns>FileStream containing the generated document or a view on error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireUserInGroup("GroupId")]
@@ -241,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                     GetRepository<User>(), GetRepository<Account>()).CmsUser;
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
@@ -285,76 +166,25 @@ namespace Nato.Cms.App.Web.Controllers
 
             var result = new JsonContainer();
 
-            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                 GetRepository<User>(), GetRepository<Account>()).CmsUser;
             var configurationItem = GetRepository<ConfigurationItem>().Get(request.ConfigurationItemId);
             var currentMeeting = GetCurrentMeeting(configurationItem.Group);
 
-            var newCpNumber = GetChangeProposalDocumentNumber(request.Type, configurationItem, currentUser,
-                currentMeeting, NEW_CHANGE_PROPOSAL_NUMBER);
+            var existingMultiDocumentGroup = default(MultiDocumentGroup);
+            if (request.MultiLinkId != null)
+            {
+                existingMultiDocumentGroup = GetRepository<MultiDocumentGroup>().Get((int)request.MultiLinkId);
+            }
+
+            var cpNumberBuilder = new ChangeProposalNumberBuilder(UnitOfWork);
+            var newCpNumber = cpNumberBuilder.GetChangeProposalDocumentNumber(
+                request.Type, configurationItem, existingMultiDocumentGroup, currentUser, currentMeeting, NEW_CHANGE_PROPOSAL_NUMBER);
 
             result.Success = true;
             result.Values = newCpNumber;
 
             return Json(result);
-        }
-
-        private string GetChangeProposalDocumentNumber
-            (ChangeProposalType type, ConfigurationItem configurationItem, User user, Meeting meeting, int revision)
-        {
-            var documentRelevancy = GetDocumentRelevancyLetter(type);
-            var nextChangeProposalNumber = GetNextChangeProposalNumber(configurationItem);
-
-            var documentNumber = string.Format("{0}-{1}D-{2}-{3}-{4}-M{5}-R{6}",
-                configurationItem.Group.DocumentPrefix,
-                documentRelevancy,
-                nextChangeProposalNumber,
-                configurationItem.Abbreviation,
-                user.GetParticipatingEntity().Abbreviation,
-                meeting.Number,
-                revision);
-
-            return documentNumber;
-        }
-
-        private char GetDocumentRelevancyLetter(ChangeProposalType type)
-        {
-            var documentRelevancyCharacter = default(char);
-            
-            switch (type)
-            {
-                case ChangeProposalType.SingleLink:
-                    documentRelevancyCharacter = 'S';
-                    break;
-                case ChangeProposalType.MultiLink:
-                    documentRelevancyCharacter = 'M';
-                    break;
-            }
-
-            return documentRelevancyCharacter;
-        }
-
-        private int GetNextChangeProposalNumber(ConfigurationItem configurationItem)
-        {
-            var nextChangeProposalNumber = 1;
-            
-            var highestChangeProposal = GetHighestChangeProposal(configurationItem);
-            if (highestChangeProposal != null)
-            {
-                nextChangeProposalNumber = highestChangeProposal.Number + 1;
-            }
-
-            return nextChangeProposalNumber;
-        }
-
-        private ChangeProposal GetHighestChangeProposal(ConfigurationItem configurationItem)
-        {
-            var highestChangeProposal = GetRepository<ChangeProposal>()
-                .Get(changeProposal => changeProposal.ConfigurationItem.Id == configurationItem.Id)
-                .OrderByDescending(changeProposal => changeProposal.Number)
-                .FirstOrDefault();
-
-            return highestChangeProposal;
         }
 
         /// <summary>
@@ -365,14 +195,14 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
-        public ActionResult NewInformationPaper(int id)
+        public PartialViewResult NewInformationPaper(int id)
         {
-            var result = default(ActionResult);
+            var result = default(PartialViewResult);
 
             try
             {
                 var model = PopulateNewWorkingInformationPaperViewModel(id, DocumentTypes.InformationPaper);
-                result = View("_NewInformationPaperPartial", model);
+                result = PartialView("_NewInformationPaperPartial", model);
             }
             catch (NoCurrentMeetingException)
             {
@@ -381,9 +211,9 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = "No Current Meeting",
                     Message = "There is no active meeting for the current group."
                 };
-                result = error.ErrorViewResult;
+                result = error.ErrorPartialViewResult;
             }
-
+            
             return result;
         }
 
@@ -399,7 +229,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                     GetRepository<User>(), GetRepository<Account>()).CmsUser;
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
@@ -444,14 +274,14 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
-        public ActionResult NewChangeProposal(int id)
+        public PartialViewResult NewChangeProposal(int id)
         {
-            var result = default(ActionResult);
+            var result = default(PartialViewResult);
 
             try
             {
                 var model = PopulateNewChangeProposalViewModel(id);
-                result = View("_NewChangeProposalPartial", model);
+                result = PartialView("_NewChangeProposalPartial", model);
             }
             catch (NoCurrentMeetingException)
             {
@@ -460,7 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = "No Current Meeting",
                     Message = "There is no active meeting for the current group."
                 };
-                result = error.ErrorViewResult;
+                result = error.ErrorPartialViewResult;
             }
 
             return result;
@@ -471,8 +301,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing a form to generate a new change proposal.</returns>
         [HttpPost]
-        [RequireUserInGroup("id")]
-        [GroupSideBar("id")]
+        //[RequireUserInGroup("id")]
+        //[GroupSideBar("id")]
         [ValidateAntiForgeryToken]
         public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
         {
@@ -487,13 +317,19 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                     GetRepository<User>(), GetRepository<Account>()).CmsUser;
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
+                var existingMultiLink = default(MultiDocumentGroup);
+                if (model.ExistingMultilinkId != null)
+                {
+                    existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
+                }
 
-                var documentNumber = GetChangeProposalDocumentNumber(
-                    (ChangeProposalType)model.Type, configurationItem, currentUser, currentMeeting, 0);
+                var cpNumberBuilder = new ChangeProposalNumberBuilder(UnitOfWork);
+                var documentNumber = cpNumberBuilder.GetChangeProposalDocumentNumber(
+                    (ChangeProposalType)model.Type, configurationItem, existingMultiLink, currentUser, currentMeeting, 0);
 
                 var changeProposalModel = new ChangeProposalModel
                 {
@@ -545,9 +381,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
-            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
-                GetRepository<User>(), GetRepository<Account>()).CmsUser;
-
             var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
             if (currentMeeting == null)
@@ -563,7 +396,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupName = group.Name,
                 ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList(),
                 ConfigurationItems = GetConfigurationItemsSelectList(group.Id)
-                //DocumentNumberPrefix = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, documentType, currentUser.GetParticipatingEntity())
             };
 
             return populatedModel;
@@ -620,7 +452,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
-            var currentUser = SystemUser.GetCurrentUser(_membershipService, _profileService,
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                 GetRepository<User>(), GetRepository<Account>()).CmsUser;
 
             var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
@@ -740,22 +572,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON object with results stored in the Values parameter.</returns>
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {
-            var jsonContainer = new JsonContainer();
-
-            try
+            var jsonContainer = new JsonContainer
             {
-                jsonContainer.Values = GetRepository<ConfigurationItemEdition>()
+                Success = true,
+                Values = GetRepository<ConfigurationItemEdition>()
                     .Get(edition => edition.ConfigurationItem.Id == configurationItemId)
-                    .Select(edition => new { edition.Id, edition.Name });
-                jsonContainer.Success = true;
-            }
-            catch(Exception ex)
-            {
-                m_logger.Fatal(ex.Message + Environment.NewLine + ex.StackTrace);
-                jsonContainer.Success = false;
-                jsonContainer.ErrorMessage = "An unknown error has occurred.";
-            }
-
+                    .Select(edition => new { edition.Id, edition.Name })
+            };
+            
             return Json(jsonContainer);
         }
 
@@ -798,43 +622,6 @@ namespace Nato.Cms.App.Web.Controllers
                 Session.Add("model", returnModel);
 
             return Json(returnModel.ConfigNumber);
-        }
-
-        /// <summary>
-        /// creates the new Document File and inserts the information into the database
-        /// </summary>
-        /// <param name="docNumber">The Number of the Document generated from the user inputs</param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult CreateDocument(string docNumber)
-        {
-            //DocumentGenerationViewModel model = (DocumentGenerationViewModel) Session["model"];
-            //model.DocType = _repositoryFacade.DocumentTypeRepository.Get(model.DocType.Id);
-            //model.DocNumber = GenerateDocumentNumber(model);
-            //model.DocType = _repositoryFacade.DocumentTypeRepository.Get(model.DocType.Id);
-            //model.Title = model.Title ?? string.Empty;
-            //string result = LocalAndSharePointFileManager.Success;
-            //ActionResult view=Json(Url.Action("Index","Documents",new{groupId= model.Group.Id}));
-            //int id=0;
-            //if (ModelState.IsValid)
-            //{
-            //    try
-            //    {
-            //        result=GenerateDocument(model,out id);
-            //        view = Json(Url.Action("CheckedOutDocument", "Documents", new { documentId = id, uploaded = false }));
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        view = null;
-            //        ModelState.AddModelError("",ex.Message);
-            //    }
-            //}
-
-            //if (!result.Equals(LocalAndSharePointFileManager.Success) && id!=0)
-            //    view = Json(result.Equals(LocalAndSharePointFileManager.Success) ? "Could not create Document" : result);
-
-            //return view;
-            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -1005,209 +792,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// generate the document
-        /// </summary>
-        /// <param name="model"></param>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        private string GenerateDocument(DocumentGenerationViewModel model, out int id)
-        {
-            //User user = _repositoryFacade.UserRepository.Get()
-            //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
-
-            //File file = new File(model.Title,model.DocType.FileType,user,DateTime.UtcNow);
-            
-            //Revision revision = new Revision(model.Title,model.Document.RevisionNumber,model.Meeting, model.Classification, model.Releasability,file)
-            //{
-            //    Document = new Document(model.DocType.Id,model.Document.Document.SourceId),
-            //};
-            
-            //id = 0;
-            //Dictionary<string,string> metaTags = GenerateMetaTags(model, revision);
-            //string result = LocalAndSharePointFileManager.NewDocument(revision, metaTags, model.Group.Name,model.DocType,(Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
-            //if (result.Equals(LocalAndSharePointFileManager.Success))
-            //{
-            //    int? itemId = model.Item!=null?(int?)model.Item.Id:null;
-            //    id=SaveDocumentToDatabase(revision,model.DocumentLink,model.DocRelevancy,model.MlNumber,itemId);
-            //}
-            //return result;
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// save the document details to the DB
-        /// </summary>
-        /// <param name="file"></param>
-        /// <param name="documentLink"></param>
-        /// <param name="docRelevancy"></param>
-        /// <param name="currentMl"></param>
-        /// <param name="configItemId"></param>
-        private int SaveDocumentToDatabase(Revision file,List<Revision> documentLink,string docRelevancy,int? currentMl,int? configItemId)
-        {
-                //file.Document.DocType = _repositoryFacade.DocumentTypeRepository.Get(file.Document.DocTypeId);
-            
-            //if (file.DocumentId == 0)
-            //{
-            //    file.Document.DocumentType = _repositoryFacade.DocTypeRepository.Get(file.Document.DocumentTypeId);
-            //    if (file.Document.DocumentType.Abbreviation.Equals("CP"))
-            //    {
-            //        var previousCps = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().Where(c=>c.ConfigurationItemId.Equals(configItemId)).ToList();
-
-            //        int cpNumber = (previousCps.Any() ? previousCps.Last().Number : 0) + 1;
-            //        int ci = configItemId ?? 0;
-            //        ChangeProposal cp = new ChangeProposal(ci, cpNumber, file.Document.DocumentTypeId, file.Document.SourceId);
-
-            //        if (docRelevancy.Equals(DocumentRelevancyAbbreviations.GetDocumentRelevancyAbbreviations(DocumentRelevancy.MultipleDocument)))
-            //        {
-            //            int mlNumber;
-            //            if (currentMl != null)
-            //            {
-            //                mlNumber = (int) currentMl;
-            //            }
-            //            else
-            //            {
-            //                //mlNumber = _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>().OrderBy(mld => mld.GroupNumber)
-            //                //        .Last().GroupNumber + 1;
-            //            }
-            //            //cp = new MultiDocumentGroup(mlNumber, cp.ConfigurationItemId, cp.Number,
-            //            //    cp.DocumentTypeId, cp.OriginatorId);
-            //            //_repositoryFacade.DocumentRepository.Save(cp);
-            //            //file.DocumentId=cp.Id;
-            //        }
-            //        else
-            //        {
-            //            _repositoryFacade.DocumentRepository.Save(cp);
-            //            file.DocumentId=cp.Id;
-            //        }
-            //        MovementHistory mh = new MovementHistory(cp.Id, _repositoryFacade.MovementRepository.Get().First(mr => mr.Name.Equals("B")).Id, file.MeetingId);
-            //        _repositoryFacade.MovementHistoryRepository.Save(mh);
-            //    }
-            //    else if (file.Document.DocumentType.Abbreviation.Equals("C") && documentLink != null)
-            //    {
-            //        int changePropId = documentLink.First().DocumentId;
-            //        var csdocument = new CommentSheet(false, changePropId, file.Document.SourceId, file.Document.DocumentTypeId);
-            //        _repositoryFacade.DocumentRepository.Save(csdocument);
-            //        file.DocumentId=csdocument.Id;
-            //    }
-            //    else
-            //    {
-            //        var document = new Document(file.Document.DocumentTypeId, file.Document.SourceId);
-            //        _repositoryFacade.DocumentRepository.Save(document);
-            //        file.DocumentId = document.Id;
-            //    }
-            //}
-            //file.Document = null;
-            //_repositoryFacade.RevisionRepository.Save(file);
-
-            //return file.Id;
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// generate the meta data for passing into the document
-        /// </summary>
-        /// <param name="model"></param>
-        /// <param name="file"></param>
-        /// <returns></returns>
-        private Dictionary<string, string> GenerateMetaTags(DocumentGenerationViewModel model, Revision file)
-        {
-            //Dictionary<string, string> metaTags = new Dictionary<string, string>();
-
-            //foreach (string tag in model.DocType.ParagraphTags)
-            //{
-            //    string value = "";
-            //    StringBuilder builder;
-            //    switch (tag)
-            //    {
-            //        case "Title":
-            //            value = model.Title;
-            //            break;
-            //        case "Group":
-            //            value = model.Group.DocumentPrefix;
-            //            break;
-            //        case "Classification2":
-            //        case "Classification":
-            //            value = model.Classification.Name;
-            //            break;
-            //        case "Releasability":
-            //            value = model.Releasability.Name;
-            //            break;
-            //        case "GroupId":
-            //            value = model.Group.Id.ToString(CultureInfo.InvariantCulture);
-            //            break;
-            //        case "Revisions":
-            //            builder = new StringBuilder();
-            //            _repositoryFacade.RevisionRepository.Get().Where(fr => fr.DocumentId.Equals(file.DocumentId))
-            //                .Select(fr => fr.RevisionNumber).ForEach(r => builder.AppendLine("R" + r));
-            //            value = builder.ToString();
-            //            break;
-            //        case "ConfigItem":
-            //            value = model.Item.Name;
-            //            break;
-            //        case "DocNumber":
-            //            value = model.DocNumber;
-            //            break;
-            //        case "RelatedDocs":
-            //            builder = new StringBuilder();
-            //            model.DocumentLink.ForEach(dl=> builder.AppendLine(dl.File.Name.Replace(model.DocType.FileType.FileExtension,"")));
-            //            value = builder.ToString();
-            //            break;
-            //        case "Date":
-            //            value = DateTime.UtcNow.ToShortDateString();
-            //            break;
-            //    }
-            //    metaTags.Add(tag, value);
-            //}
-            //return metaTags;
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// generate the document number
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        private static string GenerateDocumentNumber(DocumentGenerationViewModel model)
-        {
-            Dictionary<string,string> components = new Dictionary<string, string>();
-
-            foreach (string component in model.Dnco)
-            {
-                switch (component)
-                {
-                    case"Group":
-                        components.Add(component,model.Group.DocumentPrefix);
-                        break;
-                    case"Nation":
-                        components.Add(component,model.Nation);
-                        break;
-                    case"Meeting":
-                        components.Add(component,"M"+model.Meeting.Number);
-                        break;
-                    case "Revision":
-                        components.Add(component,"R"+model.Document.RevisionNumber);
-                        break;
-                    case "ConfigurationItem":
-                        components.Add(component,model.Item.Abbreviation);
-                        break;
-                    case "Number":
-                        components.Add(component,model.ConfigNumber.ToString(CultureInfo.InvariantCulture));
-                        break;
-                    case "Title":
-                        components.Add(component,model.Title);
-                        break;
-                    case "Relevancy":
-                        components.Add(component,model.DocRelevancy+model.MlNumber);
-                        break;
-                    case "CPNumber":
-                        //components.Add(component,model.DocumentLink.First().File.Name.Replace(model.DocType.FileType.FileExtension,""));
-                        break;                   
-                }
-            }
-            return DocumentNumberGenerator.BuildDocNumberString(model.Dnco,components);
-        }
-
-        /// <summary>
         /// get the current meeting for a group
         /// </summary>
         /// <param name="group"></param>
@@ -1217,5 +801,26 @@ namespace Nato.Cms.App.Web.Controllers
             return GetRepository<Meeting>().Get(group).First(m => (0 <= DateTime.Compare(m.End, DateTime.UtcNow)));
         }
 
+        public ActionResult NewDocumentPartial(NewDocumentPartialViewModel model)
+        {
+            var result = default(ActionResult);
+
+            var documentType = GetRepository<DocumentType>().Get(model.DocumentTypeId);
+
+            switch (documentType.Name)
+            {
+                case "Working Paper":
+                    result = NewWorkingPaper(model.GroupId);
+                    break;
+                case "Information Paper":
+                    result = NewInformationPaper(model.GroupId);
+                    break;
+                case "Change Proposal":
+                    result = NewChangeProposal(model.GroupId);
+                    break;
+            }
+
+            return result;
+        }
     }
 }

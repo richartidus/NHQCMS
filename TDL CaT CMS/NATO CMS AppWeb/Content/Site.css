@@ -367,3 +367,8 @@ input[type="checkbox"].input-validation-error {
 .checkbox-nolabel {
     padding-top: 5px;
 }
+
+/* For list-groups that are within a panel */
+.list-group-panel {
+    margin-bottom: 0;
+}

@@ -47,6 +47,9 @@
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="CodeKicker.BBCode">
+      <HintPath>Content\BBConverter\CodeKicker.BBCode.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.dll</HintPath>
@@ -148,6 +151,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\HomePageView\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -178,11 +182,14 @@
     <Compile Include="Helpers\AccountHelper.cs" />
     <Compile Include="Helpers\ControllerExtensions.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
+    <Compile Include="Helpers\HomeViewHelper.cs" />
+    <Compile Include="Models\HomeGroupViewModel.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Controllers\VotingController.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Controllers\NatoBodyController.cs" />
     <Compile Include="Helpers\ModelStateExtensions.cs" />
+    <Compile Include="Helpers\NoCurrentMeetingException.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
@@ -206,9 +213,11 @@
     <Compile Include="Models\CreateAccountViewModel.cs" />
     <Compile Include="Models\DocumentActionItemsViewModel.cs" />
     <Compile Include="Models\DocumentActionsViewModel.cs" />
+    <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\NewDocumentPartialViewModel.cs" />
     <Compile Include="Models\DocumentViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
@@ -216,11 +225,10 @@
     <Compile Include="Models\PaperViewModel.cs" />
     <Compile Include="Models\RevisionViewModel.cs" />
     <Compile Include="Models\RevisionVotingPeriodViewModel.cs" />
-    <Compile Include="Models\Enums\ChangeProposalExistingMultiLink.cs" />
-    <Compile Include="Models\Enums\ChangeProposalType.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\JsonContainer.cs" />
+    <Compile Include="Models\HomeGroupLinkViewModel.cs" />
     <Compile Include="Models\NewChangeProposalViewModel.cs" />
     <Compile Include="Models\HeadingViewModel.cs" />
     <Compile Include="Models\MeetingDocumentViewModel.cs" />
@@ -322,6 +330,11 @@
     <Compile Include="Services\ProfileService.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
+    <Content Include="Content\BBConverter\CodeKicker.BBCode.pdb" />
+    <Content Include="Content\BBConverter\CodeKicker.BBCode.XML" />
+    <Content Include="Content\BBConverter\de-DE\CodeKicker.BBCode.resources.dll" />
+    <Content Include="Content\BBConverter\it-IT\CodeKicker.BBCode.resources.dll" />
     <Content Include="Content\bootstrap-theme.css" />
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
@@ -423,6 +436,19 @@
     <Content Include="Content\themes\base\tabs.css" />
     <Content Include="Content\themes\base\theme.css" />
     <Content Include="Content\themes\base\tooltip.css" />
+    <Content Include="Content\wysibb\jquery.wysibb.js" />
+    <Content Include="Content\wysibb\jquery.wysibb.min.js" />
+    <Content Include="Content\wysibb\lang\ar.js" />
+    <Content Include="Content\wysibb\lang\cn.js" />
+    <Content Include="Content\wysibb\lang\de.js" />
+    <Content Include="Content\wysibb\lang\fr.js" />
+    <Content Include="Content\wysibb\lang\pl.js" />
+    <Content Include="Content\wysibb\lang\ru.js" />
+    <Content Include="Content\wysibb\lang\tr.js" />
+    <Content Include="Content\wysibb\lang\ua.js" />
+    <Content Include="Content\wysibb\lang\vn.js" />
+    <Content Include="Content\wysibb\preset\phpbb3.js" />
+    <Content Include="Content\wysibb\theme\default\wbbtheme.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
@@ -435,6 +461,12 @@
     <Content Include="Scripts\agenda\agenda.js" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.responsive.scss" />
     <Content Include="Content\DataTables-1.10.4\css\dataTables.jqueryui.scss" />
+    <Content Include="Content\wysibb\LICENSE-MIT" />
+    <Content Include="Content\wysibb\README.md" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.eot" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.ttf" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
+    <Content Include="Content\wysibb\wysibb.jquery.json" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -594,7 +626,6 @@
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
     <Content Include="Views\User\LogIn.cshtml" />
-    <Content Include="Views\DocumentGeneration\NewDocument.cshtml" />
     <Content Include="Views\Documents\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\New.cshtml" />
@@ -642,8 +673,6 @@
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />
-    <Content Include="Views\DocumentGeneration\Index.cshtml" />
-    <Content Include="Views\DocumentGeneration\DocumentTypeChooser.cshtml" />
     <Content Include="Views\RequestAccess\Index.cshtml" />
     <Content Include="Views\Voting\SuggestedVotingItems.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
@@ -664,13 +693,16 @@
     <Content Include="Views\SupportStaff\Update.cshtml" />
     <Content Include="Views\Agenda\_Reference.cshtml" />
     <Content Include="Views\Agenda\_ActionItems.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\HomeGroupPartialView.cshtml" />
     <Content Include="Views\Report\Index.cshtml" />
+    <Content Include="Views\Home\Edit.cshtml" />
     <Content Include="Views\Group\Remove.cshtml" />
     <Content Include="Views\NatoAgency\Index.cshtml" />
     <Content Include="Views\NatoAgency\Update.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Archive.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\HomeGroupLinkViewModel.cshtml" />
     <Content Include="Views\Meeting\ManageMeeting.cshtml" />
     <Content Include="Views\DocumentSearch\Papers.cshtml" />
     <Content Include="Views\ProposalSearch\ChangeProposals.cshtml" />
@@ -681,6 +713,10 @@
     <Content Include="Views\ProposalSearch\_ChangeProposalResultsPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewChangeProposalPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
+    <Content Include="Views\Group\Edit.cshtml" />
+    <Content Include="Views\DocumentGeneration\Index.cshtml" />
     <Content Include="Views\Documents\ChangeProposal.cshtml" />
     <Content Include="Views\Documents\Paper.cshtml" />
     <Content Include="Views\Documents\_RevisionPartial.cshtml" />
