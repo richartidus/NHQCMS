@@ -52,6 +52,20 @@
                     <p class="form-control-static">@Html.DisplayFor(m => m.Releasability)</p>
                 </div>
             </div>
+            @if (Model.MultiDocumentGroup != null)
+            {
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Companion Change Proposals</label>
+                    <div class="col-sm-10">
+                        @foreach (var document in Model.MultiDocumentGroup.Components)
+                        {
+                            <p class="form-control-static">@Html.ActionLink(document.ChangeProposalNumberLongNumber, "Document", new { id = document.Id })</p>
+                        }
+                    </div>
+                </div>
+
+
+            }
         </div>
     </div>
 </div>
@@ -63,40 +77,49 @@
     <div class="panel-body">
         <table class="table table-condensed">
             <thead>
-            <tr>
-                <th>Revision Number</th>
-                <th>Meeting</th>
-                <th>Date</th>
-                <th>Electronic Copy</th>
-            </tr>
+                <tr>
+                    <th>Revision Number</th>
+                    <th>Meeting</th>
+                    <th>Date</th>
+                    <th>Electronic Copy</th>
+                </tr>
             </thead>
             <tbody>
-            @foreach (var revision in Model.Revisions)
-            {
-                <tr>
-                    <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
-                    <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
-                    <td>@Html.DisplayFor(m => revision.Date)</td>
-                    <td>@Html.DisplayFor(m => revision.FileName)</td>
-                </tr>
-            }
+                @foreach (var revision in Model.Revisions)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
+                        <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
+                        <td>@Html.DisplayFor(m => revision.Date)</td>
+                        <td>@Html.DisplayFor(m => revision.FileName)</td>
+                    </tr>
+                }
             </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="4">
-                        <button class="btn btn-success">New Revision</button>
-                    </td>
-                </tr>
-            </tfoot>
+            @if (Model.IsFromOriginator)
+            {
+                <tfoot>
+                    <tr>
+                        <td colspan="4">
+                            <button class="btn btn-success">New Revision</button>
+                        </td>
+                    </tr>
+                </tfoot>
+            }
         </table>
     </div>
 </div>
+
+
 
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Comment Sheets</h3>
     </div>
     <div class="panel-body">
+        @if (Model.MultiDocumentGroup != null)
+        {
+            @:<b>Comment Sheets For This Multi Document Component</b>
+            }
         <table class="table table-condensed">
             <thead>
                 <tr>
@@ -121,13 +144,58 @@
                 }
             </tbody>
             <tfoot>
-                <tr>
-                    <td colspan="5">
-                        <button class="btn btn-success">New Comment</button>
-                    </td>
-                </tr>
+                @if (Model.IsFromOriginator)
+                {
+                    <tr>
+                        <td colspan="5">
+                            <button class="btn btn-success">New Comment</button>
+                        </td>
+                    </tr>
+                }
             </tfoot>
+
         </table>
+
+        @if (Model.MultiDocumentGroup != null)
+        {
+            @:<b>Comment Sheets For Entire Multi Document Group</b>
+            <table class="table table-condensed">
+                <thead>
+                    <tr>
+                        <th>Meeting</th>
+                        <th>Nation</th>
+                        <th>Accepted Date</th>
+                        <th>Electronic Copy</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var comment in Model.MultiDocumentGroup.Comments)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
+                            <td>@Html.DisplayFor(m => comment.Nation)</td>
+                            <td>@Html.DisplayFor(m => comment.AcceptedDate)</td>
+                            <td>@Html.DisplayFor(m => comment.Name)</td>
+                            <td>@Html.DisplayFor(m => comment.Status)</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    @if (Model.IsFromOriginator)
+                    {
+                        <tr>
+                            <td colspan="5">
+                                <button class="btn btn-success">New Comment</button>
+                            </td>
+                        </tr>
+                    }
+                </tfoot>
+
+            </table>
+
+        }
     </div>
 </div>
 <div class="panel panel-primary">
@@ -152,16 +220,24 @@
                         <td>@Html.DisplayFor(m => movement.Section)</td>
                         <td>@Html.DisplayFor(m => movement.Meeting)</td>
                         <td>@Html.DisplayFor(m => movement.Date)</td>
-                        <td> <button class="btn btn-danger"><span class="glyphicon glyphicon-trash"></span></button></td>
+                        <td>
+                            @if (Model.IsGroupManager)
+                            {
+                                <button class="btn btn-danger"><span class="glyphicon glyphicon-trash"></span></button>
+                            }
+                        </td>
                     </tr>
                 }
             </tbody>
             <tfoot>
-                <tr>
-                    <td colspan="4">
-                        <button class="btn btn-success"> New Movement</button>
-                    </td>
-                </tr>
+                @if (Model.IsGroupManager)
+                {
+                    <tr>
+                        <td colspan="4">
+                            @Html.ActionLink("New Movement", "UpdateMovementHistory", "Movements", new { id = Model.Id }, new { @class = "btn btn-success" })
+                        </td>
+                    </tr>
+                }
             </tfoot>
         </table>
     </div>

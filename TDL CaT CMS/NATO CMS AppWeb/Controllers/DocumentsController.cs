@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
             var revisions = ConvertRevisionsToViewModels(changeProposal);
             viewModel.Revisions = revisions.OrderByDescending(r => r.RevisionNumber);
 
-            var comments = ConvertCommentSheetsToViewModels(changeProposal);
+            var comments = ConvertCommentSheetsToViewModels(changeProposal.CommentSheets);
 
             viewModel.Comments =
                 comments.OrderByDescending(c => c.MeetingNumber).ThenByDescending(c => c.AcceptedDate).ThenBy(c => c.Nation);
@@ -123,6 +123,29 @@ namespace Nato.Cms.App.Web.Controllers
             var movements = ConvertMovementsToViewModels(changeProposal);
 
             viewModel.Movements = movements;
+
+
+            if (changeProposal.ChangeProposalGroup != null)
+            {
+                var cpGroup = GetRepository<ChangeProposalGroupBase>().Get(g => g.Id == changeProposal.ChangeProposalGroup.Id);
+
+
+                var mlCommments =
+                    ConvertCommentSheetsToViewModels(changeProposal.ChangeProposalGroup.CommentSheets);
+                
+                var mlComponents = changeProposal.ChangeProposalGroup.ChangeProposals.Where(cp=>cp.Id != changeProposal.Id)
+                    .Select(cp=>
+                        new MultiDocumentComponentsViewModel()
+                        {
+                            Id = cp.Id,
+                            ChangeProposalNumberLongNumber = cp.DocumentNumber
+                        }
+                    );
+
+                viewModel.MultiDocumentGroup = new MultiDocumentViewModel();
+                viewModel.MultiDocumentGroup.Comments = mlCommments;
+                viewModel.MultiDocumentGroup.Components = mlComponents;
+            }
             return viewModel;
         }
 
@@ -141,10 +164,10 @@ namespace Nato.Cms.App.Web.Controllers
             return movements;
         }
 
-        private List<CommentSheetViewModel> ConvertCommentSheetsToViewModels(ChangeProposal changeProposal)
+        private List<CommentSheetViewModel> ConvertCommentSheetsToViewModels(IEnumerable<CommentSheet> commentSheets)
         {
             var comments = new List<CommentSheetViewModel>();
-            foreach (var comment in changeProposal.CommentSheets)
+            foreach (var comment in commentSheets)
             {
                 var commentViewModel = new CommentSheetViewModel()
                 {
@@ -171,6 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var revisionViewModel = new RevisionViewModel()
                 {
+                    Id =  revision.Id,
                     RevisionNumber = revision.RevisionNumber,
                     MeetingNumber = revision.Meeting.Number,
                     Date = revision.ApprovedDate,

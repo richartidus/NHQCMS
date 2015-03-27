@@ -5,13 +5,14 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Migrations;
 using Nato.Cms.Domain.Repositories;
 
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    [RequireSuperUser]
+
     public class MovementsController : CmsController
     {
         
@@ -27,25 +28,42 @@ namespace Nato.Cms.App.Web.Controllers
      
       
         [HttpGet]
-        [GroupSideBar("docId", GroupSource.DocumentFileId)]
-        public ActionResult UpdateMovementHistory(int docId)
+        [GroupSideBar("id", GroupSource.DocumentFileId)]
+        
+        public ActionResult UpdateMovementHistory(int id)
         { 
-            Revision doc = GetRepository<Revision>().Get(docId);
+            ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
+            MovementHistoryViewModel viewModel = default (MovementHistoryViewModel);
 
-            Meeting currentMeeting = GetRepository<Meeting>().Get().First(m => DateTime.Compare(m.End, DateTime.UtcNow) >= 0);
-            MovementHistoryViewModel viewModel = new MovementHistoryViewModel
+            var groupId = changeProposal.Revisions.First().Meeting.Group.Id;
+
+            var meetings =
+                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),"Id","Number");
+            var sections = BuildSectionSelectList();
+
+            if (meetings.Any())
             {
-                Sections = GetRepository<Section>().Get().ToList(),
-                RecentMeetingNumbers = GetRepository<Meeting>().Get().Where(m => (currentMeeting.Id - 2) <= m.Id && m.Id < currentMeeting.Id).ToList(),
-                DocumentId = doc.Id,
-                DocumentName = doc.File.Name,
-                MovedTime = DateTime.UtcNow,
-                MeetingNumber = currentMeeting.Number,
-                MovementId = GetRepository<Movement>().Get().Last(mh => mh.ChangeProposalId.Equals(doc.Document.Id)).Section.Id,
-            };
-            viewModel.RecentMeetingNumbers.Add(currentMeeting);
-            viewModel.MeetingId = currentMeeting.Id;
+                viewModel = new MovementHistoryViewModel
+                {
+                    Sections =  sections,
+                    ChangeProposalId = changeProposal.Id,
+                    ChangeProposalName = changeProposal.DocumentNumber,
+                    MovedTime = DateTime.UtcNow,                    
+                    Meetings = meetings,
+                  
+                };
+            }
+            else
+            {
+               ModelState.AddModelError("","No meetings exists Cannot add movement without meeting");
+            }
             return View("ChangeMovement", viewModel);
+        }
+
+        private SelectList BuildSectionSelectList()
+        {
+            var sections = new SelectList(GetRepository<Section>().Get(), "Id", "Name");
+            return sections;
         }
 
         [HttpPost]
@@ -54,6 +72,14 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             ActionResult view = View("ChangeMovement",model);
+
+            ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(model.ChangeProposalId);
+            var groupId = changeProposal.Revisions.First().Meeting.Group.Id;
+
+            model.Sections = BuildSectionSelectList();
+            model.Meetings = 
+                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),"Id","Number");
+ 
 
             if (ModelState.IsValid)
             {
@@ -65,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
                     
                     GetRepository<Movement>().Save(history);
 
-                    view = RedirectToAction("Document", "Documents", new { docId = model.DocumentId });
+                    view = RedirectToAction("Document", "Documents", new {id = model.ChangeProposalId });
                 }
                 catch (Exception ex)
                 {
@@ -74,11 +100,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             
             return view;
-        }    
-           
+        }
+                     
         private static Movement ConvertToMovementHistory(MovementHistoryViewModel movehist)
         {
-            Movement history = new Movement(movehist.ChangePropId, movehist.MovementId, movehist.MeetingId);
+            Movement history = new Movement(movehist.ChangeProposalId, movehist.MovementId, movehist.MeetingId);
             history.ChangeTime(movehist.MovedTime);
 
             return history;

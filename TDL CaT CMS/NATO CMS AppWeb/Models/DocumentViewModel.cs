@@ -20,6 +20,11 @@ namespace Nato.Cms.App.Web.Models
         public string SecurityClassification { get; set; }
         public string Releasability { get; set; }
 
+        public bool IsGroupManager { get; set; }
+        public bool IsFromOriginator { get; set; }
+
+
+
         public IEnumerable<RevisionViewModel> Revisions
         {
             get { return m_revisions; }
@@ -27,5 +32,5 @@ namespace Nato.Cms.App.Web.Models
         }
     }
 
-   
+
 }

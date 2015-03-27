@@ -2,31 +2,29 @@ using System;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
     public class MovementHistoryViewModel
     {
-        [DisplayName("Movement")]
-        public string MovementName { get; set; }
 
-        [DisplayName("Meeting")]
-        public int MeetingNumber { get; set; }
-
+        [DisplayName("Movement Date")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         public DateTime MovedTime { get; set; }
 
-        public int ChangePropId { get; set; }
-
+        public int ChangeProposalId { get; set; }
+        [DisplayName("Movement")]
         public int MovementId { get; set; }
-
+        [DisplayName("Meeting")]
         public int MeetingId { get;set; }
 
-        public List<Meeting> RecentMeetingNumbers { get; set; }
+        public SelectList Meetings { get; set; }
+   
+        public  SelectList Sections { get; set; }
 
-        public List<Section> Sections { get; set; }
+        public string ChangeProposalName { get; set; }
 
-        public string DocumentName { get; set; }
-
-        public int DocumentId { get; set; }
     }
 }

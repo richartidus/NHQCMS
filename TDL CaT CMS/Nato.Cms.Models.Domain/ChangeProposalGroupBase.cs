@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Change proposals in group
         /// </summary>
-        public ICollection<ChangeProposal> ChangeProposals
+        public virtual ICollection<ChangeProposal> ChangeProposals
         {
             get { return m_changeProposals; }
             private set { m_changeProposals = value; }
@@ -34,7 +34,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Comments made against whole group of documents
         /// </summary>
-        public ICollection<CommentSheet> CommentSheets
+        public virtual ICollection<CommentSheet> CommentSheets
         {
             get { return m_commentSheets; }
             private set { m_commentSheets = value; }
