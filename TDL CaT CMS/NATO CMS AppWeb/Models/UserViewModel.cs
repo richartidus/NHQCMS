@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The status the user belongs to.
         /// </summary>
-        [Required]
+        [Required]       
         public User.Statuses? Status { get; set; }
 
         /// <summary>
