@@ -2,8 +2,6 @@
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
 
-@Styles.Render("~/Content/jquery-ui")
-
 <h2>New Change Proposal for @Model.GroupName</h2>
 
 @using (Html.BeginForm("NewChangeProposal", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
@@ -345,6 +343,8 @@
     }
 
     function updateDocumentNumber() {
+        /// <summary>Updates the document number element.</summary>
+
         //Only try if both the type and configuration item fields have been selected.
         if (typeInput.val() === "" || configurationItemInput.val() === "") {
             documentNumberSpan.empty();
