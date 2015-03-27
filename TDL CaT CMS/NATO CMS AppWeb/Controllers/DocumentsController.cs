@@ -12,6 +12,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 using User = Nato.Cms.Models.Domain.User;
@@ -54,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
             var user = CmsUser();
 
             var pendingDocuments = new PendingDocumentsViewModel();
-            var group = GetRepository<Cms.Models.Domain.Group>().Get(groupId);
+            var group = GetRepository<Group>().Get(groupId);
             pendingDocuments.Group = group.Name;
             pendingDocuments.Nation = user.Nationality.Name;
             pendingDocuments.UserRole = user.GetRoleInGroup(group);
@@ -86,137 +87,11 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", GroupSource.DocumentFileId)]
         public ActionResult Document(int id)
         {
-
-            var actionResult = default(ActionResult);
             var document = GetRepository<Document>().Get(id);
-            
-            if (document is ChangeProposal)
-            {
-                var viewModel = ConvertChangeProposalToViewModel(document);
-                var user = CmsUser();
-
-                viewModel.IsFromOriginator = user.CmsUser.GetParticipatingEntity().Id == document.Originator.Id;
-                viewModel.IsGroupManager = user.GetRoleInGroup(document.GetLatestRevision().Meeting.Group)  == Account.Roles.Manager;
-
-                actionResult = View("ChangeProposal", viewModel);
-            }
-            else if (document is Paper)
-            {
-                
-            }
-
-            return actionResult;
-            
-            
-        }
-
-        private ChangeProposalViewModel ConvertChangeProposalToViewModel(Document document)
-        {
-            var changeProposal = document as ChangeProposal;
-            var viewModel = new ChangeProposalViewModel();
-            viewModel.Id = document.Id;
-            viewModel.Title = document.Title;
-            viewModel.DocumentNumber = changeProposal.LongNumber;
-            viewModel.CoOrdinatedImplementationRequired = changeProposal.CoordinatedImplementationRequired;
-            viewModel.NatoEffectiveDate = changeProposal.NatoEffectiveDate;
-            viewModel.ConfigurationItem = changeProposal.ConfigurationItem.Name;
-            viewModel.SecurityClassification = changeProposal.GetLatestRevision().Classification.Name;
-            viewModel.Releasability = changeProposal.GetLatestRevision().Releasability.Name;
-
-            var revisions = ConvertRevisionsToViewModels(changeProposal);
-            viewModel.Revisions = revisions.OrderByDescending(r => r.RevisionNumber);
-
-            var comments = ConvertCommentSheetsToViewModels(changeProposal.CommentSheets);
-
-            viewModel.Comments =
-                comments.OrderByDescending(c => c.MeetingNumber).ThenByDescending(c => c.AcceptedDate).ThenBy(c => c.Nation);
-
-            var movements = ConvertMovementsToViewModels(changeProposal);
-
-            viewModel.Movements = movements;
-
-
-            if (changeProposal.ChangeProposalGroup != null)
-            {             
-                var mlCommments =
-                    ConvertCommentSheetsToViewModels(changeProposal.ChangeProposalGroup.CommentSheets);
-                
-                var mlComponents = changeProposal.ChangeProposalGroup.ChangeProposals.Where(cp=>cp.Id != changeProposal.Id)
-                    .Select(cp=>
-                        new MultiDocumentComponentsViewModel()
-                        {
-                            Id = cp.Id,
-                            ChangeProposalNumberLongNumber = cp.DocumentNumber
-                        }
-                    );
-
-                viewModel.MultiDocumentGroup = new MultiDocumentViewModel();
-                viewModel.MultiDocumentGroup.Comments = mlCommments;
-                viewModel.MultiDocumentGroup.Components = mlComponents;
-            }
-            return viewModel;
-        }
-
-        private List<MovementViewModel> ConvertMovementsToViewModels(ChangeProposal changeProposal)
-        {
-            var movements =
-                changeProposal.Movements.OrderBy(m => m.MovedTime)
-                    .ThenBy(m => m.Section.MovementOrder)
-                    .Select(movement => new MovementViewModel()
-                    {
-                        Id = movement.Id,
-                        Section = movement.Section.Name,
-                        Date = movement.MovedTime,
-                        Meeting = movement.Meeting.Number
-                    }).ToList();
-            return movements;
-        }
-
-        private List<CommentSheetViewModel> ConvertCommentSheetsToViewModels(IEnumerable<CommentSheet> commentSheets)
-        {
-            var comments = new List<CommentSheetViewModel>();
-            foreach (var comment in commentSheets)
-            {
-                var commentViewModel = new CommentSheetViewModel()
-                {
-                    MeetingNumber = comment.GetLatestRevision().Meeting.Number,
-                    Nation = comment.Originator.Abbreviation,
-                    AcceptedDate = comment.GetLatestRevision().ApprovedDate,
-                    Name = comment.DocumentNumber,
-                    Status = comment.GetLatestRevision().Status
-                };
-
-                if (comment.GetLatestRevision().File != null)
-                {
-                    commentViewModel.FileId = comment.GetLatestRevision().File.Id;
-                }
-                comments.Add(commentViewModel);
-            }
-            return comments;
-        }
-
-        private List<RevisionViewModel> ConvertRevisionsToViewModels(ChangeProposal changeProposal)
-        {
-            var revisions = new List<RevisionViewModel>();
-            foreach (var revision in changeProposal.GetPublishedRevisions())
-            {
-                var revisionViewModel = new RevisionViewModel()
-                {
-                    Id =  revision.Id,
-                    RevisionNumber = revision.RevisionNumber,
-                    MeetingNumber = revision.Meeting.Number,
-                    Date = revision.ApprovedDate,
-                };
-
-                if (revision.File != null)
-                {
-                    revisionViewModel.FileId = revision.File.Id;
-                    revisionViewModel.FileName = revision.File.Name;
-                }
-
-                revisions.Add(revisionViewModel);
-            }
-            return revisions;
+            var builderFactory = new DocumentViewModelBuilderFactory();
+            var builder = builderFactory.GetBuilder(document);
+            var viewModel = builder.Build(document, CmsUser());
+            return View(builder.ViewName, viewModel);
         }
 
         /// <summary>

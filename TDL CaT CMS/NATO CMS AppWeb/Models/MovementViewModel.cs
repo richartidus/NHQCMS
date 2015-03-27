@@ -7,8 +7,8 @@ namespace Nato.Cms.App.Web.Models
     {
         public int Id { get; set; }
         public string Section { get; set; }
+        [DisplayFormat(DataFormatString = "{0:D2}")]
         public int Meeting { get; set; }
-
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
         public DateTime Date { get; set; }
     }

@@ -5,14 +5,18 @@ namespace Nato.Cms.App.Web.Models.Documents
 {
     class DocumentViewModelBuilderFactory
     {
-
+        /// <summary>
+        /// Creates a view builder for the supplied document
+        /// </summary>
+        /// <param name="document"></param>
+        /// <returns></returns>
         public IDocumentViewModelBuilder GetBuilder(Document document)
         {
             if (document is ChangeProposal)
             {
                 return new ChangeProposalDocumentViewModelBuilder();
             }
-            else if (document is Paper)
+            if (document is Paper)
             {
                 throw new NotSupportedException("Papers currently not supported");
             }

@@ -6,6 +6,7 @@ namespace Nato.Cms.App.Web.Models
 {
     public class CommentSheetViewModel
     {
+        [DisplayFormat(DataFormatString = "{0:D2}")]
         public int MeetingNumber { get; set; }
         public string Nation { get; set; }
         public string Name { get; set; }
