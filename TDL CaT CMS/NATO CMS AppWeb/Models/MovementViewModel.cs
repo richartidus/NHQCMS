@@ -1,0 +1,15 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace Nato.Cms.App.Web.Models
+{
+    public class MovementViewModel
+    {
+        public int Id { get; set; }
+        public string Section { get; set; }
+        public int Meeting { get; set; }
+
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
+        public DateTime Date { get; set; }
+    }
+}

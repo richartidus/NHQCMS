@@ -26,7 +26,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public override string DocumentNumber
         {
-            get { throw new System.NotImplementedException(); }
+            get {return Title; }
         }
     }
 }
