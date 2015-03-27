@@ -99,9 +99,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
-        public ActionResult NewWorkingPaper(int id)
+        public PartialViewResult NewWorkingPaper(int id)
         {
-            var result = default(ActionResult);
+            var result = default(PartialViewResult);
 
             try
             {
@@ -115,11 +115,11 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = "No Current Meeting",
                     Message = "There is no active meeting for the current group."
                 };
-                result = error.ErrorViewResult;
+                result = error.ErrorPartialViewResult;
             }
 
             return result;
-        } 
+        }
 
         /// <summary>
         /// Handles a request to create a new working paper document.
@@ -211,9 +211,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
-        public ActionResult NewInformationPaper(int id)
+        public PartialViewResult NewInformationPaper(int id)
         {
-            var result = default(ActionResult);
+            var result = default(PartialViewResult);
 
             try
             {
@@ -227,9 +227,9 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = "No Current Meeting",
                     Message = "There is no active meeting for the current group."
                 };
-                result = error.ErrorViewResult;
+                result = error.ErrorPartialViewResult;
             }
-
+            
             return result;
         }
 
@@ -290,9 +290,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
-        public ActionResult NewChangeProposal(int id)
+        public PartialViewResult NewChangeProposal(int id)
         {
-            var result = default(ActionResult);
+            var result = default(PartialViewResult);
 
             try
             {
@@ -306,7 +306,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = "No Current Meeting",
                     Message = "There is no active meeting for the current group."
                 };
-                result = error.ErrorViewResult;
+                result = error.ErrorPartialViewResult;
             }
 
             return result;
@@ -592,22 +592,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON object with results stored in the Values parameter.</returns>
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {
-            var jsonContainer = new JsonContainer();
-
-            try
+            var jsonContainer = new JsonContainer
             {
-                jsonContainer.Values = GetRepository<ConfigurationItemEdition>()
+                Success = true,
+                Values = GetRepository<ConfigurationItemEdition>()
                     .Get(edition => edition.ConfigurationItem.Id == configurationItemId)
-                    .Select(edition => new { edition.Id, edition.Name });
-                jsonContainer.Success = true;
-            }
-            catch(Exception ex)
-            {
-                m_logger.Fatal(ex.Message + Environment.NewLine + ex.StackTrace);
-                jsonContainer.Success = false;
-                jsonContainer.ErrorMessage = "An unknown error has occurred.";
-            }
-
+                    .Select(edition => new { edition.Id, edition.Name })
+            };
+            
             return Json(jsonContainer);
         }
 
