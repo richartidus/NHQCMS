@@ -5,17 +5,14 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.MembershipService;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -54,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult PendingDocuments(int groupId)
         {
-            var user = SystemUser.GetCurrentUser(_membershipService,_profileService,GetRepository<User>(),GetRepository<Account>());
+            var user = CmsUser();
 
             var pendingDocuments = new PendingDocumentsViewModel();
             var group = GetRepository<Cms.Models.Domain.Group>().Get(groupId);
@@ -62,14 +59,23 @@ namespace Nato.Cms.App.Web.Controllers
             pendingDocuments.Nation = user.Nationality.Name;
             pendingDocuments.UserRole = user.GetRoleInGroup(group);
 
+            var userRepresentingEntityId = user.CmsUser.GetParticipatingEntity().Id;
+
             var pendingDocumentDetails = GetRepository<Revision>()
                 .Get(r => r.Meeting.Group.Id == groupId
                           && r.Status == RevisionStatus.ApprovalPending &&
-                          r.Document.Originator.Id == user.AssociatedBody.Id).Select(ConvertToPendingDocsViewModel);
+                          r.Document.Originator.Id == userRepresentingEntityId).Select(ConvertToPendingDocsViewModel);
 
 
             pendingDocuments.PendingDocuments = pendingDocumentDetails;
             return View(pendingDocuments);
+        }
+
+        protected SystemUser CmsUser()
+        {
+            var user = SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(),
+                GetRepository<Account>());
+            return user;
         }
 
         /// <summary>
@@ -87,6 +93,10 @@ namespace Nato.Cms.App.Web.Controllers
             if (document is ChangeProposal)
             {
                 var viewModel = ConvertChangeProposalToViewModel(document);
+                var user = CmsUser();
+
+                viewModel.IsFromOriginator = user.CmsUser.GetParticipatingEntity().Id == document.Originator.Id;
+                viewModel.IsGroupManager = user.GetRoleInGroup(document.GetLatestRevision().Meeting.Group)  == Account.Roles.Manager;
 
                 actionResult = View("ChangeProposal", viewModel);
             }
@@ -94,6 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 
             }
+
             return actionResult;
             
             
@@ -126,10 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
 
 
             if (changeProposal.ChangeProposalGroup != null)
-            {
-                var cpGroup = GetRepository<ChangeProposalGroupBase>().Get(g => g.Id == changeProposal.ChangeProposalGroup.Id);
-
-
+            {             
                 var mlCommments =
                     ConvertCommentSheetsToViewModels(changeProposal.ChangeProposalGroup.CommentSheets);
                 
