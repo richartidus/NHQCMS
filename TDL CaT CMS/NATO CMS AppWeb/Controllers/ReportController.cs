@@ -646,10 +646,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult UpdateMeetingComments(FreeTextViewModel viewModel)
         {
-            var repository = GetRepoForFreeText(viewModel.ReportSectionType, viewModel.Id);
+            var repository = GetFreeText(viewModel.ReportSectionType, viewModel.Id);
+            return Json(repository, JsonRequestBehavior.AllowGet);
         }
 
-        private string GetRepoForFreeText(ReportSectionType reportSectionType, int id)
+        private string GetFreeText(ReportSectionType reportSectionType, int id)
         {
             if (reportSectionType == ReportSectionType.Report_Action)
             {
@@ -657,18 +658,39 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
             {
-                return GetRepository<ReportAgendaItem>();
+                return GetRepository<ReportAgendaItem>().Get(reportAgendaItem => reportAgendaItem.Id == id).Select(rai => rai.FreeText).FirstOrDefault();
             }
             else if (reportSectionType == ReportSectionType.Report_Reference)
             {
-                return GetRepository<ReportReference>();
+                return GetRepository<ReportReference>().Get(reportReference => reportReference.Id == id).Select(rr => rr.FreeText).FirstOrDefault();
             }
             else
             {
-                return GetRepository<ReportSectionHeader>();
+                return GetRepository<ReportSectionHeader>().Get(ReportSectionHeader => ReportSectionHeader.Id == id).Select(rsh => rsh.FreeText).FirstOrDefault();
             }
         }
 
+        private void SaveFreeText(ReportSectionType reportSectionType, int id, string content)
+        {
+            if (reportSectionType == ReportSectionType.Report_Action)
+            {
+                var item = GetRepository<ReportAction>().Get(reportAction => reportAction.Id == id).FirstOrDefault();
+                item.FreeText = content;
+                GetRepository<>
+            }
+            else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
+            {
+                return GetRepository<ReportAgendaItem>().Get(reportAgendaItem => reportAgendaItem.Id == id).Select(rai => rai.FreeText).FirstOrDefault();
+            }
+            else if (reportSectionType == ReportSectionType.Report_Reference)
+            {
+                return GetRepository<ReportReference>().Get(reportReference => reportReference.Id == id).Select(rr => rr.FreeText).FirstOrDefault();
+            }
+            else
+            {
+                return GetRepository<ReportSectionHeader>().Get(ReportSectionHeader => ReportSectionHeader.Id == id).Select(rsh => rsh.FreeText).FirstOrDefault();
+            }
+        }
        
 
         /// <summary>
