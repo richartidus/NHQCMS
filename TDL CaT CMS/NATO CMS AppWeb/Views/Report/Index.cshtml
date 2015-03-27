@@ -123,7 +123,7 @@
                         </div>
                         <hr />
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-4 actionItemHideable">
                                 <center>
                                     <label for="selectActionees" class="control-label">Included Actionees</label><br />
                                     <select id="selectActionees" size="5" multiple="multiple">
@@ -132,14 +132,14 @@
                                     <button id="deleteIncludedActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
                                 </center>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-4 actionItemHideable">
                                 <center>
                                     <br />
                                     <div class="btn-group-vertical" role="group">
                                         <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
                                         <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
                                         <button id="moveActioneeLeft" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></button>
-                                        
+
                                     </div>
                                 </center>
                             </div>
@@ -2037,8 +2037,8 @@
                     $('#selectFromActionees').empty();
                     $.each(response, function (key, value) {
                         
-                            var option = $('<option/>').val(value.Id).text(value.Abbreviation)
-                            $("#selectFromActionees").append(option);
+                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                        $("#selectFromActionees").append(option);
 
                     });
                     console.log(id);
@@ -2251,12 +2251,12 @@
                         if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
                             $("select#selectFromActionees option:contains(" + value.Abbreviation + ")").remove();
                         }
-                            var option = $('<option/>').val(value.Id).text(value.Abbreviation)
-                            if (value.IsIncluded) {
-                                $("#newActionItem #selectActionees").append(option);
-                            } else {
-                                $("#newActionItem #selectExemptions").append(option);
-                            }
+                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                        if (value.IsIncluded) {
+                            $("#newActionItem #selectActionees").append(option);
+                        } else {
+                            $("#newActionItem #selectExemptions").append(option);
+                        }
                     });
                     $("#newActionItem #saveActionItem").data('edit-id', response.Id);
                 };
@@ -2320,6 +2320,18 @@
                     };
                 });
             }
+        });
+
+        
+        $("#allNationsSCs").on("change", function () {
+            if (this.checked) {
+                $("#addNationToIncludedActionees").prop("disabled", true);
+                $("#selectActionees").empty();
+                $(".actionItemHideable").hide();
+            } else {
+                $("#addNationToIncludedActionees").prop("disabled", false);
+                $(".actionItemHideable").show();
+            };
         });
 
     }());
