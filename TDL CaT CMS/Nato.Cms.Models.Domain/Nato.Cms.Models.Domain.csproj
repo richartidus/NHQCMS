@@ -53,6 +53,10 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Microsoft ASP.NET\ASP.NET MVC 4\Assemblies\System.Web.Mvc.dll</HintPath>
+    </Reference>
     <Reference Include="System.Xaml" />
     <Reference Include="System.XML" />
     <Reference Include="System.Xml.Linq" />
@@ -85,6 +89,8 @@
     <Compile Include="File.cs" />
     <Compile Include="PaperDocumentType.cs" />
     <Compile Include="Revision.cs" />
+    <Compile Include="HomeGroupLinkModel.cs" />
+    <Compile Include="HomeGroupModel.cs" />
     <Compile Include="NatoBody.cs" />
     <Compile Include="NTDLIP\DataLinkCategory.cs" />
     <Compile Include="NTDLIP\DataLink.cs" />
