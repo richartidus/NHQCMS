@@ -516,6 +516,10 @@
     <Compile Include="Migrations\201503261650443_AddMeetingForeignKeyToMovement.Designer.cs">
       <DependentUpon>201503261650443_AddMeetingForeignKeyToMovement.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.cs" />
+    <Compile Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.Designer.cs">
+      <DependentUpon>201503300841450_AddShowOnCreationToDocumentType.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1060,6 +1064,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503261650443_AddMeetingForeignKeyToMovement.resx">
       <DependentUpon>201503261650443_AddMeetingForeignKeyToMovement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.resx">
+      <DependentUpon>201503300841450_AddShowOnCreationToDocumentType.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
