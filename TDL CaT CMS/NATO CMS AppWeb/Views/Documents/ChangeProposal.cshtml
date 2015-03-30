@@ -186,7 +186,9 @@
                         <td>
                             @if (Model.IsGroupManager)
                             {
-                                <button class="btn btn-danger"><span class="glyphicon glyphicon-trash"></span></button>
+                                <a href="@Url.Action("Delete", "Movements", new {id = movement.Id})" class="btn btn-danger">
+                                    <span class="glyphicon glyphicon-trash"></span>
+                                </a>
                             }
                         </td>
                     </tr>

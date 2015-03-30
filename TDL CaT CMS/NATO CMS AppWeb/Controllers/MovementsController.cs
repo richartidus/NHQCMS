@@ -4,6 +4,7 @@ using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Migrations;
 using Nato.Cms.Domain.Repositories;
@@ -23,13 +24,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork"></param>
         public MovementsController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-           
+          
         }
      
       
         [HttpGet]
         [GroupSideBar("id", GroupSource.DocumentFileId)]
-        
+        [RequireUserInGroupWithRoleFromDocumentId("id", Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(int id)
         { 
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
@@ -60,6 +61,63 @@ namespace Nato.Cms.App.Web.Controllers
             return View("ChangeMovement", viewModel);
         }
 
+        /// <summary>
+        /// Deletes the movement from the system
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [GroupSideBar("id", GroupSource.MovementId)]    
+        public ActionResult Delete(int id)
+        {
+            var viewModel = default(MovementViewModel);
+            try
+            {
+                var movement = GetRepository<Movement>().Get(id);
+
+                viewModel = new MovementViewModel()
+                {
+                    Id = movement.Id,
+                    Date = movement.MovedTime,
+                    Meeting = movement.Meeting.Number,
+                    Section = movement.Section.Name,
+                    ChangeProposalNumber = movement.ChangeProposal.LongNumber,
+                    ChangeProposalId =  movement.ChangeProposal.Id
+                };
+
+            }
+            catch (EntityNotFoundException)
+            {
+                ModelState.AddModelError("","No movement found");
+            }
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [GroupSideBar("ChangeProposalId", GroupSource.DocumentFileId)]
+        [RequireUserInGroupWithRoleFromDocumentId("ChangeProposalId",Account.Roles.Manager)]
+        public ActionResult Delete(MovementViewModel model)
+        {
+            var viewResult = default (ActionResult);
+
+            var viewModel = default(MovementViewModel);
+            try
+            {     
+                var movement = GetRepository<Movement>().Get(model.Id);
+                viewResult = RedirectToActionPermanent("Document", "Documents", new {id = movement.ChangeProposal.Id});
+                GetRepository<Movement>().Delete(model.Id);
+
+            }           
+            catch (Exception)
+            {
+               ModelState.AddModelError("","Unable to delete movement");
+                viewResult = View(model);
+            }
+            return viewResult;
+        }
+
+
         private SelectList BuildSectionSelectList()
         {
             var sections = new SelectList(GetRepository<Section>().Get(), "Id", "Name");
@@ -68,7 +126,8 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("DocumentId", GroupSource.DocumentFileId)]
+        [GroupSideBar("ChangeProposalId", GroupSource.DocumentFileId)]
+        [RequireUserInGroupWithRoleFromDocumentId("ChangeProposalId", Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             ActionResult view = View("ChangeMovement",model);
