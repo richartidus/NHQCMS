@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
@@ -11,5 +12,9 @@ namespace Nato.Cms.App.Web.Models
         public int Meeting { get; set; }
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
         public DateTime Date { get; set; }
+
+        [DisplayName("Change Proposal")]
+        public string ChangeProposalNumber { get; set; }
+    
     }
 }

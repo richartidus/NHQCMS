@@ -720,6 +720,7 @@
     <Content Include="Views\Documents\ChangeProposal.cshtml" />
     <Content Include="Views\Documents\Paper.cshtml" />
     <Content Include="Views\Documents\_RevisionPartial.cshtml" />
+    <Content Include="Views\Movements\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
