@@ -3,18 +3,27 @@ using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
+    /// <summary>
+    /// Class for creating new Change Proposals.
+    /// </summary>
     public class ChangeProposalCreator : BaseDocumentCreator
     {
+        /// <summary>
+        /// Model containing additional meta data used in Change Proposals.
+        /// </summary>
         private readonly ChangeProposalModel m_changeProposalModel;
 
+        /// <summary>
+        /// Creates a new ChangeProposalCreator.
+        /// </summary>
+        /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
+        /// <param name="model">Data to use when creating the Change Proposal.</param>
         public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposalModel model)
             : base(sharePointContext, SharePointContentTypes.CHANGE_PROPOSAL, model)
         {
@@ -31,6 +40,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             using (var document = WordprocessingDocument.Open(templateStream, true))
             {
+                document.ChangeDocumentType(WordprocessingDocumentType.Document);
+
                 var propertiesPart = GetCustomXmlPartByNamespace(document.MainDocumentPart.CustomXmlParts,
                     WORD_SERVER_PROPERTIES_XML_NAMESPACE);
                 var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
@@ -43,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 propertiesXDocument.SetElementValue("Revision", m_model.Revision.ToString());
                 propertiesXDocument.SetElementValue("Originator", m_model.Originator.Abbreviation);
 
-                propertiesXDocument.SetElementValue("CiSiVersion", m_changeProposalModel.ConfigurationItemVersion);
+                propertiesXDocument.SetElementValue("ConfigurationItem", m_changeProposalModel.ConfigurationItemVersion);
                 propertiesXDocument.SetElementValue("DocumentGroup", m_changeProposalModel.GroupAbbreviation);
                 propertiesXDocument.SetElementValue("CoordinatedImplementation", m_changeProposalModel.CoordinatedImplementation.ToString().ToLower());
                 
@@ -51,13 +62,57 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 document.PackageProperties.Title = m_model.Title;
 
-                document.ChangeDocumentType(WordprocessingDocumentType.Document);
+                SetContentControlValue(document, "Movements", "MOVEMENTSTEST");
+                SetContentControlValue(document, "AssociatedCPs", "CPs TEST");
+
                 document.MainDocumentPart.Document.Save();
                 document.Close();
             }
 
             templateStream.Position = 0;
             return templateStream;
+        }
+
+        /// <summary>
+        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
+        /// </summary>
+        /// <param name="document">The document containing the content control to change.</param>
+        /// <param name="controlTag">The Tag property of the content control to change.</param>
+        /// <param name="value">The new value of the content control.</param>
+        private static void SetContentControlValue(WordprocessingDocument document, string controlTag, string value)
+        {
+            var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
+            var controlBlock = sdtBlocks.First(block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+
+            SetTextElements(controlBlock, value);
+            RemovePlaceholders(controlBlock);
+        }
+
+        /// <summary>
+        /// Removes any ShowingPlaceholder elements from the passed element or it's descendants..
+        /// </summary>
+        /// <param name="element">The element to remove w:showingPlcHdr tags from.</param>
+        private static void RemovePlaceholders(OpenXmlElement element)
+        {
+            var placeholderElements = element.Descendants<ShowingPlaceholder>();
+            foreach (var placeholderElement in placeholderElements)
+            {
+                placeholderElement.Remove();
+            }
+        }
+
+        /// <summary>
+        /// Sets the content of any Text elements within the passed element or it's descendants.
+        /// </summary>
+        /// <param name="element">The element containing Text elements to replace.</param>
+        /// <param name="newText">The text to place in the Text elements.</param>
+        private static void SetTextElements(OpenXmlElement element, string newText)
+        {
+            var textElements = element.Descendants<Text>();
+            foreach (var textElement in textElements)
+            {
+                textElement.Text = newText;
+            }
         }
     }
 }
