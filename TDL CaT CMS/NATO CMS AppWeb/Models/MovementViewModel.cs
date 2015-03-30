@@ -15,6 +15,9 @@ namespace Nato.Cms.App.Web.Models
 
         [DisplayName("Change Proposal")]
         public string ChangeProposalNumber { get; set; }
+
+        public int ChangeProposalId { get; set; }
+    
     
     }
 }

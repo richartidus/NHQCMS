@@ -67,6 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpGet]
+        [GroupSideBar("id", GroupSource.MovementId)]    
         public ActionResult Delete(int id)
         {
             var viewModel = default(MovementViewModel);
@@ -80,7 +81,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Date = movement.MovedTime,
                     Meeting = movement.Meeting.Number,
                     Section = movement.Section.Name,
-                    ChangeProposalNumber = movement.ChangeProposal.LongNumber
+                    ChangeProposalNumber = movement.ChangeProposal.LongNumber,
+                    ChangeProposalId =  movement.ChangeProposal.Id
                 };
 
             }
