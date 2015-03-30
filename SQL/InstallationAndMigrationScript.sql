@@ -467,14 +467,14 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
-	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived") VALUES	
-		(1,'Working Paper',0,'PaperDocumentType',0),
-		(2,'Information Paper',0,'PaperDocumentType',0),
-		(3,'Document',1,'PaperDocumentType',0),
-		(4,'Note',1,'PaperDocumentType',0),
-		(5,'Presentation',0,'PaperDocumentType',0),
-		(6,'Change Proposal',0,'CapabilityTeamDocumentType',0),
-		(7,'Comment Sheet',0,'CapabilityTeamDocumentType',0);
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate") VALUES	
+		(1,'Working Paper',0,'PaperDocumentType',0,1),
+		(2,'Information Paper',0,'PaperDocumentType',0,1),
+		(3,'Document',1,'PaperDocumentType',0,0),
+		(4,'Note',1,'PaperDocumentType',0,0),
+		(5,'Presentation',0,'PaperDocumentType',0,0),
+		(6,'Change Proposal',0,'CapabilityTeamDocumentType',0,1),
+		(7,'Comment Sheet',0,'CapabilityTeamDocumentType',0,0);
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF
 
 
