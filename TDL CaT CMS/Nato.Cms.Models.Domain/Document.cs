@@ -83,18 +83,13 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets the specified revision
+        /// Returns version of document
         /// </summary>
-        /// <param name="revisionId">Id of the revision</param>
+        /// <param name="revisionNumber"></param>
         /// <returns></returns>
-        public Revision GetRevision(int revisionId)
+        public Revision GetRevision(int revisionNumber)
         {
-            var matchingRevision = Revisions.FirstOrDefault(r => r.Id == revisionId);
-            if (matchingRevision == default(Revision))
-            {
-                throw new ArgumentException("No revision matching Id found");
-            }
-            return matchingRevision;
+            return Revisions.First(r => r.RevisionNumber == revisionNumber);
         }
 
         /// <summary>

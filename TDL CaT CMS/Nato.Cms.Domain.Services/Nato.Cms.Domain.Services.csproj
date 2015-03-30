@@ -49,6 +49,8 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GenerateDocumentResult.cs" />
+    <Compile Include="InformationPaperService.cs" />
     <Compile Include="DocumentService\ChangeProposalCreator.cs" />
     <Compile Include="DocumentService\ChangeProposalNumberBuilder.cs" />
     <Compile Include="DocumentService\CustomXmlPartNotFoundException.cs" />
