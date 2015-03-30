@@ -1667,7 +1667,7 @@
                 var data = {
                     Order: $("#reportActions #newSectionTitlePosition").val(),
                     Description: $("#reportActions #newSectionTitleName").val(),
-                    ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
+                    AgendaItemId: $('select[id="dropDownAgenda"]').val()
                 };
                 SaveAction(data);
             }
@@ -1723,7 +1723,7 @@
                 Id: Id,
                 Order: $("#editOrder" + Id).val(),
                 Description: $("#editDescription" + Id).val(),
-                ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
+                AgendaItemId: $('select[id="dropDownAgenda"]').val()
             };
             SaveAction(data);
         });
@@ -2161,7 +2161,7 @@
                 MeetingId: meetingId,
                 AgendaItemId: agendaItemId
             };
-            $.getJSON("@Url.Action("GetActionItemsForMeeting", "ActionItem")", data, function (response) {
+            $.getJSON("@Url.Action("GetAgendaActions", "ActionItem")", data, function (response) {
                 $('#actionItemTable').empty();
                 if (response != "") {
                     $("#thereAreNoActionItems").hide();

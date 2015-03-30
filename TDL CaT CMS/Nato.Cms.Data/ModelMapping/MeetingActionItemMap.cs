@@ -27,10 +27,12 @@ namespace Nato.Cms.Data.ModelMapping
                 .WithMany()
                 .WillCascadeOnDelete(false);
 
+             HasOptional(r => r.ReportAgendaItem)
+                .WithMany();
 
-             HasRequired(r => r.ReportAgendaItem)
-                .WithMany()
-                .WillCascadeOnDelete(false);
+             HasOptional(r => r.AgendaItem)
+                .WithMany();
+                
         }
     }
 }

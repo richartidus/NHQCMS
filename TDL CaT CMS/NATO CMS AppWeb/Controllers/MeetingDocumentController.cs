@@ -93,6 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var recordOfMeeting = GetRecordOfMeeting(id);
                 recordOfMeetingViewModel = ConvertRecordOfMeetingToViewModel(recordOfMeeting);
+                recordOfMeetingViewModel.Success = true;
             }
             catch(NullReferenceException)
             {
@@ -187,7 +188,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var actions = GetRepository<AgendaAction>().Get(r => r.Agenda_Item_Id == subHeading.Id);
                 var actionsViewModel = new List<DocumentActionsViewModel>();
                 ConvertAgendaReferenceToViewModel(references, referencesViewModel);
-                ConvertAgendaActionToViewModel(actions, actionsViewModel);
+                var actionItems = GetRepository<MeetingActionItem>().Get(ai => ai.AgendaItemId == subHeading.Id);
+                ConvertAgendaActionToViewModel(actions, actionItems, actionsViewModel);
                 AddAgendaSubHeading(subHeadingsViewModel, subHeading, referencesViewModel, actionsViewModel);
             }
         }
@@ -202,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
             });
         }
 
-        private static void ConvertAgendaActionToViewModel(IEnumerable<AgendaAction> actions, List<DocumentActionsViewModel> actionsViewModel)
+        private static void ConvertAgendaActionToViewModel(IEnumerable<AgendaAction> actions, IEnumerable<MeetingActionItem> meetingActionItems, List<DocumentActionsViewModel> actionsViewModel)
         {
             foreach (var action in actions.OrderBy(a => a.Order))
             {
@@ -210,6 +212,24 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = action.Description
                 });
+            }
+
+            foreach (var actionItem in meetingActionItems.OrderBy(a => a.Meeting.Number).ThenBy(b => b.AgendaItem.Position))
+            {
+                if (actionItem.ActionItem.Meeting.Number == actionItem.Meeting.Number)
+                {
+                    actionsViewModel.Add(new DocumentActionsViewModel
+                    {
+                        Title = "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                    });
+                }
+                else
+                {
+                    actionsViewModel.Add(new DocumentActionsViewModel
+                    {
+                        Title = "Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                    });
+                }
             }
         }
 
@@ -315,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
                 });
             }
 
-            foreach (var actionItem in meetingActionItems.OrderBy(a => a.Deadline))
+            foreach (var actionItem in meetingActionItems.OrderBy(a => a.Meeting.Number).ThenBy(b => b.AgendaItem.Position))
             {
                 if (actionItem.ActionItem.Meeting.Number == actionItem.Meeting.Number)
                 {

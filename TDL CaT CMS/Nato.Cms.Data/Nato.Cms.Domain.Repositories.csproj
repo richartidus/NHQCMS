@@ -428,6 +428,14 @@
     <Compile Include="Migrations\201503261346362_AddReportAgendaItemFKToMeetingActionItem.Designer.cs">
       <DependentUpon>201503261346362_AddReportAgendaItemFKToMeetingActionItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503271140110_AddAgendaItemAndMakeNullable.cs" />
+    <Compile Include="Migrations\201503271140110_AddAgendaItemAndMakeNullable.Designer.cs">
+      <DependentUpon>201503271140110_AddAgendaItemAndMakeNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503271340548_AddedIsOptionalToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201503271340548_AddedIsOptionalToMeetingActionItem.Designer.cs">
+      <DependentUpon>201503271340548_AddedIsOptionalToMeetingActionItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -906,6 +914,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503261346362_AddReportAgendaItemFKToMeetingActionItem.resx">
       <DependentUpon>201503261346362_AddReportAgendaItemFKToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503271140110_AddAgendaItemAndMakeNullable.resx">
+      <DependentUpon>201503271140110_AddAgendaItemAndMakeNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503271340548_AddedIsOptionalToMeetingActionItem.resx">
+      <DependentUpon>201503271340548_AddedIsOptionalToMeetingActionItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

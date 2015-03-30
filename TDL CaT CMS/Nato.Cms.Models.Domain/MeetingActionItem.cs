@@ -50,24 +50,25 @@ namespace Nato.Cms.Models.Domain
         public int MeetingId { get; set; }
 
         /// <summary>
-        /// The Report Agenda Item that the Meeting Action Item belongs to.
+        /// Nullable as it is either Agenda Meeting and Record of Meeting
         /// </summary>
         [ForeignKey("ReportAgendaItem")]
-        public int ReportAgendaItemId { get; set; }
+        public int? ReportAgendaItemId { get; set; }
 
         /// <summary>
-        /// Object relational link to an Action Item.
+        /// Nullable as it is either Agenda Meeting and Record of Meeting
         /// </summary>
+        [ForeignKey("AgendaItem")]
+        public int? AgendaItemId { get; set; }
+
+        // FK's:
+
         public virtual ActionItem ActionItem { get; set; }
 
-        /// <summary>
-        /// Object relational link to meeting.
-        /// </summary>
         public virtual Meeting Meeting { get; set; }
 
-        /// <summary>
-        /// Object relational link to a meeting.
-        /// </summary>
         public virtual Report ReportAgendaItem { get; set; }
+
+        public virtual AgendaItem AgendaItem { get; set; }
     }
 }
