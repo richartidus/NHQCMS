@@ -131,8 +131,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             RemovePlaceholders(controlBlock);
         }
 
-
-
         /// <summary>
         /// Removes any ShowingPlaceholder elements from the passed element or it's descendants..
         /// </summary>
