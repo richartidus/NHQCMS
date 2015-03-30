@@ -349,7 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
                     CoordinatedImplementation = model.Cir
                 };
 
-                var changeProposalCreator = DocumentFactory.GetChangeProposalDocumentCreator(
+                var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
                     sharePointFactory.GetSharePointContext(), changeProposalModel);
 
                 result = new FileStreamResult(changeProposalCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
