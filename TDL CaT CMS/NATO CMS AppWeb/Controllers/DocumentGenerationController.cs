@@ -64,7 +64,10 @@ namespace Nato.Cms.App.Web.Controllers
                 m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var availableDocumentTypes = GetRepository<DocumentType>().Get(documentType => documentType.IsDeprecated == false).OrderBy(type => type.Name);
+            var availableDocumentTypes = GetRepository<DocumentType>().Get(documentType =>
+                documentType.IsDeprecated == false
+                && documentType.CanCreate)
+                .OrderBy(type => type.Name);
 
             var model = new DocumentGenerationIndexViewModel()
             {
@@ -97,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var error = new ErrorAlertView
                 {
                     Title = "No Current Meeting",
-                    Message = "There is no active meeting for the current group."
+                    Message = "There is no active meeting for the selected group."
                 };
                 result = error.ErrorPartialViewResult;
             }
@@ -209,7 +212,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var error = new ErrorAlertView
                 {
                     Title = "No Current Meeting",
-                    Message = "There is no active meeting for the current group."
+                    Message = "There is no active meeting for the selected group."
                 };
                 result = error.ErrorPartialViewResult;
             }
@@ -288,7 +291,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var error = new ErrorAlertView
                 {
                     Title = "No Current Meeting",
-                    Message = "There is no active meeting for the current group."
+                    Message = "There is no active meeting for the selected group."
                 };
                 result = error.ErrorPartialViewResult;
             }

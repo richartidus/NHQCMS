@@ -1,5 +1,3 @@
-
-
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
@@ -16,6 +14,11 @@ namespace Nato.Cms.Models.Domain
         /// Marks whether the document type is deprecated and new documents of this type can be submitted
         /// </summary>
         public bool IsDeprecated { get; private set; }
+
+        /// <summary>
+        /// Whether the system can create new documents of this type.
+        /// </summary>
+        public bool CanCreate { get; set; }
 
         /// <summary>
         /// Constructor for EF
