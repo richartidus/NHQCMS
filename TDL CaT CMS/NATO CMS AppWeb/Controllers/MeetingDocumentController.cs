@@ -350,7 +350,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     actionsViewModel.Add(new DocumentActionsViewModel
                     {
-                        Title = "Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                        Title = "Note the status of " + actionItem.Meeting.Group.Name + " Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")",
+
                     });
                 }
             }
