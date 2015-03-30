@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Models
         
         public string Group { get; set; }
 
-        private IEnumerable<MeetingViewModel> Meetings
+        public IEnumerable<MeetingViewModel> Meetings
         {
             get { return m_meetings; }
             set { m_meetings = value; }
