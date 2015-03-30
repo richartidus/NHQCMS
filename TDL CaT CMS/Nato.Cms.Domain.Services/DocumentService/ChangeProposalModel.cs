@@ -5,10 +5,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
 {
     public class ChangeProposalModel : DocumentModel
     {
-        public string ConfigurationItemVersion { get; set; }
+        public ConfigurationItem ConfigurationItem { get; set; }
 
-        public string GroupAbbreviation { get; set; }
+        public Group Group { get; set; }
 
         public bool CoordinatedImplementation { get; set; }
+
+        public MultiDocumentGroup MultiDocumentGroup { get; set; }
     }
 }

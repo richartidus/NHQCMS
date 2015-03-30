@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -5,6 +7,7 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -54,8 +57,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 propertiesXDocument.SetElementValue("Revision", m_model.Revision.ToString());
                 propertiesXDocument.SetElementValue("Originator", m_model.Originator.Abbreviation);
 
-                propertiesXDocument.SetElementValue("ConfigurationItem", m_changeProposalModel.ConfigurationItemVersion);
-                propertiesXDocument.SetElementValue("DocumentGroup", m_changeProposalModel.GroupAbbreviation);
+                propertiesXDocument.SetElementValue("ConfigurationItem", m_changeProposalModel.ConfigurationItem.Name);
+                propertiesXDocument.SetElementValue("DocumentGroup", m_changeProposalModel.Group.DocumentPrefix);
                 propertiesXDocument.SetElementValue("CoordinatedImplementation", m_changeProposalModel.CoordinatedImplementation.ToString().ToLower());
                 
                 propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
@@ -63,7 +66,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 document.PackageProperties.Title = m_model.Title;
 
                 SetContentControlValue(document, "Movements", "MOVEMENTSTEST");
-                SetContentControlValue(document, "AssociatedCPs", "CPs TEST");
+                SetContentControlValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalModel.MultiDocumentGroup));
 
                 document.MainDocumentPart.Document.Save();
                 document.Close();
@@ -71,6 +74,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             templateStream.Position = 0;
             return templateStream;
+        }
+
+        private SdtContentBlock GetAssociatedCPsContentBlock(MultiDocumentGroup multiDocumentGroup)
+        {
+            var contentBlock = new SdtContentBlock();
+
+            if (multiDocumentGroup == null || !multiDocumentGroup.ChangeProposals.Any())
+            {
+                var paragraph = new Paragraph(new Run(new Text("None.")));
+                paragraph.PrependChild(new ParagraphProperties(new ParagraphStyleId { Val = "CPListParagraph" }));
+
+                contentBlock.AppendChild(paragraph);
+            }
+            else
+            {
+                foreach (var changeProposal in multiDocumentGroup.ChangeProposals)
+                {
+                    var paragraph = new Paragraph(new Run(new Text(changeProposal.DocumentNumber)));
+                    paragraph.PrependChild(new ParagraphProperties(new ParagraphStyleId { Val = "CPListParagraph" }));
+                    
+                    contentBlock.AppendChild(paragraph);
+                }
+            }
+
+            return contentBlock;
         }
 
         /// <summary>
@@ -87,6 +115,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
             SetTextElements(controlBlock, value);
             RemovePlaceholders(controlBlock);
         }
+
+        /// <summary>
+        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
+        /// </summary>
+        /// <param name="document">The document containing the content control to change.</param>
+        /// <param name="controlTag">The Tag property of the content control to change.</param>
+        /// <param name="newContent">The new SdtContentBlock to use for the content control.</param>
+        private static void SetContentControlValue(WordprocessingDocument document, string controlTag, SdtContentBlock newContent)
+        {
+            var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
+            var controlBlock = sdtBlocks.First(block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+
+            controlBlock.SdtContentBlock = newContent;
+            RemovePlaceholders(controlBlock);
+        }
+
+
 
         /// <summary>
         /// Removes any ShowingPlaceholder elements from the passed element or it's descendants..
