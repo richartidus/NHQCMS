@@ -19,8 +19,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class MeetingController : StandardMvcControllerBase<MeetingViewModel,Meeting>
     {
+        private readonly MeetingModelConverter m_meetingModelConverter;
 
-        
 
         /// <summary>
         /// Constructor
@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repositoryFacade"></param>
         public MeetingController(UnitOfWork unitOfWork):base(unitOfWork)
         {
-          
+            m_meetingModelConverter = new MeetingModelConverter();
         }
 
         /// <summary>
@@ -99,20 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Meeting view model</returns>
         protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
         {
-            var viewModel = new MeetingViewModel
-            {
-                Id= meeting.Id,
-                Number = meeting.Number,
-                HostId = meeting.HostId,
-                HostName = meeting.Host.Name,
-                Start = meeting.Start,
-                End= meeting.End,
-                GroupId = meeting.Group.Id,
-                Location = meeting.Location
-            };
-
-            return viewModel;
-
+            return m_meetingModelConverter.ConvertToViewModel(meeting);
         }
 
         /// <summary>

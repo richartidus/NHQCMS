@@ -3,7 +3,7 @@ using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
-    public class DocumentFactory
+    public class DocumentCreatorFactory
     {
         public static IDocumentCreator GetBaseDocumentCreator(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, DocumentModel model)
         {

@@ -1,0 +1,34 @@
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Handles conversions between Meeting domain and view models
+    /// </summary>
+    public class MeetingModelConverter
+    {
+    
+        /// <summary>
+        /// Conversion from meeting entity to view model.
+        /// </summary>
+        /// <returns>Meeting view model</returns>
+        public MeetingViewModel ConvertToViewModel(Meeting meeting)
+        {
+            var viewModel = new MeetingViewModel
+            {
+                Id= meeting.Id,
+                Number = meeting.Number,
+                HostId = meeting.HostId,
+                HostName = meeting.Host.Name,
+                Start = meeting.Start,
+                End= meeting.End,
+                GroupId = meeting.Group.Id,
+                Location = meeting.Location
+            };
+
+            return viewModel;
+
+        }
+    }
+}
