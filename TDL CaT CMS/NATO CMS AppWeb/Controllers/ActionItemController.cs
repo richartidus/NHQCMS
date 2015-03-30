@@ -75,9 +75,9 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = viewModel.MeetingId,
                     SilenceProcedure = viewModel.SilenceProcedure,
                     All = viewModel.All,
-                    AgendaItemId = viewModel.AgendaItemId
+                    ReportAgendaItemId = viewModel.AgendaItemId
                 };
-                EditActionItem(viewModel, returnable, meetingActionItem);
+                EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
             else
             {
@@ -181,6 +181,42 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.ExceptionMessage = ex.Message;
             }
         }
+
+
+        private void EditActionItemRecordOfMeeting(ActionItemViewModel viewModel, SaveResultViewModel returnable, MeetingActionItem meetingActionItem)
+        {
+            viewModel.Deadline = viewModel.Deadline;
+            meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
+            try
+            {
+                GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                if (viewModel.Nations != null)
+                {
+                    foreach (var nation in viewModel.Nations)
+                    {
+                        var nationItem = GetRepository<ActionItemNations>().Get(air => air.Id == nation.Id).FirstOrDefault();
+                        if (nationItem == null)
+                        {
+                            nationItem = new ActionItemNations()
+                            {
+                                NationId = nation.Id,
+                                IsIncluded = nation.IsIncluded,
+                                MeetingActionItemId = meetingActionItem.Id
+                            };
+                        }
+                        nationItem.IsIncluded = nation.IsIncluded;
+                        GetRepository<ActionItemNations>().Save(nationItem);
+                    }
+                }
+
+                returnable.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+        }
+
 
         public JsonResult DeleteActionItem(ActionItemViewModel viewModel)
         {

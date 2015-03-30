@@ -33,6 +33,8 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public int? AgendaItemId { get; set; }
 
+        public int? ReportAgendaItemId { get; set; }
+
         /// <summary>
         /// Meeting that the Action Item belongs to.
         /// </summary>
