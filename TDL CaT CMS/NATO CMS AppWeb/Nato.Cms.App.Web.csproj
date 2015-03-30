@@ -159,6 +159,8 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Controllers\MeetingModelConverter.cs" />
+    <Compile Include="Controllers\SubmissionsController.cs" />
     <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
@@ -244,6 +246,7 @@
     <Compile Include="Models\NewWorkingInformationPaperViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
+    <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\ReportReferencesViewModel.cs" />
@@ -723,6 +726,7 @@
     <Content Include="Views\Documents\Paper.cshtml" />
     <Content Include="Views\Documents\_RevisionPartial.cshtml" />
     <Content Include="Views\Movements\Delete.cshtml" />
+    <Content Include="Views\Submissions\MeetingList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
