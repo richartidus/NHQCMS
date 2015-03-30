@@ -436,6 +436,10 @@
     <Compile Include="Migrations\201503271340548_AddedIsOptionalToMeetingActionItem.Designer.cs">
       <DependentUpon>201503271340548_AddedIsOptionalToMeetingActionItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503301111598_AddedFKToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201503301111598_AddedFKToMeetingActionItem.Designer.cs">
+      <DependentUpon>201503301111598_AddedFKToMeetingActionItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -920,6 +924,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503271340548_AddedIsOptionalToMeetingActionItem.resx">
       <DependentUpon>201503271340548_AddedIsOptionalToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503301111598_AddedFKToMeetingActionItem.resx">
+      <DependentUpon>201503301111598_AddedFKToMeetingActionItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

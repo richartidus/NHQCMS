@@ -62,6 +62,9 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Report_Section_Header")]
         public int ReportSectionHeaderId { get; set; }
 
+        [ForeignKey("MeetingActionItem")]
+        public int? agendaActionItemId { get; set; }
+
         /// <summary>
         /// An Agenda Item has many Section Headers.
         /// </summary>
@@ -77,6 +80,9 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public virtual ICollection<ReportAction> ReportActions { get; set; }
 
-
+        /// <summary>
+        /// When converting from an Agenda to a Meeting, this is populated to keep track.
+        /// </summary>
+        public MeetingActionItem MeetingActionItem { get; set; }
     }
 }

@@ -13,11 +13,12 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingDocumentController : CmsController
     {
-       
 
-        public MeetingDocumentController(UnitOfWork unitOfWork):base(unitOfWork)
+
+        public MeetingDocumentController(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            
+
         }
 
         /// <summary>
@@ -95,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
                 recordOfMeetingViewModel = ConvertRecordOfMeetingToViewModel(recordOfMeeting);
                 recordOfMeetingViewModel.Success = true;
             }
-            catch(NullReferenceException)
+            catch (NullReferenceException)
             {
 
             }
@@ -129,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private MeetingDocumentViewModel ConvertAgendaMeetingToViewModel(IEnumerable<SectionHeader> agendaMeetings)
         {
-            if (agendaMeetings.Count() <= uint.MinValue) 
+            if (agendaMeetings.Count() <= uint.MinValue)
             {
                 throw new NullReferenceException();
             }
@@ -335,7 +336,8 @@ namespace Nato.Cms.App.Web.Controllers
                 });
             }
 
-            foreach (var actionItem in meetingActionItems.OrderBy(a => a.Meeting.Number).ThenBy(b => b.AgendaItem.Position))
+            foreach (var actionItem in meetingActionItems
+                .OrderBy(a => a.Meeting.Number).ThenBy(b => b.ActionItem.ActionItemNumber))
             {
                 if (actionItem.ActionItem.Meeting.Number == actionItem.Meeting.Number)
                 {

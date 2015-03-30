@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = viewModel.MeetingId,
                     SilenceProcedure = viewModel.SilenceProcedure,
                     All = viewModel.All,
-                    ReportAgendaItemId = viewModel.AgendaItemId
+                    AgendaItemId = viewModel.AgendaItemId
                 };
                 EditActionItem(viewModel, returnable, meetingActionItem);
             }
@@ -242,6 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
             returnable.Nations = nationsViewModel;
             returnable.Success = true;
             returnable.Deadline = returnable.Deadline.Replace("23:59:59", string.Empty);
+            returnable.All = meetingActionItem.All;
         }
 
         private static List<DocumentOwnerViewModel> ConvertNationsToViewModel(IEnumerable<ActionItemNations> nations)

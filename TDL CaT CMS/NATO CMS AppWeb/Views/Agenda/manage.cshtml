@@ -164,6 +164,10 @@
                 
             });
 
+            $("#agendaDropdown #dropDownAgenda").change(function () {
+                GetActionItems();
+            });
+
         });
 
         setTimeout(function () { GetActionItems() }, 1000);
@@ -174,7 +178,7 @@
                 $('#previewWindow').empty().append(response);
             });
         };
-
+       
 
         function GetActionItems() {
             var data = {
@@ -356,7 +360,11 @@
                 if (response.SilenceProcedure) {
                     $('#newActionItem #silentProcedure').prop('checked', true);
                 };
-
+                if (response.All) {
+                    $('#newActionItem #allNationsSCs').prop('checked', true);
+                    $("#selectActionees").empty();
+                    $(".actionItemHideable").hide();
+                };
                 editedActionItemId = response.ActionItemId;
                 editedActionItemNumber = response.ActionItemNumber;
 
