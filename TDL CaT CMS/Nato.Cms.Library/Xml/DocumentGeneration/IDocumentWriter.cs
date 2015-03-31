@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.IO;
 
-namespace Borwell.Library.Xml.DocumentGeneration
+namespace Nato.Cms.Library.Xml.DocumentGeneration
 {
     /// <summary>
     /// Implementators of this interface can 

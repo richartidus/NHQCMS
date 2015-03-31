@@ -2,27 +2,28 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
-using NatoBusinessObjects.BasicObjects;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Borwell.Library.Xml.OpenXml.Wordprocessing;
-using NatoBusinessObjects.Collections;
 using DocumentFormat.OpenXml;
-using BusinessLogicLayer.BusinessObjectHandlers;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces;
+using Nato.Cms.Library.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters
 {
     class StandardAgendaMeetingActionWriter : IMeetingActionWriter
     {
-
-        public List<Paragraph> WriteParagraph(MeetingAction meetingAction)
+        /// <summary>
+        /// Partial fix - though no Action Items in the system yet!
+        /// </summary>
+        /// <param name="meetingAction"></param>
+        /// <returns></returns>
+        public List<Paragraph> WriteParagraph(AgendaAction meetingAction)
         {
             List<Paragraph> meetingActionParagraphs = new List<Paragraph>();
 
             Paragraph meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(meetingAction.Description, AgendaDocumentStyleInformation.MeetingActionStyleId);
             List<Paragraph> actionDetails = null;
 
-            //add action items
+            //add action items - Agenda Action Items no longer belong to the Agenda Action (like in the old system)
             if (meetingAction.ActionItemList.Count > 0)
             {
                 meetingActionParagraph.AppendChild<Run>(WriteActionItems(meetingAction.ActionItemList));
@@ -36,6 +37,12 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
             return meetingActionParagraphs;
         }
 
+
+        /// <summary>
+        /// Action items NO IN SYSTEM AS OF YET!1
+        /// </summary>
+        /// <param name="actionItems"></param>
+        /// <returns></returns>
         private Run WriteActionItems(ActionItemList actionItems)
         {
             Run actionItemRun = new Run();
@@ -53,6 +60,11 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
             return actionItemRun;
         }
 
+        /// <summary>
+        /// Action items NO IN SYSTEM AS OF YET!1
+        /// </summary>
+        /// <param name="actionItems"></param>
+        /// <returns></returns>
         private List<Paragraph> WriteActionItemData(ActionItemList actionItems)
         {
             List<Paragraph> actionItemDatas = new List<Paragraph>();

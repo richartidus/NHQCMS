@@ -10,7 +10,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using System.Xml.Linq;
 using System.Xml.XPath;
 
-namespace Borwell.Library.Xml.DocumentGeneration
+namespace Nato.Cms.Library.Xml.DocumentGeneration
 {
 
     /// <summary>

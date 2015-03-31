@@ -2,17 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces;
 using DocumentFormat.OpenXml.Wordprocessing;
-using NatoBusinessObjects.BasicObjects;
-using Borwell.Library.Xml.OpenXml.Wordprocessing;
+using Nato.Cms.Library.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters
 {
     class StandardAgendaReferenceWriter : IAgendaReferenceWriter
     {
-
-
         private Agenda m_Agenda = default(Agenda);
 
         public StandardAgendaReferenceWriter(Agenda agenda)

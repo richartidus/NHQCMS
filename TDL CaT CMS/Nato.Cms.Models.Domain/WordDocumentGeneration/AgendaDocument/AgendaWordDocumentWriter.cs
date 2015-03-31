@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using DocumentFormat.OpenXml.Wordprocessing;
-using NatoBusinessObjects.BasicObjects;
-using Borwell.Library.Xml.DocumentGeneration;
 using System.IO;
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
-using Borwell.Library;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces;
+using Borwell.Library.Xml.DocumentGeneration;
+using Nato.Cms.Library.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Nato.Cms.Library.Xlst
+namespace Nato.Cms.Library.Xml.Xlst
 {
     class XlstConfigurationFailedException
     {

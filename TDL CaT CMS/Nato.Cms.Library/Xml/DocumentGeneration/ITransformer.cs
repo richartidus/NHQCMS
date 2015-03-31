@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Xml.Linq;
 
-namespace Borwell.Library.Xml.DocumentGeneration
+namespace Nato.Cms.Library.Xml.DocumentGeneration
 {
     public interface ITransformer
     {

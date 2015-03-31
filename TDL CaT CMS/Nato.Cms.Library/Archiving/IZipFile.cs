@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.IO;
 
-namespace Borwell.Library.Archiving
+namespace Nato.Cms.Library.Archiving
 {
     /// <summary>
     /// Interface representing a Zip file

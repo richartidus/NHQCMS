@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using Ionic.Zip;
 using System.IO;
-namespace Borwell.Library.Archiving
+namespace Nato.Cms.Library.Archiving
 {
     /// <summary>
     /// Facade for the DotNetZip file so that it can implement the Borwell IZipFile interface

@@ -7,9 +7,9 @@ using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using DocumentFormat.OpenXml;
-using Borwell.Library.Xml.OpenXml.Wordprocessing;
+using Nato.Cms.Library.Xml.DocumentGeneration;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Library
 {
     public class WordtoDotNetZipPrototypeClass
     {

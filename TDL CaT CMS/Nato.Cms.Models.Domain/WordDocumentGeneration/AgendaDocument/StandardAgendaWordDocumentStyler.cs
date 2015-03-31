@@ -2,10 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
+using Nato.Cms.Library.Xml.DocumentGeneration;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Borwell.Library.Xml.OpenXml.Wordprocessing;
-using Borwell.Library.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {

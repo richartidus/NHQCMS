@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.IO;
 using DocumentFormat.OpenXml.Wordprocessing;
 using DocumentFormat.OpenXml.Packaging;
-using System.IO;
 using DocumentFormat.OpenXml;
 
-namespace Borwell.Library.Xml.DocumentGeneration
+namespace Nato.Cms.Library.Xml.DocumentGeneration
 {
     /// <summary>
     /// Facade class that helps make interacting with the OpenFormat SDKs WordProcessing Document easier.

@@ -5,7 +5,7 @@ using System.Text;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace Borwell.Library.Xml
+namespace Nato.Cms.Library.Xml
 {
     /// <summary>
     /// This static class provides extension methods to XmlDocument and XDocument classes for quick conversion between the two types 

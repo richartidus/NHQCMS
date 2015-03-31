@@ -1,3 +1,4 @@
+using Nato.Cms.Library.Xml.DocumentGeneration;
 using System;
 using System.Collections.Generic;
 using System.IO;

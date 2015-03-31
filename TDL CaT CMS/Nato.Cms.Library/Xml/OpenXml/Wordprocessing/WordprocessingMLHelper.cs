@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace Borwell.Library.Xml.OpenXml.Wordprocessing
+namespace Nato.Cms.Library.Xml.DocumentGeneration
 {
     /// <summary>
     /// Static class contiaining static helper functions that make writing word documents easier
