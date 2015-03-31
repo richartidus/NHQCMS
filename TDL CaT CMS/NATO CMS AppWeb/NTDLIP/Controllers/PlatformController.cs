@@ -97,19 +97,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 var platformRepo = GetRepository<Platform>();
                 var groupRepo = GetRepository<Group>();
+
                 var platform = platformRepo.Get(platformId);
-                var documentOwnerRepo = GetRepository<DocumentOwner>();
-
                 var tdlGroup = groupRepo.Get(m => m.Name == tdlName).First();
-
                 var user = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
-                var role = user.GetRoleInGroup(tdlGroup);
-                var userNationality = user.Nationality.Abbreviation;
-                var ownerId = platform.OwnerId;
-                var documentOwner = documentOwnerRepo.Get(ownerId);
+                var platformNation = GetPlatformOwner(platform);
 
                 PlatformDetailsViewModel model = CreateDetailsViewModel(platformId);
-                if (role == Account.Roles.HeadOfDelegation && documentOwner.Abbreviation == userNationality)
+
+                if (IsHodOfGroup(user,tdlGroup) && IsOfNationality(user, platformNation))
                 {
                         result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
                 }
@@ -117,8 +113,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 {
                     result = result = PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
                 }
-
-
             }
             else
             {
@@ -126,6 +120,45 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             return result;
 
+        }
+
+
+        /// <summary>
+        /// Return a boolean value as to whether the System user is of the same nationality as a Document Owner
+        /// </summary>
+        /// <param name="user">System user to check for nationality for</param>
+        /// <param name="owner">Document Owner to check for nationality for</param>
+        /// <returns>Boolean value as to whether the System user is of the same nationality as the provided Document Owner</returns>
+        private bool IsOfNationality(SystemUser user, DocumentOwner owner)
+        {
+          var userNationality = user.Nationality.Abbreviation;
+          var ownerNaitionality = owner.Abbreviation;
+            return userNationality == ownerNaitionality;
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the System User is a Head of Delegation within a certain group
+        /// </summary>
+        /// <param name="user">System User to check for role</param>
+        /// <param name="group">Group to check for role in</param>
+        /// <returns>Boolean value as to whehter the System User is a Head of Delegatation within the provided group</returns>
+        private bool IsHodOfGroup(SystemUser user, Group group)
+        {
+            var userRole = user.GetRoleInGroup(group);
+            return userRole == Account.Roles.HeadOfDelegation;
+        }
+
+        /// <summary>
+        /// Retrieve the nation to whom the platform belongs to
+        /// </summary>
+        /// <param name="platform">Platform to find owner for</param>
+        /// <returns>Document Owner for the platform</returns>
+        private DocumentOwner GetPlatformOwner(Platform platform)
+        {
+            var ownerId = platform.OwnerId;
+            var documentOwnerRepo = GetRepository<DocumentOwner>();
+            var documentOwner = documentOwnerRepo.Get(ownerId);
+            return documentOwner;
         }
 
         /// <summary>
