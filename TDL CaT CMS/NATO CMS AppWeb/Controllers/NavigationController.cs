@@ -1,15 +1,16 @@
 using System.Web.Security;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Services;
 using System;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using User = Microsoft.SharePoint.Client.User;
+using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -101,6 +102,26 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        [HttpPost]
+        [RequireUserInGroup("id")]
+        public PartialViewResult SideBarAjax(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                GetRepository<CmsUser>(), GetRepository<Account>());
+
+            var viewModel = new SideBarViewModel
+            {
+                GroupId = group.Id,
+                GroupName = group.Name,
+                GroupLogo = "C3_Staff.png",
+                GroupUserRole = currentUser.GetRoleInGroup(group),
+                NtdlipActive = false
+            };
+
+            return PartialView("_SideBar", viewModel);
         }
 	}
 }
