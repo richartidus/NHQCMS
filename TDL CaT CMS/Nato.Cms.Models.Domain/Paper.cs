@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a paper within the CMS
     /// </summary>
-    public class Paper:Document
+    public class Paper : Document
     {
         /// <summary>
         /// Constructor
@@ -18,8 +18,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="originator">Originator of paper</param>
         /// <param name="type">Type of paper</param>
         /// <param name="id">Database id of paper</param>
-        public Paper(string documentNumberBase, DocumentOwner originator,PaperDocumentType type, int id = default(int)):base(documentNumberBase,originator,type,id)
-        {}
+        public Paper(string documentNumberBase, DocumentOwner originator, PaperDocumentType type, int id = default(int))
+            : base(documentNumberBase, originator, type, id)
+        { }
 
         /// <summary>
         /// Parameterless constructor for EF lazy loading.
@@ -31,9 +32,22 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public override string DocumentNumber
         {
-            get { return string.Format("{0}-{1}",DocumentNumberBase,Title); }
+            get
+            {
+                
+                return IsMigratedPaper() ? DocumentNumberBase : string.Format("{0}-{1}", DocumentNumberBase, Title);
+            }
+        }
+
+        /// <summary>
+        /// Old CMDB documents migrated into the CMS have the title set to the document number.  If they're equal it's an old document
+        /// </summary>
+        /// <returns></returns>
+        private bool IsMigratedPaper()
+        {
+            return Title == DocumentNumberBase;
         }
     }
 
-    
+
 }
