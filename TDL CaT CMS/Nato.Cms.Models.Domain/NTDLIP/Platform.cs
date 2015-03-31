@@ -53,7 +53,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
         /// <summary>
         /// Data links implemented on this platform
         /// </summary>
-        public virtual ICollection<DataLinkImplementationDetail> DataLinks { get; private set; }
+        public virtual ICollection<DataLinkImplementationDetail> DataLinks { get; set; }
 
         /// <summary>
         /// Version of the property

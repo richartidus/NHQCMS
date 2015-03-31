@@ -9,7 +9,8 @@
                 @Html.HiddenFor(m => m.ID)
                 @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "Nation" })
+                    @Html.HiddenFor(m => m.NationID)
+                    @Html.TextBoxFor(m => m.Nation, new { @readonly="readonly", @class = "form-control", id = "Nation" })
                 </div>
             </div>
         </div>
@@ -23,9 +24,11 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                @Html.LabelFor(m => m.Service, new { @class = "col-sm-3 control-label" })
+            
+        
+                @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.Service, new { @class = "form-control", id = "Service" })
+                    @Html.DropDownListFor(model => model.ServiceID, Model.Services, new { @class = "form-control" })
                 </div>
             </div>
         </div>
@@ -39,9 +42,10 @@
         </div>
         <div class="col-md-9">
             <div class="form-group">
-                @Html.LabelFor(m => m.RoleName, new { @class = "col-sm-2 control-label" })
+    
+                @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.RoleName, new { @class = "form-control", id = "RoleName" })
+                    @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
                 </div>
             </div>
         </div>

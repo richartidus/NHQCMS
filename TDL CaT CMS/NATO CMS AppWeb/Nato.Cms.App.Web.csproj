@@ -565,9 +565,9 @@
     <Content Include="Views\Nation\Index.cshtml" />
     <Content Include="Views\Nation\New.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
-    <Content Include="Views\Community\Index.cshtml" />
-    <Content Include="Views\Community\New.cshtml" />
-    <Content Include="Views\Community\Update.cshtml" />
+    <Content Include="Views\Classification\Community\Index.cshtml" />
+    <Content Include="Views\Classification\Community\New.cshtml" />
+    <Content Include="Views\Classification\Community\Update.cshtml" />
     <Content Include="Views\Classification\Index.cshtml" />
     <Content Include="Views\Classification\New.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
@@ -632,7 +632,7 @@
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
     <Content Include="Views\Voting\VotingPeriodDocumentsIndex.cshtml" />
     <Content Include="Views\Voting\NewVotingPeriod.cshtml" />
-    <Content Include="Views\Community\Delete.cshtml" />
+    <Content Include="Views\Classification\Community\Delete.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />

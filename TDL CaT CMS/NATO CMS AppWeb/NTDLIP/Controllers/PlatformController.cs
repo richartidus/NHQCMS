@@ -88,7 +88,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
-            return View("View");
+            var platformRepo = GetRepository<Platform>();
+            var domainModel = ConvertToDomainModel(model);
+            if (ModelState.IsValid)
+            {
+                platformRepo.Save(domainModel);
+            }
+            return RedirectToAction("Index", new { groupId = 3});
         }
 
 
@@ -97,6 +103,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="platformId">Platform ID to retrieve platform</param>
         /// <returns>Partial View or HTTP Not Found</returns>
+        [HttpGet]
         public ActionResult ViewDetails(int platformId)
         {
             ActionResult result;
@@ -254,15 +261,23 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 {
                     ID = platform.Id,
                     Name = platform.Name,
+                    NationID = platform.Owner.Id,
                     Nation = platform.Owner.Name,
                     Version = platform.Version,
                     Service = platform.Service.Name,
+                    ServiceID = platform.ServiceId,
+                    RoleID = platform.Role.Id,
                     RoleName = platform.Role == null ? "" : platform.Role.Name,
                     DataLinks = CreateDataLinkModels(platform.DataLinks),
                     Comment = platform.Comment,
                     RetirementYear = platform.RetirementDate == null ? null : platform.RetirementDate.Value.Year.ToString(),
                     SourceReleaseDate = platform.SourceReleaseDate.Year.ToString()
                 };
+
+                var services = GetRepository<Service>().Get();
+                var roles = GetRepository<PlatformRole>().Get();
+                model.Services = new SelectList(services, "Id", "Name");
+                model.Roles = new SelectList(roles, "Id", "Name");
 
             return model;
         }
@@ -417,6 +432,25 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             var datalinks =GetRepository<DataLink>().Get().OrderBy(dl => dl.Name);
             searchModel.DataLinks = new SelectList(datalinks, "Id", "Name");
+        }
+
+        private Platform ConvertToDomainModel(PlatformDetailsViewModel model)
+        {
+            var domainModel = GetRepository<Platform>().Get(model.ID);
+            var role = GetRepository<PlatformRole>().Get(model.RoleID);
+            var documentOwner = GetRepository<DocumentOwner>().Get(model.NationID);
+            var service = GetRepository<Service>().Get(model.ServiceID);
+
+            domainModel.Comment = model.Comment;
+            domainModel.Name = model.Name;
+            domainModel.Role = role;
+            domainModel.Service = service;
+            domainModel.Owner = documentOwner;
+            domainModel.Version = model.Version;
+
+            return domainModel;
+           
+
         }
     }
 }
