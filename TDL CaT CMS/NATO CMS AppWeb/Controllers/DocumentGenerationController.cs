@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
         public DocumentGenerationController(
-            UnitOfWork unitOfWork, IMembershipService membershipService,IProfileService profileService, ILogger logger)
+            UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, ILogger logger)
             : base(unitOfWork)
         {
             m_membershipService = membershipService;
@@ -216,7 +216,7 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 result = error.ErrorPartialViewResult;
             }
-            
+
             return result;
         }
 
@@ -233,25 +233,25 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
                 var originator = currentUser.GetParticipatingEntity();
-                
-                var informationPaperType =
-                    GetRepository<PaperDocumentType>().GetInformationPaperType();
 
-                //var informationPaper = new Paper(originator,informationPaperType);
-                //informationPaper.Title = model.Title;
-                
-
-
-
-                
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
-
-               
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-               
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
 
+
+                var informationPaperType =
+                    GetRepository<PaperDocumentType>().GetInformationPaperType();
+               
                 var documentNumber = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, DocumentTypes.InformationPaper, originator);
+
+                var informationPaper = new Paper(documentNumber, originator, informationPaperType) {Title = model.Title};
+                var revision = informationPaper.NewRevision(currentMeeting, classification, releasability);
+
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+
+                GetRepository<Paper>().Save(informationPaper);
+
                 documentNumber += model.Title;
 
                 var informationPaperModel = new DocumentModel
@@ -596,7 +596,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(edition => edition.ConfigurationItem.Id == configurationItemId)
                     .Select(edition => new { edition.Id, edition.Name })
             };
-            
+
             return Json(jsonContainer);
         }
 
@@ -607,7 +607,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="objectType"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult UpdateDocumentName(string newSelection,string objectType)
+        public ActionResult UpdateDocumentName(string newSelection, string objectType)
         {
             var returnModel = (DocumentGenerationViewModel)Session["model"];
             switch (objectType)
@@ -615,7 +615,7 @@ namespace Nato.Cms.App.Web.Controllers
                 case "ConfigItem":
                     int id = returnModel.Items.First(ci => ci.Abbreviation.Equals(newSelection)).Id;
                     returnModel.ConfigNumber = returnModel.ConfigNumbers[id];
-                    returnModel.Item = returnModel.Items.First(i=>i.Id.Equals(id));
+                    returnModel.Item = returnModel.Items.First(i => i.Id.Equals(id));
                     break;
                 case "DocRelevancy":
                     returnModel.DocRelevancy = newSelection;
@@ -630,7 +630,7 @@ namespace Nato.Cms.App.Web.Controllers
                     returnModel.Title = newSelection;
                     break;
                 case "MlNumber":
-                    returnModel.MlNumber = string.IsNullOrEmpty(newSelection) ? (int?) null : Int32.Parse(newSelection);
+                    returnModel.MlNumber = string.IsNullOrEmpty(newSelection) ? (int?)null : Int32.Parse(newSelection);
                     break;
             }
             if (Session["model"] != null)
@@ -650,7 +650,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult CreateNewRevision(string docName, int docId)
         {
-            
+
             //User user = _repositoryFacade.UserRepository.Get()
             //    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, _repositoryFacade.UserRepository, _repositoryFacade.AccountRepository).CmsUser));
 
@@ -659,7 +659,7 @@ namespace Nato.Cms.App.Web.Controllers
             //Meeting meeting = GetCurrentMeeting(group);
             //int newRevision = oldRevision.RevisionNumber + 1;
             //int? mlId = null;
-            
+
             //string newName = oldRevision.File.Name.Substring(0, oldRevision.File.Name.LastIndexOf("-", StringComparison.Ordinal)) + "-R" + newRevision;
 
             //DocumentType docType = _repositoryFacade.DocumentTypeRepository.Get(oldRevision.Document.DocTypeId);
@@ -693,7 +693,7 @@ namespace Nato.Cms.App.Web.Controllers
             //{
             //    model.Item = changeProp.ConfigurationItem;
             //    model.ConfigNumber = changeProp.ConfigurationItemId;
-           
+
             //    //var multiDoc = _repositoryFacade.DocumentRepository.Get<MultiDocumentGroup>().Where(ml => ml.Id.Equals(oldRevision.DocumentId)).ToList();
             //    //if (multiDoc.Any())
             //    //{
@@ -704,7 +704,7 @@ namespace Nato.Cms.App.Web.Controllers
             //    //    model.DocumentLink = _repositoryFacade.RevisionRepository.Get().Where(fr => docIds.Contains(fr.Id)).ToList();
             //    //}
             //}
-            
+
             //model.DocNumber = GenerateDocumentNumber(model);
             //ActionResult view = Json(Url.Action("Index", "Documents", new { groupId = model.Group.Id }));
             //string result = LocalAndSharePointFileManager.Success;
@@ -788,7 +788,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public string ValidateDocumentAttributes()
         {
-            StringBuilder returnMessage= new StringBuilder();
+            StringBuilder returnMessage = new StringBuilder();
             var model = Session["model"] as DocumentGenerationViewModel;
 
             if (model == null)

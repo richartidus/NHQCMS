@@ -96,7 +96,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public Revision GetRevision(int revisionNumber)
         {
-            return Revisions.First(r => r.RevisionNumber == revisionNumber);
+            return Revisions.FirstOrDefault(r => r.RevisionNumber == revisionNumber);
         }
 
         /// <summary>
@@ -114,6 +114,13 @@ namespace Nato.Cms.Models.Domain
                 latestRevision =publishedRevisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
             }
             return latestRevision;
+        }
+
+        protected bool HasDraft()
+        {
+            var drafts =
+                Revisions.Count(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
+            return drafts > 0;
         }
 
     }
