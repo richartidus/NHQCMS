@@ -643,6 +643,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Returns the Free Text for a given section of a Record of Meeting.
+        /// </summary>
+        /// <param name="viewModel">Section Id and Section enum.</param>
+        /// <returns>String.Empty if null, otherwise returns the FreeText for that element.</returns>
         [HttpPost]
         public JsonResult GetMeetingComments(FreeTextViewModel viewModel)
         {
@@ -650,12 +655,22 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(repository, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Saves Free Text for a section on the Record of Meeting. A section could be:
+        /// A Section Header, Agenda Item, Reference, Action or Action Item.
+        /// </summary>
+        /// <param name="viewModel">The Type of Section, the Id of that section and the Free Text.</param>
+        /// <returns>Success/fail in JSON format.</returns>
         [HttpPost]
         public JsonResult SaveMeetingComments(FreeTextViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
             try
             {
+                if (viewModel.FreeText == null)
+                {
+                    viewModel.FreeText = String.Empty;
+                }
                 SaveFreeText(viewModel.ReportSectionType, viewModel.Id, viewModel.FreeText);
                 returnable.Success = true;
             }

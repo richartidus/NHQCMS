@@ -16,5 +16,7 @@ namespace Nato.Cms.App.Web.Models
         public IEnumerable<DocumentActionItemsViewModel> ActionItems { get; set; }
 
         public bool Strike { get; set; }
+
+        public string FreeText { get; set; }
     }
 }
