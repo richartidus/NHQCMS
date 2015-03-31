@@ -159,7 +159,7 @@ namespace Nato.Cms.Domain.Services
 
             var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
             var cpLongNumber = NewChangeProposalNumber(changeProposalDetails.ChangeProposalType,changeProposalDetails.ConfigurationItem,
-                changeProposalDetails.Meeting,changeProposalDetails.Author.GetParticipatingEntity());
+                changeProposalDetails.Meeting,changeProposalDetails.Author.GetParticipatingEntity(),changeProposalDetails.MultiDocumentGroup);
 
             var cpNumber = m_proposalNumberBuilder.GetNextChangeProposalNumber(changeProposalDetails.ConfigurationItem,changeProposalDetails.Meeting);
 

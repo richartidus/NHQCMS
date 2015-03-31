@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.EMMA;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
@@ -47,7 +49,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Model defining the data the document should be created with.
         /// </summary>
-        protected readonly Document m_document;
+        protected readonly Models.Domain.Document m_document;
 
         /// <summary>
         /// Get a new Document factory.
@@ -55,7 +57,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
         /// <param name="sharePointContentType">The Content Type of the document within SharePoint.</param>
         /// <param name="document">Data to create the document from.</param>
-        public BaseDocumentCreator(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, Document document)
+        public BaseDocumentCreator(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, Models.Domain.Document document)
         {
             m_sharePointContext = sharePointContext;
             m_sharePointContentType = sharePointContentType;
@@ -83,7 +85,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 SetServerDocumentProperties(document, GetBaseProperties());
 
-                document.PackageProperties.Title = Model.Title;
+                document.PackageProperties.Title = m_document.Title;
 
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
                 document.MainDocumentPart.Document.Save();
@@ -102,13 +104,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var properties = new Dictionary<string, string>
             {
-                { "Classification", Model.Classification.Name },
-                { "Releasability", Model.Releasability.Name },
-                { "DocumentDate", string.Format("{0:s}Z", Model.DocumentDate) },
-                { "DocumentNumber", Model.DocumentNumber },
-                { "Meeting", Model.Meeting.Number.ToString() },
-                { "Revision", Model.Revision.ToString() },
-                { "Originator", Model.Originator.Abbreviation }
+                { "Classification", m_document.Classification.Name },
+                { "Releasability", m_document.Releasability.Name },
+                { "DocumentDate", string.Format("{0:s}Z",DateTime.UtcNow   ) },
+                { "DocumentNumber", m_document.DocumentNumber },
+                { "Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString() },
+                { "Revision", m_document.RevisionNumber.ToString() },
+                { "Originator", m_document.Originator.Abbreviation }
             };
 
             return properties;
