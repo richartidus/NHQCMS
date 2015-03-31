@@ -25,7 +25,6 @@ namespace Nato.Cms.App.Web.Controllers
         
         }
         
-      
         
         [HttpGet]
         public ActionResult Index()

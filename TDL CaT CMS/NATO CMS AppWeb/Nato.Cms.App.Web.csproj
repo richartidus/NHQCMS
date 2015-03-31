@@ -445,6 +445,7 @@
     <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDetailsView.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformEdit.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />

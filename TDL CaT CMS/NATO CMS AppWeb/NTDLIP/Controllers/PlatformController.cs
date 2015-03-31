@@ -63,6 +63,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return View("../../NTDLIP/Views/Platform/Index", model);
         }
 
+
+
         /// <summary>
         /// Converts list of platform domain models into view models for the index view
         /// </summary>
@@ -83,6 +85,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 }).OrderBy(p => p.Nation).ToList();
         }
 
+        [HttpPost]
+        public ActionResult Edit(PlatformDetailsViewModel model)
+        {
+            return View("View");
+        }
+
 
         /// <summary>
         /// Returns the view for platform details
@@ -91,21 +99,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Partial View or HTTP Not Found</returns>
         public ActionResult ViewDetails(int platformId)
         {
-            const string tdlName = "TDL CaT";
             ActionResult result;
             if (PlatformExists(platformId))
             {
-                var platformRepo = GetRepository<Platform>();
-                var groupRepo = GetRepository<Group>();
-
-                var platform = platformRepo.Get(platformId);
-                var tdlGroup = groupRepo.Get(m => m.Name == tdlName).First();
-                var user = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
-                var platformNation = GetPlatformOwner(platform);
 
                 PlatformDetailsViewModel model = CreateDetailsViewModel(platformId);
 
-                if (IsHodOfGroup(user,tdlGroup) && IsOfNationality(user, platformNation))
+                if (IsHodOfPlatformNation(platformId))
                 {
                         result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
                 }
@@ -122,6 +122,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
         }
 
+        /// <summary>
+        /// Return a boolean value as to whether the System User is a Head of Delegate
+        /// Of a nation responsible for a platform
+        /// </summary>
+        /// <param name="platformId">Platform Id, linking to a platform.</param>
+        /// <returns>Boolean value as to whether the System User is a Head of Delegate for the provided platform</returns>
+        private bool IsHodOfPlatformNation(int platformId)
+        {
+            const string tdlName = "TDL CaT";
+            var platformRepo = GetRepository<Platform>();
+            var groupRepo = GetRepository<Group>();
+
+            var platform = platformRepo.Get(platformId);
+            var tdlGroup = groupRepo.Get(m => m.Name == tdlName).First();
+            var user = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+            var platformNation = GetPlatformOwner(platform);
+
+            return IsHodOfGroup(user, tdlGroup) && IsOfNationality(user, platformNation);
+             
+        }
 
         /// <summary>
         /// Return a boolean value as to whether the System user is of the same nationality as a Document Owner
