@@ -105,23 +105,30 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireUserInGroup("id")]
-        public PartialViewResult SideBarAjax(int id)
+        public PartialViewResult SideBarAjax(SideBarViewModel model)
         {
-            var group = GetRepository<Group>().Get(id);
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                GetRepository<CmsUser>(), GetRepository<Account>());
+            var result = default(PartialViewResult);
 
-            var viewModel = new SideBarViewModel
+            if (model.GroupId == null)
             {
-                GroupId = group.Id,
-                GroupName = group.Name,
-                GroupLogo = "C3_Staff.png",
-                GroupUserRole = currentUser.GetRoleInGroup(group),
-                NtdlipActive = false
-            };
+                result = PartialView("_SideBar");
+            }
+            else
+            {
+                var group = GetRepository<Group>().Get((int)model.GroupId);
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                    GetRepository<CmsUser>(), GetRepository<Account>());
 
-            return PartialView("_SideBar", viewModel);
+                model.GroupId = group.Id;
+                model.GroupName = group.Name;
+                model.GroupLogo = "C3_Staff.png";
+                model.GroupUserRole = currentUser.GetRoleInGroup(group);
+                model.NtdlipActive = false;
+
+                result = PartialView("_SideBar", model);
+            }
+
+            return result;
         }
 	}
 }
