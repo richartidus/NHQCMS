@@ -12,6 +12,9 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.App.Web.Users;
+using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.App.Web.Services;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -20,16 +23,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// </summary>
     public class PlatformController : CmsController
     {
+        /// <summary>
+        /// MembershipService to use for working with ASP.NET memberships.
+        /// </summary>
+        private readonly IMembershipService m_membershipService = default(IMembershipService);
+
+        /// <summary>
+        /// ProfileService to use for working with ASP.NET profiles.
+        /// </summary>
+        private readonly IProfileService m_profileService = default(IProfileService);
         
 
         /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="facade">The facade this controller will use to interact with the database</param>
-        public PlatformController(UnitOfWork unitOfWork)
+        public PlatformController(UnitOfWork unitOfWork,  IMembershipService membershipService, IProfileService profileService)
             : base(unitOfWork)
         {
-            
+            m_membershipService = membershipService;
+            m_profileService = profileService;
         }
 
         /// <summary>
@@ -78,11 +91,34 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Partial View or HTTP Not Found</returns>
         public ActionResult ViewDetails(int platformId)
         {
+            const string tdlName = "TDL CaT";
             ActionResult result;
             if (PlatformExists(platformId))
             {
+                var platformRepo = GetRepository<Platform>();
+                var groupRepo = GetRepository<Group>();
+                var platform = platformRepo.Get(platformId);
+                var documentOwnerRepo = GetRepository<DocumentOwner>();
+
+                var tdlGroup = groupRepo.Get(m => m.Name == tdlName).First();
+
+                var user = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+                var role = user.GetRoleInGroup(tdlGroup);
+                var userNationality = user.Nationality.Abbreviation;
+                var ownerId = platform.OwnerId;
+                var documentOwner = documentOwnerRepo.Get(ownerId);
+
                 PlatformDetailsViewModel model = CreateDetailsViewModel(platformId);
-                result = PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
+                if (role == Account.Roles.HeadOfDelegation && documentOwner.Abbreviation == userNationality)
+                {
+                        result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
+                }
+                else
+                {
+                    result = result = PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
+                }
+
+
             }
             else
             {
