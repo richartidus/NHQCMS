@@ -2,11 +2,107 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using DocumentFormat.OpenXml.Wordprocessing;
+using NatoBusinessObjects.BasicObjects;
+using Borwell.Library.Xml.DocumentGeneration;
+using System.IO;
+using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
+using Borwell.Library;
 
-namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
+namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
 {
-    class AgendaWordDocumentWriter
+    public class AgendaWordDocument : DocumentWriterBase, IDocumentWriter, IDisposable
     {
+
+        private AgendaDocumentBodyWriter m_documentBodyWriter = default(AgendaDocumentBodyWriter);
+
+        private Agenda m_Agenda = default(Agenda);
+
+        private IWordDocumentStyler m_documentStyler = default(IWordDocumentStyler);
+
+        internal AgendaWordDocument(Agenda agenda, string documentName, IWordDocumentStyler documentStyler, AgendaDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument)
+            : base(documentName, wordDocument)
+        {
+            m_documentBodyWriter = documentBodyWriter;
+            m_Agenda = agenda;
+            m_documentStyler = documentStyler;
+        }
+
+        /// <summary>
+        /// Writes the word document
+        /// </summary>
+        internal void WriteAgendaDocument()
+        {
+            //set header and footer
+            StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
+            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
+            StandardNatoDocumentHeaderCreator headerCreator = new StandardNatoDocumentHeaderCreator();
+            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader());
+            //append styles
+            m_documentStyler.AppendStylesToWordDocument(WordDocumentFacade);
+            //append numbering
+            AgendaDocumentNumberingStyler numberStyler = new AgendaDocumentNumberingStyler();
+            numberStyler.SetUpNumberingDefinitionsPart(WordDocumentFacade);
+            //write intro
+            WriteIntroductionText();
+            //write document body
+            m_documentBodyWriter.WriteDocumentBody(m_Agenda, WordDocumentFacade);
+        }
+
+        private void WriteIntroductionText()
+        {
+            /*      An example of the introduction text that was added to the hand craft documents
+                        CONSULTATION, COMMAND AND CONTROL BOARD (C3B)
+                COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)
+                
+                        TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)
+                                5th TDL CaT Meeting
+                                Draft Agenda Chg 2
+                        NATO HQ, Brussels, 18 – 20 February 2013
+            */
+
+            const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";
+            const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
+            const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
+            const string meetingLine = @"{0} TDL CaT Meeting";
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
+
+            string meetingNumberWithSuperScript;
+            int meetingNumber = 0;
+            if (int.TryParse(m_Agenda.Meeting.MeetingNumber, out meetingNumber))
+            {
+                meetingNumberWithSuperScript = NumberOrdinal.Ordinal(meetingNumber);
+            }
+            else
+            {
+                meetingNumberWithSuperScript = m_Agenda.Meeting.MeetingNumber;
+            }
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
+        }
+
+        private Paragraph FormatIntroductionTextParagraph(string agendaIntroductionLine)
+        {
+
+            //Have to create whole paragraph here as the run properties needed to be created here
+            Paragraph paragraph = new Paragraph();
+            Run paragraphRun = new Run();
+            Text runText = new Text(agendaIntroductionLine);
+            paragraphRun.AppendChild<Text>(runText);
+            paragraph.AppendChild<Run>(paragraphRun);
+            RunProperties b = new RunProperties();
+            //center justification, arial 14 font size
+            paragraph.ParagraphProperties = new ParagraphProperties();
+            paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
+            b.AppendChild<Bold>(new Bold());
+            b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
+            b.AppendChild<FontSize>(new FontSize { Val = "28" });
+            paragraphRun.PrependChild<RunProperties>(b);
+            return paragraph;
+        }
+
+
+
     }
 }
