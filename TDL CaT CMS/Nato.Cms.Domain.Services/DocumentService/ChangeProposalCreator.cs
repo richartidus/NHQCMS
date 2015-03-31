@@ -20,17 +20,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Model containing additional meta data used in Change Proposals.
         /// </summary>
-        private readonly ChangeProposalModel m_changeProposalModel;
+        private readonly ChangeProposal m_changeProposalDocument;
 
         /// <summary>
         /// Creates a new ChangeProposalCreator.
         /// </summary>
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
-        /// <param name="model">Data to use when creating the Change Proposal.</param>
-        public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposalModel model)
-            : base(sharePointContext, SharePointContentTypes.CHANGE_PROPOSAL, model)
+        /// <param name="document">Data to use when creating the Change Proposal.</param>
+        public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposal document)
+            : base(sharePointContext, SharePointContentTypes.CHANGE_PROPOSAL, document)
         {
-            m_changeProposalModel = model;
+            m_changeProposalDocument = document;
         }
 
         /// <summary>
@@ -39,41 +39,42 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Stream containing generated Word document file.</returns>
         public override Stream GenerateDocumentStream()
         {
-            var templateStream = GetTemplate();
+            //var templateStream = GetTemplate();
 
-            using (var document = WordprocessingDocument.Open(templateStream, true))
-            {
-                document.ChangeDocumentType(WordprocessingDocumentType.Document);
+            //using (var document = WordprocessingDocument.Open(templateStream, true))
+            //{
+            //    document.ChangeDocumentType(WordprocessingDocumentType.Document);
 
-                var propertiesPart = GetCustomXmlPartByNamespace(document.MainDocumentPart.CustomXmlParts,
-                    WORD_SERVER_PROPERTIES_XML_NAMESPACE);
-                var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
+            //    var propertiesPart = GetCustomXmlPartByNamespace(document.MainDocumentPart.CustomXmlParts,
+            //        WORD_SERVER_PROPERTIES_XML_NAMESPACE);
+            //    var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
 
-                propertiesXDocument.SetElementValue("Classification", m_model.Classification.Name);
-                propertiesXDocument.SetElementValue("Releasability", m_model.Releasability.Name);
-                propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", m_model.DocumentDate));
-                propertiesXDocument.SetElementValue("DocumentNumber", m_model.DocumentNumber);
-                propertiesXDocument.SetElementValue("Meeting", m_model.Meeting.Number.ToString());
-                propertiesXDocument.SetElementValue("Revision", m_model.Revision.ToString());
-                propertiesXDocument.SetElementValue("Originator", m_model.Originator.Abbreviation);
+            //    propertiesXDocument.SetElementValue("Classification", m_document.Classification.Name);
+            //    propertiesXDocument.SetElementValue("Releasability", m_document.Releasability.Name);
+            //    propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", m_document.DocumentDate));
+            //    propertiesXDocument.SetElementValue("DocumentNumber", m_document.DocumentNumber);
+            //    propertiesXDocument.SetElementValue("Meeting", m_document.Meeting.Number.ToString());
+            //    propertiesXDocument.SetElementValue("Revision", m_document.Revision.ToString());
+            //    propertiesXDocument.SetElementValue("Originator", m_document.Originator.Abbreviation);
 
-                propertiesXDocument.SetElementValue("ConfigurationItem", m_changeProposalModel.ConfigurationItem.Name);
-                propertiesXDocument.SetElementValue("DocumentGroup", m_changeProposalModel.Group.DocumentPrefix);
-                propertiesXDocument.SetElementValue("CoordinatedImplementation", m_changeProposalModel.CoordinatedImplementation.ToString().ToLower());
+            //    propertiesXDocument.SetElementValue("ConfigurationItem", m_changeProposalDocument.ConfigurationItem.Name);
+            //    propertiesXDocument.SetElementValue("DocumentGroup", m_changeProposalDocument.Group.DocumentPrefix);
+            //    propertiesXDocument.SetElementValue("CoordinatedImplementation", m_changeProposalDocument.CoordinatedImplementation.ToString().ToLower());
                 
-                propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
+            //    propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
 
-                document.PackageProperties.Title = m_model.Title;
+            //    document.PackageProperties.Title = m_document.Title;
 
-                SetContentControlValue(document, "Movements", "None.");
-                SetContentControlValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalModel.MultiDocumentGroup));
+            //    SetContentControlValue(document, "Movements", "None.");
+            //    SetContentControlValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.MultiDocumentGroup));
 
-                document.MainDocumentPart.Document.Save();
-                document.Close();
-            }
+            //    document.MainDocumentPart.Document.Save();
+            //    document.Close();
+            //}
 
-            templateStream.Position = 0;
-            return templateStream;
+            //templateStream.Position = 0;
+            //return templateStream;
+            throw new NotImplementedException();
         }
 
         private SdtContentBlock GetAssociatedCPsContentBlock(MultiDocumentGroup multiDocumentGroup)

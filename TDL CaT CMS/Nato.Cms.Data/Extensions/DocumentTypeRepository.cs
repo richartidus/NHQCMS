@@ -27,6 +27,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             return GetDocumentType(repository, INFORMATION_PAPER);
         }
 
+        public static PaperDocumentType GetWorkingPaperType(this GenericRepository<PaperDocumentType> repository)
+        {
+            return GetDocumentType(repository, WORKING_PAPER);
+        }
+
         private static PaperDocumentType GetDocumentType(GenericRepository<PaperDocumentType> repository, string documentTypeName)
         {
             return repository.Get(type => type.Name == documentTypeName).FirstOrDefault();

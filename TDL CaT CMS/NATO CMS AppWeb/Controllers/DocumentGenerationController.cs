@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.MembershipService;
@@ -38,6 +39,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly ILogger m_logger;
 
+        private readonly DocumentsService m_documentsService;
+
+
         /// <summary>
         /// Creates a new DocumentGenerationController.
         /// </summary>
@@ -52,6 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
             m_membershipService = membershipService;
             m_profileService = profileService;
             m_logger = logger;
+            m_documentsService = new DocumentsService(unitOfWork);
         }
 
         /// <summary>
@@ -92,7 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var model = PopulateNewWorkingInformationPaperViewModel(id, DocumentTypes.WorkingPaper);
+                var model = PopulateNewWorkingInformationPaperViewModel(id);
                 result = PartialView("_NewWorkingPaperPartial", model);
             }
             catch (NoCurrentMeetingException)
@@ -119,54 +124,53 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("GroupId")]
         public ActionResult NewWorkingPaper(NewWorkingInformationPaperViewModel model)
         {
-            var result = default(ActionResult);
+            //var result = default(ActionResult);
 
-            if (ModelState.IsValid)
-            {
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+            //if (ModelState.IsValid)
+            //{
+            //    var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
-                var group = GetRepository<Group>().Get(model.GroupId);
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-                var originator = currentUser.GetParticipatingEntity();
+            //    var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+            //        GetRepository<User>(), GetRepository<Account>()).CmsUser;
+            //    var group = GetRepository<Group>().Get(model.GroupId);
+            //    var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+            //    var originator = currentUser.GetParticipatingEntity();
 
-                var documentNumber = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, DocumentTypes.WorkingPaper, originator);
-                documentNumber += model.Title;
+            //    var documentNumber = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, DocumentTypes.WorkingPaper, originator);
+            //    documentNumber += model.Title;
 
-                var workingPaperModel = new DocumentModel
-                {
-                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
-                    Originator = currentUser.GetParticipatingEntity(),
-                    Meeting = currentMeeting,
-                    DocumentNumber = documentNumber,
-                    DocumentDate = DateTime.Now,
-                    Revision = 0,
-                    Title = model.Title
-                };
+            //    var workingPaperModel = new DocumentModel
+            //    {
+            //        Classification = GetRepository<Classification>().Get(model.ClassificationId),
+            //        Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+            //        Originator = currentUser.GetParticipatingEntity(),
+            //        Meeting = currentMeeting,
+            //        DocumentNumber = documentNumber,
+            //        DocumentDate = DateTime.Now,
+            //        Revision = 0,
+            //        Title = model.Title
+            //    };
 
-                var workingPaperCreator = new BaseDocumentCreator(sharePointFactory.GetSharePointContext(),
-                    SharePointContentTypes.WORKING_PAPER, workingPaperModel);
+            //    var workingPaperCreator = new BaseDocumentCreator(sharePointFactory.GetSharePointContext(),
+            //        SharePointContentTypes.WORKING_PAPER, workingPaperModel);
 
-                result = new FileStreamResult(workingPaperCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
-                {
-                    FileDownloadName = workingPaperCreator.GenerateFileName()
-                };
-            }
-            else
-            {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, DocumentTypes.WorkingPaper));
-            }
+            //    result = new FileStreamResult(workingPaperCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+            //    {
+            //        FileDownloadName = workingPaperCreator.GenerateFileName()
+            //    };
+            //}
+            //else
+            //{
+            //    result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, DocumentTypes.WorkingPaper));
+            //}
 
-            return result;
+            //return result;
+            throw new NotImplementedException();
         }
 
         [RequireUserInGroupFromConfigurationItem("ConfigurationItemId")]
         public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
-        {
-            const int NEW_CHANGE_PROPOSAL_NUMBER = 0;
-
+        {           
             var result = new JsonContainer();
 
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
@@ -179,10 +183,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 existingMultiDocumentGroup = GetRepository<MultiDocumentGroup>().Get((int)request.MultiLinkId);
             }
-
-            var cpNumberBuilder = new ChangeProposalNumberBuilder(UnitOfWork);
-            var newCpNumber = cpNumberBuilder.GetChangeProposalDocumentNumber(
-                request.Type, configurationItem, existingMultiDocumentGroup, currentUser, currentMeeting, NEW_CHANGE_PROPOSAL_NUMBER);
+            
+            var newCpNumber =  m_documentsService.NewChangeProposalNumber(
+                request.Type, configurationItem, currentMeeting, currentUser.GetParticipatingEntity(), existingMultiDocumentGroup);
 
             result.Success = true;
             result.Values = newCpNumber;
@@ -204,7 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var model = PopulateNewWorkingInformationPaperViewModel(id, DocumentTypes.InformationPaper);
+                var model = PopulateNewWorkingInformationPaperViewModel(id);
                 result = PartialView("_NewInformationPaperPartial", model);
             }
             catch (NoCurrentMeetingException)
@@ -243,40 +246,26 @@ namespace Nato.Cms.App.Web.Controllers
                 var informationPaperType =
                     GetRepository<PaperDocumentType>().GetInformationPaperType();
                
-                var documentNumber = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, DocumentTypes.InformationPaper, originator);
+                var documentNumber = m_documentsService.NextInformationPaperNumber(currentMeeting,originator);
 
                 var informationPaper = new Paper(documentNumber, originator, informationPaperType) {Title = model.Title};
-                var revision = informationPaper.NewRevision(currentMeeting, classification, releasability);
+                informationPaper.NewRevision(currentMeeting, classification, releasability);
 
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                GetRepository<Paper>().Save(informationPaper);
-
-                documentNumber += model.Title;
-
-                var informationPaperModel = new DocumentModel
-                {
-                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
-                    Originator = currentUser.GetParticipatingEntity(),
-                    Meeting = currentMeeting,
-                    DocumentNumber = documentNumber,
-                    DocumentDate = DateTime.Now,
-                    Revision = 0,
-                    Title = model.Title
-                };
-
+               
                 var informationPaperCreator = new BaseDocumentCreator(sharePointFactory.GetSharePointContext(),
-                    SharePointContentTypes.INFORMATION_PAPER, informationPaperModel);
+                    SharePointContentTypes.INFORMATION_PAPER, informationPaper);
 
                 result = new FileStreamResult(informationPaperCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
                 {
                     FileDownloadName = informationPaperCreator.GenerateFileName()
                 };
+                GetRepository<Paper>().Save(informationPaper);
             }
             else
             {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, DocumentTypes.InformationPaper));
+                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model));
             }
 
             return result;
@@ -322,61 +311,62 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
         {
-            var result = default(ActionResult);
+            //var result = default(ActionResult);
 
-            if (ModelState.IsValid)
-            {
-                if (model.Type == null)
-                {
-                    throw new NullReferenceException("Type is required.");
-                }
+            //if (ModelState.IsValid)
+            //{
+            //    if (model.Type == null)
+            //    {
+            //        throw new NullReferenceException("Type is required.");
+            //    }
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+            //    var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
-                var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
-                var existingMultiLink = default(MultiDocumentGroup);
-                if (model.ExistingMultilinkId != null)
-                {
-                    existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
-                }
+            //    var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+            //        GetRepository<User>(), GetRepository<Account>()).CmsUser;
+            //    var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
+            //    var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
+            //    var existingMultiLink = default(MultiDocumentGroup);
+            //    if (model.ExistingMultilinkId != null)
+            //    {
+            //        existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
+            //    }
 
-                var cpNumberBuilder = new ChangeProposalNumberBuilder(UnitOfWork);
-                var documentNumber = cpNumberBuilder.GetChangeProposalDocumentNumber(
-                    (ChangeProposalType)model.Type, configurationItem, existingMultiLink, currentUser, currentMeeting, 0);
+            //    var cpNumberBuilder = new ChangeProposalNumberBuilder(UnitOfWork);
+            //    var documentNumber = cpNumberBuilder.GetChangeProposalDocumentNumber(
+            //        (ChangeProposalType)model.Type, configurationItem, existingMultiLink, currentUser, currentMeeting, 0);
 
-                var changeProposalModel = new ChangeProposalModel
-                {
-                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
-                    Originator = currentUser.GetParticipatingEntity(),
-                    Meeting = currentMeeting,
-                    DocumentNumber = documentNumber,
-                    DocumentDate = DateTime.Now,
-                    Revision = 0,
-                    Title = model.Title,
-                    ConfigurationItem = configurationItem,
-                    Group = configurationItem.Group,
-                    CoordinatedImplementation = model.Cir,
-                    MultiDocumentGroup = existingMultiLink
-                };
+            //    var changeProposalModel = new ChangeProposalModel
+            //    {
+            //        Classification = GetRepository<Classification>().Get(model.ClassificationId),
+            //        Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+            //        Originator = currentUser.GetParticipatingEntity(),
+            //        Meeting = currentMeeting,
+            //        DocumentNumber = documentNumber,
+            //        DocumentDate = DateTime.Now,
+            //        Revision = 0,
+            //        Title = model.Title,
+            //        ConfigurationItem = configurationItem,
+            //        Group = configurationItem.Group,
+            //        CoordinatedImplementation = model.Cir,
+            //        MultiDocumentGroup = existingMultiLink
+            //    };
 
-                var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
-                    sharePointFactory.GetSharePointContext(), changeProposalModel);
+            //    var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
+            //        sharePointFactory.GetSharePointContext(), changeProposalModel);
 
-                result = new FileStreamResult(changeProposalCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
-                {
-                    FileDownloadName = changeProposalCreator.GenerateFileName()
-                };
-            }
-            else
-            {
-                result = View("_NewChangeProposalPartial", PopulateNewChangeProposalViewModel(model));
-            }
+            //    result = new FileStreamResult(changeProposalCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+            //    {
+            //        FileDownloadName = changeProposalCreator.GenerateFileName()
+            //    };
+            //}
+            //else
+            //{
+            //    result = View("_NewChangeProposalPartial", PopulateNewChangeProposalViewModel(model));
+            //}
 
-            return result;
+            //return result;
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -448,14 +438,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">The ID of the group the view is for.</param>
         /// <param name="documentType">The type of document the model is for.</param>
         /// <returns>View model with data populated.</returns>
-        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel(int groupId, DocumentTypes documentType)
+        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel(int groupId)
         {
             var model = new NewWorkingInformationPaperViewModel
             {
                 GroupId = groupId
             };
 
-            return PopulateNewWorkingInformationPaperViewModel(model, documentType);
+            return PopulateNewWorkingInformationPaperViewModel(model);
         }
 
         /// <summary>
@@ -465,7 +455,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentType">The type of document the model is for.</param>
         /// <returns>View model with data populated.</returns>
         private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel
-            (NewWorkingInformationPaperViewModel model, DocumentTypes documentType)
+            (NewWorkingInformationPaperViewModel model)
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
@@ -485,7 +475,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Releasabilities = GetReleasabilitiesSelectList(),
                 GroupId = group.Id,
                 GroupName = group.Name,
-                DocumentNumberPrefix = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, documentType, currentUser.GetParticipatingEntity())
+                DocumentNumberPrefix =  m_documentsService.NextInformationPaperNumber(currentMeeting,currentUser.GetParticipatingEntity())
             };
 
             return populatedModel;
@@ -512,76 +502,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .OrderBy(releasability => releasability.Name), "Id", "Name");
             return releasabilitiesList;
         }
-
-        /// <summary>
-        /// Gets the next document number for the passed parameters.
-        /// Does not return the title of the document.
-        /// </summary>
-        /// <param name="meeting">The meeting the document is for.</param>
-        /// <param name="documentType">The type of document.</param>
-        /// <param name="entity">The entity the document belongs to.</param>
-        /// <returns>First part of the document number (e.g. TDL-GBR-M01-WP01-).</returns>
-        private string GetWorkingInformationPaperDocumentNumberPrefix(Meeting meeting, DocumentTypes documentType, DocumentOwner entity)
-        {
-            var nextPaperNumber = default(int);
-            var paperTypeAbbreviation = default(string);
-
-            switch (documentType)
-            {
-                case DocumentTypes.WorkingPaper:
-                    paperTypeAbbreviation = "WP";
-                    nextPaperNumber = GetNextWorkingPaperNumber(meeting, entity);
-                    break;
-                case DocumentTypes.InformationPaper:
-                    paperTypeAbbreviation = "IP";
-                    nextPaperNumber = GetNextInformationPaperNumber(meeting, entity);
-                    break;
-            }
-
-            var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}-",
-                meeting.Group.DocumentPrefix,
-                entity.Abbreviation,
-                meeting.Number,
-                paperTypeAbbreviation,
-                nextPaperNumber);
-
-            return documentNumberPrefix;
-        }
-
-        /// <summary>
-        /// Gets the next working paper number for the current meeting/owner.
-        /// </summary>
-        /// <param name="meeting">The meeting the working paper is for.</param>
-        /// <param name="owner">The owner of the document.</param>
-        /// <returns>The next number to be used for a working paper.</returns>
-        private int GetNextWorkingPaperNumber(Meeting meeting, DocumentOwner owner)
-        {
-            var currentWpCount = GetRepository<Document>().Get(document =>
-                    document.Type.Name == "WorkingPaper"
-                    && document.Originator.Id == owner.Id
-                    && document.Revisions.Count(revision => revision.Meeting.Id == meeting.Id && revision.RevisionNumber == 0) > 0)
-                .Count();
-
-            return currentWpCount + 1;
-        }
-
-        /// <summary>
-        /// Gets the next working paper number for the current meeting/owner.
-        /// </summary>
-        /// <param name="meeting">The meeting the working paper is for.</param>
-        /// <param name="owner">The owner of the document.</param>
-        /// <returns>The next number to be used for a working paper.</returns>
-        private int GetNextInformationPaperNumber(Meeting meeting, DocumentOwner owner)
-        {
-            var currentIpCount = GetRepository<Document>().Get(document =>
-                    document.Type.Name == "InformationPaper"
-                    && document.Originator.Id == owner.Id
-                    && document.Revisions.Count(revision => revision.Meeting.Id == meeting.Id && revision.RevisionNumber == 0) > 0)
-                .Count();
-
-            return currentIpCount + 1;
-        }
-
+      
         /// <summary>
         /// Gets a JSON object of configuration item editions for the passed configuration item.
         /// </summary>
@@ -600,46 +521,7 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(jsonContainer);
         }
 
-        /// <summary>
-        /// update the document name
-        /// </summary>
-        /// <param name="newSelection"></param>
-        /// <param name="objectType"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult UpdateDocumentName(string newSelection, string objectType)
-        {
-            var returnModel = (DocumentGenerationViewModel)Session["model"];
-            switch (objectType)
-            {
-                case "ConfigItem":
-                    int id = returnModel.Items.First(ci => ci.Abbreviation.Equals(newSelection)).Id;
-                    returnModel.ConfigNumber = returnModel.ConfigNumbers[id];
-                    returnModel.Item = returnModel.Items.First(i => i.Id.Equals(id));
-                    break;
-                case "DocRelevancy":
-                    returnModel.DocRelevancy = newSelection;
-                    break;
-                case "Classification":
-                    returnModel.Classification = returnModel.Classifications.First(c => c.Name.Equals(newSelection));
-                    break;
-                case "Releaseability":
-                    returnModel.Releasability = returnModel.Releasabilities.First(r => r.Name.Equals(newSelection));
-                    break;
-                case "Title":
-                    returnModel.Title = newSelection;
-                    break;
-                case "MlNumber":
-                    returnModel.MlNumber = string.IsNullOrEmpty(newSelection) ? (int?)null : Int32.Parse(newSelection);
-                    break;
-            }
-            if (Session["model"] != null)
-                Session["model"] = returnModel;
-            else
-                Session.Add("model", returnModel);
-
-            return Json(returnModel.ConfigNumber);
-        }
+    
 
         /// <summary>
         /// create new document revision

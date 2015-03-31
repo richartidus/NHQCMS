@@ -11,6 +11,9 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class PaperDocumentType:CapabilityTeamDocumentType
     {
+
+        public string PaperTypeAbbreviaton { get; private set; }
+
         /// <summary>
         /// EF constructor
         /// </summary>
@@ -27,5 +30,6 @@ namespace Nato.Cms.Models.Domain
         public PaperDocumentType(string name, bool isDeprecated) : base(name, isDeprecated)
         {
         }
+
     }
 }

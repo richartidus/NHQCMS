@@ -7,6 +7,7 @@ using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -45,19 +46,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Model defining the data the document should be created with.
         /// </summary>
-        protected readonly DocumentModel m_model;
+        protected readonly Document m_document;
 
         /// <summary>
         /// Get a new Document factory.
         /// </summary>
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
         /// <param name="sharePointContentType">The Content Type of the document within SharePoint.</param>
-        /// <param name="model">Data to create the document from.</param>
-        public BaseDocumentCreator(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, DocumentModel model)
+        /// <param name="document">Data to create the document from.</param>
+        public BaseDocumentCreator(ClientContext sharePointContext, SharePointContentTypes sharePointContentType, Document document)
         {
             m_sharePointContext = sharePointContext;
             m_sharePointContentType = sharePointContentType;
-            m_model = model;
+            m_document = document;
         }
 
         /// <summary>
@@ -66,7 +67,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns></returns>
         public string GenerateFileName()
         {
-            return string.Format("{0}.{1}", m_model.DocumentNumber, WORD_DOCUMENT_EXTENSION);
+            return string.Format("{0}.{1}", m_document.DocumentNumber, WORD_DOCUMENT_EXTENSION);
         }
 
         /// <summary>
@@ -83,17 +84,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     WORD_SERVER_PROPERTIES_XML_NAMESPACE);
                 var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
 
-                propertiesXDocument.SetElementValue("Classification", m_model.Classification.Name);
-                propertiesXDocument.SetElementValue("Releasability", m_model.Releasability.Name);
-                propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", m_model.DocumentDate));
-                propertiesXDocument.SetElementValue("DocumentNumber", m_model.DocumentNumber);
-                propertiesXDocument.SetElementValue("Meeting", m_model.Meeting.Number.ToString());
-                propertiesXDocument.SetElementValue("Revision", m_model.Revision.ToString());
-                propertiesXDocument.SetElementValue("Originator", m_model.Originator.Abbreviation);
+                propertiesXDocument.SetElementValue("Classification", m_document.Classification.Name);
+                propertiesXDocument.SetElementValue("Releasability", m_document.Releasability.Name);
+                propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", DateTime.Now));
+                propertiesXDocument.SetElementValue("DocumentNumber", m_document.DocumentNumber);
+                propertiesXDocument.SetElementValue("Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString());
+                propertiesXDocument.SetElementValue("Revision", m_document.RevisionNumber.ToString());
+                propertiesXDocument.SetElementValue("Originator", m_document.Originator.Abbreviation);
 
                 propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
 
-                document.PackageProperties.Title = m_model.Title;
+                document.PackageProperties.Title = m_document.Title;
 
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
                 document.MainDocumentPart.Document.Save();

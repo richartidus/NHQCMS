@@ -45,6 +45,31 @@ namespace Nato.Cms.Models.Domain
             { return m_revisions; }
         }
 
+
+        /// <summary>
+        /// Current classification for the document
+        /// </summary>
+        public Classification Classification
+        {
+            get
+            {
+                return Revisions.OrderByDescending(r => r.RevisionNumber)
+                    .First().Classification;
+            }            
+        }
+
+        /// <summary>
+        /// Current Releasability of the document 
+        /// </summary>
+        public Releasability Releasability
+        {
+            get
+            {
+                return Revisions.OrderByDescending(r => r.RevisionNumber)
+                    .First().Releasability;
+            }
+        }
+
         /// <summary>
         /// The type of document
         /// </summary>
@@ -97,6 +122,12 @@ namespace Nato.Cms.Models.Domain
         public Revision GetRevision(int revisionNumber)
         {
             return Revisions.FirstOrDefault(r => r.RevisionNumber == revisionNumber);
+        }
+
+        public int RevisionNumber
+        {
+            get{
+            return Revisions.OrderByDescending(r => r.RevisionNumber).First().RevisionNumber;}
         }
 
         /// <summary>

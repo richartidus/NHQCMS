@@ -110,7 +110,7 @@ namespace Nato.Cms.Models.Domain
         public void AttachFile(File file)
         {
             if (file == null)
-                new ArgumentNullException("file");
+                throw new ArgumentNullException("file");
 
             File = file;
         }

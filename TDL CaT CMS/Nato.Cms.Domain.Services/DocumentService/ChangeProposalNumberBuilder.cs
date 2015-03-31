@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         public string GetChangeProposalDocumentNumber
-            (ChangeProposalType type, ConfigurationItem configurationItem, MultiDocumentGroup existingMultiDocumentGroup, Models.Domain.User user, Meeting meeting, int revision)
+            (ChangeProposalType type, ConfigurationItem configurationItem, DocumentOwner originator, Meeting meeting, int revision, MultiDocumentGroup existingMultiDocumentGroup= default (MultiDocumentGroup))
         {
             var documentRelevancy = GetDocumentRelevancyNumber(type, existingMultiDocumentGroup);
             var nextChangeProposalNumber = GetNextChangeProposalNumber(configurationItem);
@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 documentRelevancy,
                 nextChangeProposalNumber,
                 configurationItem.Abbreviation,
-                user.GetParticipatingEntity().Abbreviation,
+                originator.Abbreviation,
                 meeting.Number,
                 revision);
 
