@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
 using System.Linq;
+using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -145,6 +146,11 @@ namespace Nato.Cms.Models.Domain
                 latestRevision =publishedRevisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
             }
             return latestRevision;
+        }
+
+        public Revision GetDraft()
+        {
+            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
         }
 
         protected bool HasDraft()

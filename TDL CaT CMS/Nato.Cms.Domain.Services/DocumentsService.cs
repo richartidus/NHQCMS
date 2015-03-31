@@ -23,15 +23,14 @@ namespace Nato.Cms.Domain.Services
     {
 
         private UnitOfWork m_unitOfWork;
-        private ClientContext m_sharePointContext;
         private ChangeProposalNumberBuilder m_proposalNumberBuilder;
-
+        private DocumentModel m_documentModel;
 
         public DocumentsService(UnitOfWork unitOfWork)
         {
             m_unitOfWork = unitOfWork;
             m_proposalNumberBuilder = new ChangeProposalNumberBuilder(unitOfWork);
-           // m_sharePointContext = sharePointContext;
+         
         }
 
         /// <summary>
@@ -54,8 +53,8 @@ namespace Nato.Cms.Domain.Services
         /// <returns>The next number to be used for a working paper.</returns>
         public string NextWorkingPaperNumber(Meeting meeting, DocumentOwner originator)
         {
-            var workingPaperType = GetRepository<PaperDocumentType>().GetWorkingPaperType();            
-            return CreatePaperNumber(meeting,originator,workingPaperType);
+            var workingPaperType = GetRepository<PaperDocumentType>().GetWorkingPaperType();
+            return CreatePaperNumber(meeting, originator, workingPaperType);
         }
 
         private string CreatePaperNumber(Meeting meeting, DocumentOwner originator,
@@ -92,12 +91,14 @@ namespace Nato.Cms.Domain.Services
             return currentPaperNumber + 1;
         }
 
+       
+
         public string NewChangeProposalNumber(ChangeProposalType type, ConfigurationItem configurationItem, Meeting meeting, DocumentOwner origingator, MultiDocumentGroup multiDocumentGroup = default(MultiDocumentGroup))
         {
             const int NEW_CHANGE_PROPOSAL_NUMBER = 0;
 
             var newCpNumber = m_proposalNumberBuilder.GetChangeProposalDocumentNumber(
-                type, configurationItem,origingator, meeting, NEW_CHANGE_PROPOSAL_NUMBER, multiDocumentGroup);
+                type, configurationItem, origingator, meeting, NEW_CHANGE_PROPOSAL_NUMBER, multiDocumentGroup);
 
             return newCpNumber;
         }
@@ -106,14 +107,62 @@ namespace Nato.Cms.Domain.Services
         /// Generates a new document model
         /// </summary>
         /// <param name="document">Details of the document to create</param>
-        public GenerateDocumentResult GenerateNewInformationPaper()
+        public GenerateDocumentResult GenerateNewInformationPaper(DocumentModel newDocumentDetails,ClientContext sharePointContext)
         {
-            throw new NotImplementedException();
+            m_documentModel = newDocumentDetails;
+
+            var informationPaperType =
+                GetRepository<PaperDocumentType>().GetInformationPaperType();
+            var informationPaper = BuildDomainModel(informationPaperType);
+
+            var revision = informationPaper.GetDraft();
+            var fileType = GetRepository<FileType>().GetDocx();
+            
+            var file = new Models.Domain.File(informationPaper.DocumentNumber, fileType, m_documentModel.Author);
+            revision.AttachFile(file);
+
+            var informationPaperCreator = new BaseDocumentCreator(sharePointContext,
+                  SharePointContentTypes.INFORMATION_PAPER, informationPaper);
+
+            var result = new GenerateDocumentResult(file,informationPaperCreator.GenerateDocumentStream());           
+
+            GetRepository<Paper>().Save(informationPaper);
+
+            return result;
         }
 
-        public GenerateDocumentResult GenerateNewWorkingPaper()
+        private Paper BuildDomainModel(PaperDocumentType paperType)
         {
-            throw new NotImplementedException();
+
+            var documentNumber = CreatePaperNumber(m_documentModel.Meeting, m_documentModel.Author.GetParticipatingEntity(), paperType);
+            
+            var informationPaper = new Paper(documentNumber, m_documentModel.Author.GetParticipatingEntity(), paperType) { Title = m_documentModel.Title };
+            informationPaper.NewRevision(m_documentModel.Meeting, m_documentModel.Classification, m_documentModel.Releasability);
+            return informationPaper;
+        }
+
+
+        public GenerateDocumentResult GenerateNewWorkingPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
+        {
+            m_documentModel = newDocumentDetails;
+            var workingPaperType =
+            GetRepository<PaperDocumentType>().GetWorkingPaperType();
+            var workingPaper = BuildDomainModel(workingPaperType);
+
+            var revision = workingPaper.GetDraft();
+            var fileType = GetRepository<FileType>().GetDocx();
+
+            var file = new Models.Domain.File(workingPaper.DocumentNumber, fileType, m_documentModel.Author);
+            revision.AttachFile(file);
+
+            var informationPaperCreator = new BaseDocumentCreator(sharePointContext,
+                  SharePointContentTypes.WORKING_PAPER, workingPaper);
+
+            var result = new GenerateDocumentResult(file, informationPaperCreator.GenerateDocumentStream());
+
+            GetRepository<Paper>().Save(workingPaper);
+
+            return result;
         }
 
         public GenerateDocumentResult GenerateNewChangeProposal()
@@ -122,7 +171,7 @@ namespace Nato.Cms.Domain.Services
         }
 
 
-        private GenericRepository<TEntity> GetRepository<TEntity>() where TEntity: DataStoreEntityBase
+        private GenericRepository<TEntity> GetRepository<TEntity>() where TEntity : DataStoreEntityBase
         {
             return m_unitOfWork.GetRepository<TEntity>();
         }

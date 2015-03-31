@@ -60,6 +60,7 @@
     <Compile Include="Extensions\DocumentTypeRepository.cs" />
     <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
     <Compile Include="Extensions\DocumentRepository.cs" />
+    <Compile Include="Extensions\FileTypeRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
     <Compile Include="GenericRepository.cs" />
     <Compile Include="EntityNotFoundException.cs" />
