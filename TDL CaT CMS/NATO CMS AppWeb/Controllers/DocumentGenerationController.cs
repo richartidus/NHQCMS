@@ -357,9 +357,10 @@ namespace Nato.Cms.App.Web.Controllers
                     DocumentDate = DateTime.Now,
                     Revision = 0,
                     Title = model.Title,
-                    ConfigurationItemVersion = configurationItem.Name,
-                    GroupAbbreviation = configurationItem.Group.DocumentPrefix,
-                    CoordinatedImplementation = model.Cir
+                    ConfigurationItem = configurationItem,
+                    Group = configurationItem.Group,
+                    CoordinatedImplementation = model.Cir,
+                    MultiDocumentGroup = existingMultiLink
                 };
 
                 var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
