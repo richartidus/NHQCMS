@@ -75,7 +75,9 @@
             </div>
         </div>
          </div>
+    <div id="DataLinks">
     @Html.EditorFor(m => m.DataLinks)
+        </div>
     <div class="row">
         <div class="col-md-6">
             <div class="form-group">
@@ -117,10 +119,17 @@
             @Html.ValidationSummary()
         </div>
     </div>
-    <input type="button" onclick="SavePlatform()" id="save" value="save" />
+    <div class="row">
+        <div class="form-group">
+            <input type="button" class="btn btn-primary" onclick="AddDataLink()" id="add" value="Add Link" />
+            <input type="button" class="btn btn-primary" onclick="SavePlatform()" id="save" value="Save" />
+        </div>
+    </div>
+    
 }
 
 <script type="text/javascript">
+
 
     function SavePlatform()
     {

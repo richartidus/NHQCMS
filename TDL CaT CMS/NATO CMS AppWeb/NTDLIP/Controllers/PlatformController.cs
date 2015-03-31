@@ -102,6 +102,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
 
+        /// <summary>
+        /// Append Select Lists to the view model, for use in the view
+        /// </summary>
+        /// <param name="model">Model to append lists to</param>
+        /// <returns>Model with select lists appended.</returns>
         private PlatformDetailsViewModel AppendModelLists(PlatformDetailsViewModel model)
         {
             var services = GetRepository<Service>().Get();
