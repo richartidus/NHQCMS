@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Xml.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -21,6 +19,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Model containing additional meta data used in Change Proposals.
         /// </summary>
         private readonly ChangeProposalModel m_changeProposalModel;
+
+        /// <summary>
+        /// ID of the style in Word to use for content in a Change Proposal list.
+        /// </summary>
+        private const string WORD_STYLE_CP_LIST_PARAGRAPH = "CPListParagraph";
+
+        /// <summary>
+        /// Text to use for a section which contains no information in a Change Proposal.
+        /// </summary>
+        private const string NONE_CONTENT = "None.";
 
         /// <summary>
         /// Creates a new ChangeProposalCreator.
@@ -44,29 +52,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             using (var document = WordprocessingDocument.Open(templateStream, true))
             {
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
-
-                var propertiesPart = GetCustomXmlPartByNamespace(document.MainDocumentPart.CustomXmlParts,
-                    WORD_SERVER_PROPERTIES_XML_NAMESPACE);
-                var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
-
-                propertiesXDocument.SetElementValue("Classification", m_model.Classification.Name);
-                propertiesXDocument.SetElementValue("Releasability", m_model.Releasability.Name);
-                propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", m_model.DocumentDate));
-                propertiesXDocument.SetElementValue("DocumentNumber", m_model.DocumentNumber);
-                propertiesXDocument.SetElementValue("Meeting", m_model.Meeting.Number.ToString());
-                propertiesXDocument.SetElementValue("Revision", m_model.Revision.ToString());
-                propertiesXDocument.SetElementValue("Originator", m_model.Originator.Abbreviation);
-
-                propertiesXDocument.SetElementValue("ConfigurationItem", m_changeProposalModel.ConfigurationItem.Name);
-                propertiesXDocument.SetElementValue("DocumentGroup", m_changeProposalModel.Group.DocumentPrefix);
-                propertiesXDocument.SetElementValue("CoordinatedImplementation", m_changeProposalModel.CoordinatedImplementation.ToString().ToLower());
                 
-                propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
+                document.PackageProperties.Title = Model.Title;
 
-                document.PackageProperties.Title = m_model.Title;
+                SetServerDocumentProperties(document, GetCpProperties());
 
-                SetContentControlValue(document, "Movements", "None.");
+                //Associated CPs and Movements are not stored as properties and need to be set here.
                 SetContentControlValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalModel.MultiDocumentGroup));
+                SetContentControlValue(document, "Movements", GetMovementsContentBlock());
 
                 document.MainDocumentPart.Document.Save();
                 document.Close();
@@ -76,25 +69,48 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return templateStream;
         }
 
-        private SdtContentBlock GetAssociatedCPsContentBlock(MultiDocumentGroup multiDocumentGroup)
+        /// <summary>
+        /// Gets the base document properties with additional ChangeProposal properties added.
+        /// </summary>
+        /// <returns>Key pairs of all document properties for Change Proposals.</returns>
+        private Dictionary<string, string> GetCpProperties()
+        {
+            var properties = GetBaseProperties();
+
+            properties.Add("ConfigurationItem", m_changeProposalModel.ConfigurationItem.Name);
+            properties.Add("DocumentGroup", m_changeProposalModel.Group.DocumentPrefix);
+            properties.Add("CoordinatedImplementation", m_changeProposalModel.CoordinatedImplementation.ToString().ToLower());
+
+            return properties;
+        }
+
+        /// <summary>
+        /// Gets the content block for the Movements section of the Change Proposal.
+        /// </summary>
+        /// <returns>SdtContentBlock containing Movements.</returns>
+        private static SdtContentBlock GetMovementsContentBlock()
+        {
+            return new SdtContentBlock(GetListParagraph(NONE_CONTENT));
+        }
+
+        /// <summary>
+        /// Gets the content block for the Associated CPs section of the Change Proposal.
+        /// </summary>
+        /// <param name="multiDocumentGroup">The MultiDocumentGroup the CP belongs to (null for no multi document group).</param>
+        /// <returns>SdtContentBlock containing Movements.</returns>
+        private static SdtContentBlock GetAssociatedCPsContentBlock(ChangeProposalGroupBase multiDocumentGroup)
         {
             var contentBlock = new SdtContentBlock();
 
             if (multiDocumentGroup == null || !multiDocumentGroup.ChangeProposals.Any())
             {
-                var paragraph = new Paragraph(new Run(new Text("None.")));
-                paragraph.PrependChild(new ParagraphProperties(new ParagraphStyleId { Val = "CPListParagraph" }));
-
-                contentBlock.AppendChild(paragraph);
+                contentBlock.AppendChild(GetListParagraph(NONE_CONTENT));
             }
             else
             {
                 foreach (var changeProposal in multiDocumentGroup.ChangeProposals)
                 {
-                    var paragraph = new Paragraph(new Run(new Text(changeProposal.DocumentNumber)));
-                    paragraph.PrependChild(new ParagraphProperties(new ParagraphStyleId { Val = "CPListParagraph" }));
-                    
-                    contentBlock.AppendChild(paragraph);
+                    contentBlock.AppendChild(GetListParagraph(changeProposal.DocumentNumber));
                 }
             }
 
@@ -102,60 +118,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
+        /// Gets a paragraph element with the Change Proposal list paragraph styling applied.
         /// </summary>
-        /// <param name="document">The document containing the content control to change.</param>
-        /// <param name="controlTag">The Tag property of the content control to change.</param>
-        /// <param name="value">The new value of the content control.</param>
-        private static void SetContentControlValue(WordprocessingDocument document, string controlTag, string value)
+        /// <param name="content">Text to use in the paragraph.</param>
+        /// <returns>Paragraph with styling properties applied to it.</returns>
+        private static Paragraph GetListParagraph(string content)
         {
-            var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
-            var controlBlock = sdtBlocks.First(block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+            var paragraph = new Paragraph(new Run(new Text(content)));
+            paragraph.PrependChild(new ParagraphProperties(new ParagraphStyleId { Val = WORD_STYLE_CP_LIST_PARAGRAPH }));
 
-            SetTextElements(controlBlock, value);
-            RemovePlaceholders(controlBlock);
-        }
-
-        /// <summary>
-        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
-        /// </summary>
-        /// <param name="document">The document containing the content control to change.</param>
-        /// <param name="controlTag">The Tag property of the content control to change.</param>
-        /// <param name="newContent">The new SdtContentBlock to use for the content control.</param>
-        private static void SetContentControlValue(WordprocessingDocument document, string controlTag, SdtContentBlock newContent)
-        {
-            var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
-            var controlBlock = sdtBlocks.First(block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
-
-            controlBlock.SdtContentBlock = newContent;
-            RemovePlaceholders(controlBlock);
-        }
-
-        /// <summary>
-        /// Removes any ShowingPlaceholder elements from the passed element or it's descendants..
-        /// </summary>
-        /// <param name="element">The element to remove w:showingPlcHdr tags from.</param>
-        private static void RemovePlaceholders(OpenXmlElement element)
-        {
-            var placeholderElements = element.Descendants<ShowingPlaceholder>();
-            foreach (var placeholderElement in placeholderElements)
-            {
-                placeholderElement.Remove();
-            }
-        }
-
-        /// <summary>
-        /// Sets the content of any Text elements within the passed element or it's descendants.
-        /// </summary>
-        /// <param name="element">The element containing Text elements to replace.</param>
-        /// <param name="newText">The text to place in the Text elements.</param>
-        private static void SetTextElements(OpenXmlElement element, string newText)
-        {
-            var textElements = element.Descendants<Text>();
-            foreach (var textElement in textElements)
-            {
-                textElement.Text = newText;
-            }
+            return paragraph;
         }
     }
 }
