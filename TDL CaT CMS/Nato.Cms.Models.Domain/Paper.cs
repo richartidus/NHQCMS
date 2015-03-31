@@ -21,36 +21,6 @@ namespace Nato.Cms.Models.Domain
             
         }
 
-        public void NewRevision(Meeting meetingRaisedAt,Classification classification, Releasability releasability)
-        {
-            CheckIsRevisable(meetingRaisedAt);
-            var newRevisionNumber = Revisions.Any() ? Revisions.Count() + 1 : 0;
-            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability);
-            Revisions.Add(newRevision);          
-            
-        }
-
-        private void CheckIsRevisable(Meeting meetingToBeRaisedAt)
-        {
-            if (HasDraft())
-            {
-               throw new CannotReviseDocumentException("The document already has a document in the draft/pending process"); 
-            }
-            if (GetRevision(0) != null)
-            {
-                if (!NewRevisionMeetingSameAsRevisionZero(meetingToBeRaisedAt))
-                {
-                   throw new CannotReviseDocumentException("Can only revise a document during the same meeting"); 
-                }
-            }
-
-        }
-
-        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
-        {
-            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
-        }
-
         /// <summary>
         /// Parameterless constructor for EF lazy loading.
         /// </summary>
@@ -76,6 +46,23 @@ namespace Nato.Cms.Models.Domain
         {
             return Title == DocumentNumberBase;
         }
+
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            if (GetRevision(0) != null)
+            {
+                if (!NewRevisionMeetingSameAsRevisionZero(meetingToBeRaisedAt))
+                {
+                    throw new CannotReviseDocumentException("Can only revise a document during the same meeting");
+                }
+            }
+        }
+
+        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
+        {
+            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
+        }
+
     }
 
 

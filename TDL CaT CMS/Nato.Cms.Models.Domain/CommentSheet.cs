@@ -29,5 +29,10 @@ namespace Nato.Cms.Models.Domain
         {
             get {return Title; }
         }
+
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            //TODO: Additional checks required
+        }
     }
 }

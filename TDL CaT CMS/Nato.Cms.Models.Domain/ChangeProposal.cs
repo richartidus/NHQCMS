@@ -39,8 +39,13 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public override string DocumentNumber
         {
-            get { return string.Format("{0}-R{1}", DocumentNumberBase, GetLatestRevision().RevisionNumber); }
+            get
+            {
+                return GetPublishedRevisions().Any() ? string.Format("{0}-R{1}", DocumentNumberBase, GetLatestRevision().RevisionNumber) : string.Format("{0}-R0",DocumentNumberBase);
+            }
         }
+
+        
 
         /// <summary>
         /// The configuration item the change proposal is being raised against
@@ -105,6 +110,11 @@ namespace Nato.Cms.Models.Domain
             //code!
             var nonArchivedSectionMovements = Movements.Where(m => m.Archived == false).OrderByDescending(m=>m.MovedTime).ThenByDescending(m=>m.Section.MovementOrder).Select(m=>m.Section);
             return nonArchivedSectionMovements.FirstOrDefault();
-        }        
+        }
+
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            //TODO: Check in correct section
+        }
     }
 }

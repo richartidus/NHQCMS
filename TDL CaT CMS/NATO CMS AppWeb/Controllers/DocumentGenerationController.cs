@@ -183,6 +183,7 @@ namespace Nato.Cms.App.Web.Controllers
             var newCpNumber =  m_documentsService.NewChangeProposalNumber(
                 request.Type, configurationItem, currentMeeting, currentUser.GetParticipatingEntity(), existingMultiDocumentGroup);
 
+            newCpNumber = string.Format("{0}-R0",newCpNumber);
             result.Success = true;
             result.Values = newCpNumber;
 
@@ -309,62 +310,65 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
         {
-            //var result = default(ActionResult);
+            var result = default(ActionResult);
 
-            //if (ModelState.IsValid)
-            //{
-            //    if (model.Type == null)
-            //    {
-            //        throw new NullReferenceException("Type is required.");
-            //    }
+            if (ModelState.IsValid)
+            {
+                if (model.Type == null)
+                {
+                    throw new NullReferenceException("Type is required.");
+                }
 
-            //    var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-            //    var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-            //        GetRepository<User>(), GetRepository<Account>()).CmsUser;
-            //    var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
-            //    var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
-            //    var existingMultiLink = default(MultiDocumentGroup);
-            //    if (model.ExistingMultilinkId != null)
-            //    {
-            //        existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
-            //    }
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
+                var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
 
-            //    var cpNumberBuilder = new ChangeProposalNumberBuilder(UnitOfWork);
-            //    var documentNumber = cpNumberBuilder.GetChangeProposalDocumentNumber(
-            //        (ChangeProposalType)model.Type, configurationItem, existingMultiLink, currentUser, currentMeeting, 0);
+                var edition = default(ConfigurationItemEdition);
 
-            //    var changeProposalModel = new ChangeProposalModel
-            //    {
-            //        Classification = GetRepository<Classification>().Get(model.ClassificationId),
-            //        Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
-            //        Originator = currentUser.GetParticipatingEntity(),
-            //        Meeting = currentMeeting,
-            //        DocumentNumber = documentNumber,
-            //        DocumentDate = DateTime.Now,
-            //        Revision = 0,
-            //        Title = model.Title,
-            //        ConfigurationItem = configurationItem,
-            //        Group = configurationItem.Group,
-            //        CoordinatedImplementation = model.Cir,
-            //        MultiDocumentGroup = existingMultiLink
-            //    };
+                if (model.ConfigurationItemEditionId != null)
+                {
+                    edition = GetRepository<ConfigurationItemEdition>().Get(model.ConfigurationItemEditionId.Value);
+                }
 
-            //    var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
-            //        sharePointFactory.GetSharePointContext(), changeProposalModel);
 
-            //    result = new FileStreamResult(changeProposalCreator.GenerateDocumentStream(), BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
-            //    {
-            //        FileDownloadName = changeProposalCreator.GenerateFileName()
-            //    };
-            //}
-            //else
-            //{
-            //    result = View("_NewChangeProposalPartial", PopulateNewChangeProposalViewModel(model));
-            //}
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(configurationItem.Group);
+                var existingMultiLink = default(MultiDocumentGroup);
+                if (model.ExistingMultilinkId != null)
+                {
+                    existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
+                }
 
-            //return result;
-            throw new NotImplementedException();
+
+                var changeProposalModel = new ChangeProposalModel
+                {
+                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+                    Meeting = currentMeeting,
+                    Author = currentUser,
+                    Title = model.Title,
+                    ConfigurationItem = configurationItem,                    
+                    CoordinatedImplementation = model.Cir,
+                    MultiDocumentGroup = existingMultiLink,
+                    ChangeProposalType = model.Type.Value,
+                    TargetEdition = edition
+                };
+
+                var documentGeneratedResults = m_documentsService.GenerateNewChangeProposal(changeProposalModel,sharePointFactory.GetSharePointContext());
+
+                result = new FileStreamResult(documentGeneratedResults.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+                {
+                    FileDownloadName = documentGeneratedResults.File.FullFileName
+                };
+            }
+            else
+            {
+                result = View("_NewChangeProposalPartial", PopulateNewChangeProposalViewModel(model));
+            }
+
+            return result;         
+          
         }
 
         /// <summary>

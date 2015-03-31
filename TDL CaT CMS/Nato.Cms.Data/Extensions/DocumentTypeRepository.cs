@@ -37,5 +37,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             return repository.Get(type => type.Name == documentTypeName).FirstOrDefault();
         }
 
+        public static CapabilityTeamDocumentType GetChangeProposalType(
+            this GenericRepository<CapabilityTeamDocumentType> repository)
+        {
+            return repository.Get(type => type.Name == CHANGE_PROPOSAL).FirstOrDefault();
+        }
+
     }
 }

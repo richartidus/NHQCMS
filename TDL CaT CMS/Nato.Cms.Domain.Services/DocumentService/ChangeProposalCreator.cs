@@ -39,45 +39,38 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Stream containing generated Word document file.</returns>
         public override Stream GenerateDocumentStream()
         {
-            //var templateStream = GetTemplate();
+            var templateStream = GetTemplate();
 
-            //using (var document = WordprocessingDocument.Open(templateStream, true))
-            //{
-            //    document.ChangeDocumentType(WordprocessingDocumentType.Document);
+            using (var document = WordprocessingDocument.Open(templateStream, true))
+            {
+                document.ChangeDocumentType(WordprocessingDocumentType.Document);
 
-            //    var propertiesPart = GetCustomXmlPartByNamespace(document.MainDocumentPart.CustomXmlParts,
-            //        WORD_SERVER_PROPERTIES_XML_NAMESPACE);
-            //    var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
+                var propertiesPart = GetCustomXmlPartByNamespace(document.MainDocumentPart.CustomXmlParts,
+                    WORD_SERVER_PROPERTIES_XML_NAMESPACE);
+                var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
 
-            //    propertiesXDocument.SetElementValue("Classification", m_document.Classification.Name);
-            //    propertiesXDocument.SetElementValue("Releasability", m_document.Releasability.Name);
-            //    propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", m_document.DocumentDate));
-            //    propertiesXDocument.SetElementValue("DocumentNumber", m_document.DocumentNumber);
-            //    propertiesXDocument.SetElementValue("Meeting", m_document.Meeting.Number.ToString());
-            //    propertiesXDocument.SetElementValue("Revision", m_document.Revision.ToString());
-            //    propertiesXDocument.SetElementValue("Originator", m_document.Originator.Abbreviation);
+                AddStandardDocumentMetadata(propertiesXDocument);
 
-            //    propertiesXDocument.SetElementValue("ConfigurationItem", m_changeProposalDocument.ConfigurationItem.Name);
-            //    propertiesXDocument.SetElementValue("DocumentGroup", m_changeProposalDocument.Group.DocumentPrefix);
-            //    propertiesXDocument.SetElementValue("CoordinatedImplementation", m_changeProposalDocument.CoordinatedImplementation.ToString().ToLower());
-                
-            //    propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
+                propertiesXDocument.SetElementValue("ConfigurationItem", m_changeProposalDocument.ConfigurationItem.Name);
+                propertiesXDocument.SetElementValue("DocumentGroup", m_document.GetRevision(m_document.RevisionNumber).Meeting.Group.DocumentPrefix);
+                propertiesXDocument.SetElementValue("CoordinatedImplementation", m_changeProposalDocument.CoordinatedImplementationRequired.ToString().ToLower());
 
-            //    document.PackageProperties.Title = m_document.Title;
+                propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
 
-            //    SetContentControlValue(document, "Movements", "None.");
-            //    SetContentControlValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.MultiDocumentGroup));
+                document.PackageProperties.Title = m_document.Title;
 
-            //    document.MainDocumentPart.Document.Save();
-            //    document.Close();
-            //}
+                SetContentControlValue(document, "Movements", "None.");
+                SetContentControlValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.ChangeProposalGroup));
 
-            //templateStream.Position = 0;
-            //return templateStream;
-            throw new NotImplementedException();
+                document.MainDocumentPart.Document.Save();
+                document.Close();
+            }
+
+            templateStream.Position = 0;
+            return templateStream;
         }
 
-        private SdtContentBlock GetAssociatedCPsContentBlock(MultiDocumentGroup multiDocumentGroup)
+        private SdtContentBlock GetAssociatedCPsContentBlock(ChangeProposalGroupBase multiDocumentGroup)
         {
             var contentBlock = new SdtContentBlock();
 

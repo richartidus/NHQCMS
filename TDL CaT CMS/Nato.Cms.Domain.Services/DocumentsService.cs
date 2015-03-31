@@ -95,11 +95,9 @@ namespace Nato.Cms.Domain.Services
 
         public string NewChangeProposalNumber(ChangeProposalType type, ConfigurationItem configurationItem, Meeting meeting, DocumentOwner origingator, MultiDocumentGroup multiDocumentGroup = default(MultiDocumentGroup))
         {
-            const int NEW_CHANGE_PROPOSAL_NUMBER = 0;
-
             var newCpNumber = m_proposalNumberBuilder.GetChangeProposalDocumentNumber(
-                type, configurationItem, origingator, meeting, NEW_CHANGE_PROPOSAL_NUMBER, multiDocumentGroup);
-
+                type, configurationItem, origingator, meeting,multiDocumentGroup);
+       
             return newCpNumber;
         }
 
@@ -109,26 +107,10 @@ namespace Nato.Cms.Domain.Services
         /// <param name="document">Details of the document to create</param>
         public GenerateDocumentResult GenerateNewInformationPaper(DocumentModel newDocumentDetails,ClientContext sharePointContext)
         {
-            m_documentModel = newDocumentDetails;
-
             var informationPaperType =
                 GetRepository<PaperDocumentType>().GetInformationPaperType();
-            var informationPaper = BuildDomainModel(informationPaperType);
 
-            var revision = informationPaper.GetDraft();
-            var fileType = GetRepository<FileType>().GetDocx();
-            
-            var file = new Models.Domain.File(informationPaper.DocumentNumber, fileType, m_documentModel.Author);
-            revision.AttachFile(file);
-
-            var informationPaperCreator = new BaseDocumentCreator(sharePointContext,
-                  SharePointContentTypes.INFORMATION_PAPER, informationPaper);
-
-            var result = new GenerateDocumentResult(file,informationPaperCreator.GenerateDocumentStream());           
-
-            GetRepository<Paper>().Save(informationPaper);
-
-            return result;
+            return GenerateNewPaper(informationPaperType,newDocumentDetails,sharePointContext,SharePointContentTypes.INFORMATION_PAPER);
         }
 
         private Paper BuildDomainModel(PaperDocumentType paperType)
@@ -144,30 +126,80 @@ namespace Nato.Cms.Domain.Services
 
         public GenerateDocumentResult GenerateNewWorkingPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
-            m_documentModel = newDocumentDetails;
             var workingPaperType =
             GetRepository<PaperDocumentType>().GetWorkingPaperType();
-            var workingPaper = BuildDomainModel(workingPaperType);
+            return  GenerateNewPaper(workingPaperType,newDocumentDetails,sharePointContext,SharePointContentTypes.WORKING_PAPER);
+        }
 
-            var revision = workingPaper.GetDraft();
+        private GenerateDocumentResult GenerateNewPaper(PaperDocumentType type, DocumentModel newDocumentDetails,
+            ClientContext sharePointContext,SharePointContentTypes contentType)
+        {
+            m_documentModel = newDocumentDetails;
+
+           
+            var paper = BuildDomainModel(type);
+            var revision = paper.GetDraft();
             var fileType = GetRepository<FileType>().GetDocx();
 
-            var file = new Models.Domain.File(workingPaper.DocumentNumber, fileType, m_documentModel.Author);
+            var file = new Models.Domain.File(paper.DocumentNumber, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
-            var informationPaperCreator = new BaseDocumentCreator(sharePointContext,
-                  SharePointContentTypes.WORKING_PAPER, workingPaper);
+            var paperCreator = new BaseDocumentCreator(sharePointContext,
+                  contentType, paper);
 
-            var result = new GenerateDocumentResult(file, informationPaperCreator.GenerateDocumentStream());
+            var result = new GenerateDocumentResult(file, paperCreator.GenerateDocumentStream());
 
-            GetRepository<Paper>().Save(workingPaper);
+            GetRepository<Paper>().Save(paper);
 
             return result;
         }
 
-        public GenerateDocumentResult GenerateNewChangeProposal()
+        public GenerateDocumentResult GenerateNewChangeProposal(ChangeProposalModel changeProposalDetails, ClientContext sharePointContext)
         {
-            throw new NotImplementedException();
+
+            var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
+            var cpLongNumber = NewChangeProposalNumber(changeProposalDetails.ChangeProposalType,changeProposalDetails.ConfigurationItem,
+                changeProposalDetails.Meeting,changeProposalDetails.Author.GetParticipatingEntity());
+
+            var cpNumber = m_proposalNumberBuilder.GetNextChangeProposalNumber(changeProposalDetails.ConfigurationItem,changeProposalDetails.Meeting);
+
+            var changeProposal = new ChangeProposal(cpLongNumber, changeProposalDetails.Author.GetParticipatingEntity(),
+                changeProposalDetails.ConfigurationItem,cpNumber,changeProposalType);
+
+            changeProposal.NewRevision(changeProposalDetails.Meeting,changeProposalDetails.Classification,changeProposalDetails.Releasability);
+
+            changeProposal.CoordinatedImplementationRequired = changeProposalDetails.CoordinatedImplementation;
+            changeProposal.NatoEffectiveDate = changeProposalDetails.Ned;
+            changeProposal.TargetEdition = changeProposalDetails.TargetEdition;
+            changeProposal.Title = changeProposalDetails.Title;
+
+            if (changeProposalDetails.ChangeProposalType == ChangeProposalType.MultiLink)
+            {
+                if (changeProposalDetails.MultiDocumentGroup != null)
+                {
+                    changeProposal.ChangeProposalGroup = changeProposalDetails.MultiDocumentGroup;
+                }
+                else
+                {
+                    var nextDocumentGroupNumber =
+                        m_proposalNumberBuilder.GetNextMultiLinkNumber(changeProposalDetails.Meeting.Group);
+                    var newDocumentGroup = new MultiDocumentGroup(changeProposalDetails.Meeting.Group, nextDocumentGroupNumber);
+                    changeProposal.ChangeProposalGroup = newDocumentGroup;
+                }
+            }
+
+            var changeProposalCreator = DocumentCreatorFactory.GetChangeProposalDocumentCreator(
+                  sharePointContext, changeProposal);
+
+            var revision = changeProposal.GetDraft();
+            var fileType = GetRepository<FileType>().GetDocx();
+            var file = new Models.Domain.File(changeProposal.DocumentNumber, fileType, changeProposalDetails.Author);
+            revision.AttachFile(file);
+
+            GetRepository<ChangeProposal>().Save(changeProposal);
+
+            return new GenerateDocumentResult(file,changeProposalCreator.GenerateDocumentStream());
+
         }
 
 

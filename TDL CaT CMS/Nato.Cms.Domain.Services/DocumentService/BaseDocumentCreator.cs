@@ -84,13 +84,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     WORD_SERVER_PROPERTIES_XML_NAMESPACE);
                 var propertiesXDocument = XDocument.Load(propertiesPart.GetStream());
 
-                propertiesXDocument.SetElementValue("Classification", m_document.Classification.Name);
-                propertiesXDocument.SetElementValue("Releasability", m_document.Releasability.Name);
-                propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", DateTime.Now));
-                propertiesXDocument.SetElementValue("DocumentNumber", m_document.DocumentNumber);
-                propertiesXDocument.SetElementValue("Meeting", m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString());
-                propertiesXDocument.SetElementValue("Revision", m_document.RevisionNumber.ToString());
-                propertiesXDocument.SetElementValue("Originator", m_document.Originator.Abbreviation);
+                AddStandardDocumentMetadata(propertiesXDocument);
 
                 propertiesXDocument.Save(propertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
 
@@ -103,6 +97,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             templateStream.Position = 0;
             return templateStream;
+        }
+
+        protected void AddStandardDocumentMetadata(XDocument propertiesXDocument)
+        {
+            propertiesXDocument.SetElementValue("Classification", m_document.Classification.Name);
+            propertiesXDocument.SetElementValue("Releasability", m_document.Releasability.Name);
+            propertiesXDocument.SetElementValue("DocumentDate", string.Format("{0:s}Z", DateTime.Now));
+            propertiesXDocument.SetElementValue("DocumentNumber", m_document.DocumentNumber);
+            propertiesXDocument.SetElementValue("Meeting",
+                m_document.GetRevision(m_document.RevisionNumber).Meeting.Number.ToString());
+            propertiesXDocument.SetElementValue("Revision", m_document.RevisionNumber.ToString());
+            propertiesXDocument.SetElementValue("Originator", m_document.Originator.Abbreviation);
         }
 
         /// <summary>

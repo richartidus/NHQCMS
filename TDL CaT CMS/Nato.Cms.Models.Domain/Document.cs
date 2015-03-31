@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 
 using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -159,6 +160,31 @@ namespace Nato.Cms.Models.Domain
                 Revisions.Count(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
             return drafts > 0;
         }
+
+        public void NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
+        {
+            CheckIsRevisable(meetingRaisedAt);
+            var newRevisionNumber = Revisions.Any() ? Revisions.Count() + 1 : 0;
+            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability);
+            Revisions.Add(newRevision);
+        }
+
+        private void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        {
+            if (HasDraft())
+            {
+                throw new CannotReviseDocumentException("The document already has a document in the draft/pending process");
+            }
+
+            AdditionalNewRevisionChecks(meetingToBeRaisedAt);
+
+
+           
+
+        }
+
+        protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
+   
 
     }
 }
