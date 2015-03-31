@@ -5,8 +5,8 @@ using System.Text;
 using DocumentFormat.OpenXml.Wordprocessing;
 using System.IO;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces;
-using Borwell.Library.Xml.DocumentGeneration;
 using Nato.Cms.Library.Xml.DocumentGeneration;
+using Borwell.Library.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {

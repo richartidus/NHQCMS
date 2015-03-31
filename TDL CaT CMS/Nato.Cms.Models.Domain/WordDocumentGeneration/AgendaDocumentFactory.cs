@@ -1,8 +1,8 @@
 using Borwell.Library;
-using Borwell.Library.Xml.DocumentGeneration;
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters;
-using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
-using NatoBusinessObjects.BasicObjects;
+using Nato.Cms.Library.Xml.DocumentGeneration;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;

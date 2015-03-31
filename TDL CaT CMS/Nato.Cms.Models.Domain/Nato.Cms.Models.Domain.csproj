@@ -77,6 +77,7 @@
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="NatoAgency.cs" />
     <Compile Include="FileBase.cs" />
     <Compile Include="FileRevision.cs" />
@@ -146,6 +147,11 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\ZipFolderAgendaDocumentStyler.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentFooterCreator.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentHeaderCreator.cs" />
+    <Compile Include="WordDocumentModels\WDAction.cs" />
+    <Compile Include="WordDocumentModels\WDAgenda.cs" />
+    <Compile Include="WordDocumentModels\WDAgendaItem.cs" />
+    <Compile Include="WordDocumentModels\WDReference.cs" />
+    <Compile Include="WordDocumentModels\WDSectionHeader.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

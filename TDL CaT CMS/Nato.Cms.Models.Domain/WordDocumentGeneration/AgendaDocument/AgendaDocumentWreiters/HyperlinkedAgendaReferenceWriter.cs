@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
             m_wordDocument = wordDocument;
         }
 
-        public List<Paragraph> WriteParagraph(AgendaReference reference)
+        public List<Paragraph> WriteParagraph(AgendaReferences reference) // AgendaReference
         {
             List<Paragraph> returnParagraphs = new List<Paragraph>();
             Paragraph returnParagraph = default(Paragraph);

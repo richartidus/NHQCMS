@@ -1,12 +1,12 @@
+using Nato.Cms.Models.Domain.WordDocumentModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using NatoBusinessObjects.BasicObjects;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces
 {
-    interface IMeetingActionWriter : INatoReportContentWriter<MeetingAction>
+    interface IMeetingActionWriter : INatoReportContentWriter<WDAction> // MeetingAction
     {
     }
 }
