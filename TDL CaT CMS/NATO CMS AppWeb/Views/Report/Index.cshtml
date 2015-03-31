@@ -58,7 +58,7 @@
                 <h4 class="modal-title">Free Text</h4>
             </div>
             <div class="modal-body">
-                <span class="editable-wrap"><textarea class="editable-controls" rows="12"></textarea></span>
+                <span class="editable-wrap"><textarea class="editable-controls" rows="12" id="freeTextArea"></textarea></span>
 
 
             </div>
@@ -1739,13 +1739,42 @@
             $('#dropDownAgenda').trigger('change');
         });
 
-        $(".page-content").on("click", ".freeText", function () {
-            var id = $(this).attr("id");
-            var ReportSectionType = $(this).data('ident');
+        freeTextId = null;
+        freeTextReportSectonType = null;
 
+        $(".page-content").on("click", ".freeText", function () {
+            $("#freeTextArea").empty();
+            var id = $(this).attr("id");
+            var reportSectionType = $(this).data('ident');
+            freeTextId = id;
+            freeTextReportSectonType = reportSectionType;
+            var data = {
+                ReportSectionType: freeTextReportSectonType,
+                Id: freeTextId,
+            };
+            console.log(data);
+            $.post('@Url.Action("GetMeetingComments", "Report")', data, function (response) {
+                $("#freeTextArea").val(response);
+            });
         });
 
-        $.getJSON('@Url.Action("")')
+        $("#saveFreeTextModal").on("click", function () {
+            var freeTextAreaValue = $("#freeTextArea").val();
+            var data = {
+                ReportSectionType: freeTextReportSectonType,
+                Id: freeTextId,
+                FreeText: freeTextAreaValue
+            };
+            $.post('@Url.Action("SaveMeetingComments", "Report")', data, function (response)
+            {
+                if (response.Success) {
+                    $(".close").click();
+                } else {
+                    ProcessExceptionMessage(response);
+                    $(".close").click();
+                }
+            })
+        });
 
 
     }());
