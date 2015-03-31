@@ -18,12 +18,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public int Number { get; private set; }
 
-        /// <summary>
-        /// The number for the change proposal. 
-        /// </summary>
-        /// <remarks>This is stored rather than derived each time  as this portion of the cp can never change</remarks>
-        public string LongNumber { get; private set; }
-    
+            
         /// <summary>
         /// Change proposed is mandatory for implementation by National and NATO systems
         /// </summary>
@@ -44,7 +39,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public override string DocumentNumber
         {
-            get { return string.Format("{0}-R{1}", LongNumber, GetLatestRevision().RevisionNumber); }
+            get { return string.Format("{0}-R{1}", DocumentNumberBase, GetLatestRevision().RevisionNumber); }
         }
 
         /// <summary>
@@ -94,9 +89,9 @@ namespace Nato.Cms.Models.Domain
         /// <param name="type"></param>
         /// <param name="id"></param>
         public ChangeProposal(string longNumber,DocumentOwner originator,  ConfigurationItem configurationItem, int number,CapabilityTeamDocumentType type, int id = default(int))
-            : base(originator,type, id)
+            : base(longNumber,originator,type, id)
         {
-            LongNumber = longNumber;
+           
             ConfigurationItem = configurationItem;
             Number = number;
         }

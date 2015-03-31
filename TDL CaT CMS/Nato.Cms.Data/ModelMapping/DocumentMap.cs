@@ -11,6 +11,7 @@ namespace Nato.Cms.Data.ModelMapping
             HasKey(d => d.Id);
             Property(d => d.Title).IsRequired();
             HasMany(d => d.Revisions).WithRequired(r => r.Document);
+            Property(d => d.DocumentNumberBase).IsRequired();
             HasRequired(d => d.Type);
             Ignore(d => d.DocumentNumber);
         }

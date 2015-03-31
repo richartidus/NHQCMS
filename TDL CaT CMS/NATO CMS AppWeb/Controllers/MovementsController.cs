@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Date = movement.MovedTime,
                     Meeting = movement.Meeting.Number,
                     Section = movement.Section.Name,
-                    ChangeProposalNumber = movement.ChangeProposal.LongNumber,
+                    ChangeProposalNumber = movement.ChangeProposal.DocumentNumberBase,
                     ChangeProposalId =  movement.ChangeProposal.Id
                 };
 

@@ -30,6 +30,11 @@ namespace Nato.Cms.Models.Domain
         /// Identifying number for the document 
         /// </summary>
         public abstract string DocumentNumber { get; }
+
+        /// <summary>
+        /// The base part of the document number that will not change
+        /// </summary>
+        public string DocumentNumberBase { get; private set; }
     
         /// <summary>
         /// Revisions for this document
@@ -56,12 +61,14 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="originator">Originator of the document</param>
+        /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        protected Document(DocumentOwner originator,DocumentType type, int id = default(int))
+        protected Document(string documentNumberBase ,DocumentOwner originator,DocumentType type, int id = default(int))
             : base(id)
         {
             Originator = originator;
             Type = type;
+            DocumentNumberBase = documentNumberBase;
         }
       
         /// <summary>

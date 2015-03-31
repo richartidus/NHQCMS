@@ -230,13 +230,26 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
+                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
+                   GetRepository<User>(), GetRepository<Account>()).CmsUser;
+                var originator = currentUser.GetParticipatingEntity();
+                
+                var informationPaperType =
+                    GetRepository<PaperDocumentType>().GetInformationPaperType();
+
+                //var informationPaper = new Paper(originator,informationPaperType);
+                //informationPaper.Title = model.Title;
+                
+
+
+
+                
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
+               
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-                var originator = currentUser.GetParticipatingEntity();
+               
 
                 var documentNumber = GetWorkingInformationPaperDocumentNumberPrefix(currentMeeting, DocumentTypes.InformationPaper, originator);
                 documentNumber += model.Title;

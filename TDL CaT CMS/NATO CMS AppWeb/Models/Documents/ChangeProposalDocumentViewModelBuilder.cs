@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         public override string GetDocumentNumber()
         {
-            return m_changePropsal.LongNumber;
+            return m_changePropsal.DocumentNumberBase;
         }
     }
 }

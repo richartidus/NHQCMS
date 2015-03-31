@@ -57,6 +57,7 @@
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
     <Compile Include="Extensions\DocumentOwnerRepository.cs" />
+    <Compile Include="Extensions\DocumentTypeRepository.cs" />
     <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
     <Compile Include="Extensions\DocumentRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
@@ -516,9 +517,9 @@
     <Compile Include="Migrations\201503261650443_AddMeetingForeignKeyToMovement.Designer.cs">
       <DependentUpon>201503261650443_AddMeetingForeignKeyToMovement.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.cs" />
-    <Compile Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.Designer.cs">
-      <DependentUpon>201503300841450_AddShowOnCreationToDocumentType.cs</DependentUpon>
+    <Compile Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.cs" />
+    <Compile Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.Designer.cs">
+      <DependentUpon>201503310813258_MoveLongNumberToDocumentBaseClass.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1065,8 +1066,8 @@
     <EmbeddedResource Include="Migrations\201503261650443_AddMeetingForeignKeyToMovement.resx">
       <DependentUpon>201503261650443_AddMeetingForeignKeyToMovement.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.resx">
-      <DependentUpon>201503300841450_AddShowOnCreationToDocumentType.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.resx">
+      <DependentUpon>201503310813258_MoveLongNumberToDocumentBaseClass.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

@@ -437,7 +437,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var document = dvl.Revision.Document as ChangeProposal;
                        
-            var proposalNumber = string.Format("{0}-R{1}",document.LongNumber,dvl.Revision.RevisionNumber);
+            var proposalNumber = string.Format("{0}-R{1}",document.DocumentNumberBase,dvl.Revision.RevisionNumber);
 
 
 

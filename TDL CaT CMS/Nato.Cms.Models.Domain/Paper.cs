@@ -18,10 +18,8 @@ namespace Nato.Cms.Models.Domain
         /// <param name="originator">Originator of paper</param>
         /// <param name="type">Type of paper</param>
         /// <param name="id">Database id of paper</param>
-        public Paper(DocumentOwner originator,PaperDocumentType type, int id = default(int)):base(originator,type,id)
-        {
-           
-        }
+        public Paper(string documentNumberBase, DocumentOwner originator,PaperDocumentType type, int id = default(int)):base(documentNumberBase,originator,type,id)
+        {}
 
         /// <summary>
         /// Parameterless constructor for EF lazy loading.
@@ -33,7 +31,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public override string DocumentNumber
         {
-            get { throw new NotImplementedException(); }
+            get { return string.Format("{0}-{1}",DocumentNumberBase,Title); }
         }
     }
 

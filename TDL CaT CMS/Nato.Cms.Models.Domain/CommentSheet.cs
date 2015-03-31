@@ -16,7 +16,8 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>        
-        public CommentSheet(DocumentOwner originator,CapabilityTeamDocumentType type, int id = default(int)) : base(originator,type,id)
+        public CommentSheet(string documentNumberBase, DocumentOwner originator, CapabilityTeamDocumentType type, int id = default(int))
+            : base(documentNumberBase, originator, type, id)
         {
       
         }
