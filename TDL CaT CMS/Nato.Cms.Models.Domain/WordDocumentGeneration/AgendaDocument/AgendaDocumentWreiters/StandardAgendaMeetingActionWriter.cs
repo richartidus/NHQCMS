@@ -10,7 +10,7 @@ using NatoBusinessObjects.Collections;
 using DocumentFormat.OpenXml;
 using BusinessLogicLayer.BusinessObjectHandlers;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters
 {
     class StandardAgendaMeetingActionWriter : IMeetingActionWriter
     {

@@ -5,7 +5,7 @@ using System.Text;
 using DocumentFormat.OpenXml.Wordprocessing;
 using NatoBusinessObjects.Interfaces;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces
 {
     /// <summary>
     /// Objects that implement this interface write content for a word processing document report for the TDL CaT 

@@ -5,7 +5,7 @@ using System.Text;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration
 {
     /// <summary>
     /// Responsible for producing a standard Nato Document header and appending to a word document

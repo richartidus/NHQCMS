@@ -5,7 +5,7 @@ using System.Text;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration
 {
     /// <summary>
     /// Responsible for creating a footer to append against the document

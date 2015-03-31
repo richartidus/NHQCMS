@@ -9,7 +9,7 @@ using Borwell.Library.Xml.OpenXml.Wordprocessing;
 using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters;
 using Borwell.Library.Xml.DocumentGeneration;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>
     /// Responsible for writing the agenda document body

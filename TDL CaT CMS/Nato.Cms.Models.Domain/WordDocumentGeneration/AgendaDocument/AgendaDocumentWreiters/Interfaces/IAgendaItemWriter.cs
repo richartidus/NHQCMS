@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using NatoBusinessObjects.BasicObjects;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces
 {
     interface IAgendaItemWriter : INatoReportContentWriter<AgendaItem>
     {

@@ -12,7 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters
 {
     class HyperlinkedAgendaMeetingActionWriter : IMeetingActionWriter
     {

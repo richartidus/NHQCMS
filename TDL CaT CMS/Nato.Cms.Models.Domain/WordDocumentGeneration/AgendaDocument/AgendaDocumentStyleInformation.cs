@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>Static class Constaining important style information</summary>
     public static class AgendaDocumentStyleInformation

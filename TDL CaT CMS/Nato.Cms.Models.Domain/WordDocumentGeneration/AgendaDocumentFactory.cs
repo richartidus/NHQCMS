@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration
 {
     public static class AgendaDocumentFactory
     {

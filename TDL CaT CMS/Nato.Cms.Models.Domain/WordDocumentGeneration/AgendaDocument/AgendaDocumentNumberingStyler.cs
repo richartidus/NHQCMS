@@ -5,7 +5,7 @@ using System.Text;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Borwell.Library.Xml.DocumentGeneration;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>
     /// Responsible for adding the numbering styles to the word document

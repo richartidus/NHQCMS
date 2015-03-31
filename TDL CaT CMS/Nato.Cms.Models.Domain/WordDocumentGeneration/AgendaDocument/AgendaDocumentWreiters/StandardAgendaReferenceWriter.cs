@@ -7,7 +7,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using NatoBusinessObjects.BasicObjects;
 using Borwell.Library.Xml.OpenXml.Wordprocessing;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters
 {
     class StandardAgendaReferenceWriter : IAgendaReferenceWriter
     {

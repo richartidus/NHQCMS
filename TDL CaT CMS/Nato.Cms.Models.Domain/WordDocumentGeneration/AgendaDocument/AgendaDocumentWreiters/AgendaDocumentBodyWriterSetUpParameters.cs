@@ -5,7 +5,7 @@ using System.Text;
 using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters
 {
     /// <summary>
     /// Contains the information required by the agenda document body to write the body of the agenda to a word document body

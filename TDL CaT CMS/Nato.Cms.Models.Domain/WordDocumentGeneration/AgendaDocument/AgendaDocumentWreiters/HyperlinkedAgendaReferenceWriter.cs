@@ -10,7 +10,7 @@ using Borwell.Library.Xml.OpenXml.Wordprocessing;
 using Borwell.Library.Xml.DocumentGeneration;
 using NatoBusinessObjects.Interfaces;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters
 {
     class HyperlinkedAgendaReferenceWriter : IAgendaReferenceWriter
     {

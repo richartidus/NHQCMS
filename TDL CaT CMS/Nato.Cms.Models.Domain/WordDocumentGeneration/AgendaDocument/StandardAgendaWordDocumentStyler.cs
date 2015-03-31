@@ -7,7 +7,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Borwell.Library.Xml.OpenXml.Wordprocessing;
 using Borwell.Library.Xml.DocumentGeneration;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>
     /// Defines all the correct styles for the standard word document

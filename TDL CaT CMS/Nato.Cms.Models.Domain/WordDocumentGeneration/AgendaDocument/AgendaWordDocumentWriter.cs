@@ -9,7 +9,7 @@ using System.IO;
 using BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces;
 using Borwell.Library;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {
     public class AgendaWordDocument : DocumentWriterBase, IDocumentWriter, IDisposable
     {

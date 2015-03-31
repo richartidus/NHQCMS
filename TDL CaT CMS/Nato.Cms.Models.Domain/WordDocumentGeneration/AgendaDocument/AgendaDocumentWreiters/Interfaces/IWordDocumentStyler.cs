@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using Borwell.Library.Xml.DocumentGeneration;
 
-namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces
+namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces
 {
     interface IWordDocumentStyler
     {
