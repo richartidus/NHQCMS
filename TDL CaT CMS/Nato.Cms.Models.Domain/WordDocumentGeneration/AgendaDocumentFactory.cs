@@ -55,7 +55,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
         private static string DetermineWordFileName(Agenda agenda)
         {
 
-            string meetingNumber = agenda.Meeting.MeetingNumber;
+            string meetingNumber = agenda.Meeting.Number.ToString();
 
             return DetermineWordFileName(meetingNumber);
         }
