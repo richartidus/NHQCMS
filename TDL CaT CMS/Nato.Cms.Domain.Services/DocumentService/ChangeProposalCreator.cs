@@ -58,8 +58,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 SetServerDocumentProperties(document, GetCpProperties());
 
                 //Associated CPs and Movements are not stored as properties and need to be set here.
-                SetContentControlValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalModel.MultiDocumentGroup));
-                SetContentControlValue(document, "Movements", GetMovementsContentBlock());
+                SetContentControlBlockValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalModel.MultiDocumentGroup));
+                SetContentControlBlockValue(document, "Movements", GetMovementsContentBlock());
+                SetContentControlRunValue(document, "CoordinatedImplementationDisplay", GetCoordinatedImplementationContentRun());
 
                 document.MainDocumentPart.Document.Save();
                 document.Close();
@@ -67,6 +68,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             templateStream.Position = 0;
             return templateStream;
+        }
+
+        /// <summary>
+        /// Gets the content run for the Co-ordinated Implementation section of the Change Proposal.
+        /// </summary>
+        /// <returns>SdtContentRun containing co-ordinated implementation required / not required.</returns>
+        private SdtContentRun GetCoordinatedImplementationContentRun()
+        {
+            return new SdtContentRun(new Run(new Text(GetCoordinatedImplementationDisplayText())));
+        }
+
+        /// <summary>
+        /// Gets the string to show on the Change Proposal for Co-ordinated Implementation.
+        /// </summary>
+        /// <returns>Display text for co-ordinated implementation.</returns>
+        private string GetCoordinatedImplementationDisplayText()
+        {
+            const string CIR_REQUIRED = "Required.";
+            const string CIR_NOT_REQUIRED = "Not required.";
+
+            return m_changeProposalModel.CoordinatedImplementation ? CIR_REQUIRED : CIR_NOT_REQUIRED;
         }
 
         /// <summary>
@@ -79,6 +101,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             properties.Add("ConfigurationItem", m_changeProposalModel.ConfigurationItem.Name);
             properties.Add("DocumentGroup", m_changeProposalModel.Group.DocumentPrefix);
+
+            //Booleans need to be stored as lower cased strings.
             properties.Add("CoordinatedImplementation", m_changeProposalModel.CoordinatedImplementation.ToString().ToLower());
 
             return properties;

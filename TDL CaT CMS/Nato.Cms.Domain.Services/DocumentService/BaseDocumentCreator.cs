@@ -193,13 +193,28 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="document">The document containing the content control to change.</param>
         /// <param name="controlTag">The Tag property of the content control to change.</param>
         /// <param name="newContent">The new SdtContentBlock to use for the content control.</param>
-        protected static void SetContentControlValue(WordprocessingDocument document, string controlTag, SdtContentBlock newContent)
+        protected static void SetContentControlBlockValue(WordprocessingDocument document, string controlTag, SdtContentBlock newContent)
         {
             var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
             var controlBlock = sdtBlocks.First(block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
 
             controlBlock.SdtContentBlock = newContent;
             RemovePlaceholders(controlBlock);
+        }
+
+        /// <summary>
+        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
+        /// </summary>
+        /// <param name="document">The document containing the content control to change.</param>
+        /// <param name="controlTag">The Tag property of the content control to change.</param>
+        /// <param name="newContent">The new SdtContentRun to use for the content control.</param>
+        protected static void SetContentControlRunValue(WordprocessingDocument document, string controlTag, SdtContentRun newContent)
+        {
+            var sdtRuns = document.MainDocumentPart.Document.Descendants<SdtRun>();
+            var controlRun = sdtRuns.First(run => run.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+
+            controlRun.SdtContentRun = newContent;
+            RemovePlaceholders(controlRun);
         }
 
         /// <summary>
