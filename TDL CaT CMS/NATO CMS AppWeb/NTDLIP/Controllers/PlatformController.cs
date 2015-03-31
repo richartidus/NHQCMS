@@ -90,13 +90,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var platformRepo = GetRepository<Platform>();
             var domainModel = ConvertToDomainModel(model);
+            model = AppendModelLists(model);
             if (ModelState.IsValid)
             {
                 platformRepo.Save(domainModel);
             }
-            return RedirectToAction("Index", new { groupId = 3});
+            else
+            {
+            }
+            return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
         }
 
+
+        private PlatformDetailsViewModel AppendModelLists(PlatformDetailsViewModel model)
+        {
+            var services = GetRepository<Service>().Get();
+            var roles = GetRepository<PlatformRole>().Get();
+            model.Services = new SelectList(services, "Id", "Name");
+            model.Roles = new SelectList(roles, "Id", "Name");
+            return model;
+        }
 
         /// <summary>
         /// Returns the view for platform details
@@ -270,14 +283,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     RoleName = platform.Role == null ? "" : platform.Role.Name,
                     DataLinks = CreateDataLinkModels(platform.DataLinks),
                     Comment = platform.Comment,
-                    RetirementYear = platform.RetirementDate == null ? null : platform.RetirementDate.Value.Year.ToString(),
-                    SourceReleaseDate = platform.SourceReleaseDate.Year.ToString()
+                    RetirementYear = (platform.RetirementDate == null) ? default(int) : platform.RetirementDate.Value.Year,
+                    SourceReleaseDate = platform.SourceReleaseDate.Year
                 };
 
-                var services = GetRepository<Service>().Get();
-                var roles = GetRepository<PlatformRole>().Get();
-                model.Services = new SelectList(services, "Id", "Name");
-                model.Roles = new SelectList(roles, "Id", "Name");
+                model = AppendModelLists(model);
 
             return model;
         }

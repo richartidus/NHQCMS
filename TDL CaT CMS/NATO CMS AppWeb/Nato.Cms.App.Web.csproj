@@ -565,12 +565,6 @@
     <Content Include="Views\Nation\Index.cshtml" />
     <Content Include="Views\Nation\New.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
-    <Content Include="Views\Classification\Community\Index.cshtml" />
-    <Content Include="Views\Classification\Community\New.cshtml" />
-    <Content Include="Views\Classification\Community\Update.cshtml" />
-    <Content Include="Views\Classification\Index.cshtml" />
-    <Content Include="Views\Classification\New.cshtml" />
-    <Content Include="Views\Classification\Update.cshtml" />
     <Content Include="Views\Group\Manage.cshtml" />
     <Content Include="Views\Group\New.cshtml" />
     <Content Include="Views\Group\Update.cshtml" />
@@ -616,7 +610,6 @@
     <Content Include="Views\Navigation\_NavBarBlank.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
     <Content Include="Views\Nation\Delete.cshtml" />
-    <Content Include="Views\Classification\Delete.cshtml" />
     <Content Include="Views\Documents\PendingDocuments.cshtml" />
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
@@ -632,7 +625,6 @@
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
     <Content Include="Views\Voting\VotingPeriodDocumentsIndex.cshtml" />
     <Content Include="Views\Voting\NewVotingPeriod.cshtml" />
-    <Content Include="Views\Classification\Community\Delete.cshtml" />
     <Content Include="Views\Releasability\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
@@ -680,6 +672,14 @@
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
     <Content Include="Views\Group\Edit.cshtml" />
+    <Content Include="Views\Community\Delete.cshtml" />
+    <Content Include="Views\Community\Index.cshtml" />
+    <Content Include="Views\Community\New.cshtml" />
+    <Content Include="Views\Community\Update.cshtml" />
+    <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Classification\Index.cshtml" />
+    <Content Include="Views\Classification\New.cshtml" />
+    <Content Include="Views\Classification\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,7 +1,7 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
 @model PlatformDetailsViewModel 
 @Html.AntiForgeryToken()
-@using (Html.BeginForm("Edit", "Platform", FormMethod.Post, new { @class = "form-horizontal" }))
+@using (Html.BeginForm("Edit", "Platform", FormMethod.Post, new { @class = "form-horizontal", @id="PlatformForm" }))
 {
     <div class="row">
         <div class="col-md-6">
@@ -62,6 +62,7 @@
                 @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.TextBoxFor(m => m.RetirementYear, new { @class = "form-control", @id = "RetirementYear" })
+      
                 </div>
             </div>
         </div>
@@ -112,11 +113,31 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-7 col-sm-7">
+            @Html.ValidationSummary()
+        </div>
     </div>
-    <input type="submit" value="save" />
+    <input type="button" onclick="SavePlatform()" id="save" value="save" />
 }
 
 <script type="text/javascript">
+
+    function SavePlatform()
+    {
+        var form = $('#PlatformForm').serialize();
+        $.ajax({
+            url: '@Url.Action("Edit", "Platform")',
+            datatype: 'json',
+            type: "POST",
+            data : form,
+            success: function(postData) {
+                $('#platformDetailsBody').html(postData);
+            },
+            error: function() {alert("Failed!")}
+        
+        });
+    }
+
 
     function PopulateDataLink(dataLinkId) {
 
