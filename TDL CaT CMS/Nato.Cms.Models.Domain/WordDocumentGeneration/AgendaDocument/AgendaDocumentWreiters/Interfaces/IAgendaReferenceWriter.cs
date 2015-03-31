@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using NatoBusinessObjects.BasicObjects;
 
-namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces
+namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.AgendaDocumentWriters.Interfaces
 {
-    interface IAgendaReferenceWriter
+    interface IAgendaReferenceWriter : INatoReportContentWriter<AgendaReference>
     {
     }
 }
