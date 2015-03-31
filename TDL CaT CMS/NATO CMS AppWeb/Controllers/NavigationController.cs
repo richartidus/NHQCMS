@@ -125,6 +125,9 @@ namespace Nato.Cms.App.Web.Controllers
                 model.GroupUserRole = currentUser.GetRoleInGroup(group);
                 model.NtdlipActive = false;
 
+                if (group.Id.Equals(3))
+                    model.NtdlipActive = true;
+
                 result = PartialView("_SideBar", model);
             }
 
