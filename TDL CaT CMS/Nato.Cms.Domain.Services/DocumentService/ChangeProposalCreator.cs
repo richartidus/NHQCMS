@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 document.PackageProperties.Title = m_model.Title;
 
-                SetContentControlValue(document, "Movements", "MOVEMENTSTEST");
+                SetContentControlValue(document, "Movements", "None.");
                 SetContentControlValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalModel.MultiDocumentGroup));
 
                 document.MainDocumentPart.Document.Save();
