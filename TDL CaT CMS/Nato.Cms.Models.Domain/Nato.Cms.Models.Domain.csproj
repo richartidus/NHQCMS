@@ -123,6 +123,28 @@
     <Compile Include="Account.cs" />
     <Compile Include="VotingHistory.cs" />
     <Compile Include="VotingPeriod.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocumentFactory.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentNumberingStyler.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentStyleInformation.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\AgendaDocumentBodyWriterSetUpParameters.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\HyperlinkedAgendaMeetingActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\HyperlinkedAgendaReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\Interfaces\IAgendaContentWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\Interfaces\IAgendaItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\Interfaces\IAgendaReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\Interfaces\IMeetingActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\Interfaces\ISectionHeaderWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\Interfaces\IWordDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\StandardAgendaItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\StandardAgendaMeetingActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\StandardAgendaReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWreiters\StandardAgendaSectionHeaderWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaWordDocumentWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\StandardAgendaWordDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\ZipFolderAgendaDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\StandardNatoDocumentFooterCreator.cs" />
+    <Compile Include="WordDocumentGeneration\StandardNatoDocumentHeaderCreator.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
@@ -137,6 +159,7 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
