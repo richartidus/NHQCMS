@@ -8,8 +8,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentModels
 {
     public class WDAction : INatoBusinessObject
     {
-        public int Order { get; set; }
-
         public string Title { get; set; }
+
     }
 }

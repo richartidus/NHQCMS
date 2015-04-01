@@ -9,6 +9,11 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain.WordDocumentModels;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
+using System.Xml.Linq;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
+using Nato.Cms.Models.Domain.WordDocumentGeneration;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -137,6 +142,24 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = default(FileStreamResult);
             var agendaSectionHeaders = GetAgendaMeeting(meetingId);
             var agendaWordDocumentModel = BuildAgendaWordDocumentModel(agendaSectionHeaders);
+
+            var document = new XDocument();
+            document.Add(agendaWordDocumentModel);
+
+            using (AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document))
+            {
+                Response.BufferOutput = true;
+                Response.Clear();
+                Response.ClearHeaders();
+                Response.AddHeader("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+                Response.AddHeader("Content-Disposition", "attachment; filename=\"" + wordDoc.DocumentName + ".docx\"");
+                wordDoc.WriteDocument(Response.OutputStream);
+                //clear the response ready for use by others
+                Response.Flush();
+                Response.End();
+                connection.Close();
+            }
+
         }
 
         private WDAgenda BuildAgendaWordDocumentModel(IEnumerable<SectionHeader> sectionHeaders)

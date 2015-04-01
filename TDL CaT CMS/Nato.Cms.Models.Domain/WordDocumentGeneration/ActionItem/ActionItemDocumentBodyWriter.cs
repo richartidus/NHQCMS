@@ -1,12 +1,16 @@
+using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Library.Xml.DocumentGeneration;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
-    class ActionItemDocumentBodyWriter
+    public class ActionItemDocumentBodyWriter
     {
         WordprocessingDocumentFacade m_Document = default(WordprocessingDocumentFacade);
         XDocument m_aiXmlReport = default(XDocument);
