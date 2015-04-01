@@ -439,6 +439,7 @@
     <Compile Include="Migrations\201503301111598_AddedFKToMeetingActionItem.cs" />
     <Compile Include="Migrations\201503301111598_AddedFKToMeetingActionItem.Designer.cs">
       <DependentUpon>201503301111598_AddedFKToMeetingActionItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.cs" />
     <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.Designer.cs">
       <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
@@ -940,16 +941,17 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503301111598_AddedFKToMeetingActionItem.resx">
       <DependentUpon>201503301111598_AddedFKToMeetingActionItem.cs</DependentUpon>
-    <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
-      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201503171207295_RemovedIdHomeLinks.resx">
-      <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201503261309056_AddHomeLinkForeignKey.resx">
-      <DependentUpon>201503261309056_AddHomeLinkForeignKey.cs</DependentUpon>
-    </EmbeddedResource>
-  </ItemGroup>
+      </EmbeddedResource>
+      <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
+        <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+      </EmbeddedResource>
+      <EmbeddedResource Include="Migrations\201503171207295_RemovedIdHomeLinks.resx">
+        <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
+      </EmbeddedResource>
+      <EmbeddedResource Include="Migrations\201503261309056_AddHomeLinkForeignKey.resx">
+        <DependentUpon>201503261309056_AddHomeLinkForeignKey.cs</DependentUpon>
+      </EmbeddedResource>
+    </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
