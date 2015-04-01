@@ -19,6 +19,15 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Name { get; private set; }
 
+        public string FullFileName
+        {
+            get
+            {
+                return string.Format("{0}.{1}",Name,Type.Extension);
+             
+            }
+        }
+
         /// <summary>
         /// Time the file was uploaded
         /// </summary>

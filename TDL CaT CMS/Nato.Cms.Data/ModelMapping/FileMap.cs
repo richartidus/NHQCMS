@@ -14,6 +14,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(f => f.Name).IsRequired();
             Property(f => f.UploadedDate).IsRequired();
             HasRequired(f => f.Type);
+            Ignore(f => f.FullFileName);
         }
     }
 }

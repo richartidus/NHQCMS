@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Model containing additional meta data used in Change Proposals.
         /// </summary>
-        private readonly ChangeProposalModel m_changeProposalModel;
+        private readonly ChangeProposal m_changeProposalDocument;
 
         /// <summary>
         /// ID of the style in Word to use for content in a Change Proposal list.
@@ -34,11 +34,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Creates a new ChangeProposalCreator.
         /// </summary>
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
-        /// <param name="model">Data to use when creating the Change Proposal.</param>
-        public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposalModel model)
-            : base(sharePointContext, SharePointContentTypes.CHANGE_PROPOSAL, model)
+        /// <param name="document">Data to use when creating the Change Proposal.</param>
+        public ChangeProposalCreator(ClientContext sharePointContext, ChangeProposal document)
+            : base(sharePointContext, SharePointContentTypes.CHANGE_PROPOSAL, document)
         {
-            m_changeProposalModel = model;
+            m_changeProposalDocument = document;
         }
 
         /// <summary>
@@ -52,13 +52,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             using (var document = WordprocessingDocument.Open(templateStream, true))
             {
                 document.ChangeDocumentType(WordprocessingDocumentType.Document);
-                
-                document.PackageProperties.Title = Model.Title;
+
+                document.PackageProperties.Title = m_changeProposalDocument.Title;
 
                 SetServerDocumentProperties(document, GetCpProperties());
 
                 //Associated CPs and Movements are not stored as properties and need to be set here.
-                SetContentControlBlockValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalModel.MultiDocumentGroup));
+                SetContentControlBlockValue(document, "AssociatedCPs", GetAssociatedCPsContentBlock(m_changeProposalDocument.ChangeProposalGroup));
                 SetContentControlBlockValue(document, "Movements", GetMovementsContentBlock());
                 SetContentControlRunValue(document, "CoordinatedImplementationDisplay", GetCoordinatedImplementationContentRun());
 
@@ -88,7 +88,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             const string CIR_REQUIRED = "Required.";
             const string CIR_NOT_REQUIRED = "Not required.";
 
-            return m_changeProposalModel.CoordinatedImplementation ? CIR_REQUIRED : CIR_NOT_REQUIRED;
+            return m_changeProposalDocument.CoordinatedImplementationRequired ? CIR_REQUIRED : CIR_NOT_REQUIRED;
         }
 
         /// <summary>
@@ -99,11 +99,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var properties = GetBaseProperties();
 
-            properties.Add("ConfigurationItem", m_changeProposalModel.ConfigurationItem.Name);
-            properties.Add("DocumentGroup", m_changeProposalModel.Group.DocumentPrefix);
+            properties.Add("ConfigurationItemEdition", m_changeProposalDocument.ConfigurationItem.Name);
+            properties.Add("DocumentGroup", m_changeProposalDocument.GetRevision(m_changeProposalDocument.RevisionNumber).Meeting.Group.DocumentPrefix);
 
             //Booleans need to be stored as lower cased strings.
-            properties.Add("CoordinatedImplementation", m_changeProposalModel.CoordinatedImplementation.ToString().ToLower());
+            properties.Add("CoordinatedImplementation", m_changeProposalDocument.CoordinatedImplementationRequired.ToString().ToLower());
 
             return properties;
         }

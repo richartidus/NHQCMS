@@ -19,16 +19,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Releasability Releasability { get; set; }
 
         /// <summary>
-        /// The Working Paper's document date.
-        /// </summary>
-        public DateTime DocumentDate { get; set; }
-
-        /// <summary>
-        /// The Document Number of the Working Paper.
-        /// </summary>
-        public string DocumentNumber { get; set; }
-
-        /// <summary>
         /// The title of the Working Paper.
         /// </summary>
         public string Title { get; set; }
@@ -39,13 +29,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Meeting Meeting { get; set; }
 
         /// <summary>
-        /// The revision of the Working Paper.
-        /// </summary>
-        public int Revision { get; set; }
-
-        /// <summary>
         /// The owner of the Working Paper.
         /// </summary>
-        public DocumentOwner Originator { get; set; }
+        public User Author { get; set; }
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -25,8 +26,8 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         public override string GetDocumentNumber()
         {
-            var paperViewModel = m_ViewModel as PaperViewModel;
-            return paperViewModel.DocumentNumber;
+            var paper = m_Document as Paper;
+            return paper.DocumentNumber;
         }
     }
 }

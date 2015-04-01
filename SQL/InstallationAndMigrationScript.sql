@@ -467,14 +467,14 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
-	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate") VALUES	
-		(1,'Working Paper',0,'PaperDocumentType',0,1),
-		(2,'Information Paper',0,'PaperDocumentType',0,1),
-		(3,'Document',1,'PaperDocumentType',0,0),
-		(4,'Note',1,'PaperDocumentType',0,0),
-		(5,'Presentation',0,'PaperDocumentType',0,0),
-		(6,'Change Proposal',0,'CapabilityTeamDocumentType',0,1),
-		(7,'Comment Sheet',0,'CapabilityTeamDocumentType',0,0);
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton") VALUES	
+		(1,'Working Paper',0,'PaperDocumentType',0,1,'WP'),
+		(2,'Information Paper',0,'PaperDocumentType',0,1,'IP'),
+		(3,'Document',1,'PaperDocumentType',0,0,null),
+		(4,'Note',1,'PaperDocumentType',0,0,null),
+		(5,'Presentation',0,'PaperDocumentType',0,0,'PT'),
+		(6,'Change Proposal',0,'CapabilityTeamDocumentType',0,1,null),
+		(7,'Comment Sheet',0,'CapabilityTeamDocumentType',0,0,null);
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] OFF
 
 
@@ -725,10 +725,10 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 
 
 --Add to Document
-	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
+	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
 		SELECT n.newNationId,
 			LTRIM(RTRIM(d.title)),
-			6,d.dlcpId,0
+			6,d.dlcpId,0,d.longNumber
 			FROM @CMDBChangeProposals d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
@@ -737,8 +737,8 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 
 --Add to Change Proposal
 
-		INSERT INTO [cms].[dbo].[ChangeProposal](id,LongNumber,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroup_Id)
-		SELECT db.Id,d.longNumber, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,db.cmdbid,
+		INSERT INTO [cms].[dbo].[ChangeProposal](id,Number,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition_Id,ConfigurationItem_Id,EditionIncorporatedIn_Id,cmdbid,ChangeProposalGroup_Id)
+		SELECT db.Id, d.dlcpNumber,d.CoordinatedImplementationRequired,d.NatoEffectiveDate,d.TargetEdition,d.ConfigurationItem,d.EditionIncorporatedIn,db.cmdbid,
 			CASE WHEN ml.Id IS NOT NULL THEN ml.Id ELSE
 			CASE WHEN co.id	IS NOT NULL THEN co.Id ELSE NULL END END
 			FROM @CMDBChangeProposals d
@@ -914,10 +914,10 @@ BEGIN
 
 
 	--A document
-	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
+	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
 		SELECT n.newNationId,
 			LTRIM(RTRIM(d.FileName)),
-			7,d.id,0
+			7,d.id,0,LTRIM(RTRIM(d.FileName))
 			FROM @CommentSheets d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			
@@ -1005,10 +1005,10 @@ BEGIN
 
 	--A document
 
-	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived)
+	 INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
 		SELECT n.newNationId,
 			LTRIM(RTRIM(d.title)),
-			t.Id,d.id,0
+			t.Id,d.id,0,LTRIM(RTRIM(d.title))
 			FROM @CMDBDocuments d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[DocumentType] t on d.type = t.Name

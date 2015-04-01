@@ -19,24 +19,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         public string GetChangeProposalDocumentNumber
-            (ChangeProposalType type, ConfigurationItem configurationItem, MultiDocumentGroup existingMultiDocumentGroup, Models.Domain.User user, Meeting meeting, int revision)
+            (ChangeProposalType type, ConfigurationItem configurationItem, DocumentOwner originator, Meeting meeting,MultiDocumentGroup existingMultiDocumentGroup= default (MultiDocumentGroup))
         {
-            var documentRelevancy = GetDocumentRelevancyNumber(type, existingMultiDocumentGroup);
-            var nextChangeProposalNumber = GetNextChangeProposalNumber(configurationItem);
+            var documentRelevancy = GetDocumentRelevancyNumber(type, existingMultiDocumentGroup,meeting);
+            var nextChangeProposalNumber = GetNextChangeProposalNumber(configurationItem,meeting);
 
-            var documentNumber = string.Format("{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}-R{6}",
+            var documentNumber = string.Format("{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}",
                 configurationItem.Group.DocumentPrefix,
                 documentRelevancy,
                 nextChangeProposalNumber,
                 configurationItem.Abbreviation,
-                user.GetParticipatingEntity().Abbreviation,
-                meeting.Number,
-                revision);
+                originator.Abbreviation,
+                meeting.Number);
 
             return documentNumber;
         }
 
-        private string GetDocumentRelevancyNumber(ChangeProposalType type, MultiDocumentGroup existingMultiDocumentGroup)
+        private string GetDocumentRelevancyNumber(ChangeProposalType type, MultiDocumentGroup existingMultiDocumentGroup,Meeting meeting)
         {
             var documentRelevancyNumber = default(string);
 
@@ -51,6 +50,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     {
                         multiLinkNumber = existingMultiDocumentGroup.Number;
                     }
+                    else
+                    {
+                        multiLinkNumber = GetNextMultiLinkNumber(meeting.Group);
+                    }
                     documentRelevancyNumber = string.Format("MD{0:D3}", multiLinkNumber);
                     break;
             }
@@ -58,11 +61,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return documentRelevancyNumber;
         }
 
-        private int GetNextChangeProposalNumber(ConfigurationItem configurationItem)
+        public int GetNextMultiLinkNumber(Group group)
+        {
+            var highestNumber  = m_unitOfWork.GetRepository<MultiDocumentGroup>().Get(documentGroup=> documentGroup.Group.Id == group.Id).Max(m => m.Number);
+            return highestNumber + 1;
+
+        }
+
+        public int GetNextChangeProposalNumber(ConfigurationItem configurationItem, Meeting meeting)
         {
             var nextChangeProposalNumber = 1;
 
-            var highestChangeProposal = GetHighestChangeProposal(configurationItem);
+            var highestChangeProposal = GetHighestChangeProposal(configurationItem,meeting);
             if (highestChangeProposal != null)
             {
                 nextChangeProposalNumber = highestChangeProposal.Number + 1;
@@ -71,10 +81,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return nextChangeProposalNumber;
         }
 
-        private ChangeProposal GetHighestChangeProposal(ConfigurationItem configurationItem)
+        private ChangeProposal GetHighestChangeProposal(ConfigurationItem configurationItem, Meeting meeting)
         {
             var highestChangeProposal = m_unitOfWork.GetRepository<ChangeProposal>()
-                .Get(changeProposal => changeProposal.ConfigurationItem.Id == configurationItem.Id)
+                .Get(changeProposal => changeProposal.ConfigurationItem.Id == configurationItem.Id && changeProposal.Revisions.FirstOrDefault().Meeting.Group.Id==meeting.Group.Id )
                 .OrderByDescending(changeProposal => changeProposal.Number)
                 .FirstOrDefault();
 

@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models
     public class PaperSearchHitViewModel
     {
         public int Id { get; set; }
-        public string Title { get; set; }
+        public string DocumentNumber { get; set; }
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
         public DateTime DateSubmitted { get; set; }
         public int MeetingSubmittedId { get; set; }

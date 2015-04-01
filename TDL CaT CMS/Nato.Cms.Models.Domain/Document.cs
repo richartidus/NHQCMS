@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
 using System.Linq;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -30,6 +32,11 @@ namespace Nato.Cms.Models.Domain
         /// Identifying number for the document 
         /// </summary>
         public abstract string DocumentNumber { get; }
+
+        /// <summary>
+        /// The base part of the document number that will not change
+        /// </summary>
+        public string DocumentNumberBase { get; private set; }
     
         /// <summary>
         /// Revisions for this document
@@ -38,6 +45,31 @@ namespace Nato.Cms.Models.Domain
         {
             get
             { return m_revisions; }
+        }
+
+
+        /// <summary>
+        /// Current classification for the document
+        /// </summary>
+        public Classification Classification
+        {
+            get
+            {
+                return Revisions.OrderByDescending(r => r.RevisionNumber)
+                    .First().Classification;
+            }            
+        }
+
+        /// <summary>
+        /// Current Releasability of the document 
+        /// </summary>
+        public Releasability Releasability
+        {
+            get
+            {
+                return Revisions.OrderByDescending(r => r.RevisionNumber)
+                    .First().Releasability;
+            }
         }
 
         /// <summary>
@@ -56,12 +88,14 @@ namespace Nato.Cms.Models.Domain
         /// Constructor
         /// </summary>
         /// <param name="originator">Originator of the document</param>
+        /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        protected Document(DocumentOwner originator,DocumentType type, int id = default(int))
+        protected Document(string documentNumberBase ,DocumentOwner originator,DocumentType type, int id = default(int))
             : base(id)
         {
             Originator = originator;
             Type = type;
+            DocumentNumberBase = documentNumberBase;
         }
       
         /// <summary>
@@ -89,7 +123,13 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public Revision GetRevision(int revisionNumber)
         {
-            return Revisions.First(r => r.RevisionNumber == revisionNumber);
+            return Revisions.FirstOrDefault(r => r.RevisionNumber == revisionNumber);
+        }
+
+        public int RevisionNumber
+        {
+            get{
+            return Revisions.OrderByDescending(r => r.RevisionNumber).First().RevisionNumber;}
         }
 
         /// <summary>
@@ -108,6 +148,43 @@ namespace Nato.Cms.Models.Domain
             }
             return latestRevision;
         }
+
+        public Revision GetDraft()
+        {
+            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
+        }
+
+        protected bool HasDraft()
+        {
+            var drafts =
+                Revisions.Count(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
+            return drafts > 0;
+        }
+
+        public void NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
+        {
+            CheckIsRevisable(meetingRaisedAt);
+            var newRevisionNumber = Revisions.Any() ? Revisions.Count() + 1 : 0;
+            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability);
+            Revisions.Add(newRevision);
+        }
+
+        private void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        {
+            if (HasDraft())
+            {
+                throw new CannotReviseDocumentException("The document already has a document in the draft/pending process");
+            }
+
+            AdditionalNewRevisionChecks(meetingToBeRaisedAt);
+
+
+           
+
+        }
+
+        protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
+   
 
     }
 }

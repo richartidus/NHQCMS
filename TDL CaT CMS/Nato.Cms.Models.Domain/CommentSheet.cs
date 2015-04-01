@@ -16,7 +16,8 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Constructor
         /// </summary>        
-        public CommentSheet(DocumentOwner originator,CapabilityTeamDocumentType type, int id = default(int)) : base(originator,type,id)
+        public CommentSheet(string documentNumberBase, DocumentOwner originator, CapabilityTeamDocumentType type, int id = default(int))
+            : base(documentNumberBase, originator, type, id)
         {
       
         }
@@ -27,6 +28,11 @@ namespace Nato.Cms.Models.Domain
         public override string DocumentNumber
         {
             get {return Title; }
+        }
+
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            //TODO: Additional checks required
         }
     }
 }

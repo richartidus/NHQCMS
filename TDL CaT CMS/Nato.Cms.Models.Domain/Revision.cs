@@ -97,27 +97,24 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         protected Revision() { }
 
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="revsionNumber"></param>
-        /// <param name="meeting"></param>
-        /// <param name="classification"></param>
-        /// <param name="releasability"></param>
-        /// <param name="file"></param>
-        /// <param name="id"></param>
-        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability, File file, int id = default (int))
+      
+        public Revision(int revsionNumber, Meeting meeting, Classification classification, Releasability releasability,int id = default (int))
             : base(id)
-        {
-            if (file == null)
-                throw new ArgumentNullException("file", "Revision must have an associated file");
-
+        {          
             Meeting = meeting;
             RevisionNumber = revsionNumber;
-            File = file;
             Classification = classification;
             Releasability = releasability;
         }
+
+        public void AttachFile(File file)
+        {
+            if (file == null)
+                throw new ArgumentNullException("file");
+
+            File = file;
+        }
+
 
     }
 }

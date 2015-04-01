@@ -57,8 +57,10 @@
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
     <Compile Include="Extensions\DocumentOwnerRepository.cs" />
+    <Compile Include="Extensions\DocumentTypeRepository.cs" />
     <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
     <Compile Include="Extensions\DocumentRepository.cs" />
+    <Compile Include="Extensions\FileTypeRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
     <Compile Include="GenericRepository.cs" />
     <Compile Include="EntityNotFoundException.cs" />
@@ -519,6 +521,14 @@
     <Compile Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.cs" />
     <Compile Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.Designer.cs">
       <DependentUpon>201503300841450_AddShowOnCreationToDocumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.cs" />
+    <Compile Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.Designer.cs">
+      <DependentUpon>201503310813258_MoveLongNumberToDocumentBaseClass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503311238437_AddPaperDocumentTypeAbbreviations.cs" />
+    <Compile Include="Migrations\201503311238437_AddPaperDocumentTypeAbbreviations.Designer.cs">
+      <DependentUpon>201503311238437_AddPaperDocumentTypeAbbreviations.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1067,6 +1077,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.resx">
       <DependentUpon>201503300841450_AddShowOnCreationToDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.resx">
+      <DependentUpon>201503310813258_MoveLongNumberToDocumentBaseClass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503311238437_AddPaperDocumentTypeAbbreviations.resx">
+      <DependentUpon>201503311238437_AddPaperDocumentTypeAbbreviations.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
