@@ -277,7 +277,7 @@ namespace Nato.Cms.App.Web.Controllers
             returnable.SilenceProcedure = meetingActionItem.SilenceProcedure;
             returnable.Nations = nationsViewModel;
             returnable.Success = true;
-            returnable.Deadline = returnable.Deadline.Replace("23:59:59", string.Empty);
+            returnable.Deadline = Convert.ToDateTime(returnable.Deadline).ToShortDateString();
             returnable.All = meetingActionItem.All;
         }
 
@@ -513,13 +513,12 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = meetingActionItem.ActionItem.MeetingId,
                 ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
                 ActionDescription = meetingActionItem.Description,
-                Deadline = Convert.ToString(meetingActionItem.Deadline),
+                Deadline = Convert.ToDateTime(meetingActionItem.Deadline).ToShortDateString(),
                 Nations = nationsViewModel,
                 SilenceProcedure = meetingActionItem.SilenceProcedure,
                 MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
                 All = meetingActionItem.All
             };
-            actionItemViewModel.Deadline = actionItemViewModel.Deadline.Replace("23:59:59", String.Empty);
             return actionItemViewModel;
         }
 

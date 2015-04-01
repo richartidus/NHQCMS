@@ -335,6 +335,8 @@
     var editedActionItemId = null;
     var editedActionItemNumber = null;
     $("#actionItemTable").on("click", ".ActionItemEdit", function () {
+        $("#selectActionees").empty();
+        $("#selectExemptions").empty();
         var id = $(this).data('edit-reference-id');
         $.ajax({
             type: "POST",
