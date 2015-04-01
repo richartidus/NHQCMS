@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the content block for the Movements section of the Change Proposal.
         /// </summary>
         /// <returns>SdtContentBlock containing Movements.</returns>
-        private static SdtContentBlock GetMovementsContentBlock()
+        private  SdtContentBlock GetMovementsContentBlock()
         {
             return new SdtContentBlock(GetListParagraph(NONE_CONTENT));
         }
@@ -122,7 +122,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="multiDocumentGroup">The MultiDocumentGroup the CP belongs to (null for no multi document group).</param>
         /// <returns>SdtContentBlock containing Movements.</returns>
-        private static SdtContentBlock GetAssociatedCPsContentBlock(ChangeProposalGroupBase multiDocumentGroup)
+        private  SdtContentBlock GetAssociatedCPsContentBlock(ChangeProposalGroupBase multiDocumentGroup)
         {
             var contentBlock = new SdtContentBlock();
 
@@ -134,7 +134,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 foreach (var changeProposal in multiDocumentGroup.ChangeProposals)
                 {
-                    contentBlock.AppendChild(GetListParagraph(changeProposal.DocumentNumber));
+
+                    if (changeProposal.GetPublishedRevisions().Any() && !changeProposal.Equals(m_changeProposalDocument))
+                    {
+                        contentBlock.AppendChild(GetListParagraph(changeProposal.DocumentNumber));
+                    }
                 }
             }
 
@@ -146,7 +150,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="content">Text to use in the paragraph.</param>
         /// <returns>Paragraph with styling properties applied to it.</returns>
-        private static Paragraph GetListParagraph(string content)
+        private  Paragraph GetListParagraph(string content)
         {
             var paragraph = new Paragraph(new Run(new Text(content)));
             paragraph.PrependChild(new ParagraphProperties(new ParagraphStyleId { Val = WORD_STYLE_CP_LIST_PARAGRAPH }));
