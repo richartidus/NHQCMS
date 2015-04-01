@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
+using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services
 {
@@ -198,8 +199,10 @@ namespace Nato.Cms.Domain.Services
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
-            return new GenerateDocumentResult(file,changeProposalCreator.GenerateDocumentStream());
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, changeProposalCreator.GenerateDocumentStream());
+            sharePointDraftCreator.SaveDraft();
 
+            return new GenerateDocumentResult(file,changeProposalCreator.GenerateDocumentStream());
         }
 
 

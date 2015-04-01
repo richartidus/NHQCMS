@@ -4,13 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.EMMA;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.SharePoint.Client;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {

@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Web;
 using Microsoft.SharePoint.Client;
 using File = Microsoft.SharePoint.Client.File;
 using Nato.Cms.Common.Logging;
@@ -14,6 +15,27 @@ namespace Nato.Cms.SharePoint
         public SharePointFileHandler(ClientContext context)
         {
             m_context = context;
+        }
+
+        /// <summary>
+        /// Creates a file in a SharePoint list.
+        /// </summary>
+        /// <param name="list">The list to store the file in.</param>
+        /// <param name="fileName">The file name to use in the URL.</param>
+        /// <param name="stream">The contents of the file being created.</param>
+        /// <returns>The SharePoint file created.</returns>
+        public File StoreFileInList(List list, string fileName, Stream stream)
+        {
+            var fileCreationInformation = new FileCreationInformation
+            {
+                ContentStream = stream,
+                Overwrite = false,
+                Url = SharePointHelper.GetUrlOfString(fileName)
+            };
+
+            var createdFile = list.RootFolder.Files.Add(fileCreationInformation);
+            m_context.ExecuteQuery();
+            return createdFile;
         }
 
         /// <summary>
