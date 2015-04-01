@@ -169,9 +169,17 @@
             });
 
         });
-
-        setTimeout(function () { GetActionItems() }, 1000);
-        
+    
+    setInterval(function () { GetActionItemIfAgendaItemExists() }, 100);
+    var keepRunning = true;
+    function GetActionItemIfAgendaItemExists() {
+        var id = $("#dropDownAgenda option:selected").val();
+        console.log(id);
+        if (id != "" && keepRunning == true) {
+            GetActionItems();
+            keepRunning = false;
+        }
+    };
 
         function getPreview() {
             $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function (response) {
