@@ -290,14 +290,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a view to manage a specifice group
+        /// Returns the landing page of a specific group
         /// </summary>
         /// <param name="id">Id of the group</param>
-        /// <returns>View for managing a group</returns>
+        /// <returns>Landing page of the group</returns>
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
+            HomeGroupModel homeModel;
+            var homeGroupRepo = GetRepository<HomeGroupModel>();
             var group = GetRepository<Group>().Get(id);
             var groupView = ConvertToViewModel(group);
             groupView.DocumentTypes = GetRepository<DocumentType>().Get().Select(dt => dt).ToList();
@@ -305,7 +307,98 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(),GetRepository<Account>());
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Account.Roles.Manager, group);
 
-            return View("Index", groupView);
+            homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
+
+            if(homeModel != null)
+            {
+                homeModel.WelcomeMessage = HomeViewHelper.ParseBBCode(homeModel.WelcomeMessage);
+            }
+            else
+            {
+                homeModel = HomeGroupModel.CreateInstance(group);
+                homeGroupRepo.Save(homeModel);
+            }
+            var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
+
+
+
+            return View("Index", viewModel);
+        }
+
+
+        /// <summary>
+        /// Returns a view for editing the landing page of a specific group
+        /// </summary>
+        /// <param name="groupid"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [RequireUserInGroupWithRole("groupId",Account.Roles.Manager)]
+        [GroupSideBar("groupId")]
+        public ActionResult Edit(int groupid)
+        {
+            var homeGroupRepo = GetRepository<HomeGroupModel>();
+            var domainModel = homeGroupRepo.Get(m => m.GroupId == groupid).FirstOrDefault();
+            var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Saves the model to the database
+        /// </summary>
+        /// <param name="model">Model to save to the database</param>
+        /// <returns>View with updated model details</returns>
+        [HttpPost]
+        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        public ActionResult Edit(HomeGroupViewModel model)
+        {
+            var homeGroupRepo = GetRepository<HomeGroupModel>();
+            var homelinksRepo = GetRepository<HomeGroupLinkModel>();
+            if(ModelState.IsValid)
+            {
+                var domainModel = model.ConvertToDomainModel();
+                foreach(var link in domainModel.QuickLinks)
+                {
+                    homelinksRepo.Save(link);
+                }
+                homeGroupRepo.Save(domainModel);
+            }
+
+            return RedirectToAction("Index", new {id = model.GroupId });
+        }
+
+        /// <summary>
+        /// Add a link to the Home Group Model
+        /// </summary>
+        /// <param name="linkText"></param>
+        /// <param name="linkUrl"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
+        {    
+            var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
+            if (!string.IsNullOrWhiteSpace(linkText) && !string.IsNullOrWhiteSpace(linkUrl))
+            {
+                var newLink = new HomeGroupLinkModel()
+                {
+                    DisplayText = linkText,
+                    RedirectLink = linkUrl
+                };
+                model.QuickLinks.Add(newLink);
+                GetRepository<HomeGroupModel>().Save(model);
+            }
+        
+            
+            var viewModel = HomeViewHelper.ConvertToViewModel(model);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
+        }
+
+        [HttpGet]
+        public PartialViewResult RemoveLink(int linkID, int? groupID)
+        {
+            GetRepository<HomeGroupLinkModel>().Delete(linkID);
+            var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
+            var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
         /// <summary>
