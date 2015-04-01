@@ -138,7 +138,7 @@
 <!--End template for the Action Items-->
 
 <script>
-
+    var keepRunning = true;
     $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
 
         var data = {
@@ -170,15 +170,16 @@
 
         });
     
-    setInterval(function () { GetActionItemIfAgendaItemExists() }, 100);
-    var keepRunning = true;
+    setInterval(function () { GetActionItemIfAgendaItemExists() }, 1000);
+   
     function GetActionItemIfAgendaItemExists() {
-        $("#dropDownAgenda").trigger("click");
+        
         var id = $("#dropDownAgenda option:selected").val();
         console.log(id);
-        if (id !== "" || id !== undefined && keepRunning == true) {
+        if (id !== undefined && keepRunning === true) {
             GetActionItems();
             keepRunning = false;
+            console.log(keepRunning);
         }
     };
 
