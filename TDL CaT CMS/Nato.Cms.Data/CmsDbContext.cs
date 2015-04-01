@@ -84,6 +84,9 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new MeetingActionItemMap());
             modelBuilder.Configurations.Add(new ActionItemMap());
             modelBuilder.Configurations.Add(new ActionItemNationsMap());
+            modelBuilder.Configurations.Add(new HomeGroupModelMap());
+            modelBuilder.Configurations.Add(new HomePageLinklMap());
+            modelBuilder.Configurations.Add(new AgendaMap());
         }
 
         /// <summary>
