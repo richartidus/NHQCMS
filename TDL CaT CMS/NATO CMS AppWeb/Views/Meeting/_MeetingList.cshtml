@@ -1,3 +1,5 @@
+@using System.Diagnostics.Eventing.Reader
+@using Nato.Cms.App.Web.Models
 @model IEnumerable<Nato.Cms.App.Web.Models.MeetingViewModel>
 
 
@@ -30,7 +32,14 @@
         {
             <tr>
                 <td>
-                    @Html.ActionLink(item.Number < 10 ? item.Number.ToString("00") : item.Number.ToString(), "Update", new { id = item.Id })
+                    @if (item.MeetingState == MeetingStatus.Closed)
+                    {
+                        @item.Number
+                    }
+                    else
+                    {
+                        @Html.ActionLink(item.Number < 10 ? item.Number.ToString("00") : item.Number.ToString(), "Update", new {id = item.Id})
+                    }
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Start)
