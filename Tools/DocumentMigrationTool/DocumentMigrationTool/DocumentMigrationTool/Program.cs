@@ -451,7 +451,7 @@ namespace DocumentMigrationTool
                     Description = string.Format("Site for {0} draft documents within the NATO CMS application.", supportStaff.Name),
                     WebTemplate = TEMPLATE_NAME + "#1",
                     Url = GetUrlOfString(supportStaff.Name),
-                    UseSamePermissionsAsParentSite = false
+                    UseSamePermissionsAsParentSite = true
                 };
 
                 var resultingWeb = supportStaffContainerWeb.Webs.Add(webCreationInformation);
