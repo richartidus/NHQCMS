@@ -173,13 +173,10 @@
     setInterval(function () { GetActionItemIfAgendaItemExists() }, 1000);
    
     function GetActionItemIfAgendaItemExists() {
-        
         var id = $("#dropDownAgenda option:selected").val();
-        console.log(id);
         if (id !== undefined && keepRunning === true) {
             GetActionItems();
             keepRunning = false;
-            console.log(keepRunning);
         }
     };
 
