@@ -124,6 +124,12 @@
     <Compile Include="Account.cs" />
     <Compile Include="VotingHistory.cs" />
     <Compile Include="VotingPeriod.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\HyperlinkedActionItemReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\HyperlinkedActionItemResponseWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemResponseWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AiStatusListWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentNumberingStyler.cs" />

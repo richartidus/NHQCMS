@@ -17,11 +17,11 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
             m_Agenda = agenda;
         }
 
-        public List<Paragraph> WriteParagraph(AgendaReference reference)
+        public List<Paragraph> WriteParagraph(AgendaReferences reference)
         {
             List<Paragraph> referenceParagraphs = new List<Paragraph>();
             Paragraph referenceParagraph = default(Paragraph);
-            if (reference.Document.MeetingID == m_Agenda.Meeting.MeetingID)
+            if (reference.AgendaItem.Section_Header.MeetingId == m_Agenda.MeetingId)
             {
                 referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Document.Title, AgendaDocumentStyleInformation.NewAgendaReferenceStyleId);
             }
