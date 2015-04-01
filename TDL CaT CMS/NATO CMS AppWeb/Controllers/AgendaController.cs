@@ -674,20 +674,24 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (var agendaItem in sectionHeader.ReportAgendaItems)
                 {
                     var actionItem = GetRepository<MeetingActionItem>()
-                        .Get(mai => mai.Id == agendaItem.agendaActionItemId).FirstOrDefault();
+                        .Get().Where(mai => mai.Id == agendaItem.agendaActionItemId);
                     if (actionItem != null)
                     {
-                        var meetingActionItem = new MeetingActionItem()
+                        foreach (var ai in actionItem)
                         {
-                            Deadline = actionItem.Deadline,
-                            Description = actionItem.Description,
-                            SilenceProcedure = actionItem.SilenceProcedure,
-                            ActionItemId = actionItem.ActionItemId,
-                            MeetingId = actionItem.MeetingId,
-                            All = actionItem.All,
-                            ReportAgendaItemId = agendaItem.Id
-                        };
-                        GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                            var meetingActionItem = new MeetingActionItem()
+                            {
+                                Deadline = ai.Deadline,
+                                Description = ai.Description,
+                                SilenceProcedure = ai.SilenceProcedure,
+                                ActionItemId = ai.ActionItemId,
+                                MeetingId = ai.MeetingId,
+                                All = ai.All,
+                                ReportAgendaItemId = agendaItem.Id
+                            };
+                            GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                        }
+
                     }
                 }
             }
