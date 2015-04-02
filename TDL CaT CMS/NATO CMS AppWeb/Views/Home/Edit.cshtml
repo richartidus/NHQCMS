@@ -1,0 +1,11 @@
+@using Nato.Cms.Models.Domain
+@model Nato.Cms.App.Web.Models.HomeGroupViewModel
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+@using (Html.BeginForm("Edit", "Home", FormMethod.Post))
+{
+    Html.RenderPartial("DisplayTemplates/_HomeGroupScreenDetails", Model);
+}

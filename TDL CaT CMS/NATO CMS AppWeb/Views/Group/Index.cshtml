@@ -1,13 +1,11 @@
 @using Nato.Cms.Models.Domain
-@model Nato.Cms.App.Web.Models.GroupViewModel
+@model Nato.Cms.App.Web.Models.HomeGroupViewModel
+
+
+
+<h2>@Model.GroupName</h2>
+
 
 @{
-    ViewBag.Title = Model.Name;
+    Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model);
 }
-
-<div class="row-fluid">
-    <div class="jumbotron">
-        <h2>@ViewBag.Title</h2>
-        <p class="lead"><b>Landing page - </b>This will be the landing page for the @Model.Name group. Information relevant to the group will be displayed here.</p>
-    </div>
-</div>

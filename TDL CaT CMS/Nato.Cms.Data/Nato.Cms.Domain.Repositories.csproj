@@ -408,6 +408,22 @@
     <Compile Include="Migrations\201503091733295_add-agenda.Designer.cs">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503251528410_FreeTextPropertiesAdded.cs" />
+    <Compile Include="Migrations\201503251528410_FreeTextPropertiesAdded.Designer.cs">
+      <DependentUpon>201503251528410_FreeTextPropertiesAdded.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.cs" />
+    <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.Designer.cs">
+      <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503121704518_AddHomePageModel.cs" />
+    <Compile Include="Migrations\201503121704518_AddHomePageModel.Designer.cs">
+      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503261309056_AddHomeLinkForeignKey.cs" />
+    <Compile Include="Migrations\201503261309056_AddHomeLinkForeignKey.Designer.cs">
+      <DependentUpon>201503261309056_AddHomeLinkForeignKey.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -482,6 +498,8 @@
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\FileBaseMap.cs" />
     <Compile Include="ModelMapping\FileRevisionMap.cs" />
+    <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
+    <Compile Include="ModelMapping\HomePageLinkMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="ModelMapping\AccountRejectionMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -868,6 +886,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
       <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503251528410_FreeTextPropertiesAdded.resx">
+      <DependentUpon>201503251528410_FreeTextPropertiesAdded.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
+      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503171207295_RemovedIdHomeLinks.resx">
+      <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503261309056_AddHomeLinkForeignKey.resx">
+      <DependentUpon>201503261309056_AddHomeLinkForeignKey.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

@@ -25,6 +25,11 @@ namespace Nato.Cms.Models.Domain
         public bool IsDeleted { get; set; }
 
         /// <summary>
+        /// Free text is for storing notes for a given section.
+        /// </summary>
+        public string FreeText { get; set; }
+
+        /// <summary>
         /// An Agenda Reference belongs to a agenda item.
         /// </summary>
         [ForeignKey("ReportAgendaItem")]
