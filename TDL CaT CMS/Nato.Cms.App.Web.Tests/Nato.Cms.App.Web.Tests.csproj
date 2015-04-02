@@ -129,6 +129,7 @@
     <Compile Include="NavigationController_Tests.cs" />
     <Compile Include="RequestAccessController_Tests.cs" />
     <Compile Include="ReportController_Tests.cs" />
+    <Compile Include="ActionItemController_Tests.cs" />
     <Compile Include="HomeController_Tests.cs" />
     <Compile Include="UserController_Tests.cs" />
     <Compile Include="VotingControllerTests.cs" />

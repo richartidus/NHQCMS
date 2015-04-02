@@ -1,12 +1,15 @@
 @model Nato.Cms.App.Web.Models.ReportViewModel
-<script src="~/Scripts/jquery.validate.min.js"></script>
 
+<link rel="stylesheet" href="//code.jquery.com/ui/1.11.3/themes/smoothness/jquery-ui.css">
+<script src="//code.jquery.com/jquery-1.10.2.js"></script>
+<script src="//code.jquery.com/ui/1.11.3/jquery-ui.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
 <!--Styling for the jQuery Validator.-->
 <style type="text/css">
-    label.error {
-        color: #a94442;
-    }
 
+    label.error {
+        i: navy;
+    }
 </style>
 
 <!--Modals-->
@@ -49,6 +52,136 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
+<!--Add Action Item Modla-->
+
+<div class="modal fade" id="deleteActionItem">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">
+                    Delete Action Item
+                </h4>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this action item?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal" id="deleteActionItemButton">Delete</button>
+
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!--Add Action Item Modla-->
+
+<div class="modal fade" id="newActionItem">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Action Item</h4>
+            </div>
+            <div class="modal-body">
+                <form id="addActionItemForm" class="form-group">
+                    <!--
+                        <label for="usePreviousMeetingActionItem" class="control-label">Use previous meeting's action item?</label><br />
+                    <input type="radio" name="existingActionItemYes" id="existingActionItemYes" value="yes"> Yes<br />
+                    <input type="radio" name="existingActionItemNo" id="existingActionItemNo" value="no" checked="checked"> No<br />
+                    <label for="existingActionItem"></label>
+                    <select id="existingActionItems" class="form-control">
+                       
+                    </select>
+                    <div id="noPreviousMeetingActionsExist"></div>
+                    -->
+                    <br />
+                    <label for="actionItemDescripton" class="control-label">Action:</label><br />
+                    <textarea rows="4" cols="50" id="actionItemDescripton" name="actionItemDescripton"></textarea>
+                        <br />
+                        <label for="actionItemDeadline" class="control-label">Deadline:</label>
+                        <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
+                        <br />
+                        <label for="allNations" class="control-label">Manage Actionees:</label><br />
+
+                        
+                        <label for="selectFromActionees" class="control-label">Select From Actionees</label><br />
+                        <div class="row">
+                            <div class="col-md-4 text-right">
+                                <select id="selectFromActionees" size="5" multiple="multiple"></select>
+                            </div>
+                            <div class="col-md-4 text-left">
+                                <div class="btn-group-vertical" role="group">
+                                    <button id="addNationToIncludedActionees" class="btn btn-default btn-sm">Include</button>
+                                    <button id="addNationToExemptActionees" class="btn btn-default btn-sm">Exempt</button>
+                                </div>
+                            </div>
+
+                            <label for="allNationsSCs" class="control-label">All nations and SC's</label>
+                            <br />
+                            <input name="allNationsSCs" id="allNationsSCs" type="checkbox">
+                            <br />
+
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="col-md-4 actionItemHideable">
+                                <center>
+                                    <label for="selectActionees" class="control-label">Included Actionees</label><br />
+                                    <select id="selectActionees" size="5" multiple="multiple">
+                                        <!--Populate via Ajax-->
+                                    </select><br />
+                                    <button id="deleteIncludedActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
+                                </center>
+                            </div>
+                            <div class="col-md-4 actionItemHideable">
+                                <center>
+                                    <br />
+                                    <div class="btn-group-vertical" role="group">
+                                        <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
+                                        <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
+                                        <button id="moveActioneeLeft" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></button>
+
+                                    </div>
+                                </center>
+                            </div>
+                            <div class="col-md-4">
+                                <center>
+                                    <label for="selectExemptions" class="control-label">Exempt Actionees</label><br />
+                                    <select id="selectExemptions" size="5" multiple="multiple">
+                                        <!--Populate via JS-->
+
+                                    </select><br />
+                                    <button id="deleteExemptActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
+                                </center>
+                            </div>
+                        </div>
+
+                        <!--This is populated via Ajax-->
+                        <br />
+                        <label for="silentProcedure" class="control-label">Silent Procedure:</label>
+                        <br />
+                        <input name="silentProcedure" id="silentProcedure" type="checkbox">
+
+</form>
+
+
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary" id="saveActionItem">Save</button>
+
+
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!--End Modlas-->
+<!--The Ajax warning message-->
+<div id="message" class="alert alert-danger" role="alert" hidden>
+    <!--Any Ajax messages will appear here.-->
+</div>
 
 <div class="modal fade" id="freeTextModal">
     <div class="modal-dialog">
@@ -75,7 +208,6 @@
 <div id="message" class="alert alert-danger" role="alert" hidden>
     <!--Any Ajax messages will appear here.-->
 </div>
-
 
 <!--Templates for the Section Header-->
 <script id="reportSectionHeaderMessageTemplate" type="application/html-template">
@@ -123,6 +255,20 @@
     </tr>
 </script>
 <!--End Template for the Actions-->
+<!--Template for the Action Items-->
+<script id="actionItemsTemplate" type="application/html-template">
+    <tr>
+        <td>{{action-description}}</td>
+        <td>{{action-deadline}}</td>
+        <td>{{action-silent-procedure}}</td>
+        <td><button class="btn btn-xs btn-default ActionItemEdit" data-toggle="modal" data-target="#newActionItem" data-edit-reference-id="{{edit-action-item}}">Edit</button></td>
+        <td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>
+    </tr>
+</script>
+<!--End template for the Action Items-->
+
+
+
 <h2>Record of Meeting </h2>
 <!--Repose Exception Messages end up here.-->
 <div id="reportSectionHeaderException" class="alert alert-warning" role="alert"></div>
@@ -173,7 +319,6 @@
                     <button id="reportSectionHeaderEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
                     <button id="reportSectionHeaderAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
                 </div>
-
             </div>
 
             <!--Add Section-->
@@ -303,6 +448,7 @@
                     <br>
                     <br>
                 </li>
+
             </ul>
 
             <!--Edit Section-->
@@ -390,7 +536,7 @@
                                 <th>Group</th>
                                 <th>Type</th>
                                 <th>Document Name</th>
-                                <th>Meeting Comments</th>
+                                <th>Comment</th>
                                 <th>Delete</th>
                             </tr>
                         </thead>
@@ -401,7 +547,7 @@
         </div>
         <!--End Report References-->
         <!--======================================================================================-->
-        <!--           Contains all the DOM elements to do with the Action Item.                  -->
+<!--          Contains all the DOM elements to do with the Meeting Actions.               -->
         <!------------------------------------------------------------------------------------------>
         <div class="panel panel-success" id="reportActions">
             <div class="panel-heading">
@@ -422,7 +568,7 @@
                             <th>Order</th>
                             <th>Description</th>
                             <th>Edit</th>
-                            <th>Meeting Comments</th>
+                            <th>Comment</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
@@ -439,14 +585,49 @@
                         <label for="newSectionTitleName" class="control-label">Title:</label>
                         <input class="form-control" id="newSectionTitleName" name="newSectionTitleName">
                     </div>
-                    <button class="btn btn-primary" id="addActionItem"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+            <button class="btn btn-primary" id="addMeetingAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+
                 </form>
+    </div>
+</div>
+
+
+<!--======================================================================================-->
+<!--            Contains all the DOM elements to do with the Action Items.                -->
+<!------------------------------------------------------------------------------------------>
+<div class="panel panel-success" id="reportActions">
+    <div class="panel-heading">
+        <h3 class="panel-title">Action Items</h3>
+    </div>
+    <div class="panel-body">
+        <div id="thereAreNoActionItems">
+            <p>No Action Items exist for this meeting.</p>
+        </div>
+    </div>
+    <div id="actionItemTableContainer">
+        <table class="table table-condensed">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Deadline</th>
+                    <th>Silent Procedure?</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody id="actionItemTable">
+                <!--Populated by JS-->
+            </tbody>
+        </table>
+    </div>
+    <div class="panel-footer" id="addActionSection">
+        <button class="btn btn-primary" id="addActionItem" data-toggle="modal" data-target="#newActionItem"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
             </div>
         </div>
     </div>
 
     <div class="col-md-4" id="previewWindow">
-        // this is where the view will be rendered.
+        
     </div>
 </div>
 
@@ -468,10 +649,12 @@
         // Hide on initial setup.
         $("#reportSectionHeaderException").hide();
         $("#reportAgendaItem").hide();
+        $("#reportActions").hide();
         $("#ReferenceView").hide();
         $("#reportActions").hide();
         $("#agendaItemUnDeleteButton").hide();
         $("#sectionHeaderUnDeleteButton").hide();
+        $("#existingActionItems").hide();
 
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
@@ -484,6 +667,11 @@
         $(document).ajaxSuccess(function () {
             $("#message").empty();
             $("#message").hide();
+        });
+
+        $(".close").on("click", function () {
+            $("#selectActionees").empty();
+            $("#selectExemptions").empty();
         });
 
         // [Generic Exception Message From Ajax]
@@ -522,35 +710,13 @@
 
             getPreview();
 
-            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $("#addNewSectionHeaderForm").validate({
-                rules: {
-                    newSectionTitle: {
-                        required: true,
-                        maxlength: 256,
-                    },
-                    newSectionTitlePosition: {
-                        required: true,
-                        number: true,
-                    }
-                },
-                messages: {
-                    newSectionTitle: {
-                        required: "A Section Header Title is required!",
-                        maxlength: "Section Title cannot be longer than 256 characters!",
-                    },
-                    newSectionTitlePosition: {
-                        required: "A Position for the Section Header is required!",
-                        number: "Please enter a valid position (number)",
-                    },
-                }, highlight: function (element) {
-                    $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function (element) {
-                    $(element).parent().removeClass('has-error has-feedback');
-                },
+            $("#actionItemDeadline").datepicker({ dateFormat: 'dd-mm-yy' });
+
+            $("#selectAllActionees").on("click", function (item) {
+                item.preventDefault();
             });
 
+            
 
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
@@ -692,6 +858,35 @@
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
             // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
+            $("#addNewSectionHeaderForm").validate({
+                rules: {
+                    newSectionTitle: {
+                        required: true,
+                        maxlength: 256,
+                    },
+                    newSectionTitlePosition: {
+                        required: true,
+                        number: true,
+                    }
+                },
+                messages: {
+                    newSectionTitle: {
+                        required: "A Section Header Title is required!",
+                        maxlength: "Section Title cannot be longer than 256 characters!",
+                    },
+                    newSectionTitlePosition: {
+                        required: "A Position for the Section Header is required!",
+                        number: "Please enter a valid position (number)",
+                    },
+                }, highlight: function (element) {
+                    $(element).parent().addClass('has-error has-feedback');
+                }, unhighlight: function (element) {
+                    $(element).parent().removeClass('has-error has-feedback');
+                },
+            });
+
+            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
+            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
             $("#addedAction").validate({
                 rules: {
                     editActionDescription: {
@@ -718,6 +913,37 @@
                     $(element).parent().removeClass('has-error has-feedback');
                 },
             });
+
+
+            //// jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
+            //// non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
+            //$("#addActionItemForm").validate({
+            //    rules: {
+            //        actionItemDescripton: {
+            //            required: true,
+            //            maxlength: 256,
+            //        },
+            //        actionItemDeadline: {
+            //            required: true,
+            //            date: true,
+            //        }
+            //    },
+            //    messages: {
+            //        actionItemDescripton: {
+            //            required: "An Agenda Item description is required!",
+            //            maxlength: "Agenda Item description cannot be longer than 256 characters!",
+            //        },
+            //        actionItemDeadline: {
+            //            required: "A Position for the Section Header is required!",
+            //            date: "Please enter a valid date (dd/mm/yyyy)",
+            //        },
+            //    }, highlight: function (element) {
+            //        $(element).parent().addClass('has-error has-feedback');
+            //    }, unhighlight: function (element) {
+            //        $(element).parent().removeClass('has-error has-feedback');
+            //    },
+            //});
+
 
         }); // End document.ready
 
@@ -888,6 +1114,7 @@
             GetAgendaReferences();
             GetReportActions();
             CheckAgendaForCurrentlySelectedDeleted();
+            GetActionItems('@Model.MeetingId', id);
             $("#agendaItemFreeText .btn").attr("id", id);
         });
 
@@ -982,13 +1209,17 @@
                         $("#dropDownAgenda").show();
                         $("#reportActions").show();
                         $("#ReferenceView").show();
+                        $("#reportSectionHeaders").show();
                         // Anything that belongs to an Agenda should now become visible within the DOM.
                         if (currentlySelectedId != null) {
                             $("#dropDownAgenda").val(currentlySelectedId);
+
                         }
                         CheckAgendaForCurrentlySelectedDeleted();
                         DisplayReferences();
                         GetReportActions();
+                        EnableActionItems();
+                        GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
                     } else {
                         console.warn("No Agenda Items Found!");
                         var message = "No Agenda Items Found!";
@@ -996,6 +1227,8 @@
                         $("#dropDownAgenda").hide();
                         $("#ReferenceView").hide();
                         $("#reportActions").hide();
+                        $("#reportActions").hide();
+
                     }
                 },
                 fail: function (response) {
@@ -1005,6 +1238,11 @@
                     AgendaItemsNonexistent(message);
                 }
             });
+        };
+
+        function EnableActionItems() {
+            $("#reportActions").show();
+            GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
         };
 
         function CheckAgendaForCurrentlySelectedDeleted() {
@@ -1344,18 +1582,18 @@
                     .replace('{{comment}}', value.Id);
                 } else {
                     var html = templateCopy
-                        .replace('{{unique-id}}', value.RevisionId)
-                        .replace('{{order}}', value.Order)
-                        .replace('{{group}}', value.Group)
-                        .replace('{{type}}', value.Type)
-                        .replace('{{documentname}}', value.RevisionName)
-                        .replace('{{delete}}', value.Id)
-                        .replace('{{decrease-id}}', value.Id)
-                        .replace('{{increase-id}}', value.Id)
-                        .replace('{{strike-button-colour}}', "btn-default")
-                        .replace('{{strike-button-name}}', "Strike Through")
-                        .replace('{{strike-button-class}}', "deleteReference")
-                        .replace('{{comment}}', value.Id);
+                    .replace('{{unique-id}}', value.RevisionId)
+                    .replace('{{order}}', value.Order)
+                    .replace('{{group}}', value.Group)
+                    .replace('{{type}}', value.Type)
+                    .replace('{{documentname}}', value.RevisionName)
+                    .replace('{{delete}}', value.Id)
+                    .replace('{{decrease-id}}', value.Id)
+                    .replace('{{increase-id}}', value.Id)
+                    .replace('{{strike-button-colour}}', "btn-default")
+                    .replace('{{strike-button-name}}', "Strike Through")
+                    .replace('{{strike-button-class}}', "deleteReference")
+                    .replace('{{comment}}', value.Id);
                 }
 
                 $("#addedReference").append(html);
@@ -1467,7 +1705,7 @@
         };
 
         // Make sure that when the Add button on Action is
-        $("#addActionItem").on("click", function (event) {
+        $("#addMeetingAction").on("click", function (event) {
             event.preventDefault();
             if ($("#addActionSectionForm").valid()) {
                 var data = {
@@ -1475,6 +1713,7 @@
                     Description: $("#reportActions #newSectionTitleName").val(),
                     ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
                 };
+                console.log(data);
                 SaveAction(data);
             }
         });
@@ -1529,7 +1768,7 @@
                 Id: Id,
                 Order: $("#editOrder" + Id).val(),
                 Description: $("#editDescription" + Id).val(),
-                ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
+                AgendaItemId: $('select[id="dropDownAgenda"]').val()
             };
             SaveAction(data);
         });
@@ -1729,6 +1968,421 @@
             StrikeSectionHeader(data);
         });
 
+        $("#existingActionItemYes").on("click", function () {
+            $("#existingActionItemNo").prop("checked", false);
+            $(this).prop("checked", true);
+            $("#existingActionItems").show();
+            $("#existingActionItems").empty();
+            PopulateExistingActionItemsDropdown();
+        });
+
+        $("#existingActionItemNo").on("click", function () {
+            $("#existingActionItemYes").prop("checked", false);
+            $(this).prop("checked", true);
+            $("#existingActionItems").hide();
+            getActionees();
+        });
+
+        $("#moveActioneeRight").on("click", function (e) {
+            e.preventDefault();
+            ExemptActionee();
+        });
+
+        $("#moveActioneeLeft").on("click", function (e) {
+            e.preventDefault();
+            AddActionee();
+        });
+
+        $("#saveActionItem").on("click", function () {
+            var id = $(this).data('edit-id');
+            SaveActionItem(id, $('select[id="dropDownAgenda"]').val());
+        });
+
+        $("#toggleActionee").on("click", function (e) {
+            e.preventDefault();
+            ToggleAIList();
+        });
+
+        function ToggleAIList() {
+            //Store references of the select elements in array to reduce function calls
+            var SelectActionees = document.getElementById("selectActionees").options
+            var SelectExemptions = document.getElementById("selectExemptions").options
+            //create temp variable to store selection options and assign alist
+            var tempActioneeOptions = CloneSelectIntoArray(SelectActionees);
+            var tempExemptionsOptions = CloneSelectIntoArray(SelectExemptions);
+
+            //Clear the selects
+            $("#selectExemptions").empty();
+            $("#selectActionees").empty();
+
+            //Assign the temp arrays to each select using function
+            PopulateSelectWithArray(SelectActionees, tempExemptionsOptions);
+            PopulateSelectWithArray(SelectExemptions, tempActioneeOptions);
+
+        }
+
+        //Takes a select elements options and copies the elements into a new array
+        function CloneSelectIntoArray(SelectOptions) {
+            //Create return array
+            var returnArray = new Array();
+            //Go through SelectOption and add to array
+            for (SelectOptionPointer = 0; SelectOptionPointer < SelectOptions.length; SelectOptionPointer++) {
+                var tempOption = document.createElement("OPTION");
+                tempOption.value = SelectOptions[SelectOptionPointer].value;
+                tempOption.text = SelectOptions[SelectOptionPointer].text;
+                returnArray.push(tempOption);
+            }
+            return returnArray;
+        }
+
+        //Takes an array containing Option Elements and adds to the supplied select element
+        function PopulateSelectWithArray(SelectElement, OptionArray) {
+            for (OptionArrayPointer = 0; OptionArrayPointer < OptionArray.length; OptionArrayPointer++) {
+                SelectElement.add(OptionArray[OptionArrayPointer]);
+            }
+
+        }
+
+        function ExemptActionee() {
+            //Move Actionee to the Exemptions Box
+            //Add to exemptions list
+            if ($("#selectActionees option:selected")[0] != null) {
+                $("#selectExemptions")[0].options.add($("#selectActionees option:selected")[0]);
+            }
+            //Remove from actionees list
+            //$("#SelectActionees option:selected").remove();
+            sortActionableNations();
+        }
+
+        function sortActionableNations() {
+            $("#selectExemptions option").sort(alphasort).appendTo($("#selectExemptions"));
+            $("#selectActionees option").sort(alphasort).appendTo($("#selectActionees"));
+        }
+
+        function AddActionee() {
+
+            //Move from exemptions and place in actionnee box
+            if ($("#selectExemptions option:selected")[0] != null) {
+                $("#selectActionees")[0].options.add($("#selectExemptions option:selected")[0]);
+            }
+            sortActionableNations();
+        }
+
+        function alphasort(a, b) {
+            return (a.innerHTML > b.innerHTML) ? 1 : -1;
+        }
+
+        function getActionees(id) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetListOfNations", "ActionItem")',
+                dataType: 'json',
+                data: '',
+                success: function (response) {
+                    $('#selectFromActionees').empty();
+                    $.each(response, function (key, value) {
+                        
+                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                        $("#selectFromActionees").append(option);
+
+                    });
+                    console.log(id);
+                    GetActionItemForEditing(id);
+                }
+            })
+
+        };
+
+        $("#addActionItem").on("click", function () {
+            getActionees();
+            $("#addActionItemForm").trigger("reset");
+            $("#saveActionItem").data('edit-id', null);
+            $("#selectActionees").empty();
+            $("#selectExemptions").empty();
+            $("#existingActionItemNo").prop("checked", true).trigger("click");
+        });
+
+        function SaveActionItem(id) {
+
+            var actionItemId = $('#existingActionItems :selected').val();
+            var actionItemNumber = $('#existingActionItems :selected').data('action-item-number');
+            var isEdited = false;
+
+            if (id != null) {
+                actionItemId = editedActionItemId;
+                actionItemNumber = editedActionItemNumber;
+                isEdited = true;
+            };
+
+            var nations = [];
+
+            $("#selectActionees option").each(function () {
+                var nation = {
+                    Id: $(this).val(),
+                    IsIncluded: true,
+                    Abbreviation: null
+                };
+                nations.push(nation);
+
+            });
+            $("#selectExemptions option").each(function () {
+                var nation = {
+                    Id: $(this).val(),
+                    IsIncluded: false,
+                    Abbreviation: null
+                };
+                nations.push(nation);
+            });
+
+            var data = {
+                Id: id,
+                MeetingId: '@Model.MeetingId',
+                ActionDescription: $('#actionItemDescripton').val(),
+                Deadline: $('#actionItemDeadline').val(),
+                Nations: nations,
+                SilenceProcedure: $('#silentProcedure').prop('checked'),
+                ActionItemId: actionItemId,
+                ActionItemNumber: actionItemNumber,
+                Edited: isEdited,
+                All: $('#allNationsSCs').prop('checked'),
+                AgendaItemId: $('select[id="dropDownAgenda"]').val()
+            };
+            $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
+                $('.close').click();
+                GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
+            });
+        };
+
+        function PopulateExistingActionItemsDropdown() {
+            var data = {
+                meetingId: '@Model.MeetingId',
+
+            };
+            $.post('@Url.Action("GetPreviousMeetingActions", "ActionItem")', data, function (response) {
+                if (response === "") {
+                    $('#existingActionItems').hide();
+                    $('#noPreviousMeetingActionsExist').show().append("No previous meeting actions exist");
+                } else {
+                    $('#existingActionItems').show();
+                    $('#noPreviousMeetingActionsExist').hide();
+                    $.each(response, function (key, value) {
+                        var option = $('<option/>')
+                            .val(value.ActionItemId)
+                            .text(value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription)
+                            .data('action', value.ActionDescription)
+                            .data('deadline', value.Deadline)
+                            .data('actionees', value.Nations)
+                            .data('action-item-number', value.ActionItemNumber);
+                        $('#existingActionItems').append(option);
+
+                    });
+                    $('#existingActionItems').trigger('change');
+                };
+            });
+        };
+
+        $('#existingActionItems').change(function () {
+            console.log("The existing actions dropdown box was changed!");
+            var action = $('#existingActionItems :selected').data('action');
+            var deadline = $('#existingActionItems :selected').data('deadline');
+            var actionees = $('#existingActionItems :selected').data('actionees');
+            $('#actionItemDescripton').val(action);
+            $('#actionItemDeadline').val(deadline);
+            $('#selectActionees').empty();
+            $('#selectExemptions').empty();
+            $.each(actionees, function (key, value) {
+                var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                if (value.IsIncluded) {
+                    $("#selectActionees").append(option);
+                } else {
+                    $("#selectExemptions").append(option);
+                };
+            });
+        });
+
+
+        function GetActionItems(meetingId, agendaItemId) {
+            var data = {
+                MeetingId: meetingId,
+                AgendaItemId: agendaItemId
+            };
+            $.getJSON("@Url.Action("GetMeetingActions", "ActionItem")", data, function (response) {
+                $('#actionItemTable').empty();
+                if (response != "") {
+                    $("#thereAreNoActionItems").hide();
+                    $("#actionItemTableContainer").show();
+                    $.each(response, function (key, value) {
+                        console.log(value);
+                        var template = $("#actionItemsTemplate").clone().html();
+                        var description = value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription;
+                        var silentProcedure = "No";
+                        if (value.SilenceProcedure) {
+                            silentProcedure = "Yes";
+                        };
+                        var row = template
+                            .replace('{{action-description}}', description)
+                            .replace('{{action-deadline}}', value.Deadline.substring(0, 10))
+                            .replace('{{action-silent-procedure}}', silentProcedure)
+                            .replace('{{delete-action-item}}', value.Id)
+                            .replace('{{edit-action-item}}', value.Id);
+                        $('#actionItemTable').append(row);
+                    })
+                } else {
+                    $("#actionItemTableContainer").hide();
+                    $("#thereAreNoActionItems").show();
+                }
+            });
+        };
+
+        var ActionItemId = null;
+
+        $("#deleteActionItemButton").on("click", function () {
+            var data = {
+                Id: ActionItemId
+            };
+            $.post('@Url.Action("DeleteActionItem", "ActionItem")', data, function (data) {
+                GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
+            });
+        });
+
+        $("#actionItemTableContainer").on("click", ".ActionItemDelete", function () {
+            var id = $(this).data("reference-id");
+            ActionItemId = id;
+            console.log(id);
+        });
+
+        var actionItemEditId;
+
+        $("#actionItemTable").on("click", ".ActionItemEdit", function () {
+            var id = $(this).data('edit-reference-id');
+            actionItemEditId = id;
+            EmptyAddActionForm();
+            getActionees(id);
+        });
+
+        function EmptyAddActionForm() {
+            console.log("emptying form");
+            $("#existingActionItemYes").prop("checked", false);
+            $("#existingActionItemNo").prop("checked", true);
+            $("#existingActionItems").hide();
+            $("#actionItemDescripton").empty();
+            $("#actionItemDeadline").empty();
+            $("#selectActionees").empty();
+            $("#selectExemptions").empty();
+            $('#silentProcedure').attr('checked', false);
+        };
+
+        var editedActionItemId = null;
+        var editedActionItemNumber = null;
+
+        function GetActionItemForEditing(id) {
+            var data = {
+                id: id
+            };
+            $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
+                if (response.Success) {
+                    console.log("success");
+                    $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
+                    $("#newActionItem #actionItemDeadline").val(response.Deadline);
+                    if (response.SilenceProcedure) {
+                        $('#newActionItem #silentProcedure').prop('checked', true);
+                    };
+                    if (response.All) {
+                        $('#newActionItem #allNationsSCs').prop('checked', true);
+                        $("#selectActionees").empty();
+                        $(".actionItemHideable").hide();
+                    };
+                    
+                    editedActionItemId = response.ActionItemId;
+                    editedActionItemNumber = response.ActionItemNumber;
+                    
+                    // This code removes nations that are already in the exempt or allowed list.
+                    $.each(response.Nations, function (key, value) {
+                        if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
+                            $("select#selectFromActionees option:contains(" + value.Abbreviation + ")").remove();
+                        }
+                        var option = $('<option/>').val(value.Id).text(value.Abbreviation)
+                        if (value.IsIncluded) {
+                            $("#newActionItem #selectActionees").append(option);
+                        } else {
+                            $("#newActionItem #selectExemptions").append(option);
+                        }
+                    });
+                    $("#newActionItem #saveActionItem").data('edit-id', response.Id);
+                };
+
+            });
+        };
+
+        $("#addActionItemForm").on("click", "#addNationToIncludedActionees", function (e) {
+            e.preventDefault();
+            if ($("#selectFromActionees option:selected")[0] != null) {
+                $("#selectActionees")[0].options.add($("#selectFromActionees option:selected")[0]);
+            }
+        });
+
+
+        $("#addActionItemForm").on("click", "#addNationToExemptActionees", function (e) {
+            e.preventDefault();
+            if ($("#selectFromActionees option:selected")[0] != null) {
+                $("#selectExemptions")[0].options.add($("#selectFromActionees option:selected")[0]);
+            }
+        });
+
+        $("#addActionItemForm").on("click", "#deleteIncludedActionee", function (e) {
+            e.preventDefault();
+            if ($("#addActionItemForm #selectActionees option:selected")[0] != null) {
+                var id = $("#addActionItemForm #selectActionees option:selected").val();
+                var meetingId = '@Model.MeetingId';
+                var data = {
+                    Id: id,
+                    MeetingId: meetingId
+                };
+                $("#addActionItemForm #selectActionees option:selected").remove();
+
+                $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
+                    if (response.Success) {
+                        $("#selectActionees").empty();
+                        $("#selectExemptions").empty();
+                        getActionees(actionItemEditId);
+                    };
+                });
+            }
+        });
+
+
+        $("#addActionItemForm").on("click", "#deleteExemptActionee", function (e) {
+            e.preventDefault();
+            if ($("#addActionItemForm #selectExemptions option:selected")[0] != null) {
+                var id = $("#addActionItemForm #selectExemptions option:selected").val();
+                var meetingId = '@Model.MeetingId';
+                var data = {
+                    Id: id,
+                    MeetingId: meetingId
+                };
+                $("#addActionItemForm #selectExemptions option:selected").remove();
+
+                $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
+                    if (response.Success) {
+                        $("#selectExemptions").empty();
+                        $("#selectActionees").empty();
+                        getActionees(actionItemEditId);
+                    };
+                });
+            }
+        });
+
+        
+        $("#allNationsSCs").on("change", function () {
+            if (this.checked) {
+                $("#addNationToIncludedActionees").prop("disabled", true);
+                $("#selectActionees").empty();
+                $(".actionItemHideable").hide();
+            } else {
+                $("#addNationToIncludedActionees").prop("disabled", false);
+                $(".actionItemHideable").show();
+            };
+        });
 
         $("#sectionHeaderFreeText .btn").on("click", function () {
             $('#dropDownHeader').trigger('change');
@@ -1765,8 +2419,7 @@
                 Id: freeTextId,
                 FreeText: freeTextAreaValue
             };
-            $.post('@Url.Action("SaveMeetingComments", "Report")', data, function (response)
-            {
+            $.post('@Url.Action("SaveMeetingComments", "Report")', data, function (response) {
                 if (response.Success) {
                     $(".close").click();
                 } else {
@@ -1775,7 +2428,6 @@
                 }
             })
         });
-
 
     }());
 </script>
