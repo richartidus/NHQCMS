@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using DocumentFormat.OpenXml.Presentation;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -63,5 +64,8 @@ namespace Nato.Cms.Models.Domain
         /// A Section Header belongs to one Meeting.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
+
+        public virtual ICollection<AgendaItem> AgendaItems { get; set; } 
+
     }
 }

@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using DocumentFormat.OpenXml.Wordprocessing;
-using Borwell.Library.Xml.DocumentGeneration;
-using Nato.Cms.Library.Xml.DocumentGeneration;
+using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {

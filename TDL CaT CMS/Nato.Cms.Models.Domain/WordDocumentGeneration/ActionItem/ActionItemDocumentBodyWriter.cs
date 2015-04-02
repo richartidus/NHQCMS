@@ -1,5 +1,4 @@
 using DocumentFormat.OpenXml.Wordprocessing;
-using Nato.Cms.Library.Xml.DocumentGeneration;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -7,6 +6,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {

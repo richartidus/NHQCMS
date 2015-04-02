@@ -9,6 +9,7 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("Agenda");
             HasKey(fr => fr.Id);
+            Ignore(a => a.SectionHeaders);
 
         }
     }

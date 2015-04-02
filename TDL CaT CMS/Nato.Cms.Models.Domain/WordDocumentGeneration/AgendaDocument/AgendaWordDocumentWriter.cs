@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using DocumentFormat.OpenXml.Wordprocessing;
 using System.IO;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces;
-using Nato.Cms.Library.Xml.DocumentGeneration;
-using Borwell.Library.Xml.DocumentGeneration;
+using Nato.Cms.Common;
+using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {
@@ -68,16 +68,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
 
-            string meetingNumberWithSuperScript;
-            int meetingNumber = 0;
-            if (int.TryParse(m_Agenda.Meeting.MeetingNumber, out meetingNumber))
-            {
-                meetingNumberWithSuperScript = NumberOrdinal.Ordinal(meetingNumber);
-            }
-            else
-            {
-                meetingNumberWithSuperScript = m_Agenda.Meeting.MeetingNumber;
-            }
+            string meetingNumberWithSuperScript=m_Agenda.Meeting.Number.ToString();           
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
         }
 

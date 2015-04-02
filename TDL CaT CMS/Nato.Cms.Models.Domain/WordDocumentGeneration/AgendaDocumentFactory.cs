@@ -1,12 +1,14 @@
-using Borwell.Library;
-using Nato.Cms.Library.Xml.DocumentGeneration;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWreiters.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Nato.Cms.Common;
+using Nato.Cms.Common.WordAutomation;
+using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration
 {
@@ -35,21 +37,23 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
 
         public static AgendaWordDocument CreateZipArchiveAgendaDocument(Agenda agenda, Dictionary<string, string> zipFileResourceLocations)
         {
-            AgendaDocumentBodyWriterSetUpParameters setUpParameters = new AgendaDocumentBodyWriterSetUpParameters();
+            //AgendaDocumentBodyWriterSetUpParameters setUpParameters = new AgendaDocumentBodyWriterSetUpParameters();
 
-            WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
-            setUpParameters.MeetingActionWriter = new HyperlinkedAgendaMeetingActionWriter(agenda, wordDocument);
-            setUpParameters.AgendaItemWriter = new StandardAgendaItemWriter();
-            setUpParameters.ReferenceWriter = new HyperlinkedAgendaReferenceWriter(agenda, wordDocument, zipFileResourceLocations);
-            setUpParameters.SectionHeaderWriter = new StandardAgendaSectionHeaderWriter();
-            AgendaDocumentBodyWriter documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
+            //WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
+            //setUpParameters.MeetingActionWriter = new HyperlinkedAgendaMeetingActionWriter(agenda, wordDocument);
+            //setUpParameters.AgendaItemWriter = new StandardAgendaItemWriter();
+            //setUpParameters.ReferenceWriter = new HyperlinkedAgendaReferenceWriter(agenda, wordDocument, zipFileResourceLocations);
+            //setUpParameters.SectionHeaderWriter = new StandardAgendaSectionHeaderWriter();
+            //AgendaDocumentBodyWriter documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
 
-            IWordDocumentStyler styler = new ZipFolderAgendaDocumentStyler();
-            string documentName = DetermineWordFileName(agenda);
-            AgendaWordDocument standardDocument = new AgendaWordDocument(agenda, documentName, styler, documentBodyWriter, wordDocument);
-            standardDocument.WriteAgendaDocument();
+            //IWordDocumentStyler styler = new ZipFolderAgendaDocumentStyler();
+            //string documentName = DetermineWordFileName(agenda);
+            //AgendaWordDocument standardDocument = new AgendaWordDocument(agenda, documentName, styler, documentBodyWriter, wordDocument);
+            //standardDocument.WriteAgendaDocument();
 
-            return standardDocument;
+            //return standardDocument;
+
+            throw new NotImplementedException();
         }
 
         private static string DetermineWordFileName(Agenda agenda)

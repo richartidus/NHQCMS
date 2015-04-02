@@ -18,9 +18,7 @@ using Nato.Cms.Models.Domain.WordDocumentGeneration;
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingDocumentController : CmsController
-    {
-       
-
+    {      
         public MeetingDocumentController(UnitOfWork unitOfWork):base(unitOfWork)
         {
             
@@ -137,29 +135,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
-        public ActionResult GetAgendaWordDocument(int meetingId)
+        public ActionResult GetAgendaWordDocument(int id)
         {
-            var returnable = default(FileStreamResult);
-            var agendaSectionHeaders = GetAgendaMeeting(meetingId);
-            var agendaWordDocumentModel = BuildAgendaWordDocumentModel(agendaSectionHeaders);
 
-            var document = new XDocument();
-            document.Add(agendaWordDocumentModel);
+            var document = GetRepository<Agenda>().Get(a=>a.MeetingId ==id).FirstOrDefault();
 
+            document.SectionHeaders = GetAgendaMeeting(id).ToList();
+          
             using (AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document))
             {
-                Response.BufferOutput = true;
-                Response.Clear();
-                Response.ClearHeaders();
-                Response.AddHeader("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
-                Response.AddHeader("Content-Disposition", "attachment; filename=\"" + wordDoc.DocumentName + ".docx\"");
-                wordDoc.WriteDocument(Response.OutputStream);
-                //clear the response ready for use by others
-                Response.Flush();
-                Response.End();
-                connection.Close();
+                               
+                return new FileStreamResult(wordDoc.GetStream(),"application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+                {
+                    FileDownloadName = wordDoc.DocumentName
+                };
             }
-
         }
 
         private WDAgenda BuildAgendaWordDocumentModel(IEnumerable<SectionHeader> sectionHeaders)
