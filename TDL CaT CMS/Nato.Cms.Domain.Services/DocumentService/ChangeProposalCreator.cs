@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var properties = GetBaseProperties();
 
-            properties.Add("ConfigurationItemEdition", m_changeProposalDocument.ConfigurationItem.Name);
+            properties.Add("ConfigurationItemVersion", m_changeProposalDocument.ConfigurationItem.Name);
             properties.Add("DocumentGroup", m_changeProposalDocument.GetRevision(m_changeProposalDocument.RevisionNumber).Meeting.Group.DocumentPrefix);
 
             //Booleans need to be stored as lower cased strings.
