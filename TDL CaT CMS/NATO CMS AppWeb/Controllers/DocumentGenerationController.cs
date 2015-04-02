@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var model = PopulateNewWorkingInformationPaperViewModel(id);
+                var model = PopulateNewWorkingInformationPaperViewModel(id, GetRepository<PaperDocumentType>().GetWorkingPaperType());
                 result = PartialView("_NewWorkingPaperPartial", model);
             }
             catch (NoCurrentMeetingException)
@@ -158,7 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model));
+                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetWorkingPaperType()));
             }
 
             return result;          
@@ -204,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var model = PopulateNewWorkingInformationPaperViewModel(id);
+                var model = PopulateNewWorkingInformationPaperViewModel(id, GetRepository<PaperDocumentType>().GetInformationPaperType());
                 result = PartialView("_NewInformationPaperPartial", model);
             }
             catch (NoCurrentMeetingException)
@@ -264,7 +264,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model));
+                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetWorkingPaperType()));
             }
 
             return result;
@@ -440,14 +440,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">The ID of the group the view is for.</param>
         /// <param name="documentType">The type of document the model is for.</param>
         /// <returns>View model with data populated.</returns>
-        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel(int groupId)
+        private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel(int groupId, PaperDocumentType documentType)
         {
             var model = new NewWorkingInformationPaperViewModel
             {
                 GroupId = groupId
             };
 
-            return PopulateNewWorkingInformationPaperViewModel(model);
+            return PopulateNewWorkingInformationPaperViewModel(model, documentType);
         }
 
         /// <summary>
@@ -457,7 +457,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentType">The type of document the model is for.</param>
         /// <returns>View model with data populated.</returns>
         private NewWorkingInformationPaperViewModel PopulateNewWorkingInformationPaperViewModel
-            (NewWorkingInformationPaperViewModel model)
+            (NewWorkingInformationPaperViewModel model, PaperDocumentType documentType)
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
@@ -477,7 +477,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Releasabilities = GetReleasabilitiesSelectList(),
                 GroupId = group.Id,
                 GroupName = group.Name,
-                DocumentNumberPrefix =  m_documentsService.NextInformationPaperNumber(currentMeeting,currentUser.GetParticipatingEntity())
+                DocumentNumberPrefix =  m_documentsService.NextWorkingInformationPaperNumber(documentType, currentMeeting,currentUser.GetParticipatingEntity())
             };
 
             return populatedModel;

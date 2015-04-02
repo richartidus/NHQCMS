@@ -35,10 +35,32 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Gets the next document number for a working or information paper.
+        /// </summary>
+        /// <param name="documentType">The type of document to get the number for.</param>
+        /// <param name="meeting">The meeting the document is against.</param>
+        /// <param name="originatior">The originator of the document.</param>
+        /// <returns>Next document number for the passed parameters.</returns>
+        public string NextWorkingInformationPaperNumber(PaperDocumentType documentType, Meeting meeting,
+            DocumentOwner originatior)
+        {
+            if (documentType.Id == GetRepository<PaperDocumentType>().GetWorkingPaperType().Id)
+            {
+                return NextWorkingPaperNumber(meeting, originatior);
+            }
+            if (documentType.Id == GetRepository<PaperDocumentType>().GetInformationPaperType().Id)
+            {
+                return NextInformationPaperNumber(meeting, originatior);
+            }
+
+            throw new NotImplementedException("Document type is not implemented.");
+        }
+
+        /// <summary>
         /// Gets the next information paper number for the current meeting/owner.
         /// </summary>
         /// <param name="meeting">The meeting the working paper is for.</param>
-        /// <param name="owner">The owner of the document.</param>
+        /// <param name="originator">The owner of the document.</param>
         /// <returns>The next number to be used for a working paper.</returns>
         public string NextInformationPaperNumber(Meeting meeting, DocumentOwner originator)
         {
@@ -50,7 +72,7 @@ namespace Nato.Cms.Domain.Services
         /// Gets the next working paper number for the current meeting/owner.
         /// </summary>
         /// <param name="meeting">The meeting the working paper is for.</param>
-        /// <param name="owner">The owner of the document.</param>
+        /// <param name="originator">The owner of the document.</param>
         /// <returns>The next number to be used for a working paper.</returns>
         public string NextWorkingPaperNumber(Meeting meeting, DocumentOwner originator)
         {
