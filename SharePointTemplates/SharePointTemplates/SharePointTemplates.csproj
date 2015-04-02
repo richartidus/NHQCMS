@@ -66,10 +66,7 @@
       <SharePointProjectItemId>{52033148-e5d4-4f8e-8709-16c909b9a841}</SharePointProjectItemId>
     </None>
     <None Include="OfficeDocuments\Templates\WorkingPaper.dotx" />
-    <None Include="SiteColumns\ConfigurationItemEdition\SharePointProjectItem.spdata">
-      <SharePointProjectItemId>{38a44e47-0ac3-440b-a607-5c748084ff70}</SharePointProjectItemId>
-    </None>
-    <None Include="SiteColumns\ConfigurationItem\SharePointProjectItem.spdata">
+    <None Include="SiteColumns\ConfigurationItemVersion\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{7096b316-083f-4d80-b642-e20592f798f3}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\CoordinatedImplementation\SharePointProjectItem.spdata">
@@ -133,8 +130,7 @@
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
     <Content Include="OfficeDocuments\Elements.xml" />
-    <Content Include="SiteColumns\ConfigurationItemEdition\Elements.xml" />
-    <Content Include="SiteColumns\ConfigurationItem\Elements.xml" />
+    <Content Include="SiteColumns\ConfigurationItemVersion\Elements.xml" />
     <Content Include="SiteColumns\CoordinatedImplementation\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
