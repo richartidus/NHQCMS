@@ -68,7 +68,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
 
-            string meetingNumberWithSuperScript=m_Agenda.Meeting.Number.ToString();           
+            string meetingNumberWithSuperScript= NumberOrdinal.Ordinal(m_Agenda.Meeting.Number);           
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
         }
 

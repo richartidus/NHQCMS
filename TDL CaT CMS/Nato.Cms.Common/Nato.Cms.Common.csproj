@@ -69,14 +69,6 @@
     <Compile Include="WordAutomation\Xml\DocumentGeneration\WordprocessingDocumentFacade.cs" />
     <Compile Include="WordAutomation\Xml\DocumentGeneration\WordTransformer.cs" />
     <Compile Include="WordAutomation\Xml\OpenXml\Wordprocessing\WordprocessingMLHelper.cs" />
-    <Compile Include="WordAutomation\Xml\Xlst\InvalidXlstDocumentException.cs" />
-    <Compile Include="WordAutomation\Xml\Xlst\XlstConfigurationFailedException.cs" />
-    <Compile Include="WordAutomation\Xml\Xlst\XlstConfigurator.cs" />
-    <Compile Include="WordAutomation\Xml\Xlst\XlstDocument.cs" />
-    <Compile Include="WordAutomation\Xml\Xlst\XlstDocumentBase.cs" />
-    <Compile Include="WordAutomation\Xml\Xlst\XlstDocumentFactory.cs" />
-    <Compile Include="WordAutomation\Xml\Xlst\XlstVariableNotFoundException.cs" />
-    <Compile Include="WordAutomation\Xml\Xlst\XmlUsingXlstTransformer.cs" />
     <Compile Include="WordAutomation\Xml\XMLDocumentConversions.cs" />
   </ItemGroup>
   <ItemGroup>

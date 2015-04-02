@@ -7,10 +7,6 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
     /// </summary>
     public static class WordprocessingMLHelper
     {
-
-
-
-
         /// <summary>
         /// A helper method to the OpenXml Wordprocessing paragraph object that allows for a quick paragraph to be created with the appropriate run and text object
         /// </summary>

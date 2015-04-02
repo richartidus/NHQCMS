@@ -8,7 +8,6 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain.WordDocumentModels;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
 using System.Xml.Linq;
@@ -18,10 +17,11 @@ using Nato.Cms.Models.Domain.WordDocumentGeneration;
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingDocumentController : CmsController
-    {      
-        public MeetingDocumentController(UnitOfWork unitOfWork):base(unitOfWork)
+    {
+        public MeetingDocumentController(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            
+
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var recordOfMeeting = GetRecordOfMeeting(id);
                 recordOfMeetingViewModel = ConvertRecordOfMeetingToViewModel(recordOfMeeting);
             }
-            catch(NullReferenceException)
+            catch (NullReferenceException)
             {
 
             }
@@ -138,79 +138,25 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult GetAgendaWordDocument(int id)
         {
 
-            var document = GetRepository<Agenda>().Get(a=>a.MeetingId ==id).FirstOrDefault();
+            var document = GetRepository<Agenda>().Get(a => a.MeetingId == id).FirstOrDefault();
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
-          
-            using (AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document))
+
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document);
+
+
+            return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
-                               
-                return new FileStreamResult(wordDoc.GetStream(),"application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-                {
-                    FileDownloadName = wordDoc.DocumentName
-                };
-            }
+                FileDownloadName = wordDoc.DocumentName + ".docx"
+            };
+
         }
 
-        private WDAgenda BuildAgendaWordDocumentModel(IEnumerable<SectionHeader> sectionHeaders)
-        {
-            var WDAgenda = new WDAgenda();
-
-            var WDSections = new List<WDSectionHeader>();
-            foreach (var section in sectionHeaders)
-            {
-                var WDSection = new WDSectionHeader
-                {
-                    Title = section.Name,
-                    Order = section.Position
-                };
-
-                var agendaItems = GetRepository<AgendaItem>().Get(ai => ai.SectionHeaderId == section.Id);
-                var WDAgendaItems = new List<WDAgendaItem>();
-
-                foreach (var agendaItem in agendaItems)
-                {
-                    var WDAgendaItem = new WDAgendaItem
-                    {
-                        Title = agendaItem.Name,
-                        Order = agendaItem.Position
-                    };
-
-                    var WDReferences = new List<WDReference>();
-                    var agendaReferences = GetRepository<AgendaReferences>().Get(ar => ar.AgendaItemId == agendaItem.Id);
-
-                    foreach (var reference in agendaReferences)
-                    {
-                        WDReferences.Add(new WDReference
-                        {
-                            Order = reference.Order,
-                            Title = reference.Document.Name
-                        });
-                    }
-                    WDAgendaItem.WDReferences = WDReferences;
-
-                    var WDActions = new List<WDAction>();
-                    var agendaActions = GetRepository<AgendaAction>().Get(aa => aa.Agenda_Item_Id == agendaItem.Id);
-
-                    foreach (var agenda in agendaActions)
-                    {
-                        WDActions.Add(new WDAction
-                        {
-                            Title = agenda.Description
-                        });
-                    }
-                    WDAgendaItem.WDActions = WDActions;
-                    WDAgendaItems.Add(WDAgendaItem);
-                }
-                WDSections.Add(WDSection);
-            }
-            WDAgenda.WDSectionHeader = WDSections;
-            return WDAgenda;
-        }
+     
 
         private MeetingDocumentViewModel ConvertAgendaMeetingToViewModel(IEnumerable<SectionHeader> agendaMeetings)
         {
-            if (agendaMeetings.Count() <= uint.MinValue) 
+            if (agendaMeetings.Count() <= uint.MinValue)
             {
                 throw new NullReferenceException();
             }

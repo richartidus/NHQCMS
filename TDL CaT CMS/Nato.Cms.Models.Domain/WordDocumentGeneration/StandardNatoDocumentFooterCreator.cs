@@ -32,7 +32,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
         private Footer CreateDocumentFooter()
         {
             var footer = new Footer();
-            //Produce the paragraph contiaining the first and second lines of the footer
+            //Produce the paragraph containing the first and second lines of the footer
             Paragraph firstLineParagraph = this.CreateFirstLineParagraph();
             Paragraph secondLineParagraph = CreateSecondLineParagraph();
             //append the lines to the footer

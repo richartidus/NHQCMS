@@ -7,7 +7,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
-using Nato.Cms.Models.Domain.WordDocumentModels;
+
 
 namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 {
