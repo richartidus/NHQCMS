@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -65,6 +66,9 @@ namespace Nato.Cms.Models.Domain
         //      Meeting Actions,
         //      ActionItems.
         public virtual SectionHeader Section_Header { get; set; }
+
+        public virtual ICollection<AgendaReferences> References { get; set; }
+        public virtual ICollection<AgendaAction> MeetingActions { get; set; } 
    
         #endregion
     }

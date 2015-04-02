@@ -8,13 +8,16 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
+using System.Xml.Linq;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
+using Nato.Cms.Models.Domain.WordDocumentGeneration;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingDocumentController : CmsController
     {
-
-
         public MeetingDocumentController(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
@@ -127,6 +130,30 @@ namespace Nato.Cms.App.Web.Controllers
             meetingsViewModel = meetingsViewModel.OrderByDescending(m => m.Start).ToList();
             return Json(meetingsViewModel, JsonRequestBehavior.AllowGet);
         }
+
+        /// <summary>
+        /// Used to produce a word document which is then downloaded to the users computer.
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
+        public ActionResult GetAgendaWordDocument(int id)
+        {
+
+            var document = GetRepository<Agenda>().Get(a => a.MeetingId == id).FirstOrDefault();
+
+            document.SectionHeaders = GetAgendaMeeting(id).ToList();
+
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document);
+
+
+            return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            {
+                FileDownloadName = wordDoc.DocumentName + ".docx"
+            };
+
+        }
+
+     
 
         private MeetingDocumentViewModel ConvertAgendaMeetingToViewModel(IEnumerable<SectionHeader> agendaMeetings)
         {

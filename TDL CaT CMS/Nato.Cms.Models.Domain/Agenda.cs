@@ -38,5 +38,8 @@ namespace Nato.Cms.Models.Domain
         /// Link property for the Foreign Key.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
+
+        public virtual ICollection<SectionHeader> SectionHeaders { get; set; }
+    
     }
 }

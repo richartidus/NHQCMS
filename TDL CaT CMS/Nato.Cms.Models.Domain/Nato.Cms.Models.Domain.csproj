@@ -83,6 +83,7 @@
     <Compile Include="CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="MeetingActionItem.cs" />
     <Compile Include="NatoAgency.cs" />
     <Compile Include="FileBase.cs" />
@@ -132,6 +133,35 @@
     <Compile Include="Account.cs" />
     <Compile Include="VotingHistory.cs" />
     <Compile Include="VotingPeriod.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemResponseWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemResponseWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AiStatusListWordDocument.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocumentFactory.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentNumberingStyler.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentStyleInformation.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\AgendaDocumentBodyWriterSetUpParameters.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\HyperlinkedAgendaMeetingActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\HyperlinkedAgendaReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaContentWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IMeetingActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\ISectionHeaderWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IWordDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaMeetingActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaSectionHeaderWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaWordDocumentWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\StandardAgendaWordDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\ZipFolderAgendaDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\StandardNatoDocumentFooterCreator.cs" />
+    <Compile Include="WordDocumentGeneration\StandardNatoDocumentHeaderCreator.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
@@ -146,6 +176,7 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

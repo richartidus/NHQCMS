@@ -1,3 +1,4 @@
+@using Nato.Cms.Data.Migrations
 @model Nato.Cms.App.Web.Models.AgendaViewModel
 @{
     ViewBag.Title = "Manage Meeting Agenda";
@@ -282,6 +283,8 @@
         </div>
         <div class="panel-body">
             @Html.ActionLink("View Agenda", "Action", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default quickReportButtons", target = "_blank" })
+
+            @Html.ActionLink("Agenda Document", "GetAgendaWordDocument","MeetingDocument",new{id=Model.MeetingId}, new { @class = "btn btn-default quickReportButtons"})
 
             @*@Html.ActionLink("View Action Item Status List", "action", "controller", null, new { @class = "btn btn-default" })
 
