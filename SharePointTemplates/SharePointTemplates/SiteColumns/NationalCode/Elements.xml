@@ -6,6 +6,7 @@
        DisplayName="National Code"
        Type="Text"
        Required="FALSE"
-       Group="NATO CMS Columns">
+       Group="NATO CMS Columns"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
   </Field>
 </Elements>
