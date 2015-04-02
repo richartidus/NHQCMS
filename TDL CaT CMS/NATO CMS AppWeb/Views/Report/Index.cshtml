@@ -6,10 +6,10 @@
 <script src="~/Scripts/jquery.validate.min.js"></script>
 <!--Styling for the jQuery Validator.-->
 <style type="text/css">
-    label.error {
-        color: #a94442;
-    }
 
+    label.error {
+        i: navy;
+    }
 </style>
 
 <!--Modals-->
@@ -84,7 +84,7 @@
                 <h4 class="modal-title">Action Item</h4>
             </div>
             <div class="modal-body">
-<form id="addActionItemForm" class="form-group">
+                <form id="addActionItemForm" class="form-group">
                     <!--
                         <label for="usePreviousMeetingActionItem" class="control-label">Use previous meeting's action item?</label><br />
                     <input type="radio" name="existingActionItemYes" id="existingActionItemYes" value="yes"> Yes<br />
@@ -177,6 +177,11 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
+<!--End Modlas-->
+<!--The Ajax warning message-->
+<div id="message" class="alert alert-danger" role="alert" hidden>
+    <!--Any Ajax messages will appear here.-->
+</div>
 
 <div class="modal fade" id="freeTextModal">
     <div class="modal-dialog">
@@ -203,7 +208,6 @@
 <div id="message" class="alert alert-danger" role="alert" hidden>
     <!--Any Ajax messages will appear here.-->
 </div>
-
 
 <!--Templates for the Section Header-->
 <script id="reportSectionHeaderMessageTemplate" type="application/html-template">
@@ -315,7 +319,6 @@
                     <button id="reportSectionHeaderEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
                     <button id="reportSectionHeaderAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
                 </div>
-
             </div>
 
             <!--Add Section-->
@@ -445,6 +448,7 @@
                     <br>
                     <br>
                 </li>
+
             </ul>
 
             <!--Edit Section-->
@@ -532,7 +536,7 @@
                                 <th>Group</th>
                                 <th>Type</th>
                                 <th>Document Name</th>
-                                <th>Meeting Comments</th>
+                                <th>Comment</th>
                                 <th>Delete</th>
                             </tr>
                         </thead>
@@ -564,7 +568,7 @@
                             <th>Order</th>
                             <th>Description</th>
                             <th>Edit</th>
-                            <th>Meeting Comments</th>
+                            <th>Comment</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
@@ -1578,18 +1582,18 @@
                     .replace('{{comment}}', value.Id);
                 } else {
                     var html = templateCopy
-                        .replace('{{unique-id}}', value.RevisionId)
-                        .replace('{{order}}', value.Order)
-                        .replace('{{group}}', value.Group)
-                        .replace('{{type}}', value.Type)
-                        .replace('{{documentname}}', value.RevisionName)
-                        .replace('{{delete}}', value.Id)
-                        .replace('{{decrease-id}}', value.Id)
-                        .replace('{{increase-id}}', value.Id)
-                        .replace('{{strike-button-colour}}', "btn-default")
-                        .replace('{{strike-button-name}}', "Strike Through")
-                        .replace('{{strike-button-class}}', "deleteReference")
-                        .replace('{{comment}}', value.Id);
+                    .replace('{{unique-id}}', value.RevisionId)
+                    .replace('{{order}}', value.Order)
+                    .replace('{{group}}', value.Group)
+                    .replace('{{type}}', value.Type)
+                    .replace('{{documentname}}', value.RevisionName)
+                    .replace('{{delete}}', value.Id)
+                    .replace('{{decrease-id}}', value.Id)
+                    .replace('{{increase-id}}', value.Id)
+                    .replace('{{strike-button-colour}}', "btn-default")
+                    .replace('{{strike-button-name}}', "Strike Through")
+                    .replace('{{strike-button-class}}', "deleteReference")
+                    .replace('{{comment}}', value.Id);
                 }
 
                 $("#addedReference").append(html);
@@ -2192,32 +2196,6 @@
                 } else {
                     $("#selectExemptions").append(option);
                 };
-
-        $("#sectionHeaderFreeText .btn").on("click", function () {
-            $('#dropDownHeader').trigger('change');
-
-        });
-
-        $("#agendaItemFreeText .btn").on("click", function () {
-            $('#dropDownAgenda').trigger('change');
-        });
-
-        freeTextId = null;
-        freeTextReportSectonType = null;
-
-        $(".page-content").on("click", ".freeText", function () {
-            $("#freeTextArea").empty();
-            var id = $(this).attr("id");
-            var reportSectionType = $(this).data('ident');
-            freeTextId = id;
-            freeTextReportSectonType = reportSectionType;
-            var data = {
-                ReportSectionType: freeTextReportSectonType,
-                Id: freeTextId,
-            };
-            console.log(data);
-            $.post('@Url.Action("GetMeetingComments", "Report")', data, function (response) {
-                $("#freeTextArea").val(response);
             });
         });
 
@@ -2232,6 +2210,7 @@
                 if (response != "") {
                     $("#thereAreNoActionItems").hide();
                     $("#actionItemTableContainer").show();
+                    $.each(response, function (key, value) {
                         console.log(value);
                         var template = $("#actionItemsTemplate").clone().html();
                         var description = value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription;
@@ -2253,7 +2232,7 @@
                 }
             });
         };
-            var freeTextAreaValue = $("#freeTextArea").val();
+
         var ActionItemId = null;
 
         $("#deleteActionItemButton").on("click", function () {
@@ -2264,15 +2243,15 @@
                 GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
             });
         });
-                ReportSectionType: freeTextReportSectonType,
+
         $("#actionItemTableContainer").on("click", ".ActionItemDelete", function () {
             var id = $(this).data("reference-id");
             ActionItemId = id;
             console.log(id);
         });
-                Id: freeTextId,
+
         var actionItemEditId;
-                FreeText: freeTextAreaValue
+
         $("#actionItemTable").on("click", ".ActionItemEdit", function () {
             var id = $(this).data('edit-reference-id');
             actionItemEditId = id;
@@ -2291,16 +2270,17 @@
             $("#selectExemptions").empty();
             $('#silentProcedure').attr('checked', false);
         };
-            $.post('@Url.Action("SaveMeetingComments", "Report")', data, function (response)
+
         var editedActionItemId = null;
         var editedActionItemNumber = null;
-            {
+
         function GetActionItemForEditing(id) {
             var data = {
                 id: id
             };
             $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
                 if (response.Success) {
+                    console.log("success");
                     $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
                     $("#newActionItem #actionItemDeadline").val(response.Deadline);
                     if (response.SilenceProcedure) {
@@ -2329,7 +2309,7 @@
                     });
                     $("#newActionItem #saveActionItem").data('edit-id', response.Id);
                 };
-                    ProcessExceptionMessage(response);
+
             });
         };
 
@@ -2361,11 +2341,13 @@
 
                 $.post('@Url.Action("DeleteActionee", "ActionItem")', data, function (response) {
                     if (response.Success) {
+                        $("#selectActionees").empty();
                         $("#selectExemptions").empty();
                         getActionees(actionItemEditId);
                     };
                 });
             }
+        });
 
 
         $("#addActionItemForm").on("click", "#deleteExemptActionee", function (e) {
@@ -2399,6 +2381,51 @@
                 $("#addNationToIncludedActionees").prop("disabled", false);
                 $(".actionItemHideable").show();
             };
+        });
+
+        $("#sectionHeaderFreeText .btn").on("click", function () {
+            $('#dropDownHeader').trigger('change');
+
+        });
+
+        $("#agendaItemFreeText .btn").on("click", function () {
+            $('#dropDownAgenda').trigger('change');
+        });
+
+        freeTextId = null;
+        freeTextReportSectonType = null;
+
+        $(".page-content").on("click", ".freeText", function () {
+            $("#freeTextArea").empty();
+            var id = $(this).attr("id");
+            var reportSectionType = $(this).data('ident');
+            freeTextId = id;
+            freeTextReportSectonType = reportSectionType;
+            var data = {
+                ReportSectionType: freeTextReportSectonType,
+                Id: freeTextId,
+            };
+            console.log(data);
+            $.post('@Url.Action("GetMeetingComments", "Report")', data, function (response) {
+                $("#freeTextArea").val(response);
+            });
+        });
+
+        $("#saveFreeTextModal").on("click", function () {
+            var freeTextAreaValue = $("#freeTextArea").val();
+            var data = {
+                ReportSectionType: freeTextReportSectonType,
+                Id: freeTextId,
+                FreeText: freeTextAreaValue
+            };
+            $.post('@Url.Action("SaveMeetingComments", "Report")', data, function (response) {
+                if (response.Success) {
+                    $(".close").click();
+                } else {
+                    ProcessExceptionMessage(response);
+                    $(".close").click();
+                }
+            })
         });
 
     }());
