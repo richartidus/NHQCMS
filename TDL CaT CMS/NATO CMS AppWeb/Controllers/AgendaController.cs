@@ -674,7 +674,7 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (var agendaItem in sectionHeader.ReportAgendaItems)
                 {
                     var actionItem = GetRepository<MeetingActionItem>()
-                        .Get().Where(mai => mai.AgendaItemId == agendaItem.agendaActionItemId);
+                        .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
                     if (actionItem != null)
                     {
                         foreach (var ai in actionItem)
@@ -737,7 +737,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = agendaItem.Position,
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
-                    agendaActionItemId = agendaActionItem.FirstOrDefault().AgendaItemId
+                    AgendaItemId = agendaActionItem.FirstOrDefault().AgendaItemId
                 };
 
                 reportAgendaItems.Add(reportAgendaItem);
