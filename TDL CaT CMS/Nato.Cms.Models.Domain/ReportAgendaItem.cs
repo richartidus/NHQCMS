@@ -57,6 +57,11 @@ namespace Nato.Cms.Models.Domain
         public int Position { get; set; }
 
         /// <summary>
+        /// Free text is for storing notes for a given section.
+        /// </summary>
+        public string FreeText { get; set; }
+
+        /// <summary>
         /// The FK relating to a Section Header.
         /// </summary>
         [ForeignKey("Report_Section_Header")]

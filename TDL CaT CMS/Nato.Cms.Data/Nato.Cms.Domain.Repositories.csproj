@@ -440,6 +440,10 @@
     <Compile Include="Migrations\201503301111598_AddedFKToMeetingActionItem.Designer.cs">
       <DependentUpon>201503301111598_AddedFKToMeetingActionItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201503251528410_FreeTextPropertiesAdded.cs" />
+    <Compile Include="Migrations\201503251528410_FreeTextPropertiesAdded.Designer.cs">
+      <DependentUpon>201503251528410_FreeTextPropertiesAdded.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.cs" />
     <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.Designer.cs">
       <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
@@ -921,8 +925,6 @@
     <EmbeddedResource Include="Migrations\201503121158333_MeetingActionItemAndActionItem.resx">
       <DependentUpon>201503121158333_MeetingActionItemAndActionItem.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201503121529068_AddedNationsToActionItems.resx">
-      <DependentUpon>201503121529068_AddedNationsToActionItems.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503170936538_addMeetingIdToMeetingActionItem.resx">
       <DependentUpon>201503170936538_addMeetingIdToMeetingActionItem.cs</DependentUpon>

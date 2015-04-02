@@ -1,8 +1,8 @@
 @model Nato.Cms.App.Web.Models.MeetingDocumentViewModel
 
 <style>
-    .coloured {
-        color: #3366CC;
+    i{
+        color: navy;
     }
 </style>
 
@@ -24,94 +24,117 @@
 {
 
 
-foreach (var heading in Model.Heading)
-{
-    var subHeadingCount = 0;
-    headingCount++;
-    <h2 class="text-uppercase">
-        @if (heading.Strike)
-        {
-            <s>@headingCount. @heading.Heading</s>
-        }
-        else
-        {
-            <p>@headingCount. @heading.Heading</p>
-        }
-    </h2>
-
-    foreach (var subHeading in heading.SubHeading)
+    foreach (var heading in Model.Heading)
     {
-        subHeadingCount++;
-    <h3 class="text-capitalize">
-        @if (subHeading.Strike)
-        {
-            <s>
-                @headingCount.@subHeadingCount. @subHeading.SubHeading
-            </s>
-        }
-        else
-        {
-            <p>@headingCount. @subHeadingCount. @subHeading.SubHeading</p>
-        }
-    </h3>
-
-    <h4>
-        References:
-    </h4>
-    <ol type="a">
-        @foreach (var reference in subHeading.References)
+        var subHeadingCount = 0;
+        headingCount++;
+        <h2 class="text-uppercase">
+            @if (heading.Strike)
             {
-            <li>
-                @if (reference.Strike)
+                <s>@headingCount. @heading.Heading</s>
+            }
+            else
+            {
+                <p>@headingCount. @heading.Heading</p>
+            }
+        </h2>
+
+        if (heading.FreeText != null || heading.FreeText != String.Empty)
+        {
+            <i>@heading.FreeText</i>
+        }
+
+
+        foreach (var subHeading in heading.SubHeading)
+        {
+            subHeadingCount++;
+            <h3 class="text-capitalize">
+                @if (subHeading.Strike)
                 {
                     <s>
-                        @reference.Title
+                        @headingCount.@subHeadingCount. @subHeading.SubHeading
                     </s>
                 }
                 else
                 {
-                    @reference.Title
+                    <p>@headingCount. @subHeadingCount. @subHeading.SubHeading</p>
                 }
-                
-            </li>
-            }
-    </ol>
+            </h3>
 
-    <h4>
-        Actions:
-    </h4>
-    <ol type="a">
-        @foreach (var reference in subHeading.Actions)
+            if (subHeading.FreeText != null || subHeading.FreeText != String.Empty)
             {
-            <li>
-                @if (reference.Strike)
-                {
-                    <s>
-                        @reference.Title
-                    </s>
-                }
-                else
-                {
-                    @reference.Title
-                }
-            </li>
+                <i>@subHeading.FreeText</i>
             }
-    </ol>
 
-        if (subHeading.ActionItems != null)
-        {
-    <h4>
-        Action Items:
-    </h4>
-    <ol type="a">
-        @foreach (var actionItem in subHeading.ActionItems)
+            <h4>
+                References:
+            </h4>
+            <ol type="a">
+                @foreach (var reference in subHeading.References)
                 {
-            <li>
-                @actionItem.Title
-            </li>
+                    <li>
+                        @if (reference.Strike)
+                        {
+                            <s>
+                                @reference.Title
+                            </s>
+                        }
+                        else
+                        {
+                            @reference.Title
+                        }
+
+                        @if (reference.FreeText != null || subHeading.FreeText != String.Empty)
+                        {
+                            <br /><i>@reference.FreeText</i>
+                        }
+                    </li>
                 }
-    </ol>
+            </ol>
+
+            <h4>
+                Actions:
+            </h4>
+            <ol type="a">
+                @foreach (var reference in subHeading.Actions)
+                {
+                    <li>
+                        @if (reference.Strike)
+                        {
+                            <s>
+                                @reference.Title
+                            </s>
+                        }
+                        else
+                        {
+                            @reference.Title
+                        }
+                        @if (subHeading.FreeText != String.Empty)
+                        {
+                            <br /><i>@reference.FreeText</i>
+                        }
+                    </li>
+                }
+            </ol>
+
+            if (subHeading.ActionItems != null)
+            {
+                <h4>
+                    Action Items:
+                </h4>
+                <ol type="a">
+                    @foreach (var actionItem in subHeading.ActionItems)
+                    {
+                        <li>
+                            @actionItem.Title
+                        </li>
+                        if (actionItem.FreeText != null)
+                        {
+                            <br /><i>@actionItem.FreeText</i>
+                        }
+                    }
+                </ol>
+            }
         }
     }
-}
 }
