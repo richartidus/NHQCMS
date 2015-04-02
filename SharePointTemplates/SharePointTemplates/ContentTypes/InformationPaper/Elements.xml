@@ -8,6 +8,6 @@
                Inherits="TRUE"
                Version="0"
                ReadOnly="TRUE">
-    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/InformationPaper.dotx" />
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/InformationPaper.docx" />
   </ContentType>
 </Elements>
