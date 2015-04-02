@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
   <Field
-       ID="{a89e0532-e91b-4903-b193-471c832872bf}"
-       Name="ConfigurationItemEdition"
-       DisplayName="Configuration / Sponsored Item Edition"
+       ID="{a2f30dbe-bfd0-45fc-b7b3-dfd070fa3a3c}"
+       Name="ConfigurationItemVersion"
+       DisplayName="Configuration / Sponsored Item Version"
        Type="Text"
-       Required="FALSE"
+       Required="TRUE"
        Group="NATO CMS Columns">
   </Field>
 </Elements>
