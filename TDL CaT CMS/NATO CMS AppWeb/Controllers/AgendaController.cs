@@ -166,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
                 exception = ex.Message;       // Add the error message to the JSON result.
             }
 
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+            return Json(new { Success = success, Exception = exception, Id = newSectionHeader.Id }, JsonRequestBehavior.AllowGet);
         }
 
         [HttpPost]
@@ -260,7 +260,44 @@ namespace Nato.Cms.App.Web.Controllers
                 exception = ex.Message; // We don't need to set success to false as this is defaulted to false.
             }
 
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+            return Json(new { Success = success, Exception = exception, Id = agendaItem.Id }, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult GetNextSectionHeaderPosition()
+        {
+            var nextPosition = GetRepository<SectionHeader>().Get().Select(sh => sh.Position).Max() +1;
+            if (nextPosition == null)
+            {
+                nextPosition = 1;
+            }
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult GetNextAgendaItemPosition()
+        {
+            var nextPosition = GetRepository<AgendaItem>().Get().Select(sh => sh.Position).Max() + 1;
+            if (nextPosition == null)
+            {
+                nextPosition = 1;
+            }
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult GetNextReferencePosition()
+        {
+            var nextPosition = GetRepository<AgendaReferences>().Get().Select(sh => sh.Order).Max() + 1;
+            if (nextPosition == null)
+            {
+                nextPosition = 1;
+            }
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult GetNextActionPosition()
+        {
+            var nextPosition = GetRepository<AgendaAction>().Get().Select(sh => sh.Order).Max() + 1;
+            if (nextPosition == null)
+            {
+                nextPosition = 1;
+            }
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
