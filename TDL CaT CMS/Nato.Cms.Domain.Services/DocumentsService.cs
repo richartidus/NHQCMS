@@ -152,6 +152,9 @@ namespace Nato.Cms.Domain.Services
 
             GetRepository<Paper>().Save(paper);
 
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, paperCreator.GenerateDocumentStream());
+            sharePointDraftCreator.SaveDraft();
+
             return result;
         }
 
