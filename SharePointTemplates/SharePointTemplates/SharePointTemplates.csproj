@@ -65,7 +65,7 @@
     <None Include="OfficeDocuments\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{52033148-e5d4-4f8e-8709-16c909b9a841}</SharePointProjectItemId>
     </None>
-    <None Include="OfficeDocuments\Templates\WorkingPaper.dotx" />
+    <None Include="OfficeDocuments\Templates\WorkingPaper.docx" />
     <None Include="SiteColumns\ConfigurationItemVersion\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{7096b316-083f-4d80-b642-e20592f798f3}</SharePointProjectItemId>
     </None>
