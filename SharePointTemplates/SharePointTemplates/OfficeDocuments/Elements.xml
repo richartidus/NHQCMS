@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">
   <Module Name="OfficeDocuments">
-    <File Path="OfficeDocuments\Templates\InformationPaper.dotx" Url="OfficeDocuments/Templates/InformationPaper.dotx" />
     <File Path="OfficeDocuments\Templates\ChangeProposal.docx" Url="OfficeDocuments/Templates/ChangeProposal.docx" />
     <File Path="OfficeDocuments\Templates\WorkingPaper.docx" Url="OfficeDocuments/Templates/WorkingPaper.docx" />
+    <File Path="OfficeDocuments\Templates\InformationPaper.docx" Url="OfficeDocuments/Templates/InformationPaper.docx" />
   </Module>
 </Elements>
