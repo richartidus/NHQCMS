@@ -644,6 +644,125 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns the Free Text for a given section of a Record of Meeting.
+        /// </summary>
+        /// <param name="viewModel">Section Id and Section enum.</param>
+        /// <returns>String.Empty if null, otherwise returns the FreeText for that element.</returns>
+        [HttpPost]
+        public JsonResult GetMeetingComments(FreeTextViewModel viewModel)
+        {
+            var repository = GetFreeText(viewModel.ReportSectionType, viewModel.Id);
+            return Json(repository, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Saves Free Text for a section on the Record of Meeting. A section could be:
+        /// A Section Header, Agenda Item, Reference, Action or Action Item.
+        /// </summary>
+        /// <param name="viewModel">The Type of Section, the Id of that section and the Free Text.</param>
+        /// <returns>Success/fail in JSON format.</returns>
+        [HttpPost]
+        public JsonResult SaveMeetingComments(FreeTextViewModel viewModel)
+        {
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                if (viewModel.FreeText == null)
+                {
+                    viewModel.FreeText = String.Empty;
+                }
+                SaveFreeText(viewModel.ReportSectionType, viewModel.Id, viewModel.FreeText);
+                returnable.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        private string GetFreeText(ReportSectionType reportSectionType, int id)
+        {
+            if (reportSectionType == ReportSectionType.Report_Action)
+            {
+                var freetext = GetRepository<ReportAction>()
+                    .Get(reportAction => reportAction.Id == id)
+                    .Select(ra => ra.FreeText).FirstOrDefault();
+                if (freetext == null)
+                {
+                    freetext = String.Empty;
+                }
+                return freetext;
+            }
+            else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
+            {
+                var freetext = GetRepository<ReportAgendaItem>()
+                    .Get(reportAgendaItem => reportAgendaItem.Id == id)
+                    .Select(rai => rai.FreeText).FirstOrDefault();
+                if (freetext == null)
+                {
+                    freetext = String.Empty;
+                }
+                return freetext;
+            }
+            else if (reportSectionType == ReportSectionType.Report_Reference)
+            {
+                var freetext = GetRepository<ReportReference>()
+                    .Get(reportReference => reportReference.Id == id)
+                    .Select(rr => rr.FreeText).FirstOrDefault();
+                if (freetext == null)
+                {
+                    freetext = String.Empty;
+                }
+                return freetext;
+            }
+            else
+            {
+                var freetext = GetRepository<ReportSectionHeader>()
+                    .Get(ReportSectionHeader => ReportSectionHeader.Id == id)
+                    .Select(rsh => rsh.FreeText).FirstOrDefault();
+                if (freetext == null)
+                {
+                    freetext = String.Empty;
+                }
+                return freetext;
+            }
+        }
+
+        private void SaveFreeText(ReportSectionType reportSectionType, int id, string content)
+        {
+            if (reportSectionType == ReportSectionType.Report_Action)
+            {
+                var item = GetRepository<ReportAction>()
+                    .Get(reportAction => reportAction.Id == id).FirstOrDefault();
+                item.FreeText = content;
+                GetRepository<ReportAction>().Save(item);
+            }
+            else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
+            {
+                var item = GetRepository<ReportAgendaItem>()
+                    .Get(reportAgendaItem => reportAgendaItem.Id == id).FirstOrDefault();
+                item.FreeText = content;
+                GetRepository<ReportAgendaItem>().Save(item);
+            }
+            else if (reportSectionType == ReportSectionType.Report_Reference)
+            {
+                var item = GetRepository<ReportReference>()
+                    .Get(reportReference => reportReference.Id == id).FirstOrDefault();
+                item.FreeText = content;
+                GetRepository<ReportReference>().Save(item);
+            }
+            else
+            {
+                var item = GetRepository<ReportSectionHeader>()
+                    .Get(reportSectionHeader => reportSectionHeader.Id == id).FirstOrDefault();
+                item.FreeText = content;
+                GetRepository<ReportSectionHeader>().Save(item);
+            }
+        }
+       
+
+        /// <summary>
         /// Fetches the Agenda Item <see cref="id"/> and changes the <see cref="IsDeleted"/> variable to the value of <see cref="setting"/>.
         /// </summary>
         /// <param name="id"></param>

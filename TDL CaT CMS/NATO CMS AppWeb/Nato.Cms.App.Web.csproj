@@ -199,6 +199,7 @@
     <Compile Include="Models\DocumentActionsViewModel.cs" />
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\HomeGroupLinkViewModel.cs" />
