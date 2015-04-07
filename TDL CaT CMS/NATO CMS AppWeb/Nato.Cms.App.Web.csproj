@@ -149,7 +149,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Views\ActionItemStatus\" />
     <Folder Include="Views\HomePageView\" />
   </ItemGroup>
   <ItemGroup>
@@ -684,6 +683,7 @@
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
     <Content Include="Views\Group\Edit.cshtml" />
+    <Content Include="Views\ActionItemStatus\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -8,8 +8,6 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class ActionItemStatusController : Controller
     {
-        //
-        // GET: /ActionItemStatus/
         public ActionResult Index()
         {
             return View();
