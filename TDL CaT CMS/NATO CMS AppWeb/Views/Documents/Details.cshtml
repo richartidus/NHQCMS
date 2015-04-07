@@ -1,0 +1,61 @@
+@model Nato.Cms.App.Web.Models.DocumentDetailsViewModel
+@{
+    ViewBag.Title = "Document Details - " + Model.Title;
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">Summary</div>
+
+            <table class="table">
+                <tbody>
+                <tr>
+                    <th scope="row" style="width: 125px;">Number</th>
+                    <td>@Model.DocumentNumber</td>
+                </tr>
+                <tr>
+                    <th scope="row">Title</th>
+                    <td>@Model.Title</td>
+                </tr>
+                <tr>
+                    <th scope="row">Classification</th>
+                    <td>@Model.Classification</td>
+                </tr>
+                <tr>
+                    <th scope="row">Releasability</th>
+                    <td>@Model.Releasability</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">Revisions</div>
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Revision #</th>
+                    <th>Meeting</th>
+                    <th>Date</th>
+                    <th>Electronic Copy</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <th scope="row">1</th>
+                    <td>1</td>
+                    <td>12/12/2001</td>
+                    <td>@Model.DocumentNumber</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

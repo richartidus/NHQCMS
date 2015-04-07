@@ -165,6 +165,7 @@
     <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\DocumentDetailsViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
@@ -731,6 +732,7 @@
     <Content Include="Views\Documents\_RevisionPartial.cshtml" />
     <Content Include="Views\Movements\Delete.cshtml" />
     <Content Include="Views\Submissions\MeetingList.cshtml" />
+    <Content Include="Views\Documents\Details.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

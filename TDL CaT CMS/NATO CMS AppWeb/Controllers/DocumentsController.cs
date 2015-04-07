@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -12,7 +11,9 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 using User = Nato.Cms.Models.Domain.User;
@@ -40,6 +41,45 @@ namespace Nato.Cms.App.Web.Controllers
             _membershipService = membershipService;
             _profileService = profileService;
             m_logger = logger;
+        }
+
+        [HttpGet]
+        [GroupSideBar("id", GroupSource.DocumentFileId)]
+        public ActionResult Details(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+
+                result = View("Details", ConvertToDocumentDetailsViewModel(document));
+            }
+            catch (EntityNotFoundException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Found",
+                    Message = "The requested document does not exist within the system."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            
+            return result;
+        }
+
+        private DocumentDetailsViewModel ConvertToDocumentDetailsViewModel(Document document)
+        {
+            var viewModel = new DocumentDetailsViewModel
+            {
+                Id = document.Id,
+                DocumentNumber = document.DocumentNumberBase,
+                Title = document.Title,
+                Classification = document.Classification.Name,
+                Releasability = document.Releasability.Name
+            };
+
+            return viewModel;
         }
 
         #region View Actions

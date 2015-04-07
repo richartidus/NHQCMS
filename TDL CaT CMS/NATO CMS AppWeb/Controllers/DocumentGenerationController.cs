@@ -12,7 +12,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -145,11 +144,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = model.Title
                 };
 
-
                 var documentGenerationResult = m_documentsService.GenerateNewWorkingPaper(workingPaperModel,
                     sharePointFactory.GetSharePointContext());
-
-               
 
                 result = new FileStreamResult(documentGenerationResult.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
                 {
