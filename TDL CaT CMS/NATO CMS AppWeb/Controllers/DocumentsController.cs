@@ -86,9 +86,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Number = revision.RevisionNumber,
                 ApprovedDate = GetDate(revision.ApprovedDate),
                 Meeting = revision.Meeting.Number,
-                FileName = GetFileName(revision.File),
-                FullFileName = GetFileFullName(revision.File)
-            });
+                FileId = GetFileId(revision.File),
+                FileName = GetFileName(revision.File)
+            }).OrderByDescending(model => model.Number);
             
             var containerModel = new DocumentDetailsContainerViewModel
             {
@@ -97,6 +97,16 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return containerModel;
+        }
+
+        private int? GetFileId(File file)
+        {
+            if (file == null)
+            {
+                return null;
+            }
+
+            return file.Id;
         }
 
         private string GetDate(DateTime? dateTime)
@@ -115,20 +125,9 @@ namespace Nato.Cms.App.Web.Controllers
             if (file == null)
             {
                 return null;
-                
             }
 
             return file.Name;
-        }
-
-        private string GetFileFullName(File file)
-        {
-            if (file == null)
-            {
-                return null;
-            }
-
-            return file.FullFileName;
         }
 
         #region View Actions
