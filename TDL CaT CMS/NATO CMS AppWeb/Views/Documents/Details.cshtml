@@ -3,71 +3,141 @@
     ViewBag.Title = "Document Details - " + Model.Summary.Title;
 }
 
+<div id="myModal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Document Check In</h4>
+            </div>
+            @using (Html.BeginForm("UploadDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="exampleInputFile">Document File</label>
+                        <input type="file" id="exampleInputFile">
+                        <p class="help-block">Select the revised document file to check in.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exampleInputFile">Check In Message</label>
+                        <textarea class="form-control" rows="3" style="width: 100%; max-width: 100%;"></textarea>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-primary" value="Check In"/>
+                </div>
+            }
+
+            @*<div class="modal-body">
+                <p>Uploading document, please wait&hellip;</p>
+            </div>*@
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
 <h2>@ViewBag.Title</h2>
 
 <div class="row">
-    <div class="col-md-6">
+    <div class="col-lg-6">
         <div class="panel panel-default">
             <div class="panel-heading">Summary</div>
 
             <table class="table">
                 <tbody>
-                <tr>
-                    <th scope="row" style="width: 125px;">@Html.DisplayNameFor(model => model.Summary.DocumentNumber)</th>
-                    <td>@Html.DisplayFor(model => model.Summary.DocumentNumber)</td>
-                </tr>
-                <tr>
-                    <th scope="row">@Html.DisplayNameFor(model => model.Summary.Title)</th>
-                    <td>@Html.DisplayFor(model => model.Summary.Title)</td>
-                </tr>
-                <tr>
-                    <th scope="row">@Html.DisplayNameFor(model => model.Summary.Classification)</th>
-                    <td>@Html.DisplayFor(model => model.Summary.Classification)</td>
-                </tr>
-                <tr>
-                    <th scope="row">@Html.DisplayNameFor(model => model.Summary.Releasability)</th>
-                    <td>@Html.DisplayFor(model => model.Summary.Releasability)</td>
-                </tr>
+                    <tr>
+                        <th scope="row" style="width: 125px;">@Html.DisplayNameFor(model => model.Summary.DocumentNumber)</th>
+                        <td>@Html.DisplayFor(model => model.Summary.DocumentNumber)</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">@Html.DisplayNameFor(model => model.Summary.Title)</th>
+                        <td>@Html.DisplayFor(model => model.Summary.Title)</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">@Html.DisplayNameFor(model => model.Summary.Classification)</th>
+                        <td>@Html.DisplayFor(model => model.Summary.Classification)</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">@Html.DisplayNameFor(model => model.Summary.Releasability)</th>
+                        <td>@Html.DisplayFor(model => model.Summary.Releasability)</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">Draft Revision</div>
+            <div class="panel-body">
+                <div class="alert alert-info" style="margin-bottom: 0;">
+                    <span class="glyphicon glyphicon-info-sign"></span> This document has a draft revision.
+                </div>
+            </div>
+
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th scope="row" style="width: 125px;">@Html.DisplayNameFor(model => model.Summary.DocumentNumber)</th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Status</th>
+                        <td>Checked in</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="panel-footer">
+                <button class="btn btn-default" data-toggle="modal" data-target="#myModal">Check in</button>
+                <button class="btn btn-default">Request Publish</button>
+            </div>
+        </div>
     </div>
 
-    <div class="col-md-6">
+    <div class="col-lg-6">
         <div class="panel panel-default">
-            <div class="panel-heading">Revisions</div>
+            <div class="panel-heading">Published Revisions</div>
 
             <table class="table">
                 <thead>
-                <tr>
-                    <th style="width: 125px;">Revision #</th>
-                    <th style="width: 125px;">Meeting</th>
-                    <th style="width: 125px;">Date</th>
-                    <th>Electronic Copy</th>
-                </tr>
+                    <tr>
+                        <th style="width: 125px;">Revision #</th>
+                        <th style="width: 125px;">Meeting</th>
+                        <th style="width: 125px;">Date</th>
+                        <th>Electronic Copy</th>
+                    </tr>
                 </thead>
 
                 <tbody>
-                @foreach (var revision in Model.Revisions)
-                {
-                    <tr>
-                        <th scope="row">@revision.Number</th>
-                        <td>@revision.Meeting</td>
-                        <td>@revision.ApprovedDate</td>
-                        <td>
-                            @if (revision.FileId != null)
-                            {
-                                @Html.ActionLink(revision.FileName, "View", new { id = revision.FileId })
-                            }
-                            else
-                            {
-                                <span>Not Available</span>
-                            }
-                        </td>
-                    </tr>
-                }
+                    @foreach (var revision in Model.Revisions)
+                    {
+                        <tr>
+                            <th scope="row">@revision.Number</th>
+                            <td>@revision.Meeting</td>
+                            <td>@revision.ApprovedDate</td>
+                            <td>
+                                @if (revision.FileId != null)
+                                {
+                                    @Html.ActionLink(revision.FileName, "View", new { id = revision.FileId })
+                                }
+                                else
+                                {
+                                    <span>Not Available</span>
+                                }
+                            </td>
+                        </tr>
+                    }
                 </tbody>
             </table>
         </div>
     </div>
 </div>
+
+@section Scripts{
+    <script type="text/javascript">
+        $(document).ready(function() {
+            
+        });
+    </script>
+}
