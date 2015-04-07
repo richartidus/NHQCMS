@@ -56,14 +56,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Saves the draft this object represents to the relevant SharePoint list.
+        /// Saves the draft this object represents to the relevant SharePoint list and checks it out to the
+        /// context user.
         /// </summary>
         public void SaveDraft()
         {
             var draftsList = GetDraftDocumentRevisionsList();
 
             var sharePointFileHandler = new SharePointFileHandler(m_context);
-            sharePointFileHandler.StoreFileInList(draftsList, m_fileName, m_stream);
+            var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, m_fileName, m_stream);
+
+            sharePointFile.CheckOut();
+            m_context.ExecuteQuery();
         }
 
         /// <summary>
