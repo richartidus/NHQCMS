@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -16,6 +17,7 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
+using File = Nato.Cms.Models.Domain.File;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -68,9 +70,9 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
-        private DocumentDetailsViewModel ConvertToDocumentDetailsViewModel(Document document)
+        private DocumentDetailsContainerViewModel ConvertToDocumentDetailsViewModel(Document document)
         {
-            var viewModel = new DocumentDetailsViewModel
+            var summaryModel = new DocumentDetailsSummaryViewModel
             {
                 Id = document.Id,
                 DocumentNumber = document.DocumentNumberBase,
@@ -79,7 +81,54 @@ namespace Nato.Cms.App.Web.Controllers
                 Releasability = document.Releasability.Name
             };
 
-            return viewModel;
+            var revisionModels = document.Revisions.Select(revision => new DocumentDetailsRevisionViewModel
+            {
+                Number = revision.RevisionNumber,
+                ApprovedDate = GetDate(revision.ApprovedDate),
+                Meeting = revision.Meeting.Number,
+                FileName = GetFileName(revision.File),
+                FullFileName = GetFileFullName(revision.File)
+            });
+            
+            var containerModel = new DocumentDetailsContainerViewModel
+            {
+                Summary = summaryModel,
+                Revisions = revisionModels
+            };
+
+            return containerModel;
+        }
+
+        private string GetDate(DateTime? dateTime)
+        {
+            if (dateTime == null)
+            {
+                return null;
+            }
+
+            var nonNullDateTime = (DateTime) dateTime;
+            return nonNullDateTime.ToString("dd/MM/yyyy");
+        }
+
+        private string GetFileName(File file)
+        {
+            if (file == null)
+            {
+                return null;
+                
+            }
+
+            return file.Name;
+        }
+
+        private string GetFileFullName(File file)
+        {
+            if (file == null)
+            {
+                return null;
+            }
+
+            return file.FullFileName;
         }
 
         #region View Actions

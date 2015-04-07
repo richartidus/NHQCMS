@@ -165,7 +165,9 @@
     <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
-    <Compile Include="Models\DocumentDetailsViewModel.cs" />
+    <Compile Include="Models\DocumentDetailsContainerViewModel.cs" />
+    <Compile Include="Models\DocumentDetailsRevisionViewModel.cs" />
+    <Compile Include="Models\DocumentDetailsSummaryViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />

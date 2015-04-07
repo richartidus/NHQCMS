@@ -1,6 +1,6 @@
-@model Nato.Cms.App.Web.Models.DocumentDetailsViewModel
+@model Nato.Cms.App.Web.Models.DocumentDetailsContainerViewModel
 @{
-    ViewBag.Title = "Document Details - " + Model.Title;
+    ViewBag.Title = "Document Details - " + Model.Summary.Title;
 }
 
 <h2>@ViewBag.Title</h2>
@@ -13,20 +13,20 @@
             <table class="table">
                 <tbody>
                 <tr>
-                    <th scope="row" style="width: 125px;">Number</th>
-                    <td>@Model.DocumentNumber</td>
+                    <th scope="row" style="width: 125px;">@Html.DisplayNameFor(model => model.Summary.DocumentNumber)</th>
+                    <td>@Html.DisplayFor(model => model.Summary.DocumentNumber)</td>
                 </tr>
                 <tr>
-                    <th scope="row">Title</th>
-                    <td>@Model.Title</td>
+                    <th scope="row">@Html.DisplayNameFor(model => model.Summary.Title)</th>
+                    <td>@Html.DisplayFor(model => model.Summary.Title)</td>
                 </tr>
                 <tr>
-                    <th scope="row">Classification</th>
-                    <td>@Model.Classification</td>
+                    <th scope="row">@Html.DisplayNameFor(model => model.Summary.Classification)</th>
+                    <td>@Html.DisplayFor(model => model.Summary.Classification)</td>
                 </tr>
                 <tr>
-                    <th scope="row">Releasability</th>
-                    <td>@Model.Releasability</td>
+                    <th scope="row">@Html.DisplayNameFor(model => model.Summary.Releasability)</th>
+                    <td>@Html.DisplayFor(model => model.Summary.Releasability)</td>
                 </tr>
                 </tbody>
             </table>
@@ -48,12 +48,28 @@
                 </thead>
 
                 <tbody>
-                <tr>
-                    <th scope="row">1</th>
-                    <td>1</td>
-                    <td>12/12/2001</td>
-                    <td>@Model.DocumentNumber</td>
-                </tr>
+                @foreach (var revision in Model.Revisions)
+                {
+                    <tr>
+                        <th scope="row">@revision.Number</th>
+                        <td>@revision.Meeting</td>
+                        <td>@revision.ApprovedDate</td>
+                        <td><a href="@revision.FullFileName">@revision.FileName</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">Actions</div>
+
+            <table class="table table-middle">
+                <tbody>
                 </tbody>
             </table>
         </div>
