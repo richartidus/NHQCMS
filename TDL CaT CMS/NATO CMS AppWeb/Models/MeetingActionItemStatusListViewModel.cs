@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace Nato.Cms.App.Web.Models
+{
+    /// <summary>
+    /// Responsible for holding a given Action Item for a meeting/hod.
+    /// </summary>
+    public class MeetingActionItemStatusListViewModel
+    {
+        /// <summary>
+        /// Contains the Action Item Number / Meeting Number for example: 06/05 ... 07/05.
+        /// </summary>
+        public int ActionItemNumber { get; set; }
+
+        /// <summary>
+        /// Long description of the Action Item.
+        /// </summary>
+        public string ActionItemDescription { get; set; }
+
+        /// <summary>
+        /// Actionees that are included in the given Action Item.
+        /// </summary>
+        public List<NationViewModel> IncludedActionees { get; set; }
+
+        /// <summary>
+        /// Actionees that have either Exempt themselves or are already exempt
+        /// </summary>
+        public List<NationViewModel> ExemptActionees { get; set; }
+
+        /// <summary>
+        /// Date deadline for the given Action Item.
+        /// </summary>
+        public string Deadline { get; set; }
+
+        /// <summary>
+        /// Whether or not the given Action Item is a Silent Procedure.
+        /// </summary>
+        public bool SilenceProcedure { get; set; }
+
+        /// <summary>
+        /// Lists of all the documents as responses to a given Action Item.
+        /// </summary>
+        public List<AgendaItemResponseViewModel> ResponsesReceived { get; set; }
+    }
+}
