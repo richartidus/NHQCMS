@@ -47,6 +47,13 @@ namespace Nato.Cms.App.Web.Models
         public string Title { get; set; }
 
         /// <summary>
+        /// Whether a template should be created for the new document.
+        /// </summary>
+        [Required]
+        [DisplayName("Create Template")]
+        public bool CreateTemplate { get; set; }
+
+        /// <summary>
         /// Drop down list of Classifications.
         /// </summary>
         public SelectList Classifications { get; set; }
@@ -55,5 +62,14 @@ namespace Nato.Cms.App.Web.Models
         /// Drop down list of Releasabilities.
         /// </summary>
         public SelectList Releasabilities { get; set; }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public NewWorkingInformationPaperViewModel()
+        {
+            //Start create template as true.
+            CreateTemplate = true;
+        }
     }
 }
