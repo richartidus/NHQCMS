@@ -157,6 +157,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
@@ -205,6 +206,7 @@
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\ActionItemViewModel.cs" />
     <Compile Include="Models\AgendaActionViewModel.cs" />
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
     <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
@@ -215,6 +217,7 @@
     <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
     <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\DocumentOwnerViewModel.cs" />
     <Compile Include="Models\DocumentActionItemsViewModel.cs" />
     <Compile Include="Models\DocumentActionsViewModel.cs" />
     <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />
@@ -222,6 +225,7 @@
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\NewDocumentPartialViewModel.cs" />
+    <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\DocumentViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />

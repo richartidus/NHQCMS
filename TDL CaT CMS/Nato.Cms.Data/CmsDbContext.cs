@@ -24,7 +24,7 @@ namespace Nato.Cms.Data
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             SetUpDatabaseEntityMaps(modelBuilder);
-            SetUpDatabaseConventions(modelBuilder);
+            SetUpDatabaseConventions(modelBuilder);         
         }
 
         /// <summary>
@@ -77,8 +77,11 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
             modelBuilder.Configurations.Add(new PlatformRoleMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
-            modelBuilder.Configurations.Add(new NatoAgencyModelMap());
+            modelBuilder.Configurations.Add(new NatoAgencyModelMap());     
             modelBuilder.Configurations.Add(new PaperMap());
+            modelBuilder.Configurations.Add(new MeetingActionItemMap());
+            modelBuilder.Configurations.Add(new ActionItemMap());
+            modelBuilder.Configurations.Add(new ActionItemNationsMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
             modelBuilder.Configurations.Add(new AgendaMap());

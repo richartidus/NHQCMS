@@ -8,16 +8,20 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
+using System.Xml.Linq;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
+using Nato.Cms.Models.Domain.WordDocumentGeneration;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingDocumentController : CmsController
     {
-       
-
-        public MeetingDocumentController(UnitOfWork unitOfWork):base(unitOfWork)
+        public MeetingDocumentController(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            
+
         }
 
         /// <summary>
@@ -93,8 +97,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var recordOfMeeting = GetRecordOfMeeting(id);
                 recordOfMeetingViewModel = ConvertRecordOfMeetingToViewModel(recordOfMeeting);
+                recordOfMeetingViewModel.Success = true;
             }
-            catch(NullReferenceException)
+            catch (NullReferenceException)
             {
 
             }
@@ -126,9 +131,33 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(meetingsViewModel, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Used to produce a word document which is then downloaded to the users computer.
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
+        public ActionResult GetAgendaWordDocument(int id)
+        {
+
+            var document = GetRepository<Agenda>().Get(a => a.MeetingId == id).FirstOrDefault();
+
+            document.SectionHeaders = GetAgendaMeeting(id).ToList();
+
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document);
+
+
+            return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            {
+                FileDownloadName = wordDoc.DocumentName + ".docx"
+            };
+
+        }
+
+     
+
         private MeetingDocumentViewModel ConvertAgendaMeetingToViewModel(IEnumerable<SectionHeader> agendaMeetings)
         {
-            if (agendaMeetings.Count() <= uint.MinValue) 
+            if (agendaMeetings.Count() <= uint.MinValue)
             {
                 throw new NullReferenceException();
             }
@@ -187,7 +216,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var actions = GetRepository<AgendaAction>().Get(r => r.Agenda_Item_Id == subHeading.Id);
                 var actionsViewModel = new List<DocumentActionsViewModel>();
                 ConvertAgendaReferenceToViewModel(references, referencesViewModel);
-                ConvertAgendaActionToViewModel(actions, actionsViewModel);
+                var actionItems = GetRepository<MeetingActionItem>().Get(ai => ai.AgendaItemId == subHeading.Id);
+                ConvertAgendaActionToViewModel(actions, actionItems, actionsViewModel);
                 AddAgendaSubHeading(subHeadingsViewModel, subHeading, referencesViewModel, actionsViewModel);
             }
         }
@@ -202,7 +232,7 @@ namespace Nato.Cms.App.Web.Controllers
             });
         }
 
-        private static void ConvertAgendaActionToViewModel(IEnumerable<AgendaAction> actions, List<DocumentActionsViewModel> actionsViewModel)
+        private static void ConvertAgendaActionToViewModel(IEnumerable<AgendaAction> actions, IEnumerable<MeetingActionItem> meetingActionItems, List<DocumentActionsViewModel> actionsViewModel)
         {
             foreach (var action in actions.OrderBy(a => a.Order))
             {
@@ -210,6 +240,24 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = action.Description
                 });
+            }
+
+            foreach (var actionItem in meetingActionItems.OrderBy(a => a.Meeting.Number).ThenBy(b => b.AgendaItem.Position))
+            {
+                if (actionItem.ActionItem.Meeting.Number == actionItem.Meeting.Number)
+                {
+                    actionsViewModel.Add(new DocumentActionsViewModel
+                    {
+                        Title = "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                    });
+                }
+                else
+                {
+                    actionsViewModel.Add(new DocumentActionsViewModel
+                    {
+                        Title = "Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                    });
+                }
             }
         }
 
@@ -275,9 +323,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var references = GetRepository<ReportReference>().Get(r => r.ReportAgendaItemId == subHeading.Id);
                 var referencesViewModel = new List<DocumentReferencesViewModel>();
                 var actions = GetRepository<ReportAction>().Get(r => r.ReportAgendaItemId == subHeading.Id);
+                var actionItems = GetRepository<MeetingActionItem>().Get(ai => ai.ReportAgendaItemId == subHeading.Id);
                 var actionsViewModel = new List<DocumentActionsViewModel>();
                 CreateRecordOfMeetingReferences(references, referencesViewModel);
-                CreateRecordOfMeetingActions(actions, actionsViewModel);
+                CreateRecordOfMeetingActions(actions, actionItems, actionsViewModel);
                 AddRecordOfMeetingSubHeading(subHeadingsViewModel, subHeading, referencesViewModel, actionsViewModel);
             }
         }
@@ -288,6 +337,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Heading = heading.Name,
                 Strike = heading.IsDeleted,
+                FreeText = heading.FreeText,
                 SubHeading = subHeadingsViewModel
             });
         }
@@ -299,19 +349,41 @@ namespace Nato.Cms.App.Web.Controllers
                 SubHeading = subHeading.Name,
                 Actions = actionsViewModel,
                 References = referencesViewModel,
-                Strike = subHeading.IsDeleted
+                Strike = subHeading.IsDeleted,
+                FreeText = subHeading.FreeText
             });
         }
 
-        private static void CreateRecordOfMeetingActions(IEnumerable<ReportAction> actions, List<DocumentActionsViewModel> actionsViewModel)
+        private static void CreateRecordOfMeetingActions(IEnumerable<ReportAction> actions, IEnumerable<MeetingActionItem> meetingActionItems, List<DocumentActionsViewModel> actionsViewModel)
         {
             foreach (var action in actions.OrderBy(a => a.Order))
             {
                 actionsViewModel.Add(new DocumentActionsViewModel
                 {
                     Title = action.Description,
-                    Strike = action.IsDeleted
+                    Strike = action.IsDeleted,
+                    FreeText = action.FreeText
                 });
+            }
+
+            foreach (var actionItem in meetingActionItems
+                .OrderBy(a => a.Meeting.Number).ThenBy(b => b.ActionItem.ActionItemNumber))
+            {
+                if (actionItem.ActionItem.Meeting.Number == actionItem.Meeting.Number)
+                {
+                    actionsViewModel.Add(new DocumentActionsViewModel
+                    {
+                        Title = "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")"
+                    });
+                }
+                else
+                {
+                    actionsViewModel.Add(new DocumentActionsViewModel
+                    {
+                        Title = "Note the status of " + actionItem.Meeting.Group.Name + " Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber + ")",
+
+                    });
+                }
             }
         }
 
@@ -323,7 +395,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = reference.Document.Document.Title,
                     Url = "",
-                    Strike = reference.IsDeleted
+                    Strike = reference.IsDeleted,
+                    FreeText = reference.FreeText
                 });
             }
         }

@@ -671,6 +671,33 @@ namespace Nato.Cms.App.Web.Controllers
             var sectionHeaders = PopulateSectionHeaders(agendaSectionHeaders, report.Id);
             report.ReportSectionHeaders = sectionHeaders.ToList();
             GetRepository<Report>().Save(report);
+
+            foreach (var sectionHeader in report.ReportSectionHeaders)
+            {
+                foreach (var agendaItem in sectionHeader.ReportAgendaItems)
+                {
+                    var actionItem = GetRepository<MeetingActionItem>()
+                        .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
+                    if (actionItem != null)
+                    {
+                        foreach (var ai in actionItem)
+                        {
+                            var meetingActionItem = new MeetingActionItem()
+                            {
+                                Deadline = ai.Deadline,
+                                Description = ai.Description,
+                                SilenceProcedure = ai.SilenceProcedure,
+                                ActionItemId = ai.ActionItemId,
+                                MeetingId = ai.MeetingId,
+                                All = ai.All,
+                                ReportAgendaItemId = agendaItem.Id
+                            };
+                            GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                        }
+
+                    }
+                }
+            }
         }
 
         private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(IEnumerable<SectionHeader> agendaSectionHeaders, int reportId)
@@ -678,7 +705,7 @@ namespace Nato.Cms.App.Web.Controllers
             var sectionHeaders = new List<ReportSectionHeader>();
             foreach (var sectionHeader in agendaSectionHeaders)
             {
-                var agendaItems =   GetRepository<AgendaItem>()
+                var agendaItems = GetRepository<AgendaItem>()
                     .Get(ai => ai.SectionHeaderId == sectionHeader.Id);
 
                 sectionHeaders.Add(new ReportSectionHeader
@@ -704,13 +731,19 @@ namespace Nato.Cms.App.Web.Controllers
                 var agendaActions = GetRepository<AgendaAction>()
                     .Get(a => a.Agenda_Item_Id == agendaItem.Id);
 
-                reportAgendaItems.Add(new ReportAgendaItem
+                var agendaActionItem = GetRepository<MeetingActionItem>()
+                    .Get(e => e.AgendaItemId == agendaItem.Id);
+
+                var reportAgendaItem = new ReportAgendaItem
                 {
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
-                    ReportActions = PopulateActions(agendaActions).ToList()
-                });
+                    ReportActions = PopulateActions(agendaActions).ToList(),
+                    AgendaItemId = agendaActionItem.FirstOrDefault().AgendaItemId
+                };
+
+                reportAgendaItems.Add(reportAgendaItem);
             }
             return reportAgendaItems;
         }
@@ -743,5 +776,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return reportAgendaActions;
         }
+
     }
 }
