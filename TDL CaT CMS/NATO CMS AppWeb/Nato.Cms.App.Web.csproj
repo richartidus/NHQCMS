@@ -173,6 +173,9 @@
     <Compile Include="Helpers\AccountHelper.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
     <Compile Include="Helpers\HomeViewHelper.cs" />
+    <Compile Include="Models\MeetingActionItemStatusListViewModel.cs" />
+    <Compile Include="Models\ActionItemStatusViewModel.cs" />
+    <Compile Include="Models\AgendaItemResponseViewModel.cs" />
     <Compile Include="Models\HomeGroupViewModel.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Controllers\VotingController.cs" />

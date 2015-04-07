@@ -17,11 +17,5 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public int MeetingId { get; set; }
-
-        /// <summary>
-        /// Each head of delegation will be responsible for responding to an Action Item, thus it is required that they present themselves as such to the system.
-        /// </summary>
-        [Required]
-        public int HeadOfDelegationId { get; set; }
     }
 }
