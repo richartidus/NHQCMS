@@ -128,16 +128,16 @@ namespace Nato.Cms.App.Web.Controllers
                     Deadline = actionItem.Deadline.ToString(),
                     ExemptActionees = excludedNations,
                     IncludedActionees = includedNations,
-                    MeetingNumber = actionItem.Meeting.Number,
+                    MeetingNumber = actionItem.ActionItem.Meeting.Number,
                     SilenceProcedure = actionItem.SilenceProcedure,
                     NationsAndSCs = allNationsAndScs,
                 };
-                allMeetingNumbersUsed.Add(actionItem.Meeting.Number);
+                allMeetingNumbersUsed.Add(actionItem.ActionItem.Meeting.Number);
                 actionItemResponseViewModel.Add(actionItemStatus);
             }
             var actionItemListViewModel = new ActionItemListViewModel
             {
-                ActionItems = actionItemResponseViewModel.OrderByDescending(a => a.MeetingNumber).ToList(),
+                ActionItems = actionItemResponseViewModel.OrderByDescending(a => a.MeetingNumber),
                 MeetingNumbers = allMeetingNumbersUsed.Distinct(),
                 Meetings = meetings,
             };

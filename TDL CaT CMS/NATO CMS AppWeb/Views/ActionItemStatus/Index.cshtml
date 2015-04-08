@@ -30,15 +30,67 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
         </tr>
     </thead>
 </table>
-<h3>Meeting 06 Action Items</h3>
-<table class ="table table-bordered">
-    <tr>
-        <td class="col-md-1">AI No</td>
-        <td class="col-md-4">Action Item Description</td>
-        <td class="col-md-1">Actionees</td>
-        <td class="col-md-1">Exemptions</td>
-        <td class="col-md-1">Deadline</td>
-        <td class="col-md-3">Responses Received</td>
-        <td class="col-md-1">Status</td>
-    </tr>
-</table>
+
+
+@foreach (var meeting in Model.MeetingNumbers)
+{
+    <h3>Meeting @meeting Action Items</h3>
+    <table class="table table-bordered">
+
+        @foreach (var actionItem in Model.ActionItems)
+        {
+            if (actionItem.MeetingNumber == meeting)
+            {
+                <tr>
+                    <td class="col-md-1">@actionItem.ActionItemNumber/@actionItem.MeetingNumber</td>
+                    <td class="col-md-4">@actionItem.ActionItemDescription</td>
+                    <td class="col-md-1">
+                        <strong>
+                            @if (actionItem.NationsAndSCs)
+                            {
+                                <span>Nations and SCs</span>
+                            }
+                            else
+                            {
+                                foreach (var actionee in actionItem.IncludedActionees)
+                                {
+                                    if (actionItem.IncludedActionees.Count() > 1)
+                                    {
+                                        <span>@actionee.Abbreviation, </span>
+                                    }
+                                    else
+                                    {
+                                        @actionee.Abbreviation
+                                    }
+                                }
+                            }
+                        </strong>
+                    </td>
+                    <td class="col-md-1">
+                        <strong>
+                            @foreach (var actionee in actionItem.ExemptActionees)
+                            {
+                                if (actionItem.ExemptActionees.Count() > 1)
+                                {
+                                    <span>@actionee.Abbreviation, </span>
+                                }
+                                else
+                                {
+                                    <span>@actionee.Abbreviation</span>
+                                }
+                            }
+                        </strong>
+                    </td>
+                    <td class="col-md-1">
+                        <strong>
+                            @actionItem.Deadline
+                        </strong>
+                    </td>
+                    <td class="col-md-3">Responses Received</td>
+                    <td class="col-md-1">Status</td>
+                </tr>
+            }
+        }
+
+    </table>
+}
