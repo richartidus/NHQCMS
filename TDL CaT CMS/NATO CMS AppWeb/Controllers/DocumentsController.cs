@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
@@ -16,35 +17,55 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.MembershipService;
 using File = Nato.Cms.Models.Domain.File;
+using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for working with existing documents.
+    /// </summary>
     public class DocumentsController : CmsController
     {
-       
-        private readonly IMembershipService _membershipService;
-        private readonly ProfileService _profileService;
+        /// <summary>
+        /// Service to use for interacting with ASP.NET membership.
+        /// </summary>
+        private readonly IMembershipService m_membershipService;
 
+        /// <summary>
+        /// Service to use for interacting with ASP.NET profiles.
+        /// </summary>
+        private readonly IProfileService m_profileService;
+
+        /// <summary>
+        /// Logger to write log messages to.
+        /// </summary>
         private readonly ILogger m_logger;
 
         /// <summary>
-        /// 
+        /// Creates a new instance of the Documents controller.
         /// </summary>
-        /// <param name="repositoryFacade"></param>
-        /// <param name="membershipService"></param>
-        /// <param name="profileService"></param>
-        /// <param name="logger"></param>
-        public DocumentsController(UnitOfWork unitOfWork, IMembershipService membershipService, ProfileService profileService, ILogger logger):base(unitOfWork)
+        /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
+        /// <param name="membershipService">Service to use for interacting with ASP.NET membership.</param>
+        /// <param name="profileService">Service to use for interacting with ASP.NET profiles.</param>
+        /// <param name="logger">Logger to write log messages to.</param>
+        public DocumentsController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, ILogger logger)
+            : base(unitOfWork)
         {
-            
-            _membershipService = membershipService;
-            _profileService = profileService;
+            m_membershipService = membershipService;
+            m_profileService = profileService;
             m_logger = logger;
         }
 
+        /// <summary>
+        /// Gets a view displaying the details of a document.
+        /// </summary>
+        /// <param name="id">DB ID of the document to get details for.</param>
+        /// <returns>View containing document details.</returns>
         [HttpGet]
         [GroupSideBar("id", GroupSource.DocumentFileId)]
         public ActionResult Details(int id)
@@ -54,7 +75,6 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-
                 result = View("Details", ConvertToDocumentDetailsViewModel(document));
             }
             catch (EntityNotFoundException)
@@ -66,37 +86,80 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 result = errorView.ErrorViewResult;
             }
-            
+
             return result;
         }
 
-        private DocumentDetailsContainerViewModel ConvertToDocumentDetailsViewModel(Document document)
+        [HttpPost]
+        public ActionResult CheckInDraft(HttpPostedFileBase files)
         {
-            var summaryModel = new DocumentDetailsSummaryViewModel
+            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+            var spfh = new SharePointFileHandler(sharePointFactory.GetSharePointContext());
+            spfh.DoSomething(files.InputStream);
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Converts a document to a view model containing the details on the document.
+        /// </summary>
+        /// <param name="document">The document to get the details of.</param>
+        /// <returns>View model containing the details of the passed document.</returns>
+        private DocumentDetailsViewModel ConvertToDocumentDetailsViewModel(Document document)
+        {
+            var viewModel = new DocumentDetailsViewModel
             {
                 Id = document.Id,
                 DocumentNumber = document.DocumentNumberBase,
                 Title = document.Title,
                 Classification = document.Classification.Name,
-                Releasability = document.Releasability.Name
+                Releasability = document.Releasability.Name,
+                Revisions = GetRevisionViewModels(document),
+                Draft = GetDraftViewModel(document)
             };
 
-            var revisionModels = document.Revisions.Select(revision => new DocumentDetailsRevisionViewModel
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Gets the draft view model for the passed document.
+        /// </summary>
+        /// <param name="document">Document to get the draft details of.</param>
+        /// <returns>View model containing details of the draft document, or null if no draft exists.</returns>
+        private DocumentDetailsDraftViewModel GetDraftViewModel(Document document)
+        {
+            var draftRevision = document.GetDraft();
+            if (draftRevision == null)
+            {
+                return null;
+            }
+
+            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+            var documentLoader = new DocumentLoader(sharePointFactory.GetSharePointContext());
+            var spFile = documentLoader.GetRevisionSpFile(draftRevision);
+
+            var draftViewModel = new DocumentDetailsDraftViewModel
+            {
+                CheckOutType = spFile.CheckOutType
+            };
+
+            return draftViewModel;
+        }
+
+        /// <summary>
+        /// Gets view models for each revision of the passed document.
+        /// </summary>
+        /// <param name="document">The document to get the revisions of.</param>
+        /// <returns>Enumerable of revisions that belong to the document.</returns>
+        private IEnumerable<DocumentDetailsRevisionViewModel> GetRevisionViewModels(Document document)
+        {
+            return document.Revisions.Select(revision => new DocumentDetailsRevisionViewModel
             {
                 Number = revision.RevisionNumber,
-                ApprovedDate = GetDate(revision.ApprovedDate),
+                ApprovedDate = GetDateAsStringIfExists(revision.ApprovedDate),
                 Meeting = revision.Meeting.Number,
                 FileId = GetFileId(revision.File),
                 FileName = GetFileName(revision.File)
             }).OrderByDescending(model => model.Number);
-            
-            var containerModel = new DocumentDetailsContainerViewModel
-            {
-                Summary = summaryModel,
-                Revisions = revisionModels
-            };
-
-            return containerModel;
         }
 
         private int? GetFileId(File file)
@@ -109,17 +172,6 @@ namespace Nato.Cms.App.Web.Controllers
             return file.Id;
         }
 
-        private string GetDate(DateTime? dateTime)
-        {
-            if (dateTime == null)
-            {
-                return null;
-            }
-
-            var nonNullDateTime = (DateTime) dateTime;
-            return nonNullDateTime.ToString("dd/MM/yyyy");
-        }
-
         private string GetFileName(File file)
         {
             if (file == null)
@@ -130,8 +182,52 @@ namespace Nato.Cms.App.Web.Controllers
             return file.Name;
         }
 
+        /// <summary>
+        /// Converts a DateTime to a string if it is not null.
+        /// </summary>
+        /// <param name="dateTime">The DateTime to convert to a string.</param>
+        /// <returns>String date in format dd/MM/yyyy if exists, null if the DateTime object is null.</returns>
+        private string GetDateAsStringIfExists(DateTime? dateTime)
+        {
+            if (dateTime == null)
+            {
+                return null;
+            }
+
+            var nonNullDateTime = (DateTime)dateTime;
+            return nonNullDateTime.ToString("dd/MM/yyyy");
+        }
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         #region View Actions
-       
+
         /// <summary>
         /// display list of pending documents
         /// </summary>
@@ -162,7 +258,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         protected SystemUser CmsUser()
         {
-            var user = SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(),
+            var user = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(),
                 GetRepository<Account>());
             return user;
         }
@@ -212,8 +308,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult RejectDocument(int docId)
         {
-            Revision doc =GetRepository<Revision>().Get(docId);
-            doc.Status=RevisionStatus.Draft;
+            Revision doc = GetRepository<Revision>().Get(docId);
+            doc.Status = RevisionStatus.Draft;
             GetRepository<Revision>().Save(doc);
             return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
         }
@@ -226,7 +322,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RequestPublish(int docId)
         {
             Revision doc = GetRepository<Revision>().Get(docId);
-            doc.Status=RevisionStatus.ApprovalPending;
+            doc.Status = RevisionStatus.ApprovalPending;
             GetRepository<Revision>().Save(doc);
 
             return RedirectToAction("Document", new { docId });
@@ -239,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult ApproveDocument(int docId)
         {
-            
+
             //Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
             //FileType pdf = _repositoryFacade.FileTypeRepository.Get().First(ft => ft.TypeName.Equals("PDF"));
             //FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Document.DocumentType.FileTypeId);
@@ -268,7 +364,7 @@ namespace Nato.Cms.App.Web.Controllers
             //    Revision lastRevision = _repositoryFacade.RevisionRepository.Get()
             //        .Where(rh =>rh.DocumentId.Equals(doc.DocumentId) && rh.RevisionNumber.Equals(doc.RevisionNumber - 1))
             //        .Select(rh => rh).First();
-                
+
             //    List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.RevisionId.Equals(lastRevision.Id)).ToList();
 
             //    if (lastLinks.Any())
@@ -327,7 +423,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult ViewDocument(string docName, int docId)
         {
-            Revision docFile = GetRepository<Revision>().Get(docId);        
+            Revision docFile = GetRepository<Revision>().Get(docId);
             string fileLocation;
             string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
             string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
@@ -365,7 +461,7 @@ namespace Nato.Cms.App.Web.Controllers
                     result =
                         LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name, fileName, message,
                             GetRepository<User>().Get()
-                            .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,GetRepository<User>(), GetRepository<Account>()).CmsUser))
+                            .First(u => u.Equals(SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser))
                             .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
 
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
@@ -396,7 +492,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded = true });
 
             var docfile = GetRepository<Revision>().Get(docId);
-            
+
             if (docfile != null)
             {
                 string fileName = string.Format("{0}{1}", docfile.File.Name, docfile.File.Type.Extension);
@@ -462,7 +558,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             //MultiLinkDocumentsViewModel model = new MultiLinkDocumentsViewModel
             //{
-                //DocTypes = _repositoryFacade.DocumentTypeRepository.Get().ToList(),
+            //DocTypes = _repositoryFacade.DocumentTypeRepository.Get().ToList(),
             //    Items = _repositoryFacade.ConfigItemRepository.Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
             //    Meetings = _repositoryFacade.MeetingRepository.Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m => m.Start).ToList(),
             //    Classifications = _repositoryFacade.ClassificationRepository.Get().ToList(),

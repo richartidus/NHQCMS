@@ -1,6 +1,6 @@
-@model Nato.Cms.App.Web.Models.DocumentDetailsContainerViewModel
+@model Nato.Cms.App.Web.Models.DocumentDetailsViewModel
 @{
-    ViewBag.Title = "Document Details - " + Model.Summary.Title;
+    ViewBag.Title = "Document Details - " + Model.Title;
 }
 
 <div id="myModal" class="modal fade">
@@ -10,12 +10,13 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Document Check In</h4>
             </div>
-            @using (Html.BeginForm("UploadDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+            @using (Html.BeginForm("CheckInDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data" }))
             {
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="exampleInputFile">Document File</label>
-                        <input type="file" id="exampleInputFile">
+                        <input type="file" name="files" id="exampleInputFile">
                         <p class="help-block">Select the revised document file to check in.</p>
                     </div>
 
@@ -23,20 +24,16 @@
                         <label for="exampleInputFile">Check In Message</label>
                         <textarea class="form-control" rows="3" style="width: 100%; max-width: 100%;"></textarea>
                     </div>
-
                 </div>
+                
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                     <input type="submit" class="btn btn-primary" value="Check In"/>
                 </div>
             }
-
-            @*<div class="modal-body">
-                <p>Uploading document, please wait&hellip;</p>
-            </div>*@
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
+        </div>
+    </div>
+</div>
 
 <h2>@ViewBag.Title</h2>
 
@@ -48,20 +45,20 @@
             <table class="table">
                 <tbody>
                     <tr>
-                        <th scope="row" style="width: 125px;">@Html.DisplayNameFor(model => model.Summary.DocumentNumber)</th>
-                        <td>@Html.DisplayFor(model => model.Summary.DocumentNumber)</td>
+                        <th scope="row" style="width: 125px;">@Html.DisplayNameFor(model => model.DocumentNumber)</th>
+                        <td>@Html.DisplayFor(model => model.DocumentNumber)</td>
                     </tr>
                     <tr>
-                        <th scope="row">@Html.DisplayNameFor(model => model.Summary.Title)</th>
-                        <td>@Html.DisplayFor(model => model.Summary.Title)</td>
+                        <th scope="row">@Html.DisplayNameFor(model => model.Title)</th>
+                        <td>@Html.DisplayFor(model => model.Title)</td>
                     </tr>
                     <tr>
-                        <th scope="row">@Html.DisplayNameFor(model => model.Summary.Classification)</th>
-                        <td>@Html.DisplayFor(model => model.Summary.Classification)</td>
+                        <th scope="row">@Html.DisplayNameFor(model => model.Classification)</th>
+                        <td>@Html.DisplayFor(model => model.Classification)</td>
                     </tr>
                     <tr>
-                        <th scope="row">@Html.DisplayNameFor(model => model.Summary.Releasability)</th>
-                        <td>@Html.DisplayFor(model => model.Summary.Releasability)</td>
+                        <th scope="row">@Html.DisplayNameFor(model => model.Releasability)</th>
+                        <td>@Html.DisplayFor(model => model.Releasability)</td>
                     </tr>
                 </tbody>
             </table>
@@ -78,11 +75,7 @@
             <table class="table">
                 <tbody>
                     <tr>
-                        <th scope="row" style="width: 125px;">@Html.DisplayNameFor(model => model.Summary.DocumentNumber)</th>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Status</th>
+                        <th scope="row" style="width: 125px;">Status</th>
                         <td>Checked in</td>
                     </tr>
                 </tbody>
@@ -90,7 +83,6 @@
 
             <div class="panel-footer">
                 <button class="btn btn-default" data-toggle="modal" data-target="#myModal">Check in</button>
-                <button class="btn btn-default">Request Publish</button>
             </div>
         </div>
     </div>
@@ -133,11 +125,3 @@
         </div>
     </div>
 </div>
-
-@section Scripts{
-    <script type="text/javascript">
-        $(document).ready(function() {
-            
-        });
-    </script>
-}

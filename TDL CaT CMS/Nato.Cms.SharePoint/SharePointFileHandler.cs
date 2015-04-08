@@ -38,6 +38,39 @@ namespace Nato.Cms.SharePoint
             return createdFile;
         }
 
+        public void DoSomething(Stream stream)
+        {
+            var webs = m_context.Web.Webs;
+            m_context.Load(webs);
+            m_context.ExecuteQuery();
+
+            var nationWebs = webs.First(web => web.Title == "Nations");
+            m_context.Load(nationWebs.Webs);
+            m_context.ExecuteQuery();
+
+            var ukWebs = nationWebs.Webs.First(web => web.Title == "United Kingdom");
+            m_context.Load(ukWebs.Lists);
+            m_context.ExecuteQuery();
+
+            var draftList = ukWebs.Lists.First(list => list.Title == "TDL CaT Drafts");
+            m_context.Load(draftList);
+            m_context.ExecuteQuery();
+
+            var rf = draftList.RootFolder;
+            m_context.Load(rf);
+            m_context.ExecuteQuery();
+
+            var files = rf.Files;
+            m_context.Load(files);
+            m_context.ExecuteQuery();
+            
+            var file = files[0];
+            file.CheckOut();
+            file.SaveBinary(new FileSaveBinaryInformation(){ ContentStream = stream });
+            file.CheckIn("Comment", CheckinType.MinorCheckIn);
+            m_context.ExecuteQuery();
+        }
+
         /// <summary>
         /// Reads a file from SharePoint to a MemoryStream.
         /// </summary>

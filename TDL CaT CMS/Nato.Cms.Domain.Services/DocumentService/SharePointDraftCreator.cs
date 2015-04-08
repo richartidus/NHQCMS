@@ -143,7 +143,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="ownerType">Type of owner to get the SharePoint site title of.</param>
         /// <returns>The title of the container site for the document owner type.</returns>
-        private static string GetOwnerTypeContainerSiteTitle(Type ownerType)
+        public static string GetOwnerTypeContainerSiteTitle(Type ownerType)
         {
             if (ownerType == typeof(Nation))
             {
@@ -158,7 +158,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 return "NATO Bodies";
             }
 
-            throw new NotImplementedException("Passed DocumentOwner type is not implemented.");
+            throw new NotImplementedException("Passed DocumentOwner type is not implemented." +
+                                              "(If the passed type is a proxy type pass the BaseType property of the proxy type.)");
         }
     }
 }

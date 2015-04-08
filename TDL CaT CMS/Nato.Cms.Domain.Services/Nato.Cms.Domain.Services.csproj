@@ -50,6 +50,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DocumentService\DocumentLoader.cs" />
     <Compile Include="DocumentService\SharePointDraftCreator.cs" />
     <Compile Include="GenerateDocumentResult.cs" />
     <Compile Include="DocumentsService.cs" />
