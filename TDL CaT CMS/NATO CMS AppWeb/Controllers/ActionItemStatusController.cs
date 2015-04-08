@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
                     ActionItemDescription = actionItem.Description,
                     ActionItemNumber = actionItem.ActionItem.ActionItemNumber,
                     CanRespond = canRespond,
-                    Deadline = actionItem.Deadline.ToString(),
+                    Deadline = actionItem.Deadline.ToShortDateString(),
                     ExemptActionees = excludedNations,
                     IncludedActionees = includedNations,
                     MeetingNumber = actionItem.ActionItem.Meeting.Number,
@@ -150,6 +150,7 @@ namespace Nato.Cms.App.Web.Controllers
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
             }
 
+            actionItemListViewModel.IsHeadOfDelegation = IsHeadOfDelegation;
 
             return View("Index", actionItemListViewModel);
         }
