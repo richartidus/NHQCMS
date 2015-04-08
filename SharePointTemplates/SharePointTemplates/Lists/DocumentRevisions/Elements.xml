@@ -11,5 +11,6 @@
         DisplayName="Document Revisions"
         Description="List of document revisions within the NATO CMS application."
         Image="/_layouts/15/images/itdl.png"
-        DocumentTemplate="121"/>
+        DocumentTemplate="121"
+        VersioningEnabled="TRUE"/>
 </Elements>
