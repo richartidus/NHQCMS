@@ -10,9 +10,8 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class MeetingActionItemStatusListViewModel
     {
-        /// <summary>
-        /// Contains the Action Item Number / Meeting Number for example: 06/05 ... 07/05.
-        /// </summary>
+        public int MeetingNumber { get; set; }
+
         public int ActionItemNumber { get; set; }
 
         /// <summary>
@@ -30,6 +29,8 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public List<NationViewModel> ExemptActionees { get; set; }
 
+        public bool NationsAndSCs { get; set; }
+
         /// <summary>
         /// Date deadline for the given Action Item.
         /// </summary>
@@ -44,5 +45,12 @@ namespace Nato.Cms.App.Web.Models
         /// Lists of all the documents as responses to a given Action Item.
         /// </summary>
         public List<AgendaItemResponseViewModel> ResponsesReceived { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public bool CanRespond { get; set; }
+
+        
     }
 }

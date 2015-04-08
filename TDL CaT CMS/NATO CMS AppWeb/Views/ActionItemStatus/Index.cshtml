@@ -1,1 +1,44 @@
-@model IEnumerable<Nato.Cms.App.Web.Models.MeetingActionItemStatusListViewModel>
+@model Nato.Cms.App.Web.Models.ActionItemListViewModel
+Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
+<script>
+    (function () {
+        var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
+
+        $('#currentMeeting').on("change", function () {
+            var selectedMeeting = $('#currentMeeting :selected').val();
+            window.location.href = "/ActionItemStatus/Index/" + selectedMeeting;
+        });
+
+        $(document).ready(function () {
+            $('#currentMeeting').val(currentMeetingId);
+        });
+    }());
+</script>
+
+<h2>@Model.DocumentTitle Meeting Action Item Status List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th class="col-md-1">AI No</th>
+            <th class="col-md-4">Action Item Description</th>
+            <th class="col-md-1">Actionees</th>
+            <th class="col-md-1">Exemptions</th>
+            <th class="col-md-1">Deadline</th>
+            <th class="col-md-3">Responses Received</th>
+            <th class="col-md-1">Status</th>
+        </tr>
+    </thead>
+</table>
+<h3>Meeting 06 Action Items</h3>
+<table class ="table table-bordered">
+    <tr>
+        <td class="col-md-1">AI No</td>
+        <td class="col-md-4">Action Item Description</td>
+        <td class="col-md-1">Actionees</td>
+        <td class="col-md-1">Exemptions</td>
+        <td class="col-md-1">Deadline</td>
+        <td class="col-md-3">Responses Received</td>
+        <td class="col-md-1">Status</td>
+    </tr>
+</table>
