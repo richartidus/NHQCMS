@@ -90,12 +90,60 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        [HttpGet]
+        public ActionResult CheckOutDraft(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var revision = document.GetDraft();
+
+                if (revision == null)
+                {
+                    throw new Exception("No draft revision.");
+                }
+
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+                var context = sharePointFactory.GetSharePointContext();
+                var baseWeb = context.Web;
+                context.Load(baseWeb);
+                context.ExecuteQuery();
+
+                var documentOwner = revision.Document.Originator;
+                var ownerWebUrl = string.Format("{0}/{1}/{2}",
+                    baseWeb.ServerRelativeUrl,
+                    SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType),
+                    SharePointHelper.GetUrlOfString(documentOwner.Name));
+                var ownerWeb = context.Site.OpenWeb(ownerWebUrl);
+
+                var fileUrl = string.Format("{0}/{1}/{2}",
+                    ownerWebUrl,
+                    SharePointHelper.GetUrlOfString(revision.Meeting.Group.Name + " Drafts"),
+                    SharePointHelper.GetUrlOfString(revision.File.FullFileName));
+                var file = ownerWeb.GetFileByServerRelativeUrl(fileUrl);
+                file.CheckOut();
+                context.ExecuteQuery();
+                
+                result = RedirectToAction("Details", new { id });
+            }
+            catch (EntityNotFoundException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Found",
+                    Message = "The requested document does not exist within the system."
+                };
+                result = errorView.ErrorViewResult;
+            }
+
+            return result;
+        }
+
         [HttpPost]
         public ActionResult CheckInDraft(HttpPostedFileBase files)
         {
-            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
-            var spfh = new SharePointFileHandler(sharePointFactory.GetSharePointContext());
-            spfh.DoSomething(files.InputStream);
             throw new NotImplementedException();
         }
 
@@ -139,6 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var draftViewModel = new DocumentDetailsDraftViewModel
             {
+                DocumentId = document.Id,
                 CheckOutType = spFile.CheckOutType
             };
 

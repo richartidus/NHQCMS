@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -18,7 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// The SharePoint context to use for SP operations.
         /// </summary>
-        private ClientContext m_context;
+        private readonly ClientContext m_context;
 
         /// <summary>
         /// Creates a new instance of DocumentLoader.
