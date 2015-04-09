@@ -3,6 +3,7 @@ using Nato.Cms.Data.ModelMapping;
 using System.Data.Entity;
 using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories.ModelMapping;
 
 namespace Nato.Cms.Data
 {
@@ -86,6 +87,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
             modelBuilder.Configurations.Add(new AgendaMap());
+            modelBuilder.Configurations.Add(new ActionItemResponseMap());
         }
 
         /// <summary>

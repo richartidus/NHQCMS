@@ -688,6 +688,7 @@
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
     <Content Include="Views\Group\Edit.cshtml" />
     <Content Include="Views\ActionItemStatus\Index.cshtml" />
+    <Content Include="Views\ActionItemStatus\Response.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
