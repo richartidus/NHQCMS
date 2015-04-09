@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services
         {
 
             var nextPaperNumber = GetNextPaperSequenceNumber(meeting, originator, paperType);
-            var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}-",
+            var documentNumberPrefix = string.Format("{0}-{1}-M{2:00}-{3}{4:00}",
                 meeting.Group.DocumentPrefix,
                 originator.Abbreviation,
                 meeting.Number,
