@@ -1,49 +1,47 @@
-
+@model Nato.Cms.App.Web.Models.DocumentDraftListViewModel
 @{
-    ViewBag.Title = "Drafts";
+    ViewBag.Title = string.Format("Draft Documents - {0}", Model.Group);
 }
 
 @section styles{
     @Styles.Render("~/Content/DataTables")
 }
 
-<h2>Drafts</h2>
+<h2>@ViewBag.Title</h2>
 
-<table class="table sortable-table">
-    <thead>
-    <tr>
-        <th>Title</th>
-        <th>Date Submitted</th>
-        <th>Nation</th>
-        <th>Meeting</th>
-        <th>Document Type</th>
-        <th>Classification</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td>
-            A
-        </td>
-        <td>
-            B
-        </td>
-        <td>
-            C
-        </td>
-        <td>
-            D
-        </td>
-        <td>
-            E
-        </td>
-        <td>
-            F
-        </td>
-    </tr>
-    </tbody>
-</table>
+@if (!Model.Drafts.Any())
+{
+    <div class="alert alert-info">
+        <span class="glyphicon glyphicon-info-sign"></span> The group @Model.Group has no draft documents that you can view.
+    </div>
+}
+else
+{
+    <table class="table sortable-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Draft Document Number</th>
+                <th>Owner</th>
+                <th>Document Type</th>
+                <th>Classification</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var draft in Model.Drafts)
+            {
+                <tr>
+                    <td>@Html.ActionLink(draft.Title, "Details", new { id = draft.DocumentId })</td>
+                    <td>@draft.DraftDocumentNumber</td>
+                    <td>@draft.Owner</td>
+                    <td>@draft.Type</td>
+                    <td>@draft.Classification</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
 
-@section Scripts {
+@section scripts {
     @Scripts.Render("~/bundles/DataTables-Generic")
 }

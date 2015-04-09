@@ -5,10 +5,8 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -17,7 +15,6 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.MembershipService;
 using File = Nato.Cms.Models.Domain.File;
@@ -41,14 +38,84 @@ namespace Nato.Cms.App.Web.Controllers
         public DocumentsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
 
+        /// <summary>
+        /// Gets a view containing a table of draft documents.
+        /// </summary>
+        /// <param name="id">Database ID of the group to get the drafts for.</param>
+        /// <returns>View containing a table of draft documents the current user can view.</returns>
         [HttpGet]
         [RequireUserInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Drafts(int id)
         {
+            var result = default(ActionResult);
 
+            var group = GetRepository<Group>().Get(id);
+            var currentUser = GetCurrentUser();
+            var userRole = currentUser.GetRoleInGroup(group);
 
-            return View("Drafts");
+            var draftRevisions = GetRepository<Revision>().Get(revision =>
+                revision.Status == RevisionStatus.Draft
+                && revision.Meeting.Group.Id == group.Id);
+
+            switch (userRole)
+            {
+                case Account.Roles.Administrator:
+                case Account.Roles.Manager:
+                    //Group administrators / managers can see all draft documents for the group, no filtering needed.
+                    break;
+                case Account.Roles.HeadOfDelegation:
+                case Account.Roles.User:
+                    //HoDs and users can only see drafts for their own nationality; filter results here.
+                    draftRevisions = draftRevisions.Where(revision =>
+                        revision.Document.Originator.Id == currentUser.CmsUser.GetParticipatingEntity().Id);
+                    break;
+                default:
+                    throw new NotImplementedException(string.Format("Current users role ({0}) is not implemented.", userRole));
+            }
+
+            draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
+
+            result = View("Drafts", GetDocumentDraftListViewModel(group, draftRevisions));
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the view model for the Drafts table view.
+        /// </summary>
+        /// <param name="group">The group the drafts table is for.</param>
+        /// <param name="draftRevisions">Draft revisions to use in the table.</param>
+        /// <returns>View model containing passed draft revisions.</returns>
+        private DocumentDraftListViewModel GetDocumentDraftListViewModel(Group group, IEnumerable<Revision> draftRevisions)
+        {
+            var viewModel = new DocumentDraftListViewModel
+            {
+                Group = group.Name,
+                Drafts = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
+            };
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Gets an enumerable of view models for a specific entry in the draft documents list.
+        /// </summary>
+        /// <param name="draftRevisions">Draft revisions to convert to view models.</param>
+        /// <returns>IEnumerable of view models for each draft revision.</returns>
+        private IEnumerable<DocumentDraftListItemViewModel> ConvertRevisionsToDocumentDraftViewModels(IEnumerable<Revision> draftRevisions)
+        {
+            var viewModels = draftRevisions.Select(revision => new DocumentDraftListItemViewModel
+            {
+                DocumentId = revision.Document.Id,
+                Title = revision.Document.Title,
+                DraftDocumentNumber = string.Format("{0}-R{1}", revision.Document.DocumentNumberBase, revision.RevisionNumber),
+                Classification = revision.Classification.Name,
+                Owner = revision.Document.Originator.Abbreviation,
+                Type = revision.Document.Type.Name
+            });
+
+            return viewModels;
         }
 
         /// <summary>

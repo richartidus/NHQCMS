@@ -168,6 +168,8 @@
     <Compile Include="Models\DocumentDetailsDraftViewModel.cs" />
     <Compile Include="Models\DocumentDetailsRevisionViewModel.cs" />
     <Compile Include="Models\DocumentDetailsViewModel.cs" />
+    <Compile Include="Models\DocumentDraftListItemViewModel.cs" />
+    <Compile Include="Models\DocumentDraftListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
