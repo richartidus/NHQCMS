@@ -58,13 +58,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         List<int> meetingNumbersUsed = new List<int>();
 
+        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
+        public ActionResult Response(int id)
+        {
+            throw new NotImplementedException();
+            return View("Response");
+        }
+
         /// <summary>
         /// Given a particular meeting and HoD, return the outstanding Action Items.
         /// </summary>
         /// <param name="id">The Meeting Id</param>
         /// <returns>An ActionItemResponse view model.</returns>
-        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.HeadOfDelegation)]
-        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("id", GroupSource.MeetingId)]
         public ActionResult Index(int id)
         {

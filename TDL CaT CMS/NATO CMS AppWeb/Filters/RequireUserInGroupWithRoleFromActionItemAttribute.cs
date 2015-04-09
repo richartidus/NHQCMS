@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Filters
             var actionItemRepository = kernel.Get<GenericRepository<MeetingActionItem>>();
 
             var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<User>>(), kernel.Get<GenericRepository<Account>>());
-            var meeting = meetingRepository.Get(actionItemId);
+            var meeting = actionItemRepository.Get(actionItemId).Meeting;
 
             var group = groupRepository.Get(meeting.Group.Id);
             
