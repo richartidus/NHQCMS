@@ -23,23 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentGenerationController : CmsController
     {
-        /// <summary>
-        /// Service to use for accessing ASP.NET Membership information.
-        /// </summary>
-        private readonly IMembershipService m_membershipService;
-
-        /// <summary>
-        /// Service to use for accessing ASP.NET Profile information.
-        /// </summary>
-        private readonly IProfileService m_profileService;
-
-        /// <summary>
-        /// Logger to write event messages to.
-        /// </summary>
-        private readonly ILogger m_logger;
-
         private readonly DocumentsService m_documentsService;
-
 
         /// <summary>
         /// Creates a new DocumentGenerationController.
@@ -48,15 +32,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
-        public DocumentGenerationController(
-            UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, ILogger logger)
-            : base(unitOfWork)
+        public DocumentGenerationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_membershipService = membershipService;
-            m_profileService = profileService;
-            m_logger = logger;
             m_documentsService= new DocumentsService(unitOfWork);
-           
         }
 
         /// <summary>
@@ -65,8 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
-            var currentUser = SystemUser.GetCurrentUser(
-                m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+            var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
             var availableDocumentTypes = GetRepository<DocumentType>().Get(documentType =>
@@ -128,10 +106,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
+                var currentUser = GetCurrentUser().CmsUser;
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
@@ -165,8 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
         {           
             var result = new JsonContainer();
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                GetRepository<User>(), GetRepository<Account>()).CmsUser;
+            var currentUser = GetCurrentUser().CmsUser;
             var configurationItem = GetRepository<ConfigurationItem>().Get(request.ConfigurationItemId);
             var currentMeeting = GetCurrentMeeting(configurationItem.Group);
 
@@ -226,18 +202,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                   GetRepository<User>(), GetRepository<Account>()).CmsUser;
+                var currentUser = GetCurrentUser().CmsUser;
                 
-
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
-              
-
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
 
                 var newDocumentDetails = new DocumentModel()
                 {
@@ -251,12 +223,10 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var newDocumentGenerationResult = m_documentsService.GenerateNewInformationPaper(newDocumentDetails,sharePointFactory.GetSharePointContext());
 
-
                 result = new FileStreamResult(newDocumentGenerationResult.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
                 {
                     FileDownloadName = newDocumentGenerationResult.File.FullFileName
                 };
-                
             }
             else
             {
@@ -315,10 +285,9 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new NullReferenceException("Type is required.");
                 }
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    GetRepository<User>(), GetRepository<Account>()).CmsUser;
+                var currentUser = GetCurrentUser().CmsUser;
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
 
                 var edition = default(ConfigurationItemEdition);
@@ -457,8 +426,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Group>().Get(model.GroupId);
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                GetRepository<User>(), GetRepository<Account>()).CmsUser;
+            var currentUser = GetCurrentUser().CmsUser;
 
             var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 

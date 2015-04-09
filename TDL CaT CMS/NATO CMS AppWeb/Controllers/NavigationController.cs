@@ -2,15 +2,12 @@ using System.Web.Security;
 using Nato.Cms.App.Web.Models;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Services;
 using System;
-using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
-using User = Microsoft.SharePoint.Client.User;
-using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -20,21 +17,8 @@ namespace Nato.Cms.App.Web.Controllers
     [AllowAnonymous]
     public class NavigationController : CmsController
     {
-        private readonly IMembershipService m_membershipService;
-
-        private readonly IProfileService m_profileService;
-
-        
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public NavigationController(IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork):base(unitOfWork)
-        {
-            m_membershipService = membershipService;
-            m_profileService = profileService;
-           
-        }
+        public NavigationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Returns the navbar
@@ -52,7 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var userEmail = Membership.GetUser().Email;
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<Cms.Models.Domain.User>(),GetRepository<Account>());
+                var currentUser = GetCurrentUser();
                 var groups = currentUser.GetActiveGroups();
 
                 var navBarModel = new NavBarModel
@@ -84,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var group = GetRepository<Group>().Get(Convert.ToInt32(TempData["SideBar_GroupId"]));
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<Cms.Models.Domain.User>(), GetRepository<Account>());
+                var currentUser = GetCurrentUser();
 
                 var viewModel = new SideBarViewModel
                 {
@@ -116,8 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var group = GetRepository<Group>().Get((int)model.GroupId);
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    GetRepository<CmsUser>(), GetRepository<Account>());
+                var currentUser = GetCurrentUser();
 
                 model.GroupId = group.Id;
                 model.GroupName = group.Name;

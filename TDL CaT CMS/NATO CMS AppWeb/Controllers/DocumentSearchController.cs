@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -15,12 +17,15 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentSearchController : SearchControllerBase<PaperSearchViewModel,PaperSearchHitViewModel,Paper>
     {
-
         /// <summary>
         /// Constructor
         /// </summary>
+        /// <param name="logger">Logger the controller will use.</param>
         /// <param name="unitOfWork">Unit of work controller will use</param>
-        public DocumentSearchController(UnitOfWork unitOfWork) : base(unitOfWork) { }
+        /// <param name="membershipService">Membership service the controller will use.</param>
+        /// <param name="profileService">Profile service the controller will use.</param>
+        public DocumentSearchController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
         
         protected override string MainSearchViewName
         {

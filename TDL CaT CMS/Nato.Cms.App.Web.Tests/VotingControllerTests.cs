@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories;
@@ -60,9 +61,9 @@ namespace Nato.Cms.App.Web.Tests
             _membershipService = UnitOfWorkMocker.MockMembershipService().Object;
             _profileService = new Mock<IProfileService>().Object;
 
-         
 
-            _controller = new VotingController(unitOfWork.Object,_membershipService,_profileService)
+
+            _controller = new VotingController(MockObject.Get<ILogger>(), unitOfWork.Object, _membershipService, _profileService)
             {
                 ControllerContext = MockControllerContext()
             };
@@ -121,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
 
 
-            var controller = new VotingController(mockUnitOfWork.Object,_membershipService,_profileService);
+            var controller = new VotingController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, _membershipService, _profileService);
             var httpResult = controller.VotingResults(4000) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpResult);

@@ -145,7 +145,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMailHandler = new Mock<IMailHandler>();
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new RequestAccessController(mockUnitOfWork.Object, mockUrlService.Object, mockMailHandler.Object, mockLogger.Object);
+            var controller = new RequestAccessController(mockLogger.Object, mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>(), mockUrlService.Object, mockMailHandler.Object);
 
             return controller;
         }

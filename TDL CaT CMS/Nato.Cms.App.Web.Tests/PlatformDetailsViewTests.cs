@@ -12,9 +12,12 @@ using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Models.Domain.NTDLIP;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP
 {
@@ -34,7 +37,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             platformRepository.Setup(repo => repo.Get(28)).Returns(CreateTestPlatform());
             platformRepository.Setup(repo => repo.Get(40000)).Throws<EntityNotFoundException>();
             mockUnitOfWork.RegisterMockRepository(platformRepository.Object);
-            controller = new PlatformController(mockUnitOfWork.Object);
+            controller = new PlatformController(MockObject.Get<ILogger>(), mockUnitOfWork.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
         }
 
         /// <summary>

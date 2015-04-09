@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -17,16 +18,8 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class VotingController : CmsController
     {
-     
-        private readonly IMembershipService _membershipService;
-        private readonly IProfileService _profileService;
-
-        public VotingController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService):base(unitOfWork)
-        {
-          
-            _membershipService = membershipService;
-            _profileService = profileService;
-        }
+        public VotingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// 
@@ -37,8 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(int groupId)
         {
             Group group = GetRepository<Group>().Get(groupId);
-            Account account = GetRepository<Account>().Get()
-                .First(a => a.User.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser));
+            Account account = GetRepository<Account>().Get().First(a => a.User.Equals(GetCurrentUser().CmsUser));
             VotingIndexViewModel model = new VotingIndexViewModel
             {
                 GroupId = group.Id,
@@ -177,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult ActiveVotingPeriodIndex(int groupId)
         {
-            Nation nation = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality;
+            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
             Group group = GetRepository<Group>().Get(groupId);
 
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
@@ -221,7 +213,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
 
-            model.NationName = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality.Name;
+            model.NationName = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality.Name;
             var group = GetRepository<Group>().Get(groupId);
             model.GroupId = group.Id;
             model.GroupName = group.Name;
@@ -353,7 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
             List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
-            Nation nation = GetRepository<User>().Get().First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser)).Nationality;
+            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
 
             foreach (int dlcp in confirmedDLCPs)
             {

@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.NTDLIP.Models;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
-
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
-using Nato.Cms.Common;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -20,17 +20,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// </summary>
     public class PlatformController : CmsController
     {
-        
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="facade">The facade this controller will use to interact with the database</param>
-        public PlatformController(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-            
-        }
+        public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Index action for the controller

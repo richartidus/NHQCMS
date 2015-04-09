@@ -3,9 +3,12 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -15,15 +18,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class NotificationController : CmsController
     {
-       
-        /// <summary>
-        /// Creates a new NotificationController and sets the repository facade to use.
-        /// </summary>
-        /// <param name="repositoryFacade">The repository facade to use for data access.</param>
-        public NotificationController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-            
-        }
+        public NotificationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Gets the home page of the controller.

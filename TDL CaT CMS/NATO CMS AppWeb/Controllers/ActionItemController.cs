@@ -9,7 +9,10 @@ using System.Data.Entity.Core;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -19,12 +22,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Constructor with simple repository pattern.
         /// </summary>
-        /// <param name="repository"></param>
-        public ActionItemController(UnitOfWork unitofWork)
-            : base(unitofWork)
-        {
-
-        }
+        public ActionItemController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Nations can be either excluded or included in the Action Item.

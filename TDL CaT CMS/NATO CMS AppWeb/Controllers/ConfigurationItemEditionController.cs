@@ -5,7 +5,10 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -14,15 +17,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ConfigurationItemEditionController : StandardMvcControllerBase<ConfigurationItemEditionViewModel,ConfigurationItemEdition>
     {
-      
-        /// <summary>
-        /// Constructor 
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public ConfigurationItemEditionController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-          
-        }
+        public ConfigurationItemEditionController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Returns view containing all editions for a given configuratin item

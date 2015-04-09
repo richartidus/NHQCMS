@@ -2,9 +2,13 @@ using System;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Tests.NTDLIP
 {
@@ -15,7 +19,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
         public void IndexExists()
         {
             var facade = UnitOfWorkMocker.MockUnitOfWork();
-            var controller = new PlatformController(facade.Object);
+            var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var result = controller.Index(3);
 
             Assert.IsInstanceOfType(result,typeof(ActionResult));
@@ -28,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object);
 
-            var controller = new PlatformController(unitOfWorkMock.Object);
+            var controller = new PlatformController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var result = controller.Index(3) as ViewResult;
 
@@ -69,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkServiceTo = null
             };
 
-            var controller = new PlatformController(facade.Object);
+            var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 
@@ -135,7 +139,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP
                 DataLinkServiceTo = null
             };
 
-            var controller = new PlatformController(facade.Object);
+            var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var results = controller.Index(searchModel, 3) as ViewResult;
 

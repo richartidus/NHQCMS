@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             _mockHttpContext.Setup(c => c.Session["model"]).Returns(_model);
 
-            _controller = new DocumentGenerationController(_unitOfWork, _membershipService, _profileService, _logger)
+            _controller = new DocumentGenerationController(_logger, _unitOfWork, _membershipService, _profileService)
             {
                 ControllerContext = new ControllerContext(_mockHttpContext.Object, new RouteData(), new Mock<ControllerBase>().Object)
             };

@@ -9,7 +9,10 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using System.Web.UI.WebControls;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -17,18 +20,10 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Releasability actions
     /// </summary>
     [RequireSuperUser]
-    public class ReleasabilityController : StandardMvcControllerBase< ReleasabilityViewModel, Releasability>
+    public class ReleasabilityController : StandardMvcControllerBase<ReleasabilityViewModel, Releasability>
     {
-   
-    
-        /// <summary>
-        /// Create the controller with the passed repository facade.
-        /// </summary>
-        /// <param name="repositoryFacade">The RepositoryFacade to use for data access.</param>
-        public ReleasabilityController(UnitOfWork unitOfWork) : base(unitOfWork)
-        {
-       
-        }
+        public ReleasabilityController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Gets the Index view.

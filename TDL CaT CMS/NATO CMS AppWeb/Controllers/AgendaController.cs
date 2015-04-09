@@ -7,23 +7,19 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class AgendaController : CmsController
     {
-       
-        /// <summary>
-        /// Constructor.
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public AgendaController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-            
-        }
-
+        public AgendaController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
+        
         //
         // GET: /Agenda/
         public ActionResult Index()

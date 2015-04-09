@@ -32,33 +32,23 @@ namespace Nato.Cms.App.Web.Controllers
     public class DocumentsController : CmsController
     {
         /// <summary>
-        /// Service to use for interacting with ASP.NET membership.
-        /// </summary>
-        private readonly IMembershipService m_membershipService;
-
-        /// <summary>
-        /// Service to use for interacting with ASP.NET profiles.
-        /// </summary>
-        private readonly IProfileService m_profileService;
-
-        /// <summary>
-        /// Logger to write log messages to.
-        /// </summary>
-        private readonly ILogger m_logger;
-
-        /// <summary>
         /// Creates a new instance of the Documents controller.
         /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
         /// <param name="membershipService">Service to use for interacting with ASP.NET membership.</param>
         /// <param name="profileService">Service to use for interacting with ASP.NET profiles.</param>
-        /// <param name="logger">Logger to write log messages to.</param>
-        public DocumentsController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, ILogger logger)
-            : base(unitOfWork)
+        public DocumentsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
+
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult Drafts(int id)
         {
-            m_membershipService = membershipService;
-            m_profileService = profileService;
-            m_logger = logger;
+
+
+            return View("Drafts");
         }
 
         /// <summary>
@@ -105,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
                 var context = sharePointFactory.GetSharePointContext();
                 var baseWeb = context.Web;
                 context.Load(baseWeb);
@@ -181,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return null;
             }
 
-            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), m_logger);
+            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
             var documentLoader = new DocumentLoader(sharePointFactory.GetSharePointContext());
             var spFile = documentLoader.GetRevisionSpFile(draftRevision);
 
@@ -285,7 +275,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult PendingDocuments(int groupId)
         {
-            var user = CmsUser();
+            var user = GetCurrentUser();
 
             var pendingDocuments = new PendingDocumentsViewModel();
             var group = GetRepository<Group>().Get(groupId);
@@ -305,13 +295,6 @@ namespace Nato.Cms.App.Web.Controllers
             return View(pendingDocuments);
         }
 
-        protected SystemUser CmsUser()
-        {
-            var user = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(),
-                GetRepository<Account>());
-            return user;
-        }
-
         /// <summary>
         /// Display document details
         /// </summary>
@@ -323,7 +306,7 @@ namespace Nato.Cms.App.Web.Controllers
             var document = GetRepository<Document>().Get(id);
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(document);
-            var viewModel = builder.Build(document, CmsUser());
+            var viewModel = builder.Build(document, GetCurrentUser());
             return View(builder.ViewName, viewModel);
         }
 
@@ -343,7 +326,7 @@ namespace Nato.Cms.App.Web.Controllers
             string result = string.Empty;
 
             if (!uploaded)
-                result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
+                result = LocalAndSharePointFileManager.CheckoutDocument(model.Group, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, Logger);
 
             ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
 
@@ -453,7 +436,7 @@ namespace Nato.Cms.App.Web.Controllers
             Revision docFile = GetRepository<Revision>().Get(docId);
             string fileLocation;
             string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
-            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
+            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, Logger);
             ActionResult view = Json(new { view = Url.Action("CheckedOutDocument", "Documents", new { documentId = docId, uploaded = false }) });
             if (!result.Equals(LocalAndSharePointFileManager.Success))
             {
@@ -475,7 +458,7 @@ namespace Nato.Cms.App.Web.Controllers
             Revision docFile = GetRepository<Revision>().Get(docId);
             string fileLocation;
             string fileName = string.Format("{0}{1}", docFile.File.Name, docFile.File.Type.Extension);
-            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
+            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, Logger);
             ActionResult view = Json(new { filePath = fileLocation });
             if (!result.Equals(LocalAndSharePointFileManager.Success))
             {
@@ -502,7 +485,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (action)
             {
                 case (int)SharepointActionEnum.Discard:
-                    result = LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(docFile.Meeting.Group.Name, fileName, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
+                    result = LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(docFile.Meeting.Group.Name, fileName, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], Logger);
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                         ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
                     break;
@@ -510,8 +493,8 @@ namespace Nato.Cms.App.Web.Controllers
                     result =
                         LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name, fileName, message,
                             GetRepository<User>().Get()
-                            .First(u => u.Equals(SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser))
-                            .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
+                            .First(u => u.Equals(GetCurrentUser().CmsUser))
+                            .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], Logger);
 
                     view = Json(result.Equals(LocalAndSharePointFileManager.Success)
                             ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);

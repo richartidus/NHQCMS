@@ -1,6 +1,5 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
@@ -8,9 +7,9 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
-using System.Xml.Linq;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.WordDocumentGeneration;
 
@@ -18,12 +17,9 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class MeetingDocumentController : CmsController
     {
-        public MeetingDocumentController(UnitOfWork unitOfWork)
-            : base(unitOfWork)
-        {
-
-        }
-
+        public MeetingDocumentController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
+        
         /// <summary>
         /// Returns a Meeting Action as a HTML document.
         /// </summary>

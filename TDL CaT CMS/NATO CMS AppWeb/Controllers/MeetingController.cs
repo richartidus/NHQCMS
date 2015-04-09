@@ -9,8 +9,11 @@ using Nato.Cms.Common;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -21,12 +24,8 @@ namespace Nato.Cms.App.Web.Controllers
     {
         private readonly MeetingModelConverter m_meetingModelConverter;
 
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public MeetingController(UnitOfWork unitOfWork):base(unitOfWork)
+        public MeetingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
             m_meetingModelConverter = new MeetingModelConverter();
         }

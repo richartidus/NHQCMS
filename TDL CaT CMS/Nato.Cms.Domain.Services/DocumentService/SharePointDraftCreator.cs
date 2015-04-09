@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Creates & stores draft documents within SharePoint.
     /// </summary>
-    class SharePointDraftCreator
+    public class SharePointDraftCreator
     {
         /// <summary>
         /// SharePoint context to use for SharePoint communications.

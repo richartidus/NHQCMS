@@ -7,7 +7,10 @@ using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -16,16 +19,12 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ReportController : CmsController
     {
-       
-
         /// <summary>
         /// Constructor used for changing the repository to that of a mocked repository.
         /// </summary>
         /// <param name="repository">Mocked item from one of the Repository Interfaces.</param>
-        public ReportController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-
-        }
+        public ReportController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Navigate to /Report to get the default Index result.

@@ -1,14 +1,13 @@
 using System;
 using System.Linq;
 using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Migrations;
 using Nato.Cms.Domain.Repositories;
-
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -16,16 +15,8 @@ namespace Nato.Cms.App.Web.Controllers
 
     public class MovementsController : CmsController
     {
-        
-
-        /// <summary>
-        /// constructor
-        /// </summary>
-        /// <param name="unitOfWork"></param>
-        public MovementsController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-          
-        }
+        public MovementsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
      
       
         [HttpGet]

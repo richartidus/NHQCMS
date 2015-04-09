@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MembershipService;
@@ -27,7 +28,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
-            var controller = new NavigationController(mockMembershipService.Object, mockProfileService.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var controller = new NavigationController(MockObject.Get<ILogger>(), UnitOfWorkMocker.MockUnitOfWork().Object, mockMembershipService.Object, mockProfileService.Object);
 
             var result = controller.SideBar() as PartialViewResult;
 
@@ -44,7 +45,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockProfile = new Mock<IProfileService>().Object;
             
             var mockFacade = SetUpRepositoryFacadeForNtdlipActiveTest();
-            var controller = new NavigationController(mockMembership, mockProfile, mockFacade);
+            var controller = new NavigationController(MockObject.Get<ILogger>(), mockFacade, mockMembership, mockProfile);
             controller.TempData.Add("SideBar_GroupId",3);
             var result = controller.SideBar();
 

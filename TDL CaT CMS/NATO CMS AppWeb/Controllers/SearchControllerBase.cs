@@ -5,9 +5,12 @@ using System.Web.Mvc;
 using DocumentFormat.OpenXml.Office.Excel;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -27,7 +30,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         protected TViewModel ViewModel { get; private set; }
 
-
         /// <summary>
         /// Name of the view returned by the controller
         /// </summary>
@@ -38,13 +40,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         protected abstract string ResultsParialViewName { get; }
       
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="unitOfWork"></param>
-        protected SearchControllerBase(UnitOfWork unitOfWork) : base(unitOfWork)
-        {
-        }
+        protected SearchControllerBase(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// 

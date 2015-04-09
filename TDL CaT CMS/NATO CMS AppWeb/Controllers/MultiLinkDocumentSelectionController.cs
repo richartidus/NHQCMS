@@ -1,27 +1,23 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Web.Mvc;
-using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class MultiLinkDocumentSelectionController:CmsController
     {
-     
-
         /// <summary>
         /// constructor
         /// </summary>
         /// <param name="repositoryFacade"></param>
-        public MultiLinkDocumentSelectionController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-            
-        }
+        public MultiLinkDocumentSelectionController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// get the list of documents

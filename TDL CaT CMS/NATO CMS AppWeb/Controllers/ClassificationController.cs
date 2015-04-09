@@ -7,7 +7,10 @@ using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MembershipService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,17 +18,10 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Classification actions.
     /// </summary>
     [RequireSuperUser]
-    public class ClassificationController : StandardMvcControllerBase< ClassificationViewModel, Classification>
+    public class ClassificationController : StandardMvcControllerBase<ClassificationViewModel, Classification>
     {
-  
-        /// <summary>
-        /// Constructor.
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public ClassificationController(UnitOfWork unitOfWork) : base(unitOfWork)
-        {
-           
-        }
+        public ClassificationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Loads the Index view containing a list of Classifications.
