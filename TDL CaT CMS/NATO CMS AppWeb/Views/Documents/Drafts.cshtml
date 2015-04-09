@@ -1,0 +1,49 @@
+
+@{
+    ViewBag.Title = "Drafts";
+}
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+
+<h2>Drafts</h2>
+
+<table class="table sortable-table">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Date Submitted</th>
+        <th>Nation</th>
+        <th>Meeting</th>
+        <th>Document Type</th>
+        <th>Classification</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>
+            A
+        </td>
+        <td>
+            B
+        </td>
+        <td>
+            C
+        </td>
+        <td>
+            D
+        </td>
+        <td>
+            E
+        </td>
+        <td>
+            F
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
