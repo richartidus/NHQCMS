@@ -1,3 +1,5 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
@@ -12,6 +14,7 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    [RequireSuperUser]
     public class ActionItemStatusController : CmsController
     {
         public ActionItemStatusController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
@@ -37,6 +40,11 @@ namespace Nato.Cms.App.Web.Controllers
         bool IsHeadOfDelegation { get; set; }
 
         /// <summary>
+        /// Is the user a Hod or a Manager.
+        /// </summary>
+        bool IsAuthorized { get; set; }
+
+        /// <summary>
         /// The current users nationality.
         /// </summary>
         Nation Nation { get; set; }
@@ -48,16 +56,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// track of so to enable an iterator to sort Action Items by their meeting number.
         /// This means this member should be manipulated using the .Distinct() method.
         /// </summary>
-        List<int> meetingNumbersUsed { get; set; }
+        List<int> meetingNumbersUsed = new List<int>();
 
         /// <summary>
         /// Given a particular meeting and HoD, return the outstanding Action Items.
         /// </summary>
-        /// <param name="viewModel">The Meeting Id and HoD Id.</param>
+        /// <param name="id">The Meeting Id</param>
         /// <returns>An ActionItemResponse view model.</returns>
+        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.HeadOfDelegation)]
+        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
         public ActionResult Index(int id)
         {
-            DetermineUserType(id);
+            DetermineUser(id);
             var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
             var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
@@ -135,7 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Manipulates members <see cref="IsHeadOfDelegation"/> and <see cref="Nation"/>.
         /// </summary>
         /// <param name="id">The Id of a Meeting for the users Group.</param>
-        private void DetermineUserType(int id)
+        private void DetermineUser(int id)
         {
             var currentUser = GetCurrentLogedInUser();
             var group = GetGroupForMeeting(id);

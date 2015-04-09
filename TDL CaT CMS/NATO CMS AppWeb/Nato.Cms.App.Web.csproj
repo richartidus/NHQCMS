@@ -165,7 +165,7 @@
     <Compile Include="Controllers\RequestAccessController.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromReportAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
@@ -187,7 +187,7 @@
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromConfigurationItemEditionAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromReportAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromConfigurationItemAttribute.cs" />
