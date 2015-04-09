@@ -59,10 +59,10 @@ namespace Nato.Cms.App.Web.Controllers
         List<int> meetingNumbersUsed = new List<int>();
 
         [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
-        public ActionResult Response(int id)
+        [GroupSideBar("id", GroupSource.ActionItem)]
+        public ActionResult Respond(int id)
         {
-            throw new NotImplementedException();
-            return View("Response");
+            return View("Respond");
         }
 
         /// <summary>
