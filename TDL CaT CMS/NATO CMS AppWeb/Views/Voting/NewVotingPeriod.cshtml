@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.VotingPeriodViewModel
 
 @{
-    ViewBag.Title = string.Format("New Voting Period for Group {0}", Model.Meetings.First().GroupName);
+    ViewBag.Title = string.Format("New Voting Period for Group");
 }
 
 <h2>@ViewBag.Title</h2>
@@ -16,7 +16,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.MeetingId)
-                @Html.DropDownListFor(model => model.MeetingId, Model.Meetings.Select(m => new SelectListItem() { Text = m.Number.ToString(), Value = m.Id.ToString() }))
+                @Html.DropDownListFor(model => model.MeetingId, Model.Meetings)
                 @Html.ValidationMessageFor(model=>model.MeetingId)
             </div>
             <div class="form-group">
@@ -28,20 +28,6 @@
                 @Html.LabelFor(model => model.EndDate)
                 @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "datepicker" } })
                 @Html.ValidationMessageFor(model => model.EndDate)
-            </div>
-            <div class="hidden">
-                <div class="form-group">
-                    @for (int i = 0; i < Model.Meetings.Count; i++)
-                    {
-                        <input type="hidden" name="Meetings[@i].Id" value="@Model.Meetings[i].Id" />
-                        <input type="hidden" name="Meetings[@i].GroupId" value="@Model.Meetings[i].GroupId" />
-                        <input type="hidden" name="Meetings[@i].Group.Name" value="@Model.Meetings[i].GroupName" />
-                        <input type="hidden" name="Meetings[@i].Start" value="@Model.Meetings[i].Start" />
-                        <input type="hidden" name="Meetings[@i].End" value="@Model.Meetings[i].End" />
-                        <input type="hidden" name="Meetings[@i].Number" value="@Model.Meetings[i].Number" />
-                        <input type="hidden" name="Meetings[@i].Location" value="@Model.Meetings[i].Location"/>
-                    }
-                </div>
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-default" />
