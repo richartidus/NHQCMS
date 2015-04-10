@@ -14,6 +14,7 @@ using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -119,7 +120,34 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModels;
         }
 
+        private bool UserCanEditDrafts(SystemUser user, Group group, DocumentOwner participatingEntity)
+        {
+            var userCanEditDrafts = false;
+
+            var userRoleInGroup = user.GetRoleInGroup(group);
+
+            switch (userRoleInGroup)
+            {
+                case Account.Roles.Administrator:
+                case Account.Roles.Manager:
+                    userCanEditDrafts = true;
+                    break;
+                case Account.Roles.HeadOfDelegation:
+                case Account.Roles.User:
+                    userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == participatingEntity.Id;
+                    break;
+            }
+
+            return userCanEditDrafts;
+        }
+
+        /// <summary>
+        /// Checks the draft revision of a document out of SharePoint to the current user.
+        /// </summary>
+        /// <param name="id">The ID of the document within the database.</param>
+        /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
         [HttpGet]
+        [RequireUserInGroupFromDocumentId("id")]
         public ActionResult CheckOutDraft(int id)
         {
             var result = default(ActionResult);
@@ -132,6 +160,11 @@ namespace Nato.Cms.App.Web.Controllers
                 if (revision == null)
                 {
                     throw new Exception("No draft revision.");
+                }
+
+                if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                {
+                    throw new UnauthorizedAccessException("User does not have the correct permissions to check out the draft.");
                 }
 
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
@@ -155,6 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
                 file.CheckOut();
                 context.ExecuteQuery();
                 
+                TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
             }
             catch (EntityNotFoundException)

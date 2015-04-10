@@ -4,6 +4,14 @@
 }
 
 <h2>Document Details</h2>
+
+@if (TempData.ContainsKey("CheckOutSuccess") && (bool)TempData["CheckOutSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been checked out to you.
+    </div>
+}
+
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
