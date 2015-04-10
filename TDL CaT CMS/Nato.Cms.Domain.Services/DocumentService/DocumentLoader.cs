@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context = context;
         }
 
-        public File GetRevisionSpFile(Revision revision)
+        public File GetRevisionSharePointFile(Revision revision)
         {
             m_context.Load(m_context.Web);
             m_context.ExecuteQuery();

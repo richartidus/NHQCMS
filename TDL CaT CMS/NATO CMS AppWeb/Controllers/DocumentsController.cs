@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
@@ -20,6 +21,7 @@ using Nato.Cms.Domain.Services.MembershipService;
 using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
+using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -240,12 +242,24 @@ namespace Nato.Cms.App.Web.Controllers
 
             var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
             var documentLoader = new DocumentLoader(sharePointFactory.GetSharePointContext());
-            var spFile = documentLoader.GetRevisionSpFile(draftRevision);
+            var sharePointFile = default(SharePointFile);
+
+            try
+            {
+                sharePointFile = documentLoader.GetRevisionSharePointFile(draftRevision);
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorTypeName != SharePointErrorType.FILE_NOT_FOUND)
+                {
+                    throw;
+                }
+            }
 
             var draftViewModel = new DocumentDetailsDraftViewModel
             {
                 DocumentId = document.Id,
-                CheckOutType = spFile.CheckOutType
+                CheckOutType = sharePointFile.CheckOutType
             };
 
             return draftViewModel;
