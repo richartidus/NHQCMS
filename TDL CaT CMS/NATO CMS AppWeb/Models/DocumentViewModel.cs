@@ -16,17 +16,5 @@ namespace Nato.Cms.App.Web.Models
         /// The Name of the Document.
         /// </summary>
         public string FileRevisionTitle { get; set; }
-
-        /// <summary>
-        /// The Group that the File Revision / Document belongs to.
-        /// For example TDL CaT.
-        /// </summary>
-        public int GroupId { get; set; }
-
-        /// <summary>
-        /// The Type that the File Revision / Document belongs to.
-        /// For Example, WorkingPaper or InformationPaper.
-        /// </summary>
-        public int DocumentTypeId { get; set; }
     }
 }

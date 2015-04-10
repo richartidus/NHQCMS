@@ -54,7 +54,6 @@ namespace Nato.Cms.Data
             EnsureEntityRetrieved(id, entity);
 
             return entity;
-
         }
 
         /// <summary>

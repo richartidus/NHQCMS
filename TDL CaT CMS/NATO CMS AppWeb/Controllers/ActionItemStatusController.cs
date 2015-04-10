@@ -16,6 +16,9 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class ActionItemStatusController : CmsController
     {
+        /// <summary>
+        /// Part constructed (membershipService and profileService) by Ninject.
+        /// </summary>
         public ActionItemStatusController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(unitOfWork)
         {
@@ -61,82 +64,31 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", GroupSource.ActionItem)]
         public ActionResult Respond(int id)
         {
-            var actionItem = CreateActionItemResponseViewModel(GetRepository<MeetingActionItem>().Get(mai => mai.Id == id)).FirstOrDefault();
+            // Required to see if user is still valid to respond.
+            DetermineUser(GetRepository<ActionItem>().Get(ai => ai.Id == id).Select(ai => ai.MeetingId).FirstOrDefault());
 
+            var actionItem = CreateActionItemResponseViewModel(GetRepository<MeetingActionItem>().Get(mai => mai.Id == id)).FirstOrDefault();
             var documentTypeViewModel = GenerateDocumentTypeViewModel();
             var groupsViewModel = GenerateGroupViewModel();
-            var documentsViewModel = GenerateDocumentViewModel();
-
             var viewModel = new RespondActionItemViewModel
             {
                 ActionItem = actionItem,
-                Documents = documentsViewModel,
                 DocumentTypes = documentTypeViewModel,
-                Groups = groupsViewModel
+                Groups = groupsViewModel,
+                CurrentGroup = GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault().Meeting.GroupId
             };
-
             return View("Respond", viewModel);
         }
 
         /// <summary>
-        /// Generates a list of Document Types in view model format.
+        /// Returns the documents based on the filter provided.
         /// </summary>
-        /// <returns>The Id and Name of each document type in view model format. Only document types stipulated within <see cref="requiredDocumentTypes"/> are returned.</returns>
-        private List<DocumentTypeViewModel> GenerateDocumentTypeViewModel()
+        /// <param name="filter">A specific group and type.</param>
+        /// <returns>List of douments based on the filter.</returns>
+        [RequireUserInGroupWithRoleFromActionItemAttribute("ActionItemId", Account.Roles.HeadOfDelegation)]
+        public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
-            var documentTypeViewModel = new List<DocumentTypeViewModel>();
-            string[] requiredDocumentTypes = { "WorkingPaper", "InformationPaper" };
-            var documentTypes = GetRepository<DocumentType>().Get(d => d.Name == requiredDocumentTypes[0] || d.Name == requiredDocumentTypes[1]);
-            foreach (var documentType in documentTypes)
-            {
-                documentTypeViewModel.Add(new DocumentTypeViewModel
-                {
-                    Id = documentType.Id,
-                    Name = documentType.Name
-                });
-            }
-            return documentTypeViewModel;
-        }
-
-        /// <summary>
-        /// Generates a list of Groups as a view model.
-        /// </summary>
-        /// <returns>Groups, in view model form.</returns>
-        private List<GroupViewModel> GenerateGroupViewModel()
-        {
-            var groupsViewModel = new List<GroupViewModel>();
-            var groups = GetRepository<Group>().Get();
-            foreach (var group in groups)
-            {
-                groupsViewModel.Add(new GroupViewModel
-                {
-                    Id = group.Id,
-                    Name = group.Name
-                });
-            }
-            return groupsViewModel;
-        }
-
-        /// <summary>
-        /// Builds up a view model for a File Revision aka a Document.
-        /// Includes the Group and Document type along with the File Revision Id and Title.
-        /// </summary>
-        /// <returns>Document View Model.</returns>
-        private List<DocumentViewModel> GenerateDocumentViewModel()
-        {
-            var documentsViewModel = new List<DocumentViewModel>();
-            var fileRevisions = GetRepository<FileRevision>().Get();
-            foreach (var file in fileRevisions)
-            {
-                documentsViewModel.Add(new DocumentViewModel
-                {
-                    DocumentTypeId = file.Document.DocType.Id,
-                    FileRevisionId = file.Id,
-                    FileRevisionTitle = file.Title,
-                    GroupId = file.Meeting.GroupId
-                });
-            }
-            return documentsViewModel;
+            return(Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
         /// <summary>
@@ -159,6 +111,52 @@ namespace Nato.Cms.App.Web.Controllers
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
             }
             return View("Index", actionItemListViewModel);
+        }
+
+        /// <summary>
+        /// Generates a list of Document Types in view model format.
+        /// </summary>
+        /// <returns>The Id and Name of each document type in view model format. Only document types stipulated within <see cref="requiredDocumentTypes"/> are returned.</returns>
+        private SelectList GenerateDocumentTypeViewModel()
+        {
+            var documentTypes = GetRepository<DocumentType>().Get(d => d.Name == "WorkingPaper" || d.Name == "InformationPaper");
+            documentTypes = documentTypes.OrderBy(dt => dt.Name);
+            return new SelectList(documentTypes, "Id", "Name");
+        }
+
+        /// <summary>
+        /// Generates a list of Groups as a view model.
+        /// </summary>
+        /// <returns>Groups, in view model form.</returns>
+        private SelectList GenerateGroupViewModel()
+        {
+            var groups = GetRepository<Group>().Get();
+            groups = groups.OrderBy(g => g.Name);
+            return new SelectList(groups, "Id", "Name");
+        }
+
+        /// <summary>
+        /// Builds up a view model for a File Revision aka a Document.
+        /// Includes the Group and Document type along with the File Revision Id and Title.
+        /// </summary>
+        /// <returns>Document View Model.</returns>
+        private List<DocumentViewModel> GenerateDocumentViewModel(FilterDocumentsViewModel filter)
+        {
+            var documentsViewModel = new List<DocumentViewModel>();
+            var fileRevisions = GetRepository<FileRevision>().Get();
+            foreach (var file in fileRevisions)
+            {
+                if (file.Meeting.GroupId == filter.DocumentGroup && file.Document.DocType.Id == filter.DocumentType)
+                {
+                    documentsViewModel.Add(new DocumentViewModel
+                    {
+                        FileRevisionId = file.Id,
+                        FileRevisionTitle = file.Title,
+                    });
+                }
+            }
+            documentsViewModel = documentsViewModel.OrderBy(d => d.FileRevisionTitle).ToList();
+            return documentsViewModel;
         }
 
         /// <summary>
@@ -196,6 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
                 var actionItemStatus = new MeetingActionItemStatusListViewModel
                 {
+                    Id = actionItem.Id,
                     ActionItemDescription = actionItem.Description,
                     ActionItemNumber = actionItem.ActionItem.ActionItemNumber,
                     CanRespond = CanHeadOfDelegationRespond(actionItem, includedNations, excludedNations),

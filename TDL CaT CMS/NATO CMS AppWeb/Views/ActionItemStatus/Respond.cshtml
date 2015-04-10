@@ -1,0 +1,191 @@
+@model Nato.Cms.App.Web.Models.RespondActionItemViewModel
+
+@if (Model.ActionItem.CanRespond)
+{
+    <div class="alert alert-info" role="alert">
+        <strong>You can respond to this item</strong>
+        until you make yourself exempt or the deadline passes.
+    </div>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        <strong>Heads up!</strong>
+        You can no longer respond to this Action Item.
+    </div>
+}
+
+<h2>Respond to Action Item @Model.ActionItem.MeetingNumber/@Model.ActionItem.ActionItemNumber</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr class="active">
+            <th class="col-md-1">AI No</th>
+            <th class="col-md-4">Action Item Description</th>
+            <th class="col-md-1">Actionees</th>
+            <th class="col-md-1">Exemptions</th>
+            <th class="col-md-1">Deadline</th>
+            <th class="col-md-3">Responses Received</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="col-md-1">@Model.ActionItem.MeetingNumber/@Model.ActionItem.ActionItemNumber</td>
+            <td class="col-md-4">@Model.ActionItem.ActionItemDescription</td>
+            <td class="col-md-1">
+                <strong>
+                    @if (Model.ActionItem.NationsAndSCs)
+                    {
+                        <span>Nations and SCs</span>
+                    }
+                    else
+                    {
+                        foreach (var actionee in Model.ActionItem.IncludedActionees)
+                        {
+                            if (Model.ActionItem.IncludedActionees.Count() == 1 || actionee == Model.ActionItem.IncludedActionees.Last())
+                            {
+                                <span>@actionee.Abbreviation</span>
+                            }
+                            else
+                            {
+                                <span>@actionee.Abbreviation, </span>
+                            }
+                        }
+                    }
+                </strong>
+            </td>
+            <td class="col-md-1">
+                <strong>
+                    @foreach (var actionee in Model.ActionItem.ExemptActionees)
+                    {
+                        if (Model.ActionItem.ExemptActionees.Count() == 1 || actionee == Model.ActionItem.ExemptActionees.Last())
+                        {
+                            <span>@actionee.Abbreviation</span>
+                        }
+                        else
+                        {
+                            <span>@actionee.Abbreviation, </span>
+                        }
+                    }
+                </strong>
+                <br />
+                <br />
+                @if (Model.ActionItem.CanRespond)
+                {
+                    <div class="text-center">
+                        <button class="btn btn-danger">Exempt Self</button>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center">
+                        <button class="btn btn-danger" disabled>Exempt Self</button>
+                    </div>
+                }
+            </td>
+            <td class="col-md-1">
+                <strong>
+                    @Model.ActionItem.Deadline
+                </strong>
+            </td>
+            <td>
+                // ToDo...
+            </td>
+    </tbody>
+</table>
+
+@if (Model.ActionItem.CanRespond)
+{
+    <script>
+        (function () {
+            $(document).ready(function () {
+                $('#documentGroups').val('@Model.CurrentGroup');
+
+                $('#documentGroups').change(function () {
+                    PopulateDocumentDropdown();
+                });
+
+                $('#documentTypes').change(function () {
+                    PopulateDocumentDropdown();
+                });
+
+                $('#documents').change(function () {
+                    $('#documentConformation').empty();
+                    $('#documentConformation').append($('#documents :selected').text());
+                });
+
+                PopulateDocumentDropdown();
+            });
+
+            function PopulateDocumentDropdown() {
+                $('.documentSelector').hide();
+                $('#loading').show();
+                var data = {
+                    ActionItemId: '@Model.ActionItem.Id',
+                    DocumentType: $('#documentTypes :selected').val(),
+                    DocumentGroup: $('#documentGroups :selected').val()
+                }
+                $.getJSON('@Url.Action("GetDocumentsBasedOnGroupAndType", "ActionItemStatus")', data, function (response) {
+                    console.log(response);
+                    $('#documents').empty();
+                    $.each(response, function (key, value) {
+                        if (value == null) {
+                            $('#documents').hide();
+                            $('#noDocumentsFound').show();
+                        } else {
+                            $('#noDocumentsFound').hide();
+                            $('#documents').show();
+                            var option = $('<option/>').val(value.FileRevisionId).text(value.FileRevisionTitle);
+                            $('#documents').append(option);
+                        }
+                        $('#loading').hide();
+                        $('.documentSelector').show();
+                        $('#documents').trigger("change");
+                    });
+                });
+            };
+        }());
+    </script>
+
+    <div class="col-sm-4">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                Filter Documents By:
+            </div>
+            <div class="panel-footer">
+                <label>Group:</label>
+                @Html.DropDownList("documentGroups", Model.Groups, new { @class = "form-control" })<br />
+                <label>Type:</label>
+                @Html.DropDownList("documentTypes", Model.DocumentTypes, new { @class = "form-control" })
+                <br />
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Documents:</h3>
+            </div>
+            <div class="panel-body">
+                <div id="loading">
+                    <h4>Loading...</h4>
+                </div>
+                <div class="documentSelector">
+                    <div id="noDocumentsFound" hidden>
+                        <h4>No documents found</h4>
+                    </div>
+                    <label>Documents:</label>
+                    <select id="documents" class="form-control"></select>
+                    <br />
+                    <label>Response To Add:</label>
+                    <p id="documentConformation"></p>
+                </div>
+            </div>
+            <div class="documentSelector">
+                <div class="panel-footer">
+                    <button class="btn btn-success">Add Response</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

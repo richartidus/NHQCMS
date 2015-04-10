@@ -10,6 +10,8 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class MeetingActionItemStatusListViewModel
     {
+        public int Id { get; set; }
+
         public int MeetingNumber { get; set; }
 
         public int ActionItemNumber { get; set; }

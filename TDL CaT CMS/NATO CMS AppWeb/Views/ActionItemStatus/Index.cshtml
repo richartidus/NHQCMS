@@ -45,7 +45,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
             if (actionItem.MeetingNumber == meeting)
             {
                 <tr>
-                    <td class="col-md-1">@actionItem.ActionItemNumber/@actionItem.MeetingNumber</td>
+                    <td class="col-md-1">@actionItem.MeetingNumber/@actionItem.ActionItemNumber</td>
                     <td class="col-md-4">@actionItem.ActionItemDescription</td>
                     <td class="col-md-1">
                         <strong>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -12,10 +13,10 @@ namespace Nato.Cms.App.Web.Models
     {
         public MeetingActionItemStatusListViewModel ActionItem { get; set; }
 
-        public List<DocumentTypeViewModel> DocumentTypes { get; set; }
+        public SelectList DocumentTypes { get; set; }
 
-        public List<GroupViewModel> Groups { get; set; }
+        public SelectList Groups { get; set; }
 
-        public List<DocumentViewModel> Documents { get; set; }
+        public int CurrentGroup { get; set; }
     }
 }
