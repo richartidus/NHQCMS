@@ -18,7 +18,6 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.MembershipService;
-using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 using SharePointFile = Microsoft.SharePoint.Client.File;
@@ -120,35 +119,6 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModels;
         }
 
-        /// <summary>
-        /// Gets a view displaying the details of a document.
-        /// </summary>
-        /// <param name="id">DB ID of the document to get details for.</param>
-        /// <returns>View containing document details.</returns>
-        [HttpGet]
-        [GroupSideBar("id", GroupSource.DocumentFileId)]
-        public ActionResult Details(int id)
-        {
-            var result = default(ActionResult);
-
-            try
-            {
-                var document = GetRepository<Document>().Get(id);
-                result = View("Details", ConvertToDocumentDetailsViewModel(document));
-            }
-            catch (EntityNotFoundException)
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Document Not Found",
-                    Message = "The requested document does not exist within the system."
-                };
-                result = errorView.ErrorViewResult;
-            }
-
-            return result;
-        }
-
         [HttpGet]
         public ActionResult CheckOutDraft(int id)
         {
@@ -185,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
                 file.CheckOut();
                 context.ExecuteQuery();
                 
-                result = RedirectToAction("Details", new { id });
+                result = RedirectToAction("Document", new { id });
             }
             catch (EntityNotFoundException)
             {
@@ -207,32 +177,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Converts a document to a view model containing the details on the document.
-        /// </summary>
-        /// <param name="document">The document to get the details of.</param>
-        /// <returns>View model containing the details of the passed document.</returns>
-        private DocumentDetailsViewModel ConvertToDocumentDetailsViewModel(Document document)
-        {
-            var viewModel = new DocumentDetailsViewModel
-            {
-                Id = document.Id,
-                DocumentNumber = document.DocumentNumberBase,
-                Title = document.Title,
-                Classification = document.Classification.Name,
-                Releasability = document.Releasability.Name,
-                Revisions = GetRevisionViewModels(document),
-                Draft = GetDraftViewModel(document)
-            };
-
-            return viewModel;
-        }
-
-        /// <summary>
         /// Gets the draft view model for the passed document.
         /// </summary>
         /// <param name="document">Document to get the draft details of.</param>
         /// <returns>View model containing details of the draft document, or null if no draft exists.</returns>
-        private DocumentDetailsDraftViewModel GetDraftViewModel(Document document)
+        private DocumentsDraftViewModel GetDraftViewModel(Document document)
         {
             var draftRevision = document.GetDraft();
             if (draftRevision == null)
@@ -256,7 +205,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            var draftViewModel = new DocumentDetailsDraftViewModel
+            var draftViewModel = new DocumentsDraftViewModel
             {
                 DocumentId = document.Id,
                 CheckOutType = sharePointFile.CheckOutType
@@ -264,87 +213,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             return draftViewModel;
         }
-
-        /// <summary>
-        /// Gets view models for each revision of the passed document.
-        /// </summary>
-        /// <param name="document">The document to get the revisions of.</param>
-        /// <returns>Enumerable of revisions that belong to the document.</returns>
-        private IEnumerable<DocumentDetailsRevisionViewModel> GetRevisionViewModels(Document document)
-        {
-            return document.Revisions.Select(revision => new DocumentDetailsRevisionViewModel
-            {
-                Number = revision.RevisionNumber,
-                ApprovedDate = GetDateAsStringIfExists(revision.ApprovedDate),
-                Meeting = revision.Meeting.Number,
-                FileId = GetFileId(revision.File),
-                FileName = GetFileName(revision.File)
-            }).OrderByDescending(model => model.Number);
-        }
-
-        private int? GetFileId(File file)
-        {
-            if (file == null)
-            {
-                return null;
-            }
-
-            return file.Id;
-        }
-
-        private string GetFileName(File file)
-        {
-            if (file == null)
-            {
-                return null;
-            }
-
-            return file.Name;
-        }
-
-        /// <summary>
-        /// Converts a DateTime to a string if it is not null.
-        /// </summary>
-        /// <param name="dateTime">The DateTime to convert to a string.</param>
-        /// <returns>String date in format dd/MM/yyyy if exists, null if the DateTime object is null.</returns>
-        private string GetDateAsStringIfExists(DateTime? dateTime)
-        {
-            if (dateTime == null)
-            {
-                return null;
-            }
-
-            var nonNullDateTime = (DateTime)dateTime;
-            return nonNullDateTime.ToString("dd/MM/yyyy");
-        }
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         #region View Actions
 

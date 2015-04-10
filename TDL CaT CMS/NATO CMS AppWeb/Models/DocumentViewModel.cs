@@ -28,6 +28,11 @@ namespace Nato.Cms.App.Web.Models
             get { return m_revisions; }
             set { m_revisions = value; }
         }
+
+        /// <summary>
+        /// The details of a draft document (or null if the document contains no draft copy).
+        /// </summary>
+        public DocumentsDraftViewModel Draft { get; set; }
     }
 
 

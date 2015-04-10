@@ -1,4 +1,7 @@
 @model Nato.Cms.App.Web.Models.PaperViewModel
+@{
+    ViewBag.Title = string.Format("Document Details - {0}", Model.Title);
+}
 
 <h2>Document Details</h2>
 <div class=" panel panel-primary">
@@ -47,6 +50,7 @@
 
 @{ Html.RenderPartial("_RevisionPartial", Model); }
 
-
-        
-
+@if (Model.Draft != null)
+{
+    Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
+}

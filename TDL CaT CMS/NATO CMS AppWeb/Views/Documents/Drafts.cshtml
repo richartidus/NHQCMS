@@ -31,7 +31,7 @@ else
             @foreach (var draft in Model.Drafts)
             {
                 <tr>
-                    <td>@Html.ActionLink(draft.Title, "Details", new { id = draft.DocumentId })</td>
+                    <td>@Html.ActionLink(draft.Title, "Document", new { id = draft.DocumentId })</td>
                     <td>@draft.DraftDocumentNumber</td>
                     <td>@draft.Owner</td>
                     <td>@draft.Type</td>

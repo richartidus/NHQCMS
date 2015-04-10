@@ -165,14 +165,13 @@
     <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
-    <Compile Include="Models\DocumentDetailsDraftViewModel.cs" />
-    <Compile Include="Models\DocumentDetailsRevisionViewModel.cs" />
-    <Compile Include="Models\DocumentDetailsViewModel.cs" />
+    <Compile Include="Models\DocumentsDraftViewModel.cs" />
     <Compile Include="Models\DocumentDraftListItemViewModel.cs" />
     <Compile Include="Models\DocumentDraftListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
+    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
     <Compile Include="Models\Documents\IDocumentViewModelBuilder.cs" />
     <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\ProposalSearchController.cs" />
@@ -647,7 +646,6 @@
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
     <Content Include="Views\User\Index.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
-    <Content Include="Views\Documents\Document.cshtml" />
     <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkedDocumentsListView.cshtml" />
@@ -736,7 +734,6 @@
     <Content Include="Views\Documents\_RevisionPartial.cshtml" />
     <Content Include="Views\Movements\Delete.cshtml" />
     <Content Include="Views\Submissions\MeetingList.cshtml" />
-    <Content Include="Views\Documents\Details.cshtml" />
     <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
     <Content Include="Views\Documents\Drafts.cshtml" />
   </ItemGroup>

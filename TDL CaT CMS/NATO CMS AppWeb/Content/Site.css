@@ -372,3 +372,8 @@ input[type="checkbox"].input-validation-error {
 .list-group-panel {
     margin-bottom: 0;
 }
+
+/* Removes all margins from an element. */
+.no-margin {
+    margin: 0;
+}

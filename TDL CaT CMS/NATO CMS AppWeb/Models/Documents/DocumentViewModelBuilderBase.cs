@@ -3,27 +3,36 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
     /// <summary>
     /// Base class from which implementors of the <see cref="IDocumentViewModelBuilder"/>
     /// </summary>
-    public abstract class DocumentViewModelBuilderBase:IDocumentViewModelBuilder
+    public abstract class DocumentViewModelBuilderBase : IDocumentViewModelBuilder
     {
-       
+
         /// <summary>
         /// Name of the view that is to be used with document view model 
         /// </summary>
         public abstract string ViewName
         {
-            get; 
+            get;
         }
 
         protected Document m_Document;
         private SystemUser m_User;
         protected DocumentViewModel m_ViewModel;
+        
+        /// <summary>
+        /// Latest revision for the document or draft revision if there is no published revision.
+        /// </summary>
+        private Revision m_latestRevision;
 
         /// <summary>
         /// 
@@ -36,10 +45,17 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_Document = document;
             m_User = user;
             m_ViewModel = ConstructViewModel();
+
+            m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetDraft();
+            if (m_latestRevision == null)
+            {
+                throw new NoRevisionsException("Document contains no published or draft revisions.");
+            }
+
             AddUserInformationToViewModel();
             AddGenericPropertiesToViewModel();
             AddConcretePropertiesToViewModel();
-           return m_ViewModel;
+            return m_ViewModel;
         }
 
         private void AddGenericPropertiesToViewModel()
@@ -47,18 +63,50 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ViewModel.Id = m_Document.Id;
             m_ViewModel.Title = m_Document.Title;
             m_ViewModel.DocumentNumber = GetDocumentNumber();
-            m_ViewModel.SecurityClassification = m_Document.GetLatestRevision().Classification.Name;
-            m_ViewModel.Releasability = m_Document.GetLatestRevision().Releasability.Name;
+            m_ViewModel.SecurityClassification = m_latestRevision.Classification.Name;
+            m_ViewModel.Releasability = m_latestRevision.Releasability.Name;
             AddRevisionsToViewModel();
-           
+            AddDraftsToViewModel();
+        }
+
+        private void AddDraftsToViewModel()
+        {
+            var draftRevision = m_Document.GetDraft();
+            if (draftRevision == null)
+            {
+                return;
+            }
+
+            //var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
+            //var documentLoader = new DocumentLoader(sharePointFactory.GetSharePointContext());
+            //var sharePointFile = default(SharePointFile);
+
+            //try
+            //{
+            //    sharePointFile = documentLoader.GetRevisionSharePointFile(draftRevision);
+            //}
+            //catch (ServerException exception)
+            //{
+            //    if (exception.ServerErrorTypeName != SharePointErrorType.FILE_NOT_FOUND)
+            //    {
+            //        throw;
+            //    }
+            //}
+
+            var draftViewModel = new DocumentsDraftViewModel
+            {
+                DocumentId = m_Document.Id,
+                CheckOutType = CheckOutType.None
+            };
+
+            m_ViewModel.Draft = draftViewModel;
         }
 
         private void AddUserInformationToViewModel()
         {
-            
+
             m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
-            m_ViewModel.IsGroupManager = m_User.GetRoleInGroup(m_Document.GetLatestRevision().Meeting.Group) ==
-                                       Account.Roles.Manager;
+            m_ViewModel.IsGroupManager = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group) == Account.Roles.Manager;
         }
 
         private void AddRevisionsToViewModel()
