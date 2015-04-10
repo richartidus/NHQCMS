@@ -1,5 +1,4 @@
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
@@ -9,6 +8,7 @@ using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
 
@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroupWithRoleFromActionItemAttribute("ActionItemId", Account.Roles.HeadOfDelegation)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
-            return(Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
+            return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
         /// <summary>
@@ -110,6 +110,64 @@ namespace Nato.Cms.App.Web.Controllers
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
             }
             return View("Index", actionItemListViewModel);
+        }
+
+        [RequireUserInGroupWithRoleFromActionItemAttribute("ActionItemId", Account.Roles.HeadOfDelegation)]
+        public JsonResult AddResponse(AddResponseViewModel viewModel)
+        {
+            var response = new SaveResultViewModel();
+            var meetingActionItem = GetRepository<MeetingActionItem>().Get(ai => ai.Id == viewModel.ActionItemId).FirstOrDefault();
+            var actionItemNations = GetRepository<ActionItemNations>().Get().Where(ain => ain.MeetingActionItemId == meetingActionItem.Id);
+            var includedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == true));
+            var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
+
+            DetermineUser(meetingActionItem.MeetingId);
+
+            IsAuthorized = IsEligibleForResponding(meetingActionItem, includedNations, excludedNations);
+
+            if (!DoesResponseAlreadyExist(viewModel) && IsAuthorized)
+            {
+                try
+                {
+                    SaveResponse(viewModel);
+                    response.Success = true;
+                }
+                catch (EntityException ex)
+                {
+                    response.ExceptionMessage = ex.Message;
+                }
+            }
+            else
+            {
+                if (!IsAuthorized)
+                {
+                    response.ExceptionMessage = "You can no longer respond to this Action Item";
+                }
+                else
+                {
+                    response.ExceptionMessage = "Document already exists as response";
+                }
+            }
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
+
+        private void SaveResponse(AddResponseViewModel viewModel)
+        {
+            var response = new ActionItemResponse
+            {
+                UserId = GetCurrentLogedInUser().CmsUser.Id,
+                MeetingAgendaItemId = viewModel.ActionItemId,
+                DocumentId = viewModel.DocumentId
+            };
+            GetRepository<ActionItemResponse>().Save(response);
+        }
+
+        private bool DoesResponseAlreadyExist(AddResponseViewModel viewModel)
+        {
+            return GetRepository<ActionItemResponse>()
+                .Get(r => r.MeetingAgendaItemId == viewModel.ActionItemId)
+                .Select(r => r.DocumentId == viewModel.DocumentId)
+                .FirstOrDefault();
         }
 
         /// <summary>
