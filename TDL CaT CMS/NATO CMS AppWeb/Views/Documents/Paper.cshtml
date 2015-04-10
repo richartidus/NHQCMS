@@ -12,6 +12,13 @@
     </div>
 }
 
+@if (TempData.ContainsKey("CheckInSuccess") && (bool)TempData["CheckInSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been checked in.
+    </div>
+}
+
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>

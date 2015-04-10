@@ -164,32 +164,34 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
                 {
-                    throw new UnauthorizedAccessException("User does not have the correct permissions to check out the draft.");
+                    throw new UnauthorizedAccessException(
+                        "User does not have the correct permissions to check out the draft.");
                 }
 
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
                 var context = sharePointFactory.GetSharePointContext();
-                var baseWeb = context.Web;
-                context.Load(baseWeb);
-                context.ExecuteQuery();
 
-                var documentOwner = revision.Document.Originator;
-                var ownerWebUrl = string.Format("{0}/{1}/{2}",
-                    baseWeb.ServerRelativeUrl,
-                    SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType),
-                    SharePointHelper.GetUrlOfString(documentOwner.Name));
-                var ownerWeb = context.Site.OpenWeb(ownerWebUrl);
+                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                documentSharePointConnector.CheckOutDraft(revision);
 
-                var fileUrl = string.Format("{0}/{1}/{2}",
-                    ownerWebUrl,
-                    SharePointHelper.GetUrlOfString(revision.Meeting.Group.Name + " Drafts"),
-                    SharePointHelper.GetUrlOfString(revision.File.FullFileName));
-                var file = ownerWeb.GetFileByServerRelativeUrl(fileUrl);
-                file.CheckOut();
-                context.ExecuteQuery();
-                
                 TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorType.FILE_CHECKED_OUT)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Document Not Checked Out",
+                        Message = "The draft cannot be checked out as it has already been checked out."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
+                else
+                {
+                    throw;
+                }
             }
             catch (EntityNotFoundException)
             {
@@ -204,10 +206,63 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
-        [HttpPost]
-        public ActionResult CheckInDraft(HttpPostedFileBase files)
+        [HttpGet]
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult CheckInDraft(int id)
         {
-            throw new NotImplementedException();
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var revision = document.GetDraft();
+
+                if (revision == null)
+                {
+                    throw new Exception("No draft revision.");
+                }
+
+                if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                {
+                    throw new UnauthorizedAccessException("User does not have the correct permissions to check in the draft.");
+                }
+
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
+                var context = sharePointFactory.GetSharePointContext();
+
+                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                documentSharePointConnector.CheckInDraft(revision, "Test check-in.");
+
+                TempData["CheckInSuccess"] = true;
+                result = RedirectToAction("Document", new { id });
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorType.FILE_NOT_CHECKED_OUT_TO_USER)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Document Not Checked In",
+                        Message = "The draft cannot be checked in as it has already been checked in."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+            catch (EntityNotFoundException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Found",
+                    Message = "The requested document does not exist within the system."
+                };
+                result = errorView.ErrorViewResult;
+            }
+
+            return result;
         }
 
         #region View Actions

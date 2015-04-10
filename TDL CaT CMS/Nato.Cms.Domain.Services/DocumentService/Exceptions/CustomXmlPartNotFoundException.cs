@@ -1,6 +1,6 @@
 using System;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
 {
     /// <summary>
     /// Exception thrown when a Custom XML Part within OpenXML cannot be found.

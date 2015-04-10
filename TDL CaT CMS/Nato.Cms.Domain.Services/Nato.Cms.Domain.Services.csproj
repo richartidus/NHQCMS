@@ -51,12 +51,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DocumentService\DocumentLoader.cs" />
+    <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
+    <Compile Include="DocumentService\Exceptions\NotDraftRevisionException.cs" />
     <Compile Include="DocumentService\SharePointDraftCreator.cs" />
     <Compile Include="GenerateDocumentResult.cs" />
     <Compile Include="DocumentsService.cs" />
     <Compile Include="DocumentService\ChangeProposalCreator.cs" />
     <Compile Include="DocumentService\ChangeProposalNumberBuilder.cs" />
-    <Compile Include="DocumentService\CustomXmlPartNotFoundException.cs" />
+    <Compile Include="DocumentService\Exceptions\CustomXmlPartNotFoundException.cs" />
     <Compile Include="DocumentService\ChangeProposalModel.cs" />
     <Compile Include="DocumentService\DocumentCreatorFactory.cs" />
     <Compile Include="DocumentService\DocumentModel.cs" />
