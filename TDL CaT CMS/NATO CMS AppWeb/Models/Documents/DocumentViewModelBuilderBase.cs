@@ -1,13 +1,12 @@
 using Nato.Cms.Models.Domain;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.SharePoint;
+using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -16,7 +15,6 @@ namespace Nato.Cms.App.Web.Models.Documents
     /// </summary>
     public abstract class DocumentViewModelBuilderBase : IDocumentViewModelBuilder
     {
-
         /// <summary>
         /// Name of the view that is to be used with document view model 
         /// </summary>
@@ -28,7 +26,8 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected Document m_Document;
         private SystemUser m_User;
         protected DocumentViewModel m_ViewModel;
-        
+        protected ClientContext m_sharePointContext;
+
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
         /// </summary>
@@ -40,10 +39,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="document"></param>
         /// <param name="user">User retrieving the view</param>
         /// <returns></returns>
-        public DocumentViewModel Build(Document document, SystemUser user)
+        public DocumentViewModel Build(Document document, SystemUser user, ClientContext sharePointContext)
         {
             m_Document = document;
             m_User = user;
+            m_sharePointContext = sharePointContext;
             m_ViewModel = ConstructViewModel();
 
             m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetDraft();
@@ -77,27 +77,28 @@ namespace Nato.Cms.App.Web.Models.Documents
                 return;
             }
 
-            //var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
-            //var documentLoader = new DocumentLoader(sharePointFactory.GetSharePointContext());
-            //var sharePointFile = default(SharePointFile);
-
-            //try
-            //{
-            //    sharePointFile = documentLoader.GetRevisionSharePointFile(draftRevision);
-            //}
-            //catch (ServerException exception)
-            //{
-            //    if (exception.ServerErrorTypeName != SharePointErrorType.FILE_NOT_FOUND)
-            //    {
-            //        throw;
-            //    }
-            //}
+            var documentLoader = new DocumentLoader(m_sharePointContext);
+            var sharePointFile = default(SharePointFile);
 
             var draftViewModel = new DocumentsDraftViewModel
             {
-                DocumentId = m_Document.Id,
-                CheckOutType = CheckOutType.None
+                DocumentId = m_Document.Id
             };
+
+            try
+            {
+                sharePointFile = documentLoader.GetRevisionSharePointFile(draftRevision);
+
+                draftViewModel.SharePointFileExists = true;
+                draftViewModel.CheckOutType = sharePointFile.CheckOutType;
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorTypeName != SharePointErrorType.FILE_NOT_FOUND)
+                {
+                    throw;
+                }
+            }
 
             m_ViewModel.Draft = draftViewModel;
         }

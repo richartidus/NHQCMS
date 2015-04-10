@@ -1,4 +1,5 @@
 using System;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents

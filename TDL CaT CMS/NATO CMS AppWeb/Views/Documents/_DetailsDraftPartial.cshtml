@@ -1,5 +1,5 @@
 @using Microsoft.SharePoint.Client
-@model Nato.Cms.App.Web.Models.DocumentsDraftViewModel
+@model Nato.Cms.App.Web.Models.Documents.DocumentsDraftViewModel
 
 <div id="myModal" class="modal fade">
     <div class="modal-dialog">
@@ -38,21 +38,42 @@
         <h3 class="panel-title">Draft Revision</h3>
     </div>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th scope="row" style="width: 125px;">Status</th>
-                <td>
-                    @if (Model.CheckOutType == CheckOutType.None)
-                    {
-                        <span>Checked In</span>
-                    }
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @if (!Model.SharePointFileExists)
+            {
+                <div class="alert alert-warning no-margin">
+                    <span class="glyphicon glyphicon-warning-sign"></span>
+                    The electronic copy of the draft revision could not be found.
+                </div>
+            }
+            else
+            {
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Status</label>
+                    <div class="col-sm-10">
+                        @if (Model.CheckOutType == CheckOutType.None)
+                        {
+                            <p class="form-control-static">Checked In</p>
+                        }
+                        else
+                        {
+                            <p class="form-control-static">Checked Out</p>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
 
     <div class="panel-footer">
-        @Html.ActionLink("Check Out", "CheckOutDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        @if (Model.CheckOutType == CheckOutType.None)
+        {
+            @Html.ActionLink("Check Out", "CheckOutDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        else
+        {
+            @Html.ActionLink("Check In", "CheckInDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
     </div>
 </div>

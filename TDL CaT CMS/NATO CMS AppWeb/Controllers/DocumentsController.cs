@@ -176,44 +176,6 @@ namespace Nato.Cms.App.Web.Controllers
             throw new NotImplementedException();
         }
 
-        /// <summary>
-        /// Gets the draft view model for the passed document.
-        /// </summary>
-        /// <param name="document">Document to get the draft details of.</param>
-        /// <returns>View model containing details of the draft document, or null if no draft exists.</returns>
-        private DocumentsDraftViewModel GetDraftViewModel(Document document)
-        {
-            var draftRevision = document.GetDraft();
-            if (draftRevision == null)
-            {
-                return null;
-            }
-
-            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
-            var documentLoader = new DocumentLoader(sharePointFactory.GetSharePointContext());
-            var sharePointFile = default(SharePointFile);
-
-            try
-            {
-                sharePointFile = documentLoader.GetRevisionSharePointFile(draftRevision);
-            }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorTypeName != SharePointErrorType.FILE_NOT_FOUND)
-                {
-                    throw;
-                }
-            }
-
-            var draftViewModel = new DocumentsDraftViewModel
-            {
-                DocumentId = document.Id,
-                CheckOutType = sharePointFile.CheckOutType
-            };
-
-            return draftViewModel;
-        }
-
         #region View Actions
 
         /// <summary>
@@ -253,9 +215,12 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Document(int id)
         {
             var document = GetRepository<Document>().Get(id);
+            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
+
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(document);
-            var viewModel = builder.Build(document, GetCurrentUser());
+            var viewModel = builder.Build(document, GetCurrentUser(), sharePointFactory.GetSharePointContext());
+
             return View(builder.ViewName, viewModel);
         }
 
