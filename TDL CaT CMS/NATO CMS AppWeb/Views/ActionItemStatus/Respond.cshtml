@@ -100,48 +100,46 @@ else
         (function () {
             $(document).ready(function () {
                 $('#documentGroups').val('@Model.CurrentGroup');
-
                 $('#documentGroups').change(function () {
                     PopulateDocumentDropdown();
                 });
-
                 $('#documentTypes').change(function () {
                     PopulateDocumentDropdown();
                 });
-
                 $('#documents').change(function () {
                     $('#documentConformation').empty();
                     $('#documentConformation').append($('#documents :selected').text());
                 });
-
                 PopulateDocumentDropdown();
             });
 
             function PopulateDocumentDropdown() {
                 $('.documentSelector').hide();
+                $('#noDocumentsFound').hide();
                 $('#loading').show();
                 var data = {
                     ActionItemId: '@Model.ActionItem.Id',
                     DocumentType: $('#documentTypes :selected').val(),
                     DocumentGroup: $('#documentGroups :selected').val()
-                }
+                };
                 $.getJSON('@Url.Action("GetDocumentsBasedOnGroupAndType", "ActionItemStatus")', data, function (response) {
                     console.log(response);
                     $('#documents').empty();
-                    $.each(response, function (key, value) {
-                        if (value == null) {
-                            $('#documents').hide();
-                            $('#noDocumentsFound').show();
-                        } else {
+                    if (response.length === 0) {
+                        $('#loading').hide();
+                        $('#documents').hide();
+                        $('#noDocumentsFound').show();
+                    } else {
+                        $.each(response, function (key, value) {
                             $('#noDocumentsFound').hide();
                             $('#documents').show();
                             var option = $('<option/>').val(value.FileRevisionId).text(value.FileRevisionTitle);
                             $('#documents').append(option);
-                        }
+                        });
                         $('#loading').hide();
                         $('.documentSelector').show();
                         $('#documents').trigger("change");
-                    });
+                    };
                 });
             };
         }());
@@ -170,10 +168,10 @@ else
                 <div id="loading">
                     <h4>Loading...</h4>
                 </div>
+                <div id="noDocumentsFound" hidden>
+                    <h4>No documents found</h4>
+                </div>
                 <div class="documentSelector">
-                    <div id="noDocumentsFound" hidden>
-                        <h4>No documents found</h4>
-                    </div>
                     <label>Documents:</label>
                     <select id="documents" class="form-control"></select>
                     <br />
