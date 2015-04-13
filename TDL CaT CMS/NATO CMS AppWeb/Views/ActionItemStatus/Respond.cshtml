@@ -73,7 +73,7 @@ else
                 @if (Model.ActionItem.CanRespond)
                 {
                     <div class="text-center">
-                        <button class="btn btn-danger">Exempt Self</button>
+                        <button class="btn btn-danger" id="exemptSelf">Exempt Self</button>
                     </div>
                 }
                 else
@@ -89,7 +89,11 @@ else
                 </strong>
             </td>
             <td>
-                // ToDo...
+                <div id="responsesReceived">
+                    <ul>
+
+                    </ul>
+                </div>
             </td>
     </tbody>
 </table>
@@ -99,6 +103,22 @@ else
     <script>
         (function () {
             $(document).ready(function () {
+                var exemptSelfSure = false;
+                $('#exemptSelf').on("click", function () {
+                    $(this).text("Are You Sure?");
+                    if (exemptSelfSure) {
+                        var data = {
+                            id: '@Model.ActionItem.Id'
+                        };
+                        $.post('@Url.Action("ExemptSelf", "ActionItemStatus")', data, function (response) {
+                            if (response.Success) {
+                                location.reload();
+                            }
+                        });
+                    };
+                    exemptSelfSure = true;
+                });
+                GetExistingDocumentResponseDisplayed();
                 $('#documentGroups').val('@Model.CurrentGroup');
                 $('#documentGroups').change(function () {
                     PopulateDocumentDropdown();
@@ -107,6 +127,8 @@ else
                     PopulateDocumentDropdown();
                 });
                 $('#documents').change(function () {
+                    $('#saveMessage').empty();
+
                     $('#documentConformation').empty();
                     $('#documentConformation').append($('#documents :selected').text());
                 });
@@ -152,11 +174,28 @@ else
                     DocumentId: $('#documents :selected').val(),
                 };
                 $.post('@Url.Action("AddResponse", "ActionItemStatus")', data, function (response) {
+                    console.log(response);
                     if (response.Success) {
-
+                        AddResponseToResponsesReceived();
                     } else {
-                        $('#saveMessage').append(response.Exception);
+                        $('#addDocumentPanel #saveMessage').text(response.ExceptionMessage + ".");
                     };
+                });
+            };
+
+            function AddResponseToResponsesReceived(responseData) {
+                var document = $('<li/>').text($('#documentConformation').text());
+                $('#responsesReceived ul').append(document);
+            };
+
+            function GetExistingDocumentResponseDisplayed() {
+                var data = {
+                    id: '@Model.ActionItem.Id'
+                };
+                $.getJSON('@Url.Action("GetDocumentsForActionItem", "ActionItemStatus")', data, function (response) {
+                    $.each(response, function (key, value) {
+                        $('#responsesReceived ul').append($('<li/>').text(value));
+                    });
                 });
             };
         }());
@@ -176,14 +215,14 @@ else
             </div>
         </div>
     </div>
-    <div class="col-sm-8">
+    <div class="col-sm-8" id="addDocumentPanel">
         <div class="panel panel-default">
             <div class="panel-heading">
                 <h3 class="panel-title">Documents:</h3>
             </div>
             <div class="panel-body">
                 <div id="loading">
-                    <h4>Loading...</h4>
+                    <h4>Please Wait...</h4>
                 </div>
                 <div id="noDocumentsFound" hidden>
                     <h4>No documents found</h4>
@@ -199,7 +238,7 @@ else
             <div class="documentSelector">
                 <div class="panel-footer">
                     <button class="btn btn-success" id="addResponse">Add Response</button>
-                    <div id="saveMessage"></div>
+                    <span id="saveMessage" class="mark"></span>
                 </div>
             </div>
         </div>

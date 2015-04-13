@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
 <script>
-    (function () {
+    (function(){
         var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
 
         $('#currentMeeting').on("change", function () {
@@ -28,7 +28,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
             <th class="col-md-3">Responses Received</th>
             @if (Model.IsHeadOfDelegation)
             {
-                <th class="col-md-1">Respond</th>
+                <th class="col-md-1">Action</th>
             }
         </tr>
     </thead>
@@ -89,17 +89,23 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                             @actionItem.Deadline
                         </strong>
                     </td>
-                    <td class="col-md-3">ToDo...</td>
+                    <td class="col-md-3">
+                        @if (actionItem.DocumentNames.Count() > 0)
+                        {
+                            <ul>
+                                @foreach (var document in actionItem.DocumentNames)
+                                {
+                                    <li>@document</li>
+                                }
+                            </ul>
+                        }
+                    </td>
                     @if (Model.IsHeadOfDelegation)
                     {
                         <td class="col-md-1 text-center">
                             @if (actionItem.CanRespond)
                             {
-                                <button class="btn btn-primary">Add Response</button>
-                            }
-                            else
-                            {
-                                <span>You cannot respond to this item</span>
+                                @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" });
                             }
                         </td>
                     }

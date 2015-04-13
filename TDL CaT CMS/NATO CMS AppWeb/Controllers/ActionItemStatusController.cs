@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// The current users nationality.
         /// </summary>
-        Nation Nation { get; set; }
+        DocumentOwner DocumentOwner { get; set; }
 
         /// <summary>
         /// Each meeting has a number. If an Action Item is carried over to the next meeting
@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
                 ActionItem = actionItem,
                 DocumentTypes = documentTypeViewModel,
                 Groups = groupsViewModel,
-                CurrentGroup = GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault().Meeting.GroupId
+                CurrentGroup = GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault().Meeting.GroupId,
             };
             return View("Respond", viewModel);
         }
@@ -151,6 +151,55 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Returns all the documents for a given Action Item.
+        /// Currently used on the Respond page to populate existing Documents when the page is loaded.
+        /// </summary>
+        /// <param name="id">The <see cref="ActionItem"/> Id.</param>
+        /// <returns>JSON result of all the document names.</returns>
+        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
+        public JsonResult GetDocumentsForActionItem(int id)
+        {
+            return Json(GetDocumentsSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
+        }
+
+        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
+        public JsonResult ExemptSelf(int id)
+        {
+            var response = new SaveResultViewModel();
+            var user = GetCurrentLogedInUser();
+            var actionItemNation = GetRepository<ActionItemNations>()
+                .Get(ain => ain.MeetingActionItem.ActionItem.Id == id)
+                .Where(ain => ain.NationId == user.CmsUser.GetParticipatingEntity().Id)
+                .FirstOrDefault();
+
+            var actionItemResponse = default(ActionItemNations);
+            if (actionItemNation == null)
+            {
+                actionItemResponse = new ActionItemNations
+                {
+                    IsIncluded = false,
+                    NationId = user.CmsUser.GetParticipatingEntity().Id,
+                    MeetingActionItemId = id
+                };
+            }
+            else
+            {
+                actionItemResponse = actionItemNation;
+                actionItemResponse.IsIncluded = false;
+            }
+            try
+            {
+                GetRepository<ActionItemNations>().Save(actionItemResponse);
+                response.Success = true;
+            }
+            catch (EntityException ex)
+            {
+                response.ExceptionMessage = ex.Message;
+            }
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
+
         private void SaveResponse(AddResponseViewModel viewModel)
         {
             var response = new ActionItemResponse
@@ -164,10 +213,17 @@ namespace Nato.Cms.App.Web.Controllers
 
         private bool DoesResponseAlreadyExist(AddResponseViewModel viewModel)
         {
-            return GetRepository<ActionItemResponse>()
-                .Get(r => r.MeetingAgendaItemId == viewModel.ActionItemId)
-                .Select(r => r.DocumentId == viewModel.DocumentId)
-                .FirstOrDefault();
+            var result = default(bool);
+            var documents = GetRepository<ActionItemResponse>()
+                .Get(r => r.MeetingAgendaItemId == viewModel.ActionItemId);
+            foreach (var document in documents)
+            {
+                if (document.DocumentId == viewModel.DocumentId)
+                {
+                    result = true;
+                }
+            }
+            return result;
         }
 
         /// <summary>
@@ -200,7 +256,9 @@ namespace Nato.Cms.App.Web.Controllers
         private List<DocumentViewModel> GenerateDocumentViewModel(FilterDocumentsViewModel filter)
         {
             var documentsViewModel = new List<DocumentViewModel>();
-            var fileRevisions = GetRepository<FileRevision>().Get();
+            var user = GetCurrentLogedInUser();
+            var fileRevisions = GetRepository<FileRevision>().Get()
+                .Where(fr => fr.Document.Source.Id == user.CmsUser.GetParticipatingEntity().Id);
             foreach (var file in fileRevisions)
             {
                 if (file.Meeting.GroupId == filter.DocumentGroup && file.Document.DocType.Id == filter.DocumentType)
@@ -231,9 +289,25 @@ namespace Nato.Cms.App.Web.Controllers
                 ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
                 MeetingNumbers = meetingNumbersUsed.Distinct(),
                 Meetings = meetings,
-                IsHeadOfDelegation = IsHeadOfDelegation
+                IsHeadOfDelegation = IsHeadOfDelegation,
+
             };
             return actionItemListViewModel;
+        }
+
+        /// <summary>
+        /// All documents submitted for all the Meetings that the Action Item has been open for.
+        /// </summary>
+        /// <param name="actionItemId">The Id of the Action Item the Meeting Action Item belongs to.</param>
+        /// <returns>All the submitted documents for an Action Item.</returns>
+        private List<string> GetDocumentsSubmittedForActionItem(int actionItemId)
+        {
+            var user = GetCurrentLogedInUser();
+            return GetRepository<ActionItemResponse>()
+                .Get(air => air.MeetingActionItem.ActionItem.Id == actionItemId)
+                .OrderBy(air => air.Documents.Title)
+                .Select(air => air.Documents.Title)
+                .ToList();
         }
 
         /// <summary>
@@ -247,6 +321,9 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var actionItem in actionItemsForMeeting)
             {
                 var actionItemNations = GetRepository<ActionItemNations>().Get().Where(ain => ain.MeetingActionItemId == actionItem.Id);
+                var documentOwners = GetRepository<DocumentOwner>().Get();
+
+
                 var includedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == true));
                 var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
                 var actionItemStatus = new MeetingActionItemStatusListViewModel
@@ -261,6 +338,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingNumber = actionItem.ActionItem.Meeting.Number,
                     SilenceProcedure = actionItem.SilenceProcedure,
                     NationsAndSCs = actionItem.All,
+                    DocumentNames = GetDocumentsSubmittedForActionItem(actionItem.ActionItem.Id)
                 };
                 KeepTrackOfMetingNumbersUsed(actionItem.ActionItem.Meeting.Number);
                 actionItemResponseViewModel.Add(actionItemStatus);
@@ -279,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Figures out whether the user is a Head of Delegation or not.
-        /// Manipulates members <see cref="IsHeadOfDelegation"/> and <see cref="Nation"/>.
+        /// Manipulates members <see cref="IsHeadOfDelegation"/> and <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="id">The Id of a Meeting for the users Group.</param>
         private void DetermineUser(int id)
@@ -290,7 +368,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to see if the User is a HoD, if so, sets <see cref="IsHeadOfDelegation"/> to True and <see cref="Nation"/> to the current users Nationality.
+        /// Checks to see if the User is a HoD, if so, sets <see cref="IsHeadOfDelegation"/> to True and <see cref="DocumentOwner"/> to the current users Nationality.
         /// </summary>
         /// <param name="currentUser">Value of <see cref="GetCurrentLogedInUser()"/>.</param>
         /// <param name="group">Value of <see cref="GetGroupForMeeting()"/></param>
@@ -299,7 +377,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, group))
             {
                 IsHeadOfDelegation = true;
-                Nation = currentUser.CmsUser.Nationality;
+                DocumentOwner = currentUser.CmsUser.GetParticipatingEntity();
             }
         }
 
@@ -344,7 +422,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (var nation in includedNations)
                 {
-                    if (nation.Id == Nation.Id)
+                    if (nation.Abbreviation == DocumentOwner.Abbreviation)
                     {
                         IsEligibleForResponding = true;
                     }
@@ -352,7 +430,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             foreach (var nation in excludedNations)
             {
-                if (nation.Id == Nation.Id)
+                if (nation.Abbreviation == DocumentOwner.Abbreviation)
                 {
                     IsEligibleForResponding = false;
                 }
