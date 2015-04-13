@@ -1,4 +1,6 @@
+using System;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using File = Microsoft.SharePoint.Client.File;
@@ -26,6 +28,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         public File GetRevisionSharePointFile(Revision revision)
         {
+            if (revision.File == null)
+            {
+                throw new RevisionFileNotFoundException("Revision does not contain a File.");
+            }
+
             m_context.Load(m_context.Web);
             m_context.ExecuteQuery();
 

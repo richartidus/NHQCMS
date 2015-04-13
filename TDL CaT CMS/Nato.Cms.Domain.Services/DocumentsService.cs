@@ -128,7 +128,7 @@ namespace Nato.Cms.Domain.Services
         /// Generates a new document model
         /// </summary>
         /// <param name="document">Details of the document to create</param>
-        public GenerateDocumentResult GenerateNewInformationPaper(DocumentModel newDocumentDetails,ClientContext sharePointContext)
+        public int GenerateNewInformationPaper(DocumentModel newDocumentDetails,ClientContext sharePointContext)
         {
             var informationPaperType =
                 GetRepository<PaperDocumentType>().GetInformationPaperType();
@@ -147,14 +147,25 @@ namespace Nato.Cms.Domain.Services
         }
 
 
-        public GenerateDocumentResult GenerateNewWorkingPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
+        public int GenerateNewWorkingPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
             var workingPaperType =
             GetRepository<PaperDocumentType>().GetWorkingPaperType();
-            return  GenerateNewPaper(workingPaperType,newDocumentDetails,sharePointContext,SharePointContentTypes.WORKING_PAPER);
+            return GenerateNewPaper(workingPaperType,newDocumentDetails,sharePointContext,SharePointContentTypes.WORKING_PAPER);
         }
 
-        private GenerateDocumentResult GenerateNewPaper(PaperDocumentType type, DocumentModel newDocumentDetails,
+        public int CreateNewWorkingPaper(DocumentModel newDocumentDetails)
+        {
+            m_documentModel = newDocumentDetails;
+
+            var workingPaperType = GetRepository<PaperDocumentType>().GetWorkingPaperType();
+            var paper = BuildDomainModel(workingPaperType);
+            GetRepository<Paper>().Save(paper);
+
+            return paper.Id;
+        }
+
+        private int GenerateNewPaper(PaperDocumentType type, DocumentModel newDocumentDetails,
             ClientContext sharePointContext,SharePointContentTypes contentType)
         {
             m_documentModel = newDocumentDetails;
@@ -177,7 +188,7 @@ namespace Nato.Cms.Domain.Services
             var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, paperCreator.GenerateDocumentStream());
             sharePointDraftCreator.SaveDraft();
 
-            return result;
+            return paper.Id;
         }
 
         public GenerateDocumentResult GenerateNewChangeProposal(ChangeProposalModel changeProposalDetails, ClientContext sharePointContext)

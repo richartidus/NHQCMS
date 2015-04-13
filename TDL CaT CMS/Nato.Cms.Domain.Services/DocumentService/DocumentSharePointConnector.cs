@@ -1,5 +1,8 @@
+using System;
 using System.IO;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -22,6 +25,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (draftRevision.Status != RevisionStatus.Draft)
             {
                 throw new NotDraftRevisionException("Revision does not have Draft status.");
+            }
+            if (draftRevision.File == null)
+            {
+                throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
             var sharePointFileHandler = new SharePointFileHandler(m_context);
@@ -57,9 +64,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var file = GetDraftRevisionFile(draftRevision);
                 CheckInExistingDraftFile(file, fileStream, checkInComment);
             }
+            catch (RevisionFileNotFoundException)
+            {
+                CheckInNewDraftFile(draftRevision, fileStream, checkInComment);
+            }
             catch (ServerException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND)
+                if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND
+                    || exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
                 {
                     CheckInNewDraftFile(draftRevision, fileStream, checkInComment);
                 }

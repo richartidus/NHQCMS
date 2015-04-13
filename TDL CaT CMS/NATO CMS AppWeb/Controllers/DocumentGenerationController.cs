@@ -121,13 +121,17 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = model.Title
                 };
 
-                var documentGenerationResult = m_documentsService.GenerateNewWorkingPaper(workingPaperModel,
-                    sharePointFactory.GetSharePointContext());
-
-                result = new FileStreamResult(documentGenerationResult.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+                var newDocumentId = default(int);
+                if (model.CreateTemplate)
                 {
-                    FileDownloadName = documentGenerationResult.File.FullFileName
-                };
+                    newDocumentId = m_documentsService.GenerateNewWorkingPaper(workingPaperModel, sharePointFactory.GetSharePointContext());
+                }
+                else
+                {
+                    newDocumentId = m_documentsService.CreateNewWorkingPaper(workingPaperModel);
+                }
+
+                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
             }
             else
             {
@@ -198,42 +202,43 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("GroupId")]
         public ActionResult NewInformationPaper(NewWorkingInformationPaperViewModel model)
         {
-            var result = default(ActionResult);
+            throw new NotImplementedException();
+            //var result = default(ActionResult);
 
-            if (ModelState.IsValid)
-            {
-                var currentUser = GetCurrentUser().CmsUser;
+            //if (ModelState.IsValid)
+            //{
+            //    var currentUser = GetCurrentUser().CmsUser;
                 
-                var group = GetRepository<Group>().Get(model.GroupId);
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-                var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
+            //    var group = GetRepository<Group>().Get(model.GroupId);
+            //    var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
+            //    var classification = GetRepository<Classification>().Get(model.ClassificationId);
+            //    var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
+            //    var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
 
-                var newDocumentDetails = new DocumentModel()
-                {
-                    Meeting = currentMeeting,
-                    Releasability = releasability,
-                    Classification = classification,
-                    Author = currentUser,
-                    Title = model.Title,
+            //    var newDocumentDetails = new DocumentModel()
+            //    {
+            //        Meeting = currentMeeting,
+            //        Releasability = releasability,
+            //        Classification = classification,
+            //        Author = currentUser,
+            //        Title = model.Title,
 
-                };
+            //    };
 
-                var newDocumentGenerationResult = m_documentsService.GenerateNewInformationPaper(newDocumentDetails,sharePointFactory.GetSharePointContext());
+            //    var newDocumentGenerationResult = m_documentsService.GenerateNewInformationPaper(newDocumentDetails,sharePointFactory.GetSharePointContext());
 
-                result = new FileStreamResult(newDocumentGenerationResult.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
-                {
-                    FileDownloadName = newDocumentGenerationResult.File.FullFileName
-                };
-            }
-            else
-            {
-                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetWorkingPaperType()));
-            }
+            //    result = new FileStreamResult(newDocumentGenerationResult.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+            //    {
+            //        FileDownloadName = newDocumentGenerationResult.File.FullFileName
+            //    };
+            //}
+            //else
+            //{
+            //    result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetWorkingPaperType()));
+            //}
 
-            return result;
+            //return result;
         }
 
         /// <summary>

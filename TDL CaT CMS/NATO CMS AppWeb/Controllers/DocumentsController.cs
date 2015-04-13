@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var context = sharePointFactory.GetSharePointContext();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(context);
-                documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, "Test check-in.");
+                documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage);
 
                 TempData["CheckInSuccess"] = true;
                 result = RedirectToAction("Document", new { id = model.Id });

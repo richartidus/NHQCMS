@@ -57,7 +57,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_documentOwner = revision.Document.Originator;
 
             m_targetGroup = revision.Meeting.Group;
-            m_fileName = revision.File.FullFileName;
+
+            if (revision.File != null)
+            {
+                m_fileName = revision.File.FullFileName;
+            }
+            else
+            {
+                m_fileName = revision.Document.DocumentNumber + ".docx";
+            }
         }
 
         /// <summary>

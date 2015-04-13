@@ -34,7 +34,7 @@ namespace Nato.Cms.Models.Domain
             get
             {
                 
-                return IsMigratedPaper() ? DocumentNumberBase : string.Format("{0}{1}", DocumentNumberBase, Title);
+                return IsMigratedPaper() ? DocumentNumberBase : string.Format("{0}-{1}", DocumentNumberBase, Title);
             }
         }
        

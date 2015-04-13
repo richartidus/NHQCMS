@@ -5,6 +5,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -92,6 +93,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 draftViewModel.SharePointFileExists = true;
                 draftViewModel.CheckOutType = sharePointFile.CheckOutType;
             }
+            catch (RevisionFileNotFoundException) { }
             catch (ServerException exception)
             {
                 if (exception.ServerErrorCode != SharePointErrorCode.FILE_NOT_FOUND)
