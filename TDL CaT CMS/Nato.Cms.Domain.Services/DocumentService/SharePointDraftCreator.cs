@@ -48,20 +48,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <param name="stream">Stream containing the file content of the draft.</param>
-        public SharePointDraftCreator(ClientContext context, Revision revision, Stream stream, CmsUser user = null)
+        public SharePointDraftCreator(ClientContext context, Revision revision, Stream stream)
         {
             m_context = context;
             m_revision = revision;
             m_stream = stream;
 
-            if (user != null)
-            {
-                m_documentOwner = user.GetParticipatingEntity();
-            }
-            else
-            {
-                m_documentOwner = revision.File.Author.GetParticipatingEntity();
-            }
+            m_documentOwner = revision.Document.Originator;
 
             m_targetGroup = revision.Meeting.Group;
             m_fileName = revision.File.FullFileName;

@@ -12,12 +12,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
     {
         private readonly ClientContext m_context;
 
-        private readonly CmsUser m_user;
-
-        public DocumentSharePointConnector(ClientContext context, CmsUser user)
+        public DocumentSharePointConnector(ClientContext context)
         {
             m_context = context;
-            m_user = user;
         }
 
         private SharePointFile GetDraftRevisionFile(Revision draftRevision)
@@ -75,7 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, string checkInComment)
         {
-            var sharePointDraftCreator = new SharePointDraftCreator(m_context, draftRevision, fileStream, m_user);
+            var sharePointDraftCreator = new SharePointDraftCreator(m_context, draftRevision, fileStream);
             sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment);
         }
 

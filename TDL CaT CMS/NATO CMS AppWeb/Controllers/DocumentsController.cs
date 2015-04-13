@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
                 var context = sharePointFactory.GetSharePointContext();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(context, GetCurrentUser().CmsUser);
+                var documentSharePointConnector = new DocumentSharePointConnector(context);
                 documentSharePointConnector.CheckOutDraft(revision);
 
                 TempData["CheckOutSuccess"] = true;
@@ -230,7 +230,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
                 var context = sharePointFactory.GetSharePointContext();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(context, GetCurrentUser().CmsUser);
+                var documentSharePointConnector = new DocumentSharePointConnector(context);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision);
 
                 result = new FileStreamResult(documentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
@@ -275,7 +275,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
                 var context = sharePointFactory.GetSharePointContext();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(context, GetCurrentUser().CmsUser);
+                var documentSharePointConnector = new DocumentSharePointConnector(context);
                 documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, "Test check-in.");
 
                 TempData["CheckInSuccess"] = true;
