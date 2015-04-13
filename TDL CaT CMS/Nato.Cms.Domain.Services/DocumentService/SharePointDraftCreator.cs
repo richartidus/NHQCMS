@@ -5,7 +5,8 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
-using SpFile = Microsoft.SharePoint.Client.File;
+using SharePointFile = Microsoft.SharePoint.Client.File;
+using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -18,6 +19,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// SharePoint context to use for SharePoint communications.
         /// </summary>
         private readonly ClientContext m_context;
+
+        private readonly Revision m_revision;
 
         /// <summary>
         /// Stream of the draft to store in the SharePoint library.
@@ -45,12 +48,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <param name="stream">Stream containing the file content of the draft.</param>
-        public SharePointDraftCreator(ClientContext context, Revision revision, Stream stream)
+        public SharePointDraftCreator(ClientContext context, Revision revision, Stream stream, CmsUser user = null)
         {
             m_context = context;
+            m_revision = revision;
             m_stream = stream;
 
-            m_documentOwner = revision.File.Author.GetParticipatingEntity();
+            if (user != null)
+            {
+                m_documentOwner = user.GetParticipatingEntity();
+            }
+            else
+            {
+                m_documentOwner = revision.File.Author.GetParticipatingEntity();
+            }
+
             m_targetGroup = revision.Meeting.Group;
             m_fileName = revision.File.FullFileName;
         }
@@ -59,15 +71,37 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Saves the draft this object represents to the relevant SharePoint list and checks it out to the
         /// context user.
         /// </summary>
-        public void SaveDraft()
+        public void SaveDraftAndCheckIn(string message)
+        {
+            var sharePointFile = SaveDraft();
+
+            sharePointFile.CheckIn(message, CheckinType.MinorCheckIn);
+            m_context.ExecuteQuery();
+        }
+
+        public SharePointFile SaveDraft()
         {
             var draftsList = GetDraftDocumentRevisionsList();
 
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, m_fileName, m_stream);
-
+            
             sharePointFile.CheckOut();
+
+            var fields = sharePointFile.ListItemAllFields;
+            fields["Classification"] = m_revision.Classification.Name;
+            fields["Releasability"]  = m_revision.Releasability.Name;
+            fields["DocumentDate"]   = DateTime.Now.ToString("u");
+            fields["DocumentNumber"] = m_revision.Document.DocumentNumberBase;
+            fields["Meeting"]        = m_revision.Meeting.Number;
+            fields["Revision"]       = m_revision.RevisionNumber;
+            fields["Originator"]     = m_documentOwner.Abbreviation;
+            fields["DocumentGroup"]  = m_revision.Meeting.Group.DocumentPrefix;
+            fields["Title"]          = m_revision.Document.Title;
+            fields.Update();
             m_context.ExecuteQuery();
+
+            return sharePointFile;
         }
 
         /// <summary>

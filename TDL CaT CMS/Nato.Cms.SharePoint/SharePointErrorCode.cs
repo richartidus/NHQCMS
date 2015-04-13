@@ -1,10 +1,10 @@
 namespace Nato.Cms.SharePoint
 {
-    public static class SharePointErrorType
+    public static class SharePointErrorCode
     {
-        public const string FILE_NOT_FOUND = "System.IO.FileNotFoundException";
-
         public const int FILE_CHECKED_OUT = -2130575306;
         public const int FILE_NOT_CHECKED_OUT_TO_USER = -2147024738;
+        public const int DIRECTORY_NOT_FOUND   = -2147024893;
+        public const int FILE_NOT_FOUND  = -2147024894;
     }
 }

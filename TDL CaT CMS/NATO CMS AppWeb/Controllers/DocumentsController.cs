@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
                 var context = sharePointFactory.GetSharePointContext();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                var documentSharePointConnector = new DocumentSharePointConnector(context, GetCurrentUser().CmsUser);
                 documentSharePointConnector.CheckOutDraft(revision);
 
                 TempData["CheckOutSuccess"] = true;
@@ -179,7 +179,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ServerException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorType.FILE_CHECKED_OUT)
+                if (exception.ServerErrorCode == SharePointErrorCode.FILE_CHECKED_OUT)
                 {
                     var errorView = new ErrorAlertView
                     {
@@ -230,7 +230,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
                 var context = sharePointFactory.GetSharePointContext();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                var documentSharePointConnector = new DocumentSharePointConnector(context, GetCurrentUser().CmsUser);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision);
 
                 result = new FileStreamResult(documentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
@@ -275,7 +275,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
                 var context = sharePointFactory.GetSharePointContext();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                var documentSharePointConnector = new DocumentSharePointConnector(context, GetCurrentUser().CmsUser);
                 documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, "Test check-in.");
 
                 TempData["CheckInSuccess"] = true;
@@ -283,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ServerException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorType.FILE_NOT_CHECKED_OUT_TO_USER)
+                if (exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_CHECKED_OUT_TO_USER)
                 {
                     var errorView = new ErrorAlertView
                     {

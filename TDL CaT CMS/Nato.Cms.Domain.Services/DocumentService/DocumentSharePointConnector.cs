@@ -4,16 +4,20 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
     public class DocumentSharePointConnector
     {
-        private ClientContext m_context;
+        private readonly ClientContext m_context;
 
-        public DocumentSharePointConnector(ClientContext context)
+        private readonly CmsUser m_user;
+
+        public DocumentSharePointConnector(ClientContext context, CmsUser user)
         {
             m_context = context;
+            m_user = user;
         }
 
         private SharePointFile GetDraftRevisionFile(Revision draftRevision)
@@ -51,8 +55,32 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         public void CheckInDraft(Revision draftRevision, Stream fileStream, string checkInComment)
         {
-            var file = GetDraftRevisionFile(draftRevision);
+            try
+            {
+                var file = GetDraftRevisionFile(draftRevision);
+                CheckInExistingDraftFile(file, fileStream, checkInComment);
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND)
+                {
+                    CheckInNewDraftFile(draftRevision, fileStream, checkInComment);
+                }
+                else
+                {
+                    throw;
+                }
+            }
+        }
 
+        private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, string checkInComment)
+        {
+            var sharePointDraftCreator = new SharePointDraftCreator(m_context, draftRevision, fileStream, m_user);
+            sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment);
+        }
+
+        private void CheckInExistingDraftFile(SharePointFile file, Stream fileStream, string checkInComment)
+        {
             var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
             file.SaveBinary(fileSaveInformation);
 

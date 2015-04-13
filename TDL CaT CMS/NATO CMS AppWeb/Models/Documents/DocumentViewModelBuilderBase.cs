@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
             catch (ServerException exception)
             {
-                if (exception.ServerErrorTypeName != SharePointErrorType.FILE_NOT_FOUND)
+                if (exception.ServerErrorCode != SharePointErrorCode.FILE_NOT_FOUND)
                 {
                     throw;
                 }
