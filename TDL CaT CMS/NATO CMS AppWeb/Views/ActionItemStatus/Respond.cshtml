@@ -16,7 +16,7 @@ else
 }
 
 <h2>Respond to Action Item @Model.ActionItem.MeetingNumber/@Model.ActionItem.ActionItemNumber</h2>
-
+@Html.ActionLink("Back", "Index", "ActionItemStatus", new { id = Model.ActionItem.MeetingId }, null)
 <table class="table table-bordered">
     <thead>
         <tr class="active">
@@ -90,9 +90,7 @@ else
             </td>
             <td>
                 <div id="responsesReceived">
-                    <ul>
-
-                    </ul>
+                    <ul></ul>
                 </div>
             </td>
     </tbody>
@@ -203,10 +201,10 @@ else
 
     <div class="col-sm-4">
         <div class="panel panel-default">
-            <div class="panel-body">
-                Filter Documents By:
+            <div class="panel-heading">
+                <h3 class="panel-title">Filter Documents By:</h3>
             </div>
-            <div class="panel-footer">
+            <div class="panel-body">
                 <label>Group:</label>
                 @Html.DropDownList("documentGroups", Model.Groups, new { @class = "form-control" })<br />
                 <label>Type:</label>
@@ -216,7 +214,7 @@ else
         </div>
     </div>
     <div class="col-sm-8" id="addDocumentPanel">
-        <div class="panel panel-default">
+        <div class="panel panel-primary">
             <div class="panel-heading">
                 <h3 class="panel-title">Documents:</h3>
             </div>

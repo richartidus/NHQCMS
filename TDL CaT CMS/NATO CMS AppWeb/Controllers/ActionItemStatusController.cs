@@ -234,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentTypes = GetRepository<DocumentType>().Get(d => d.Name == "WorkingPaper" || d.Name == "InformationPaper");
             documentTypes = documentTypes.OrderBy(dt => dt.Name);
-            return new SelectList(documentTypes, "Id", "Name");
+            return new SelectList(documentTypes, "Id", "Title");
         }
 
         /// <summary>
@@ -338,7 +338,8 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingNumber = actionItem.ActionItem.Meeting.Number,
                     SilenceProcedure = actionItem.SilenceProcedure,
                     NationsAndSCs = actionItem.All,
-                    DocumentNames = GetDocumentsSubmittedForActionItem(actionItem.ActionItem.Id)
+                    DocumentNames = GetDocumentsSubmittedForActionItem(actionItem.ActionItem.Id),
+                    MeetingId = actionItem.MeetingId
                 };
                 KeepTrackOfMetingNumbersUsed(actionItem.ActionItem.Meeting.Number);
                 actionItemResponseViewModel.Add(actionItemStatus);
