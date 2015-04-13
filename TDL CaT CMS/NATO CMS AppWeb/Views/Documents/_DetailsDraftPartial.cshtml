@@ -1,7 +1,8 @@
+@using Antlr.Runtime.Tree
 @using Microsoft.SharePoint.Client
 @model Nato.Cms.App.Web.Models.Documents.DocumentsDraftViewModel
 
-<div id="myModal" class="modal fade">
+<div id="check-in-modal" class="modal fade">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -11,16 +12,17 @@
 
             @using (Html.BeginForm("CheckInDraft", "Documents", FormMethod.Post, new { enctype = "multipart/form-data" }))
             {
+                <input type="hidden" name="Id" value="@Model.DocumentId" />
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="exampleInputFile">Document File</label>
-                        <input type="file" name="files" id="exampleInputFile">
+                        <input type="file" name="Document" id="exampleInputFile">
                         <p class="help-block">Select the revised document file to check in.</p>
                     </div>
 
                     <div class="form-group">
                         <label for="exampleInputFile">Check In Message</label>
-                        <textarea class="form-control" rows="3" style="width: 100%; max-width: 100%;"></textarea>
+                        <textarea name="CheckInMessage" class="form-control" rows="3" style="width: 100%; max-width: 100%;"></textarea>
                     </div>
                 </div>
 
@@ -73,7 +75,8 @@
         }
         else
         {
-            @Html.ActionLink("Check In", "CheckInDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
         }
     </div>
 </div>

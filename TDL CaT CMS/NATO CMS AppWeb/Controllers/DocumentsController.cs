@@ -208,13 +208,58 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [RequireUserInGroupFromDocumentId("id")]
-        public ActionResult CheckInDraft(int id)
+        public ActionResult ViewDraft(int id)
         {
             var result = default(ActionResult);
 
             try
             {
                 var document = GetRepository<Document>().Get(id);
+                var revision = document.GetDraft();
+
+                if (revision == null)
+                {
+                    throw new Exception("No draft revision.");
+                }
+
+                if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                {
+                    throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
+                }
+
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
+                var context = sharePointFactory.GetSharePointContext();
+
+                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                var documentStream = documentSharePointConnector.GetDraftStream(revision);
+
+                result = new FileStreamResult(documentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+                {
+                    FileDownloadName = revision.File.FullFileName
+                };
+            }
+            catch (EntityNotFoundException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Found",
+                    Message = "The requested document does not exist within the system."
+                };
+                result = errorView.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        [HttpPost]
+        [RequireUserInGroupFromDocumentId("Id")]
+        public ActionResult CheckInDraft(DocumentCheckInViewModel model)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(model.Id);
                 var revision = document.GetDraft();
 
                 if (revision == null)
@@ -231,10 +276,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var context = sharePointFactory.GetSharePointContext();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(context);
-                documentSharePointConnector.CheckInDraft(revision, "Test check-in.");
+                documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, "Test check-in.");
 
                 TempData["CheckInSuccess"] = true;
-                result = RedirectToAction("Document", new { id });
+                result = RedirectToAction("Document", new { id = model.Id });
             }
             catch (ServerException exception)
             {

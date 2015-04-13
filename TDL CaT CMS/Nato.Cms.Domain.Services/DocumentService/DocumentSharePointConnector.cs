@@ -1,3 +1,4 @@
+using System.IO;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
@@ -48,11 +49,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        public void CheckInDraft(Revision draftRevision, string checkInComment)
+        public void CheckInDraft(Revision draftRevision, Stream fileStream, string checkInComment)
         {
             var file = GetDraftRevisionFile(draftRevision);
+
+            var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
+            file.SaveBinary(fileSaveInformation);
+
             file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
             m_context.ExecuteQuery();
+        }
+
+        public Stream GetDraftStream(Revision draftRevision)
+        {
+            var file = GetDraftRevisionFile(draftRevision);
+
+            var streamResult = file.OpenBinaryStream();
+            m_context.ExecuteQuery();
+
+            return streamResult.Value;
         }
     }
 }
