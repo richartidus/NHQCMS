@@ -90,6 +90,12 @@ namespace Nato.Cms.App.Web.Controllers
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
+        public ActionResult ActionItemStatusList()
+        {
+            var currentMeeting = GetRepository<Meeting>().Get().Max(m => m.Id);
+            return RedirectToAction("Index", "ActionItemStatus", new { id = currentMeeting });
+        }
+
         /// <summary>
         /// Given a particular meeting and HoD, return the outstanding Action Items.
         /// </summary>
