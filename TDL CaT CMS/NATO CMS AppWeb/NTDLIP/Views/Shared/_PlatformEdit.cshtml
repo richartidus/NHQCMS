@@ -119,16 +119,35 @@
             @Html.ValidationSummary()
         </div>
     </div>
+    
     <div class="row">
-        <div class="form-group">
-            <input type="button" class="btn btn-primary" onclick="AddDataLink()" id="add" value="Add Link" />
-            <input type="button" class="btn btn-primary" onclick="SavePlatform()" id="save" value="Save" />
+        <div class="col-md-6">
+            <div class="form-group">
+                <div class="col-md-5">
+                    @Html.ActionLink("Add Link", "AddLink", new {@modelId = Model.ID}, new {@class="btn btn-primary"})
+                    <input type="button" class="btn btn-primary" onclick="SavePlatform()" id="save" value="Save" />
+                </div>
+            </div>
         </div>
     </div>
-    
+ 
 }
 
+
 <script type="text/javascript">
+
+    $('#add').click(function()
+    {
+        $.ajax({
+            url: '@Url.Action("NewLink", "Platform")',
+            datatype: 'json',
+            type: 'POST',
+            success: function(returnData){
+                $('#DataLinkBody').html(returnData);
+                $('#DataLinkModal').modal('show');
+            },
+        });
+    });
 
 
     function SavePlatform()
@@ -170,7 +189,7 @@
         $('#EndYear').val(data['EndYear']);
     }
 
-    $('#DataLinks').change(function()
+    $(document).on("change","#DataLinks",function()
     {
         PopulateDataLink(this.value);
     }

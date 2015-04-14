@@ -1,0 +1,27 @@
+@using System.Web.Mvc.Html
+@using Nato.Cms.App.Web.NTDLIP.Models
+@model DataLinkViewModel
+
+<h3>Edit Data Link</h3>
+@using (Html.BeginForm("", "", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.HiddenFor(m => m.PlatformID)
+            @Html.LabelFor(m => m.DataLinkName, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.TextBoxFor(m => m.DataLinkName, new { @class = "form-control", id = "Nation" })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(m => m.Priority, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.TextBoxFor(m => m.Priority, new { @class = "form-control", id = "Name"})
+            </div>
+        </div>
+    </div>
+</div>
+}

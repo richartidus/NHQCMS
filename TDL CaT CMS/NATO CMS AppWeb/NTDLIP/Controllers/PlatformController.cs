@@ -85,6 +85,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 }).OrderBy(p => p.Nation).ToList();
         }
 
+       
+
         [HttpPost]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
@@ -101,6 +103,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
         }
 
+        [HttpGet]
+        public ActionResult AddLink (int modelId)
+        {
+            var newDataLink = new DataLinkViewModel()
+            {
+                DataLinkName = "New Data Link",
+                EndYear = new DateTime().Year + 1,
+                StartYear = new DateTime().Year,
+                Priority = "No Priority",
+                PlatformID = modelId
+                
+            };
+            return View("../../NTDLIP/Views/Platform/EditDataLink", newDataLink);
+        }
 
         /// <summary>
         /// Append Select Lists to the view model, for use in the view
