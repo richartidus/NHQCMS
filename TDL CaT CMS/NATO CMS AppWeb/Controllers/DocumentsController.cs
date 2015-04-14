@@ -315,6 +315,15 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentSharePointConnector = new DocumentSharePointConnector(context);
                 documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage);
 
+                var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
+                var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
+                foreach (var user in usersToNotify)
+                {
+                    notificationService.CreateNotification(user, Notification.Categories.Information,
+                        string.Format("Draft document {0} has been checked in by {1} {2}.",
+                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName));
+                }
+
                 TempData["CheckInSuccess"] = true;
                 result = RedirectToAction("Document", new { id = model.Id });
             }
