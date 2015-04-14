@@ -130,7 +130,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
             m_wordDocument.AppendParagraph(actionHeadingParagraph);
             //iterate meeting actions
-            foreach (var meetingAction in agendaitem.MeetingActions.OrderBy(a=>a.Order))
+            foreach (var meetingAction in agendaitem.MeetingActions.OrderBy(a=>a.Position))
             {
                 List<Paragraph> meetingActionParagraph = m_meetingActionWriter.WriteParagraph(meetingAction);
                 foreach (Paragraph P in meetingActionParagraph)
@@ -147,7 +147,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             //add a heading for references  and then iterate the references
             Paragraph referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
             m_wordDocument.AppendParagraph(referenceHeadingParagraph);
-            foreach (var reference in agendaitem.References.OrderBy(r=>r.Order))
+            foreach (var reference in agendaitem.References.OrderBy(r=>r.Position))
             {
                 List<Paragraph> referenceParagraph = m_referenceWriter.WriteParagraph(reference);
                 foreach (Paragraph P in referenceParagraph)
