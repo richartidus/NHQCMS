@@ -8,5 +8,6 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         public bool SharePointFileExists { get; set; }
         public CheckOutType CheckOutType { get; set; }
+        public string CheckedOutTo { get; set; }
     }
 }

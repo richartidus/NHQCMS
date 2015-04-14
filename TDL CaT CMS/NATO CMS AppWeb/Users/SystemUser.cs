@@ -995,6 +995,14 @@ namespace Nato.Cms.App.Web.Users
             return obj.GetType().GetProperty(propertyName).GetValue(obj);
         }
 
+        public static SystemUser GetByCmsUserEmail(string email, IMembershipService membershipService,
+            IProfileService profileService, GenericRepository<User> userRepository,
+            GenericRepository<Account> accountRepository)
+        {
+            var cmsUser = userRepository.Get(user => String.Equals(user.Email, email, StringComparison.CurrentCultureIgnoreCase)).First();
+            return GetByUser(cmsUser, membershipService, profileService, userRepository, accountRepository);
+        }
+
         /// <summary>
         /// Gets a SystemUser object using a CMS User domain object.
         /// </summary>

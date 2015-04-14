@@ -92,6 +92,12 @@ namespace Nato.Cms.App.Web.Models.Documents
 
                 draftViewModel.SharePointFileExists = true;
                 draftViewModel.CheckOutType = sharePointFile.CheckOutType;
+                if (sharePointFile.CheckOutType != CheckOutType.None)
+                {
+                    m_sharePointContext.Load(sharePointFile.CheckedOutByUser);
+                    m_sharePointContext.ExecuteQuery();
+                    draftViewModel.CheckedOutTo = sharePointFile.CheckedOutByUser.LoginName;
+                }
             }
             catch (RevisionFileNotFoundException) { }
             catch (ServerException exception)
