@@ -768,14 +768,19 @@ namespace Nato.Cms.App.Web.Controllers
                 var agendaActionItem = GetRepository<MeetingActionItem>()
                     .Get(e => e.AgendaItemId == agendaItem.Id);
 
+
                 var reportAgendaItem = new ReportAgendaItem
                 {
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
-                    AgendaItemId = agendaActionItem.FirstOrDefault().AgendaItemId
                 };
+
+                if (agendaActionItem.Count() > 0)
+                {
+                    reportAgendaItem.AgendaItemId = agendaActionItem.FirstOrDefault().Id;
+                }
 
                 reportAgendaItems.Add(reportAgendaItem);
             }
