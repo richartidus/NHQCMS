@@ -324,7 +324,10 @@
         $('#EditAgenda').hide();
         ShowAddAgendaDropdownWindow();
         $("#agendaTitle").focus();
-        $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Agenda")', null, function (response) {
+        var data = {
+            id: $('#dropDownHeader :selected').val()
+        };
+        $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Agenda")', data, function (response) {
             console.log(response.Position);
             $("#agendaPosition").val(response.Position);
             $("#agendaTitle").focus();

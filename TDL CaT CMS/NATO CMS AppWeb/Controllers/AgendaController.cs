@@ -265,32 +265,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Generic method for returning the next order of a given item.
-        /// </summary>
-        /// <typeparam name="T">Any object within the Database that contains the <see cref="Position"/> property.</typeparam>
-        /// <returns>The next order.</returns>
-        private int GetNextPosition<T>() where T : DataStoreEntityBase, IAgendaModel
-        {
-            var sectionHeaders = GetRepository<T>().Get();
-            var nextPosition = default(int);
-            if (sectionHeaders.Count() == 0)
-            {
-                nextPosition = 1;
-            }
-            else
-            {
-                nextPosition = sectionHeaders.Select(sh => sh.Position).Max() + 1;
-            }
-            return nextPosition;
-        }
-
-        /// <summary>
         /// Get the next position for the Section Headers.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
         public JsonResult GetNextSectionHeaderPosition()
         {
-            var nextPosition = GetNextPosition<SectionHeader>();
+            var model = GetRepository<SectionHeader>().Get();
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
@@ -298,9 +287,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Agenda Item.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        public JsonResult GetNextAgendaItemPosition()
+        public JsonResult GetNextAgendaItemPosition(int id)
         {
-            var nextPosition = GetNextPosition<AgendaItem>();
+            var model = GetRepository<AgendaItem>().Get(ai => ai.SectionHeaderId == id);
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
@@ -308,9 +306,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Agenda References.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        public JsonResult GetNextReferencePosition()
+        public JsonResult GetNextReferencePosition(int id)
         {
-            var nextPosition = GetNextPosition<AgendaReferences>();
+            var model = GetRepository<AgendaReferences>().Get(ai => ai.AgendaItemId == id);
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
@@ -318,9 +325,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Agenda Action.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        public JsonResult GetNextActionPosition()
+        public JsonResult GetNextActionPosition(int id)
         {
-            var nextPosition = GetNextPosition<AgendaAction>();
+            var model = GetRepository<AgendaAction>().Get(ai => ai.Agenda_Item_Id == id);
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
