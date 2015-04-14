@@ -460,6 +460,10 @@
     <Compile Include="Migrations\201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.Designer.cs">
       <DependentUpon>201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504091014015_AddActionItemResponse.cs" />
+    <Compile Include="Migrations\201504091014015_AddActionItemResponse.Designer.cs">
+      <DependentUpon>201504091014015_AddActionItemResponse.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -531,6 +535,7 @@
     </Compile>
     <Compile Include="ModelMapping\ActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
+    <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
@@ -964,6 +969,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.resx">
       <DependentUpon>201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504091014015_AddActionItemResponse.resx">
+      <DependentUpon>201504091014015_AddActionItemResponse.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
