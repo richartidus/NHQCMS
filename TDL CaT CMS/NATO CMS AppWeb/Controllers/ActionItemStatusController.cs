@@ -217,6 +217,11 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<ActionItemResponse>().Save(response);
         }
 
+        /// <summary>
+        /// Checks if a document has already been added to an Action Item.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>True if the document already exists.</returns>
         private bool DoesResponseAlreadyExist(AddResponseViewModel viewModel)
         {
             var result = default(bool);
