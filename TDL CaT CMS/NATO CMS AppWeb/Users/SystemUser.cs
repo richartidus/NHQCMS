@@ -213,14 +213,12 @@ namespace Nato.Cms.App.Web.Users
         {
             get
             {
-                if (m_cmsUser != null)
+                if (m_cmsUser == null)
                 {
-                    return m_cmsUser.Email;
+                    return m_membershipUser.Email.ToLower();
                 }
-                else
-                {
-                    return m_membershipUser.Email;
-                }
+
+                return m_cmsUser.Email.ToLower();
             }
             set
             {

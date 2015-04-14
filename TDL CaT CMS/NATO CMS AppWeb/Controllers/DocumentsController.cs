@@ -15,10 +15,13 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UrlService;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 using SharePointFile = Microsoft.SharePoint.Client.File;
@@ -30,6 +33,9 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentsController : CmsController
     {
+        private readonly IMailHandler m_mailHandler;
+        private readonly IUrlService m_urlService;
+
         /// <summary>
         /// Creates a new instance of the Documents controller.
         /// </summary>
@@ -37,8 +43,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
         /// <param name="membershipService">Service to use for interacting with ASP.NET membership.</param>
         /// <param name="profileService">Service to use for interacting with ASP.NET profiles.</param>
-        public DocumentsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        /// <param name="mailHandler">Service to use for sending emails.</param>
+        /// <param name="urlService">Service to use for creating URLs to the system.</param>
+        public DocumentsController(ILogger logger, UnitOfWork unitOfWork,
+            IMembershipService membershipService, IProfileService profileService,
+            IMailHandler mailHandler, IUrlService urlService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+            m_mailHandler = mailHandler;
+            m_urlService = urlService;
+        }
 
         /// <summary>
         /// Gets a view containing a table of draft documents.
@@ -120,6 +134,20 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModels;
         }
 
+        private IEnumerable<User> GetDraftUsers(Group group, DocumentOwner owner)
+        {
+            var users = GetRepository<Account>().Get(account =>
+                account.Group.Id == group.Id
+                && account.Status == Account.AccountStatus.Activated
+                && account.Role != Account.Roles.Administrator
+                && account.Role != Account.Roles.Manager)
+                .Select(account => account.User).ToList();
+
+            var draftUsers = users.Where(user => user.GetParticipatingEntity().Id == owner.Id).ToList();
+
+            return draftUsers;
+        }
+
         private bool UserCanEditDrafts(SystemUser user, Group group, DocumentOwner participatingEntity)
         {
             var userCanEditDrafts = false;
@@ -173,6 +201,15 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var documentSharePointConnector = new DocumentSharePointConnector(context);
                 documentSharePointConnector.CheckOutDraft(revision);
+
+                var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
+                var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
+                foreach (var user in usersToNotify)
+                {
+                    notificationService.CreateNotification(user, Notification.Categories.Information,
+                        string.Format("Draft document {0} has been checked out by {1} {2}.",
+                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName));
+                }
 
                 TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });

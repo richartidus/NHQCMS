@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing a list of notifications.</returns>
         public ActionResult Index()
         {
-            var userEmail = Membership.GetUser().Email;
+            var userEmail = GetCurrentUser().Email;
             var notifications =  GetRepository<Notification>().Get().Where(x => x.User.Email == userEmail).OrderByDescending(x => x.Time);
 
             return View("Index", notifications);
