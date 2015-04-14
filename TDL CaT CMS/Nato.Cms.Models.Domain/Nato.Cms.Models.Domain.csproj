@@ -85,6 +85,7 @@
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="AgendaMeetingDocument.cs" />
+    <Compile Include="Interfaces\IAgendaModel.cs" />
     <Compile Include="MeetingActionItem.cs" />
     <Compile Include="NatoAgency.cs" />
     <Compile Include="FileBase.cs" />

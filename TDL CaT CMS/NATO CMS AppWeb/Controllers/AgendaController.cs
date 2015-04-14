@@ -9,6 +9,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Models.Domain.Interfaces;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -263,24 +264,38 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(new { Success = success, Exception = exception, Id = agendaItem.Id }, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Generic method for returning the next order of a given item.
+        /// </summary>
+        /// <typeparam name="T">Any object within the Database that contains the <see cref="Position"/> property.</typeparam>
+        /// <returns>The next order.</returns>
+        private int GetNextPosition<T>() where T : DataStoreEntityBase, IAgendaModel
+        {
+            var sectionHeaders = GetRepository<T>().Get();
+            var nextPosition = default(int);
+            if (sectionHeaders.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = sectionHeaders.Select(sh => sh.Position).Max() + 1;
+            }
+            return nextPosition;
+        }
+
         public JsonResult GetNextSectionHeaderPosition()
         {
-            var nextPosition = GetRepository<SectionHeader>().Get().Select(sh => sh.Position).Max() +1;
-            if (nextPosition == null)
-            {
-                nextPosition = 1;
-            }
+            var nextPosition = GetNextPosition<SectionHeader>();
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
+
         public JsonResult GetNextAgendaItemPosition()
         {
-            var nextPosition = GetRepository<AgendaItem>().Get().Select(sh => sh.Position).Max() + 1;
-            if (nextPosition == null)
-            {
-                nextPosition = 1;
-            }
+            var nextPosition = GetNextPosition<AgendaItem>();
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
+
         public JsonResult GetNextReferencePosition()
         {
             var nextPosition = GetRepository<AgendaReferences>().Get().Select(sh => sh.Order).Max() + 1;

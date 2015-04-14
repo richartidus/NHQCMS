@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using DocumentFormat.OpenXml.Presentation;
+using Nato.Cms.Models.Domain.Interfaces;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -9,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     /// Represents a Section Header (int is the Id passed to the parent class, 
     /// thus we do not need to specify it in this object).
     /// </summary>
-    public class SectionHeader : DataStoreEntityBase
+    public class SectionHeader : DataStoreEntityBase, IAgendaModel
     {
         // Constructor used for loading from EF. Cannot be private or lazy loading breaks!
         protected SectionHeader() { }
