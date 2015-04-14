@@ -224,7 +224,7 @@
             data: postData,
             success: function (data) {
                 if (data.Success === true) {
-                    GetListOfAgendas();
+                    GetListOfAgendas(data.Id);
                     UpdateSectionHeaderDropDown(postData.SectionHeaderId);
                     $("#AddNewAgendaCloseButton").trigger("click");
                     $("#EditAgendaArea .btn").removeAttr("disabled");
@@ -324,6 +324,11 @@
         $('#EditAgenda').hide();
         ShowAddAgendaDropdownWindow();
         $("#agendaTitle").focus();
+        $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Agenda")', null, function (response) {
+            console.log(response.Position);
+            $("#agendaPosition").val(response.Position);
+            $("#agendaTitle").focus();
+        });
     });
 
 
