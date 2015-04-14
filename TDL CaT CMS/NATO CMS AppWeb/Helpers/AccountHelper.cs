@@ -73,16 +73,16 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 if (isSupportStaff)
                 {
-                    NotificationService.CreateNotification(unitOfWork.GetRepository<Notification>(), mailHandler, urlService,
-                    userToNotify.CmsUser, Notification.Categories.Action,
+                    var notificationService = new NotificationService(unitOfWork.GetRepository<Notification>(), mailHandler, urlService);
+                    notificationService.CreateNotification(userToNotify.CmsUser, Notification.Categories.Action,
                     String.Format("A new access request to your support staff group has been submitted by {0} {1}.",
                         pendingAccount.User.FirstName, pendingAccount.User.LastName),
                     "User", "Pending");
                 }
                 else
                 {
-                    NotificationService.CreateNotification(unitOfWork.GetRepository<Notification>(), mailHandler, urlService,
-                    userToNotify.CmsUser, Notification.Categories.Action,
+                    var notificationService = new NotificationService(unitOfWork.GetRepository<Notification>(), mailHandler, urlService);
+                    notificationService.CreateNotification(userToNotify.CmsUser, Notification.Categories.Action,
                     String.Format("A new access request for the group {0} has been submitted by {1} {2}.",
                         pendingAccount.Group.Name, pendingAccount.User.FirstName, pendingAccount.User.LastName),
                     "User", "Pending");

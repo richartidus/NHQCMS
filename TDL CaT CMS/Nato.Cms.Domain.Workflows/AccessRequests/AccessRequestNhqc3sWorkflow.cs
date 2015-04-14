@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services;
@@ -71,8 +72,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             foreach (var user in usersToNotify)
             {
-                NotificationService.CreateNotification(NotificationRepository, MailHandler, UrlService,
-                    user, Notification.Categories.Action,
+                var notificationService = new NotificationService(NotificationRepository, MailHandler, UrlService);
+                notificationService.CreateNotification(user, Notification.Categories.Action,
                     String.Format("A new access request to the support staff group {0} has been submitted by {1} {2}.",
                         Account.Group.SupportStaff.Name, User.FirstName, User.LastName),
                     "User", "Pending");

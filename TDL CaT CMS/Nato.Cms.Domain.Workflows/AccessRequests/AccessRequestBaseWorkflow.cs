@@ -385,8 +385,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         protected void ActivateAccount()
         {
-            NotificationService.CreateNotification(NotificationRepository, MailHandler, UrlService,
-                User, Notification.Categories.Information,
+            var notificationService = new NotificationService(NotificationRepository, MailHandler, UrlService);
+            notificationService.CreateNotification(User, Notification.Categories.Information,
                 String.Format("Your request for access to the {0} group has been activated. " +
                     "You can now access the group in the CMS.",
                     Account.Group.Name),
