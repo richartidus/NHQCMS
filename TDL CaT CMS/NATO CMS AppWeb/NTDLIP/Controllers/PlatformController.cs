@@ -139,8 +139,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Boolean value indicating whether a platform exists</returns>
         private bool PlatformExists(int platformId)
         {
-            var platform = GetRepository<Platform>().Get(platformId);
-            return platform != null;
+            try
+            {
+                var platform = GetRepository<Platform>().Get(platformId);
+                return platform != null;
+            }
+            catch (EntityNotFoundException)
+            {
+                return false;
+            }
         }
 
         /// <summary>
