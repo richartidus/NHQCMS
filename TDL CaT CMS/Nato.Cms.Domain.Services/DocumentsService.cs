@@ -165,6 +165,17 @@ namespace Nato.Cms.Domain.Services
             return paper.Id;
         }
 
+        public int CreateNewInformationPaper(DocumentModel newDocumentDetails)
+        {
+            m_documentModel = newDocumentDetails;
+
+            var informationPaperType = GetRepository<PaperDocumentType>().GetInformationPaperType();
+            var paper = BuildDomainModel(informationPaperType);
+            GetRepository<Paper>().Save(paper);
+
+            return paper.Id;
+        }
+
         private int GenerateNewPaper(PaperDocumentType type, DocumentModel newDocumentDetails,
             ClientContext sharePointContext,SharePointContentTypes contentType)
         {

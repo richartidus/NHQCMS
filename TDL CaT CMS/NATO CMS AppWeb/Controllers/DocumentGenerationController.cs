@@ -203,43 +203,43 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("GroupId")]
         public ActionResult NewInformationPaper(NewWorkingInformationPaperViewModel model)
         {
-            throw new NotImplementedException();
-            //var result = default(ActionResult);
+            var result = default(ActionResult);
 
-            //if (ModelState.IsValid)
-            //{
-            //    var currentUser = GetCurrentUser().CmsUser;
-                
-            //    var group = GetRepository<Group>().Get(model.GroupId);
-            //    var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
-            //    var classification = GetRepository<Classification>().Get(model.ClassificationId);
-            //    var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
+            if (ModelState.IsValid)
+            {
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
 
-            //    var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
+                var currentUser = GetCurrentUser().CmsUser;
+                var group = GetRepository<Group>().Get(model.GroupId);
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
-            //    var newDocumentDetails = new DocumentModel()
-            //    {
-            //        Meeting = currentMeeting,
-            //        Releasability = releasability,
-            //        Classification = classification,
-            //        Author = currentUser,
-            //        Title = model.Title,
+                var informationPaperModel = new DocumentModel
+                {
+                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+                    Author = currentUser,
+                    Meeting = currentMeeting,
+                    Title = model.Title
+                };
 
-            //    };
+                var newDocumentId = default(int);
+                if (model.CreateTemplate)
+                {
+                    newDocumentId = m_documentsService.GenerateNewInformationPaper(informationPaperModel, sharePointFactory.GetSharePointContext());
+                }
+                else
+                {
+                    newDocumentId = m_documentsService.CreateNewInformationPaper(informationPaperModel);
+                }
 
-            //    var newDocumentGenerationResult = m_documentsService.GenerateNewInformationPaper(newDocumentDetails,sharePointFactory.GetSharePointContext());
+                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
+            }
+            else
+            {
+                result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetInformationPaperType()));
+            }
 
-            //    result = new FileStreamResult(newDocumentGenerationResult.DocumentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
-            //    {
-            //        FileDownloadName = newDocumentGenerationResult.File.FullFileName
-            //    };
-            //}
-            //else
-            //{
-            //    result = View("_NewWorkingPaperPartial", PopulateNewWorkingInformationPaperViewModel(model, GetRepository<PaperDocumentType>().GetWorkingPaperType()));
-            //}
-
-            //return result;
+            return result;          
         }
 
         /// <summary>
