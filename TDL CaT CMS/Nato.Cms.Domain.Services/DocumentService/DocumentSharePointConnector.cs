@@ -57,6 +57,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
+        public void DraftDiscardCheckOut(Revision draftRevision)
+        {
+            var file = GetDraftRevisionFile(draftRevision);
+            file.UndoCheckOut();
+            m_context.ExecuteQuery();
+        }
+
         public void CheckInDraft(Revision draftRevision, Stream fileStream, string checkInComment)
         {
             try

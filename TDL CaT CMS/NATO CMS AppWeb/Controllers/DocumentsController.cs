@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
         [HttpGet]
         [RequireUserInGroupFromDocumentId("id")]
-        public ActionResult CheckOutDraft(int id)
+        public ActionResult DraftCheckOut(int id)
         {
             var result = default(ActionResult);
 
@@ -207,7 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (var user in usersToNotify)
                 {
                     notificationService.CreateNotification(user, Notification.Categories.Information,
-                        string.Format("Draft document {0} has been checked out by {1} {2}.",
+                        string.Format("Draft document '{0}' has been checked out by {1} {2}.",
                         document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName));
                 }
 
@@ -229,6 +229,59 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     throw;
                 }
+            }
+            catch (EntityNotFoundException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Found",
+                    Message = "The requested document does not exist within the system."
+                };
+                result = errorView.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        [HttpGet]
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult DraftDiscardCheckOut(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var revision = document.GetDraft();
+
+                if (revision == null)
+                {
+                    throw new Exception("No draft revision.");
+                }
+
+                if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                {
+                    throw new UnauthorizedAccessException(
+                        "User does not have the correct permissions to check out the draft.");
+                }
+
+                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
+                var context = sharePointFactory.GetSharePointContext();
+
+                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                documentSharePointConnector.DraftDiscardCheckOut(revision);
+
+                var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
+                var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
+                foreach (var user in usersToNotify)
+                {
+                    notificationService.CreateNotification(user, Notification.Categories.Information,
+                        string.Format("The check out on draft document '{0}' has been discarded by {1} {2}.",
+                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName));
+                }
+
+                TempData["DiscardCheckOutSuccess"] = true;
+                result = RedirectToAction("Document", new { id });
             }
             catch (EntityNotFoundException)
             {
