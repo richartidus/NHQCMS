@@ -472,7 +472,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Order = viewModel.Order,
                 Description = viewModel.Description,
-                ReportAgendaItemId = viewModel.ReportAgendaItemId
+                ReportAgendaItemId = viewModel.ReportAgendaItemId,
+                Status = "NotDiscussed"
             };
             return reportActionDomainModel;
         }

@@ -2098,7 +2098,7 @@
 
         $("#actionsTable").on("change", ".MeetingActionStatus", function () {
             meetingActionStatusId = $(this).data('meeting-action-status-id'),
-            meetingActionStatus = $(".MeetingActionStatus :selected").attr('class')
+            meetingActionStatus = $("option:selected", this).attr('class')
             var data = {
                 id: meetingActionStatusId,
                 status: meetingActionStatus
@@ -2133,10 +2133,12 @@
 
         $("#actionItemTableContainer").on("change", ".MeetingActionItemStatus", function () {
             console.log("Status was changed");
+            var id = $(this).data('meeting-action-item-status-id')
             var data = {
                 id: $(this).data('meeting-action-item-status-id'),
-                status: $(".MeetingActionItemStatus :selected").attr('class')
+                status: $("option:selected", this).attr('class')
             };
+            console.log(data);
             $.post('@Url.Action("UpdateActionItemStatus", "ActionItem")', data, function (response) {
                 ProcessExceptionMessage(response);
             });
