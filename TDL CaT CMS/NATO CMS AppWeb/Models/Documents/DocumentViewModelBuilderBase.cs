@@ -112,6 +112,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                     var checkedOutSystemUser = SystemUser.GetUserBySharePointUser(
                         checkedOutUser, m_membershipService, m_profileService, m_unitOfWork);
 
+                    draftViewModel.CheckedOutToCurrentUser = checkedOutSystemUser.CmsUser.Id == m_User.CmsUser.Id;
                     draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
                     draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
                 }

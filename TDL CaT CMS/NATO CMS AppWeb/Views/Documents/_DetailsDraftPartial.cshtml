@@ -83,12 +83,18 @@
         }
         else if (Model.CheckOutType == CheckOutType.None)
         {
+            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            <span><!-- Empty span to space buttons out. --></span>
             @Html.ActionLink("Check Out", "CheckOutDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
-        else
+        else if (Model.CheckedOutToCurrentUser)
         {
             @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
             <a class="btn btn-default" data-toggle="modal" data-target="#check-in-modal">Check In</a>
+        }
+        else
+        {
+            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
     </div>
 </div>
