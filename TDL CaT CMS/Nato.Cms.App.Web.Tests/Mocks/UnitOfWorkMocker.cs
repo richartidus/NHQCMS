@@ -5,7 +5,7 @@ using Moq;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Data.Tests;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
 

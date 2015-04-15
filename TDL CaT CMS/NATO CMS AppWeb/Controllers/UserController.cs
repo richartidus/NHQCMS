@@ -17,8 +17,11 @@ using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
@@ -447,7 +450,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var user = SystemUser.GetUserByCmsId(model.Id, MembershipService, ProfileService, GetRepository<User>(), GetRepository<Account>());
+                    var user = SystemUser.GetUserByCmsId(model.Id, MembershipService, ProfileService, UnitOfWork);
 
                     //Prevent user from changing their own nationality by resetting it to their current nationality.
                     model.NationId = user.Nationality.Id;
@@ -529,7 +532,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
 
-            var creatingUser = SystemUser.GetByCreationToken(token, MembershipService, ProfileService, GetRepository<User>(), GetRepository<Account>());
+            var creatingUser = SystemUser.GetByCreationToken(token, MembershipService, ProfileService, UnitOfWork);
             if (creatingUser == null)
             {
                 return HttpNotFound();
@@ -561,7 +564,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, MembershipService, ProfileService, GetRepository<User>(),GetRepository<Account>());
+                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, MembershipService, ProfileService, UnitOfWork);
                     systemUser.CreateMembershipUser(model.NewPassword, MembershipService, ProfileService);
 
                     //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
@@ -923,7 +926,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var systemUser = SystemUser.GetByUser(account.User, MembershipService, ProfileService, GetRepository<User>(), GetRepository<Account>());
+                var systemUser = SystemUser.GetByUser(account.User, MembershipService, ProfileService, UnitOfWork);
                 userList.Add(systemUser);
             }
 

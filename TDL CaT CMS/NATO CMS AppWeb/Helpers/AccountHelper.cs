@@ -12,8 +12,10 @@ using Nato.Cms.Common.Mail;
 
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -213,8 +215,7 @@ namespace Nato.Cms.App.Web.Helpers
 
             foreach (var account in accounts)
             {
-                var systemUser = SystemUser.GetByUser(
-                    account.User, membershipService, profileService, unitOfWork.GetRepository<User>(), unitOfWork.GetRepository<Account>());
+                var systemUser = SystemUser.GetByUser(account.User, membershipService, profileService, unitOfWork);
                 userList.Add(systemUser);
             }
 
@@ -233,8 +234,7 @@ namespace Nato.Cms.App.Web.Helpers
 
             foreach (var user in users)
             {
-                var systemUser = SystemUser.GetByUser(
-                    user, membershipService, profileService, unitOfWork.GetRepository<User>(), unitOfWork.GetRepository<Account>());
+                var systemUser = SystemUser.GetByUser(user, membershipService, profileService, unitOfWork);
                 userList.Add(systemUser);
             }
 

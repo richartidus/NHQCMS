@@ -9,7 +9,8 @@ using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Models.Domain.WordDocumentGeneration;
 

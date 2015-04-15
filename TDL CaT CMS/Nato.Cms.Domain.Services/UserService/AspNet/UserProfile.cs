@@ -1,5 +1,6 @@
 using System;
 using System.Web.Profile;
+using Nato.Cms.Domain.Services.UserService.AspNet;
 
 namespace Nato.Cms.App.Web.Users.AspNet
 {

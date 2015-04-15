@@ -1,6 +1,6 @@
 using System.Web.Security;
 
-namespace Nato.Cms.Domain.Services.MembershipService
+namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
 {
     /// <summary>
     /// Service for interacting with the ASP.NET Membership provider.

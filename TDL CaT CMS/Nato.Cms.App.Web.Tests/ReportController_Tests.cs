@@ -14,7 +14,8 @@ using System.Web.Script.Serialization;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data.Tests;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Tests
 {

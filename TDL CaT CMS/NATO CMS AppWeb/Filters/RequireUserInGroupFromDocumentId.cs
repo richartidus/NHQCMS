@@ -9,7 +9,10 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Ninject;
 
@@ -34,7 +37,8 @@ namespace Nato.Cms.App.Web.Filters
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var documentRepository = kernel.Get<GenericRepository<Document>>();
 
-            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<User>>(), kernel.Get<GenericRepository<Account>>());
+            var currentUser = SystemUser.GetCurrentUser(
+                kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
             var document = documentRepository.Get(documentId);
 
             if (!currentUser.IsActiveInGroup(document.SubmittedTo()))

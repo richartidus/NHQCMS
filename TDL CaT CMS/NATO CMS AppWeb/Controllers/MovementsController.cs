@@ -7,7 +7,8 @@ using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -92,7 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewResult = default (ActionResult);
 
-            var viewModel = default(MovementViewModel);
+            //var viewModel = default(MovementViewModel);
             try
             {     
                 var movement = GetRepository<Movement>().Get(model.Id);

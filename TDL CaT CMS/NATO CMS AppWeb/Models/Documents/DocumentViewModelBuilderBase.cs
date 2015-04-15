@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Users;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 

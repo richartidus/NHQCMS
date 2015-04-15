@@ -1,5 +1,6 @@
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Models.Documents
 {

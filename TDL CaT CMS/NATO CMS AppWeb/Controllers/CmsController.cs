@@ -1,10 +1,10 @@
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -50,8 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>SystemUser containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
         protected SystemUser GetCurrentUser()
         {
-            var currentUser = SystemUser.GetCurrentUser(
-                MembershipService, ProfileService, GetRepository<User>(), GetRepository<Account>());
+            var currentUser = SystemUser.GetCurrentUser(MembershipService, ProfileService, UnitOfWork);
             return currentUser;
         }
 

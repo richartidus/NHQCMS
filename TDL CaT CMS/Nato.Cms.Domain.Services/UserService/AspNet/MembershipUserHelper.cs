@@ -1,12 +1,12 @@
 using System;
 using System.Text.RegularExpressions;
 using System.Web.Security;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Users.AspNet
+namespace Nato.Cms.Domain.Services.UserService.AspNet
 {
     /// <summary>
     /// Methods for working with user accounts within SharePoint/Extranet Collaboration Manager/ASP.NET Membership.
@@ -14,16 +14,16 @@ namespace Nato.Cms.App.Web.Users.AspNet
     public static class MembershipUserHelper
     {
         /// <summary>
-        /// Regex to check if username contains any invalid characters.
+        /// Regex to check if user name contains any invalid characters.
         /// </summary>
         private const string ALLOWED_USERNAME_REGEX = "[^a-zA-Z]";
 
         /// <summary>
-        /// Creates a new user in ASP .NET Membership (incl. SharePoint & Extranet) using an existing user from the CMS database.
-        /// The new user will have no permissions to any SharePoint site and can only log in.
+        /// Creates a new user in ASP.NET Membership (incl. SharePoint & Extranet) using an existing user from the CMS database.
         /// </summary>
         /// <returns>MembershipUser object representing the new user.</returns>
-        public static MembershipUser CreateUser(User cmsUser, string password, GenericRepository<User> userRepository, IMembershipService membershipService, IProfileService profileService)
+        public static MembershipUser CreateUser(User cmsUser, string password,
+            GenericRepository<User> userRepository, IMembershipService membershipService, IProfileService profileService)
         {
             var userName = GetUniqueUsername(cmsUser.LastName, cmsUser.FirstName, membershipService);
             var membershipUser = CreateMembershipUser(userName, password, cmsUser, membershipService, profileService);
@@ -43,12 +43,12 @@ namespace Nato.Cms.App.Web.Users.AspNet
         }
 
         /// <summary>
-        /// Converts a users last & first name into a unique username with only valid characters in it.
+        /// Converts a users last & first name into a unique user name with only valid characters in it.
         /// </summary>
         /// <param name="lastName">The last name of the user.</param>
         /// <param name="firstName">The first name of the user.</param>
         /// <param name="membershipService">The IMembershipService to use for working with ASP.NET membership data.</param>
-        /// <returns>Username in the format [Last Name][FirstInitial][Unique 2 digit number] (e.g. Newman Ben -> NewmanB01).</returns>
+        /// <returns>User name in the format [Last Name][FirstInitial][Unique 2 digit number] (e.g. Newman Ben -> NewmanB01).</returns>
         public static string GetUniqueUsername(string lastName, string firstName, IMembershipService membershipService)
         {
             var regex = new Regex(ALLOWED_USERNAME_REGEX);
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Users.AspNet
 
             var baseUserName = escapedLastName + firstName.Substring(0, 1).ToUpper();
 
-            //Search for a unique username by incrementing number and checking if user exists.
+            //Search for a unique user name by incrementing number and checking if user exists.
             var nameIsUnique = false;
             var uniqueNumber = 1;
             var userName = string.Empty;
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Users.AspNet
         /// <summary>
         /// Creates a new user in the ASP.NET Membership database, used by SharePoint/Extranet Collaboration Manager.
         /// </summary>
-        /// <param name="userName">The username the user will use to log in.</param>
+        /// <param name="userName">The user name the user will use to log in.</param>
         /// <param name="password">The password the user will use to log in.</param>
         /// <param name="model">The User model of the user.</param>
         /// <param name="membershipService">The MembershipService to use for working with ASP.NET Membership.</param>
