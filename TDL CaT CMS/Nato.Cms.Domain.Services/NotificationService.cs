@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
-        public void CreateNotification(User user, Notification.Categories category, string message, string controller = null, string action = null)
+        public void CreateNotification(User user, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null)
         {
             var notification = new Notification
             {
@@ -39,7 +39,8 @@ namespace Nato.Cms.Domain.Services
                 Message = message,
                 Action = action,
                 Controller = controller,
-                Category = category
+                Category = category,
+                ActionId = actionId
             };
 
             m_notificationRepository.Save(notification);

@@ -570,6 +570,14 @@
     <Compile Include="Migrations\201503311238437_AddPaperDocumentTypeAbbreviations.Designer.cs">
       <DependentUpon>201503311238437_AddPaperDocumentTypeAbbreviations.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504151225164_NotificationAddRouteValues.cs" />
+    <Compile Include="Migrations\201504151225164_NotificationAddRouteValues.Designer.cs">
+      <DependentUpon>201504151225164_NotificationAddRouteValues.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504151252396_ChangeRouteValuesToId.cs" />
+    <Compile Include="Migrations\201504151252396_ChangeRouteValuesToId.Designer.cs">
+      <DependentUpon>201504151252396_ChangeRouteValuesToId.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1156,6 +1164,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503311238437_AddPaperDocumentTypeAbbreviations.resx">
       <DependentUpon>201503311238437_AddPaperDocumentTypeAbbreviations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151225164_NotificationAddRouteValues.resx">
+      <DependentUpon>201504151225164_NotificationAddRouteValues.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151252396_ChangeRouteValuesToId.resx">
+      <DependentUpon>201504151252396_ChangeRouteValuesToId.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

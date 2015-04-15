@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
@@ -55,7 +54,14 @@ namespace Nato.Cms.App.Web.Controllers
                 if (!string.IsNullOrWhiteSpace(notification.Action)
                     && !string.IsNullOrWhiteSpace(notification.Controller))
                 {
-                    action = RedirectToAction(notification.Action, notification.Controller);
+                    if (notification.ActionId == null)
+                    {
+                        action = RedirectToAction(notification.Action, notification.Controller);
+                    }
+                    else
+                    {
+                        action = RedirectToAction(notification.Action, notification.Controller, new { id = notification.ActionId });
+                    }
                 }
                 else
                 {

@@ -208,7 +208,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     notificationService.CreateNotification(user, Notification.Categories.Information,
                         string.Format("Draft document '{0}' has been checked out by {1} {2}.",
-                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName));
+                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents", "Document", document.Id);
                 }
 
                 TempData["CheckOutSuccess"] = true;
@@ -277,7 +277,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     notificationService.CreateNotification(user, Notification.Categories.Information,
                         string.Format("The check out on draft document '{0}' has been discarded by {1} {2}.",
-                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName));
+                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents", "Document", document.Id);
                 }
 
                 TempData["DiscardCheckOutSuccess"] = true;
@@ -371,10 +371,10 @@ namespace Nato.Cms.App.Web.Controllers
                 var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
                 var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
                 foreach (var user in usersToNotify)
-                {
+                { 
                     notificationService.CreateNotification(user, Notification.Categories.Information,
                         string.Format("Draft document {0} has been checked in by {1} {2}.",
-                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName));
+                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents", "Document", document.Id);
                 }
 
                 TempData["CheckInSuccess"] = true;
