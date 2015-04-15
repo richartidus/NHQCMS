@@ -209,10 +209,10 @@ namespace Nato.Cms.Domain.Services.UserService
             {
                 if (m_cmsUser == null)
                 {
-                    return m_membershipUser.Email.ToLower();
+                    return m_membershipUser.Email;
                 }
 
-                return m_cmsUser.Email.ToLower();
+                return m_cmsUser.Email;
             }
             set
             {

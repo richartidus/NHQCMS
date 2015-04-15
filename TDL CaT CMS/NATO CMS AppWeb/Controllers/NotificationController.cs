@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var userEmail = GetCurrentUser().Email;
-            var notifications =  GetRepository<Notification>().Get().Where(x => x.User.Email == userEmail).OrderByDescending(x => x.Time);
+            var notifications =  GetRepository<Notification>().Get().Where(x => x.User.Email.ToLower() == userEmail.ToLower()).OrderByDescending(x => x.Time);
 
             return View("Index", notifications);
         }
@@ -39,11 +39,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Open(int id)
         {
             ActionResult action;
-            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => String.Equals(x.Email, Membership.GetUser().Email, StringComparison.CurrentCultureIgnoreCase));
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
 
             var notification = GetRepository<Notification>().Get(id);
 
-            if (notification == null || !String.Equals(notification.User.Email, currentUser.Email, StringComparison.CurrentCultureIgnoreCase))
+            if (notification == null || notification.User.Email.ToLower() != currentUser.Email.ToLower())
             {
                 action = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }

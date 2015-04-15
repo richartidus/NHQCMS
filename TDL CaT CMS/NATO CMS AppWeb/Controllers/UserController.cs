@@ -1040,7 +1040,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool UserExistsInCmsDb(string email)
         {
             const int ONE_USER = 1;
-            return GetRepository<User>().Get().Count(user => user.Email == email) == ONE_USER;
+            return GetRepository<User>().Get().Count(user => user.Email.ToLower() == email.ToLower()) == ONE_USER;
         }
 
         /// <summary>
@@ -1052,7 +1052,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             const int ONE_ACCOUNT = 1;
 
-            var targetUser = GetRepository<User>().Get().First(user => user.Email == email);
+            var targetUser = GetRepository<User>().Get().First(user => user.Email.ToLower() == email.ToLower());
             var userAccountCount = GetRepository<Account>().Get()
                     .Count(account => account.Status == Account.AccountStatus.Activated && Equals(account.User, targetUser));
 

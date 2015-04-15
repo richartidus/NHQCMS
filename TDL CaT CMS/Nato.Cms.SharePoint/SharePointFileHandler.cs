@@ -208,7 +208,7 @@ namespace Nato.Cms.SharePoint
             if (file.CheckOutType == CheckOutType.None)
                 return false;
 
-            if (!file.CheckedOutByUser.Email.Equals(email))
+            if (!file.CheckedOutByUser.Email.ToLower().Equals(email.ToLower()))
                 return false;
 
             UpdateExistingFile(fileName, groupName, localPath,cookie, logger);
@@ -239,7 +239,7 @@ namespace Nato.Cms.SharePoint
             context.Load(file, f => f.CheckedOutByUser, f => f.CheckOutType, f => f.CheckedOutByUser.Email);
             context.ExecuteQuery();
 
-            if (file.CheckOutType != CheckOutType.None && file.CheckedOutByUser.Email.Equals(email))
+            if (file.CheckOutType != CheckOutType.None && file.CheckedOutByUser.Email.ToLower().Equals(email.ToLower()))
                 return true;
 
             return (file.CheckOutType == CheckOutType.None);
