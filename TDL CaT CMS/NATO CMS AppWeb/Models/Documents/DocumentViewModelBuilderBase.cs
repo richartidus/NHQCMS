@@ -1,12 +1,15 @@
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Linq;
+using System.Web.UI;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
-using Nato.Cms.App.Web.Users;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -29,6 +32,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         private SystemUser m_User;
         protected DocumentViewModel m_ViewModel;
         protected ClientContext m_sharePointContext;
+        protected UnitOfWork m_unitOfWork;
+        protected IMembershipService m_membershipService;
+        protected IProfileService m_profileService;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -41,11 +47,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="document"></param>
         /// <param name="user">User retrieving the view</param>
         /// <returns></returns>
-        public DocumentViewModel Build(Document document, SystemUser user, ClientContext sharePointContext)
+        public DocumentViewModel Build(Document document, SystemUser user,
+            ClientContext sharePointContext, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
             m_Document = document;
             m_User = user;
             m_sharePointContext = sharePointContext;
+            m_membershipService = membershipService;
+            m_profileService = profileService;
+            m_unitOfWork = unitOfWork;
             m_ViewModel = ConstructViewModel();
 
             m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetDraft();
@@ -95,9 +105,15 @@ namespace Nato.Cms.App.Web.Models.Documents
                 draftViewModel.CheckOutType = sharePointFile.CheckOutType;
                 if (sharePointFile.CheckOutType != CheckOutType.None)
                 {
-                    m_sharePointContext.Load(sharePointFile.CheckedOutByUser);
+                    var checkedOutUser = sharePointFile.CheckedOutByUser;
+                    m_sharePointContext.Load(checkedOutUser);
                     m_sharePointContext.ExecuteQuery();
-                    draftViewModel.CheckedOutTo = sharePointFile.CheckedOutByUser.LoginName;
+
+                    var checkedOutSystemUser = SystemUser.GetUserBySharePointUser(
+                        checkedOutUser, m_membershipService, m_profileService, m_unitOfWork);
+
+                    draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
+                    draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
                 }
             }
             catch (RevisionFileNotFoundException) { }

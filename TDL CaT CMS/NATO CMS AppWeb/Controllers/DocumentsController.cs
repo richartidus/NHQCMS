@@ -7,14 +7,12 @@ using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -401,7 +399,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(document);
-            var viewModel = builder.Build(document, GetCurrentUser(), sharePointFactory.GetSharePointContext());
+            var viewModel = builder.Build(document, GetCurrentUser(),
+                sharePointFactory.GetSharePointContext(), MembershipService, ProfileService, UnitOfWork);
 
             return View(builder.ViewName, viewModel);
         }

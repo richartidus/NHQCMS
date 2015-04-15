@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
+using SpUser = Microsoft.SharePoint.Client.User;
 
 namespace Nato.Cms.Domain.Services.UserService
 {
@@ -113,6 +114,14 @@ namespace Nato.Cms.Domain.Services.UserService
                     m_profile.FirstName = value;
                 }
             }
+        }
+
+        /// <summary>
+        /// The users full name.
+        /// </summary>
+        public string FullName
+        {
+            get { return string.Format("{0} {1}", FirstName, LastName); }
         }
 
         /// <summary>
@@ -1060,6 +1069,25 @@ namespace Nato.Cms.Domain.Services.UserService
             }
 
             return GetByUser(user, membershipService, profileService, unitOfWork);
+        }
+
+        /// <summary>
+        /// Gets a SystemUser from a SharePoint CSOM User object.
+        /// </summary>
+        /// <param name="sharePointUser">The SharePoint user to get the SystemUser for.</param>
+        /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
+        /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
+        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
+        /// <returns>SystemUser for the passed SharePoint user.</returns>
+        /// <exception cref="EntityNotFoundException">Thrown if user does not exist in the CMS database.</exception>
+        public static SystemUser GetUserBySharePointUser(SpUser sharePointUser,
+            IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
+        {
+            var cmsUser = unitOfWork.GetRepository<User>().Get(user =>
+                user.Email.ToLower() == sharePointUser.Email.ToLower())
+                .First();
+
+            return GetByUser(cmsUser, membershipService, profileService, unitOfWork);
         }
 
         /// <summary>

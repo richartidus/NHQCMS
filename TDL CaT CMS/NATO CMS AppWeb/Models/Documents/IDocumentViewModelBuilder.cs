@@ -1,6 +1,9 @@
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Users;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -17,6 +20,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Builds a view model using the supplied document
         /// </summary>
         /// <param name="document">Document to build view model</param>
-        DocumentViewModel Build(Document document, SystemUser user, ClientContext sharePointContext);
+        DocumentViewModel Build(Document document, SystemUser user, ClientContext sharePointContext, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork);
     }
 }
