@@ -1,5 +1,3 @@
-
-
 SET NOCOUNT ON
 Print 'CMDB Migration beginning...'
 Print 'Adding temporary migration columns...'
@@ -450,24 +448,24 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
 
 	SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
-	INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description") VALUES
-	(1,'docx','Modern Word Document'),
-	(2,'pdf','PDF'),
-	(3,'dotx','Modern Word Document Template'),
-	(4,'doc','Legacy Word Document'),
-	(5,'ppt','Legacy PowerPoint Presentation'),
-	(6,'pptx','Modern PowerPoint Presentation'),
-	(7,'jpg','Image File'),
-	(8,'rtf','Rich Text File'),
-	(9,'sqm','Unknown'),
-	(10,'txt','Text File'),
-	(11,'xls','Legacy Excel SpreadSheer'),
-	(12,'xlsx','Modern Excel SpreadSheet'),
-	(13,'zip','Compressed Archive');
+	INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType") VALUES
+	(1,'docx','Modern Word Document','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
+	(2,'pdf','PDF','application/pdf'),
+	(3,'dotx','Modern Word Document Template','application/vnd.openxmlformats-officedocument.wordprocessingml.template'),
+	(4,'doc','Legacy Word Document','application/msword'),
+	(5,'ppt','Legacy PowerPoint Presentation','application/vnd.ms-powerpoint'),
+	(6,'pptx','Modern PowerPoint Presentation','application/vnd.openxmlformats-officedocument.presentationml.presentation'),
+	(7,'jpg','Image File','image/jpeg'),
+	(8,'rtf','Rich Text File','application/rtf'),
+	(9,'sqm','Unknown','application/unknown'),
+	(10,'txt','Text File','text/plain'),
+	(11,'xls','Legacy Excel SpreadSheet','application/vnd.ms-excel'),
+	(12,'xlsx','Modern Excel SpreadSheet','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
+	(13,'zip','Compressed Archive','application/zip');
 	SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
 
 	SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
-	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton") VALUES	
+	INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton") VALUES
 		(1,'Working Paper',0,'PaperDocumentType',0,1,'WP'),
 		(2,'Information Paper',0,'PaperDocumentType',0,1,'IP'),
 		(3,'Document',1,'PaperDocumentType',0,0,null),
@@ -569,9 +567,9 @@ END
 ----- populate the configuaration item edition transfer table AND pass INTO the new DB------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItemEdition])
 BEGIN
-	
+
 	Print 'Inserting configration item and editions'
-	
+
 	INSERT INTO @TempConfigurationItemEdition
 	SELECT cie.ConfigurationItemEditionID,cie.CIID,cie.Title,cie.Active,cie.CurrentBaseline,cie.StatusOrder
 	FROM [DLWGCMDB].[dbo].ConfigurationItemEdition cie
@@ -650,7 +648,7 @@ INSERT INTO @badMeetings VALUES (-1)
 
 ---------------------------------------------------------------------------------------------------------------------------
 ----Migrate Change Proposal Groups-----------------------------------------------------------------------------------------------
-DECLARE @CPGroups TABLE(CMDBId int, discriminator nvarchar(128),number int, active bit) 
+DECLARE @CPGroups TABLE(CMDBId int, discriminator nvarchar(128),number int, active bit)
 
 INSERT INTO @CPGroups (CMDBId,discriminator,number,active)
 	SELECT ml.MultilinkID,'MultiDocumentGroup',ml.MultilinkNumber,ml.Active
@@ -663,7 +661,7 @@ INSERT INTO @CPGroups(CMDBId,discriminator,number,active)
 Print 'Migrating ML and CO groups...'
 
 INSERT [cms].[dbo].[ChangeProposalGroup](Number,Group_Id,Discriminator,cmdbid,Archived)
-SELECT number,@TDLCatId,discriminator,CMDBId,~active 
+SELECT number,@TDLCatId,discriminator,CMDBId,~active
 	FROM @CPGroups
 
 DECLARE @CPGroupCount INT
@@ -683,7 +681,7 @@ BEGIN
 	DECLARE @CMDBChangeProposals TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),classification int,releasbility int,meeting int,status int,
 		dlcpId int,revisionId int,longNumber nvarchar(100),revisionNumber int, acceptedDate datetime,dlcpNumber int,CoordinatedImplementationRequired bit,NatoEffectiveDate datetime,TargetEdition int,ConfigurationItem int,EditionIncorporatedIn int, multilinkgroup int,companionSet int)
 	INSERT INTO @CMDBChangeProposals (FileName,UploadedDate,extension,originator,title,classification,releasbility,meeting,status,dlcpId,revisionId,longNumber,revisionNumber,acceptedDate,dlcpNumber,CoordinatedImplementationRequired,NatoEffectiveDate,TargetEdition,ConfigurationItem,EditionIncorporatedIn,multilinkgroup,companionSet)
-	SELECT REVERSE(SUBSTRING(REVERSE(r.ElectronicDocument), 
+	SELECT REVERSE(SUBSTRING(REVERSE(r.ElectronicDocument),
 						   CHARINDEX('.', REVERSE(r.ElectronicDocument)) + 1, 999)) as FileName,
 				r.SubmissionDate,
 				replace(reverse(left(reverse(r.ElectronicDocument),charindex('.',reverse(r.ElectronicDocument),-1))),'.','') as extension,
@@ -696,7 +694,7 @@ BEGIN
 		AND r.Active = 1
 
 DECLARE @CMDBCPCount int
-SELECT @CMDBCPCount= count(*) 
+SELECT @CMDBCPCount= count(*)
 FROM [DLWGCMDB].[dbo].[DLCP] d
 LEFT JOIN [DLWGCMDB].[dbo].[DLCPRevision] r on d.DLCPID = r.DLCPID
 WHERE d.active = 1
@@ -708,7 +706,7 @@ Print cast(@CMDBCPCount as nvarchar(max)) + ' change proposals from CMDB to migr
 --ensure documents where an originator match hasn't been found is not added to cms
 DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FROM @TempNationMatching)
 
---clear up filenames to remove stringed nulls		
+--clear up filenames to remove stringed nulls
 	UPDATE @CMDBChangeProposals
 		SET FileName =null,
 		extension = null
@@ -720,7 +718,7 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 		SELECT cp.[FileName],cp.UploadedDate,1,cp.revisionId,0
 			FROM @CMDBChangeProposals cp
 			LEFT JOIN [cms].[dbo].[FileType] t on cp.extension = t.extension
-			WHERE cp.FileName is not null	
+			WHERE cp.FileName is not null
 
 
 
@@ -742,11 +740,11 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 			CASE WHEN ml.Id IS NOT NULL THEN ml.Id ELSE
 			CASE WHEN co.id	IS NOT NULL THEN co.Id ELSE NULL END END
 			FROM @CMDBChangeProposals d
-			LEFT JOIN [cms].[dbo].[Document] db on d.dlcpId = db.cmdbid 
+			LEFT JOIN [cms].[dbo].[Document] db on d.dlcpId = db.cmdbid
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
 			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] ml on d.multilinkgroup = ml.cmdbId
-			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] co on d.companionSet = co.cmdbid	
+			LEFT JOIN [cms].[dbo].[ChangeProposalGroup] co on d.companionSet = co.cmdbid
 			WHERE d.revisionNumber = 0
 			AND ci.id is not null
 
@@ -758,7 +756,7 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 
 
 --Add to Revision
-	
+
    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
 		SELECT
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
@@ -767,7 +765,7 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 			,nd.id
 			,f.Id,s.NewStatusId
 			,CASE WHEN d.acceptedDate is null THEN d.UploadedDate ELSE d.acceptedDate END
-			FROM @CMDBChangeProposals d 
+			FROM @CMDBChangeProposals d
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
 			LEFT JOIN [cms].[dbo].[Document] nd on d.dlcpId = nd.cmdbid
@@ -796,7 +794,7 @@ BEGIN
 			LEFT JOIN [CMS].[dbo].[ChangeProposal] cp on m.DLCPID = cp.cmdbid
 			WHERE m.Active = 1
 			AND m.MeetingID IN (SELECT Id FROM [cms].[dbo].[Meeting])
-			AND m.DLCPID IN (SELECT cmdbid FROM [cms].[dbo].[ChangeProposal])	
+			AND m.DLCPID IN (SELECT cmdbid FROM [cms].[dbo].[ChangeProposal])
 END
 ----------------------------------------------------------------------------------------------------------------------------
 ---- migrate Voting Periods for meetings------------------------------------------------------------------------------------
@@ -880,7 +878,7 @@ BEGIN
 
 	DECLARE @CommentSheets TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int,cpId int,mlId int,acceptedDate datetime)
 		INSERT INTO @CommentSheets (FileName,UploadedDate,extension,originator,classification,releasbility,meeting,status,id,cpId,mlId,acceptedDate)
-	SELECT DISTINCT REVERSE(SUBSTRING(REVERSE(cs.ElectronicDocument), 
+	SELECT DISTINCT REVERSE(SUBSTRING(REVERSE(cs.ElectronicDocument),
 						   CHARINDEX('.', REVERSE(cs.ElectronicDocument)) + 1, 999)) as FileName,
 				cs.DateCreated,
 				replace(reverse(left(reverse(cs.ElectronicDocument),charindex('.',reverse(cs.ElectronicDocument),-1))),'.','') as extension,
@@ -898,7 +896,7 @@ BEGIN
 					END,
 		acceptedDate = CASE WHEN acceptedDate is null THEN CAST('1901-01-01 00:00:00.000' as datetime) ELSE acceptedDate END,
 		UploadedDate = CASE WHEN UploadedDate is null THEN CAST('1901-01-01 00:00:00.000' as datetime) ELSE UploadedDate END
-		
+
 		DECLARE @cmdbcsCount int
 		SELECT @cmdbcsCount = count(*) from @CommentSheets
 		Print cast(@cmdbcsCount as nvarchar(max))+ ' comment sheets to migrate from CMDB...'
@@ -920,12 +918,12 @@ BEGIN
 			7,d.id,0,LTRIM(RTRIM(d.FileName))
 			FROM @CommentSheets d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
-			
+
 	--Insert CommentSheet
 	INSERT INTO [cms].[dbo].[CommentSheet](id,ChangeProposal_Id,ChangeProposalGroupBase_Id)
 		SELECT d.id,
 				CASE WHEN cs.mlId is null THEN cp.Id ELSE NULL END,
-				cg.Id 
+				cg.Id
 			FROM @CommentSheets cs
 			LEFT JOIN [cms].[dbo].[Document] d on cs.id = d.cmdbid
 			LEFT JOIN [cms].[dbo].[ChangeProposal] cp on cs.cpId = cp.cmdbid
@@ -939,7 +937,7 @@ BEGIN
 	--Insert Revision
 
 	INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
-		SELECT 
+		SELECT
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
 			0,d.meeting
@@ -947,13 +945,13 @@ BEGIN
 			,f.Id
 			,s.NewStatusId
 			,d.UploadedDate
-			FROM @CommentSheets d 
+			FROM @CommentSheets d
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
 			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
 			LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
 			LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
-		
+
 
 	--clean migration columns to prevent collisisons
 	UPDATE [cms].[dbo].[document]
@@ -961,7 +959,7 @@ BEGIN
 	UPDATE [cms].[dbo].[file]
 		SET cmdbid = null
 
-	
+
 END
 
 
@@ -973,7 +971,7 @@ BEGIN
 	--Gather documents from CMDB
 	DECLARE @CMDBDocuments TABLE (FileName nvarchar(300),UploadedDate datetime,extension nvarchar(100),originator int, title nvarchar(500),type nvarchar(50),classification int,releasbility int,meeting int,status int,id int)
 	INSERT INTO @CMDBDocuments (FileName,UploadedDate,extension,originator,title,type,classification,releasbility,meeting,status,id)
-	SELECT REVERSE(SUBSTRING(REVERSE(FileName), 
+	SELECT REVERSE(SUBSTRING(REVERSE(FileName),
 						   CHARINDEX('.', REVERSE(FileName)) + 1, 999)) as FileName,
 				d.DateCreated,
 				replace(reverse(left(reverse(Filename),charindex('.',reverse(Filename),-1))),'.','') as extension,
@@ -1012,9 +1010,9 @@ BEGIN
 			FROM @CMDBDocuments d
 			LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 			LEFT JOIN [cms].[dbo].[DocumentType] t on d.type = t.Name
-	
+
 	--A paper
-	
+
 	INSERT INTO [cms].[dbo].[Paper](Id)
 		SELECT nd.id
 			FROM @CMDBDocuments d
@@ -1028,7 +1026,7 @@ BEGIN
 
 -- A revision
    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
-		SELECT 
+		SELECT
 			CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
 			CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
 			0,d.meeting
@@ -1036,7 +1034,7 @@ BEGIN
 			,f.Id,
 			s.NewStatusId,
 			CASE WHEN s.NewStatusId = 0 OR s.NewStatusId = 1 THEN NULL ELSE d.UploadedDate END
-			FROM @CMDBDocuments d 
+			FROM @CMDBDocuments d
 			LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
 			LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
 			LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid

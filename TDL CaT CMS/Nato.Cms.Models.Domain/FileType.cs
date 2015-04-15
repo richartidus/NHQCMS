@@ -11,9 +11,14 @@ namespace Nato.Cms.Models.Domain
         public string Extension { get; private set; }
         
         /// <summary>
-        /// Dsecription of the file type
+        /// Description of the file type
         /// </summary>
         public string Description { get; private set; }
+
+        /// <summary>
+        /// Content type of the file.
+        /// </summary>
+        public string ContentType { get; private set; }
 
         /// <summary>
         /// EF constructor
@@ -25,10 +30,12 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="type">Type of file</param>
         /// <param name="extension">Extension</param>
-        public FileType(string type, string extension)
+        /// <param name="contentType">Content type of the file.</param>
+        public FileType(string type, string extension, string contentType)
         {
             Extension = extension;
             Description = type;
+            ContentType = contentType;
         }
     }
 }

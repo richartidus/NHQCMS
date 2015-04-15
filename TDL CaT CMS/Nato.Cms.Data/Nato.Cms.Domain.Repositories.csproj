@@ -578,6 +578,10 @@
     <Compile Include="Migrations\201504151252396_ChangeRouteValuesToId.Designer.cs">
       <DependentUpon>201504151252396_ChangeRouteValuesToId.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504151550576_AddContentTypeToFileType.cs" />
+    <Compile Include="Migrations\201504151550576_AddContentTypeToFileType.Designer.cs">
+      <DependentUpon>201504151550576_AddContentTypeToFileType.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1170,6 +1174,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504151252396_ChangeRouteValuesToId.resx">
       <DependentUpon>201504151252396_ChangeRouteValuesToId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151550576_AddContentTypeToFileType.resx">
+      <DependentUpon>201504151550576_AddContentTypeToFileType.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

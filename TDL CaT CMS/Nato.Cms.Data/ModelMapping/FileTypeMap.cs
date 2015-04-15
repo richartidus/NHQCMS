@@ -10,7 +10,11 @@ namespace Nato.Cms.Data.ModelMapping
         public FileTypeMap()
         {
             ToTable("FileType");
-            HasKey(ft => ft.Id);                  
+            HasKey(ft => ft.Id);
+
+            Property(fileType => fileType.Description).IsRequired();
+            Property(fileType => fileType.Extension).IsRequired();
+            Property(fileType => fileType.ContentType).IsRequired();
         }
     }
 }
