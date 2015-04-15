@@ -52,18 +52,18 @@
             <ul class="nav navbar-nav navbar-right">
                 @{
                     var alertBadgeClass = string.Empty;
-                    if (Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action).Any())
+                    if (Model.UnreadNotifications.Any(notification => notification.Category == Notification.Categories.Action))
                     {
                         alertBadgeClass = "nav-notification-alert";
                     }
                 }
                 <li role="presentation" class="dropdown nav-notification @alertBadgeClass">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-                        <span class="glyphicon glyphicon-flag"></span> @Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action).Count()
+                        <span class="glyphicon glyphicon-flag"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Action)
                     </a>
                     <ul class="dropdown-menu" role="menu">
                         <li role="presentation" class="dropdown-header">New Action Notifications</li>
-                        @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Action))
+                        @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Action))
                         {
                             <li>
                                 <a href="@Url.Action("Open", "Notification", new { id = notification.Id })">
@@ -79,18 +79,18 @@
 
                 @{
                     var infoBadgeClass = string.Empty;
-                    if (Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Information).Any())
+                    if (Model.UnreadNotifications.Any(notification => notification.Category == Notification.Categories.Information))
                     {
                         infoBadgeClass = "nav-notification-info";
                     }
                 }
                 <li role="presentation" class="dropdown nav-notification @infoBadgeClass">
                     <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-                        <span class="glyphicon glyphicon-info-sign"></span> @Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Information).Count()
+                        <span class="glyphicon glyphicon-info-sign"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Information)
                     </a>
                     <ul class="dropdown-menu" role="menu">
                         <li role="presentation" class="dropdown-header">New Information Notifications</li>
-                        @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Nato.Cms.Models.Domain.Notification.Categories.Information))
+                        @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Information))
                         {
                             <li>
                                 <a href="@Url.Action("Open", "Notification", new { id = notification.Id })">

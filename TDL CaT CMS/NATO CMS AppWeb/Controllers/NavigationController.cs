@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var userEmail = Membership.GetUser().Email;
+                var userEmail = Membership.GetUser().Email.ToLower();
 
                 var currentUser = GetCurrentUser();
                 var groups = currentUser.GetActiveGroups();
@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var navBarModel = new NavBarModel
                 {
                     Groups = groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name }).OrderBy(x => x.Name),
-                    UnreadNotifications = GetRepository<Notification>().Get().Where(x => x.User.Email == userEmail && x.Read == false).OrderByDescending(x => x.Time),
+                    UnreadNotifications = GetRepository<Notification>().Get().Where(x => x.User.Email.ToLower() == userEmail && x.Read == false).OrderByDescending(x => x.Time),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
                     CurrentUserId = currentUser.CmsUser.Id
                 };

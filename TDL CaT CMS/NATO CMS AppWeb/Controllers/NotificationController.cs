@@ -3,9 +3,6 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.Data;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -77,11 +74,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Delete(int id)
         {
             ActionResult action;
-            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email == Membership.GetUser().Email);
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
 
             var notification = GetRepository<Notification>().Get(id);
 
-            if (notification == null || notification.User.Email != currentUser.Email)
+            if (notification == null || notification.User.Email.ToLower() != currentUser.Email.ToLower())
             {
                 action = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
