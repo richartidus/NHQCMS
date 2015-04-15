@@ -468,6 +468,10 @@
     <Compile Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.Designer.cs">
       <DependentUpon>201504141305540_ChangedOrderToPositionAgendaModels.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.Designer.cs">
+      <DependentUpon>201504151035010_AddedStatusPropertyToMeetingActionItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -979,6 +983,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.resx">
       <DependentUpon>201504141305540_ChangedOrderToPositionAgendaModels.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.resx">
+      <DependentUpon>201504151035010_AddedStatusPropertyToMeetingActionItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

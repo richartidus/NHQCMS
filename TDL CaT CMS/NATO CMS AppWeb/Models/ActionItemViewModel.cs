@@ -58,6 +58,11 @@ namespace Nato.Cms.App.Web.Models
         public string Deadline { get; set; }
 
         /// <summary>
+        /// The Status of an Action Item as set by the Record of Meeting.
+        /// </summary>
+        public string Status { get; set; }
+
+        /// <summary>
         /// This can change from one meeting to another.
         /// </summary>
         public IEnumerable<DocumentOwnerViewModel> Nations { get; set; }

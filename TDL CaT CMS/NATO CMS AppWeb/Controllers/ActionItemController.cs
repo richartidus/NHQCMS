@@ -75,7 +75,8 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = viewModel.MeetingId,
                     SilenceProcedure = viewModel.SilenceProcedure,
                     All = viewModel.All,
-                    ReportAgendaItemId = viewModel.AgendaItemId
+                    ReportAgendaItemId = viewModel.AgendaItemId,
+                    Status = "NotDiscussed"
                 };
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
@@ -86,6 +87,27 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Changes a Meeting Action Item's Status.
+        /// </summary>
+        /// <param name="id">The Id of the Meeting Action Item.</param>
+        /// <returns>Whether or not the update was successful</returns>
+        public JsonResult UpdateActionItemStatus(int id, string status)
+        {
+            var response = new SaveResultViewModel();
+            try
+            {
+                var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault();
+                meetingActionItem.Status = status;
+                GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                response.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                response.ExceptionMessage = ex.Message;
+            }
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
 
         public JsonResult SaveAgendaActionItem(ActionItemViewModel viewModel)
         {
@@ -517,7 +539,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Nations = nationsViewModel,
                 SilenceProcedure = meetingActionItem.SilenceProcedure,
                 MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
-                All = meetingActionItem.All
+                All = meetingActionItem.All,
+                Status = meetingActionItem.Status
             };
             return actionItemViewModel;
         }

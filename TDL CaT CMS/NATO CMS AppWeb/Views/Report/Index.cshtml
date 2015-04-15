@@ -263,7 +263,7 @@
         <td>{{action-silent-procedure}}</td>
         <td><button class="btn btn-xs btn-default ActionItemEdit" data-toggle="modal" data-target="#newActionItem" data-edit-reference-id="{{edit-action-item}}">Edit</button></td>
         <td>
-            <select id="actionItemStatus{{action-item-status-id}}">
+            <select id="actionItemStatus{{action-item-status-id}}" class="MeetingActionItemStatus" data-meeting-action-item-status-id="{{data-action-item-status-id}}">
                 <option class="Discussed">Discussed</option>
                 <option class="NotDiscussed">Not Discussed</option>
                 <option class="Revisited">Revisited</option>
@@ -2161,6 +2161,17 @@
             });
         };
 
+        $("#actionItemTableContainer").on("change", ".MeetingActionItemStatus", function () {
+            console.log("Status was changed");
+            var data = {
+                id: $(this).data('meeting-action-item-status-id'),
+                status: $(".MeetingActionItemStatus :selected").attr('class')
+            };
+            $.post('@Url.Action("UpdateActionItemStatus", "ActionItem")', data, function (response) {
+                ProcessExceptionMessage(response);
+            });
+        });
+
         function PopulateExistingActionItemsDropdown() {
             var data = {
                 meetingId: '@Model.MeetingId',
@@ -2220,7 +2231,7 @@
                     $("#thereAreNoActionItems").hide();
                     $("#actionItemTableContainer").show();
                     $.each(response, function (key, value) {
-
+                        console.log("EHHERERHEHRHEHR");
                         console.log(value);
                         var template = $("#actionItemsTemplate").clone().html();
                         var description = value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription;
@@ -2234,7 +2245,8 @@
                             .replace('{{action-silent-procedure}}', silentProcedure)
                             .replace('{{delete-action-item}}', value.Id)
                             .replace('{{edit-action-item}}', value.Id)
-                            .replace('{{action-item-status-id}}', value.Id);
+                            .replace('{{action-item-status-id}}', value.Id)
+                            .replace('{{data-action-item-status-id}}', value.Id);
                         $('#actionItemTable').append(row);
                         $('#actionItemStatus' + value.Id + ' ' + '.' + value.Status).attr('selected', 'selected');
                     })
