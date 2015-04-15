@@ -29,6 +29,11 @@ namespace Nato.Cms.App.Web.Models
         public int ReportAgendaItemId { get; set; }
 
         /// <summary>
+        /// The status of the Action for the Record of Meeting.
+        /// </summary>
+        public string Status { get; set; }
+
+        /// <summary>
         /// Long description of the action as shown on the view.
         /// </summary>
         public string Description { get; set; }

@@ -1623,9 +1623,6 @@
                                 .replace("{{strikethrough}}", value.Id)
                                 .replace("{{orderid}}", value.Id)
                                 .replace("{{descriptionid}}", value.Id)
-                                .replace("{{action-strike-button-class}}", "actionUnDelete")
-                                .replace("{{strike-button-colour}}", "btn-danger")
-                                .replace("{{action-strike-button-name}}", "Remove Strike")
                                 .replace('{{action-status-id}}', value.Id)
                                 .replace('{{data-action-status-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
@@ -1638,14 +1635,13 @@
                                 .replace("{{strikethrough}}", value.Id)
                                 .replace("{{orderid}}", value.Id)
                                 .replace("{{descriptionid}}", value.Id)
-                                .replace("{{action-strike-button-class}}", "strikeThroughAction")
-                                .replace("{{strike-button-colour}}", "btn-default")
-                                .replace("{{action-strike-button-name}}", "Strike Through")
                                 .replace('{{action-status-id}}', value.Id)
                                 .replace('{{data-action-status-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             }
                             $("#addedAction").append(action);
+                            console.log(value.Status);
+                            $('#actionStatus' + value.Id + ' ' + '.' + value.Status).attr('selected', 'selected');
                         })
                     } else {
                         console.log("No items in Actions");
@@ -1811,21 +1807,6 @@
             })
         }
 
-        $("#actionsTable").on("click", ".strikeThroughAction", function () {
-            var data = {
-                Id: $(this).data("action-id"),
-                Setting: true
-            };
-            StrikeAction(data);
-        });
-
-        $("#actionsTable").on("click", ".actionUnDelete", function () {
-            var data = {
-                Id: $(this).data("action-id"),
-                Setting: false
-            };
-            StrikeAction(data);
-        });
 
         function StrikeAction(data) {
             $.ajax({
@@ -2112,15 +2093,42 @@
             });
         };
 
+        var meetingActionStatusId;
+        var meetingActionStatus;
+
         $("#actionsTable").on("change", ".MeetingActionStatus", function () {
-            console.log("Status was changed");
+            meetingActionStatusId = $(this).data('meeting-action-status-id'),
+            meetingActionStatus = $(".MeetingActionStatus :selected").attr('class')
             var data = {
-                id: $(this).data('meeting-action-status-id'),
-                status: $(".MeetingActionStatus :selected").attr('class')
+                id: meetingActionStatusId,
+                status: meetingActionStatus
             };
+            console.log(data);
+
             $.post('@Url.Action("UpdateActionStatus", "ActionItem")', data, function (response) {
                 ProcessExceptionMessage(response);
+                if (response.Success) {
+                    var strike;
+                    if (meetingActionStatus === "Discussed") {
+                        strike = {
+                            Id: meetingActionStatusId,
+                            Setting: true
+                        };
+
+                    } else {
+                        strike = {
+                            Id: meetingActionStatusId,
+                            Setting: false
+                        };
+                    };
+                    console.log(strike);
+                    StrikeAction(strike);
+                };
             });
+
+
+
+
         });
 
         $("#actionItemTableContainer").on("change", ".MeetingActionItemStatus", function () {

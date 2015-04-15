@@ -431,7 +431,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = action.Id,
                     Description = action.Description,
                     Order = action.Order,
-                    IsDeleted = action.IsDeleted
+                    IsDeleted = action.IsDeleted,
+                    Status = action.Status
                 });
             }
             return returnable;
