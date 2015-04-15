@@ -6,7 +6,6 @@
 <script src="~/Scripts/jquery.validate.min.js"></script>
 <!--Styling for the jQuery Validator.-->
 <style type="text/css">
-
     label.error {
         i: navy;
     }
@@ -91,79 +90,79 @@
                     <input type="radio" name="existingActionItemNo" id="existingActionItemNo" value="no" checked="checked"> No<br />
                     <label for="existingActionItem"></label>
                     <select id="existingActionItems" class="form-control">
-                       
+
                     </select>
                     <div id="noPreviousMeetingActionsExist"></div>
                     -->
                     <br />
                     <label for="actionItemDescripton" class="control-label">Action:</label><br />
                     <textarea rows="4" cols="50" id="actionItemDescripton" name="actionItemDescripton"></textarea>
-                        <br />
-                        <label for="actionItemDeadline" class="control-label">Deadline:</label>
-                        <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
-                        <br />
-                        <label for="allNations" class="control-label">Manage Actionees:</label><br />
+                    <br />
+                    <label for="actionItemDeadline" class="control-label">Deadline:</label>
+                    <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
+                    <br />
+                    <label for="allNations" class="control-label">Manage Actionees:</label><br />
 
-                        
-                        <label for="selectFromActionees" class="control-label">Select From Actionees</label><br />
-                        <div class="row">
-                            <div class="col-md-4 text-right">
-                                <select id="selectFromActionees" size="5" multiple="multiple"></select>
+
+                    <label for="selectFromActionees" class="control-label">Select From Actionees</label><br />
+                    <div class="row">
+                        <div class="col-md-4 text-right">
+                            <select id="selectFromActionees" size="5" multiple="multiple"></select>
+                        </div>
+                        <div class="col-md-4 text-left">
+                            <div class="btn-group-vertical" role="group">
+                                <button id="addNationToIncludedActionees" class="btn btn-default btn-sm">Include</button>
+                                <button id="addNationToExemptActionees" class="btn btn-default btn-sm">Exempt</button>
                             </div>
-                            <div class="col-md-4 text-left">
+                        </div>
+
+                        <label for="allNationsSCs" class="control-label">All nations and SC's</label>
+                        <br />
+                        <input name="allNationsSCs" id="allNationsSCs" type="checkbox">
+                        <br />
+
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-4 actionItemHideable">
+                            <center>
+                                <label for="selectActionees" class="control-label">Included Actionees</label><br />
+                                <select id="selectActionees" size="5" multiple="multiple">
+                                    <!--Populate via Ajax-->
+                                </select><br />
+                                <button id="deleteIncludedActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
+                            </center>
+                        </div>
+                        <div class="col-md-4 actionItemHideable">
+                            <center>
+                                <br />
                                 <div class="btn-group-vertical" role="group">
-                                    <button id="addNationToIncludedActionees" class="btn btn-default btn-sm">Include</button>
-                                    <button id="addNationToExemptActionees" class="btn btn-default btn-sm">Exempt</button>
+                                    <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
+                                    <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
+                                    <button id="moveActioneeLeft" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></button>
+
                                 </div>
-                            </div>
-
-                            <label for="allNationsSCs" class="control-label">All nations and SC's</label>
-                            <br />
-                            <input name="allNationsSCs" id="allNationsSCs" type="checkbox">
-                            <br />
-
+                            </center>
                         </div>
-                        <hr />
-                        <div class="row">
-                            <div class="col-md-4 actionItemHideable">
-                                <center>
-                                    <label for="selectActionees" class="control-label">Included Actionees</label><br />
-                                    <select id="selectActionees" size="5" multiple="multiple">
-                                        <!--Populate via Ajax-->
-                                    </select><br />
-                                    <button id="deleteIncludedActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
-                                </center>
-                            </div>
-                            <div class="col-md-4 actionItemHideable">
-                                <center>
-                                    <br />
-                                    <div class="btn-group-vertical" role="group">
-                                        <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
-                                        <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
-                                        <button id="moveActioneeLeft" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></button>
+                        <div class="col-md-4">
+                            <center>
+                                <label for="selectExemptions" class="control-label">Exempt Actionees</label><br />
+                                <select id="selectExemptions" size="5" multiple="multiple">
+                                    <!--Populate via JS-->
 
-                                    </div>
-                                </center>
-                            </div>
-                            <div class="col-md-4">
-                                <center>
-                                    <label for="selectExemptions" class="control-label">Exempt Actionees</label><br />
-                                    <select id="selectExemptions" size="5" multiple="multiple">
-                                        <!--Populate via JS-->
-
-                                    </select><br />
-                                    <button id="deleteExemptActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
-                                </center>
-                            </div>
+                                </select><br />
+                                <button id="deleteExemptActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
+                            </center>
                         </div>
+                    </div>
 
-                        <!--This is populated via Ajax-->
-                        <br />
-                        <label for="silentProcedure" class="control-label">Silent Procedure:</label>
-                        <br />
-                        <input name="silentProcedure" id="silentProcedure" type="checkbox">
+                    <!--This is populated via Ajax-->
+                    <br />
+                    <label for="silentProcedure" class="control-label">Silent Procedure:</label>
+                    <br />
+                    <input name="silentProcedure" id="silentProcedure" type="checkbox">
 
-</form>
+                </form>
 
 
 
@@ -251,7 +250,13 @@
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
         <td><span id="actionFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Action" data-toggle="modal" data-target="#freeTextModal">Insert Meeting Comments</button></span></td>
-        <td><button class="{{action-strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">{{action-strike-button-name}}</button></td>
+        <td>
+            <select id="actionStatus{{action-status-id}}" class="MeetingActionStatus" data-meeting-action-status-id="{{data-action-status-id}}">
+                <option class="Discussed">Discussed</option>
+                <option class="NotDiscussed">Not Discussed</option>
+                <option class="Revisited">Revisited</option>
+            </select>
+        </td>
     </tr>
 </script>
 <!--End Template for the Actions-->
@@ -554,7 +559,7 @@
         </div>
         <!--End Report References-->
         <!--======================================================================================-->
-<!--          Contains all the DOM elements to do with the Meeting Actions.               -->
+        <!--          Contains all the DOM elements to do with the Meeting Actions.               -->
         <!------------------------------------------------------------------------------------------>
         <div class="panel panel-success" id="reportActions">
             <div class="panel-heading">
@@ -576,12 +581,14 @@
                             <th>Description</th>
                             <th>Edit</th>
                             <th>Comment</th>
-                            <th>Delete</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
                     <tbody id="addedAction">
                         <!--Populated using Action Template-->
+
                     </tbody>
+                    
                 </table>
             </div>
             <div class="panel-footer" id="addActionSection">
@@ -592,50 +599,50 @@
                         <label for="newSectionTitleName" class="control-label">Title:</label>
                         <input class="form-control" id="newSectionTitleName" name="newSectionTitleName">
                     </div>
-            <button class="btn btn-primary" id="addMeetingAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+                    <button class="btn btn-primary" id="addMeetingAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
 
                 </form>
-    </div>
-</div>
-
-
-<!--======================================================================================-->
-<!--            Contains all the DOM elements to do with the Action Items.                -->
-<!------------------------------------------------------------------------------------------>
-<div class="panel panel-success" id="reportActions">
-    <div class="panel-heading">
-        <h3 class="panel-title">Action Items</h3>
-    </div>
-    <div class="panel-body">
-        <div id="thereAreNoActionItems">
-            <p>No Action Items exist for this meeting.</p>
+            </div>
         </div>
-    </div>
-    <div id="actionItemTableContainer">
-        <table class="table table-condensed">
-            <thead>
-                <tr>
-                    <th>Description</th>
-                    <th>Deadline</th>
-                    <th>Silent Procedure?</th>
-                    <th>Edit</th>
-                    <th>Status</th>
-                    <th>Delete</th>
-                </tr>
-            </thead>
-            <tbody id="actionItemTable">
-                <!--Populated by JS-->
-            </tbody>
-        </table>
-    </div>
-    <div class="panel-footer" id="addActionSection">
-        <button class="btn btn-primary" id="addActionItem" data-toggle="modal" data-target="#newActionItem"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+
+
+        <!--======================================================================================-->
+        <!--            Contains all the DOM elements to do with the Action Items.                -->
+        <!------------------------------------------------------------------------------------------>
+        <div class="panel panel-success" id="reportActions">
+            <div class="panel-heading">
+                <h3 class="panel-title">Action Items</h3>
+            </div>
+            <div class="panel-body">
+                <div id="thereAreNoActionItems">
+                    <p>No Action Items exist for this meeting.</p>
+                </div>
+            </div>
+            <div id="actionItemTableContainer">
+                <table class="table table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Deadline</th>
+                            <th>Silent Procedure?</th>
+                            <th>Edit</th>
+                            <th>Status</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="actionItemTable">
+                        <!--Populated by JS-->
+                    </tbody>
+                </table>
+            </div>
+            <div class="panel-footer" id="addActionSection">
+                <button class="btn btn-primary" id="addActionItem" data-toggle="modal" data-target="#newActionItem"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
             </div>
         </div>
     </div>
 
     <div class="col-md-4" id="previewWindow">
-        
+
     </div>
 </div>
 
@@ -724,7 +731,7 @@
                 item.preventDefault();
             });
 
-            
+
 
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
@@ -892,66 +899,6 @@
                     $(element).parent().removeClass('has-error has-feedback');
                 },
             });
-
-            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $("#addedAction").validate({
-                rules: {
-                    editActionDescription: {
-                        required: true,
-                        maxlength: 256,
-                    },
-                    editActionOrder: {
-                        required: true,
-                        number: true,
-                    }
-                },
-                messages: {
-                    editActionDescription: {
-                        required: "Required!",
-                        maxlength: "Agenda Item cannot be longer than 256 characters!",
-                    },
-                    editActionOrder: {
-                        required: "You cannot leave this blank!",
-                        number: "Please enter a valid position (number)",
-                    },
-                }, highlight: function (element) {
-                    $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function (element) {
-                    $(element).parent().removeClass('has-error has-feedback');
-                },
-            });
-
-
-            //// jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            //// non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            //$("#addActionItemForm").validate({
-            //    rules: {
-            //        actionItemDescripton: {
-            //            required: true,
-            //            maxlength: 256,
-            //        },
-            //        actionItemDeadline: {
-            //            required: true,
-            //            date: true,
-            //        }
-            //    },
-            //    messages: {
-            //        actionItemDescripton: {
-            //            required: "An Agenda Item description is required!",
-            //            maxlength: "Agenda Item description cannot be longer than 256 characters!",
-            //        },
-            //        actionItemDeadline: {
-            //            required: "A Position for the Section Header is required!",
-            //            date: "Please enter a valid date (dd/mm/yyyy)",
-            //        },
-            //    }, highlight: function (element) {
-            //        $(element).parent().addClass('has-error has-feedback');
-            //    }, unhighlight: function (element) {
-            //        $(element).parent().removeClass('has-error has-feedback');
-            //    },
-            //});
-
 
         }); // End document.ready
 
@@ -1679,6 +1626,8 @@
                                 .replace("{{action-strike-button-class}}", "actionUnDelete")
                                 .replace("{{strike-button-colour}}", "btn-danger")
                                 .replace("{{action-strike-button-name}}", "Remove Strike")
+                                .replace('{{action-status-id}}', value.Id)
+                                .replace('{{data-action-status-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             } else {
                                 var templateCopy = $("#reportActionsTemplate").clone().html();
@@ -1692,6 +1641,8 @@
                                 .replace("{{action-strike-button-class}}", "strikeThroughAction")
                                 .replace("{{strike-button-colour}}", "btn-default")
                                 .replace("{{action-strike-button-name}}", "Strike Through")
+                                .replace('{{action-status-id}}', value.Id)
+                                .replace('{{data-action-status-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             }
                             $("#addedAction").append(action);
@@ -2089,7 +2040,7 @@
                 success: function (response) {
                     $('#selectFromActionees').empty();
                     $.each(response, function (key, value) {
-                        
+
                         var option = $('<option/>').val(value.Id).text(value.Abbreviation)
                         $("#selectFromActionees").append(option);
 
@@ -2161,6 +2112,17 @@
             });
         };
 
+        $("#actionsTable").on("change", ".MeetingActionStatus", function () {
+            console.log("Status was changed");
+            var data = {
+                id: $(this).data('meeting-action-status-id'),
+                status: $(".MeetingActionStatus :selected").attr('class')
+            };
+            $.post('@Url.Action("UpdateActionStatus", "ActionItem")', data, function (response) {
+                ProcessExceptionMessage(response);
+            });
+        });
+
         $("#actionItemTableContainer").on("change", ".MeetingActionItemStatus", function () {
             console.log("Status was changed");
             var data = {
@@ -2231,8 +2193,6 @@
                     $("#thereAreNoActionItems").hide();
                     $("#actionItemTableContainer").show();
                     $.each(response, function (key, value) {
-                        console.log("EHHERERHEHRHEHR");
-                        console.log(value);
                         var template = $("#actionItemsTemplate").clone().html();
                         var description = value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription;
                         var silentProcedure = "No";
@@ -2315,10 +2275,10 @@
                         $("#selectActionees").empty();
                         $(".actionItemHideable").hide();
                     };
-                    
+
                     editedActionItemId = response.ActionItemId;
                     editedActionItemNumber = response.ActionItemNumber;
-                    
+
                     // This code removes nations that are already in the exempt or allowed list.
                     $.each(response.Nations, function (key, value) {
                         if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
@@ -2395,7 +2355,7 @@
             }
         });
 
-        
+
         $("#allNationsSCs").on("change", function () {
             if (this.checked) {
                 $("#addNationToIncludedActionees").prop("disabled", true);

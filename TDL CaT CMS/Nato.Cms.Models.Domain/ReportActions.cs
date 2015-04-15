@@ -34,6 +34,11 @@ namespace Nato.Cms.Models.Domain
         public string FreeText { get; set; }
 
         /// <summary>
+        /// The Status for the Record of Meetings Action.
+        /// </summary>
+        public string Status { get; set; }
+
+        /// <summary>
         /// Foreign key - Action belongs to a Report Agenda Item.
         /// </summary>
         [ForeignKey("ReportAgendaItem")]
