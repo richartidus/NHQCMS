@@ -707,10 +707,8 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="membershipUser">The ASP.NET membership account to use for the user.</param>
         /// <param name="profile">The ASP.NET profile to use for the user.</param>
         /// <param name="cmsUser">The internal CMS account to use for the user.</param>
-        /// <param name="userRepository">The user repository to use to save CMS User models.</param>
-        /// <param name="accountRepository">The account repository for working with accounts.</param>
-        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser,
-            UnitOfWork unitOfWork)
+        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
+        public SystemUser(MembershipUser membershipUser, IUserProfile profile, User cmsUser, UnitOfWork unitOfWork)
         {
             m_membershipUser = membershipUser;
             m_profile = profile;
@@ -892,7 +890,8 @@ namespace Nato.Cms.Domain.Services.UserService
         {
             if (m_membershipUser == null)
             {
-                m_membershipUser = MembershipUserHelper.CreateUser(m_cmsUser, password, m_unitOfWork.GetRepository<User>(), membershipService, profileService);
+                m_membershipUser = MembershipUserHelper.CreateUser(
+                    m_cmsUser, password, m_unitOfWork.GetRepository<User>(), membershipService, profileService);
             }
 
             ClearCreationToken();
@@ -989,8 +988,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="user">The user to get the SystemUser for.</param>
         /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
         /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
-        /// <param name="userRepository">Repository for working with CMS users.</param>
-        /// <param name="accountRepository">Repository for working with CMS accounts.</param>
+        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         /// <returns>SystemUser for the user if found, null otherwise.</returns>
         public static SystemUser GetByUser(User user,
             IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
@@ -1017,8 +1015,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="creationToken">The creation token of the user to find.</param>
         /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
         /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
-        /// <param name="userRepository">Repository for working with CMS users.</param>
-        /// <param name="accountRepository">Repository for working with CMS accounts.</param>
+        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         /// <returns>SystemUser for the user if the creation token exists, null otherwise.</returns>
         public static SystemUser GetByCreationToken(string creationToken,
             IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
@@ -1033,8 +1030,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="membershipService">The service to use for accessing ASP.NET membership data.</param>
         /// <param name="profileService">The service to use for accessing ASP.NET profile data.</param>
-        /// <param name="userRepository">Repository for working with CMS users.</param>
-        /// <param name="accountRepository">Repository for working with CMS accounts.</param>
+        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         /// <returns>SystemUser for the currently logged in user.</returns>
         public static SystemUser GetCurrentUser(IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
         {
@@ -1052,8 +1048,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="id">The database ID of the users CMS account.</param>
         /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
         /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
-        /// <param name="userRepository">The repository to use for accessing CMS user data.</param>
-        /// <param name="accountRepository">The repository to use for accessing CMS account data.</param>
+        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
         /// <returns>SystemUser for the passed CMS user id.</returns>
         public static SystemUser GetUserByCmsId(int id,
             IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
