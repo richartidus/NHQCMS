@@ -4,6 +4,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
@@ -64,16 +65,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        public void CheckInDraft(Revision draftRevision, Stream fileStream, string checkInComment)
+        public void CheckInDraft(Revision draftRevision, Stream fileStream, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
         {
             try
             {
                 var file = GetDraftRevisionFile(draftRevision);
-                CheckInExistingDraftFile(file, fileStream, checkInComment);
+                CheckInExistingDraftFile(file, draftRevision, fileStream, checkInComment);
             }
             catch (RevisionFileNotFoundException)
             {
                 CheckInNewDraftFile(draftRevision, fileStream, checkInComment);
+                var cmsFile = new Nato.Cms.Models.Domain.File(draftRevision.Document.DocumentNumber, unitOfWork.GetRepository<FileType>().GetDocx(), author.CmsUser);
+                draftRevision.AttachFile(cmsFile);
+                unitOfWork.GetRepository<Revision>().Save(draftRevision);
             }
             catch (ServerException exception)
             {
@@ -81,6 +85,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     || exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
                 {
                     CheckInNewDraftFile(draftRevision, fileStream, checkInComment);
+                    var cmsFile = new Nato.Cms.Models.Domain.File(draftRevision.Document.DocumentNumber + ".docx", unitOfWork.GetRepository<FileType>().GetDocx(), author.CmsUser);
+                    draftRevision.AttachFile(cmsFile);
+                    unitOfWork.GetRepository<Revision>().Save(draftRevision);
                 }
                 else
                 {
@@ -95,10 +102,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
             sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment);
         }
 
-        private void CheckInExistingDraftFile(SharePointFile file, Stream fileStream, string checkInComment)
+        private void CheckInExistingDraftFile(SharePointFile file, Revision draftRevision, Stream fileStream, string checkInComment)
         {
             var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = fileStream };
             file.SaveBinary(fileSaveInformation);
+
+            var fields = file.ListItemAllFields;
+            fields["Classification"] = draftRevision.Classification.Name;
+            fields["Releasability"] = draftRevision.Releasability.Name;
+            fields["DocumentDate"] = DateTime.Now.ToString("u");
+            fields["DocumentNumber"] = draftRevision.Document.DocumentNumberBase;
+            fields["Meeting"] = draftRevision.Meeting.Number;
+            fields["Revision"] = draftRevision.RevisionNumber;
+            fields["Originator"] = draftRevision.Document.Originator.Abbreviation;
+            fields["DocumentGroup"] = draftRevision.Meeting.Group.DocumentPrefix;
+            fields["Title"] = draftRevision.Document.Title;
+            fields.Update();
 
             file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
             m_context.ExecuteQuery();

@@ -366,7 +366,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var context = sharePointFactory.GetSharePointContext();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(context);
-                documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage);
+                documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage, UnitOfWork, GetCurrentUser());
 
                 var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
                 var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
