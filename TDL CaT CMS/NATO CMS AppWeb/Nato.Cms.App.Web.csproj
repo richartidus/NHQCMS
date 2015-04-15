@@ -669,7 +669,6 @@
     <Content Include="Views\User\_DetailsDisplay.cshtml" />
     <Content Include="Views\NatoBody\Delete.cshtml" />
     <Content Include="Views\Agenda\_Actions.cshtml" />
-    <Content Include="Views\Agenda\_ActionsBlank.cshtml" />
     <Content Include="Views\Agenda\_AddAction.cshtml" />
     <Content Include="Views\Agenda\_EditAction.cshtml" />
     <Content Include="Views\SupportStaff\Index.cshtml" />
@@ -695,6 +694,7 @@
     <Content Include="Views\Group\Edit.cshtml" />
     <Content Include="Views\ActionItemStatus\Index.cshtml" />
     <Content Include="Views\ActionItemStatus\Respond.cshtml" />
+    <Content Include="Views\Agenda\_ActionsBlank.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -227,6 +227,7 @@
         var data = {
             Id: ActionItemId
         };
+        console.log(data);
         $.post('@Url.Action("DeleteActionItem", "ActionItem")', data, function (data) {
             GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
         });
@@ -454,7 +455,7 @@
     });
 
     var ActionItemId = null;
-    $("#actionItemTableContainer").on("click", ".ActionItemDelete", function () {
+    $("#actionItemTableContainer").on("click", ".DeleteAction", function () {
         var id = $(this).data("reference-id");
         ActionItemId = id;
         console.log(id);
