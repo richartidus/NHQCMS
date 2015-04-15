@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Models.Domain;
 using System;
+using Nato.Cms.App.Web.Users.Exceptions;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.MembershipService;
 

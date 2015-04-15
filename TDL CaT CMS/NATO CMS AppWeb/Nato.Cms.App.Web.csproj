@@ -311,6 +311,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Users\AspNet\MembershipUserHelper.cs" />
+    <Compile Include="Users\Exceptions\UserNotLoggedInException.cs" />
     <Compile Include="Users\SystemUser.cs" />
     <Compile Include="Models\CommentSheetViewModel.cs" />
     <Compile Include="Models\LogInViewModel.cs" />
