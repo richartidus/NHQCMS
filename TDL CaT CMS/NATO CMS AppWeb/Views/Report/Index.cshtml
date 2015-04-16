@@ -239,7 +239,7 @@
         <td>{{type}}</td>
         <td>{{documentname}}</td>
         <td><span id="reportFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Reference" data-toggle="modal" data-target="#freeTextModal">Insert Meeting Comments</button></span></td>
-        <td><button class="{{strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">{{strike-button-name}}</button></td>
+        <td><input type="checkbox" {{checked}} class="{{strike-button-class}} removeAgendaStrike btn btn-xs" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}" /></td>
     </tr>
 </script>
 <!--End Template for the References-->
@@ -274,7 +274,7 @@
                 <option class="Revisited">Revisited</option>
             </select>
         </td>
-        <td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>
+        @*<td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>*@
     </tr>
 </script>
 <!--End template for the Action Items-->
@@ -549,7 +549,7 @@
                                 <th>Type</th>
                                 <th>Document Name</th>
                                 <th>Comment</th>
-                                <th>Delete</th>
+                                <th>Mark for Deletion</th>
                             </tr>
                         </thead>
                         <tbody id="addedReference"></tbody>
@@ -627,7 +627,7 @@
                             <th>Silent Procedure?</th>
                             <th>Edit</th>
                             <th>Status</th>
-                            <th>Delete</th>
+                            @*<th>Delete</th>*@
                         </tr>
                     </thead>
                     <tbody id="actionItemTable">
@@ -1531,9 +1531,10 @@
                     .replace('{{delete}}', value.Id)
                     .replace('{{decrease-id}}', value.Id)
                     .replace('{{increase-id}}', value.Id)
-                    .replace('{{strike-button-colour}}', "btn-danger")
+
                     .replace('{{strike-button-name}}', "Remove Strike")
                     .replace('{{strike-button-class}}', "removeStrike")
+                        .replace('{{checked}}', "checked")
                     .replace('{{comment}}', value.Id);
                 } else {
                     var html = templateCopy
@@ -1545,9 +1546,10 @@
                     .replace('{{delete}}', value.Id)
                     .replace('{{decrease-id}}', value.Id)
                     .replace('{{increase-id}}', value.Id)
-                    .replace('{{strike-button-colour}}', "btn-default")
+
                     .replace('{{strike-button-name}}', "Strike Through")
                     .replace('{{strike-button-class}}', "deleteReference")
+                        .replace('{{checked}}', "")
                     .replace('{{comment}}', value.Id);
                 }
 
@@ -2024,7 +2026,7 @@
 
                         var option = $('<option/>').val(value.Id).text(value.Abbreviation)
                         $("#selectFromActionees").append(option);
-
+                        $("option:selected", this).attr('class')
                     });
                     console.log(id);
                     GetActionItemForEditing(id);
