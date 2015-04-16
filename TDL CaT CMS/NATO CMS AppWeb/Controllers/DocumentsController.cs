@@ -19,7 +19,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Group = Nato.Cms.Models.Domain.Group;
@@ -33,7 +32,14 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentsController : CmsController
     {
+        /// <summary>
+        /// Service for handling mail messages.
+        /// </summary>
         private readonly IMailHandler m_mailHandler;
+
+        /// <summary>
+        /// Service for generating system URLs.
+        /// </summary>
         private readonly IUrlService m_urlService;
 
         /// <summary>
@@ -54,6 +60,12 @@ namespace Nato.Cms.App.Web.Controllers
             m_urlService = urlService;
         }
 
+        private ClientContext GetSharePointContext()
+        {
+            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
+            return sharePointFactory.GetSharePointContext();
+        }
+
         /// <summary>
         /// Gets a view containing a table of draft documents.
         /// </summary>
@@ -68,27 +80,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             var group = GetRepository<Group>().Get(id);
             var currentUser = GetCurrentUser();
+            var participatingEntity = currentUser.CmsUser.GetParticipatingEntity();
             var userRole = currentUser.GetRoleInGroup(group);
 
-            var draftRevisions = GetRepository<Revision>().Get(revision =>
-                revision.Status == RevisionStatus.Draft
-                && revision.Meeting.Group.Id == group.Id);
-
-            switch (userRole)
-            {
-                case Account.Roles.Administrator:
-                case Account.Roles.Manager:
-                    //Group administrators / managers can see all draft documents for the group, no filtering needed.
-                    break;
-                case Account.Roles.HeadOfDelegation:
-                case Account.Roles.User:
-                    //HoDs and users can only see drafts for their own nationality; filter results here.
-                    draftRevisions = draftRevisions.Where(revision =>
-                        revision.Document.Originator.Id == currentUser.CmsUser.GetParticipatingEntity().Id);
-                    break;
-                default:
-                    throw new NotImplementedException(string.Format("Current users role ({0}) is not implemented.", userRole));
-            }
+            var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork);
+            var draftRevisions = documentLoader.GetDraftRevisionsForRole(group, userRole, participatingEntity);
 
             draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
 
@@ -148,26 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
             return draftUsers;
         }
 
-        private bool UserCanEditDrafts(SystemUser user, Group group, DocumentOwner participatingEntity)
-        {
-            var userCanEditDrafts = false;
-
-            var userRoleInGroup = user.GetRoleInGroup(group);
-
-            switch (userRoleInGroup)
-            {
-                case Account.Roles.Administrator:
-                case Account.Roles.Manager:
-                    userCanEditDrafts = true;
-                    break;
-                case Account.Roles.HeadOfDelegation:
-                case Account.Roles.User:
-                    userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == participatingEntity.Id;
-                    break;
-            }
-
-            return userCanEditDrafts;
-        }
+        
 
         /// <summary>
         /// Checks the draft revision of a document out of SharePoint to the current user.
@@ -190,16 +167,13 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
                 {
                     throw new UnauthorizedAccessException(
                         "User does not have the correct permissions to check out the draft.");
                 }
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
-                var context = sharePointFactory.GetSharePointContext();
-
-                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
                 documentSharePointConnector.CheckOutDraft(revision);
 
                 var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
@@ -259,16 +233,13 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
                 {
                     throw new UnauthorizedAccessException(
                         "User does not have the correct permissions to check out the draft.");
                 }
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
-                var context = sharePointFactory.GetSharePointContext();
-
-                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
                 documentSharePointConnector.DraftDiscardCheckOut(revision);
 
                 var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
@@ -312,15 +283,12 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
                 {
                     throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
                 }
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
-                var context = sharePointFactory.GetSharePointContext();
-
-                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
                 var documentStream = documentSharePointConnector.GetDraftStream(revision);
 
                 result = new FileStreamResult(documentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
@@ -357,15 +325,12 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
                 {
                     throw new UnauthorizedAccessException("User does not have the correct permissions to check in the draft.");
                 }
 
-                var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
-                var context = sharePointFactory.GetSharePointContext();
-
-                var documentSharePointConnector = new DocumentSharePointConnector(context);
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
                 documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage, UnitOfWork, GetCurrentUser());
 
                 var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
@@ -448,12 +413,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Document(int id)
         {
             var document = GetRepository<Document>().Get(id);
-            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(document);
             var viewModel = builder.Build(document, GetCurrentUser(),
-                sharePointFactory.GetSharePointContext(), MembershipService, ProfileService, UnitOfWork);
+                GetSharePointContext(), MembershipService, ProfileService, UnitOfWork);
 
             return View(builder.ViewName, viewModel);
         }

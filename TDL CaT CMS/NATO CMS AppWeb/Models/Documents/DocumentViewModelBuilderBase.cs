@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 return;
             }
 
-            var documentLoader = new DocumentLoader(m_sharePointContext);
+            var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork);
             var sharePointFile = default(SharePointFile);
 
             var draftViewModel = new DocumentsDraftViewModel

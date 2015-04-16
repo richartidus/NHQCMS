@@ -9,6 +9,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
+using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -131,6 +132,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             return streamResult.Value;
+        }
+
+        public static bool UserCanEditDrafts(SystemUser user, Group group, DocumentOwner documentOwner)
+        {
+            var userCanEditDrafts = false;
+
+            var userRoleInGroup = user.GetRoleInGroup(group);
+
+            switch (userRoleInGroup)
+            {
+                case Account.Roles.Administrator:
+                case Account.Roles.Manager:
+                    userCanEditDrafts = true;
+                    break;
+                case Account.Roles.HeadOfDelegation:
+                case Account.Roles.User:
+                    userCanEditDrafts = user.CmsUser.GetParticipatingEntity().Id == documentOwner.Id;
+                    break;
+            }
+
+            return userCanEditDrafts;
         }
     }
 }
