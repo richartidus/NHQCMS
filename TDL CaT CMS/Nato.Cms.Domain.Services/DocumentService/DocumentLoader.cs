@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using File = Microsoft.SharePoint.Client.File;
@@ -37,17 +38,30 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_unitOfWork = unitOfWork;
         }
 
-        public IEnumerable<Revision> GetDraftRevisionsForRole(CmsGroup group, Account.Roles role, DocumentOwner usersParticipatingEntity)
+        /// <summary>
+        /// Gets a IEnumerable of draft revisions that a user can work with in a specific group.
+        /// </summary>
+        /// <param name="group">The group the drafts belong to.</param>
+        /// <param name="user">The user that needs permissions to work with the drafts.</param>
+        /// <returns>IEnumerable of draft revisions that the user has permission to work with.</returns>
+        public IEnumerable<Revision> GetDraftRevisionsForUser(CmsGroup group, SystemUser user)
         {
             var draftRevisions = m_unitOfWork.GetRepository<Revision>().Get(revision =>
                 revision.Meeting.Group.Id == group.Id
                 && revision.Status == RevisionStatus.Draft);
 
-            draftRevisions = FilterDraftRevisionsForRole(draftRevisions, role, usersParticipatingEntity.Id);
+            draftRevisions = FilterDraftRevisionsForRole(draftRevisions, user.GetRoleInGroup(group), user.ParticipatingEntity.Id);
 
             return draftRevisions;
         }
 
+        /// <summary>
+        /// Filters an enumerable of draft revisions to contain only drafts a user has permission to work with.
+        /// </summary>
+        /// <param name="unfilteredRevisions">IEnumerable of the unfiltered draft revisions collection.</param>
+        /// <param name="role">The role the user has within the group the drafts belong to.</param>
+        /// <param name="participatingEntityId">Database ID of the users participating entity.</param>
+        /// <returns>Filtered list depending on the users role in the group and the participating entity they belong to.</returns>
         private IEnumerable<Revision> FilterDraftRevisionsForRole(IEnumerable<Revision> unfilteredRevisions, Account.Roles role, int participatingEntityId)
         {
             switch (role)

@@ -60,6 +60,10 @@ namespace Nato.Cms.App.Web.Controllers
             m_urlService = urlService;
         }
 
+        /// <summary>
+        /// Gets a SharePoint context for the current user.
+        /// </summary>
+        /// <returns>SharePoint context for the current user.</returns>
         private ClientContext GetSharePointContext()
         {
             var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
@@ -78,17 +82,21 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var group = GetRepository<Group>().Get(id);
-            var currentUser = GetCurrentUser();
-            var participatingEntity = currentUser.CmsUser.GetParticipatingEntity();
-            var userRole = currentUser.GetRoleInGroup(group);
+            try
+            {
+                var group = GetRepository<Group>().Get(id);
+                
+                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork);
 
-            var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork);
-            var draftRevisions = documentLoader.GetDraftRevisionsForRole(group, userRole, participatingEntity);
+                var draftRevisions = documentLoader.GetDraftRevisionsForUser(group, GetCurrentUser());
+                draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
 
-            draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
-
-            result = View("Drafts", GetDocumentDraftListViewModel(group, draftRevisions));
+                result = View("Drafts", GetDocumentDraftListViewModel(group, draftRevisions));
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
 
             return result;
         }
@@ -206,12 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Document Not Found",
-                    Message = "The requested document does not exist within the system."
-                };
-                result = errorView.ErrorViewResult;
+                result = HttpNotFound("Requested item could not be found.");
             }
 
             return result;
@@ -256,12 +259,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Document Not Found",
-                    Message = "The requested document does not exist within the system."
-                };
-                result = errorView.ErrorViewResult;
+                result = HttpNotFound("Requested item could not be found.");
             }
 
             return result;
@@ -298,12 +296,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Document Not Found",
-                    Message = "The requested document does not exist within the system."
-                };
-                result = errorView.ErrorViewResult;
+                result = HttpNotFound("Requested item could not be found.");
             }
 
             return result;
@@ -363,12 +356,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Document Not Found",
-                    Message = "The requested document does not exist within the system."
-                };
-                result = errorView.ErrorViewResult;
+                result = HttpNotFound("Requested item could not be found.");
             }
 
             return result;

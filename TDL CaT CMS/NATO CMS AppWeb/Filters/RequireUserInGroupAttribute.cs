@@ -38,25 +38,34 @@ namespace Nato.Cms.App.Web.Filters
 
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
-            var groupId = IdProperty ?? Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(GroupIdProperty).AttemptedValue);
-
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var groupRepository = kernel.Get<GenericRepository<Cms.Models.Domain.Group>>();
-
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
-
-            var group = groupRepository.Get(groupId);
-            
-            if(!currentUser.IsActiveInGroup(group))
+            try
             {
-                var errorAlert = new ErrorAlertView
-                {
-                    Title = "Access Denied",
-                    Message = "You are not a member of the required group."
-                };
+                var groupId = IdProperty ??
+                              Convert.ToInt32(
+                                  filterContext.Controller.ValueProvider.GetValue(GroupIdProperty).AttemptedValue);
 
-                filterContext.Result = errorAlert.ErrorViewResult;
+                var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+                var groupRepository = kernel.Get<GenericRepository<Cms.Models.Domain.Group>>();
+
+                var currentUser = SystemUser.GetCurrentUser(
+                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
+
+                var group = groupRepository.Get(groupId);
+
+                if (!currentUser.IsActiveInGroup(group))
+                {
+                    var errorAlert = new ErrorAlertView
+                    {
+                        Title = "Access Denied",
+                        Message = "You are not a member of the required group."
+                    };
+
+                    filterContext.Result = errorAlert.ErrorViewResult;
+                }
+            }
+            catch (EntityNotFoundException)
+            {
+                filterContext.Result = new HttpNotFoundResult("Requested group does not exist.");
             }
         }
     }
