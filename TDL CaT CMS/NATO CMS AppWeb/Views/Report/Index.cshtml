@@ -1802,6 +1802,7 @@
                     } else {
                         ProcessExceptionMessage(response);
                     }
+                    CheckIfAgendaItemShouldBeDeleted();
                 },
                 fail: function () {
                     console.warn("Removal of Strike Reference entered Fail function!");
@@ -1823,6 +1824,7 @@
                     } else {
                         ProcessExceptionMessage(response);
                     }
+                    //CheckIfAgendaItemShouldBeDeleted();
                 },
                 fail: function () {
                     console.warn("Removal of Strike Reference entered Fail function!");
@@ -2126,6 +2128,7 @@
                     console.log(strike);
                     StrikeAction(strike);
                 };
+                CheckIfAgendaItemShouldBeDeleted();
             });
 
 
@@ -2424,5 +2427,26 @@
             })
         });
 
+
+        function CheckIfAgendaItemShouldBeDeleted() {
+            var data = {
+                id: $('#dropDownAgenda :selected').val()
+            };
+            $.getJSON('@Url.Action("ShouldAgendaItemBeDeleted", "Report")', data, function (response) {
+                if (response.Result) {
+                    var data = {
+                        Id: $("#dropDownHeader :selected").val(),
+                        Setting: true
+                    };
+                    StrikeAgendaItem(data);
+                } else {
+                    var data = {
+                        Id: $("#dropDownHeader :selected").val(),
+                        Setting: false
+                    };
+                    StrikeAgendaItem(data);
+                };
+            });
+        };
     }());
 </script>

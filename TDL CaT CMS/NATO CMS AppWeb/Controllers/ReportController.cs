@@ -48,6 +48,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Given an Agenda Item, check if all the child elements have been deleted, and if so
+        /// mark the Agenda Item as deleted.
+        /// </summary>
+        /// <param name="id">The Id of the Agenda Item</param>
+        /// <returns>True if the Section header needs to be deleted, false if it should be set as not deleted.</returns>
+        public JsonResult ShouldAgendaItemBeDeleted(int id)
+        {
+            var actions = GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
+            var references = GetRepository<ReportReference>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
+            var result = default(bool);
+            if (actions.Count() == 0 && references.Count() == 0)
+            {
+                result = true;
+            }
+            return Json(new { Result = result }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
         /// Returns all the section headers for a given meeting.
         /// </summary>
         /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
@@ -856,5 +874,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return sectionHeader;
         }
+
+        
     }
 }
