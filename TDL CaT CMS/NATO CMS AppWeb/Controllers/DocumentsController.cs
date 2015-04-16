@@ -139,21 +139,6 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModels;
         }
 
-
-        private IEnumerable<User> GetDraftUsers(Group group, DocumentOwner owner)
-        {
-            var users = GetRepository<Account>().Get(account =>
-                account.Group.Id == group.Id
-                && account.Status == Account.AccountStatus.Activated
-                && account.Role != Account.Roles.Administrator
-                && account.Role != Account.Roles.Manager)
-                .Select(account => account.User).ToList();
-
-            var draftUsers = users.Where(user => user.GetParticipatingEntity().Id == owner.Id).ToList();
-
-            return draftUsers;
-        }
-
         /// <summary>
         /// Checks the draft revision of a document out of SharePoint to the current user.
         /// </summary>
@@ -168,30 +153,13 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-                var revision = document.GetDraft();
-
-                if (revision == null)
-                {
-                    throw new Exception("No draft revision.");
-                }
-
-                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
-                {
-                    throw new UnauthorizedAccessException(
-                        "User does not have the correct permissions to check out the draft.");
-                }
+                var currentUser = GetCurrentUser();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-                documentSharePointConnector.CheckOutDraft(revision);
+                documentSharePointConnector.CheckOutDraft(document, currentUser);
 
-                var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
-                var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
-                foreach (var user in usersToNotify)
-                {
-                    notificationService.CreateNotification(user, Notification.Categories.Information,
-                        string.Format("Draft document '{0}' has been checked out by {1} {2}.",
-                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents", "Document", document.Id);
-                }
+                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+                notificationService.NotifyDraftCheckedOut(document, currentUser);
 
                 TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
@@ -211,6 +179,10 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     throw;
                 }
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Requested document does not contain a draft revision.");
             }
             catch (EntityNotFoundException)
             {
@@ -302,6 +274,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
+        /// </summary>
+        /// <param name="file">The uploaded file to verify.</param>
+        /// <returns>True if file type is in the system, false otherwise.</returns>
         private bool CheckedUploadedFile(HttpPostedFileBase file)
         {
             var fileExtension = Path.GetExtension(file.FileName).Replace(".", "");

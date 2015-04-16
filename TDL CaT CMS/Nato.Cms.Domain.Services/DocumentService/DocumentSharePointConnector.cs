@@ -13,13 +13,46 @@ using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
+    /// <summary>
+    /// Class for working with SharePoint documents related to a document within the CMS database.
+    /// </summary>
     public class DocumentSharePointConnector
     {
+        /// <summary>
+        /// Context to use when working with SharePoint.
+        /// </summary>
         private readonly ClientContext m_context;
 
+        /// <summary>
+        /// Create a new instance of DocumentSharePointConnector.
+        /// </summary>
+        /// <param name="context">The SharePoint context to work with.</param>
         public DocumentSharePointConnector(ClientContext context)
         {
             m_context = context;
+        }
+
+        /// <summary>
+        /// Checks out a draft to a user.
+        /// </summary>
+        /// <param name="document">The document containing the draft to check out.</param>
+        /// <param name="user">The user to check the draft out to.</param>
+        public void CheckOutDraft(Document document, SystemUser user)
+        {
+            var revision = document.GetDraft();
+
+            if (revision == null)
+            {
+                throw new RevisionNotFoundException("No draft revision.");
+            }
+
+            if (!UserCanEditDrafts(user, revision.Meeting.Group, document.Originator))
+            {
+                throw new UnauthorizedAccessException(
+                    "User does not have the correct permissions to check out the draft.");
+            }
+
+            CheckOutDraft(revision);
         }
 
         private SharePointFile GetDraftRevisionFile(Revision draftRevision)
