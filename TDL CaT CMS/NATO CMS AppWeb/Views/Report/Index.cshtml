@@ -275,6 +275,7 @@
             </select>
         </td>
         @*<td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>*@
+        <td><input type="checkbox" {{checked}} class="ActionItemCarryOver" data-reference-id="{{reference-id}}" /></td>
     </tr>
 </script>
 <!--End template for the Action Items-->
@@ -394,7 +395,7 @@
 
                     </form>
                     <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    <button class="btn btn-danger" id="deleteSectionHeader" data-toggle="modal" data-target="#deleteSectionHeaderModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+                    @*<button class="btn btn-danger" id="deleteSectionHeader" data-toggle="modal" data-target="#deleteSectionHeaderModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>*@
                     <br>
                     <br>
                 </li>
@@ -492,7 +493,7 @@
 
                     </form>
                     <button class="btn btn-info" id="updateAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    <button class="btn btn-danger" id="deleteAgendaItem" data-toggle="modal" data-target="#deleteAgendaItemModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+                    @*<button class="btn btn-danger" id="deleteAgendaItem" data-toggle="modal" data-target="#deleteAgendaItemModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>*@
                     <br>
                     <br>
                 </li>
@@ -628,6 +629,7 @@
                             <th>Edit</th>
                             <th>Status</th>
                             @*<th>Delete</th>*@
+                            <th>Carry Over to Next Meeting</th>
                         </tr>
                     </thead>
                     <tbody id="actionItemTable">
@@ -1166,7 +1168,9 @@
                         $("#ReferenceView").show();
                         $("#reportSectionHeaders").show();
                         // Anything that belongs to an Agenda should now become visible within the DOM.
+                        console.log("flgkjsdflgkjsdflkgjsljl" + currentlySelectedId);
                         if (currentlySelectedId != null) {
+                            console.log("this is now the id to switch to... " + currentlySelectedId)
                             $("#dropDownAgenda").val(currentlySelectedId);
 
                         }
@@ -1202,7 +1206,7 @@
 
         function CheckAgendaForCurrentlySelectedDeleted() {
             if ($("#dropDownAgenda :selected").data("report-agenda-item-status")) {
-                $("#agendaItemUnDeleteButton").show();
+                //$("#agendaItemUnDeleteButton").show();
             }
             else {
                 $("#agendaItemUnDeleteButton").hide();
@@ -1211,7 +1215,7 @@
 
         function CheckSectionHeaderForCurrentlySelectedDeleted() {
             if ($("#dropDownHeader :selected").data("report-section-header-status")) {
-                $("#sectionHeaderUnDeleteButton").show();
+                //$("#sectionHeaderUnDeleteButton").show();
             }
             else {
                 $("#sectionHeaderUnDeleteButton").hide();
@@ -1802,7 +1806,7 @@
                     } else {
                         ProcessExceptionMessage(response);
                     }
-                    CheckIfAgendaItemShouldBeDeleted();
+                    //CheckIfAgendaItemShouldBeDeleted();
                 },
                 fail: function () {
                     console.warn("Removal of Strike Reference entered Fail function!");
@@ -1834,7 +1838,7 @@
 
         $("#deleteAgendaItemModal").on("click", "#strikeThroughAgendaItem", function () {
             var data = {
-                Id: $("#dropDownHeader :selected").val(),
+                Id: $("#dropDownAgenda :selected").val(),
                 Setting: true
             };
             StrikeAgendaItem(data);
@@ -1848,12 +1852,14 @@
                 success: function (response) {
                     if (response.Success) {
                         console.log("Agenda Item successfully striked through");
-                        UpdateAgendaItemDropDown(data.Id);
+                        var id = $("#dropDownAgenda :selected").val();
+                        UpdateAgendaItemDropDown(id);
                         GetReportActions();
                         GetAgendaReferences();
                     } else {
                         ProcessExceptionMessage(response);
                     }
+                    //CheckIfSectionHeaderShouldBeDeleted();
                 },
                 fail: function () {
                     console.warn("Agenda Item failed to strike through!");
@@ -2128,7 +2134,6 @@
                     console.log(strike);
                     StrikeAction(strike);
                 };
-                CheckIfAgendaItemShouldBeDeleted();
             });
 
 
@@ -2221,6 +2226,8 @@
                             .replace('{{delete-action-item}}', value.Id)
                             .replace('{{edit-action-item}}', value.Id)
                             .replace('{{action-item-status-id}}', value.Id)
+                            .replace('{{checked}}', value.Checked)
+                            .replace('{{reference-id}}', value.Id)
                             .replace('{{data-action-item-status-id}}', value.Id);
                         $('#actionItemTable').append(row);
                         $('#actionItemStatus' + value.Id + ' ' + '.' + value.Status).attr('selected', 'selected');
@@ -2427,26 +2434,21 @@
             })
         });
 
-
-        function CheckIfAgendaItemShouldBeDeleted() {
-            var data = {
-                id: $('#dropDownAgenda :selected').val()
-            };
-            $.getJSON('@Url.Action("ShouldAgendaItemBeDeleted", "Report")', data, function (response) {
-                if (response.Result) {
-                    var data = {
-                        Id: $("#dropDownHeader :selected").val(),
-                        Setting: true
-                    };
-                    StrikeAgendaItem(data);
-                } else {
-                    var data = {
-                        Id: $("#dropDownHeader :selected").val(),
-                        Setting: false
-                    };
-                    StrikeAgendaItem(data);
+        $('#actionItemTableContainer').on("click", ".ActionItemCarryOver", function () {
+            if ($(this).prop('checked')) {
+                var data = {
+                    Id: $(this).data('reference-id'),
+                    Value: true
                 };
-            });
-        };
+                $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
+            } else {
+                var data = {
+                    Id: $(this).data('reference-id'),
+                    Value: false
+                };
+                $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
+            };
+        });
+
     }());
 </script>

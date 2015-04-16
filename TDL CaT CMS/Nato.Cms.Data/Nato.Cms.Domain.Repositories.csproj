@@ -476,6 +476,10 @@
     <Compile Include="Migrations\201504151447549_AddedStatusPropertyToReportAction.Designer.cs">
       <DependentUpon>201504151447549_AddedStatusPropertyToReportAction.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs" />
+    <Compile Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.Designer.cs">
+      <DependentUpon>201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -993,6 +997,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504151447549_AddedStatusPropertyToReportAction.resx">
       <DependentUpon>201504151447549_AddedStatusPropertyToReportAction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.resx">
+      <DependentUpon>201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

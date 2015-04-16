@@ -49,6 +49,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string Status { get; set; }
 
+        public bool CarryOver { get; set; }
+        
         /// <summary>
         /// Foreign key for an Action Item.
         /// </summary>
@@ -79,5 +81,7 @@ namespace Nato.Cms.Models.Domain
         public virtual Report ReportAgendaItem { get; set; }
 
         public virtual AgendaItem AgendaItem { get; set; }
+
+
     }
 }

@@ -46,6 +46,13 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        public void SetActionItemCarryOver(int Id, bool Value)
+        {
+            var meetingActionItem = GetRepository<MeetingActionItem>().Get(ai => ai.Id == Id).FirstOrDefault();
+            meetingActionItem.CarryOver = Value;
+            GetRepository<MeetingActionItem>().Save(meetingActionItem);
+        }
+
         /// <summary>
         /// Saves a new Meeting Action Item with a new Action Item, or carries forward a 
         /// previous meetings Action Item with either the same Meeting Action Item or 
@@ -76,7 +83,8 @@ namespace Nato.Cms.App.Web.Controllers
                     SilenceProcedure = viewModel.SilenceProcedure,
                     All = viewModel.All,
                     ReportAgendaItemId = viewModel.AgendaItemId,
-                    Status = "NotDiscussed"
+                    Status = "NotDiscussed",
+                    CarryOver = true
                 };
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
@@ -562,7 +570,8 @@ namespace Nato.Cms.App.Web.Controllers
                 SilenceProcedure = meetingActionItem.SilenceProcedure,
                 MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
                 All = meetingActionItem.All,
-                Status = meetingActionItem.Status
+                Status = meetingActionItem.Status,
+                Checked = (meetingActionItem.CarryOver) ? "checked" : ""
             };
             return actionItemViewModel;
         }

@@ -53,16 +53,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the Agenda Item</param>
         /// <returns>True if the Section header needs to be deleted, false if it should be set as not deleted.</returns>
-        public JsonResult ShouldAgendaItemBeDeleted(int id)
+        private void ShouldAgendaItemBeDeleted(int id)
         {
             var actions = GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
             var references = GetRepository<ReportReference>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
-            var result = default(bool);
+            var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
             if (actions.Count() == 0 && references.Count() == 0)
             {
-                result = true;
+                MarkAgenaItemAsStrikedThrough(id, true);
             }
-            return Json(new { Result = result }, JsonRequestBehavior.AllowGet);
+            else
+            {
+                MarkAgenaItemAsStrikedThrough(id, false);
+            }
+            ShouldSectionHeaderBeDeleted(reportAgendaItem.ReportSectionHeaderId);
         }
 
         /// <summary>
@@ -70,15 +74,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the Section Header.</param>
         /// <returns>True if the Section Header needs to be Deleted</returns>
-        public JsonResult ShouldSectionHeaderBeDeleted(int id)
+        private void ShouldSectionHeaderBeDeleted(int id)
         {
             var agendaItems = GetRepository<ReportAgendaItem>().Get(rai => rai.ReportSectionHeaderId == id).Where(rai => rai.IsDeleted == false);
-            var result = default(bool);
+
             if (agendaItems.Count() == 0)
             {
-                result = true;
+                var reportSectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                reportSectionHeader.IsDeleted = true;
+                GetRepository<ReportSectionHeader>().Save(reportSectionHeader);
             }
-            return Json(new { Result = result }, JsonRequestBehavior.AllowGet);
+            else
+            {
+                var reportSectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                reportSectionHeader.IsDeleted = false;
+                GetRepository<ReportSectionHeader>().Save(reportSectionHeader);
+            }
         }
 
         /// <summary>
@@ -609,6 +620,9 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
             reference.IsDeleted = setting;
+
+            ShouldAgendaItemBeDeleted(reference.ReportAgendaItemId);
+
             return reference;
         }
 
@@ -650,6 +664,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
             action.IsDeleted = setting;
+            ShouldAgendaItemBeDeleted(action.ReportAgendaItemId);
             return action;
         }
 

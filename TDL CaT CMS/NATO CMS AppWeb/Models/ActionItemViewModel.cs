@@ -86,5 +86,10 @@ namespace Nato.Cms.App.Web.Models
         public bool Success { get; set; }
 
         public bool Edited { get; set; }
+
+        /// <summary>
+        /// The result of the CarryOver, if true this == "checked".
+        /// </summary>
+        public string Checked { get; set; }
     }
 }
