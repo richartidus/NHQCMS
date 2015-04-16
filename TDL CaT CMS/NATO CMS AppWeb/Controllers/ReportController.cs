@@ -66,6 +66,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Given a Section Header, if all of the Section Header children are closed off/deleted then close off the Section Header.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header.</param>
+        /// <returns>True if the Section Header needs to be Deleted</returns>
+        public JsonResult ShouldSectionHeaderBeDeleted(int id)
+        {
+            var agendaItems = GetRepository<ReportAgendaItem>().Get(rai => rai.ReportSectionHeaderId == id).Where(rai => rai.IsDeleted == false);
+            var result = default(bool);
+            if (agendaItems.Count() == 0)
+            {
+                result = true;
+            }
+            return Json(new { Result = result }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
         /// Returns all the section headers for a given meeting.
         /// </summary>
         /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
