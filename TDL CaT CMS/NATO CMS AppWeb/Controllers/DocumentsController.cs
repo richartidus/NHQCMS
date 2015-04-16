@@ -18,6 +18,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -138,6 +139,7 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModels;
         }
 
+
         private IEnumerable<User> GetDraftUsers(Group group, DocumentOwner owner)
         {
             var users = GetRepository<Account>().Get(account =>
@@ -151,8 +153,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             return draftUsers;
         }
-
-        
 
         /// <summary>
         /// Checks the draft revision of a document out of SharePoint to the current user.
@@ -302,6 +302,17 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        private bool CheckedUploadedFile(HttpPostedFileBase file)
+        {
+            var fileExtension = Path.GetExtension(file.FileName).Replace(".", "");
+            var isValid = GetRepository<FileType>().Get(fileType =>
+                fileType.ContentType == file.ContentType
+                && fileType.Extension == fileExtension)
+                .Any();
+
+            return isValid;
+        }
+
         [HttpPost]
         [RequireUserInGroupFromDocumentId("Id")]
         public ActionResult CheckInDraft(DocumentCheckInViewModel model)
@@ -318,21 +329,32 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception("No draft revision.");
                 }
 
-                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                if (
+                    !DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group,
+                        document.Originator))
                 {
-                    throw new UnauthorizedAccessException("User does not have the correct permissions to check in the draft.");
+                    throw new UnauthorizedAccessException(
+                        "User does not have the correct permissions to check in the draft.");
+                }
+
+                if (!CheckedUploadedFile(model.Document))
+                {
+                    throw new InvalidFileTypeException("Invalid file format.");
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-                documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage, UnitOfWork, GetCurrentUser());
+                documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage,
+                    UnitOfWork, GetCurrentUser());
 
-                var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
+                var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler,
+                    m_urlService);
                 var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
                 foreach (var user in usersToNotify)
-                { 
+                {
                     notificationService.CreateNotification(user, Notification.Categories.Information,
                         string.Format("Draft document {0} has been checked in by {1} {2}.",
-                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents", "Document", document.Id);
+                            document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents",
+                        "Document", document.Id);
                 }
 
                 TempData["CheckInSuccess"] = true;
@@ -357,6 +379,15 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (InvalidFileTypeException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Invalid File Type",
+                    Message = "The system does not recognise the type of file uploaded and cannot continue."
+                };
+                result = errorView.ErrorViewResult;
             }
 
             return result;
