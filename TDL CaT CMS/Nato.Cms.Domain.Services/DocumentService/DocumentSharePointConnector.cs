@@ -130,6 +130,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
+        /// <summary>
+        /// Gets the file extension from a file name.
+        /// </summary>
+        /// <param name="fileName">File name or path containing the extension to extract.</param>
+        /// <returns>File extension with the dot removed.</returns>
+        public static string GetFileExtension(string fileName)
+        {
+            var fileExtension = Path.GetExtension(fileName);
+
+            if (fileExtension == null)
+            {
+                throw new FileExtensionErrorException(string.Format("Could not get extension from string '{0}'.", fileName));
+            }
+
+            return fileExtension.Replace(".", "");
+        }
+
         public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
         {
             try
@@ -137,7 +154,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var existingSpFile = GetDraftRevisionFile(draftRevision);
                 m_context.Load(existingSpFile, file => file.Name);
                 m_context.ExecuteQuery();
-                var existingExtension = Path.GetExtension(existingSpFile.Name).Replace(".", "");
+                var existingExtension = GetFileExtension(existingSpFile.Name);
 
                 var existingFileType = unitOfWork.GetRepository<FileType>().Get(type =>
                     type.Extension == existingExtension).First();
@@ -170,7 +187,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private void CheckInDraftAndCreateFileModel(Revision draftRevision, HttpPostedFileBase file, string checkInComment,
             UnitOfWork unitOfWork, SystemUser author)
         {
-            var fileExtension = Path.GetExtension(file.FileName).Replace(".", "");
+            var fileExtension = GetFileExtension(file.FileName);
             var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
                 type.Extension == fileExtension
                 && type.ContentType == file.ContentType).First();

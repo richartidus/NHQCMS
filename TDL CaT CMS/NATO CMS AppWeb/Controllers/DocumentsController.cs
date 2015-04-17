@@ -367,7 +367,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if file type is in the system, false otherwise.</returns>
         private bool CheckedUploadedFile(HttpPostedFileBase file)
         {
-            var fileExtension = Path.GetExtension(file.FileName).Replace(".", "");
+            var fileExtension = DocumentSharePointConnector.GetFileExtension(file.FileName);
             var isValid = GetRepository<FileType>().Get(fileType =>
                 fileType.ContentType == file.ContentType
                 && fileType.Extension == fileExtension)
