@@ -977,9 +977,12 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var sectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
-                sectionHeader.AddToNextAgenda = set;
-                GetRepository<ReportSectionHeader>().Save(sectionHeader);
-                saveResult.Success = true;
+                if (sectionHeader != null)
+                {
+                    sectionHeader.AddToNextAgenda = set;
+                    GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                    saveResult.Success = true;
+                }
             }
             catch (DbUpdateException ex)
             {
