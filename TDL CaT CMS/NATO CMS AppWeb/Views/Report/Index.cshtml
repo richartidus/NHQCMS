@@ -1055,7 +1055,6 @@
             $("#editAgendaItemTitle").append("<h4><u>Edit: " + title + "</u></h4>");
             $("#modifyAgendaItemTitle").val(title);
             $("#modifyAgendaItemPosition").val($("#dropDownAgenda :selected").data("report-agenda-item-order"));
-            console.log($('#dropDownAgenda :selected').data('next-agenda') + "this one here!");
             $('#editAgendaItemToNextAgenda').prop('checked', $('#dropDownAgenda :selected').data('next-agenda'));
             $("#modifyAgendaItemTitle").focus();
         };
@@ -1086,7 +1085,6 @@
         // The Id of the current selected Section Header is stored within the Edit Section Header button.
         // The UpdateEditSectionHeaderData method is then called. The drop down change event is logged to the console.
         $('select[id="dropDownHeader"]').change(function () {
-            console.log("Section Header drop down was changed");
             var id = $(this).val();
             $("#updateSectionHeader").data("report-section-header-id", id);
             UpdateEditSectionHeaderData();
@@ -1099,7 +1097,6 @@
 
         // [Agenda Item Drop Down Change]
         $('select[id="dropDownAgenda"]').change(function () {
-            console.log("Agenda Item drop down was changed");
             var id = $(this).val();
             $("#updateAgendaItem").data("report-agenda-item-id", id);
             UpdateEditAgendaItemData();
@@ -1203,9 +1200,7 @@
                         $("#ReferenceView").show();
                         $("#reportSectionHeaders").show();
                         // Anything that belongs to an Agenda should now become visible within the DOM.
-                        console.log("flgkjsdflgkjsdflkgjsljl" + currentlySelectedId);
                         if (currentlySelectedId != null) {
-                            console.log("this is now the id to switch to... " + currentlySelectedId)
                             $("#dropDownAgenda").val(currentlySelectedId);
 
                         }
@@ -1486,7 +1481,6 @@
         // [Gets the list of Types]
         function GetReferenceTypes() {
             $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function (data) {
-                console.log(data);
                 $("#referenceType").empty();
                 $.each(data, function (key, value) {
                     var option = $('<option />').val(value.Id).text(value.Title);
@@ -1619,7 +1613,6 @@
                 DocumentTypeId: $('select[id="referenceType"]').val(),
             };
 
-            console.log(data);
 
             $.ajax({
                 type: "POST",
@@ -1691,11 +1684,9 @@
                                 .replace("{{comment}}", value.Id);
                             }
                             $("#addedAction").append(action);
-                            console.log(value.Status);
                             $('#actionStatus' + value.Id + ' ' + '.' + value.Status).attr('selected', 'selected');
                         })
                     } else {
-                        console.log("No items in Actions");
                         $("#reportActions").removeClass("panel-success");
                         $("#reportActions").addClass("panel-warning");
                         $("#actionsSuccessful").hide();
@@ -1719,18 +1710,14 @@
                     Description: $("#reportActions #newSectionTitleName").val(),
                     ReportAgendaItemId: $('select[id="dropDownAgenda"]').val(),
                 };
-                console.log(data);
                 SaveAction(data);
             }
         });
 
         $("#actionsTable").on("click", ".editAction", function () {
             var id = $(this).data("action-id");
-            console.log(id);
             var order = $("#order" + id).text();
-            console.log(order);
             var description = $("#description" + id).text();
-            console.log(description);
             $("#order" + id).empty();
             $("#order" + id).append("<input class='editActionOrder' id='editOrder" + id + "'></input>");
             $("#description" + id).empty();
@@ -1778,9 +1765,7 @@
         });
 
         $("#referenceTable").on("click", ".decrease", function () {
-            console.log("decrease");
             var id = $(this).data("decrease-id");
-            console.log(id);
 
             var data = {
                 Id: id
@@ -1790,20 +1775,15 @@
                 url: '@Url.Action("DecreaseReferencePosition", "Report")',
                 data: data,
                 success: function () {
-                    console.log("success");
                     GetAgendaReferences();
                 },
                 fail: function () {
-                    console.log("fail");
                 }
             });
         });
 
         $("#referenceTable").on("click", ".increase", function () {
-            console.log("increase");
             var id = $(this).data("increase-id");
-            console.log(id);
-
             var data = {
                 Id: id
             }
@@ -1812,19 +1792,16 @@
                 url: '@Url.Action("IncreaseReferencePosition", "Report")',
                 data: data,
                 success: function () {
-                    console.log("success");
                     GetAgendaReferences();
                 },
                 fail: function () {
-                    console.log("fail");
+
                 }
             });
         });
 
         $("#reportActions").on("click", ".decreaseAction", function () {
-            console.log("decrease");
             var id = $(this).data("decrease-id");
-            console.log(id);
 
             var data = {
                 Id: id
@@ -1834,19 +1811,15 @@
                 url: '@Url.Action("DecreaseActionPosition", "Report")',
                 data: data,
                 success: function () {
-                    console.log("success");
                     GetReportActions();
                 },
                 fail: function () {
-                    console.log("fail");
                 }
             });
         });
 
         $("#reportActions").on("click", ".increaseAction", function () {
-            console.log("increase");
             var id = $(this).data("increase-id");
-            console.log(id);
 
             var data = {
                 Id: id
@@ -1856,11 +1829,9 @@
                 url: '@Url.Action("IncreaseActionPosition", "Report")',
                 data: data,
                 success: function () {
-                    console.log("success");
                     GetReportActions();
                 },
                 fail: function () {
-                    console.log("fail");
                 }
             });
         });
@@ -1888,12 +1859,10 @@
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.log("Removal of Strike Reference Successful");
                         GetAgendaReferences();
                     } else {
                         ProcessExceptionMessage(response);
                     }
-                    //CheckIfAgendaItemShouldBeDeleted();
                 },
                 fail: function () {
                     console.warn("Removal of Strike Reference entered Fail function!");
@@ -1909,7 +1878,6 @@
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.log("Removal of Strike Action Successful");
                         GetReportActions();
 
                     } else {
@@ -1938,7 +1906,6 @@
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.log("Agenda Item successfully striked through");
                         var id = $("#dropDownAgenda :selected").val();
                         UpdateAgendaItemDropDown(id);
                         GetReportActions();
@@ -1956,7 +1923,6 @@
 
         $("#reportSectionHeaders").on("click", "#sectionHeaderUnDeleteButton", function (event) {
             event.preventDefault();
-            console.log("Undelete the Section Header");
             var data = {
                 Id: $("#dropDownHeader :selected").val(),
                 Setting: false
@@ -1966,7 +1932,6 @@
 
         $("#reportAgendaItem").on("click", "#agendaItemUnDeleteButton", function (event) {
             event.preventDefault();
-            console.log("Undelete the Agenda Item");
             var data = {
                 Id: $("#dropDownAgenda :selected").val(),
                 Setting: false
@@ -1981,7 +1946,6 @@
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.log("Section Header was successfully striked through");
                         UpdateSectionHeaderDropDown(data.Id);
                         UpdateAgendaItemDropDown();
                         GetReportActions();
@@ -1997,7 +1961,6 @@
         }
 
         $("#deleteSectionHeaderModal").on("click", "#strikeThroughSectionHeader", function (event) {
-            console.log("Undelete the Section Header");
             var data = {
                 Id: $("#dropDownHeader :selected").val(),
                 Setting: true
@@ -2123,7 +2086,6 @@
                         $("#selectFromActionees").append(option);
                         $("option:selected", this).attr('class')
                     });
-                    console.log(id);
                     GetActionItemForEditing(id);
                 }
             })
@@ -2200,7 +2162,6 @@
                 id: meetingActionStatusId,
                 status: meetingActionStatus
             };
-            console.log(data);
 
             $.post('@Url.Action("UpdateActionStatus", "ActionItem")', data, function (response) {
                 ProcessExceptionMessage(response);
@@ -2218,7 +2179,6 @@
                             Setting: false
                         };
                     };
-                    console.log(strike);
                     StrikeAction(strike);
                 };
             });
@@ -2229,13 +2189,11 @@
         });
 
         $("#actionItemTableContainer").on("change", ".MeetingActionItemStatus", function () {
-            console.log("Status was changed");
             var id = $(this).data('meeting-action-item-status-id')
             var data = {
                 id: $(this).data('meeting-action-item-status-id'),
                 status: $("option:selected", this).attr('class')
             };
-            console.log(data);
             $.post('@Url.Action("UpdateActionItemStatus", "ActionItem")', data, function (response) {
                 ProcessExceptionMessage(response);
             });
@@ -2270,7 +2228,6 @@
         };
 
         $('#existingActionItems').change(function () {
-            console.log("The existing actions dropdown box was changed!");
             var action = $('#existingActionItems :selected').data('action');
             var deadline = $('#existingActionItems :selected').data('deadline');
             var actionees = $('#existingActionItems :selected').data('actionees');
@@ -2340,7 +2297,6 @@
         $("#actionItemTableContainer").on("click", ".ActionItemDelete", function () {
             var id = $(this).data("reference-id");
             ActionItemId = id;
-            console.log(id);
         });
 
         var actionItemEditId;
@@ -2353,7 +2309,6 @@
         });
 
         function EmptyAddActionForm() {
-            console.log("emptying form");
             $("#existingActionItemYes").prop("checked", false);
             $("#existingActionItemNo").prop("checked", true);
             $("#existingActionItems").hide();
@@ -2373,7 +2328,6 @@
             };
             $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
                 if (response.Success) {
-                    console.log("success");
                     $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
                     $("#newActionItem #actionItemDeadline").val(response.Deadline);
                     if (response.SilenceProcedure) {
@@ -2498,7 +2452,6 @@
                 ReportSectionType: freeTextReportSectonType,
                 Id: freeTextId,
             };
-            console.log(data);
             $.post('@Url.Action("GetMeetingComments", "Report")', data, function (response) {
                 $("#freeTextArea").val(response);
             });

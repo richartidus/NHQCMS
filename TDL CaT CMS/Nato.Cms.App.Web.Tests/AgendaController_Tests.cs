@@ -209,75 +209,75 @@ namespace Nato.Cms.App.Web.Tests
 
         }
 
+         <summary>
+         Even though we throw an exception on save failure, we want to make sure the 
+         error is reflected in the json message that is returned.
+         </summary>
+        [TestMethod]
+        public void Saving_New_Null_Section_Returns_Correct_Json()
+        {
+      
+            var mockContext      = new Mock<GenericRepository<SectionHeader>>();
+            var mockFacade       = UnitOfWorkMocker.MockUnitOfWork();
+            var viewModel        = new AgendaViewModel { };
+            var expected         = "{\"Success\":false,\"Exception\":\"Value cannot be null.\\r\\nParameter name: Section Header Null\"}";
+            var result           = default(JsonResult);
+            var json             = new JavaScriptSerializer();
+
+
+            mockFacade.RegisterMockRepository(mockContext.Object);
+            var controller = new AgendaController(mockFacade.Object);
+
+            try
+            {
+                result = controller.SaveSectionHeader(viewModel);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observerd.
+            }
+            finally // Just make sure that we are getting the correct json back.
+            {
+                var actual = json.Serialize(result.Data);
+                Assert.AreEqual(expected, actual);
+            }
+        }
+
         /// <summary>
         /// Even though we throw an exception on save failure, we want to make sure the 
         /// error is reflected in the json message that is returned.
         /// </summary>
-        //[TestMethod]
-        //public void Saving_New_Null_Section_Returns_Correct_Json()
-        //{
-      
-        //    var mockContext      = new Mock<GenericRepository<SectionHeader>>();
-        //    var mockFacade       = UnitOfWorkMocker.MockUnitOfWork();
-        //    var viewModel        = new AgendaViewModel { };
-        //    var expected         = "{\"Success\":false,\"Exception\":\"Value cannot be null.\\r\\nParameter name: Section Header Null\"}";
-        //    var result           = default(JsonResult);
-        //    var json             = new JavaScriptSerializer();
-
-
-        //    mockFacade.RegisterMockRepository(mockContext.Object);
-        //    var controller = new AgendaController(mockFacade.Object);
-
-        //    try
-        //    {
-        //        result = controller.SaveSectionHeader(viewModel);
-        //        Assert.Fail();
-        //    }
-        //    catch (Exception)
-        //    {
-        //        // Nothing to do here, expected behavior was observerd.
-        //    }
-        //    finally // Just make sure that we are getting the correct json back.
-        //    {
-        //        var actual = json.Serialize(result.Data);
-        //        Assert.AreEqual(expected, actual);
-        //    }
-        //}
-
-        ///// <summary>
-        ///// Even though we throw an exception on save failure, we want to make sure the 
-        ///// error is reflected in the json message that is returned.
-        ///// </summary>
-        //[TestMethod]
-        //public void Saving_New_Empty_Section_Returns_Correct_Json()
-        //{
+        [TestMethod]
+        public void Saving_New_Empty_Section_Returns_Correct_Json()
+        {
         
-        //    var mockContext      = new Mock<GenericRepository<SectionHeader>>();
-        //    var mockFacade       = UnitOfWorkMocker.MockUnitOfWork();
-        //    var viewModel        = new AgendaViewModel { Section_Header_Name = "" };
-        //    var expected         = "{\"Success\":false,\"Exception\":\"Section Header Blank\"}";
-        //    var result           = default(JsonResult);
-        //    var json             = new JavaScriptSerializer();
+            var mockContext      = new Mock<GenericRepository<SectionHeader>>();
+            var mockFacade       = UnitOfWorkMocker.MockUnitOfWork();
+            var viewModel        = new AgendaViewModel { Section_Header_Name = "" };
+            var expected         = "{\"Success\":false,\"Exception\":\"Section Header Blank\"}";
+            var result           = default(JsonResult);
+            var json             = new JavaScriptSerializer();
 
 
-        //    mockFacade.RegisterMockRepository(mockContext.Object);
-        //    var controller = new AgendaController(mockFacade.Object);
+            mockFacade.RegisterMockRepository(mockContext.Object);
+            var controller = new AgendaController(mockFacade.Object);
 
-        //    try
-        //    {
-        //        result = controller.SaveSectionHeader(viewModel);
-        //        Assert.Fail();
-        //    }
-        //    catch (Exception)
-        //    {
-        //        // Nothing to do here, expected behavior was observerd.
-        //    }
-        //    finally // Just make sure that we are getting the correct json back.
-        //    {
-        //        var actual = json.Serialize(result.Data);
-        //        Assert.AreEqual(expected, actual);
-        //    }
-        //}
+            try
+            {
+                result = controller.SaveSectionHeader(viewModel);
+                Assert.Fail();
+            }
+            catch (Exception)
+            {
+                // Nothing to do here, expected behavior was observerd.
+            }
+            finally // Just make sure that we are getting the correct json back.
+            {
+                var actual = json.Serialize(result.Data);
+                Assert.AreEqual(expected, actual);
+            }
+        }
 
         /// <summary>
         /// Check that we are returned the Json "yep! everything is okay!" response (true)
