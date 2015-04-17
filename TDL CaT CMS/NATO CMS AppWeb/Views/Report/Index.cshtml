@@ -257,6 +257,7 @@
                 <option class="Revisited">Revisited</option>
             </select>
         </td>
+        <td><input type="checkbox" {{checked}} class="AddActionToNextAgenda" data-reference-id="{{reference-id}}" /></td>
     </tr>
 </script>
 <!--End Template for the Actions-->
@@ -612,6 +613,7 @@
                             <th>Edit</th>
                             <th>Comment</th>
                             <th>Status</th>
+                            <th>Add to Next Agenda</th>
                         </tr>
                     </thead>
                     <tbody id="addedAction">
@@ -1668,6 +1670,8 @@
                                 .replace('{{data-action-status-id}}', value.Id)
                                 .replace('{{decrease-id}}', value.Id)
                                 .replace('{{increase-id}}', value.Id)
+                                .replace('{{checked}}', value.NextAgenda ? "checked" : "")
+                                .replace('{{reference-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             } else {
                                 var templateCopy = $("#reportActionsTemplate").clone().html();
@@ -1682,6 +1686,8 @@
                                 .replace('{{data-action-status-id}}', value.Id)
                                 .replace('{{decrease-id}}', value.Id)
                                 .replace('{{increase-id}}', value.Id)
+                                .replace('{{checked}}', value.NextAgenda ? "checked" : "")
+                                .replace('{{reference-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             }
                             $("#addedAction").append(action);
@@ -1729,10 +1735,8 @@
             $("#order" + id).append("<input class='editActionOrder' id='editOrder" + id + "'></input>");
             $("#description" + id).empty();
             $("#description" + id).append("<input class='editActionDescription' id='editDescription" + id + "'></input>");
-
             $("#editOrder" + id).val(order);
             $("#editDescription" + id).val(description).focus();
-
             $(this).text("Save").removeClass("btn-default");
             $(this).removeClass("editAction");
             $(this).addClass("btn-primary");
@@ -2531,6 +2535,14 @@
                 };
                 $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
             };
+        });
+
+        $('#actionsTable').on("click", ".AddActionToNextAgenda", function () {
+            var data = {
+                id: $(this).data('reference-id'),
+                set: $(this).prop('checked')
+            };
+            $.post('@Url.Action("AddMeetingActionToNextAgenda", "Report")', data)
         });
 
     }());

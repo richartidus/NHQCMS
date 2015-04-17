@@ -37,5 +37,10 @@ namespace Nato.Cms.App.Web.Models
         /// Long description of the action as shown on the view.
         /// </summary>
         public string Description { get; set; }
+
+        /// <summary>
+        /// If this is true, then the Action will be allowed to carry over in to a new meetings Agenda.
+        /// </summary>
+        public bool NextAgenda { get; set; }
     }
 }

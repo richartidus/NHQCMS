@@ -479,7 +479,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Description = action.Description,
                     Order = action.Order,
                     IsDeleted = action.IsDeleted,
-                    Status = action.Status
+                    Status = action.Status,
+                    NextAgenda = action.AddToNextAgenda
                 });
             }
             return returnable;
