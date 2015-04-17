@@ -39,6 +39,11 @@ namespace Nato.Cms.Models.Domain
         public string Status { get; set; }
 
         /// <summary>
+        /// If this is checked, the item will be added to the next meeting agenda.
+        /// </summary>
+        public bool AddToNextAgenda { get; set; }
+
+        /// <summary>
         /// Foreign key - Action belongs to a Report Agenda Item.
         /// </summary>
         [ForeignKey("ReportAgendaItem")]

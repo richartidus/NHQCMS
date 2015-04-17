@@ -962,6 +962,70 @@ namespace Nato.Cms.App.Web.Controllers
             return sectionHeader;
         }
 
-        
+        /// <summary>
+        /// Given the Id of a Meeting Action Item/Report Section header, set the bit to 
+        /// ensure that this item is moved over to the next Agenda.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        public JsonResult AddMeetingSectionHeaderToNextAgenda(int id, bool set)
+        {
+            var saveResult = new SaveResultViewModel();
+            try
+            {
+                var sectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                sectionHeader.AddToNextAgenda = set;
+                GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                saveResult.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                saveResult.ExceptionMessage = ex.Message;
+            }
+            return Json(saveResult, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Given the Id of a Meeting Action Item/Report Agenda Item, set the bit to 
+        /// ensure that this item is moved over to the next Agenda.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        public JsonResult AddMeetingAgendaItemToNextAgenda(int id, bool set)
+        {
+            var saveResult = new SaveResultViewModel();
+            try
+            {
+                var agendaItem = GetRepository<ReportAgendaItem>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                agendaItem.AddToNextAgenda = set;
+                GetRepository<ReportAgendaItem>().Save(agendaItem);
+                saveResult.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                saveResult.ExceptionMessage = ex.Message;
+            }
+            return Json(saveResult, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Given the Id of a Meeting Action Item/Report Action, set the bit to 
+        /// ensure that this item is moved over to the next Agenda.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        public JsonResult AddMeetingActionToNextAgenda(int id, bool set)
+        {
+            var saveResult = new SaveResultViewModel();
+            try
+            {
+                var reportAction = GetRepository<ReportAction>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                reportAction.AddToNextAgenda = set;
+                GetRepository<ReportAction>().Save(reportAction);
+                saveResult.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                saveResult.ExceptionMessage = ex.Message;
+            }
+            return Json(saveResult, JsonRequestBehavior.AllowGet);
+        }
     }
 }
