@@ -82,9 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = viewModel.MeetingId,
                     SilenceProcedure = viewModel.SilenceProcedure,
                     All = viewModel.All,
-                    ReportAgendaItemId = viewModel.AgendaItemId,
-                    Status = "NotDiscussed",
-                    CarryOver = true
+                    ReportAgendaItemId = viewModel.AgendaItemId
                 };
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
@@ -150,7 +148,8 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = viewModel.MeetingId,
                 SilenceProcedure = viewModel.SilenceProcedure,
                 All = viewModel.All,
-                AgendaItemId = viewModel.AgendaItemId
+                AgendaItemId = viewModel.AgendaItemId,
+
             };
             EditActionItem(viewModel, returnable, meetingActionItem);
             return Json(returnable, JsonRequestBehavior.AllowGet);

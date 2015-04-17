@@ -1729,7 +1729,7 @@
                 Id: Id,
                 Order: $("#editOrder" + Id).val(),
                 Description: $("#editDescription" + Id).val(),
-                AgendaItemId: $('select[id="dropDownAgenda"]').val()
+                ReportAgendaItemId: $('#dropDownAgenda :selected').val()
             };
             SaveAction(data);
         });
