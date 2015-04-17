@@ -60,13 +60,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a SharePoint context for the current user.
+        /// Display document details.
         /// </summary>
-        /// <returns>SharePoint context for the current user.</returns>
-        private ClientContext GetSharePointContext()
+        /// <param name="id">Database ID of the document to show details of.</param>
+        /// <returns>View containing document details.</returns>
+        [RequireUserInGroupFromDocumentId("id")]
+        [GroupSideBar("id", GroupSource.DocumentFileId)]
+        public ActionResult Document(int id)
         {
-            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
-            return sharePointFactory.GetSharePointContext();
+            var document = GetRepository<Document>().Get(id);
+
+            var builderFactory = new DocumentViewModelBuilderFactory();
+            var builder = builderFactory.GetBuilder(document);
+            var viewModel = builder.Build(document, GetCurrentUser(),
+                GetSharePointContext(), MembershipService, ProfileService, UnitOfWork);
+
+            return View(builder.ViewName, viewModel);
         }
 
         /// <summary>
@@ -98,43 +107,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Gets the view model for the Drafts table view.
-        /// </summary>
-        /// <param name="group">The group the drafts table is for.</param>
-        /// <param name="draftRevisions">Draft revisions to use in the table.</param>
-        /// <returns>View model containing passed draft revisions.</returns>
-        private DocumentDraftListViewModel GetDocumentDraftListViewModel(Group group, IEnumerable<Revision> draftRevisions)
-        {
-            var viewModel = new DocumentDraftListViewModel
-            {
-                Group = group.Name,
-                Drafts = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
-            };
-
-            return viewModel;
-        }
-
-        /// <summary>
-        /// Gets an enumerable of view models for a specific entry in the draft documents list.
-        /// </summary>
-        /// <param name="draftRevisions">Draft revisions to convert to view models.</param>
-        /// <returns>IEnumerable of view models for each draft revision.</returns>
-        private IEnumerable<DocumentDraftListItemViewModel> ConvertRevisionsToDocumentDraftViewModels(IEnumerable<Revision> draftRevisions)
-        {
-            var viewModels = draftRevisions.Select(revision => new DocumentDraftListItemViewModel
-            {
-                DocumentId = revision.Document.Id,
-                Title = revision.Document.Title,
-                DraftDocumentNumber = string.Format("{0}-R{1}", revision.Document.DocumentNumberBase, revision.RevisionNumber),
-                Classification = revision.Classification.Name,
-                Owner = revision.Document.Originator.Abbreviation,
-                Type = revision.Document.Type.Name
-            });
-
-            return viewModels;
         }
 
         /// <summary>
@@ -223,6 +195,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Downloads a draft revision of a document.
+        /// </summary>
+        /// <param name="id">ID of the document to get the draft revision of.</param>
+        /// <returns>Stream containing the draft document, or error view on failure.</returns>
         [HttpGet]
         [RequireUserInGroupFromDocumentId("id")]
         public ActionResult ViewDraft(int id)
@@ -261,21 +238,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
+        /// Checks in a draft document.
         /// </summary>
-        /// <param name="file">The uploaded file to verify.</param>
-        /// <returns>True if file type is in the system, false otherwise.</returns>
-        private bool CheckedUploadedFile(HttpPostedFileBase file)
-        {
-            var fileExtension = Path.GetExtension(file.FileName).Replace(".", "");
-            var isValid = GetRepository<FileType>().Get(fileType =>
-                fileType.ContentType == file.ContentType
-                && fileType.Extension == fileExtension)
-                .Any();
-
-            return isValid;
-        }
-
+        /// <param name="model">Model containing the draft document to check in.</param>
+        /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
         [HttpPost]
         [RequireUserInGroupFromDocumentId("Id")]
         public ActionResult CheckInDraft(DocumentCheckInViewModel model)
@@ -309,16 +275,8 @@ namespace Nato.Cms.App.Web.Controllers
                 documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
                     UnitOfWork, GetCurrentUser());
 
-                var notificationService = new NotificationService(UnitOfWork, m_mailHandler,
-                    m_urlService);
-                //var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
-                //foreach (var user in usersToNotify)
-                //{
-                //    notificationService.CreateNotification(user, Notification.Categories.Information,
-                //        string.Format("Draft document {0} has been checked in by {1} {2}.",
-                //            document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents",
-                //        "Document", document.Id);
-                //}
+                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+                notificationService.NotifyDraftCheckedIn(document, GetCurrentUser());
 
                 TempData["CheckInSuccess"] = true;
                 result = RedirectToAction("Document", new { id = model.Id });
@@ -365,6 +323,69 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Gets the view model for the Drafts table view.
+        /// </summary>
+        /// <param name="group">The group the drafts table is for.</param>
+        /// <param name="draftRevisions">Draft revisions to use in the table.</param>
+        /// <returns>View model containing passed draft revisions.</returns>
+        private DocumentDraftListViewModel GetDocumentDraftListViewModel(Group group, IEnumerable<Revision> draftRevisions)
+        {
+            var viewModel = new DocumentDraftListViewModel
+            {
+                Group = group.Name,
+                Drafts = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
+            };
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Gets an enumerable of view models for a specific entry in the draft documents list.
+        /// </summary>
+        /// <param name="draftRevisions">Draft revisions to convert to view models.</param>
+        /// <returns>IEnumerable of view models for each draft revision.</returns>
+        private IEnumerable<DocumentDraftListItemViewModel> ConvertRevisionsToDocumentDraftViewModels(IEnumerable<Revision> draftRevisions)
+        {
+            var viewModels = draftRevisions.Select(revision => new DocumentDraftListItemViewModel
+            {
+                DocumentId = revision.Document.Id,
+                Title = revision.Document.Title,
+                DraftDocumentNumber = string.Format("{0}-R{1}", revision.Document.DocumentNumberBase, revision.RevisionNumber),
+                Classification = revision.Classification.Name,
+                Owner = revision.Document.Originator.Abbreviation,
+                Type = revision.Document.Type.Name
+            });
+
+            return viewModels;
+        }
+
+        /// <summary>
+        /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
+        /// </summary>
+        /// <param name="file">The uploaded file to verify.</param>
+        /// <returns>True if file type is in the system, false otherwise.</returns>
+        private bool CheckedUploadedFile(HttpPostedFileBase file)
+        {
+            var fileExtension = Path.GetExtension(file.FileName).Replace(".", "");
+            var isValid = GetRepository<FileType>().Get(fileType =>
+                fileType.ContentType == file.ContentType
+                && fileType.Extension == fileExtension)
+                .Any();
+
+            return isValid;
+        }
+
+        /// <summary>
+        /// Gets a SharePoint context for the current user.
+        /// </summary>
+        /// <returns>SharePoint context for the current user.</returns>
+        private ClientContext GetSharePointContext()
+        {
+            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
+            return sharePointFactory.GetSharePointContext();
+        }
+
         #region View Actions
 
         /// <summary>
@@ -393,24 +414,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             pendingDocuments.PendingDocuments = pendingDocumentDetails;
             return View(pendingDocuments);
-        }
-
-        /// <summary>
-        /// Display document details
-        /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        [GroupSideBar("id", GroupSource.DocumentFileId)]
-        public ActionResult Document(int id)
-        {
-            var document = GetRepository<Document>().Get(id);
-
-            var builderFactory = new DocumentViewModelBuilderFactory();
-            var builder = builderFactory.GetBuilder(document);
-            var viewModel = builder.Build(document, GetCurrentUser(),
-                GetSharePointContext(), MembershipService, ProfileService, UnitOfWork);
-
-            return View(builder.ViewName, viewModel);
         }
 
         /// <summary>
