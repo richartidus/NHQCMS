@@ -246,7 +246,7 @@
 <!--Template for the Actions-->
 <script id="reportActionsTemplate" type="application/html-template">
     <tr>
-        <td id="order{{orderid}}">{{order}}</td>
+        <td id="order{{orderid}}">{{order}} <button class="decreaseAction btn btn-default btn-xs" data-decrease-id="{{decrease-id}}"><span class="glyphicon glyphicon-arrow-up" aria-hidden="true"></span> </button> <button class="increaseAction btn btn-default btn-xs" data-increase-id="{{increase-id}}"><span class="glyphicon glyphicon-arrow-down" aria-hidden="true"></span> </button></td>
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
         <td><span id="actionFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Action" data-toggle="modal" data-target="#freeTextModal">Insert Meeting Comments</button></span></td>
@@ -1631,6 +1631,8 @@
                                 .replace("{{descriptionid}}", value.Id)
                                 .replace('{{action-status-id}}', value.Id)
                                 .replace('{{data-action-status-id}}', value.Id)
+                                .replace('{{decrease-id}}', value.Id)
+                                .replace('{{increase-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             } else {
                                 var templateCopy = $("#reportActionsTemplate").clone().html();
@@ -1643,6 +1645,8 @@
                                 .replace("{{descriptionid}}", value.Id)
                                 .replace('{{action-status-id}}', value.Id)
                                 .replace('{{data-action-status-id}}', value.Id)
+                                .replace('{{decrease-id}}', value.Id)
+                                .replace('{{increase-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             }
                             $("#addedAction").append(action);
@@ -1771,6 +1775,50 @@
                 success: function () {
                     console.log("success");
                     GetAgendaReferences();
+                },
+                fail: function () {
+                    console.log("fail");
+                }
+            });
+        });
+
+        $("#reportActions").on("click", ".decreaseAction", function () {
+            console.log("decrease");
+            var id = $(this).data("decrease-id");
+            console.log(id);
+
+            var data = {
+                Id: id
+            }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("DecreaseActionPosition", "Report")',
+                data: data,
+                success: function () {
+                    console.log("success");
+                    GetReportActions();
+                },
+                fail: function () {
+                    console.log("fail");
+                }
+            });
+        });
+
+        $("#reportActions").on("click", ".increaseAction", function () {
+            console.log("increase");
+            var id = $(this).data("increase-id");
+            console.log(id);
+
+            var data = {
+                Id: id
+            }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("IncreaseActionPosition", "Report")',
+                data: data,
+                success: function () {
+                    console.log("success");
+                    GetReportActions();
                 },
                 fail: function () {
                     console.log("fail");

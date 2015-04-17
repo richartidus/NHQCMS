@@ -560,6 +560,39 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPost]
+        public JsonResult DecreaseActionPosition(ReportActionsViewModel viewModel)
+        {
+            var minimumOrderValue = 1;
+            var decrementValue = 1;
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var action = GetRepository<ReportAction>()
+                    .Get(r => r.Id == viewModel.Id)
+                    .FirstOrDefault();
+                if (action.Order <= minimumOrderValue)
+                {
+                    throw new ArgumentException();
+                }
+                var existingOrder = action.Order;
+                action.Order = action.Order - decrementValue;
+                GetRepository<ReportAction>()
+                    .Save(action);
+                returnable.Success = true;
+            }
+            catch (ArgumentException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+
         /// <summary>
         /// Moves a given Report Reference down the list by 1.
         /// </summary>
@@ -578,6 +611,29 @@ namespace Nato.Cms.App.Web.Controllers
                 var existingOrder = reference.Order;
                 reference.Order = reference.Order + incrementValue;
                 GetRepository<ReportReference>()
+                    .Save(reference);
+                returnable.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public JsonResult IncreaseActionPosition(ReportActionsViewModel viewModel)
+        {
+            var incrementValue = 1;
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var reference = GetRepository<ReportAction>()
+                    .Get(r => r.Id == viewModel.Id)
+                    .FirstOrDefault();
+                var existingOrder = reference.Order;
+                reference.Order = reference.Order + incrementValue;
+                GetRepository<ReportAction>()
                     .Save(reference);
                 returnable.Success = true;
             }
