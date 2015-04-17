@@ -359,6 +359,13 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label for="addSectionHeaderToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
+                            <div class="col-sm-4">
+                                <input type="checkbox" checked id="addSectionHeaderToNextAgenda" name="addSectionHeaderToNextAgenda">
+                            </div>
+                        </div>
+
                     </form>
                     <button class="btn btn-info" id="saveSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
                     <br>
@@ -393,6 +400,13 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label for="editSectionHeaderToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
+                            <div class="col-sm-4">
+                                <input type="checkbox" id="editSectionHeaderToNextAgenda" name="editSectionHeaderToNextAgenda">
+                            </div>
+                        </div>
+
                     </form>
                     <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
                     @*<button class="btn btn-danger" id="deleteSectionHeader" data-toggle="modal" data-target="#deleteSectionHeaderModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>*@
@@ -400,6 +414,7 @@
                     <br>
                 </li>
             </ul>
+
             <div class="panel-footer" id="sectionHeaderFreeText">
                 <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header" data-toggle="modal" data-target="#freeTextModal">Insert meeting comments</button>
             </div>
@@ -456,6 +471,13 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label for="addAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
+                            <div class="col-sm-4">
+                                <input type="checkbox" checked id="addAgendaItemToNextAgenda" name="addAgendaItemToNextAgenda">
+                            </div>
+                        </div>
+
                     </form>
                     <button class="btn btn-info" id="saveAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
                     <br>
@@ -488,6 +510,13 @@
                             <label for="modifyAgendaItemPosition" class="col-sm-2 control-label">Position within Section Header:</label>
                             <div class="col-sm-8">
                                 <input id="modifyAgendaItemPosition" name="modifyAgendaItemPosition" class="form-control" placeholder="Enter Agenda Item Position" />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
+                            <div class="col-sm-4">
+                                <input type="checkbox" id="editAgendaItemToNextAgenda" name="editAgendaItemToNextAgenda">
                             </div>
                         </div>
 
@@ -589,7 +618,7 @@
                         <!--Populated using Action Template-->
 
                     </tbody>
-                    
+
                 </table>
             </div>
             <div class="panel-footer" id="addActionSection">
@@ -972,7 +1001,8 @@
                 var data = {
                     ReportId: '@Model.Id',
                     Position: $("#newSectionTitlePosition").val(),
-                    Name: $("#newSectionTitle").val()
+                    Name: $("#newSectionTitle").val(),
+                    NextAgenda: $('#addSectionHeaderToNextAgenda').prop('checked')
                 };
                 SaveSectionHeader(data);
             } else {
@@ -990,7 +1020,8 @@
                 var data = {
                     SectionHeaderId: $("#dropDownHeader :selected").val(),
                     Position: $("#newAgendaItemPosition").val(),
-                    Name: $("#newAgendaItem").val()
+                    Name: $("#newAgendaItem").val(),
+                    NextAgenda: $('#addAgendaItemToNextAgenda').prop('checked')
                 };
                 SaveAgendaItem(data);
 
@@ -1010,18 +1041,20 @@
             $("#modifySectionHeaderTitle").val(title);
             $("#modifySectionHeaderPosition").val($("#dropDownHeader :selected").data("report-section-header-order"));
             $("#modifySectionHeaderTitle").focus();
+            $('#editSectionHeaderToNextAgenda').prop('checked', $('#dropDownHeader :selected').data('next-agenda'));
         };
 
         // [Edit Agenda Item Population]
         // The Edit Section needs to display the data pertaining to the currently selected Agenda Item.
         // It also ensures that the cursor is focused on the Agenda Item's title.
         function UpdateEditAgendaItemData() {
-
             $("#editAgendaItemTitle").empty();
             var title = $("#dropDownAgenda :selected").text();
             $("#editAgendaItemTitle").append("<h4><u>Edit: " + title + "</u></h4>");
             $("#modifyAgendaItemTitle").val(title);
             $("#modifyAgendaItemPosition").val($("#dropDownAgenda :selected").data("report-agenda-item-order"));
+            console.log($('#dropDownAgenda :selected').data('next-agenda') + "this one here!");
+            $('#editAgendaItemToNextAgenda').prop('checked', $('#dropDownAgenda :selected').data('next-agenda'));
             $("#modifyAgendaItemTitle").focus();
         };
 
@@ -1102,9 +1135,9 @@
                                 firstRun = true;
                             }
                             if (value.IsDeleted) {
-                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-section-header-order', value.Position).data('report-section-header-status', value.IsDeleted);;
+                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-section-header-order', value.Position).data('report-section-header-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
                             } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position);;
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
 
                             $("#dropDownHeader").append(option);
@@ -1157,9 +1190,9 @@
                                 firstRun = true;
                             }
                             if (value.IsDeleted) {
-                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-agenda-item-order', value.Position).data('report-agenda-item-status', value.IsDeleted);
+                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-agenda-item-order', value.Position).data('report-agenda-item-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
                             } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position);
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
                             $("#dropDownAgenda").append(option);
                         });
@@ -1335,7 +1368,8 @@
                 Id: $("#dropDownHeader :selected").val(),
                 ReportId: '@Model.Id',
                 Position: $("#modifySectionHeaderPosition").val(),
-                Name: $("#modifySectionHeaderTitle").val()
+                Name: $("#modifySectionHeaderTitle").val(),
+                NextAgenda: $('#editSectionHeaderToNextAgenda').prop('checked')
             };
             if ($("#reportSectionHeaderEditForm").valid()) {
                 console.info("The Report Section Header Edit Form was valid");
@@ -1352,7 +1386,8 @@
                 Id: $("#dropDownAgenda :selected").val(),
                 SectionHeaderId: $("#dropDownHeader :selected").val(),
                 Position: $("#modifyAgendaItemPosition").val(),
-                Name: $("#modifyAgendaItemTitle").val()
+                Name: $("#modifyAgendaItemTitle").val(),
+                NextAgenda: $('#editAgendaItemToNextAgenda').prop('checked')
             };
             if ($("#agendaItemEditForm").valid()) {
                 console.info("The Edit Agenda Item was valid");

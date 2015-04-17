@@ -480,6 +480,10 @@
     <Compile Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.Designer.cs">
       <DependentUpon>201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs" />
+    <Compile Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.Designer.cs">
+      <DependentUpon>201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1000,6 +1004,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.resx">
       <DependentUpon>201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.resx">
+      <DependentUpon>201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

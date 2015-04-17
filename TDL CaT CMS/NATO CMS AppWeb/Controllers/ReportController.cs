@@ -16,8 +16,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ReportController : CmsController
     {
-       
-
         /// <summary>
         /// Constructor used for changing the repository to that of a mocked repository.
         /// </summary>
@@ -140,6 +138,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sectionHeader = ConvertSectionHeaderToDomainModel(reportSectionHeaderViewModel);
                 GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                AddMeetingSectionHeaderToNextAgenda(sectionHeader.Id, reportSectionHeaderViewModel.NextAgenda);
                 returnable.Id = sectionHeader.Id;
                 returnable.Success = true;
             }
@@ -175,6 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var agendaItem = ConvertAgendaItemToDomainModel(reportAgendaItemViewModel);
                 GetRepository<ReportAgendaItem>().Save(agendaItem);
+                AddMeetingAgendaItemToNextAgenda(agendaItem.Id, reportAgendaItemViewModel.NextAgenda);
                 returnable.Id = agendaItem.Id;
                 returnable.Success = true;
             }
@@ -239,7 +239,8 @@ namespace Nato.Cms.App.Web.Controllers
                             Id = sectionheader.Id,
                             Name = sectionheader.Name,
                             Position = sectionheader.Position,
-                            IsDeleted = sectionheader.IsDeleted
+                            IsDeleted = sectionheader.IsDeleted,
+                            NextAgenda = sectionheader.AddToNextAgenda
                         }
                     );
                 }
@@ -344,7 +345,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
                     SectionHeaderId = agendaItem.ReportSectionHeaderId,
-                    IsDeleted = agendaItem.IsDeleted
+                    IsDeleted = agendaItem.IsDeleted,
+                    NextAgenda = agendaItem.AddToNextAgenda
                 };
                 reportAgendaItemViewModel.Add(viewModel);
             }
