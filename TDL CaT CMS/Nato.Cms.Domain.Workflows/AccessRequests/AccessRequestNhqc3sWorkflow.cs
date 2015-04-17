@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.Remoting.Messaging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Models.Domain;
@@ -18,24 +19,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Creates a new work flow to handle access requests for NHQC3S users.
         /// </summary>
-        /// <param name="rankTitleRepository">Repository to access rank/title data.</param>
-        /// <param name="documentOwnerRepository">Repository to access participating entity data.</param>
-        /// <param name="userRepository">Repository to access user data.</param>
-        /// <param name="accountRepository">Repository to access account data.</param>
-        /// <param name="notificationRepository">Repository to access notification data.</param>
-        /// <param name="groupRepository">Repository to access group data.</param>
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        public AccessRequestNhqc3sWorkflow(GenericRepository<NatoRankTitle> rankTitleRepository,
-            GenericRepository<DocumentOwner> documentOwnerRepository,
-            GenericRepository<User> userRepository, GenericRepository<Account> accountRepository,
-            GenericRepository<Notification> notificationRepository,
-            GenericRepository<Group> groupRepository, IUrlService urlService, IMailHandler mailHandler,
+        public AccessRequestNhqc3sWorkflow(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler,
             Account account = null)
-            : base(
-                rankTitleRepository, documentOwnerRepository, userRepository, accountRepository,
-                notificationRepository, groupRepository, urlService, mailHandler, account) { }
+            : base(unitOfWork, urlService, mailHandler, account) { }
 
         /// <summary>
         /// Stores an access request to a support staff group in the system.
@@ -44,10 +33,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public override void CreateRequest(IAccessRequest request)
         {
             User = GetUserFromRequest(request);
-            UserRepository.Save(User);
+            UnitOfWork.GetRepository<User>().Save(User);
 
             Account = GetAccountFromRequestAndUser(request);
-            AccountRepository.Save(Account);
+            UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
         /// <summary>
@@ -72,7 +61,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             foreach (var user in usersToNotify)
             {
-                var notificationService = new NotificationService(NotificationRepository, MailHandler, UrlService);
+                var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
                 notificationService.CreateNotification(user, Notification.Categories.Action,
                     String.Format("A new access request to the support staff group {0} has been submitted by {1} {2}.",
                         Account.Group.SupportStaff.Name, User.FirstName, User.LastName),
@@ -86,7 +75,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>List of accounts with a super user.</returns>
         private IEnumerable<Account> GetActiveSuperUserAccounts()
         {
-            var accounts = AccountRepository.Get(account =>
+            var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
                 account.User.SuperUser == true
                 && account.Status == Account.AccountStatus.Activated);
 
@@ -102,7 +91,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var group = GetGroupForSupportStaff(supportStaff);
 
-            var accounts = AccountRepository.Get(account =>
+            var accounts = UnitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == group.Id
                 && account.User.AssociatedBody.Id == supportStaff.Id
                 && account.Role == Account.Roles.Manager
@@ -118,7 +107,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>The support staffs group.</returns>
         private Group GetGroupForSupportStaff(SupportStaff supportStaff)
         {
-            return GroupRepository.Get(group => group.SupportStaff.Id == supportStaff.Id).First();
+            return UnitOfWork.GetRepository<Group>().Get(group => group.SupportStaff.Id == supportStaff.Id).First();
         }
 
         /// <summary>
@@ -153,8 +142,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 ActivateAccount();
             }
 
-            UserRepository.Save(User);
-            AccountRepository.Save(Account);
+            UnitOfWork.GetRepository<User>().Save(User);
+            UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
         /// <summary>

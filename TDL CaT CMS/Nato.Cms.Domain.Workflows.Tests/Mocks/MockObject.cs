@@ -1,11 +1,11 @@
 using Moq;
 
-namespace Nato.Cms.App.Web.Tests.Mocks
+namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
     /// <summary>
     /// Gets new Moq objects.
     /// </summary>
-    static class MockObject
+    public static class MockObject
     {
         /// <summary>
         /// Gets a new Moq object for the passed type.

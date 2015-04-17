@@ -44,32 +44,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Repository to access Rank/Title data.
         /// </summary>
-        protected readonly GenericRepository<NatoRankTitle> RankTitleRepository;
-
-        /// <summary>
-        /// Repository to access Participating Entities data.
-        /// </summary>
-        protected readonly GenericRepository<DocumentOwner> DocumentOwnerRepository;
-
-        /// <summary>
-        /// Repository to access user data.
-        /// </summary>
-        protected readonly GenericRepository<User> UserRepository;
-
-        /// <summary>
-        /// Repository to access account data.
-        /// </summary>
-        protected readonly GenericRepository<Account> AccountRepository;
-
-        /// <summary>
-        /// Repository to access group data.
-        /// </summary>
-        protected readonly GenericRepository<Group> GroupRepository;
-
-        /// <summary>
-        /// Repository to access notification data.
-        /// </summary>
-        protected readonly GenericRepository<Notification> NotificationRepository;
+        protected readonly UnitOfWork UnitOfWork;
 
         /// <summary>
         /// Service for working with URLs.
@@ -93,19 +68,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        protected AccessRequestBaseWorkflow(GenericRepository<NatoRankTitle> rankTitleRepository,
-            GenericRepository<DocumentOwner> documentOwnerRepository,
-            GenericRepository<User> userRepository, GenericRepository<Account> accountRepository,
-            GenericRepository<Notification> notificationRepository,
-            GenericRepository<Group> groupRepository, IUrlService urlService, IMailHandler mailHandler,
+        protected AccessRequestBaseWorkflow(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler,
             Account account = null)
         {
-            RankTitleRepository = rankTitleRepository;
-            DocumentOwnerRepository = documentOwnerRepository;
-            UserRepository = userRepository;
-            AccountRepository = accountRepository;
-            NotificationRepository = notificationRepository;
-            GroupRepository = groupRepository;
+            UnitOfWork = unitOfWork;
             UrlService = urlService;
             MailHandler = mailHandler;
 
@@ -148,10 +114,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected User GetUserFromRequest(IAccessRequest request)
         {
             var rankTitleId = GetRankTitleId(request);
-            var rankOrTitle = RankTitleRepository.Get(rankTitleId);
+            var rankOrTitle = UnitOfWork.GetRepository<NatoRankTitle>().Get(rankTitleId);
 
-            var nationality = DocumentOwnerRepository.Get<Nation>(request.NationId);
-            var country = DocumentOwnerRepository.Get<Nation>(request.CountryId);
+            var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
+            var country = UnitOfWork.GetRepository<Nation>().Get(request.CountryId);
 
             var userModel = new User
             {
@@ -237,7 +203,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Name of the support staff from the DB.</returns>
         private string GetParticipatingEntityName<TEntityType>(int participatingEntityId) where TEntityType : DocumentOwner
         {
-            var supportStaffGroup = DocumentOwnerRepository.Get<TEntityType>(participatingEntityId);
+            var supportStaffGroup = UnitOfWork.GetRepository<TEntityType>().Get(participatingEntityId);
             return supportStaffGroup.Name;
         }
 
@@ -267,11 +233,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (RequestIsForSupportStaff(request))
             {
-                requestedGroup = GroupRepository.Get(group => group.SupportStaff.Id == request.AssociatedBodyId).First();
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get(group => group.SupportStaff.Id == request.AssociatedBodyId).First();
             }
             else if (request.GroupId != null)
             {
-                requestedGroup = GroupRepository.Get((int) request.GroupId);
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
             }
             else
             {
@@ -347,7 +313,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>True if a HoD for the group/nationality passed can approve an account, false otherwise.</returns>
         private bool CheckHodAvailability(Group group, Nation nationality)
         {
-            var containsActiveHod = AccountRepository
+            var containsActiveHod = UnitOfWork.GetRepository<Account>()
                 .Get(account =>
                     account.Group.Id == group.Id
                     && account.Role == Account.Roles.HeadOfDelegation
@@ -385,7 +351,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         protected void ActivateAccount()
         {
-            var notificationService = new NotificationService(NotificationRepository, MailHandler, UrlService);
+            var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
             notificationService.CreateNotification(User, Notification.Categories.Information,
                 String.Format("Your request for access to the {0} group has been activated. " +
                     "You can now access the group in the CMS.",

@@ -156,7 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-                documentSharePointConnector.CheckOutDraft(document, currentUser);
+                documentSharePointConnector.DraftCheckOut(document, currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
                 notificationService.NotifyDraftCheckedOut(document, currentUser);
@@ -192,6 +192,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Discards a draft checkout for the current user.
+        /// </summary>
+        /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
+        /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
         [HttpGet]
         [RequireUserInGroupFromDocumentId("id")]
         public ActionResult DraftDiscardCheckOut(int id)
@@ -201,30 +206,13 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-                var revision = document.GetDraft();
-
-                if (revision == null)
-                {
-                    throw new Exception("No draft revision.");
-                }
-
-                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
-                {
-                    throw new UnauthorizedAccessException(
-                        "User does not have the correct permissions to check out the draft.");
-                }
-
+                var currentUser = GetCurrentUser();
+                
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-                documentSharePointConnector.DraftDiscardCheckOut(revision);
+                documentSharePointConnector.DraftDiscardCheckOut(document, GetCurrentUser());
 
-                var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler, m_urlService);
-                var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
-                foreach (var user in usersToNotify)
-                {
-                    notificationService.CreateNotification(user, Notification.Categories.Information,
-                        string.Format("The check out on draft document '{0}' has been discarded by {1} {2}.",
-                        document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents", "Document", document.Id);
-                }
+                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+                notificationService.NotifyDraftCheckOutDiscarded(document, currentUser);
 
                 TempData["DiscardCheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
@@ -323,16 +311,16 @@ namespace Nato.Cms.App.Web.Controllers
                 documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage,
                     UnitOfWork, GetCurrentUser());
 
-                var notificationService = new NotificationService(GetRepository<Notification>(), m_mailHandler,
+                var notificationService = new NotificationService(UnitOfWork, m_mailHandler,
                     m_urlService);
-                var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
-                foreach (var user in usersToNotify)
-                {
-                    notificationService.CreateNotification(user, Notification.Categories.Information,
-                        string.Format("Draft document {0} has been checked in by {1} {2}.",
-                            document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents",
-                        "Document", document.Id);
-                }
+                //var usersToNotify = GetDraftUsers(revision.Meeting.Group, revision.Document.Originator);
+                //foreach (var user in usersToNotify)
+                //{
+                //    notificationService.CreateNotification(user, Notification.Categories.Information,
+                //        string.Format("Draft document {0} has been checked in by {1} {2}.",
+                //            document.Title, GetCurrentUser().FirstName, GetCurrentUser().LastName), "Documents",
+                //        "Document", document.Id);
+                //}
 
                 TempData["CheckInSuccess"] = true;
                 result = RedirectToAction("Document", new { id = model.Id });

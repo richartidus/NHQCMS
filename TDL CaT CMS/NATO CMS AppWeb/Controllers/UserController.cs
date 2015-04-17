@@ -229,10 +229,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var targetAccount = GetRepository<Account>().Get(model.AccountId);
                 var workflow = AccessRequestFactory.GetWorkflowForAccount(targetAccount,
-                    GetRepository<NatoRankTitle>(), GetRepository<DocumentOwner>(),
-                    GetRepository<User>(),GetRepository<Account>(),
-                    GetRepository<Notification>(), GetRepository<Group>(),
-                    m_urlService, m_mailHandler);
+                    UnitOfWork, m_urlService, m_mailHandler);
 
                 var currentUser = GetCurrentUser();
 

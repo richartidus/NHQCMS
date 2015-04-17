@@ -91,11 +91,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(model,
-                            GetRepository<NatoRankTitle>(), GetRepository<DocumentOwner>(),
-                            GetRepository<User>(), GetRepository<Account>(),
-                            GetRepository<Notification>(), GetRepository<Group>(),
-                            m_urlService, m_mailHandler);
+                        var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(
+                            model, UnitOfWork, m_urlService, m_mailHandler);
                         
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();

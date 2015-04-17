@@ -2,15 +2,13 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using System.Web.Mvc;
 using Moq;
-
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests
 {

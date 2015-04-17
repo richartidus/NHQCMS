@@ -1,14 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Moq;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Tests.Mocks
+namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
     public static class UnitOfWorkMockExtensions
     {

@@ -32,12 +32,37 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context = context;
         }
 
-        /// <summary>
-        /// Checks out a draft to a user.
-        /// </summary>
-        /// <param name="document">The document containing the draft to check out.</param>
-        /// <param name="user">The user to check the draft out to.</param>
-        public void CheckOutDraft(Document document, SystemUser user)
+        public void DraftDiscardCheckOut(Document document, SystemUser userDiscarding)
+        {
+            var revision = GetDraftRevision(document);
+            var file = GetDraftRevisionFile(revision);
+
+            if (!FileIsCheckedOutToUser(file, userDiscarding))
+            {
+                throw new UnauthorizedAccessException("File is not checked out to the user attempting to discard the check out.");
+            }
+
+            file.UndoCheckOut();
+            m_context.ExecuteQuery();
+        }
+
+        private bool FileIsCheckedOutToUser(SharePointFile file, SystemUser user)
+        {
+            var checkedOutToUser = false;
+
+            var checkedOutToSpUser = file.CheckedOutByUser;
+            m_context.Load(checkedOutToSpUser, spUser => spUser.Email);
+            m_context.ExecuteQuery();
+
+            if (String.Equals(checkedOutToSpUser.Email, user.Email, StringComparison.CurrentCultureIgnoreCase))
+            {
+                checkedOutToUser = true;
+            }
+
+            return checkedOutToUser;
+        }
+
+        private Revision GetDraftRevision(Document document)
         {
             var revision = document.GetDraft();
 
@@ -46,13 +71,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new RevisionNotFoundException("No draft revision.");
             }
 
+            return revision;
+        }
+
+        /// <summary>
+        /// Checks out a draft to a user.
+        /// </summary>
+        /// <param name="document">The document containing the draft to check out.</param>
+        /// <param name="user">The user to check the draft out to.</param>
+        public void DraftCheckOut(Document document, SystemUser user)
+        {
+            var revision = GetDraftRevision(document);
+
             if (!UserCanEditDrafts(user, revision.Meeting.Group, document.Originator))
             {
                 throw new UnauthorizedAccessException(
                     "User does not have the correct permissions to check out the draft.");
             }
 
-            CheckOutDraft(revision);
+            DraftCheckOut(revision);
         }
 
         private SharePointFile GetDraftRevisionFile(Revision draftRevision)
@@ -85,17 +122,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return file;
         }
 
-        public void CheckOutDraft(Revision draftRevision)
+        private void DraftCheckOut(Revision draftRevision)
         {
             var file = GetDraftRevisionFile(draftRevision);
             file.CheckOut();
-            m_context.ExecuteQuery();
-        }
-
-        public void DraftDiscardCheckOut(Revision draftRevision)
-        {
-            var file = GetDraftRevisionFile(draftRevision);
-            file.UndoCheckOut();
             m_context.ExecuteQuery();
         }
 

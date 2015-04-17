@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.Web.Security;
 using Moq;
 using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Data.Tests;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
 
-namespace Nato.Cms.App.Web.Tests.Mocks
+namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
    
-    class UnitOfWorkMocker
+    public class UnitOfWorkMocker
     {
 
         /// <summary>
@@ -325,27 +325,27 @@ namespace Nato.Cms.App.Web.Tests.Mocks
         {
             List<Platform> mockPlatforms = new List<Platform>
             {
-                new Platform("SSSB",Tests.Mocks.UnitOfWorkMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),1)
+                new Platform("SSSB",UnitOfWorkMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),1)
                 {
                     Role = MockRoleSetup().Object.Get(114)
                 },
-                new Platform("ARS", Tests.Mocks.UnitOfWorkMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),2)
+                new Platform("ARS", UnitOfWorkMocker.MockNationSetup().Object.Get(1),MockServiceSetup().Object.Get(1),2)
                 {
                     Role = MockRoleSetup().Object.Get(91),
                 },
-                new Platform("MASE/CSI", Tests.Mocks.UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),3)
+                new Platform("MASE/CSI", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),3)
                 {
                     Role = MockRoleSetup().Object.Get(34),
                 },
-                new Platform("HERIKKS", Tests.Mocks.UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(3),4)
+                new Platform("HERIKKS", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(3),4)
                 {
                     Role = MockRoleSetup().Object.Get(37)
                 },
-                new Platform("TMRC", Tests.Mocks.UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),5)
+                new Platform("TMRC", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),5)
                 {
                     Role = MockRoleSetup().Object.Get(95),
                 },
-                new Platform("PEACE EAGLE", Tests.Mocks.UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),6)
+                new Platform("PEACE EAGLE", UnitOfWorkMocker.MockNationSetup().Object.Get(1), MockServiceSetup().Object.Get(1),6)
                 {
                     Role = MockRoleSetup().Object.Get(46),
                 }

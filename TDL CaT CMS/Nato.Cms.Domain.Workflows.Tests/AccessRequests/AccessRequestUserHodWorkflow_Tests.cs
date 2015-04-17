@@ -10,6 +10,7 @@ using Nato.Cms.Data;
 
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
@@ -617,22 +618,33 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var mockUrlService = GetMockedUrlService();
             var mockMailHandler = AccessRequestTestShared.GetMockedMailHandler();
+
             var mockRankTitleRepo = AccessRequestTestShared.GetPreparedMockNatoRankTitleRepository();
-            var mockParticipatingEntityRepo = AccessRequestTestShared.GetPreparedMockParticipatingEntityRepo();
+            var mockNationRepo = AccessRequestTestShared.GetPreparedMockNationRepo();
+            var mockSupportStaffRepo = AccessRequestTestShared.GetPreparedMockSupportStaffRepo();
+            var mockNatoOrganisationRepo = AccessRequestTestShared.GetPreparedMockNatoBodyRepo();
             var mockAccountRepo = AccessRequestTestShared.GetPreparedMockAccountRepository();
             var mockGroupRepo = AccessRequestTestShared.GetPreparedMockGroupRepository();
             var mockUserRepo = new Mock<GenericRepository<User>>();
             var mockNotificationRepo = new Mock<GenericRepository<Notification>>();
 
-            var workflow = new AccessRequestUserHodWorkflow(mockRankTitleRepo.Object,
-                mockParticipatingEntityRepo.Object, mockUserRepo.Object, mockAccountRepo.Object,
-                mockNotificationRepo.Object, mockGroupRepo.Object,
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockSupportStaffRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNatoOrganisationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNotificationRepo.Object);
+
+            var workflow = new AccessRequestUserHodWorkflow(mockUnitOfWork.Object,
                 mockUrlService.Object, mockMailHandler.Object, account);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {
                 MockRankTitleRepo = mockRankTitleRepo,
-                MockParticipatingEntityRepo = mockParticipatingEntityRepo,
+                MockNationRepo = mockNationRepo,
                 MockUserRepo = mockUserRepo,
                 MockAccountRepo = mockAccountRepo,
                 MockMailHandler = mockMailHandler,
@@ -685,7 +697,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             /// <summary>
             /// The ParticipatingEntity repository used in the work flow.
             /// </summary>
-            public Mock<GenericRepository<DocumentOwner>> MockParticipatingEntityRepo { get; set; }
+            public Mock<GenericRepository<Nation>> MockNationRepo { get; set; }
 
             /// <summary>
             /// The user repository used in the work flow.

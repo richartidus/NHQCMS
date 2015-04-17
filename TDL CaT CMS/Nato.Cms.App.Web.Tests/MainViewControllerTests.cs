@@ -2,16 +2,14 @@ using System;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.App.Web.Tests.NTDLIP
+namespace Nato.Cms.App.Web.Tests
 {
     [TestClass]
     public class MainViewControllerTests
