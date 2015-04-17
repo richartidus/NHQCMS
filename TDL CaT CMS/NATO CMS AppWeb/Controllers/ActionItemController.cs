@@ -422,7 +422,9 @@ namespace Nato.Cms.App.Web.Controllers
                 SilenceProcedure = viewModel.SilenceProcedure,
                 MeetingId = viewModel.MeetingId,
                 All = viewModel.All,
-                ReportAgendaItemId = viewModel.AgendaItemId
+                ReportAgendaItemId = viewModel.AgendaItemId,
+                CarryOver = true,
+                Status = "NotDiscussed"
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             GetRepository<MeetingActionItem>().Save(meetingActionItem);
