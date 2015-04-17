@@ -249,7 +249,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
                 var documentStream = documentSharePointConnector.GetDraftStream(revision);
 
-                result = new FileStreamResult(documentStream, BaseDocumentCreator.WORD_DOCUMENT_CONTENT_TYPE)
+                result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
                 {
                     FileDownloadName = revision.File.FullFileName
                 };
@@ -308,7 +308,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-                documentSharePointConnector.CheckInDraft(revision, model.Document.InputStream, model.CheckInMessage,
+                documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
                     UnitOfWork, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler,
@@ -351,6 +351,15 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = "Invalid File Type",
                     Message = "The system does not recognise the type of file uploaded and cannot continue."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (InconsistentContentTypeException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Inconsistent File Type",
+                    Message = "The uploaded file is not the same type as the currently stored file."
                 };
                 result = errorView.ErrorViewResult;
             }

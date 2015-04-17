@@ -1,8 +1,9 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
@@ -129,29 +130,35 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        public void CheckInDraft(Revision draftRevision, Stream fileStream, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
+        public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
         {
             try
             {
-                var file = GetDraftRevisionFile(draftRevision);
-                CheckInExistingDraftFile(file, draftRevision, fileStream, checkInComment);
+                var existingSpFile = GetDraftRevisionFile(draftRevision);
+                m_context.Load(existingSpFile, file => file.Name);
+                m_context.ExecuteQuery();
+                var existingExtension = Path.GetExtension(existingSpFile.Name).Replace(".", "");
+
+                var existingFileType = unitOfWork.GetRepository<FileType>().Get(type =>
+                    type.Extension == existingExtension).First();
+
+                if (postedFile.ContentType != existingFileType.ContentType)
+                {
+                    throw new InconsistentContentTypeException("Posted file has a different content type to the SharePoint file.");
+                }
+
+                CheckInExistingDraftFile(existingSpFile, draftRevision, postedFile.InputStream, checkInComment);
             }
             catch (RevisionFileNotFoundException)
             {
-                CheckInNewDraftFile(draftRevision, fileStream, checkInComment);
-                var cmsFile = new Nato.Cms.Models.Domain.File(draftRevision.Document.DocumentNumber, unitOfWork.GetRepository<FileType>().GetDocx(), author.CmsUser);
-                draftRevision.AttachFile(cmsFile);
-                unitOfWork.GetRepository<Revision>().Save(draftRevision);
+                CheckInDraftAndCreateFileModel(draftRevision, postedFile, checkInComment, unitOfWork, author);
             }
             catch (ServerException exception)
             {
                 if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND
                     || exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
                 {
-                    CheckInNewDraftFile(draftRevision, fileStream, checkInComment);
-                    var cmsFile = new Nato.Cms.Models.Domain.File(draftRevision.Document.DocumentNumber + ".docx", unitOfWork.GetRepository<FileType>().GetDocx(), author.CmsUser);
-                    draftRevision.AttachFile(cmsFile);
-                    unitOfWork.GetRepository<Revision>().Save(draftRevision);
+                    CheckInDraftAndCreateFileModel(draftRevision, postedFile, checkInComment, unitOfWork, author);
                 }
                 else
                 {
@@ -160,9 +167,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, string checkInComment)
+        private void CheckInDraftAndCreateFileModel(Revision draftRevision, HttpPostedFileBase file, string checkInComment,
+            UnitOfWork unitOfWork, SystemUser author)
         {
-            var sharePointDraftCreator = new SharePointDraftCreator(m_context, draftRevision, fileStream);
+            var fileExtension = Path.GetExtension(file.FileName).Replace(".", "");
+            var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
+                type.Extension == fileExtension
+                && type.ContentType == file.ContentType).First();
+            CheckInNewDraftFile(draftRevision, file.InputStream, fileType, checkInComment);
+            var cmsFile = new Models.Domain.File(draftRevision.Document.DocumentNumber,
+                fileType, author.CmsUser);
+            draftRevision.AttachFile(cmsFile);
+            unitOfWork.GetRepository<Revision>().Save(draftRevision);
+        }
+
+        private void CheckInNewDraftFile(Revision draftRevision, Stream fileStream, FileType fileType, string checkInComment)
+        {
+            var sharePointDraftCreator = new SharePointDraftCreator(m_context, draftRevision, fileStream, fileType);
             sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment);
         }
 

@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
         /// <param name="revision">The document revision of the draft to be stored.</param>
         /// <param name="stream">Stream containing the file content of the draft.</param>
-        public SharePointDraftCreator(ClientContext context, Revision revision, Stream stream)
+        public SharePointDraftCreator(ClientContext context, Revision revision, Stream stream, FileType fileType)
         {
             m_context = context;
             m_revision = revision;
@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             else
             {
-                m_fileName = revision.Document.DocumentNumber + ".docx";
+                m_fileName = string.Format("{0}.{1}", revision.Document.DocumentNumber, fileType.Extension);
             }
         }
 

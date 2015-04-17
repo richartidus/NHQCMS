@@ -457,7 +457,7 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 	(6,'pptx','Modern PowerPoint Presentation','application/vnd.openxmlformats-officedocument.presentationml.presentation'),
 	(7,'jpg','Image File','image/jpeg'),
 	(8,'rtf','Rich Text File','application/rtf'),
-	(9,'sqm','Unknown','application/unknown'),
+	(9,'sqm','Unknown','application/octet-stream'),
 	(10,'txt','Text File','text/plain'),
 	(11,'xls','Legacy Excel SpreadSheet','application/vnd.ms-excel'),
 	(12,'xlsx','Modern Excel SpreadSheet','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),

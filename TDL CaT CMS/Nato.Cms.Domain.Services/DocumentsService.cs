@@ -196,7 +196,7 @@ namespace Nato.Cms.Domain.Services
 
             GetRepository<Paper>().Save(paper);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, paperCreator.GenerateDocumentStream());
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, paperCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
             sharePointDraftCreator.SaveDraft();
 
             return paper.Id;
@@ -246,7 +246,7 @@ namespace Nato.Cms.Domain.Services
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
-            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, changeProposalCreator.GenerateDocumentStream());
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, revision, changeProposalCreator.GenerateDocumentStream(), GetRepository<FileType>().GetDocx());
             sharePointDraftCreator.SaveDraft();
 
             return new GenerateDocumentResult(file,changeProposalCreator.GenerateDocumentStream());
