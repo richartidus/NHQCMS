@@ -706,7 +706,6 @@
 
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
-            console.warn("There was an error with the Ajax call! Is Ajax calling the correct URL and is the Server Accessible?");
             $("#message").show();
             $("#message").append("Error requesting item " + settings.url);
         });
@@ -725,12 +724,10 @@
         // [Generic Exception Message From Ajax]
         // The Response is passed, and the exception is extracted.
         function ProcessExceptionMessage(response) {
-            console.warn("The Process Exception Message function was entered!");
             $("#reportSectionHeaderException").empty();
             if (response.ExceptionMessage == null) {
                 $("#reportSectionHeaderException").hide();
             } else {
-                console.warn(response.ExceptionMessage);
                 $("#reportSectionHeaderException").show();
                 $("#reportSectionHeaderException").append(response.ExceptionMessage);
             };
@@ -941,7 +938,6 @@
         // When the red "X" is pressed to close the Edit window for Section Header,
         // the console should log the event and the edit section should become hidden.
         $("#editSectionHeaderCloseButton").on('click', function () {
-            console.info("Edit Section Header Close Button was pressed");
             $("#sectionHeaderEditSection").hide();
         });
 
@@ -950,7 +946,6 @@
         // When the red "X" is pressed to close the Edit window for Agenda Item,
         // the console should log the event and the edit section should become hidden.
         $("#editAgendaItemCloseButton").on('click', function () {
-            console.info("Edit Agenda Item Close Button was pressed");
             $("#agendaItemEditAgenda").hide();
         });
 
@@ -958,7 +953,6 @@
         // When the red "X" is pressed to close the Edit window for Agenda Item,
         // the console should log the event and the edit section should become hidden.
         $("#addAgendaItemCloseButton").on('click', function () {
-            console.info("Add Agenda Item Close Button was pressed");
             $("#agendaItemAddAgenda").hide();
         });
 
@@ -967,7 +961,6 @@
         // When the "Edit" button for Section Header is clicked, the event should be logged,
         // the "Add" section should be hidden and the "Edit" section should be shown.
         $("#reportSectionHeaderEditButton").on('click', function () {
-            console.info("The Report Section Header edit button was clicked");
             $("#sectionHeaderAddSection").hide();
             $("#sectionHeaderEditSection").show();
             UpdateEditSectionHeaderData();
@@ -977,7 +970,6 @@
         // When the "Edit" button for Agenda Item is clicked, the event should be logged,
         // the "Add" section should be hidden and the "Edit" section should be shown.
         $("#reportAgendaItemEditButton").on('click', function () {
-            console.info("The Report Agenda Item edit button was clicked");
             $("#agendaItemAddAgenda").hide();
             $("#agendaItemEditAgenda").show();
             UpdateEditAgendaItemData();
@@ -987,7 +979,6 @@
         // When the red "X" is closed on the "Add" window, the Title and the Position text boxes
         // are cleared and the add section becomes hidden. The button press is also logged to the console.
         $("#addSectionHeaderCloseButton").on('click', function () {
-            console.info("The Add Section Header close button was clicked");
             $("#newSectionTitle").val("");
             $("#newSectionTitlePosition").val("");
             $("#sectionHeaderAddSection").hide();
@@ -999,7 +990,6 @@
         // jQuery Validator taking over - displaying red warnings where the items are invalid.
         $("#saveSectionHeader").on('click', function () {
             if ($("#addNewAgendaItemForm").valid()) {
-                console.info("The Section Header Edit form was valid");
                 var data = {
                     ReportId: '@Model.Id',
                     Position: $("#newSectionTitlePosition").val(),
@@ -1007,8 +997,6 @@
                     NextAgenda: $('#addSectionHeaderToNextAgenda').prop('checked')
                 };
                 SaveSectionHeader(data);
-            } else {
-                console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
         });
 
@@ -1018,7 +1006,6 @@
         // jQuery Validator taking over - displaying red warnings where the items are invalid.
         $("#saveAgendaItem").on('click', function () {
             if ($("#addNewAgendaItemForm").valid()) {
-                console.info("The Agenda Item save form was valid");
                 var data = {
                     SectionHeaderId: $("#dropDownHeader :selected").val(),
                     Position: $("#newAgendaItemPosition").val(),
@@ -1026,9 +1013,6 @@
                     NextAgenda: $('#addAgendaItemToNextAgenda').prop('checked')
                 };
                 SaveAgendaItem(data);
-
-            } else {
-                console.warn("The Agenda Item form was invalid. Nothing was sent to the server");
             };
         });
 
@@ -1064,7 +1048,6 @@
         // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
         // The button click event should be logged in the console window.
         $("#reportSectionHeaderAddButton").on('click', function () {
-            console.info("The Report Section Header add button was clicked");
             $("#sectionHeaderAddSection").show();
             $("#sectionHeaderEditSection").hide();
             $("#newSectionTitle").focus();
@@ -1075,7 +1058,6 @@
         // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
         // The button click event should be logged in the console window.
         $("#reportAgendaItemAddButton").on('click', function () {
-            console.info("The Report Agenda Item add button was clicked");
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").show();
             $("#newAgendaItem").focus();
@@ -1111,7 +1093,6 @@
         // Gets a JSON list of all the current Section Headers for the Report.
         // Checks for no Section Headers.
         function UpdateSectionHeaderDropDown(currentlySelectedId) {
-            console.info("Update Section Header Drop Down Started");
             reportViewModel = {
                 Id: '@Model.Id',
             };
@@ -1122,9 +1103,7 @@
                 success: function (response) {
                     ProcessExceptionMessage(response);
                     $("#message").hide();
-                    console.info("Update Section Header Drop-Down ajax function entered Success");
                     if (response[0] != null) {
-                        console.info("Section Headers Found");
                         SectionHeadersExist();
                         var firstRun = false;
                         $.each(response, function (key, value) {
@@ -1147,14 +1126,11 @@
                         UpdateAgendaItemDropDown();
                         CheckSectionHeaderForCurrentlySelectedDeleted();
                     } else {
-                        console.warn("No Section Headers Found!");
                         var message = "No Section Headers Found!";
                         SectionHeadersNonexistent(message);
                     }
                 },
                 fail: function (response) {
-                    console.warn("Update Section Header Drop-Down ajax function entered Fail");
-                    console.warn("Failed to get the list of Report Section Headers");
                     var message = "Failed to load Section Headers!";
                     SectionHeadersNonexistent(message);
                 }
@@ -1165,8 +1141,6 @@
         // Gets a JSON list of all the current Agenda Items for the currently selected Section Header.
         // Checks for no Agenda Items.
         function UpdateAgendaItemDropDown(currentlySelectedId) {
-            console.info("Update Section Header Drop Down Started");
-            console.warn($("#dropDownHeader :selected").val());
             data = {
                 Id: $("#dropDownHeader :selected").val()
             };
@@ -1177,9 +1151,7 @@
                 success: function (response) {
                     ProcessExceptionMessage(response);
                     $("#message").hide();
-                    console.info("Update Agenda Item Drop-Down Ajax function entered Success");
                     if (response[0] != null) {
-                        console.info("Agenda Item(s) Found");
                         AgendaItemsExist();
                         var firstRun = false;
                         $.each(response, function (key, value) {
@@ -1210,7 +1182,6 @@
                         EnableActionItems();
                         GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
                     } else {
-                        console.warn("No Agenda Items Found!");
                         var message = "No Agenda Items Found!";
                         AgendaItemsNonexistent(message);
                         $("#dropDownAgenda").hide();
@@ -1221,8 +1192,6 @@
                     }
                 },
                 fail: function (response) {
-                    console.warn("Update Agenda Item Drop-Down Ajax function entered Fail");
-                    console.warn("Failed to get the list of Agenda Items");
                     var message = "Failed to load Agenda Items!";
                     AgendaItemsNonexistent(message);
                 }
@@ -1324,12 +1293,11 @@
                         UpdateSectionHeaderDropDown(response.Id);
 
                     } else {
-                        console.warn(response.ExceptionMessage);
                         ProcessExceptionMessage(response);
                     };
                 },
-                fail: function () {
-                    console.warn("Failed to save Report Section Header");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1348,12 +1316,11 @@
                         $("#addAgendaItemCloseButton").click();
                         UpdateAgendaItemDropDown(response.Id);
                     } else {
-                        console.warn(response.ExceptionMessage);
                         ProcessExceptionMessage(response);
                     };
                 },
-                fail: function () {
-                    console.warn("Failed to save Report Section Header");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1369,10 +1336,7 @@
                 NextAgenda: $('#editSectionHeaderToNextAgenda').prop('checked')
             };
             if ($("#reportSectionHeaderEditForm").valid()) {
-                console.info("The Report Section Header Edit Form was valid");
                 UpdateSectionHeader(data);
-            } else {
-                console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
         });
 
@@ -1387,10 +1351,7 @@
                 NextAgenda: $('#editAgendaItemToNextAgenda').prop('checked')
             };
             if ($("#agendaItemEditForm").valid()) {
-                console.info("The Edit Agenda Item was valid");
                 UpdateAgendaItem(data);
-            } else {
-                console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
         });
 
@@ -1403,7 +1364,6 @@
                 url: '@Url.Action("SaveReportSectionHeader", "Report")',
                 data: data,
                 success: function (response) {
-                    console.info("Ajax Report Section Header update success function entered");
                     if (response.Success == true) {
                         UpdateSectionHeaderDropDown(data.Id);
                         $("#editSectionHeaderCloseButton").click();
@@ -1412,8 +1372,8 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                fail: function () {
-                    console.warn("Ajax Report Section Header update fail function entered");
+                fail: function (response) {
+                    ProcessExceptionMessage(response)
                 }
             });
         };
@@ -1427,7 +1387,6 @@
                 url: '@Url.Action("SaveReportAgendaItem", "Report")',
                 data: data,
                 success: function (response) {
-                    console.info("Ajax Report Section Header update success function entered");
                     if (response.Success == true) {
                         UpdateAgendaItemDropDown(data.Id);
                         $("#editAgendaItemCloseButton").click();
@@ -1436,8 +1395,8 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                fail: function () {
-                    console.warn("Ajax Report Section Header update fail function entered");
+                fail: function (response) {
+                    ProcessExceptionMessage(response)
                 }
             });
         };
@@ -1445,9 +1404,7 @@
         // [Initial loading of the References section]
         function DisplayReferences() {
             $("#ReferenceView").show();
-            console.info("Getting Reference Groups");
             GetReferenceGroups();
-            console.info("Getting Reference Types");
             GetReferenceTypes();
             InitialReferencesLoad();
         };
@@ -1545,8 +1502,8 @@
                         DisplayReferenceItems(data);
                     }
                 },
-                error: function () {
-                    console.warn("Unable to get existing references");
+                error: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1626,8 +1583,8 @@
                         ProcessExceptionMessage(response);
                     };
                 },
-                error: function () {
-                    console.warn("The reference did not save. Entered Ajax error function.");
+                error: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1635,7 +1592,6 @@
             var data = {
                 Id: $('select[id="dropDownAgenda"]').val()
             };
-            console.info("Getting Report Actions");
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("GetReportActions", "Report")',
@@ -1694,8 +1650,8 @@
                         $("#actionsTable").hide();
                     }
                 },
-                error: function () {
-                    console.warn("Unable to get Actions");
+                error: function (response) {
+                    ProcessExceptionMessage(response);
                 }
 
             });
@@ -1731,14 +1687,12 @@
         });
 
         function SaveAction(data) {
-            console.info(data);
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("SaveReportAction", "Report")',
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.info("Saving Action was successful");
                         GetReportActions();
                         $("#reportActions #newSectionTitlePosition").val('');
                         $("#reportActions #newSectionTitleName").val('');
@@ -1747,8 +1701,8 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                error: function () {
-                    console.warn("Saving Report Action Ajax entered error function!");
+                error: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1864,8 +1818,8 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                fail: function () {
-                    console.warn("Removal of Strike Reference entered Fail function!");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             })
         }
@@ -1885,8 +1839,8 @@
                     }
                     //CheckIfAgendaItemShouldBeDeleted();
                 },
-                fail: function () {
-                    console.warn("Removal of Strike Reference entered Fail function!");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             })
         }
@@ -1915,8 +1869,8 @@
                     }
                     //CheckIfSectionHeaderShouldBeDeleted();
                 },
-                fail: function () {
-                    console.warn("Agenda Item failed to strike through!");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             })
         }
@@ -1954,8 +1908,8 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                fail: function () {
-                    console.warn("Section Header failed to strike through!");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             })
         }
