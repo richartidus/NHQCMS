@@ -1,6 +1,4 @@
-using Nato.Cms.Models.Domain;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
@@ -11,6 +9,8 @@ namespace Nato.Cms.App.Web.Models
     {
         public int Id { get; set; }
 
+        public int GroupId { get; set; }
+        
         /// <summary>
         /// Name of the group
         /// </summary>

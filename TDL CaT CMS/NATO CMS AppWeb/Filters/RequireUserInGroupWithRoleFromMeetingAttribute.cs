@@ -1,12 +1,15 @@
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Users;
+
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using Ninject;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters
@@ -14,12 +17,12 @@ namespace Nato.Cms.App.Web.Filters
     /// <summary>
     /// Attribute to make sure the current user is within the passed group id with the passed role from a Meeting object.
     /// </summary>
-    public class RequireUserInGroupWithRoleFromReportAttribute : AuthorizeAttribute
+    public class RequireUserInGroupWithRoleFromMeetingAttribute : AuthorizeAttribute
     {
         /// <summary>
         /// The name of the property containing the database ID of the group the user needs to be in.
         /// </summary>
-        public string ReportIdProperty { get; set; }
+        public string MeetingIdProperty { get; set; }
 
         /// <summary>
         /// The required role within the group the user needs.
@@ -31,25 +34,24 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         /// <param name="meetingIdProperty">The name of the property containing the ID of the meeting containing the group.</param>
         /// <param name="role">The role the user needs to access the page.</param>
-        public RequireUserInGroupWithRoleFromReportAttribute(string reportIdProperty, Account.Roles role)
+        public RequireUserInGroupWithRoleFromMeetingAttribute(string meetingIdProperty, Account.Roles role)
         {
-            ReportIdProperty = reportIdProperty;
+            MeetingIdProperty = meetingIdProperty;
             Role = role;
         }
 
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
-            var reportId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(ReportIdProperty).AttemptedValue);
+            var meetingId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(MeetingIdProperty).AttemptedValue);
 
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var groupRepository = kernel.Get<GenericRepository<Group>>();
-            var reportRepository = kernel.Get<GenericRepository<Report>>();
+            var meetingRepository = kernel.Get<GenericRepository<Meeting>>();
 
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
-            var report = reportRepository.Get(reportId);
+            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<User>>(), kernel.Get<GenericRepository<Account>>());
+            var meeting = meetingRepository.Get(meetingId);
 
-            var group = groupRepository.Get(report.Meeting.Group.Id);
+            var group = groupRepository.Get(meeting.Group.Id);
             
             if(!currentUser.IsActiveInGroupWithRole(group, Role))
             {

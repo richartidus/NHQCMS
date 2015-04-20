@@ -494,6 +494,10 @@
     <Compile Include="Migrations\201503101657374_AddPaperAndDocumentType.Designer.cs">
       <DependentUpon>201503101657374_AddPaperAndDocumentType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504091014015_AddActionItemResponse.cs" />
+    <Compile Include="Migrations\201504091014015_AddActionItemResponse.Designer.cs">
+      <DependentUpon>201504091014015_AddActionItemResponse.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs" />
     <Compile Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.Designer.cs">
       <DependentUpon>201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs</DependentUpon>
@@ -653,6 +657,7 @@
     </Compile>
     <Compile Include="ModelMapping\ActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
+    <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
@@ -1111,6 +1116,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503101657374_AddPaperAndDocumentType.resx">
       <DependentUpon>201503101657374_AddPaperAndDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504091014015_AddActionItemResponse.resx">
+      <DependentUpon>201504091014015_AddActionItemResponse.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.resx">
       <DependentUpon>201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs</DependentUpon>

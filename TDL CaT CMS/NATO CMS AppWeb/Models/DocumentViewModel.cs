@@ -1,7 +1,9 @@
-
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using Nato.Cms.App.Web.Models.Documents;
+using System.Linq;
+using System.Web;
 
 
 namespace Nato.Cms.App.Web.Models
@@ -18,6 +20,17 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Security Classification")]
         public string SecurityClassification { get; set; }
         public string Releasability { get; set; }
+
+        /// <summary>
+        /// The Id relating to the actual document in the Database.
+        /// </summary>
+        public int FileRevisionId { get; set; }
+
+        /// <summary>
+        /// The Name of the Document.
+        /// </summary>
+        public string FileRevisionTitle { get; set; }
+
 
         public bool IsGroupManager { get; set; }
         public bool IsFromOriginator { get; set; }

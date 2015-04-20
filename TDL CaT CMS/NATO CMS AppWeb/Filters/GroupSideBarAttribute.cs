@@ -15,7 +15,8 @@ namespace Nato.Cms.App.Web.Filters
         ConfigurationItemEditionId,
         DocumentFileId,
         ReportId,
-        MovementId
+        MovementId,
+        ActionItem
     }
 
     /// <summary>
@@ -79,6 +80,9 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupSource.MovementId:
                         groupId = GetGroupId_ViaMovementId(entityId);
                         break;
+                    case GroupSource.ActionItem:
+                        groupId = GetGroupId_ViaActionItemId(entityId);
+                        break;
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");
                 }
@@ -89,6 +93,12 @@ namespace Nato.Cms.App.Web.Filters
             {
                 filterContext.Controller.TempData["SideBar_GroupId"] = null;
             }
+        }
+
+        private int GetGroupId_ViaActionItemId(int meetingActionItemId)
+        {
+            var meetingRepo = m_kernel.Get<GenericRepository<MeetingActionItem>>();
+            return meetingRepo.Get(meetingActionItemId).Meeting.GroupId;
         }
 
         private int GetGroupId_ViaMovementId(int movementId)

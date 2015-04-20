@@ -66,6 +66,7 @@
     <Compile Include="AccountRejection.cs" />
     <Compile Include="ActionItem.cs" />
     <Compile Include="ActionItemNations.cs" />
+    <Compile Include="ActionItemResponse.cs" />
     <Compile Include="Agenda.cs" />
     <Compile Include="AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
