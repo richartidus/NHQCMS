@@ -406,11 +406,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// publish a pending document
+        /// Publish a draft document to the group.
         /// </summary>
-        /// <param name="docId"></param>
+        /// <param name="id"></param>
         /// <returns></returns>
-        public ActionResult ApproveDocument(int docId)
+        public ActionResult ApproveDocument(int id)
         {
 
             //Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
