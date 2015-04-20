@@ -185,7 +185,7 @@
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupFromConfigurationItemAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromActionItemAttribute.cs" />
-    <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute - Copy.cs" />
+    <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
