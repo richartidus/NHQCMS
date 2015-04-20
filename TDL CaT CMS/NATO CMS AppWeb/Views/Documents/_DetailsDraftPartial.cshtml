@@ -86,6 +86,8 @@
             @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
             <span><!-- Empty span to space buttons out. --></span>
             @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            <span><!-- Empty span to space buttons out. --></span>
+            @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
         else if (Model.CheckedOutToCurrentUser)
         {
