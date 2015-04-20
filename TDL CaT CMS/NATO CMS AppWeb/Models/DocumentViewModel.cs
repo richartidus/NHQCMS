@@ -8,7 +8,7 @@ using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
-    public abstract class DocumentViewModel
+    public class DocumentViewModel
     {
         private IEnumerable<RevisionViewModel> m_revisions = new List<RevisionViewModel>();
 

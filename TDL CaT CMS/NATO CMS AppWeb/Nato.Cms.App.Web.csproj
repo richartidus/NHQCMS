@@ -240,7 +240,6 @@
     <Compile Include="Models\DocumentTypeViewModel.cs" />
     <Compile Include="Models\NewDocumentPartialViewModel.cs" />
     <Compile Include="Models\FreeTextViewModel.cs" />
-    <Compile Include="Models\DocumentViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
     <Compile Include="Models\MultiDocumentViewModel.cs" />
