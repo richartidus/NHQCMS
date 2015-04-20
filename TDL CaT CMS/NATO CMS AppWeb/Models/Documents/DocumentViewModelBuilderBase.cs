@@ -94,7 +94,8 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             var draftViewModel = new DocumentsDraftViewModel
             {
-                DocumentId = m_Document.Id
+                DocumentId = m_Document.Id,
+                RevisionStatus = draftRevision.Status
             };
 
             try

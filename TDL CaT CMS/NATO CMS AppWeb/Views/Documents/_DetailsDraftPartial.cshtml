@@ -51,7 +51,7 @@
             else
             {
                 <div class="form-group">
-                    <label class="col-sm-2 control-label">Status</label>
+                    <label class="col-sm-2 control-label">Check Out Status</label>
                     <div class="col-sm-10">
                         @if (Model.CheckOutType == CheckOutType.None)
                         {
@@ -72,6 +72,20 @@
                         </div>
                     </div>
                 }
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Publish Status</label>
+                    <div class="col-sm-10">
+                        @switch (Model.RevisionStatus)
+                        {
+                            case RevisionStatus.Draft:
+                                <p class="form-control-static">Not Published</p>
+                                break;
+                            case RevisionStatus.ApprovalPending:
+                                <p class="form-control-static">Awaiting Head of Delegation Approval</p>
+                                break;
+                        }
+                    </div>
+                </div>
             }
         </div>
     </div>
@@ -84,10 +98,13 @@
         else if (Model.CheckOutType == CheckOutType.None)
         {
             @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-            <span><!-- Empty span to space buttons out. --></span>
-            @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-            <span><!-- Empty span to space buttons out. --></span>
-            @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            if (Model.RevisionStatus != RevisionStatus.ApprovalPending)
+            {
+                <span><!-- Empty span to space buttons out. --></span>
+                @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                <span><!-- Empty span to space buttons out. --></span>
+                @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            }
         }
         else if (Model.CheckedOutToCurrentUser)
         {

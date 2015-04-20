@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -387,60 +386,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         #region View Actions
-
         /// <summary>
-        /// display list of pending documents
+        /// Send a request for a draft document to be published.
         /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
-        [GroupSideBar("groupId")]
-        public ActionResult PendingDocuments(int groupId)
+        /// <param name="id">ID of the document containing the draft to be published.</param>
+        /// <returns>Redirect to document page on success.</returns>
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult RequestPublish(int id)
         {
-            var user = GetCurrentUser();
+            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
+            draftRevision.Status = RevisionStatus.ApprovalPending;
+            GetRepository<Revision>().Save(draftRevision);
 
-            var pendingDocuments = new PendingDocumentsViewModel();
-            var group = GetRepository<Group>().Get(groupId);
-            pendingDocuments.Group = group.Name;
-            pendingDocuments.Nation = user.Nationality.Name;
-            pendingDocuments.UserRole = user.GetRoleInGroup(group);
+            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+            notificationService.NotifyDraftPublishRequest(draftRevision.Document, GetCurrentUser());
 
-            var userRepresentingEntityId = user.CmsUser.GetParticipatingEntity().Id;
-
-            var pendingDocumentDetails = GetRepository<Revision>()
-                .Get(r => r.Meeting.Group.Id == groupId
-                          && r.Status == RevisionStatus.ApprovalPending &&
-                          r.Document.Originator.Id == userRepresentingEntityId).Select(ConvertToPendingDocsViewModel);
-
-
-            pendingDocuments.PendingDocuments = pendingDocumentDetails;
-            return View(pendingDocuments);
-        }
-
-        /// <summary>
-        /// reject a pending document
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult RejectDocument(int docId)
-        {
-            Revision doc = GetRepository<Revision>().Get(docId);
-            doc.Status = RevisionStatus.Draft;
-            GetRepository<Revision>().Save(doc);
-            return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
-        }
-
-        /// <summary>
-        /// request a document to be published
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult RequestPublish(int docId)
-        {
-            Revision doc = GetRepository<Revision>().Get(docId);
-            doc.Status = RevisionStatus.ApprovalPending;
-            GetRepository<Revision>().Save(doc);
-
-            return RedirectToAction("Document", new { docId });
+            TempData["RequestPublishSuccess"] = true;
+            return RedirectToAction("Document", new { id });
         }
 
         /// <summary>
@@ -503,6 +465,19 @@ namespace Nato.Cms.App.Web.Controllers
 
             //return RedirectToAction("PendingDocuments", new { groupId = _repositoryFacade.RevisionRepository.Get(docId).Meeting.GroupId });
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// reject a pending document
+        /// </summary>
+        /// <param name="docId"></param>
+        /// <returns></returns>
+        public ActionResult RejectDocument(int docId)
+        {
+            Revision doc = GetRepository<Revision>().Get(docId);
+            doc.Status = RevisionStatus.Draft;
+            GetRepository<Revision>().Save(doc);
+            return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
         }
         #endregion
 

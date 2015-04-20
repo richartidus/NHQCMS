@@ -103,15 +103,77 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Sends notifications to relevant users about a draft revision of a document being requested for publishing.
+        /// </summary>
+        /// <param name="document">The document containing the draft that the user is requesting to publish.</param>
+        /// <param name="userRequestingPublish">The user that is requesting a draft be publish.</param>
+        public void NotifyDraftPublishRequest(Document document, SystemUser userRequestingPublish)
+        {
+            var draftRevision = document.GetDraft();
+
+            var usersToNotify = GetUsersToNotifyForDraftPublishRequest(draftRevision);
+
+            foreach (var userToNotify in usersToNotify)
+            {
+                var notificationMessage = string.Format("{1} {2} has requested that draft document '{0}' should be published.",
+                    document.Title, userRequestingPublish.FirstName, userRequestingPublish.LastName);
+
+                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
+            }
+        }
+
+        /// <summary>
+        /// Gets an enumerable of users that need to be notified about changes to the passed draft.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to notify users about.</param>
+        /// <returns>IEnumerable of users to notify.</returns>
+        private IEnumerable<User> GetUsersToNotifyForDraftPublishRequest(Revision draftRevision)
+        {
+            var hodsInGroup = GetHoDsInGroup(draftRevision);
+
+            //Filter list down to only users with the same entity as the document's owner.
+            var draftHoDs = hodsInGroup.Where(user =>
+                user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
+
+            return draftHoDs;
+        }
+
+        /// <summary>
         /// Gets an enumerable of users that need to be notified about changes to the passed draft.
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
         /// <returns>IEnumerable of users to notify.</returns>
         private IEnumerable<User> GetUsersToNotifyForDraft(Revision draftRevision)
         {
+            var usersInGroup = GetUsersInGroup(draftRevision);
+
+            //Filter list down to only users with the same entity as the document's owner.
+            var draftUsers = usersInGroup.Where(user =>
+                user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
+
+            return draftUsers;
+        }
+
+        private IEnumerable<User> GetHoDsInGroup(Revision draftRevision)
+        {
             var associatedGroup = draftRevision.Meeting.Group;
 
-            //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity.
+            //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
+            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
+                account.Group.Id == associatedGroup.Id
+                && account.Status == Account.AccountStatus.Activated
+                && account.Role == Account.Roles.HeadOfDelegation)
+                .Select(account => account.User).ToList();
+
+            return usersInGroup;
+        }
+
+        private IEnumerable<User> GetUsersInGroup(Revision draftRevision)
+        {
+            var associatedGroup = draftRevision.Meeting.Group;
+
+            //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
                 account.Group.Id == associatedGroup.Id
                 && account.Status == Account.AccountStatus.Activated
@@ -119,11 +181,7 @@ namespace Nato.Cms.Domain.Services
                 && account.Role != Account.Roles.Manager)
                 .Select(account => account.User).ToList();
 
-            //Filter list down to only users with the same entity as the document's owner.
-            var draftUsers = usersInGroup.Where(user =>
-                user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
-
-            return draftUsers;
+            return usersInGroup;
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -36,5 +37,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The full name of the user the file is checked out to.
         /// </summary>
         public string CheckedOutTo { get; set; }
+
+        /// <summary>
+        /// The status of the draft revision.
+        /// </summary>
+        public RevisionStatus RevisionStatus { get; set; }
+
+        /// <summary>
+        /// The users role in the group.
+        /// </summary>
+        public Account.Roles UsersRole { get; set; }
     }
 }

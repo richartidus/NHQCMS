@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private SharePointFile GetDraftRevisionFile(Revision draftRevision)
         {
-            if (draftRevision.Status != RevisionStatus.Draft)
+            if (draftRevision.Status != RevisionStatus.Draft && draftRevision.Status != RevisionStatus.ApprovalPending)
             {
                 throw new NotDraftRevisionException("Revision does not have Draft status.");
             }

@@ -193,7 +193,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 return "NATO Bodies";
             }
 
-            throw new NotImplementedException("Passed DocumentOwner type is not implemented." +
+            throw new NotImplementedException("Passed DocumentOwner type is not implemented. " +
                                               "(If the passed type is a proxy type pass the BaseType property of the proxy type.)");
         }
     }
