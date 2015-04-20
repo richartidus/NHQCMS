@@ -1168,9 +1168,10 @@
                             $("#dropDownAgenda").append(option);
                         });
                         $("#dropDownAgenda").show();
-                        $("#reportActions").show();
+                        
                         $("#ReferenceView").show();
                         $("#reportSectionHeaders").show();
+                        $("#manageWindow #reportActions").show();
                         // Anything that belongs to an Agenda should now become visible within the DOM.
                         if (currentlySelectedId != null) {
                             $("#dropDownAgenda").val(currentlySelectedId);

@@ -275,7 +275,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
 
-                GetRepository<MeetingActionItem>().Delete(viewModel.Id);
+                GetRepository<AgendaAction>().Delete(viewModel.Id);
                 returnable.Success = true;
             }
             catch (DbUpdateException ex)

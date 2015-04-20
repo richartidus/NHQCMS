@@ -185,6 +185,7 @@
                     $("#AgendaItems .panel").addClass("panel-success");
                     $('#ActionView').show();
                     $('#ReferenceView').show();
+                    $('#reportActions').show();
                     if (theChosenOne) {
                         $("#dropDownAgenda").val(theChosenOne);
                     }
@@ -203,6 +204,7 @@
                     $("#AgendaItems .panel").addClass("panel-warning");
                     $('#ActionView').hide();
                     $('#ReferenceView').hide();
+                    $('#reportActions').hide();
                 }
                 RenderAction($('select[name="Agenda_Items"]').val());
                 
@@ -314,6 +316,7 @@
     $('#EditAgendaArea').click(function () {
         $('#EditAgenda').show();
         $('#AddAgenda').hide();
+        $("#AddAgendaArea .btn").prop("disabled", false);
         ShowEditAgendaDropdownWindow();
         $("#editAgendaTitle").focus();
     });
@@ -329,7 +332,7 @@
         };
         $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Agenda")', data, function (response) {
             console.log(response.Position);
-            $("#agendaPosition").val(response.Position);
+            $("#agendaPosition").text(response.Position);
             $("#agendaTitle").focus();
         });
     });

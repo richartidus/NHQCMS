@@ -165,6 +165,7 @@
 
         $('#EditSectionHeaderArea').click(function () {
             $("#AddSectionHeader").hide();
+            $("#AddSectionHeaderArea .btn").prop("disabled", false);
             $('#EditSection').show();   // Shows the <li> element pertaining to the list-group.
             DisplayEditSectionElement();
             $("#sectionTitle").focus();
