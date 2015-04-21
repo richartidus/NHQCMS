@@ -103,6 +103,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
         }
 
+
+        /// <summary>
+        /// Return a view for adding a data link to the Platform model
+        /// </summary>
+        /// <param name="modelId">Model to add the data link to</param>
+        /// <returns>View for the new data link</returns>
         [HttpGet]
         public ActionResult AddLink (int modelId)
         {
@@ -116,6 +122,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 
             };
             return View("../../NTDLIP/Views/Platform/EditDataLink", newDataLink);
+        }
+
+        [HttpGet]
+        public ActionResult EditLink(int linkId)
+        {
+            return View();
         }
 
         /// <summary>
