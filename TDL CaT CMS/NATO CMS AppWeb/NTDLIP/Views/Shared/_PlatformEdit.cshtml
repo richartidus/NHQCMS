@@ -93,7 +93,7 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().Priority, new {@class = "col-sm-3 control-label" })
+                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.Priority, new {@class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     <input id="Priority" class="form-control" type="text"/>
                 </div>
@@ -101,7 +101,7 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().StartYear, new { @class = "col-sm-3 control-label" })
+                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     <input id="StartYear" class="form-control" type="text" />
                 </div>
@@ -109,7 +109,7 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().EndYear, new { @class = "col-sm-3 control-label" })
+                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     <input id="EndYear" class="form-control" type="text"/>
                 </div>
@@ -156,7 +156,8 @@
     function EditLink()
     {
         var selectedLinkId = $('#lstDataLinks option:selected').val();
-        editLink = editLink + '?linkId=' + selectedLinkId;
+        var platformId = @Model.ID
+        editLink = editLink + '?linkId=' + selectedLinkId + '&platformId='+platformId;
         if(selectedLinkId)
         {
             window.location.href = editLink;

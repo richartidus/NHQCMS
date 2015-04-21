@@ -235,6 +235,7 @@
     <Compile Include="Models\AccessRequestViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
+    <Compile Include="NTDLIP\Models\DataLinkImplementationViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="NTDLIP\Models\MainViewModel.cs" />
     <Compile Include="NTDLIP\Models\PlatformDetailsViewModel.cs" />

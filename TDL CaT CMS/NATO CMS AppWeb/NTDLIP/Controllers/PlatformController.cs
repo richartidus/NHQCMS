@@ -103,6 +103,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
         }
 
+    
 
         /// <summary>
         /// Return a view for adding a data link to the Platform model
@@ -112,22 +113,36 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpGet]
         public ActionResult AddLink (int modelId)
         {
+            var priorities = GetRepository<DataLinkImplementationPriority>().Get();
             var newDataLink = new DataLinkViewModel()
             {
                 DataLinkName = "New Data Link",
-                EndYear = new DateTime().Year + 1,
-                StartYear = new DateTime().Year,
-                Priority = "No Priority",
-                PlatformID = modelId
-                
+                ImplementationDetail = NewDataLinkImplementationViewModel(modelId, priorities)
             };
+
             return View("../../NTDLIP/Views/Platform/EditDataLink", newDataLink);
         }
 
         [HttpGet]
-        public ActionResult EditLink(int linkId)
+        public ActionResult EditLink(int linkId, int platformId)
         {
-            return View();
+            var dataLinkRepo = GetRepository<DataLink>();
+            var dataLink = dataLinkRepo.Get(linkId);
+            var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink, platformId);
+            return View("../../NTDLIP/Views/Platform/EditDataLink", dataLinkViewModel);
+        }
+
+        [HttpPost]
+        public ActionResult EditLink(DataLinkViewModel model)
+        {
+            var dataLinkRepo = GetRepository<DataLink>();
+            var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
+            var domainDataLinkModel = ConvertDataLinkToDomainModel(model);
+            var domainDataImplementationModel = ConvertDataLinkImplementationToDomain(model.ImplementationDetail);
+            dataImplementationRepo.Save(domainDataImplementationModel);
+            dataLinkRepo.Save(domainDataLinkModel);
+            return RedirectToAction("ViewDetails", new { @platformId = domainDataImplementationModel.PlatformId });
+
         }
 
         /// <summary>
@@ -362,9 +377,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     {
                         DataLinkID = link.DataLinkId,
                         DataLinkName = link.DataLink.Name,
-                        Priority = link.DataLinkImplementationPriority.Name,
-                        EndYear = link.EndDate.Year,
-                        StartYear = link.StartDate.Year
+                        ImplementationDetail = new DataLinkImplementationViewModel()
+                        {
+                            Priority = link.DataLinkImplementationPriority.Name,
+                            EndDate = link.EndDate.Year,
+                            StartDate = link.StartDate.Year,
+                            PlatformID = link.PlatformId,
+                            DataLinkID = link.DataLinkId,
+                            PriorityID = link.PriorityId
+                          
+                        }  
                     });
             }
 
@@ -494,6 +516,69 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return domainModel;
            
 
+        }
+
+        public DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink, int platformID)
+        {
+            var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
+            var implementationDetail = dataImplementationRepo.Get(m => m.DataLinkId == dataLink.Id && m.PlatformId == platformID).First();
+
+            var priorityRepo = GetRepository<DataLinkImplementationPriority>();
+            var priorityName = priorityRepo.Get(implementationDetail.PriorityId).Name;
+            var priorities = priorityRepo.Get();
+            var viewModel = new DataLinkViewModel()
+            {
+                DataLinkID = dataLink.Id,
+                DataLinkName = dataLink.Name,
+                ImplementationDetail = new DataLinkImplementationViewModel()
+                {
+                    EndDate = implementationDetail.EndDate.Year,
+                    StartDate = implementationDetail.StartDate.Year,
+                    DataLinkID = dataLink.Id,
+                    PlatformID = implementationDetail.PlatformId,
+                    PriorityID = implementationDetail.PriorityId,
+                    Priorities = new SelectList(priorities, "Id", "Name"),
+                    Priority = priorityName
+                }
+            };
+            return viewModel;
+        }
+
+        public DataLink ConvertDataLinkToDomainModel(DataLinkViewModel viewModel)
+        {
+            var domainModel = GetRepository<DataLink>().Get(viewModel.DataLinkID);
+            domainModel.Name = viewModel.DataLinkName;
+
+            return domainModel;
+        }
+
+        public DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int modelId, IEnumerable<DataLinkImplementationPriority> priorities)
+        {
+            var model = new DataLinkImplementationViewModel()
+                {
+                    PlatformID = modelId,
+                    EndDate = new DateTime().Year,
+                    StartDate = new DateTime().Year,
+                    Id = 0,
+                    Priorities = new SelectList(priorities, "Id", "Name"),
+                };
+
+                return model;
+        }
+
+
+        public DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model)
+        {
+            var platform = GetRepository<Platform>().Get(model.PlatformID);
+            var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
+            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
+            var domainModel = new DataLinkImplementationDetail(platform, dataLink, priority)
+            {
+                EndDate = new DateTime(model.EndDate, 1, 1),
+                StartDate = new DateTime(model.StartDate, 1, 1)
+            };
+
+            return domainModel;
         }
     }
 }

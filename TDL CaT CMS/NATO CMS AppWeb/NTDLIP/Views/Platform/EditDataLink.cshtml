@@ -3,25 +3,55 @@
 @model DataLinkViewModel
 
 <h3>Edit Data Link</h3>
-@using (Html.BeginForm("", "", FormMethod.Post, new { @class = "form-horizontal" }))
+@using (Html.BeginForm("EditLink","Platform", FormMethod.Post, new { @class = "form-horizontal" }))
 {
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            @Html.HiddenFor(m => m.PlatformID)
-            @Html.LabelFor(m => m.DataLinkName, new { @class = "col-sm-3 control-label" })
+
+            @Html.HiddenFor(m => m.ImplementationDetail.PlatformID)
+            @Html.HiddenFor(m => m.DataLinkID)
+            @Html.HiddenFor(m => m.ImplementationDetail.DataLinkID)
+            @Html.LabelFor(m => m.DataLinkName, new {@class = "col-sm-3 control-label" })
             <div class="col-sm-9">
                 @Html.TextBoxFor(m => m.DataLinkName, new { @class = "form-control", id = "Nation" })
             </div>
         </div>
     </div>
+   </div>
+    <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            @Html.LabelFor(m => m.Priority, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(m => m.ImplementationDetail.Priority, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.Priority, new { @class = "form-control", id = "Name"})
+                @Html.DropDownListFor(model => model.ImplementationDetail.PriorityID, Model.ImplementationDetail.Priorities, new { @class = "form-control" })
             </div>
         </div>
     </div>
-</div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.ImplementationDetail.StartDate, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(m => m.ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(m => m.ImplementationDetail.EndDate, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+          <input type="submit" value="Save" class="btn btn-primary" />
+        </div>
+    </div>
 }
