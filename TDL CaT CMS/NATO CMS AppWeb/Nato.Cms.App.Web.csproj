@@ -160,6 +160,7 @@
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\CmsController.cs" />
+    <Compile Include="Controllers\MeetingZipFileController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />

@@ -106,7 +106,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         /// <summary>
         /// Saves the file to the supplied stream
         /// </summary>
-        /// <param name="outputSteam">Stream to save the file to</param>s
+        /// <param name="outputSteam">Stream to save the file to</param>
         public void Save(Stream outputStream)
         {
             m_ZipFile.Save(outputStream);
