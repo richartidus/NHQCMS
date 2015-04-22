@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain
 
         [Required]
         [ForeignKey("MeetingActionItem")]
-        public int MeetingAgendaItemId { get; set; }
+        public int MeetingActionItemId { get; set; }
 
         [Required]
         [ForeignKey("Documents")]

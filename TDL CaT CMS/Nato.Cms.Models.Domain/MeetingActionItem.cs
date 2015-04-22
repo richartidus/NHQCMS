@@ -41,6 +41,11 @@ namespace Nato.Cms.Models.Domain
         public bool All { get; set; }
 
         /// <summary>
+        /// True = The meeting is open.
+        /// </summary>
+        public bool OpenClosed { get; set; }
+
+        /// <summary>
         /// Foreign key for an Action Item.
         /// </summary>
         [ForeignKey("ActionItem")]
@@ -70,5 +75,7 @@ namespace Nato.Cms.Models.Domain
         public virtual Report ReportAgendaItem { get; set; }
 
         public virtual AgendaItem AgendaItem { get; set; }
+
+        
     }
 }

@@ -211,7 +211,7 @@ namespace Nato.Cms.App.Web.Controllers
             var response = new ActionItemResponse
             {
                 UserId = GetCurrentLogedInUser().CmsUser.Id,
-                MeetingAgendaItemId = viewModel.ActionItemId,
+                MeetingActionItemId = viewModel.ActionItemId,
                 DocumentId = viewModel.DocumentId
             };
             GetRepository<ActionItemResponse>().Save(response);
@@ -226,7 +226,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(bool);
             var documents = GetRepository<ActionItemResponse>()
-                .Get(r => r.MeetingAgendaItemId == viewModel.ActionItemId);
+                .Get(r => r.MeetingActionItemId == viewModel.ActionItemId);
             foreach (var document in documents)
             {
                 if (document.DocumentId == viewModel.DocumentId)

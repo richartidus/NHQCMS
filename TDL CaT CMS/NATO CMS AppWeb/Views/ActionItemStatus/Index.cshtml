@@ -1,5 +1,10 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
+
+<div class="pull-right">
+@Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
+</div>
+
 <script>
     (function(){
         var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
@@ -16,6 +21,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 </script>
 <hr />
 <h2>@Model.DocumentTitle Meeting Action Item Status List</h2>
+
 <br />
 <table class="table table-bordered">
     <thead>

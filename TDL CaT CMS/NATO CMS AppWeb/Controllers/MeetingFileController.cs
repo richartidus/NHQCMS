@@ -1,0 +1,243 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Common;
+using Nato.Cms.Common.WordAutomation.Archiving;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.WordDocumentGeneration;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItemStatusDocument;
+using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Web.Mvc;
+using System.Xml.Linq;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    public class MeetingFileController : CmsController
+    {
+        /// <summary>
+        /// Constructor with simple repository pattern.
+        /// </summary>
+        /// <param name="repository"></param>
+        public MeetingFileController(UnitOfWork unitofWork)
+            : base(unitofWork)
+        {
+
+        }
+
+        /// <summary>
+        /// Generates the .zip containing all the documents for a Meeting.
+        /// </summary>
+        /// <param name="id">A Meeting Id.</param>
+        /// <returns>The MemoryStream zip file which is directly downloaded to the user.</returns>
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        public ActionResult GenerateMeetingZipFolder(int id)
+        {
+            var memoryStream = new MemoryStream();
+            using (var zipFile = new DotNetZipWrapper())
+            {
+                GenerateFolderTree(zipFile);
+                PopulateFolders(id, zipFile);
+                zipFile.Save(memoryStream);
+                memoryStream.Seek(0, SeekOrigin.Begin);
+            }
+            return new FileStreamResult(memoryStream, "application/zip")
+            {
+                FileDownloadName = GenerateDownloadName(id)
+            };
+        }
+
+        /// <summary>
+        /// Returns the word document based on a meeting.
+        /// </summary>
+        /// <param name="id">A meeting Id</param>
+        /// <returns>The Meeting Action Item status list Word document for the given meeting.</returns>
+        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
+        public ActionResult GetActionItemStatusWordDocument(int id)
+        {
+            AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(id);
+            return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            {
+                FileDownloadName = wordDoc.DocumentName + ".docx"
+            };
+        }
+
+        private void PopulateFolders(int id, DotNetZipWrapper zipFile)
+        {
+            PopulateAgendaFolder(id, zipFile);
+            PopulateActionItemStatusListFolder(id, zipFile);
+        }
+
+        private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
+        {
+            var document = GetAgenda(meetingId);
+            document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document);
+            string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
+            zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
+        }
+
+        private void PopulateActionItemStatusListFolder(int meetingId, DotNetZipWrapper zipFile)
+        {
+            AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(meetingId);
+            string aiStatusLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, wordDoc.DocumentName);
+            zipFile.AddFile(wordDoc.GetStream(), aiStatusLocationInZip);
+        }
+
+        private AiStatusListWordDocument GenerateActionItemStatusWordDocument(int meetingId)
+        {
+            var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
+            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == meetingId);
+            var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
+            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(xmlDocument);
+            return wordDoc;
+        }
+
+        private XDocument GenerateXMLForActionList(IEnumerable<MeetingActionItem> meetingActionItems, Meeting meeting)
+        {
+
+            XDocument Document = new XDocument();
+            XElement ActionList = new XElement("ActionList");
+            ActionList.SetAttributeValue("MeetingID", meeting.Id);
+            ActionList.SetAttributeValue("MeetingNumber", meeting.Number);
+            foreach (var actionItem in meetingActionItems)
+            {
+                XElement AIXml = GenerateActionItemStatusDocumentXML(actionItem);
+                ActionList.Add(AIXml);
+            }
+            Document.Add(ActionList);
+            return Document;
+        }
+
+        private XElement GenerateActionItemStatusDocumentXML(MeetingActionItem meetingActionItem)
+        {
+            XElement ActionItem = new XElement("ActionItem",
+                    new XElement("Reference", meetingActionItem.Meeting.Number + "/" + meetingActionItem.ActionItem.ActionItemNumber),
+                    new XElement("MeetingRaised", meetingActionItem.ActionItem.MeetingId),
+                    new XElement("ActionItemSub", meetingActionItem.Id),
+                    new XElement("Description", meetingActionItem.Description),
+                    new XElement("Deadline", meetingActionItem.Deadline.ToString("dd-MMM-yyyy")),
+                    new XElement("SilenceProcedure", meetingActionItem.SilenceProcedure),
+                    new XElement("MeetingRaisedNumber", meetingActionItem.ActionItem.Meeting.Number),
+                    new XElement("Status", meetingActionItem.OpenClosed ? "Open" : "Closed")
+                    );
+
+            XElement Actionees = new XElement("Actionees");
+            XElement exemptElement = new XElement("Exemptions");
+
+            if (meetingActionItem.All == true)
+            {
+                Actionees.Add(new XElement("Nation", "Nations and SCs"));
+            }
+            else
+            {
+                var includedNations = GetRepository<ActionItemNations>()
+                    .Get(ain => ain.MeetingActionItemId == meetingActionItem.Id);
+
+                foreach (var nation in includedNations)
+                {
+                    if (nation.IsIncluded == true)
+                    {
+                        Actionees.Add(new XElement("Nation", nation.DocumentOwner.Abbreviation));
+                    }
+                    else
+                    {
+                        exemptElement.Add(new XElement("Nation", nation.DocumentOwner.Abbreviation));
+                    }
+                }
+            }
+            XElement Responses = new XElement("RecievedResponses");
+            var responses = GetRepository<ActionItemResponse>().Get(mir => mir.MeetingActionItemId == meetingActionItem.Id);
+            foreach (var response in responses)
+            {
+                Responses.Add(GenerateResponseXml(response));
+            }
+            ActionItem.Add(Actionees);
+            ActionItem.Add(Responses);
+            ActionItem.Add(exemptElement);
+            return ActionItem;
+        }
+
+        private XElement GenerateResponseXml(ActionItemResponse actionItemResponse)
+        {
+            XElement Response = new XElement("Response",
+                new XElement("Ntion", actionItemResponse.User.GetParticipatingEntity().Abbreviation));
+            Response.Add(new XElement("DocumentName", actionItemResponse.Documents.Title));
+            Response.Add(new XElement("FileName", actionItemResponse.Documents.Name));
+            Response.Add(new XElement("Classification", actionItemResponse.Documents.Classification.Name));
+            Response.Add(new XElement("Releasability", actionItemResponse.Documents.Releasability.Name));
+            // Response.Add(new XElement("ResponseDate", actionItemResponse..ToString("dd-MMM-yyyy")));
+            Response.Add(new XElement("MeetingSubmitted", actionItemResponse.MeetingActionItem.MeetingId));
+            return Response;
+        }
+
+        /// <summary>
+        /// Gets the Agenda for a Meeting.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        private Agenda GetAgenda(int id)
+        {
+            return GetRepository<Agenda>()
+                .Get(a => a.MeetingId == id).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Gets an Agenda from the database where the Agenda is for the given Meeting.
+        /// </summary>
+        private IEnumerable<SectionHeader> GetAgendaSectionHeaders(int meetingId)
+        {
+            return GetRepository<SectionHeader>()
+                .Get(sh => sh.MeetingId == meetingId);
+        }
+
+        /// <summary>
+        /// Generate the name of the .zip based on the Meeting.
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns>The full name of the .zip file including the .zip file type.</returns>
+        private string GenerateDownloadName(int meetingId)
+        {
+            var meeting = GetRepository<Meeting>()
+                .Get(m => m.Id == meetingId)
+                .FirstOrDefault();
+            return NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting " + ".zip";
+        }
+
+        /// <summary>
+        /// Creates the file structure for the meeting .zip download first so that documents can be 
+        /// placed into the folders via the <see cref="DotNetZipWrapper"/>.
+        /// </summary>
+        /// <param name="zipFile">Passed by reference.</param>
+        private void GenerateFolderTree(DotNetZipWrapper zipFile)
+        {
+            // Create Agenda directory(s).
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory_Agenda);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory_MovementRecord);
+
+            // Create Reference Directory.
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.ReferenceDirectory);
+
+            // Create Submission Directory(s).
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Dcs);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Wps);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Ips);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Presentations);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Documents);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_DLCPsNoRevisions);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_OldCommentSheets);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Default);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.DLCPsNoRevisions_SL);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.DLCPsNoRevisions_ML);
+        }
+
+    }
+}

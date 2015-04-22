@@ -134,6 +134,7 @@
     <Compile Include="Account.cs" />
     <Compile Include="VotingHistory.cs" />
     <Compile Include="VotingPeriod.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItemStatusDocument\AiStatusListWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemReferenceWriter.cs" />
