@@ -95,7 +95,8 @@ namespace Nato.Cms.App.Web.Models.Documents
             var draftViewModel = new DocumentsDraftViewModel
             {
                 DocumentId = m_Document.Id,
-                RevisionStatus = draftRevision.Status
+                RevisionStatus = draftRevision.Status,
+                UsersRole = m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)
             };
 
             try

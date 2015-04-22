@@ -104,7 +104,20 @@
                 <span><!-- Empty span to space buttons out. --></span>
                 @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
                 <span><!-- Empty span to space buttons out. --></span>
-                @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                if (Model.UsersRole == Account.Roles.HeadOfDelegation)
+                {
+                    @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                }
+                else
+                {
+                    @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                }
+            }
+            else if (Model.RevisionStatus == RevisionStatus.ApprovalPending && Model.UsersRole == Account.Roles.HeadOfDelegation)
+            {
+                @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+                <span><!-- Empty span to space buttons out. --></span>
+                @Html.ActionLink("Reject", "RejectDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
             }
         }
         else if (Model.CheckedOutToCurrentUser)
