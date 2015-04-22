@@ -236,6 +236,47 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        [HttpGet]
+        public ActionResult ViewRevision(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var revision = GetRepository<Revision>().Get(id);
+
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentStream = documentSharePointConnector.GetRevisionStream(revision);
+
+                result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
+                {
+                    FileDownloadName = revision.File.FullFileName
+                };
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.COULD_NOT_OPEN_FILE)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Electronic Copy Not Found",
+                        Message = "The electronic copy of the requested document could not be found."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return result;
+        }
+
         /// <summary>
         /// Checks in a draft document.
         /// </summary>
@@ -385,7 +426,6 @@ namespace Nato.Cms.App.Web.Controllers
             return sharePointFactory.GetSharePointContext();
         }
 
-        #region View Actions
         /// <summary>
         /// Send a request for a draft document to be published.
         /// </summary>
@@ -410,6 +450,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document containing a draft.</param>
         /// <returns>Redirect to document view on success, error view otherwise.</returns>
+        [RequireUserInGroupFromDocumentId("id")]
         public ActionResult PublishDraft(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetDraft();
@@ -424,6 +465,7 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("Document", new { id });
         }
 
+        #region View Actions
         /// <summary>
         /// reject a pending document
         /// </summary>
@@ -431,28 +473,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult RejectDocument(int docId)
         {
+            throw new NotImplementedException();
             Revision doc = GetRepository<Revision>().Get(docId);
             doc.Status = RevisionStatus.Draft;
             GetRepository<Revision>().Save(doc);
             return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
-        }
-        #endregion
-
-        #region Converters
-        /// <summary>
-        /// Convert file object to PendingDocumentsViewModel
-        /// </summary>
-        /// <param name="file"></param>
-        /// <returns></returns>
-        private PendingDocumentDetailsViewModel ConvertToPendingDocsViewModel(Revision file)
-        {
-            PendingDocumentDetailsViewModel docView = new PendingDocumentDetailsViewModel
-            {
-                Id = file.Id,
-                Name = file.File.Name,
-            };
-
-            return docView;
         }
         #endregion
     }

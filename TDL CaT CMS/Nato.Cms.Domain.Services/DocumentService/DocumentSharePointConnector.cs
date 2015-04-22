@@ -123,6 +123,28 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return file;
         }
 
+        private SharePointFile GetRevisionFile(Revision revision)
+        {
+            if (revision.File == null)
+            {
+                throw new RevisionFileNotFoundException("Revision does not contain a File.");
+            }
+
+            var sharePointFileHandler = new SharePointFileHandler(m_context);
+            var baseWeb = sharePointFileHandler.GetBaseWeb();
+
+            var group = revision.Meeting.Group;
+            var groupWebUrl = string.Format("{0}/Groups/{1}",
+                baseWeb.ServerRelativeUrl,
+                SharePointHelper.GetUrlOfString(group.Name));
+            var groupWeb = m_context.Site.OpenWeb(groupWebUrl);
+
+            var fileUrl = string.Format("{0}/DocumentRevisions/{1}", groupWebUrl, SharePointHelper.GetUrlOfString(revision.File.FullFileName));
+
+            var file = groupWeb.GetFileByServerRelativeUrl(fileUrl);
+            return file;
+        }
+
         private void DraftCheckOut(Revision draftRevision)
         {
             var file = GetDraftRevisionFile(draftRevision);
@@ -228,6 +250,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Stream GetDraftStream(Revision draftRevision)
         {
             var file = GetDraftRevisionFile(draftRevision);
+
+            var streamResult = file.OpenBinaryStream();
+            m_context.ExecuteQuery();
+
+            return streamResult.Value;
+        }
+
+        public Stream GetRevisionStream(Revision revision)
+        {
+            var file = GetRevisionFile(revision);
 
             var streamResult = file.OpenBinaryStream();
             m_context.ExecuteQuery();
