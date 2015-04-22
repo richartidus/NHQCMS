@@ -75,7 +75,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var document = GetAgenda(meetingId);
             document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
-            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document);
+            var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == meetingId);
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, meetingActionItem);
             string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
             zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
         }

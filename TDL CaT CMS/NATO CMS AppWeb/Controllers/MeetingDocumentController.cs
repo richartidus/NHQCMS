@@ -141,9 +141,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             var document = GetRepository<Agenda>().Get(a => a.MeetingId == id).FirstOrDefault();
 
+            var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == id && mai.AgendaItemId != null);
+
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
-            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document);
+            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, meetingActionItem);
 
 
             return new FileStreamResult(wordDoc.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
@@ -151,6 +153,12 @@ namespace Nato.Cms.App.Web.Controllers
                 FileDownloadName = wordDoc.DocumentName + ".docx"
             };
 
+        }
+
+        private int GetPreviousMeeting(int id)
+        {
+            var meetingCurrentDate = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault().Start;
+            return GetRepository<Meeting>().Get(m => m.Start < meetingCurrentDate).OrderBy(m => m.Start).First().Id;
         }
 
      

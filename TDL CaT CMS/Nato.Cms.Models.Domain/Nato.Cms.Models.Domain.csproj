@@ -149,12 +149,14 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\AgendaDocumentBodyWriterSetUpParameters.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\HyperlinkedAgendaMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\HyperlinkedAgendaReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaContentWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\ISectionHeaderWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IWordDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaReferenceWriter.cs" />
