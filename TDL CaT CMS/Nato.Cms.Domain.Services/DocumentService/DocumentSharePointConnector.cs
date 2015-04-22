@@ -243,7 +243,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             fields["Title"] = draftRevision.Document.Title;
             fields.Update();
 
-            file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
+            m_context.Load(file, f => f.CheckOutType);
+            m_context.ExecuteQuery();
+            if (file.CheckOutType != CheckOutType.None)
+            {
+                file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
+            }
+            
             m_context.ExecuteQuery();
         }
 
