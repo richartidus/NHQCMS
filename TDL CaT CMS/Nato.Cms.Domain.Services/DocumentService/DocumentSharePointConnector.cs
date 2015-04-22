@@ -255,5 +255,46 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return userCanEditDrafts;
         }
+
+        public void PublishDraft(Revision draftRevision)
+        {
+            var draftFile = GetDraftRevisionFile(draftRevision);
+            var stream = draftFile.OpenBinaryStream();
+
+            var targetList = GetPublishedRevisionsList(draftRevision);
+
+            m_context.Load(draftFile, file => file.Name);
+            m_context.ExecuteQuery();
+
+            var spFileHandler = new SharePointFileHandler(m_context);
+            spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
+
+            draftFile.DeleteObject();
+
+            m_context.ExecuteQuery();
+        }
+
+        /// <summary>
+        /// Gets the list that stores draft documents for the document owner and group.
+        /// </summary>
+        /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
+        private List GetPublishedRevisionsList(Revision draftRevision)
+        {
+            var containerWebs = m_context.Web.Webs;
+            m_context.Load(containerWebs);
+            m_context.ExecuteQuery();
+
+            var containerWeb = containerWebs.First(web => web.Title == "Groups");
+
+            m_context.Load(containerWeb, web => web.Webs);
+            m_context.ExecuteQuery();
+
+            var ownerWeb = containerWeb.Webs.First(web => web.Title == draftRevision.Meeting.Group.Name);
+            m_context.Load(ownerWeb, web => web.Lists);
+            m_context.ExecuteQuery();
+
+            var draftsList = ownerWeb.Lists.FirstOrDefault(list => list.Title == "Document Revisions");
+            return draftsList;
+        }
     }
 }

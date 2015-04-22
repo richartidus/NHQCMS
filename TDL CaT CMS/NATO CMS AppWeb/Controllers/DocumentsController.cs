@@ -406,65 +406,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Publish a draft document to the group.
+        /// Publish a draft document to its group.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        public ActionResult ApproveDocument(int id)
+        /// <param name="id">Database ID of the document containing a draft.</param>
+        /// <returns>Redirect to document view on success, error view otherwise.</returns>
+        public ActionResult PublishDraft(int id)
         {
+            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
 
-            //Revision doc = _repositoryFacade.RevisionRepository.Get(docId);
-            //FileType pdf = _repositoryFacade.FileTypeRepository.Get().First(ft => ft.TypeName.Equals("PDF"));
-            //FileType current = _repositoryFacade.FileTypeRepository.Get(doc.Document.DocumentType.FileTypeId);
-            //Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+            documentSharePointConnector.PublishDraft(draftRevision);
 
-            //// send existing document into the method, altered document is returned along with the result message
-            //string result = LocalAndSharePointFileManager.PublishDocumentAsPdf(doc, pdf, current, cookie, out doc, m_logger);
+            draftRevision.Status = RevisionStatus.Approved;
+            GetRepository<Revision>().Save(draftRevision);
 
-            //if (!result.Equals(LocalAndSharePointFileManager.Success))
-            //{
-            //    string error = string.Format("Unable to Publish Document at this time");
-
-            //    if (Session["error"] != null)
-            //        Session["error"] = error;
-            //    else
-            //        Session.Add("error", error);
-
-            //    return RedirectToAction("Error", "Home");
-            //}
-
-            //_repositoryFacade.DocumentRepository.Save(doc.Document);
-            //_repositoryFacade.RevisionRepository.Save(doc);
-
-            //if (doc.RevisionNumber > 0)
-            //{
-            //    Revision lastRevision = _repositoryFacade.RevisionRepository.Get()
-            //        .Where(rh =>rh.DocumentId.Equals(doc.DocumentId) && rh.RevisionNumber.Equals(doc.RevisionNumber - 1))
-            //        .Select(rh => rh).First();
-
-            //    List<DocumentVotingLink> lastLinks = _repositoryFacade.DocumentVotingLinkRepository.Get().Where(dv => dv.RevisionId.Equals(lastRevision.Id)).ToList();
-
-            //    if (lastLinks.Any())
-            //    {
-            //        DocumentVotingLink lastLink = lastLinks.First();
-            //        lastLink.EndVoting();
-            //        _repositoryFacade.DocumentVotingLinkRepository.Save(lastLink);
-            //    }
-            //}
-
-            //if (doc.Document.DocumentType.Abbreviation.Equals("CP"))
-            //{
-            //    List<VotingPeriod> activeVotes = _repositoryFacade.VotingRepository.Get(doc.Meeting.Group).Where(v => v.Active).ToList();
-            //    if (activeVotes.Any())
-            //    {
-            //        VotingPeriod vote = activeVotes.First();
-            //        DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
-            //        _repositoryFacade.DocumentVotingLinkRepository.Save(link);
-            //    }
-            //}
-
-            //return RedirectToAction("PendingDocuments", new { groupId = _repositoryFacade.RevisionRepository.Get(docId).Meeting.GroupId });
-            throw new NotImplementedException();
+            TempData["PublishSuccess"] = true;
+            return RedirectToAction("Document", new { id });
         }
 
         /// <summary>
