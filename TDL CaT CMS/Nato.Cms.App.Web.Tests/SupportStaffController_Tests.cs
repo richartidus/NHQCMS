@@ -5,10 +5,13 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 
 using Nato.Cms.Data.Tests;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests
@@ -216,7 +219,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var repositoryMocker = UnitOfWorkMocker.MockUnitOfWork();
             repositoryMocker.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
-            var controller = new SupportStaffController(repositoryMocker.Object);
+            var controller = new SupportStaffController(MockObject.Get<ILogger>(), repositoryMocker.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             return controller;
         }
@@ -232,7 +235,7 @@ namespace Nato.Cms.App.Web.Tests
             participatingRepo = UnitOfWorkMocker.MockSupportStaffSetup();
 
             repositoryMocker.RegisterMockRepository(participatingRepo.Object);
-            var controller = new SupportStaffController(repositoryMocker.Object);
+            var controller = new SupportStaffController(MockObject.Get<ILogger>(), repositoryMocker.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             return controller;
         }

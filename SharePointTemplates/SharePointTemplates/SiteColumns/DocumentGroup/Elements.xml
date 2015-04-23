@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{4394cb13-0e39-4356-8671-6185841eeae7}"
+       Name="DocumentGroup"
+       DisplayName="Group"
+       Type="Text"
+       Required="TRUE"
+       Group="NATO CMS Columns"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>

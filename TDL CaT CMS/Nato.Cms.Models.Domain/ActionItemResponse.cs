@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain
         [ForeignKey("Documents")]
         public int DocumentId { get; set; }
 
-        public virtual FileRevision Documents { get; set; }
+        public virtual Revision Documents { get; set; }
         public virtual User User { get; set; }
         public virtual MeetingActionItem MeetingActionItem { get; set; }
     }

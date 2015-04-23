@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.VotingPeriodViewModel
 
 @{
-    ViewBag.Title = string.Format("New Voting Period for Group");
+    ViewBag.Title = string.Format("New Voting Period for {0}", Model.GroupName);
 }
 
 <h2>@ViewBag.Title</h2>
@@ -12,25 +12,36 @@
 
         <div class="form-horizontal">
             <hr />
-            @Html.ValidationSummary(true)
+            @Html.ValidationSummary(false, "Cannot create voting period", new { @class = "alert alert-danger" }, "strong")
 
             <div class="form-group">
-                @Html.LabelFor(model => model.MeetingId)
-                @Html.DropDownListFor(model => model.MeetingId, Model.Meetings)
-                @Html.ValidationMessageFor(model=>model.MeetingId)
+                @Html.LabelFor(model => model.MeetingId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.MeetingId)
+                </div>
             </div>
+
             <div class="form-group">
-                @Html.LabelFor(model => model.StartDate)
-                @Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "datepicker" } })
-                @Html.ValidationMessageFor(model => model.StartDate)
+                @Html.LabelFor(model => model.StartDate, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.StartDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                    @Html.ValidationMessageFor(model => model.StartDate)
+                </div>
             </div>
+
             <div class="form-group">
-                @Html.LabelFor(model => model.EndDate)
-                @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "datepicker" } })
-                @Html.ValidationMessageFor(model => model.EndDate)
+                @Html.LabelFor(model => model.EndDate, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                    @Html.ValidationMessageFor(model => model.EndDate)
+                </div>
             </div>
+
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-default" />
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Create" class="btn btn-primary"/>
+                </div>
             </div>
         </div>
     }

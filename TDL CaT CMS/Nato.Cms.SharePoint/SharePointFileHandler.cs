@@ -7,8 +7,86 @@ using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.SharePoint
 {
+    /// <summary>
+    /// Handles working with files on the SharePoint server.
+    /// </summary>
     public class SharePointFileHandler
     {
+        /// <summary>
+        /// Context to use when working with SharePoint.
+        /// </summary>
+        private readonly ClientContext m_context;
+
+        /// <summary>
+        /// Creates a new instance of the SharePoint file handler.
+        /// </summary>
+        /// <param name="context">The context to execute operations as.</param>
+        public SharePointFileHandler(ClientContext context)
+        {
+            m_context = context;
+        }
+
+        /// <summary>
+        /// Returns the Web at the base of the SharePoint site in the client context.
+        /// </summary>
+        /// <returns>Web of the main top-level web of the client context.</returns>
+        public Web GetBaseWeb()
+        {
+            var baseWeb = LoadClientObject(m_context.Web);
+            return baseWeb;
+        }
+
+        /// <summary>
+        /// Loads a ClientObject from SharePoint and immediately executes the query.
+        /// </summary>
+        /// <typeparam name="T">Type of the ClientObject to load.</typeparam>
+        /// <param name="clientObject">The client object to load.</param>
+        /// <returns>The loaded client object.</returns>
+        private T LoadClientObject<T>(T clientObject)
+            where T : ClientObject
+        {
+            m_context.Load(clientObject);
+            m_context.ExecuteQuery();
+
+            return clientObject;
+        }
+
+        /// <summary>
+        /// Creates a file in a SharePoint list.
+        /// </summary>
+        /// <param name="list">The list to store the file in.</param>
+        /// <param name="fileName">The file name to use in the URL.</param>
+        /// <param name="stream">The contents of the file being created.</param>
+        /// <returns>The SharePoint file created.</returns>
+        public File StoreFileInList(List list, string fileName, Stream stream)
+        {
+            var fileCreationInformation = new FileCreationInformation
+            {
+                ContentStream = stream,
+                Overwrite = false,
+                Url = SharePointHelper.GetUrlOfString(fileName)
+            };
+
+            var createdFile = list.RootFolder.Files.Add(fileCreationInformation);
+            m_context.ExecuteQuery();
+            return createdFile;
+        }
+
+        /// <summary>
+        /// Reads a file from SharePoint to a MemoryStream.
+        /// </summary>
+        /// <param name="fileRelativeUrl">Path to the required file relative to the SP site.</param>
+        /// <returns>MemoryStream containing file contents.</returns>
+        public MemoryStream ReadFileToMemoryStream(string fileRelativeUrl)
+        {
+            var fileInformation = File.OpenBinaryDirect(m_context, fileRelativeUrl);
+
+            var memoryStream = new MemoryStream();
+            fileInformation.Stream.CopyTo(memoryStream);
+
+            return memoryStream;
+        }
+
         /// <summary>
         /// create a new file and upload to sharepoint as a stream
         /// </summary>
@@ -130,7 +208,7 @@ namespace Nato.Cms.SharePoint
             if (file.CheckOutType == CheckOutType.None)
                 return false;
 
-            if (!file.CheckedOutByUser.Email.Equals(email))
+            if (!file.CheckedOutByUser.Email.ToLower().Equals(email.ToLower()))
                 return false;
 
             UpdateExistingFile(fileName, groupName, localPath,cookie, logger);
@@ -161,7 +239,7 @@ namespace Nato.Cms.SharePoint
             context.Load(file, f => f.CheckedOutByUser, f => f.CheckOutType, f => f.CheckedOutByUser.Email);
             context.ExecuteQuery();
 
-            if (file.CheckOutType != CheckOutType.None && file.CheckedOutByUser.Email.Equals(email))
+            if (file.CheckOutType != CheckOutType.None && file.CheckedOutByUser.Email.ToLower().Equals(email.ToLower()))
                 return true;
 
             return (file.CheckOutType == CheckOutType.None);
@@ -224,8 +302,8 @@ namespace Nato.Cms.SharePoint
         /// <returns></returns>
         private static List GetGroupList(string location,Cookie cookie, out ClientContext context, out Web web, ILogger logger)
         {
-            SharePointHelper sharePoint = new SharePointHelper(cookie, logger);
-            context = sharePoint.GetContext();
+            SharePointContextFactory sharePoint = new SharePointContextFactory(cookie, logger);
+            context = sharePoint.GetSharePointContext();
             Web website = context.Web;
             context.Load(website, w => w.Webs, w => w.Lists,w=>w.CustomMasterUrl);
             context.ExecuteQuery();

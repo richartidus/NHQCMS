@@ -1,10 +1,4 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Tests.Mocks;
-using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Models.Domain;
-using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Tests
 {

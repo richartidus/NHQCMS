@@ -18,9 +18,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string DocRelevancy { get; set; }
 
-        public FileRevision Document { get; set; }
-
-        public DocumentType DocType { get; set; }
+        public Revision Document { get; set; }
 
         public List<ConfigurationItem> Items { get; set; }
 
@@ -42,7 +40,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string Nation { get; set; }
 
-        public List<FileRevision> DocumentLink { get; set; }
+        public List<Revision> DocumentLink { get; set; }
 
         public int? MlNumber { get; set; }
     }

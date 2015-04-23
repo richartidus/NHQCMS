@@ -6,6 +6,6 @@ namespace Nato.Cms.App.Web.Models
     public class VotingPeriodDocumentsViewModel
     {
         public VotingPeriodViewModel VotingPeriod { get; set; }
-        public List<DocumentVotingLink> documents { get; set; }
+        public List<RevisionVotingPeriodViewModel> Documents { get; set; }
     }
 }

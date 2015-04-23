@@ -1,9 +1,14 @@
+using System.IO;
+using System.Web;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Models.Domain;
 using System.Web.Mvc;
+using System.Web.Routing;
+using System.Web.UI;
+using System.Windows.Forms.VisualStyles;
 
 namespace Nato.Cms.App.Web.Tests.Filters
 {
@@ -53,6 +58,10 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var mockContext = new Mock<ExceptionContext>() { DefaultValue = DefaultValue.Mock };
             mockContext.SetupGet(context => context.Exception.Message).Returns(SAMPLE_EXCEPTION_MESSAGE);
             mockContext.SetupGet(context => context.Exception.StackTrace).Returns(SAMPLE_EXCEPTION_STACK_TRACE);
+
+            var mockRequestContext = new Mock<RequestContext>();
+            mockRequestContext.SetupGet(requestContext => requestContext.HttpContext.Request.ContentType).Returns("sample_contenttype");
+            mockContext.Object.RequestContext = mockRequestContext.Object;
 
             return mockContext;
         }

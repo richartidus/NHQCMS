@@ -54,8 +54,6 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Document Prefix")]
         public string DocumentPrefix { get; set; }
 
-        public List<DocumentType> DocumentTypes { get; set; }
-
         /// <summary>
         /// Whether the current user is a manager or not. Used to show/hide manager options.
         /// </summary>

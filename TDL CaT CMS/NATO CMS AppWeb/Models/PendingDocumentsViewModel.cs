@@ -5,10 +5,22 @@ namespace Nato.Cms.App.Web.Models
 {
     public class PendingDocumentsViewModel
     {
-        public int docId{ get; set; }
-        public string Name { get; set; }
+        private IEnumerable<PendingDocumentDetailsViewModel> m_pendingDocuments = new List<PendingDocumentDetailsViewModel>();
+        
         public string Group { get; set; }
         public string Nation { get; set; }
-        public int Role { get; set; }
+        public Account.Roles UserRole { get; set; }
+
+        public IEnumerable<PendingDocumentDetailsViewModel> PendingDocuments
+        {
+            get { return m_pendingDocuments; }
+            set { m_pendingDocuments = value; }
+        }
+    }
+
+    public class PendingDocumentDetailsViewModel
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
     }
 }

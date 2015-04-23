@@ -12,9 +12,9 @@ using System.Web.Mvc;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
@@ -38,23 +38,20 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IMailHandler m_mailHandler = default(IMailHandler);
 
         /// <summary>
-        /// Service for storing log messages.
-        /// </summary>
-        private readonly ILogger m_logger = default(ILogger);
-
-        /// <summary>
         /// Create a new RequestAccessController and set repository members.
         /// </summary>
-        /// <param name="repositoryFacade">Repositories to use for data access.</param>
+        /// <param name="unitOfWork">Repositories to use for data access.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="logger">Service for adding log entries.</param>
-        public RequestAccessController(UnitOfWork unitOfWork , IUrlService urlService, IMailHandler mailHandler, ILogger logger):base(unitOfWork)
+        public RequestAccessController(
+            ILogger logger, UnitOfWork unitOfWork,
+            IMembershipService membershipService, IProfileService profileService,
+            IUrlService urlService, IMailHandler mailHandler)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
-            
             m_urlService = urlService;
             m_mailHandler = mailHandler;
-            m_logger = logger;
         }
 
         /// <summary>
@@ -94,11 +91,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(model,
-                            GetRepository<NatoRankTitle>(), GetRepository<DocumentOwner>(),
-                            GetRepository<User>(), GetRepository<Account>(),
-                            GetRepository<Notification>(), GetRepository<Group>(),
-                            m_urlService, m_mailHandler);
+                        var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(
+                            model, UnitOfWork, m_urlService, m_mailHandler);
                         
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
@@ -110,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         transaction.Rollback();
 
-                        m_logger.Fatal(exception.Message);
+                        Logger.Fatal(exception.Message);
 
                         ModelState.AddModelError(string.Empty, "Unable to send email. If problems persist contact system support.");
                         AddValidationResultErrorsToModelState(validationResult);

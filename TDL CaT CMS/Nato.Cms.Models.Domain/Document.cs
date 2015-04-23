@@ -1,91 +1,190 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Diagnostics;
+
 using System.Linq;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents Documents
     /// </summary>
-    public class Document : DataStoreEntityBase
+    public abstract class Document : DataStoreEntityBase
     {
         /// <summary>
-        /// Type of the document
+        /// Private collection behind <see cref="Revisions"/>
         /// </summary>
-        [ForeignKey("DocType")]
-        public int DocTypeId { get; private set; }
+        private readonly ICollection<Revision> m_revisions = new Collection<Revision>();
+               
+        /// <summary>
+        /// Source of the document
+        /// </summary>
+        public virtual DocumentOwner Originator { get; private set; }
+
+        /// <summary>
+        /// Title of the document
+        /// </summary>
+        public string Title { get; set; }
+        
+        /// <summary>
+        /// Identifying number for the document 
+        /// </summary>
+        public abstract string DocumentNumber { get; }
+
+        /// <summary>
+        /// The base part of the document number that will not change
+        /// </summary>
+        public string DocumentNumberBase { get; private set; }
+    
+        /// <summary>
+        /// Revisions for this document
+        /// </summary>
+        public virtual ICollection<Revision> Revisions
+        {
+            get
+            { return m_revisions; }
+        }
 
 
-        [ForeignKey("Source")]
-        public int OriginatorId { get; private set; }
+        /// <summary>
+        /// Current classification for the document
+        /// </summary>
+        public Classification Classification
+        {
+            get
+            {
+                return Revisions.OrderByDescending(r => r.RevisionNumber)
+                    .First().Classification;
+            }            
+        }
+
+        /// <summary>
+        /// Current Releasability of the document 
+        /// </summary>
+        public Releasability Releasability
+        {
+            get
+            {
+                return Revisions.OrderByDescending(r => r.RevisionNumber)
+                    .First().Releasability;
+            }
+        }
+
+        /// <summary>
+        /// The type of document
+        /// </summary>
+        public virtual DocumentType Type { get; private set; }
 
         /// <summary>
         /// EF constructor
         /// </summary>
-        protected Document() { }
+        protected Document()
+        {
+        }
 
         /// <summary>
         /// Constructor
         /// </summary>
-
-        /// <param name="docTypeId"></param>
-        /// <param name="id">Datastore id of the file</param>
-        /// <param name="nationId"></param>
-        public Document(int docTypeId, int nationId, int id = default(int))
+        /// <param name="originator">Originator of the document</param>
+        /// <param name="type">Type of document</param>
+        /// <param name="id">Id of the document</param>
+        protected Document(string documentNumberBase ,DocumentOwner originator,DocumentType type, int id = default(int))
             : base(id)
         {
-            DocTypeId = docTypeId;
-            OriginatorId = nationId;
+            Originator = originator;
+            Type = type;
+            DocumentNumberBase = documentNumberBase;
         }
-
-        public virtual DocumentType DocType { get; set; }
-
-        public virtual DocumentOwner Source { get; set; }
-
-        private ICollection<FileRevision> m_revisions = new Collection<FileRevision>();
-
-        public virtual ICollection<FileRevision> Revisions
-        {
-            get
-            { return m_revisions; }    
-        }
-
+      
         /// <summary>
         /// Returns the revisions of this document that are publicly available 
         /// </summary>
         /// <returns></returns>
-        public IEnumerable<FileRevision> GetPublishedRevisions()
+        public IEnumerable<Revision> GetPublishedRevisions()
         {
-            return Revisions.Where(r => r.Status == FileStatus.Accepted);
+            return Revisions.Where(r => r.Status == RevisionStatus.Approved);
         }
 
+        /// <summary>
+        /// The group the document was submitted to
+        /// </summary>
+        /// <returns></returns>
         public Group SubmittedTo()
         {
             return Revisions.FirstOrDefault().Meeting.Group;
         }
 
-        public FileRevision GetRevision(int revisionId)
+        /// <summary>
+        /// Returns version of document
+        /// </summary>
+        /// <param name="revisionNumber"></param>
+        /// <returns></returns>
+        public Revision GetRevision(int revisionNumber)
         {
-            var matchingRevision = Revisions.Where(r => r.Id == revisionId).FirstOrDefault();
-            if (matchingRevision == default(FileRevision))
-            {
-                throw new ArgumentException("No revision matching Id found");
-            }
-            return matchingRevision;
+            return Revisions.FirstOrDefault(r => r.RevisionNumber == revisionNumber);
+        }
+
+        public int RevisionNumber
+        {
+            get{
+            return Revisions.OrderByDescending(r => r.RevisionNumber).First().RevisionNumber;}
         }
 
         /// <summary>
         /// Used to find the latest version of a Document for displaying in the Reference view.
         /// </summary>
         /// <returns></returns>
-        public FileRevision GetLatestRevision()
+        public Revision GetLatestRevision()
         {
-            var latestRevisionNumber = GetPublishedRevisions().Max(r => r.RevisionNumber);
-            return GetPublishedRevisions().Where(r => r.RevisionNumber == latestRevisionNumber).FirstOrDefault();
+            Revision latestRevision = default(Revision);
+            var publishedRevisions = GetPublishedRevisions();
+
+            if (publishedRevisions.Any())
+            {
+                var latestRevisionNumber = publishedRevisions.Max(r => r.RevisionNumber);
+                latestRevision =publishedRevisions.FirstOrDefault(r => r.RevisionNumber == latestRevisionNumber);
+            }
+            return latestRevision;
         }
+
+        public Revision GetDraft()
+        {
+            return Revisions.FirstOrDefault(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
+        }
+
+        protected bool HasDraft()
+        {
+            var drafts =
+                Revisions.Count(r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending);
+            return drafts > 0;
+        }
+
+        public void NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
+        {
+            CheckIsRevisable(meetingRaisedAt);
+            var newRevisionNumber = Revisions.Any() ? Revisions.Count() + 1 : 0;
+            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability);
+            Revisions.Add(newRevision);
+        }
+
+        private void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        {
+            if (HasDraft())
+            {
+                throw new CannotReviseDocumentException("The document already has a document in the draft/pending process");
+            }
+
+            AdditionalNewRevisionChecks(meetingToBeRaisedAt);
+
+
+           
+
+        }
+
+        protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
+   
 
     }
 }

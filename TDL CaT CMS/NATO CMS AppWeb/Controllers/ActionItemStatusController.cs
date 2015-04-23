@@ -1,16 +1,17 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -19,22 +20,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Part constructed (membershipService and profileService) by Ninject.
         /// </summary>
-        public ActionItemStatusController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(unitOfWork)
-        {
-            MembershipService = membershipService;
-            ProfileService = profileService;
-        }
-
-        /// <summary>
-        /// Used to determine the current user logged into the system, accessed by Ninject.
-        /// </summary>
-        IMembershipService MembershipService { get; set; }
-
-        /// <summary>
-        /// Used to determine the current user logged into the system, accessed by Ninject.
-        /// </summary>
-        IProfileService ProfileService { get; set; }
+        public ActionItemStatusController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// If the current user is a HoD.
@@ -268,16 +255,16 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentsViewModel = new List<DocumentViewModel>();
             var user = GetCurrentLogedInUser();
-            var fileRevisions = GetRepository<FileRevision>().Get()
-                .Where(fr => fr.Document.Source.Id == user.CmsUser.GetParticipatingEntity().Id);
+            var fileRevisions = GetRepository<Revision>().Get()
+                .Where(fr => fr.Document.Originator.Id == user.CmsUser.GetParticipatingEntity().Id);
             foreach (var file in fileRevisions)
             {
-                if (file.Meeting.GroupId == filter.DocumentGroup && file.Document.DocType.Id == filter.DocumentType)
+                if (file.Meeting.GroupId == filter.DocumentGroup && file.Document.Type.Id == filter.DocumentType)
                 {
                     documentsViewModel.Add(new DocumentViewModel
                     {
                         FileRevisionId = file.Id,
-                        FileRevisionTitle = file.Title,
+                        FileRevisionTitle = file.Document.Title,
                     });
                 }
             }
@@ -316,8 +303,8 @@ namespace Nato.Cms.App.Web.Controllers
             var user = GetCurrentLogedInUser();
             return GetRepository<ActionItemResponse>()
                 .Get(air => air.MeetingActionItem.ActionItem.Id == actionItemId)
-                .OrderBy(air => air.Documents.Title)
-                .Select(air => air.Documents.Title)
+                .OrderBy(air => air.Documents.Document.Title)
+                .Select(air => air.Documents.Document.Title)
                 .ToList();
         }
 
@@ -514,7 +501,7 @@ namespace Nato.Cms.App.Web.Controllers
         private SystemUser GetCurrentLogedInUser()
         {
             var currentUser = SystemUser
-                .GetCurrentUser(MembershipService, ProfileService, GetRepository<User>(), GetRepository<Account>());
+                .GetCurrentUser(MembershipService, ProfileService, UnitOfWork);
             return currentUser;
         }
     }

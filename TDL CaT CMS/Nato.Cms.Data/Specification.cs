@@ -13,7 +13,7 @@ namespace Nato.Cms.Data
     /// </summary>
     public class Specification<T>
     {
-        //TODO Add Or(Specification<T> other) and  And(Specification<T>other) to allow users to combine predicates easier.  Current functionality requires specification to added in specification manner.
+        //TODO Fix Or(Specification<T> other) and  And(Specification<T>other) to allow users to combine predicates easier.Nested specifications breaks.  Current functionality requires specification to added in specification manner.
         
         /// <summary>
         /// Predicate that checks an object satisfies a given specification

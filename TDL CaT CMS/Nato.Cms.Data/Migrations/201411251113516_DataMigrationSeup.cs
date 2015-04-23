@@ -20,7 +20,7 @@ namespace Nato.Cms.Data.Migrations
         
         public override void Down()
         {
-            AlterColumn("dbo.CommentSheet", "Status", c => c.Int(nullable: false));
+            //AlterColumn("dbo.CommentSheet", "Status", c => c.Int(nullable: false));
             DropColumn("dbo.Movement", "AllowVote");
             DropColumn("dbo.Movement", "Active");
             DropColumn("dbo.ConfigurationItemEdition", "StatusOrder");
