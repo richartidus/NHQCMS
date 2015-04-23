@@ -5,6 +5,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Web.Script.Serialization;
+using Moq;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -166,9 +167,7 @@ namespace Nato.Cms.App.Web.Tests
 
 
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
-            var controller = new ReportController(mockFacade);
-            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
-            var controller = new ReportController(mockFacadeMocker);
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -197,9 +196,7 @@ namespace Nato.Cms.App.Web.Tests
 
 
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
-            var controller = new ReportController(mockFacade);
-            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
-            var controller = new ReportController(mockFacadeMocker);
+            var controller = new ReportController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
