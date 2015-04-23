@@ -610,6 +610,18 @@
     <Compile Include="Migrations\201504151550576_AddContentTypeToFileType.Designer.cs">
       <DependentUpon>201504151550576_AddContentTypeToFileType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504231606333_ReportReferencesRemoveDocumentType.cs" />
+    <Compile Include="Migrations\201504231606333_ReportReferencesRemoveDocumentType.Designer.cs">
+      <DependentUpon>201504231606333_ReportReferencesRemoveDocumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504231619532_RemoveRevisionFromReportReference.cs" />
+    <Compile Include="Migrations\201504231619532_RemoveRevisionFromReportReference.Designer.cs">
+      <DependentUpon>201504231619532_RemoveRevisionFromReportReference.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504231626546_ReaddRevisionFromReportReference.cs" />
+    <Compile Include="Migrations\201504231626546_ReaddRevisionFromReportReference.Designer.cs">
+      <DependentUpon>201504231626546_ReaddRevisionFromReportReference.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1227,6 +1239,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504151550576_AddContentTypeToFileType.resx">
       <DependentUpon>201504151550576_AddContentTypeToFileType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504231606333_ReportReferencesRemoveDocumentType.resx">
+      <DependentUpon>201504231606333_ReportReferencesRemoveDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504231619532_RemoveRevisionFromReportReference.resx">
+      <DependentUpon>201504231619532_RemoveRevisionFromReportReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504231626546_ReaddRevisionFromReportReference.resx">
+      <DependentUpon>201504231626546_ReaddRevisionFromReportReference.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

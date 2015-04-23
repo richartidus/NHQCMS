@@ -387,11 +387,11 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.Add(
                     new ReportReferencesViewModel
                     {
-                        RevisionId = reference.DocumentId,
+                        RevisionId = reference.RevisionId,
                         Order = reference.Order,
-                        Group = reference.Document.Meeting.Group.Name,
-                        Type = reference.DocumentType.Name,
-                        RevisionName = reference.Document.File.Name,
+                        Group = reference.Revision.Meeting.Group.Name,
+                        Type = reference.Revision.Document.Type.Name,
+                        RevisionName = reference.Revision.File.Name,
                         Id = reference.Id,
                         IsDeleted = reference.IsDeleted
                     });
@@ -411,7 +411,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnable = new SaveResultViewModel();
             var referenceAlreadyExists = GetRepository<ReportReference>()
-                .Get().Where(r => r.DocumentId == viewModel.RevisionId
+                .Get().Where(r => r.RevisionId == viewModel.RevisionId
                 && r.ReportAgendaItemId == viewModel.AgendaId);
             try
             {
@@ -442,10 +442,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var reportReference = new ReportReference
             {
-                DocumentTypeId = viewModel.DocumentTypeId,
                 ReportAgendaItemId = viewModel.AgendaId,
                 Order = viewModel.Order,
-                DocumentId = viewModel.RevisionId
+                RevisionId = viewModel.RevisionId
             };
             return reportReference;
         }
