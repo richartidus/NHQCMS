@@ -18,7 +18,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(reference => reference.AgendaItemId)
                 .IsRequired();
 
-            Property(reference => reference.DocumentId)
+            Property(reference => reference.RevisionId)
                 .IsRequired();
         }
     }

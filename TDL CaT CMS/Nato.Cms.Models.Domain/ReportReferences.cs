@@ -36,17 +36,10 @@ namespace Nato.Cms.Models.Domain
         public int ReportAgendaItemId { get; set; }
 
         /// <summary>
-        /// The Id of the document that we want to reference. ()
+        /// The Id of the document that we want to reference.
         /// </summary>
-        [ForeignKey("Document")]
-        public int DocumentId { get; set; }
-
-        /// <summary>
-        /// The DocumentType (working paper etc) is being stored because access to the type is needed,
-        /// but this cannot be access through <see cref="Document"/>.
-        /// </summary>
-        [ForeignKey("DocumentType")]
-        public int DocumentTypeId { get; set; }
+        [ForeignKey("Revision")]
+        public int RevisionId { get; set; }
 
         /// <summary>
         /// Object Link for <see cref="ReportAgendaItemId"/>.
@@ -54,14 +47,8 @@ namespace Nato.Cms.Models.Domain
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
 
         /// <summary>
-        /// Object Link for <see cref="DocumentId"/>.
+        /// Object Link for <see cref="RevisionId"/>.
         /// </summary>
-        public virtual Revision Document { get; set; }
-
-        /// <summary>
-        /// Object Link for <see cref="DocumentTypeId"/>
-        /// </summary>
-        public virtual DocumentType DocumentType { get; set; }
-
+        public virtual Revision Revision { get; set; }
     }
 }
