@@ -423,7 +423,8 @@ namespace Nato.Cms.App.Web.Controllers
                 All = viewModel.All,
                 ReportAgendaItemId = viewModel.AgendaItemId,
                 CarryOver = true,
-                Status = "NotDiscussed"
+                Status = "NotDiscussed",
+                OpenClosed = viewModel.OpenClosed
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             GetRepository<MeetingActionItem>().Save(meetingActionItem);
