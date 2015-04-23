@@ -74,19 +74,15 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             if (viewModel.Edited)
             {
-                var meetingActionItem = new MeetingActionItem(viewModel.Id)
-                {
-                    ActionItemId = viewModel.ActionItemId,
-                    Deadline = Convert.ToDateTime(viewModel.Deadline),
-                    Description = viewModel.ActionDescription,
-                    MeetingId = viewModel.MeetingId,
-                    SilenceProcedure = viewModel.SilenceProcedure,
-                    All = viewModel.All,
-                    ReportAgendaItemId = viewModel.AgendaItemId,
-                    OpenClosed = viewModel.OpenClosed,
-                    Status = GetRepository<MeetingActionItem>().Get(mai => mai.Id == viewModel.Id).FirstOrDefault().Status,
-                    CarryOver = GetRepository<MeetingActionItem>().Get(mai => mai.Id == viewModel.Id).FirstOrDefault().CarryOver,
-                };
+                var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.Id == viewModel.Id).FirstOrDefault();
+
+                meetingActionItem.Deadline = Convert.ToDateTime(viewModel.Deadline);
+                meetingActionItem.Description = viewModel.ActionDescription;
+                meetingActionItem.MeetingId = viewModel.MeetingId;
+                meetingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
+                meetingActionItem.All = viewModel.All;
+                meetingActionItem.OpenClosed = viewModel.OpenClosed;
+
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
             else
@@ -247,7 +243,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     foreach (var nation in viewModel.Nations)
                     {
-                        var nationItem = GetRepository<ActionItemNations>().Get(air => air.Id == nation.Id).FirstOrDefault();
+                        var nationItem = GetRepository<ActionItemNations>().Get(air => air.Id == nation.Id && air.MeetingActionItemId == meetingActionItem.Id).FirstOrDefault();
                         if (nationItem == null)
                         {
                             nationItem = new ActionItemNations()
