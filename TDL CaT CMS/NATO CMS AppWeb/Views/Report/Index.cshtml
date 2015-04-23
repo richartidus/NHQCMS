@@ -161,7 +161,13 @@
                     <label for="silentProcedure" class="control-label">Silent Procedure:</label>
                     <br />
                     <input name="silentProcedure" id="silentProcedure" type="checkbox">
-
+                    <br />
+                    <label for="openClosed" class="control-label">Open/Closed:</label>
+                    <br />
+                    <select id="openClosed">
+                        <option value="true">Open</option>
+                        <option value="false">Closed</option>
+                    </select>
                 </form>
 
 
@@ -257,7 +263,7 @@
                 <option class="Revisited">Revisited</option>
             </select>
         </td>
-        <td><input type="checkbox" {{checked}} class="AddActionToNextAgenda" data-reference-id="{{reference-id}}" /></td>
+        @*<td><input type="checkbox" {{checked}} class="AddActionToNextAgenda" data-reference-id="{{reference-id}}" /></td>*@
     </tr>
 </script>
 <!--End Template for the Actions-->
@@ -360,12 +366,12 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        @*<div class="form-group">
                             <label for="addSectionHeaderToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
                             <div class="col-sm-4">
                                 <input type="checkbox" checked id="addSectionHeaderToNextAgenda" name="addSectionHeaderToNextAgenda">
                             </div>
-                        </div>
+                        </div>*@
 
                     </form>
                     <button class="btn btn-info" id="saveSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
@@ -401,12 +407,12 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        @*<div class="form-group">
                             <label for="editSectionHeaderToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
                             <div class="col-sm-4">
                                 <input type="checkbox" id="editSectionHeaderToNextAgenda" name="editSectionHeaderToNextAgenda">
                             </div>
-                        </div>
+                        </div>*@
 
                     </form>
                     <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
@@ -472,12 +478,12 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        @*<div class="form-group">
                             <label for="addAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
                             <div class="col-sm-4">
                                 <input type="checkbox" checked id="addAgendaItemToNextAgenda" name="addAgendaItemToNextAgenda">
                             </div>
-                        </div>
+                        </div>*@
 
                     </form>
                     <button class="btn btn-info" id="saveAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
@@ -514,12 +520,12 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        @*<div class="form-group">
                             <label for="editAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
                             <div class="col-sm-4">
                                 <input type="checkbox" id="editAgendaItemToNextAgenda" name="editAgendaItemToNextAgenda">
                             </div>
-                        </div>
+                        </div>*@
 
                     </form>
                     <button class="btn btn-info" id="updateAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
@@ -613,7 +619,7 @@
                             <th>Edit</th>
                             <th>Comment</th>
                             <th>Status</th>
-                            <th>Add to Next Agenda</th>
+                            @*<th>Add to Next Agenda</th>*@
                         </tr>
                     </thead>
                     <tbody id="addedAction">
@@ -1168,7 +1174,7 @@
                             $("#dropDownAgenda").append(option);
                         });
                         $("#dropDownAgenda").show();
-                        
+
                         $("#ReferenceView").show();
                         $("#reportSectionHeaders").show();
                         $("#manageWindow #reportActions").show();
@@ -1569,6 +1575,7 @@
                 AgendaId: $('select[id="dropDownAgenda"]').val(),
                 Order: $("#referenceOrder").val(),
                 DocumentTypeId: $('select[id="referenceType"]').val(),
+                MeetingId: '@Model.MeetingId'
             };
 
 
@@ -2058,12 +2065,12 @@
 
         function SaveActionItem(id) {
 
-            var actionItemId = $('#existingActionItems :selected').val();
+            var agendaItemId = $('#existingActionItems :selected').val();
             var actionItemNumber = $('#existingActionItems :selected').data('action-item-number');
             var isEdited = false;
 
             if (id != null) {
-                actionItemId = editedActionItemId;
+                agendaItemId = editedActionItemId;
                 actionItemNumber = editedActionItemNumber;
                 isEdited = true;
             };
@@ -2088,6 +2095,8 @@
                 nations.push(nation);
             });
 
+            console.log($('#openClosed :selected').val());
+
             var data = {
                 Id: id,
                 MeetingId: '@Model.MeetingId',
@@ -2095,11 +2104,12 @@
                 Deadline: $('#actionItemDeadline').val(),
                 Nations: nations,
                 SilenceProcedure: $('#silentProcedure').prop('checked'),
-                ActionItemId: actionItemId,
+                ActionItemId: agendaItemId,
                 ActionItemNumber: actionItemNumber,
                 Edited: isEdited,
                 All: $('#allNationsSCs').prop('checked'),
-                AgendaItemId: $('select[id="dropDownAgenda"]').val()
+                AgendaItemId: $('select[id="dropDownAgenda"]').val(),
+                OpenClosed: $('#openClosed :selected').val()
             };
             $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
                 $('.close').click();
@@ -2310,6 +2320,13 @@
                         }
                     });
                     $("#newActionItem #saveActionItem").data('edit-id', response.Id);
+
+                    if (response.OpenClosed == false) {
+                        $('#openClosed').val("false");
+                    } else {
+                        $('#openClosed').val("true");
+                    }
+                    
                 };
 
             });

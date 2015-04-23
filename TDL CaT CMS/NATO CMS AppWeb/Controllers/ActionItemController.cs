@@ -74,16 +74,15 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             if (viewModel.Edited)
             {
-                var meetingActionItem = new MeetingActionItem(viewModel.Id)
-                {
-                    ActionItemId = viewModel.ActionItemId,
-                    Deadline = Convert.ToDateTime(viewModel.Deadline),
-                    Description = viewModel.ActionDescription,
-                    MeetingId = viewModel.MeetingId,
-                    SilenceProcedure = viewModel.SilenceProcedure,
-                    All = viewModel.All,
-                    ReportAgendaItemId = viewModel.AgendaItemId
-                };
+                var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.Id == viewModel.Id).FirstOrDefault();
+
+                meetingActionItem.Deadline = Convert.ToDateTime(viewModel.Deadline);
+                meetingActionItem.Description = viewModel.ActionDescription;
+                meetingActionItem.MeetingId = viewModel.MeetingId;
+                meetingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
+                meetingActionItem.All = viewModel.All;
+                meetingActionItem.OpenClosed = viewModel.OpenClosed;
+
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
             else
@@ -236,7 +235,6 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void EditActionItemRecordOfMeeting(ActionItemViewModel viewModel, SaveResultViewModel returnable, MeetingActionItem meetingActionItem)
         {
-            viewModel.Deadline = viewModel.Deadline;
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             try
             {
@@ -245,7 +243,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     foreach (var nation in viewModel.Nations)
                     {
-                        var nationItem = GetRepository<ActionItemNations>().Get(air => air.Id == nation.Id).FirstOrDefault();
+                        var nationItem = GetRepository<ActionItemNations>().Get(air => air.Id == nation.Id && air.MeetingActionItemId == meetingActionItem.Id).FirstOrDefault();
                         if (nationItem == null)
                         {
                             nationItem = new ActionItemNations()
@@ -330,6 +328,7 @@ namespace Nato.Cms.App.Web.Controllers
             returnable.Success = true;
             returnable.Deadline = Convert.ToDateTime(returnable.Deadline).ToShortDateString();
             returnable.All = meetingActionItem.All;
+            returnable.OpenClosed = meetingActionItem.OpenClosed;
         }
 
         private static List<DocumentOwnerViewModel> ConvertNationsToViewModel(IEnumerable<ActionItemNations> nations)
@@ -424,7 +423,8 @@ namespace Nato.Cms.App.Web.Controllers
                 All = viewModel.All,
                 ReportAgendaItemId = viewModel.AgendaItemId,
                 CarryOver = true,
-                Status = "NotDiscussed"
+                Status = "NotDiscussed",
+                OpenClosed = viewModel.OpenClosed
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             GetRepository<MeetingActionItem>().Save(meetingActionItem);

@@ -542,6 +542,10 @@
     <Compile Include="Migrations\201503130957015_ChangeProposalGroups.Designer.cs">
       <DependentUpon>201503130957015_ChangeProposalGroups.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504231022217_AddOpenClosedToActionItem.cs" />
+    <Compile Include="Migrations\201504231022217_AddOpenClosedToActionItem.Designer.cs">
+      <DependentUpon>201504231022217_AddOpenClosedToActionItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201503131011023_CorrectCommentSheetRelationShips.cs" />
     <Compile Include="Migrations\201503131011023_CorrectCommentSheetRelationShips.Designer.cs">
       <DependentUpon>201503131011023_CorrectCommentSheetRelationShips.cs</DependentUpon>
@@ -1178,6 +1182,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.resx">
       <DependentUpon>201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504231022217_AddOpenClosedToActionItem.resx">
+      <DependentUpon>201504231022217_AddOpenClosedToActionItem.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503120949436_AddLongNumberToChangeProposal.resx">
       <DependentUpon>201503120949436_AddLongNumberToChangeProposal.cs</DependentUpon>

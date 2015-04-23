@@ -31,6 +31,8 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public int DocumentTypeId { get; set; }
 
+        public int MeetingId { get; set; }
+
         /// <summary>
         /// The Document.
         /// </summary>
