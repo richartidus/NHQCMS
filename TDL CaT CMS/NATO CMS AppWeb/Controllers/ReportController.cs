@@ -409,12 +409,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnable = new SaveResultViewModel();
             var referenceAlreadyExists = GetRepository<ReportReference>()
-                .Get().Select(r => r.DocumentId == viewModel.RevisionId
-                && r.ReportAgendaItemId == viewModel.AgendaId)
-                .FirstOrDefault();
+                .Get().Where(r => r.DocumentId == viewModel.RevisionId
+                && r.ReportAgendaItemId == viewModel.AgendaId);
             try
             {
-                if (!referenceAlreadyExists)
+                if (referenceAlreadyExists.Count() == 0)
                 {
                     var domainModel = ConvertReferenceToDomainModel(viewModel);
                     GetRepository<ReportReference>().Save(domainModel);
