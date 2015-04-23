@@ -616,13 +616,13 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
-            var elementAlreadyExists =  GetRepository<AgendaReferences>().Get(r => r.DocumentId == newReference.RevisionId);
+            var elementAlreadyExists =  GetRepository<AgendaReferences>().Get(r => r.RevisionId == newReference.RevisionId);
             if (elementAlreadyExists.Count() == uint.MinValue)
             {
                 var reference = new AgendaReferences
                 {
                     AgendaItemId = newReference.AgendaId,
-                    DocumentId = newReference.RevisionId,
+                    RevisionId = newReference.RevisionId,
                     Position = newReference.Order,
                     //DocumentTypeId = newReference.DocumentId
                 };
@@ -641,7 +641,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var referencesBasedOnAgendaId = ReferencesBasedOnAgendaId(viewModel.AgendaId);
             var referencesBasedOnGroupId = referencesBasedOnAgendaId
-                .Where(r => r.Document.Meeting.GroupId == viewModel.GroupId);
+                .Where(r => r.Revision.Meeting.GroupId == viewModel.GroupId);
             var referencesConvertedToViewModel = ConvertReferencesToViewModel(referencesBasedOnGroupId);
 
             return Json(referencesConvertedToViewModel, JsonRequestBehavior.AllowGet);
@@ -672,10 +672,10 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Id = reference.Id,
                     Order = reference.Position,
-                    RevisionId = reference.DocumentId,
-                    RevisionName = reference.Document.File.Name,
-                    Group = reference.Document.Meeting.Group.Name,
-                    //Type = reference.DocumentType.Title,
+                    RevisionId = reference.RevisionId,
+                    RevisionName = reference.Revision.File.Name,
+                    Group = reference.Revision.Meeting.Group.Name,
+                    Type = reference.Revision.Document.Type.Name,
                 });
             }
             sortedReferenceViewModel = sortedReferenceViewModel
@@ -834,8 +834,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 reportAgendaReferences.Add(new ReportReference
                 {
-                    DocumentId = reference.DocumentId,
-                    DocumentTypeId = reference.Document.File.Type.Id,
+                    RevisionId = reference.RevisionId,
                     Order = reference.Position,
                 });
             }
