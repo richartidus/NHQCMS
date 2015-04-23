@@ -1,7 +1,8 @@
+using Nato.Cms.Models.Domain.Interfaces;
 using System.ComponentModel.DataAnnotations.Schema;
 namespace Nato.Cms.Models.Domain
 {
-    public class AgendaAction : DataStoreEntityBase
+    public class AgendaAction : DataStoreEntityBase, IAgendaModel
     {
         protected AgendaAction() { }
 
@@ -27,7 +28,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// The order in which the action should appear relative to the other Action items.
         /// </summary>
-        public int Order { get; set; }
+        public int Position { get; set; }
 
         /// <summary>
         /// Long description of the action as shown on the view.

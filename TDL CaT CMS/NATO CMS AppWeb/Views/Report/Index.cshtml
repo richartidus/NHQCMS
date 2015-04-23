@@ -6,7 +6,6 @@
 <script src="~/Scripts/jquery.validate.min.js"></script>
 <!--Styling for the jQuery Validator.-->
 <style type="text/css">
-
     label.error {
         i: navy;
     }
@@ -91,79 +90,79 @@
                     <input type="radio" name="existingActionItemNo" id="existingActionItemNo" value="no" checked="checked"> No<br />
                     <label for="existingActionItem"></label>
                     <select id="existingActionItems" class="form-control">
-                       
+
                     </select>
                     <div id="noPreviousMeetingActionsExist"></div>
                     -->
                     <br />
                     <label for="actionItemDescripton" class="control-label">Action:</label><br />
                     <textarea rows="4" cols="50" id="actionItemDescripton" name="actionItemDescripton"></textarea>
-                        <br />
-                        <label for="actionItemDeadline" class="control-label">Deadline:</label>
-                        <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
-                        <br />
-                        <label for="allNations" class="control-label">Manage Actionees:</label><br />
+                    <br />
+                    <label for="actionItemDeadline" class="control-label">Deadline:</label>
+                    <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
+                    <br />
+                    <label for="allNations" class="control-label">Manage Actionees:</label><br />
 
-                        
-                        <label for="selectFromActionees" class="control-label">Select From Actionees</label><br />
-                        <div class="row">
-                            <div class="col-md-4 text-right">
-                                <select id="selectFromActionees" size="5" multiple="multiple"></select>
+
+                    <label for="selectFromActionees" class="control-label">Select From Actionees</label><br />
+                    <div class="row">
+                        <div class="col-md-4 text-right">
+                            <select id="selectFromActionees" size="5" multiple="multiple"></select>
+                        </div>
+                        <div class="col-md-4 text-left">
+                            <div class="btn-group-vertical" role="group">
+                                <button id="addNationToIncludedActionees" class="btn btn-default btn-sm">Include</button>
+                                <button id="addNationToExemptActionees" class="btn btn-default btn-sm">Exempt</button>
                             </div>
-                            <div class="col-md-4 text-left">
+                        </div>
+
+                        <label for="allNationsSCs" class="control-label">All nations and SC's</label>
+                        <br />
+                        <input name="allNationsSCs" id="allNationsSCs" type="checkbox">
+                        <br />
+
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-4 actionItemHideable">
+                            <center>
+                                <label for="selectActionees" class="control-label">Included Actionees</label><br />
+                                <select id="selectActionees" size="5" multiple="multiple">
+                                    <!--Populate via Ajax-->
+                                </select><br />
+                                <button id="deleteIncludedActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
+                            </center>
+                        </div>
+                        <div class="col-md-4 actionItemHideable">
+                            <center>
+                                <br />
                                 <div class="btn-group-vertical" role="group">
-                                    <button id="addNationToIncludedActionees" class="btn btn-default btn-sm">Include</button>
-                                    <button id="addNationToExemptActionees" class="btn btn-default btn-sm">Exempt</button>
+                                    <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
+                                    <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
+                                    <button id="moveActioneeLeft" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></button>
+
                                 </div>
-                            </div>
-
-                            <label for="allNationsSCs" class="control-label">All nations and SC's</label>
-                            <br />
-                            <input name="allNationsSCs" id="allNationsSCs" type="checkbox">
-                            <br />
-
+                            </center>
                         </div>
-                        <hr />
-                        <div class="row">
-                            <div class="col-md-4 actionItemHideable">
-                                <center>
-                                    <label for="selectActionees" class="control-label">Included Actionees</label><br />
-                                    <select id="selectActionees" size="5" multiple="multiple">
-                                        <!--Populate via Ajax-->
-                                    </select><br />
-                                    <button id="deleteIncludedActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
-                                </center>
-                            </div>
-                            <div class="col-md-4 actionItemHideable">
-                                <center>
-                                    <br />
-                                    <div class="btn-group-vertical" role="group">
-                                        <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
-                                        <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
-                                        <button id="moveActioneeLeft" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></button>
+                        <div class="col-md-4">
+                            <center>
+                                <label for="selectExemptions" class="control-label">Exempt Actionees</label><br />
+                                <select id="selectExemptions" size="5" multiple="multiple">
+                                    <!--Populate via JS-->
 
-                                    </div>
-                                </center>
-                            </div>
-                            <div class="col-md-4">
-                                <center>
-                                    <label for="selectExemptions" class="control-label">Exempt Actionees</label><br />
-                                    <select id="selectExemptions" size="5" multiple="multiple">
-                                        <!--Populate via JS-->
-
-                                    </select><br />
-                                    <button id="deleteExemptActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
-                                </center>
-                            </div>
+                                </select><br />
+                                <button id="deleteExemptActionee" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button>
+                            </center>
                         </div>
+                    </div>
 
-                        <!--This is populated via Ajax-->
-                        <br />
-                        <label for="silentProcedure" class="control-label">Silent Procedure:</label>
-                        <br />
-                        <input name="silentProcedure" id="silentProcedure" type="checkbox">
+                    <!--This is populated via Ajax-->
+                    <br />
+                    <label for="silentProcedure" class="control-label">Silent Procedure:</label>
+                    <br />
+                    <input name="silentProcedure" id="silentProcedure" type="checkbox">
 
-</form>
+                </form>
 
 
 
@@ -240,18 +239,25 @@
         <td>{{type}}</td>
         <td>{{documentname}}</td>
         <td><span id="reportFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Reference" data-toggle="modal" data-target="#freeTextModal">Insert Meeting Comments</button></span></td>
-        <td><button class="{{strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}">{{strike-button-name}}</button></td>
+        <td><input type="checkbox" {{checked}} class="{{strike-button-class}} removeAgendaStrike btn btn-xs" data-toggle="modal" data-target="#deleteReferenceItem" data-reference-id="{{delete}}" /></td>
     </tr>
 </script>
 <!--End Template for the References-->
 <!--Template for the Actions-->
 <script id="reportActionsTemplate" type="application/html-template">
     <tr>
-        <td id="order{{orderid}}">{{order}}</td>
+        <td id="order{{orderid}}">{{order}} <button class="decreaseAction btn btn-default btn-xs" data-decrease-id="{{decrease-id}}"><span class="glyphicon glyphicon-arrow-up" aria-hidden="true"></span> </button> <button class="increaseAction btn btn-default btn-xs" data-increase-id="{{increase-id}}"><span class="glyphicon glyphicon-arrow-down" aria-hidden="true"></span> </button></td>
         <td id="description{{descriptionid}}">{{description}}</td>
         <td><button class="editAction btn btn-xs btn-default" data-action-id="{{edit}}">Edit</button></td>
         <td><span id="actionFreeText"><button class="btn btn-default btn-xs freeText" id="{{comment}}" data-ident="Report_Action" data-toggle="modal" data-target="#freeTextModal">Insert Meeting Comments</button></span></td>
-        <td><button class="{{action-strike-button-class}} removeAgendaStrike btn btn-xs {{strike-button-colour}}" data-toggle="modal" data-target="#strikeThroughActionItem" data-action-id="{{strikethrough}}">{{action-strike-button-name}}</button></td>
+        <td>
+            <select id="actionStatus{{action-status-id}}" class="MeetingActionStatus" data-meeting-action-status-id="{{data-action-status-id}}">
+                <option class="Discussed">Discussed</option>
+                <option class="NotDiscussed">Not Discussed</option>
+                <option class="Revisited">Revisited</option>
+            </select>
+        </td>
+        <td><input type="checkbox" {{checked}} class="AddActionToNextAgenda" data-reference-id="{{reference-id}}" /></td>
     </tr>
 </script>
 <!--End Template for the Actions-->
@@ -262,7 +268,15 @@
         <td>{{action-deadline}}</td>
         <td>{{action-silent-procedure}}</td>
         <td><button class="btn btn-xs btn-default ActionItemEdit" data-toggle="modal" data-target="#newActionItem" data-edit-reference-id="{{edit-action-item}}">Edit</button></td>
-        <td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>
+        <td>
+            <select id="actionItemStatus{{action-item-status-id}}" class="MeetingActionItemStatus" data-meeting-action-item-status-id="{{data-action-item-status-id}}">
+                <option class="Discussed">Discussed</option>
+                <option class="NotDiscussed">Not Discussed</option>
+                <option class="Revisited">Revisited</option>
+            </select>
+        </td>
+        @*<td><button class="btn btn-xs btn-danger ActionItemDelete" data-toggle="modal" data-target="#deleteActionItem" data-reference-id="{{delete-action-item}}">Delete</button></td>*@
+        <td><input type="checkbox" {{checked}} class="ActionItemCarryOver" data-reference-id="{{reference-id}}" /></td>
     </tr>
 </script>
 <!--End template for the Action Items-->
@@ -346,6 +360,13 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label for="addSectionHeaderToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
+                            <div class="col-sm-4">
+                                <input type="checkbox" checked id="addSectionHeaderToNextAgenda" name="addSectionHeaderToNextAgenda">
+                            </div>
+                        </div>
+
                     </form>
                     <button class="btn btn-info" id="saveSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
                     <br>
@@ -380,13 +401,21 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label for="editSectionHeaderToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
+                            <div class="col-sm-4">
+                                <input type="checkbox" id="editSectionHeaderToNextAgenda" name="editSectionHeaderToNextAgenda">
+                            </div>
+                        </div>
+
                     </form>
                     <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    <button class="btn btn-danger" id="deleteSectionHeader" data-toggle="modal" data-target="#deleteSectionHeaderModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+                    @*<button class="btn btn-danger" id="deleteSectionHeader" data-toggle="modal" data-target="#deleteSectionHeaderModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>*@
                     <br>
                     <br>
                 </li>
             </ul>
+
             <div class="panel-footer" id="sectionHeaderFreeText">
                 <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header" data-toggle="modal" data-target="#freeTextModal">Insert meeting comments</button>
             </div>
@@ -443,6 +472,13 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label for="addAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
+                            <div class="col-sm-4">
+                                <input type="checkbox" checked id="addAgendaItemToNextAgenda" name="addAgendaItemToNextAgenda">
+                            </div>
+                        </div>
+
                     </form>
                     <button class="btn btn-info" id="saveAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
                     <br>
@@ -478,9 +514,16 @@
                             </div>
                         </div>
 
+                        <div class="form-group">
+                            <label for="editAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
+                            <div class="col-sm-4">
+                                <input type="checkbox" id="editAgendaItemToNextAgenda" name="editAgendaItemToNextAgenda">
+                            </div>
+                        </div>
+
                     </form>
                     <button class="btn btn-info" id="updateAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    <button class="btn btn-danger" id="deleteAgendaItem" data-toggle="modal" data-target="#deleteAgendaItemModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>
+                    @*<button class="btn btn-danger" id="deleteAgendaItem" data-toggle="modal" data-target="#deleteAgendaItemModal"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Delete</button>*@
                     <br>
                     <br>
                 </li>
@@ -537,7 +580,7 @@
                                 <th>Type</th>
                                 <th>Document Name</th>
                                 <th>Comment</th>
-                                <th>Delete</th>
+                                <th>Mark for Deletion</th>
                             </tr>
                         </thead>
                         <tbody id="addedReference"></tbody>
@@ -547,7 +590,7 @@
         </div>
         <!--End Report References-->
         <!--======================================================================================-->
-<!--          Contains all the DOM elements to do with the Meeting Actions.               -->
+        <!--          Contains all the DOM elements to do with the Meeting Actions.               -->
         <!------------------------------------------------------------------------------------------>
         <div class="panel panel-success" id="reportActions">
             <div class="panel-heading">
@@ -569,12 +612,15 @@
                             <th>Description</th>
                             <th>Edit</th>
                             <th>Comment</th>
-                            <th>Delete</th>
+                            <th>Status</th>
+                            <th>Add to Next Agenda</th>
                         </tr>
                     </thead>
                     <tbody id="addedAction">
                         <!--Populated using Action Template-->
+
                     </tbody>
+
                 </table>
             </div>
             <div class="panel-footer" id="addActionSection">
@@ -585,49 +631,51 @@
                         <label for="newSectionTitleName" class="control-label">Title:</label>
                         <input class="form-control" id="newSectionTitleName" name="newSectionTitleName">
                     </div>
-            <button class="btn btn-primary" id="addMeetingAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+                    <button class="btn btn-primary" id="addMeetingAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
 
                 </form>
-    </div>
-</div>
-
-
-<!--======================================================================================-->
-<!--            Contains all the DOM elements to do with the Action Items.                -->
-<!------------------------------------------------------------------------------------------>
-<div class="panel panel-success" id="reportActions">
-    <div class="panel-heading">
-        <h3 class="panel-title">Action Items</h3>
-    </div>
-    <div class="panel-body">
-        <div id="thereAreNoActionItems">
-            <p>No Action Items exist for this meeting.</p>
+            </div>
         </div>
-    </div>
-    <div id="actionItemTableContainer">
-        <table class="table table-condensed">
-            <thead>
-                <tr>
-                    <th>Description</th>
-                    <th>Deadline</th>
-                    <th>Silent Procedure?</th>
-                    <th>Edit</th>
-                    <th>Delete</th>
-                </tr>
-            </thead>
-            <tbody id="actionItemTable">
-                <!--Populated by JS-->
-            </tbody>
-        </table>
-    </div>
-    <div class="panel-footer" id="addActionSection">
-        <button class="btn btn-primary" id="addActionItem" data-toggle="modal" data-target="#newActionItem"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+
+
+        <!--======================================================================================-->
+        <!--            Contains all the DOM elements to do with the Action Items.                -->
+        <!------------------------------------------------------------------------------------------>
+        <div class="panel panel-success" id="reportActions">
+            <div class="panel-heading">
+                <h3 class="panel-title">Action Items</h3>
+            </div>
+            <div class="panel-body">
+                <div id="thereAreNoActionItems">
+                    <p>No Action Items exist for this meeting.</p>
+                </div>
+            </div>
+            <div id="actionItemTableContainer">
+                <table class="table table-condensed">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Deadline</th>
+                            <th>Silent Procedure?</th>
+                            <th>Edit</th>
+                            <th>Status</th>
+                            @*<th>Delete</th>*@
+                            <th>Carry Over to Next Meeting</th>
+                        </tr>
+                    </thead>
+                    <tbody id="actionItemTable">
+                        <!--Populated by JS-->
+                    </tbody>
+                </table>
+            </div>
+            <div class="panel-footer" id="addActionSection">
+                <button class="btn btn-primary" id="addActionItem" data-toggle="modal" data-target="#newActionItem"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
             </div>
         </div>
     </div>
 
     <div class="col-md-4" id="previewWindow">
-        
+
     </div>
 </div>
 
@@ -658,7 +706,6 @@
 
         // If any Ajax call fails hard, this saves the day by displaying in div #error.
         $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
-            console.warn("There was an error with the Ajax call! Is Ajax calling the correct URL and is the Server Accessible?");
             $("#message").show();
             $("#message").append("Error requesting item " + settings.url);
         });
@@ -677,12 +724,10 @@
         // [Generic Exception Message From Ajax]
         // The Response is passed, and the exception is extracted.
         function ProcessExceptionMessage(response) {
-            console.warn("The Process Exception Message function was entered!");
             $("#reportSectionHeaderException").empty();
             if (response.ExceptionMessage == null) {
                 $("#reportSectionHeaderException").hide();
             } else {
-                console.warn(response.ExceptionMessage);
                 $("#reportSectionHeaderException").show();
                 $("#reportSectionHeaderException").append(response.ExceptionMessage);
             };
@@ -716,7 +761,7 @@
                 item.preventDefault();
             });
 
-            
+
 
 
             // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
@@ -885,66 +930,6 @@
                 },
             });
 
-            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $("#addedAction").validate({
-                rules: {
-                    editActionDescription: {
-                        required: true,
-                        maxlength: 256,
-                    },
-                    editActionOrder: {
-                        required: true,
-                        number: true,
-                    }
-                },
-                messages: {
-                    editActionDescription: {
-                        required: "Required!",
-                        maxlength: "Agenda Item cannot be longer than 256 characters!",
-                    },
-                    editActionOrder: {
-                        required: "You cannot leave this blank!",
-                        number: "Please enter a valid position (number)",
-                    },
-                }, highlight: function (element) {
-                    $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function (element) {
-                    $(element).parent().removeClass('has-error has-feedback');
-                },
-            });
-
-
-            //// jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            //// non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            //$("#addActionItemForm").validate({
-            //    rules: {
-            //        actionItemDescripton: {
-            //            required: true,
-            //            maxlength: 256,
-            //        },
-            //        actionItemDeadline: {
-            //            required: true,
-            //            date: true,
-            //        }
-            //    },
-            //    messages: {
-            //        actionItemDescripton: {
-            //            required: "An Agenda Item description is required!",
-            //            maxlength: "Agenda Item description cannot be longer than 256 characters!",
-            //        },
-            //        actionItemDeadline: {
-            //            required: "A Position for the Section Header is required!",
-            //            date: "Please enter a valid date (dd/mm/yyyy)",
-            //        },
-            //    }, highlight: function (element) {
-            //        $(element).parent().addClass('has-error has-feedback');
-            //    }, unhighlight: function (element) {
-            //        $(element).parent().removeClass('has-error has-feedback');
-            //    },
-            //});
-
-
         }); // End document.ready
 
 
@@ -953,7 +938,6 @@
         // When the red "X" is pressed to close the Edit window for Section Header,
         // the console should log the event and the edit section should become hidden.
         $("#editSectionHeaderCloseButton").on('click', function () {
-            console.info("Edit Section Header Close Button was pressed");
             $("#sectionHeaderEditSection").hide();
         });
 
@@ -962,7 +946,6 @@
         // When the red "X" is pressed to close the Edit window for Agenda Item,
         // the console should log the event and the edit section should become hidden.
         $("#editAgendaItemCloseButton").on('click', function () {
-            console.info("Edit Agenda Item Close Button was pressed");
             $("#agendaItemEditAgenda").hide();
         });
 
@@ -970,7 +953,6 @@
         // When the red "X" is pressed to close the Edit window for Agenda Item,
         // the console should log the event and the edit section should become hidden.
         $("#addAgendaItemCloseButton").on('click', function () {
-            console.info("Add Agenda Item Close Button was pressed");
             $("#agendaItemAddAgenda").hide();
         });
 
@@ -979,7 +961,6 @@
         // When the "Edit" button for Section Header is clicked, the event should be logged,
         // the "Add" section should be hidden and the "Edit" section should be shown.
         $("#reportSectionHeaderEditButton").on('click', function () {
-            console.info("The Report Section Header edit button was clicked");
             $("#sectionHeaderAddSection").hide();
             $("#sectionHeaderEditSection").show();
             UpdateEditSectionHeaderData();
@@ -989,7 +970,6 @@
         // When the "Edit" button for Agenda Item is clicked, the event should be logged,
         // the "Add" section should be hidden and the "Edit" section should be shown.
         $("#reportAgendaItemEditButton").on('click', function () {
-            console.info("The Report Agenda Item edit button was clicked");
             $("#agendaItemAddAgenda").hide();
             $("#agendaItemEditAgenda").show();
             UpdateEditAgendaItemData();
@@ -999,7 +979,6 @@
         // When the red "X" is closed on the "Add" window, the Title and the Position text boxes
         // are cleared and the add section becomes hidden. The button press is also logged to the console.
         $("#addSectionHeaderCloseButton").on('click', function () {
-            console.info("The Add Section Header close button was clicked");
             $("#newSectionTitle").val("");
             $("#newSectionTitlePosition").val("");
             $("#sectionHeaderAddSection").hide();
@@ -1011,15 +990,13 @@
         // jQuery Validator taking over - displaying red warnings where the items are invalid.
         $("#saveSectionHeader").on('click', function () {
             if ($("#addNewAgendaItemForm").valid()) {
-                console.info("The Section Header Edit form was valid");
                 var data = {
                     ReportId: '@Model.Id',
                     Position: $("#newSectionTitlePosition").val(),
-                    Name: $("#newSectionTitle").val()
+                    Name: $("#newSectionTitle").val(),
+                    NextAgenda: $('#addSectionHeaderToNextAgenda').prop('checked')
                 };
                 SaveSectionHeader(data);
-            } else {
-                console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
         });
 
@@ -1029,16 +1006,13 @@
         // jQuery Validator taking over - displaying red warnings where the items are invalid.
         $("#saveAgendaItem").on('click', function () {
             if ($("#addNewAgendaItemForm").valid()) {
-                console.info("The Agenda Item save form was valid");
                 var data = {
                     SectionHeaderId: $("#dropDownHeader :selected").val(),
                     Position: $("#newAgendaItemPosition").val(),
-                    Name: $("#newAgendaItem").val()
+                    Name: $("#newAgendaItem").val(),
+                    NextAgenda: $('#addAgendaItemToNextAgenda').prop('checked')
                 };
                 SaveAgendaItem(data);
-
-            } else {
-                console.warn("The Agenda Item form was invalid. Nothing was sent to the server");
             };
         });
 
@@ -1053,18 +1027,19 @@
             $("#modifySectionHeaderTitle").val(title);
             $("#modifySectionHeaderPosition").val($("#dropDownHeader :selected").data("report-section-header-order"));
             $("#modifySectionHeaderTitle").focus();
+            $('#editSectionHeaderToNextAgenda').prop('checked', $('#dropDownHeader :selected').data('next-agenda'));
         };
 
         // [Edit Agenda Item Population]
         // The Edit Section needs to display the data pertaining to the currently selected Agenda Item.
         // It also ensures that the cursor is focused on the Agenda Item's title.
         function UpdateEditAgendaItemData() {
-
             $("#editAgendaItemTitle").empty();
             var title = $("#dropDownAgenda :selected").text();
             $("#editAgendaItemTitle").append("<h4><u>Edit: " + title + "</u></h4>");
             $("#modifyAgendaItemTitle").val(title);
             $("#modifyAgendaItemPosition").val($("#dropDownAgenda :selected").data("report-agenda-item-order"));
+            $('#editAgendaItemToNextAgenda').prop('checked', $('#dropDownAgenda :selected').data('next-agenda'));
             $("#modifyAgendaItemTitle").focus();
         };
 
@@ -1073,7 +1048,6 @@
         // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
         // The button click event should be logged in the console window.
         $("#reportSectionHeaderAddButton").on('click', function () {
-            console.info("The Report Section Header add button was clicked");
             $("#sectionHeaderAddSection").show();
             $("#sectionHeaderEditSection").hide();
             $("#newSectionTitle").focus();
@@ -1084,7 +1058,6 @@
         // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
         // The button click event should be logged in the console window.
         $("#reportAgendaItemAddButton").on('click', function () {
-            console.info("The Report Agenda Item add button was clicked");
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").show();
             $("#newAgendaItem").focus();
@@ -1094,7 +1067,6 @@
         // The Id of the current selected Section Header is stored within the Edit Section Header button.
         // The UpdateEditSectionHeaderData method is then called. The drop down change event is logged to the console.
         $('select[id="dropDownHeader"]').change(function () {
-            console.log("Section Header drop down was changed");
             var id = $(this).val();
             $("#updateSectionHeader").data("report-section-header-id", id);
             UpdateEditSectionHeaderData();
@@ -1107,7 +1079,6 @@
 
         // [Agenda Item Drop Down Change]
         $('select[id="dropDownAgenda"]').change(function () {
-            console.log("Agenda Item drop down was changed");
             var id = $(this).val();
             $("#updateAgendaItem").data("report-agenda-item-id", id);
             UpdateEditAgendaItemData();
@@ -1122,7 +1093,6 @@
         // Gets a JSON list of all the current Section Headers for the Report.
         // Checks for no Section Headers.
         function UpdateSectionHeaderDropDown(currentlySelectedId) {
-            console.info("Update Section Header Drop Down Started");
             reportViewModel = {
                 Id: '@Model.Id',
             };
@@ -1133,9 +1103,7 @@
                 success: function (response) {
                     ProcessExceptionMessage(response);
                     $("#message").hide();
-                    console.info("Update Section Header Drop-Down ajax function entered Success");
                     if (response[0] != null) {
-                        console.info("Section Headers Found");
                         SectionHeadersExist();
                         var firstRun = false;
                         $.each(response, function (key, value) {
@@ -1145,9 +1113,9 @@
                                 firstRun = true;
                             }
                             if (value.IsDeleted) {
-                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-section-header-order', value.Position).data('report-section-header-status', value.IsDeleted);;
+                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-section-header-order', value.Position).data('report-section-header-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
                             } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position);;
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
 
                             $("#dropDownHeader").append(option);
@@ -1158,14 +1126,11 @@
                         UpdateAgendaItemDropDown();
                         CheckSectionHeaderForCurrentlySelectedDeleted();
                     } else {
-                        console.warn("No Section Headers Found!");
                         var message = "No Section Headers Found!";
                         SectionHeadersNonexistent(message);
                     }
                 },
                 fail: function (response) {
-                    console.warn("Update Section Header Drop-Down ajax function entered Fail");
-                    console.warn("Failed to get the list of Report Section Headers");
                     var message = "Failed to load Section Headers!";
                     SectionHeadersNonexistent(message);
                 }
@@ -1176,8 +1141,6 @@
         // Gets a JSON list of all the current Agenda Items for the currently selected Section Header.
         // Checks for no Agenda Items.
         function UpdateAgendaItemDropDown(currentlySelectedId) {
-            console.info("Update Section Header Drop Down Started");
-            console.warn($("#dropDownHeader :selected").val());
             data = {
                 Id: $("#dropDownHeader :selected").val()
             };
@@ -1188,9 +1151,7 @@
                 success: function (response) {
                     ProcessExceptionMessage(response);
                     $("#message").hide();
-                    console.info("Update Agenda Item Drop-Down Ajax function entered Success");
                     if (response[0] != null) {
-                        console.info("Agenda Item(s) Found");
                         AgendaItemsExist();
                         var firstRun = false;
                         $.each(response, function (key, value) {
@@ -1200,16 +1161,17 @@
                                 firstRun = true;
                             }
                             if (value.IsDeleted) {
-                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-agenda-item-order', value.Position).data('report-agenda-item-status', value.IsDeleted);
+                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-agenda-item-order', value.Position).data('report-agenda-item-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
                             } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position);
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
                             $("#dropDownAgenda").append(option);
                         });
                         $("#dropDownAgenda").show();
-                        $("#reportActions").show();
+                        
                         $("#ReferenceView").show();
                         $("#reportSectionHeaders").show();
+                        $("#manageWindow #reportActions").show();
                         // Anything that belongs to an Agenda should now become visible within the DOM.
                         if (currentlySelectedId != null) {
                             $("#dropDownAgenda").val(currentlySelectedId);
@@ -1221,7 +1183,6 @@
                         EnableActionItems();
                         GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
                     } else {
-                        console.warn("No Agenda Items Found!");
                         var message = "No Agenda Items Found!";
                         AgendaItemsNonexistent(message);
                         $("#dropDownAgenda").hide();
@@ -1232,8 +1193,6 @@
                     }
                 },
                 fail: function (response) {
-                    console.warn("Update Agenda Item Drop-Down Ajax function entered Fail");
-                    console.warn("Failed to get the list of Agenda Items");
                     var message = "Failed to load Agenda Items!";
                     AgendaItemsNonexistent(message);
                 }
@@ -1247,7 +1206,7 @@
 
         function CheckAgendaForCurrentlySelectedDeleted() {
             if ($("#dropDownAgenda :selected").data("report-agenda-item-status")) {
-                $("#agendaItemUnDeleteButton").show();
+                //$("#agendaItemUnDeleteButton").show();
             }
             else {
                 $("#agendaItemUnDeleteButton").hide();
@@ -1256,7 +1215,7 @@
 
         function CheckSectionHeaderForCurrentlySelectedDeleted() {
             if ($("#dropDownHeader :selected").data("report-section-header-status")) {
-                $("#sectionHeaderUnDeleteButton").show();
+                //$("#sectionHeaderUnDeleteButton").show();
             }
             else {
                 $("#sectionHeaderUnDeleteButton").hide();
@@ -1335,12 +1294,11 @@
                         UpdateSectionHeaderDropDown(response.Id);
 
                     } else {
-                        console.warn(response.ExceptionMessage);
                         ProcessExceptionMessage(response);
                     };
                 },
-                fail: function () {
-                    console.warn("Failed to save Report Section Header");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1359,12 +1317,11 @@
                         $("#addAgendaItemCloseButton").click();
                         UpdateAgendaItemDropDown(response.Id);
                     } else {
-                        console.warn(response.ExceptionMessage);
                         ProcessExceptionMessage(response);
                     };
                 },
-                fail: function () {
-                    console.warn("Failed to save Report Section Header");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1376,13 +1333,11 @@
                 Id: $("#dropDownHeader :selected").val(),
                 ReportId: '@Model.Id',
                 Position: $("#modifySectionHeaderPosition").val(),
-                Name: $("#modifySectionHeaderTitle").val()
+                Name: $("#modifySectionHeaderTitle").val(),
+                NextAgenda: $('#editSectionHeaderToNextAgenda').prop('checked')
             };
             if ($("#reportSectionHeaderEditForm").valid()) {
-                console.info("The Report Section Header Edit Form was valid");
                 UpdateSectionHeader(data);
-            } else {
-                console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
         });
 
@@ -1393,13 +1348,11 @@
                 Id: $("#dropDownAgenda :selected").val(),
                 SectionHeaderId: $("#dropDownHeader :selected").val(),
                 Position: $("#modifyAgendaItemPosition").val(),
-                Name: $("#modifyAgendaItemTitle").val()
+                Name: $("#modifyAgendaItemTitle").val(),
+                NextAgenda: $('#editAgendaItemToNextAgenda').prop('checked')
             };
             if ($("#agendaItemEditForm").valid()) {
-                console.info("The Edit Agenda Item was valid");
                 UpdateAgendaItem(data);
-            } else {
-                console.warn("The Section Header Edit form was invalid. Nothing was sent to the server");
             };
         });
 
@@ -1412,7 +1365,6 @@
                 url: '@Url.Action("SaveReportSectionHeader", "Report")',
                 data: data,
                 success: function (response) {
-                    console.info("Ajax Report Section Header update success function entered");
                     if (response.Success == true) {
                         UpdateSectionHeaderDropDown(data.Id);
                         $("#editSectionHeaderCloseButton").click();
@@ -1421,8 +1373,8 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                fail: function () {
-                    console.warn("Ajax Report Section Header update fail function entered");
+                fail: function (response) {
+                    ProcessExceptionMessage(response)
                 }
             });
         };
@@ -1436,7 +1388,6 @@
                 url: '@Url.Action("SaveReportAgendaItem", "Report")',
                 data: data,
                 success: function (response) {
-                    console.info("Ajax Report Section Header update success function entered");
                     if (response.Success == true) {
                         UpdateAgendaItemDropDown(data.Id);
                         $("#editAgendaItemCloseButton").click();
@@ -1445,8 +1396,8 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                fail: function () {
-                    console.warn("Ajax Report Section Header update fail function entered");
+                fail: function (response) {
+                    ProcessExceptionMessage(response)
                 }
             });
         };
@@ -1454,9 +1405,7 @@
         // [Initial loading of the References section]
         function DisplayReferences() {
             $("#ReferenceView").show();
-            console.info("Getting Reference Groups");
             GetReferenceGroups();
-            console.info("Getting Reference Types");
             GetReferenceTypes();
             InitialReferencesLoad();
         };
@@ -1490,7 +1439,6 @@
         // [Gets the list of Types]
         function GetReferenceTypes() {
             $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function (data) {
-                console.log(data);
                 $("#referenceType").empty();
                 $.each(data, function (key, value) {
                     var option = $('<option />').val(value.Id).text(value.Title);
@@ -1555,8 +1503,8 @@
                         DisplayReferenceItems(data);
                     }
                 },
-                error: function () {
-                    console.warn("Unable to get existing references");
+                error: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1576,9 +1524,10 @@
                     .replace('{{delete}}', value.Id)
                     .replace('{{decrease-id}}', value.Id)
                     .replace('{{increase-id}}', value.Id)
-                    .replace('{{strike-button-colour}}', "btn-danger")
+
                     .replace('{{strike-button-name}}', "Remove Strike")
                     .replace('{{strike-button-class}}', "removeStrike")
+                        .replace('{{checked}}', "checked")
                     .replace('{{comment}}', value.Id);
                 } else {
                     var html = templateCopy
@@ -1590,9 +1539,10 @@
                     .replace('{{delete}}', value.Id)
                     .replace('{{decrease-id}}', value.Id)
                     .replace('{{increase-id}}', value.Id)
-                    .replace('{{strike-button-colour}}', "btn-default")
+
                     .replace('{{strike-button-name}}', "Strike Through")
                     .replace('{{strike-button-class}}', "deleteReference")
+                        .replace('{{checked}}', "")
                     .replace('{{comment}}', value.Id);
                 }
 
@@ -1621,7 +1571,6 @@
                 DocumentTypeId: $('select[id="referenceType"]').val(),
             };
 
-            console.log(data);
 
             $.ajax({
                 type: "POST",
@@ -1635,8 +1584,8 @@
                         ProcessExceptionMessage(response);
                     };
                 },
-                error: function () {
-                    console.warn("The reference did not save. Entered Ajax error function.");
+                error: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1644,7 +1593,6 @@
             var data = {
                 Id: $('select[id="dropDownAgenda"]').val()
             };
-            console.info("Getting Report Actions");
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("GetReportActions", "Report")',
@@ -1668,9 +1616,12 @@
                                 .replace("{{strikethrough}}", value.Id)
                                 .replace("{{orderid}}", value.Id)
                                 .replace("{{descriptionid}}", value.Id)
-                                .replace("{{action-strike-button-class}}", "actionUnDelete")
-                                .replace("{{strike-button-colour}}", "btn-danger")
-                                .replace("{{action-strike-button-name}}", "Remove Strike")
+                                .replace('{{action-status-id}}', value.Id)
+                                .replace('{{data-action-status-id}}', value.Id)
+                                .replace('{{decrease-id}}', value.Id)
+                                .replace('{{increase-id}}', value.Id)
+                                .replace('{{checked}}', value.NextAgenda ? "checked" : "")
+                                .replace('{{reference-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             } else {
                                 var templateCopy = $("#reportActionsTemplate").clone().html();
@@ -1681,15 +1632,18 @@
                                 .replace("{{strikethrough}}", value.Id)
                                 .replace("{{orderid}}", value.Id)
                                 .replace("{{descriptionid}}", value.Id)
-                                .replace("{{action-strike-button-class}}", "strikeThroughAction")
-                                .replace("{{strike-button-colour}}", "btn-default")
-                                .replace("{{action-strike-button-name}}", "Strike Through")
+                                .replace('{{action-status-id}}', value.Id)
+                                .replace('{{data-action-status-id}}', value.Id)
+                                .replace('{{decrease-id}}', value.Id)
+                                .replace('{{increase-id}}', value.Id)
+                                .replace('{{checked}}', value.NextAgenda ? "checked" : "")
+                                .replace('{{reference-id}}', value.Id)
                                 .replace("{{comment}}", value.Id);
                             }
                             $("#addedAction").append(action);
+                            $('#actionStatus' + value.Id + ' ' + '.' + value.Status).attr('selected', 'selected');
                         })
                     } else {
-                        console.log("No items in Actions");
                         $("#reportActions").removeClass("panel-success");
                         $("#reportActions").addClass("panel-warning");
                         $("#actionsSuccessful").hide();
@@ -1697,8 +1651,8 @@
                         $("#actionsTable").hide();
                     }
                 },
-                error: function () {
-                    console.warn("Unable to get Actions");
+                error: function (response) {
+                    ProcessExceptionMessage(response);
                 }
 
             });
@@ -1711,28 +1665,22 @@
                 var data = {
                     Order: $("#reportActions #newSectionTitlePosition").val(),
                     Description: $("#reportActions #newSectionTitleName").val(),
-                    ReportAgendaItemId: $('select[id="dropDownAgenda"]').val()
+                    ReportAgendaItemId: $('select[id="dropDownAgenda"]').val(),
                 };
-                console.log(data);
                 SaveAction(data);
             }
         });
 
         $("#actionsTable").on("click", ".editAction", function () {
             var id = $(this).data("action-id");
-            console.log(id);
             var order = $("#order" + id).text();
-            console.log(order);
             var description = $("#description" + id).text();
-            console.log(description);
             $("#order" + id).empty();
             $("#order" + id).append("<input class='editActionOrder' id='editOrder" + id + "'></input>");
             $("#description" + id).empty();
             $("#description" + id).append("<input class='editActionDescription' id='editDescription" + id + "'></input>");
-
             $("#editOrder" + id).val(order);
             $("#editDescription" + id).val(description).focus();
-
             $(this).text("Save").removeClass("btn-default");
             $(this).removeClass("editAction");
             $(this).addClass("btn-primary");
@@ -1740,14 +1688,12 @@
         });
 
         function SaveAction(data) {
-            console.info(data);
             $.ajax({
                 type: "POST",
                 url: '@Url.Action("SaveReportAction", "Report")',
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.info("Saving Action was successful");
                         GetReportActions();
                         $("#reportActions #newSectionTitlePosition").val('');
                         $("#reportActions #newSectionTitleName").val('');
@@ -1756,8 +1702,8 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                error: function () {
-                    console.warn("Saving Report Action Ajax entered error function!");
+                error: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             });
         };
@@ -1768,15 +1714,13 @@
                 Id: Id,
                 Order: $("#editOrder" + Id).val(),
                 Description: $("#editDescription" + Id).val(),
-                AgendaItemId: $('select[id="dropDownAgenda"]').val()
+                ReportAgendaItemId: $('#dropDownAgenda :selected').val()
             };
             SaveAction(data);
         });
 
         $("#referenceTable").on("click", ".decrease", function () {
-            console.log("decrease");
             var id = $(this).data("decrease-id");
-            console.log(id);
 
             var data = {
                 Id: id
@@ -1786,20 +1730,15 @@
                 url: '@Url.Action("DecreaseReferencePosition", "Report")',
                 data: data,
                 success: function () {
-                    console.log("success");
                     GetAgendaReferences();
                 },
                 fail: function () {
-                    console.log("fail");
                 }
             });
         });
 
         $("#referenceTable").on("click", ".increase", function () {
-            console.log("increase");
             var id = $(this).data("increase-id");
-            console.log(id);
-
             var data = {
                 Id: id
             }
@@ -1808,11 +1747,46 @@
                 url: '@Url.Action("IncreaseReferencePosition", "Report")',
                 data: data,
                 success: function () {
-                    console.log("success");
                     GetAgendaReferences();
                 },
                 fail: function () {
-                    console.log("fail");
+
+                }
+            });
+        });
+
+        $("#reportActions").on("click", ".decreaseAction", function () {
+            var id = $(this).data("decrease-id");
+
+            var data = {
+                Id: id
+            }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("DecreaseActionPosition", "Report")',
+                data: data,
+                success: function () {
+                    GetReportActions();
+                },
+                fail: function () {
+                }
+            });
+        });
+
+        $("#reportActions").on("click", ".increaseAction", function () {
+            var id = $(this).data("increase-id");
+
+            var data = {
+                Id: id
+            }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("IncreaseActionPosition", "Report")',
+                data: data,
+                success: function () {
+                    GetReportActions();
+                },
+                fail: function () {
                 }
             });
         });
@@ -1840,33 +1814,17 @@
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.log("Removal of Strike Reference Successful");
                         GetAgendaReferences();
                     } else {
                         ProcessExceptionMessage(response);
                     }
                 },
-                fail: function () {
-                    console.warn("Removal of Strike Reference entered Fail function!");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             })
         }
 
-        $("#actionsTable").on("click", ".strikeThroughAction", function () {
-            var data = {
-                Id: $(this).data("action-id"),
-                Setting: true
-            };
-            StrikeAction(data);
-        });
-
-        $("#actionsTable").on("click", ".actionUnDelete", function () {
-            var data = {
-                Id: $(this).data("action-id"),
-                Setting: false
-            };
-            StrikeAction(data);
-        });
 
         function StrikeAction(data) {
             $.ajax({
@@ -1875,22 +1833,22 @@
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.log("Removal of Strike Action Successful");
                         GetReportActions();
 
                     } else {
                         ProcessExceptionMessage(response);
                     }
+                    //CheckIfAgendaItemShouldBeDeleted();
                 },
-                fail: function () {
-                    console.warn("Removal of Strike Reference entered Fail function!");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             })
         }
 
         $("#deleteAgendaItemModal").on("click", "#strikeThroughAgendaItem", function () {
             var data = {
-                Id: $("#dropDownHeader :selected").val(),
+                Id: $("#dropDownAgenda :selected").val(),
                 Setting: true
             };
             StrikeAgendaItem(data);
@@ -1903,23 +1861,23 @@
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.log("Agenda Item successfully striked through");
-                        UpdateAgendaItemDropDown(data.Id);
+                        var id = $("#dropDownAgenda :selected").val();
+                        UpdateAgendaItemDropDown(id);
                         GetReportActions();
                         GetAgendaReferences();
                     } else {
                         ProcessExceptionMessage(response);
                     }
+                    //CheckIfSectionHeaderShouldBeDeleted();
                 },
-                fail: function () {
-                    console.warn("Agenda Item failed to strike through!");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             })
         }
 
         $("#reportSectionHeaders").on("click", "#sectionHeaderUnDeleteButton", function (event) {
             event.preventDefault();
-            console.log("Undelete the Section Header");
             var data = {
                 Id: $("#dropDownHeader :selected").val(),
                 Setting: false
@@ -1929,7 +1887,6 @@
 
         $("#reportAgendaItem").on("click", "#agendaItemUnDeleteButton", function (event) {
             event.preventDefault();
-            console.log("Undelete the Agenda Item");
             var data = {
                 Id: $("#dropDownAgenda :selected").val(),
                 Setting: false
@@ -1944,7 +1901,6 @@
                 data: data,
                 success: function (response) {
                     if (response.Success) {
-                        console.log("Section Header was successfully striked through");
                         UpdateSectionHeaderDropDown(data.Id);
                         UpdateAgendaItemDropDown();
                         GetReportActions();
@@ -1953,14 +1909,13 @@
                         ProcessExceptionMessage(response);
                     }
                 },
-                fail: function () {
-                    console.warn("Section Header failed to strike through!");
+                fail: function (response) {
+                    ProcessExceptionMessage(response);
                 }
             })
         }
 
         $("#deleteSectionHeaderModal").on("click", "#strikeThroughSectionHeader", function (event) {
-            console.log("Undelete the Section Header");
             var data = {
                 Id: $("#dropDownHeader :selected").val(),
                 Setting: true
@@ -2081,12 +2036,11 @@
                 success: function (response) {
                     $('#selectFromActionees').empty();
                     $.each(response, function (key, value) {
-                        
+
                         var option = $('<option/>').val(value.Id).text(value.Abbreviation)
                         $("#selectFromActionees").append(option);
-
+                        $("option:selected", this).attr('class')
                     });
-                    console.log(id);
                     GetActionItemForEditing(id);
                 }
             })
@@ -2153,6 +2107,53 @@
             });
         };
 
+        var meetingActionStatusId;
+        var meetingActionStatus;
+
+        $("#actionsTable").on("change", ".MeetingActionStatus", function () {
+            meetingActionStatusId = $(this).data('meeting-action-status-id'),
+            meetingActionStatus = $("option:selected", this).attr('class')
+            var data = {
+                id: meetingActionStatusId,
+                status: meetingActionStatus
+            };
+
+            $.post('@Url.Action("UpdateActionStatus", "ActionItem")', data, function (response) {
+                ProcessExceptionMessage(response);
+                if (response.Success) {
+                    var strike;
+                    if (meetingActionStatus === "Discussed") {
+                        strike = {
+                            Id: meetingActionStatusId,
+                            Setting: true
+                        };
+
+                    } else {
+                        strike = {
+                            Id: meetingActionStatusId,
+                            Setting: false
+                        };
+                    };
+                    StrikeAction(strike);
+                };
+            });
+
+
+
+
+        });
+
+        $("#actionItemTableContainer").on("change", ".MeetingActionItemStatus", function () {
+            var id = $(this).data('meeting-action-item-status-id')
+            var data = {
+                id: $(this).data('meeting-action-item-status-id'),
+                status: $("option:selected", this).attr('class')
+            };
+            $.post('@Url.Action("UpdateActionItemStatus", "ActionItem")', data, function (response) {
+                ProcessExceptionMessage(response);
+            });
+        });
+
         function PopulateExistingActionItemsDropdown() {
             var data = {
                 meetingId: '@Model.MeetingId',
@@ -2182,7 +2183,6 @@
         };
 
         $('#existingActionItems').change(function () {
-            console.log("The existing actions dropdown box was changed!");
             var action = $('#existingActionItems :selected').data('action');
             var deadline = $('#existingActionItems :selected').data('deadline');
             var actionees = $('#existingActionItems :selected').data('actionees');
@@ -2212,7 +2212,6 @@
                     $("#thereAreNoActionItems").hide();
                     $("#actionItemTableContainer").show();
                     $.each(response, function (key, value) {
-                        console.log(value);
                         var template = $("#actionItemsTemplate").clone().html();
                         var description = value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription;
                         var silentProcedure = "No";
@@ -2224,8 +2223,13 @@
                             .replace('{{action-deadline}}', value.Deadline.substring(0, 10))
                             .replace('{{action-silent-procedure}}', silentProcedure)
                             .replace('{{delete-action-item}}', value.Id)
-                            .replace('{{edit-action-item}}', value.Id);
+                            .replace('{{edit-action-item}}', value.Id)
+                            .replace('{{action-item-status-id}}', value.Id)
+                            .replace('{{checked}}', value.Checked)
+                            .replace('{{reference-id}}', value.Id)
+                            .replace('{{data-action-item-status-id}}', value.Id);
                         $('#actionItemTable').append(row);
+                        $('#actionItemStatus' + value.Id + ' ' + '.' + value.Status).attr('selected', 'selected');
                     })
                 } else {
                     $("#actionItemTableContainer").hide();
@@ -2248,7 +2252,6 @@
         $("#actionItemTableContainer").on("click", ".ActionItemDelete", function () {
             var id = $(this).data("reference-id");
             ActionItemId = id;
-            console.log(id);
         });
 
         var actionItemEditId;
@@ -2261,7 +2264,6 @@
         });
 
         function EmptyAddActionForm() {
-            console.log("emptying form");
             $("#existingActionItemYes").prop("checked", false);
             $("#existingActionItemNo").prop("checked", true);
             $("#existingActionItems").hide();
@@ -2281,7 +2283,6 @@
             };
             $.getJSON('@Url.Action("GetActionItemForEditing", "ActionItem")', data, function (response) {
                 if (response.Success) {
-                    console.log("success");
                     $("#newActionItem #actionItemDescripton").val(response.ActionDescription);
                     $("#newActionItem #actionItemDeadline").val(response.Deadline);
                     if (response.SilenceProcedure) {
@@ -2292,10 +2293,10 @@
                         $("#selectActionees").empty();
                         $(".actionItemHideable").hide();
                     };
-                    
+
                     editedActionItemId = response.ActionItemId;
                     editedActionItemNumber = response.ActionItemNumber;
-                    
+
                     // This code removes nations that are already in the exempt or allowed list.
                     $.each(response.Nations, function (key, value) {
                         if ($("#addActionItemForm #selectFromActionees option:contains(" + value.Abbreviation + ")")) {
@@ -2372,7 +2373,7 @@
             }
         });
 
-        
+
         $("#allNationsSCs").on("change", function () {
             if (this.checked) {
                 $("#addNationToIncludedActionees").prop("disabled", true);
@@ -2406,7 +2407,6 @@
                 ReportSectionType: freeTextReportSectonType,
                 Id: freeTextId,
             };
-            console.log(data);
             $.post('@Url.Action("GetMeetingComments", "Report")', data, function (response) {
                 $("#freeTextArea").val(response);
             });
@@ -2427,6 +2427,30 @@
                     $(".close").click();
                 }
             })
+        });
+
+        $('#actionItemTableContainer').on("click", ".ActionItemCarryOver", function () {
+            if ($(this).prop('checked')) {
+                var data = {
+                    Id: $(this).data('reference-id'),
+                    Value: true
+                };
+                $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
+            } else {
+                var data = {
+                    Id: $(this).data('reference-id'),
+                    Value: false
+                };
+                $.post('@Url.Action("SetActionItemCarryOver", "ActionItem")', data);
+            };
+        });
+
+        $('#actionsTable').on("click", ".AddActionToNextAgenda", function () {
+            var data = {
+                id: $(this).data('reference-id'),
+                set: $(this).prop('checked')
+            };
+            $.post('@Url.Action("AddMeetingActionToNextAgenda", "Report")', data)
         });
 
     }());

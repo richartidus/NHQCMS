@@ -46,6 +46,13 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        public void SetActionItemCarryOver(int Id, bool Value)
+        {
+            var meetingActionItem = GetRepository<MeetingActionItem>().Get(ai => ai.Id == Id).FirstOrDefault();
+            meetingActionItem.CarryOver = Value;
+            GetRepository<MeetingActionItem>().Save(meetingActionItem);
+        }
+
         /// <summary>
         /// Saves a new Meeting Action Item with a new Action Item, or carries forward a 
         /// previous meetings Action Item with either the same Meeting Action Item or 
@@ -86,6 +93,49 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Changes a Meeting Action Item's Status.
+        /// </summary>
+        /// <param name="id">The Id of the Meeting Action Item.</param>
+        /// <returns>Whether or not the update was successful</returns>
+        public JsonResult UpdateActionStatus(int id, string status)
+        {
+            var response = new SaveResultViewModel();
+            try
+            {
+                var meetingAction = GetRepository<ReportAction>().Get(mai => mai.Id == id).FirstOrDefault();
+                meetingAction.Status = status;
+                GetRepository<ReportAction>().Save(meetingAction);
+                response.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                response.ExceptionMessage = ex.Message;
+            }
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Changes a Meeting Action Item's Status.
+        /// </summary>
+        /// <param name="id">The Id of the Meeting Action Item.</param>
+        /// <returns>Whether or not the update was successful</returns>
+        public JsonResult UpdateActionItemStatus(int id, string status)
+        {
+            var response = new SaveResultViewModel();
+            try
+            {
+                var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault();
+                meetingActionItem.Status = status;
+                GetRepository<MeetingActionItem>().Save(meetingActionItem);
+                response.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                response.ExceptionMessage = ex.Message;
+            }
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
 
         public JsonResult SaveAgendaActionItem(ActionItemViewModel viewModel)
         {
@@ -98,7 +148,8 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = viewModel.MeetingId,
                 SilenceProcedure = viewModel.SilenceProcedure,
                 All = viewModel.All,
-                AgendaItemId = viewModel.AgendaItemId
+                AgendaItemId = viewModel.AgendaItemId,
+
             };
             EditActionItem(viewModel, returnable, meetingActionItem);
             return Json(returnable, JsonRequestBehavior.AllowGet);
@@ -224,7 +275,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
 
-                GetRepository<MeetingActionItem>().Delete(viewModel.Id);
+                GetRepository<AgendaAction>().Delete(viewModel.Id);
                 returnable.Success = true;
             }
             catch (DbUpdateException ex)
@@ -371,7 +422,9 @@ namespace Nato.Cms.App.Web.Controllers
                 SilenceProcedure = viewModel.SilenceProcedure,
                 MeetingId = viewModel.MeetingId,
                 All = viewModel.All,
-                ReportAgendaItemId = viewModel.AgendaItemId
+                ReportAgendaItemId = viewModel.AgendaItemId,
+                CarryOver = true,
+                Status = "NotDiscussed"
             };
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             GetRepository<MeetingActionItem>().Save(meetingActionItem);
@@ -517,7 +570,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Nations = nationsViewModel,
                 SilenceProcedure = meetingActionItem.SilenceProcedure,
                 MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
-                All = meetingActionItem.All
+                All = meetingActionItem.All,
+                Status = meetingActionItem.Status,
+                Checked = (meetingActionItem.CarryOver) ? "checked" : ""
             };
             return actionItemViewModel;
         }

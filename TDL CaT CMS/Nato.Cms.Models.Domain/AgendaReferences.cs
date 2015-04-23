@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain.Interfaces;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.IO;
 
@@ -7,12 +8,12 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Model for the References in the Meeting Management Module.
     /// </summary>
-    public class AgendaReferences : DataStoreEntityBase
+    public class AgendaReferences : DataStoreEntityBase, IAgendaModel
     {
         /// <summary>
         /// Order that the item should appear on the view.
         /// </summary>
-        public int Order { get; set; }
+        public int Position { get; set; }
 
         /// <summary>
         /// An Agenda Reference belongs to a section header.

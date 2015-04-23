@@ -13,7 +13,7 @@ namespace Nato.Cms.Data.ModelMapping
             Property(action => action.Description)
                 .IsRequired();
 
-            Property(action => action.Order)
+            Property(action => action.Position)
                 .IsRequired();
         }
     }

@@ -48,6 +48,51 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Given an Agenda Item, check if all the child elements have been deleted, and if so
+        /// mark the Agenda Item as deleted.
+        /// </summary>
+        /// <param name="id">The Id of the Agenda Item</param>
+        /// <returns>True if the Section header needs to be deleted, false if it should be set as not deleted.</returns>
+        private void ShouldAgendaItemBeDeleted(int id)
+        {
+            var actions = GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
+            var references = GetRepository<ReportReference>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
+            var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
+            if (actions.Count() == 0 && references.Count() == 0)
+            {
+                MarkAgenaItemAsStrikedThrough(id, true);
+            }
+            else
+            {
+                MarkAgenaItemAsStrikedThrough(id, false);
+            }
+            ShouldSectionHeaderBeDeleted(reportAgendaItem.ReportSectionHeaderId);
+        }
+
+        /// <summary>
+        /// Given a Section Header, if all of the Section Header children are closed off/deleted then close off the Section Header.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header.</param>
+        /// <returns>True if the Section Header needs to be Deleted</returns>
+        private void ShouldSectionHeaderBeDeleted(int id)
+        {
+            var agendaItems = GetRepository<ReportAgendaItem>().Get(rai => rai.ReportSectionHeaderId == id).Where(rai => rai.IsDeleted == false);
+
+            if (agendaItems.Count() == 0)
+            {
+                var reportSectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                reportSectionHeader.IsDeleted = true;
+                GetRepository<ReportSectionHeader>().Save(reportSectionHeader);
+            }
+            else
+            {
+                var reportSectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                reportSectionHeader.IsDeleted = false;
+                GetRepository<ReportSectionHeader>().Save(reportSectionHeader);
+            }
+        }
+
+        /// <summary>
         /// Returns all the section headers for a given meeting.
         /// </summary>
         /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
@@ -95,6 +140,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sectionHeader = ConvertSectionHeaderToDomainModel(reportSectionHeaderViewModel);
                 GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                AddMeetingSectionHeaderToNextAgenda(sectionHeader.Id, reportSectionHeaderViewModel.NextAgenda);
                 returnable.Id = sectionHeader.Id;
                 returnable.Success = true;
             }
@@ -130,6 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var agendaItem = ConvertAgendaItemToDomainModel(reportAgendaItemViewModel);
                 GetRepository<ReportAgendaItem>().Save(agendaItem);
+                AddMeetingAgendaItemToNextAgenda(agendaItem.Id, reportAgendaItemViewModel.NextAgenda);
                 returnable.Id = agendaItem.Id;
                 returnable.Success = true;
             }
@@ -194,7 +241,8 @@ namespace Nato.Cms.App.Web.Controllers
                             Id = sectionheader.Id,
                             Name = sectionheader.Name,
                             Position = sectionheader.Position,
-                            IsDeleted = sectionheader.IsDeleted
+                            IsDeleted = sectionheader.IsDeleted,
+                            NextAgenda = sectionheader.AddToNextAgenda
                         }
                     );
                 }
@@ -299,7 +347,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
                     SectionHeaderId = agendaItem.ReportSectionHeaderId,
-                    IsDeleted = agendaItem.IsDeleted
+                    IsDeleted = agendaItem.IsDeleted,
+                    NextAgenda = agendaItem.AddToNextAgenda
                 };
                 reportAgendaItemViewModel.Add(viewModel);
             }
@@ -431,7 +480,9 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = action.Id,
                     Description = action.Description,
                     Order = action.Order,
-                    IsDeleted = action.IsDeleted
+                    IsDeleted = action.IsDeleted,
+                    Status = action.Status,
+                    NextAgenda = action.AddToNextAgenda
                 });
             }
             return returnable;
@@ -471,7 +522,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Order = viewModel.Order,
                 Description = viewModel.Description,
-                ReportAgendaItemId = viewModel.ReportAgendaItemId
+                ReportAgendaItemId = viewModel.ReportAgendaItemId,
+                Status = "NotDiscussed",
+                AddToNextAgenda = true
             };
             return reportActionDomainModel;
         }
@@ -513,6 +566,39 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPost]
+        public JsonResult DecreaseActionPosition(ReportActionsViewModel viewModel)
+        {
+            var minimumOrderValue = 1;
+            var decrementValue = 1;
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var action = GetRepository<ReportAction>()
+                    .Get(r => r.Id == viewModel.Id)
+                    .FirstOrDefault();
+                if (action.Order <= minimumOrderValue)
+                {
+                    throw new ArgumentException();
+                }
+                var existingOrder = action.Order;
+                action.Order = action.Order - decrementValue;
+                GetRepository<ReportAction>()
+                    .Save(action);
+                returnable.Success = true;
+            }
+            catch (ArgumentException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+
         /// <summary>
         /// Moves a given Report Reference down the list by 1.
         /// </summary>
@@ -531,6 +617,29 @@ namespace Nato.Cms.App.Web.Controllers
                 var existingOrder = reference.Order;
                 reference.Order = reference.Order + incrementValue;
                 GetRepository<ReportReference>()
+                    .Save(reference);
+                returnable.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                returnable.ExceptionMessage = ex.Message;
+            }
+            return Json(returnable, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public JsonResult IncreaseActionPosition(ReportActionsViewModel viewModel)
+        {
+            var incrementValue = 1;
+            var returnable = new SaveResultViewModel();
+            try
+            {
+                var reference = GetRepository<ReportAction>()
+                    .Get(r => r.Id == viewModel.Id)
+                    .FirstOrDefault();
+                var existingOrder = reference.Order;
+                reference.Order = reference.Order + incrementValue;
+                GetRepository<ReportAction>()
                     .Save(reference);
                 returnable.Success = true;
             }
@@ -573,6 +682,9 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
             reference.IsDeleted = setting;
+
+            ShouldAgendaItemBeDeleted(reference.ReportAgendaItemId);
+
             return reference;
         }
 
@@ -614,6 +726,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
             action.IsDeleted = setting;
+            ShouldAgendaItemBeDeleted(action.ReportAgendaItemId);
             return action;
         }
 
@@ -853,6 +966,75 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return sectionHeader;
+        }
+
+        /// <summary>
+        /// Given the Id of a Meeting Action Item/Report Section header, set the bit to 
+        /// ensure that this item is moved over to the next Agenda.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        public JsonResult AddMeetingSectionHeaderToNextAgenda(int id, bool set)
+        {
+            var saveResult = new SaveResultViewModel();
+            try
+            {
+                var sectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                if (sectionHeader != null)
+                {
+                    sectionHeader.AddToNextAgenda = set;
+                    GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                    saveResult.Success = true;
+                }
+            }
+            catch (DbUpdateException ex)
+            {
+                saveResult.ExceptionMessage = ex.Message;
+            }
+            return Json(saveResult, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Given the Id of a Meeting Action Item/Report Agenda Item, set the bit to 
+        /// ensure that this item is moved over to the next Agenda.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        public JsonResult AddMeetingAgendaItemToNextAgenda(int id, bool set)
+        {
+            var saveResult = new SaveResultViewModel();
+            try
+            {
+                var agendaItem = GetRepository<ReportAgendaItem>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                agendaItem.AddToNextAgenda = set;
+                GetRepository<ReportAgendaItem>().Save(agendaItem);
+                saveResult.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                saveResult.ExceptionMessage = ex.Message;
+            }
+            return Json(saveResult, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Given the Id of a Meeting Action Item/Report Action, set the bit to 
+        /// ensure that this item is moved over to the next Agenda.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        public JsonResult AddMeetingActionToNextAgenda(int id, bool set)
+        {
+            var saveResult = new SaveResultViewModel();
+            try
+            {
+                var reportAction = GetRepository<ReportAction>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                reportAction.AddToNextAgenda = set;
+                GetRepository<ReportAction>().Save(reportAction);
+                saveResult.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                saveResult.ExceptionMessage = ex.Message;
+            }
+            return Json(saveResult, JsonRequestBehavior.AllowGet);
         }
     }
 }
