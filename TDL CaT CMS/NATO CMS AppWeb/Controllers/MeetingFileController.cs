@@ -67,8 +67,14 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateFolders(int id, DotNetZipWrapper zipFile)
         {
+            PopulateRecordOfMeetingFolder(id, zipFile);
             PopulateAgendaFolder(id, zipFile);
             PopulateActionItemStatusListFolder(id, zipFile);
+        }
+
+        private void PopulateRecordOfMeetingFolder(int id, DotNetZipWrapper zipFile)
+        {
+
         }
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
