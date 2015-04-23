@@ -2,15 +2,17 @@ using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using System.Web.Mvc;
-
 using Moq;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Models;
 using System.Linq;
 using Nato.Cms.Data;
 using System.Net;
-using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -73,7 +75,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionReturnsNewViewWithAppropriateModel_Test()
         {
 
-            var controller = new MeetingController(MockRepositoryFacade.Object);
+            var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.New(m_SampleGroup.Id) as ViewResult;
             Assert.IsNotNull(view);
             Assert.AreEqual("New", view.ViewName);
@@ -97,7 +99,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var viewModel = new MeetingViewModel() { GroupId = m_SampleGroup.Id, Start = DateTime.Parse("13/10/2014"), End = DateTime.Parse("17/10/2014") };
-            var controller = new MeetingController(MockRepositoryFacade.Object);
+            var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var returnedAction = controller.New(viewModel);
 
@@ -112,7 +114,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionFailValidation_Test()
         {
             var viewModel = new MeetingViewModel();
-            var controller = new MeetingController( MockRepositoryFacade.Object);
+            var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
@@ -129,7 +131,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexAction_Test()
         {
-            var controller = new MeetingController(MockRepositoryFacade.Object);
+            var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.Index(1) as ViewResult;
 
             Assert.IsNotNull(view);
@@ -148,7 +150,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
             mockMeetingRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
-            var controller = new MeetingController(MockRepositoryFacade.Object);
+            var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);
@@ -173,7 +175,7 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             var viewModel = new MeetingViewModel() { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain" };
 
-            var controller = new MeetingController( MockRepositoryFacade.Object);
+            var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
             Assert.AreEqual(saveCallCount, 1);
@@ -190,7 +192,7 @@ namespace Nato.Cms.App.Web.Tests
 
 
             var viewModel = new MeetingViewModel();
-            var controller = new MeetingController(MockRepositoryFacade.Object);
+            var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -220,7 +222,7 @@ namespace Nato.Cms.App.Web.Tests
 
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             var viewModel = new MeetingViewModel { HostId = m_sampleHostNation.Id, GroupId = m_SampleGroup.Id, Start = DateTime.Parse("17/10/2011"), End = DateTime.Parse("20/10/2011"), Location = "Spain" };
-            var controller = new MeetingController(MockRepositoryFacade.Object);
+            var controller = new MeetingController(MockObject.Get<ILogger>(), MockRepositoryFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 

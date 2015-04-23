@@ -54,12 +54,35 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="ContentTypes\ChangeProposal\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{98991888-7510-4238-b673-c471dfc618a7}</SharePointProjectItemId>
+    </None>
+    <None Include="ContentTypes\InformationPaper\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{b90c9776-6661-471e-8759-8bbba588f377}</SharePointProjectItemId>
+    </None>
+    <None Include="OfficeDocuments\Templates\ChangeProposal.docx" />
     <None Include="OfficeDocuments\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{52033148-e5d4-4f8e-8709-16c909b9a841}</SharePointProjectItemId>
     </None>
-    <None Include="OfficeDocuments\WorkingPaper.dotx" />
+    <None Include="OfficeDocuments\Templates\InformationPaper.docx" />
+    <None Include="OfficeDocuments\Templates\WorkingPaper.docx" />
+    <None Include="SiteColumns\ConfigurationItemVersion\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{7096b316-083f-4d80-b642-e20592f798f3}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\CoordinatedImplementation\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{2ef22829-20e8-4022-a056-a3b03034b3de}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DocumentGroup\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{1a73f02f-7d40-4f55-a272-e726983c92a3}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\Meeting\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{cc2624f9-461f-4027-9e06-49c6ea92f934}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\NationalCode\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{e9572fb9-825b-4590-8514-d8f657fac944}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\NatoEffectiveDate\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{abc4c4fb-f03b-45fa-908b-46d503d0df3c}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\Originator\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{36df58d2-5c00-4432-bb50-7ed90fb4269d}</SharePointProjectItemId>
@@ -81,9 +104,6 @@
     </None>
     <None Include="ContentTypes\DocumentRevision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{ea77d912-7bbf-45fb-a802-e4700154dfa5}</SharePointProjectItemId>
-    </None>
-    <None Include="SiteColumns\DocumentType\SharePointProjectItem.spdata">
-      <SharePointProjectItemId>{2a260247-853c-40ed-9bd5-36e81f8f6c89}</SharePointProjectItemId>
     </None>
     <None Include="Features\DocumentRevisionsFeature\DocumentRevisionsFeature.feature">
       <FeatureId>{cb204cbc-0f87-499f-a360-da6463421899}</FeatureId>
@@ -107,8 +127,15 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
+    <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
+    <Content Include="ContentTypes\InformationPaper\Elements.xml" />
     <Content Include="OfficeDocuments\Elements.xml" />
+    <Content Include="SiteColumns\ConfigurationItemVersion\Elements.xml" />
+    <Content Include="SiteColumns\CoordinatedImplementation\Elements.xml" />
+    <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
+    <Content Include="SiteColumns\NationalCode\Elements.xml" />
+    <Content Include="SiteColumns\NatoEffectiveDate\Elements.xml" />
     <Content Include="SiteColumns\Originator\Elements.xml" />
     <Content Include="SiteColumns\Revision\Elements.xml" />
     <Content Include="Lists\DocumentRevisions\EditDlg.htm" />
@@ -121,7 +148,6 @@
     <Content Include="SiteColumns\DocumentDate\Elements.xml" />
     <Content Include="SiteColumns\Classification\Elements.xml" />
     <Content Include="ContentTypes\DocumentRevision\Elements.xml" />
-    <Content Include="SiteColumns\DocumentType\Elements.xml" />
     <Content Include="Features\DocumentRevisionsFeature\DocumentRevisionsFeature.Template.xml">
       <DependentUpon>DocumentRevisionsFeature.feature</DependentUpon>
     </Content>

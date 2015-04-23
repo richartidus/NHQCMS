@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{793a0081-301c-491f-98e2-43a910315ec0}"
+       Name="NationalCode"
+       DisplayName="National Code"
+       Type="Text"
+       Required="FALSE"
+       Group="NATO CMS Columns"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>

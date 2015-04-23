@@ -11,11 +11,10 @@ namespace Nato.Cms.Data.ModelMapping
         {
             ToTable("FileType");
             HasKey(ft => ft.Id);
-            Property(ft => ft.TypeName).IsRequired().HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }));
-            Property(ft => ft.TemplateExtension).IsRequired().HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_TemplateExtension") { IsUnique = true }))
-                .HasMaxLength(5);
-            Property(ft => ft.FileExtension).IsRequired().HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_FileExtension") {IsUnique = true}))
-                .HasMaxLength(5);
+
+            Property(fileType => fileType.Description).IsRequired();
+            Property(fileType => fileType.Extension).IsRequired();
+            Property(fileType => fileType.ContentType).IsRequired();
         }
     }
 }

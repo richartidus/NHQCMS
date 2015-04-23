@@ -7,10 +7,13 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Tests.Mocks;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
 
@@ -99,7 +102,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionReturnsNewView_Test()
         {
             //TODO: Remove this test as can only check the name of the view if the overload where name is specified is used
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.New(1) as ViewResult;
 
             Assert.IsNotNull(view);
@@ -113,7 +116,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionViewEmptyModel_Test()
         {
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.New(m_SampleGroup.Id) as ViewResult;
 
             Assert.IsNotNull(view);
@@ -133,7 +136,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var viewModel = new ConfigurationItemViewModel { Abbreviation = "5516", CustodianId = m_SampleCustodian.Id, GroupId = m_SampleGroup.Id, Name = "STANAG 5516" };
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var returnedAction = controller.New(viewModel);
 
@@ -148,7 +151,7 @@ namespace Nato.Cms.App.Web.Tests
         public void NewActionFailValidation_Test()
         {
             var viewModel = new ConfigurationItemViewModel();
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
@@ -165,7 +168,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void IndexAction_Test()
         {
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var view = controller.Index(m_SampleGroup.Id) as ViewResult;
 
             Assert.AreEqual(m_SampleGroup.Id, (int)controller.ViewBag.GroupId);
@@ -182,7 +185,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockConfigurationItemRepository = new Mock<GenericRepository<ConfigurationItem>>();
             mockConfigurationItemRepository.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
             unitOfWorkMock.RegisterMockRepository(mockConfigurationItemRepository.Object);
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             var httpStatusErrorResult = controller.Update(m_SampleGroup.Id) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);
@@ -197,7 +200,7 @@ namespace Nato.Cms.App.Web.Tests
         {
 
             var viewModel = new ConfigurationItemViewModel() { Abbreviation = "5516", CustodianId = m_SampleCustodian.Id, GroupId = m_SampleGroup.Id, Name = "STANAG 5516" };
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
@@ -213,7 +216,7 @@ namespace Nato.Cms.App.Web.Tests
         public void UpdateConfigurationItemModelFailsValidation_Test()
         {
             var viewModel = new ConfigurationItemViewModel();
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -236,7 +239,7 @@ namespace Nato.Cms.App.Web.Tests
                 .Throws<Exception>();
             unitOfWorkMock.RegisterMockRepository(mockConfigurationItemRepository.Object);
             var viewModel = new ConfigurationItemViewModel() { Abbreviation = "5516", CustodianId = m_SampleCustodian.Id, GroupId = m_SampleGroup.Id, Name = "STANAG 5516" };
-            var controller = new ConfigurationItemController(unitOfWorkMock.Object);
+            var controller = new ConfigurationItemController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 

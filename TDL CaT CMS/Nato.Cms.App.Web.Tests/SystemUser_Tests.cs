@@ -1,14 +1,14 @@
 using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Tests.Mocks;
-using Nato.Cms.App.Web.Users;
-using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Models.Domain;
 using System;
-using Nato.Cms.Data;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.App.Web.Users.Exceptions;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, new Mock<GenericRepository<User>>().Object,new Mock<GenericRepository<Account>>().Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, mockRepository.Object);
             Assert.IsNotNull(mockUser);
             Assert.AreEqual(cmsUser.FirstName, userProfile.Object.FirstName);
         }
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Tests
             var cmsUser = GetMockUser();
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
 
-            var systemUser = new SystemUser(null, null, cmsUser, new Mock<GenericRepository<User>>().Object, new Mock<GenericRepository<Account>>().Object);
+            var systemUser = new SystemUser(null, null, cmsUser, mockRepository.Object);
             Assert.IsNotNull(systemUser);
         }
 
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests
             var cmsUser = new Mock<User>();
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, new Mock<GenericRepository<User>>().Object, new Mock<GenericRepository<Account>>().Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser.Object, mockRepository.Object);
 
             Assert.IsNotNull(mockUser.FirstName);
         }
@@ -111,8 +111,7 @@ namespace Nato.Cms.App.Web.Tests
 
             mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
 
-            var mockUser = SystemUser.GetCurrentUser(mockMembershipService.Object, mockProfileService.Object,
-                new Mock<GenericRepository<User>>().Object, new Mock<GenericRepository<Account>>().Object);
+            var mockUser = SystemUser.GetCurrentUser(mockMembershipService.Object, mockProfileService.Object, mockRepositories.Object);
 
             Assert.IsNotNull(mockUser);
         }
@@ -129,7 +128,7 @@ namespace Nato.Cms.App.Web.Tests
                 var mockProfileService = new Mock<IProfileService>();
                 var mockRepositories = UnitOfWorkMocker.MockUnitOfWork();
 
-                SystemUser.GetCurrentUser(mockMembershipService.Object, mockProfileService.Object, new Mock<GenericRepository<User>>().Object, new Mock<GenericRepository<Account>>().Object);
+                SystemUser.GetCurrentUser(mockMembershipService.Object, mockProfileService.Object, mockRepositories.Object);
 
                 Assert.Fail("Exception was not thrown!");
             }
@@ -278,7 +277,7 @@ namespace Nato.Cms.App.Web.Tests
             var cmsUser = GetMockUser();
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, new Mock<GenericRepository<User>>().Object, new Mock<GenericRepository<Account>>().Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, cmsUser, mockRepository.Object);
 
             return mockUser;
         }
@@ -293,7 +292,7 @@ namespace Nato.Cms.App.Web.Tests
             var userProfile = GetMockProfile();
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
 
-            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, null, new Mock<GenericRepository<User>>().Object, new Mock<GenericRepository<Account>>().Object);
+            var mockUser = new SystemUser(membershipUser.Object, userProfile.Object, null, mockRepository.Object);
 
             return mockUser;
         }

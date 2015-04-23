@@ -208,24 +208,48 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Gets a mocked participating entity repository which contains test objects for certain IDs.
+        /// Gets a mocked repository which contains test objects for certain IDs.
         /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
         /// </summary>
-        /// <returns>Mocked Participating Entity repository with test data.</returns>
-        public static Mock<GenericRepository<DocumentOwner>> GetPreparedMockParticipatingEntityRepo()
+        /// <returns>Mocked repository with test data.</returns>
+        public static Mock<GenericRepository<Nation>> GetPreparedMockNationRepo()
         {
-            var mockParticipatingEntityRepo = new Mock<GenericRepository<DocumentOwner>>();
-
-            var testSupportStaff = GetSampleSupportStaff();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get(testSupportStaff.Id)).Returns(testSupportStaff);
-
-            var testNatoOrganisation = GetSampleNatoOrganisation();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get(testNatoOrganisation.Id)).Returns(testNatoOrganisation);
+            var mockRepo = new Mock<GenericRepository<Nation>>();
 
             var testNation = GetSampleNation();
-            mockParticipatingEntityRepo.Setup(repo => repo.Get(testNation.Id)).Returns(testNation);
+            mockRepo.Setup(repo => repo.Get(testNation.Id)).Returns(testNation);
 
-            return mockParticipatingEntityRepo;
+            return mockRepo;
+        }
+
+        /// <summary>
+        /// Gets a mocked repository which contains test objects for certain IDs.
+        /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
+        /// </summary>
+        /// <returns>Mocked repository with test data.</returns>
+        public static Mock<GenericRepository<SupportStaff>> GetPreparedMockSupportStaffRepo()
+        {
+            var mockRepo = new Mock<GenericRepository<SupportStaff>>();
+
+            var testSupportStaff = GetSampleSupportStaff();
+            mockRepo.Setup(repo => repo.Get(testSupportStaff.Id)).Returns(testSupportStaff);
+
+            return mockRepo;
+        }
+
+        /// <summary>
+        /// Gets a mocked repository which contains test objects for certain IDs.
+        /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
+        /// </summary>
+        /// <returns>Mocked repository with test data.</returns>
+        public static Mock<GenericRepository<NatoBody>> GetPreparedMockNatoBodyRepo()
+        {
+            var mockRepo = new Mock<GenericRepository<NatoBody>>();
+
+            var testNatoOrganisation = GetSampleNatoOrganisation();
+            mockRepo.Setup(repo => repo.Get(testNatoOrganisation.Id)).Returns(testNatoOrganisation);
+
+            return mockRepo;
         }
 
         /// <summary>

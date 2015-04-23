@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{a6b97aa5-b683-4b6d-8981-3bc3cc628c5f}"
+       Name="CoordinatedImplementation"
+       DisplayName="Co-ordinated Implementation"
+       Type="Boolean"
+       Required="TRUE"
+       Group="NATO CMS Columns"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>

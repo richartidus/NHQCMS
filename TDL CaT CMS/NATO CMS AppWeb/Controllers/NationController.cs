@@ -4,8 +4,12 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -14,18 +18,10 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller responsible for Nation views
     /// </summary>
     [RequireSuperUser]
-    public class NationController:CmsController
+    public class NationController : CmsController
     {
-      
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public NationController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-            
-        }
+        public NationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Default action.

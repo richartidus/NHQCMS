@@ -10,25 +10,25 @@ namespace Nato.Cms.Models.Domain
 
         public int NationId { get; private set; }
 
-        [ForeignKey("Movement")]
-        public int MovementId { get; private set; }
+        [ForeignKey("Section")]
+        public int SectionId { get; private set; }
 
         public DateTime VoteDate { get; private set; }
 
         #region constructors
         protected VotingHistory() { }
 
-        public VotingHistory(int docVoteId, int nationId, int movementId, int id = default (int)) : base(id)
+        public VotingHistory(int docVoteId, int nationId, int sectionId, int id = default (int)) : base(id)
         {
             DocumentVotingId = docVoteId;
             NationId = nationId;
-            MovementId = movementId;
+            SectionId = sectionId;
             VoteDate = DateTime.UtcNow;
         }
         #endregion
 
         public virtual DocumentVotingLink DocumentVoting { get; set; }
 
-        public virtual Movement Movement { get; set; }
+        public virtual Section Section { get; set; }
     }
 }

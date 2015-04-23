@@ -10,7 +10,7 @@ namespace Nato.Cms.Data.ModelMapping
             ToTable("VotingHistory");
             HasKey(vh => vh.Id);
             Property(vh => vh.DocumentVotingId).IsRequired();
-            Property(vh => vh.MovementId).IsRequired();
+            Property(vh => vh.SectionId).IsRequired();
             Property(vh => vh.NationId).IsRequired();
             Property(vh => vh.VoteDate).IsRequired();
         }

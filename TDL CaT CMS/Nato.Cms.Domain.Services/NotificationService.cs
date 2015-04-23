@@ -1,7 +1,10 @@
 using Nato.Cms.Common.Mail;
 using System;
-using Nato.Cms.Data;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services
@@ -9,20 +12,187 @@ namespace Nato.Cms.Domain.Services
     /// <summary>
     /// Helpers for working with notifications.
     /// </summary>
-    public static class NotificationService
+    public class NotificationService
     {
         /// <summary>
-        /// Creates a new notification. Also sends an email if the category is Action.
+        /// Unit of Work to use for database operations.
         /// </summary>
-        /// <param name="repository">The repository to store the notification in.</param>
-        /// <param name="mailHandler">Mail handler to use to send notification messages.</param>
+        private readonly UnitOfWork m_unitOfWork;
+
+        /// <summary>
+        /// Mail handler to use when working with mail messages.
+        /// </summary>
+        private readonly IMailHandler m_mailHandler;
+
+        /// <summary>
+        /// Service to use for generating system URLs.
+        /// </summary>
+        private readonly IUrlService m_urlService;
+
+        /// <summary>
+        /// Create a service for sending notifications.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use for database access.</param>
+        /// <param name="mailHandler">Mail handler to use when sending emails.</param>
+        /// <param name="urlService">Service for generating system URLs.</param>
+        public NotificationService(UnitOfWork unitOfWork, IMailHandler mailHandler, IUrlService urlService)
+        {
+            m_unitOfWork = unitOfWork;
+            m_mailHandler = mailHandler;
+            m_urlService = urlService;
+        }
+
+        /// <summary>
+        /// Sends notifications to relevant users about a check out on a draft revision being discarded.
+        /// </summary>
+        /// <param name="document">The document where the check out has been discarded.</param>
+        /// <param name="userDiscardingCheckOut">The user that has discarded the check out.</param>
+        public void NotifyDraftCheckOutDiscarded(Document document, SystemUser userDiscardingCheckOut)
+        {
+            var draftRevision = document.GetDraft();
+
+            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
+            foreach (var userToNotify in usersToNotify)
+            {
+                var notificationMessage = string.Format("The check out on draft document '{0}' has been discarded by {1} {2}.",
+                    document.Title, userDiscardingCheckOut.FirstName, userDiscardingCheckOut.LastName);
+
+                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
+            }
+        }
+
+        /// <summary>
+        /// Sends notifications to relevant users about a draft revision of a document being checked out.
+        /// </summary>
+        /// <param name="document">The document that has been checked out.</param>
+        /// <param name="userCheckingOut">The user that the document has been checked out to.</param>
+        public void NotifyDraftCheckedOut(Document document, SystemUser userCheckingOut)
+        {
+            var draftRevision = document.GetDraft();
+
+            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
+            foreach (var userToNotify in usersToNotify)
+            {
+                var notificationMessage = string.Format("Draft document '{0}' has been checked out by {1} {2}.",
+                    document.Title, userCheckingOut.FirstName, userCheckingOut.LastName);
+
+                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
+            }
+        }
+
+        /// <summary>
+        /// Sends notifications to relevant users about a draft revision of a document being checked in.
+        /// </summary>
+        /// <param name="document">The document that has been checked in.</param>
+        /// <param name="userCheckingIn">The user that the document was checked out to.</param>
+        public void NotifyDraftCheckedIn(Document document, SystemUser userCheckingIn)
+        {
+            var draftRevision = document.GetDraft();
+
+            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
+            foreach (var userToNotify in usersToNotify)
+            {
+                var notificationMessage = string.Format("Draft document '{0}' has been checked in by {1} {2}.",
+                    document.Title, userCheckingIn.FirstName, userCheckingIn.LastName);
+
+                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
+            }
+        }
+
+        /// <summary>
+        /// Sends notifications to relevant users about a draft revision of a document being requested for publishing.
+        /// </summary>
+        /// <param name="document">The document containing the draft that the user is requesting to publish.</param>
+        /// <param name="userRequestingPublish">The user that is requesting a draft be publish.</param>
+        public void NotifyDraftPublishRequest(Document document, SystemUser userRequestingPublish)
+        {
+            var draftRevision = document.GetDraft();
+
+            var usersToNotify = GetUsersToNotifyForDraftPublishRequest(draftRevision);
+
+            foreach (var userToNotify in usersToNotify)
+            {
+                var notificationMessage = string.Format("{1} {2} has requested that draft document '{0}' should be published.",
+                    document.Title, userRequestingPublish.FirstName, userRequestingPublish.LastName);
+
+                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
+            }
+        }
+
+        /// <summary>
+        /// Gets an enumerable of users that need to be notified about changes to the passed draft.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to notify users about.</param>
+        /// <returns>IEnumerable of users to notify.</returns>
+        private IEnumerable<User> GetUsersToNotifyForDraftPublishRequest(Revision draftRevision)
+        {
+            var hodsInGroup = GetHoDsInGroup(draftRevision);
+
+            //Filter list down to only users with the same entity as the document's owner.
+            var draftHoDs = hodsInGroup.Where(user =>
+                user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
+
+            return draftHoDs;
+        }
+
+        /// <summary>
+        /// Gets an enumerable of users that need to be notified about changes to the passed draft.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to notify users about.</param>
+        /// <returns>IEnumerable of users to notify.</returns>
+        private IEnumerable<User> GetUsersToNotifyForDraft(Revision draftRevision)
+        {
+            var usersInGroup = GetUsersInGroup(draftRevision);
+
+            //Filter list down to only users with the same entity as the document's owner.
+            var draftUsers = usersInGroup.Where(user =>
+                user.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id).ToList();
+
+            return draftUsers;
+        }
+
+        private IEnumerable<User> GetHoDsInGroup(Revision draftRevision)
+        {
+            var associatedGroup = draftRevision.Meeting.Group;
+
+            //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
+            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
+                account.Group.Id == associatedGroup.Id
+                && account.Status == Account.AccountStatus.Activated
+                && account.Role == Account.Roles.HeadOfDelegation)
+                .Select(account => account.User).ToList();
+
+            return usersInGroup;
+        }
+
+        private IEnumerable<User> GetUsersInGroup(Revision draftRevision)
+        {
+            var associatedGroup = draftRevision.Meeting.Group;
+
+            //Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
+            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(account =>
+                account.Group.Id == associatedGroup.Id
+                && account.Status == Account.AccountStatus.Activated
+                && account.Role != Account.Roles.Administrator
+                && account.Role != Account.Roles.Manager)
+                .Select(account => account.User).ToList();
+
+            return usersInGroup;
+        }
+
+        /// <summary>
+        /// Creates a new notification for a single user. Also sends an email if the category is Action.
+        /// </summary>
         /// <param name="user">The user the notification will appear for.</param>
         /// <param name="category">The category the notification belongs to.</param>
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
-        public static void CreateNotification(GenericRepository<Notification> repository, IMailHandler mailHandler, IUrlService urlService, User user,
-            Notification.Categories category, string message, string controller = null, string action = null)
+        public void CreateNotification(User user, Notification.Categories category, string message, string controller = null, string action = null, int? actionId = null)
         {
             var notification = new Notification
             {
@@ -31,29 +201,28 @@ namespace Nato.Cms.Domain.Services
                 Message = message,
                 Action = action,
                 Controller = controller,
-                Category = category
+                Category = category,
+                ActionId = actionId
             };
 
-            repository.Save(notification);
-            SendNotificationEmail(notification, urlService, mailHandler);
+            m_unitOfWork.GetRepository<Notification>().Save(notification);
+            SendNotificationEmail(notification);
         }
 
         /// <summary>
         /// Sends an email about a notification to the user the notification is for.
         /// </summary>
         /// <param name="notification">The notification to email.</param>
-        /// <param name="urlService">Service to get URLs.</param>
-        /// <param name="mailHandler">Mail handler to use to send notification messages.</param>
-        private static void SendNotificationEmail(Notification notification, IUrlService urlService, IMailHandler mailHandler)
+        private void SendNotificationEmail(Notification notification)
         {
-            var email = mailHandler.NewMailMessageFromSystem(notification.User.Email, notification.User.AdditionalEmail);
+            var email = m_mailHandler.NewMailMessageFromSystem(notification.User.Email, notification.User.AdditionalEmail);
             email.Subject = "New CMS Notification";
             email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine
                          + "Use the following link to open this notification in the CMS:  "
-                         + urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
+                         + m_urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
 
-            mailHandler.SendMessage(email);
+            m_mailHandler.SendMessage(email);
         }
     }
 }

@@ -41,7 +41,7 @@ namespace Nato.Cms.Data.Migrations
             AlterColumn("dbo.Meeting", "HostId", c => c.Int(nullable: false));
             DropTable("dbo.References");
             CreateIndex("dbo.Meeting", "HostId");
-            AddForeignKey("dbo.Meeting", "HostId", "dbo.ParticipatingEntity", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.Meeting", "HostId", "dbo.ParticipatingEntity", "Id");
         }
     }
 }

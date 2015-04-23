@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models
         public int DocId { get; set; }
         public string Title { get; set; }
         public string Section { get; set; }
-        public int MovementId { get; set; }
+        public int SectionId { get; set; }
         public string Name { get; set; }
         public int MoveOrder { get; set; }
     }

@@ -23,24 +23,25 @@ namespace Nato.Cms.Models.Domain
         /// <param name="cookie"></param>
         /// <param name="logger"></param>
         /// <returns>SUCCESS if both stages of the creation process were successfull, otherwise returns error message</returns>
-        public static string NewDocument(FileRevision docFile, Dictionary<string, string> metaTags, string groupName,DocumentType docType,Cookie cookie, ILogger logger)
+        public static string NewDocument(Revision docFile, Dictionary<string, string> metaTags, string groupName,Cookie cookie, ILogger logger)
         {
-            string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
+            //string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
 
-            string localTemplateName = String.Format(TemplatesPath+docType.FileType.TemplateExtension, docType.Name);
-            string file;
-            string result = CheckoutDocument(groupName, localTemplateName, false,cookie, out file, logger);
+            //string localTemplateName = String.Format(TemplatesPath+docType.FileType.TemplateExtension, docType.Name);
+            //string file;
+            //string result = CheckoutDocument(groupName, localTemplateName, false,cookie, out file, logger);
 
-            if (!result.Equals(Success))
-                return result;
+            //if (!result.Equals(Success))
+            //    return result;
 
-            if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
-                return "Document File Creation Failed";
+            //if (!DocumentFileGenerator.CreateNewDocument(docFile, metaTags,docType,location))
+            //    return "Document File Creation Failed";
 
-            if (!SharePointFileHandler.CreateNewFile(docFile.Name+docType.FileType.FileExtension, groupName, location,cookie, logger))
-                return "Uploading File to SharePoint failed";
+            //if (!SharePointFileHandler.CreateNewFile(docFile.File.Name+docType.FileType.FileExtension, groupName, location,cookie, logger))
+            //    return "Uploading File to SharePoint failed";
 
-            return Success;
+            //return Success;
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -84,9 +85,9 @@ namespace Nato.Cms.Models.Domain
             if (directory != null && !Directory.Exists(directory))
                 Directory.CreateDirectory(directory);
 
-            File.WriteAllBytes(filePath, byteArray);
+            System.IO.File.WriteAllBytes(filePath, byteArray);
 
-            if (!File.Exists(filePath))
+            if (!System.IO.File.Exists(filePath))
             {
                 file = null;
                 return "Could Not Write File to disk";
@@ -112,12 +113,12 @@ namespace Nato.Cms.Models.Domain
             if (!SharePointFileHandler.DiscardCheckout(fileName, groupName,cookie, logger))
                 return "Could Not Check in file";
 
-            if (!File.Exists(filePath))
+            if (!System.IO.File.Exists(filePath))
                 return Success;
 
             try
             {
-                File.Delete(filePath);
+                System.IO.File.Delete(filePath);
             }
             catch (Exception)
             {
@@ -144,12 +145,12 @@ namespace Nato.Cms.Models.Domain
             if (!SharePointFileHandler.CheckInWithChangeDescription(fileName, groupName, description, AppDomain.CurrentDomain.BaseDirectory + LocalPath, email,cookie, logger))
                 return "Could Not Check File In";
 
-            if (!File.Exists(filePath))
+            if (!System.IO.File.Exists(filePath))
                 return Success;
 
             try
             {
-                File.Delete(filePath);
+                System.IO.File.Delete(filePath);
             }
             catch (Exception)
             {
@@ -169,12 +170,12 @@ namespace Nato.Cms.Models.Domain
         /// <param name="doc"></param>
         /// <param name="logger"></param>
         /// <returns></returns>
-        public static string PublishDocumentAsPdf(FileRevision inDoc,FileType pdf,FileType existing,Cookie cookie,out FileRevision doc, ILogger logger)
+        public static string PublishDocumentAsPdf(Revision inDoc,FileType pdf,FileType existing,Cookie cookie,out Revision doc, ILogger logger)
         {
             doc = inDoc;
             string location = AppDomain.CurrentDomain.BaseDirectory + LocalPath;
             string file = string.Empty;
-            string filename = string.Format("{0}{1}", doc.Name, doc.FileType.FileExtension);
+            string filename = string.Format("{0}{1}", doc.File.Name, doc.File.Type.Extension);
             string result=CheckoutDocument(doc.Meeting.Group.Name,filename,false,cookie,out file, logger);
             if (!result.Equals(Success))
                 return result;
@@ -182,9 +183,9 @@ namespace Nato.Cms.Models.Domain
             if (!DocumentFileGenerator.ConvertToPdf(location, doc))
                 return "could not convert file";
 
-            doc.ChangeStatus(FileStatus.Accepted);
-            doc.SetFileType(pdf.Id);
-            filename = string.Format("{0}{1}", doc.Name, pdf.FileExtension);
+            doc.Status=RevisionStatus.Approved;
+            doc.File.Type = pdf;
+            filename = string.Format("{0}{1}", doc.File.Name, pdf.Extension);
             if (!SharePointFileHandler.CreateNewFile(filename, doc.Meeting.Group.Name, location, cookie, logger))
                 return "Uploading File to SharePoint failed";
 

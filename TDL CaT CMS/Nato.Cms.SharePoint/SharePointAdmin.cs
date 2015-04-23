@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 using System.Web.Configuration;
 
 namespace Nato.Cms.SharePoint
@@ -108,6 +109,27 @@ namespace Nato.Cms.SharePoint
             }
 
             return web;
+        }
+
+        /// <summary>
+        /// Renames a SharePoint site title and URL based on an existing title.
+        /// </summary>
+        /// <param name="oldTitle">The title of the existing SharePoint site.</param>
+        /// <param name="newTitle">The new title for the existing SharePoint site.</param>
+        public static void RenameSite(string oldTitle, string newTitle)
+        {
+            var context = GetAdministrativeContext();
+
+            var webs = context.Web.Webs;
+            context.Load(webs);
+            context.ExecuteQuery();
+
+            var existingWeb = webs.First(w => w.Title == oldTitle);
+            existingWeb.Title = newTitle;
+            existingWeb.ServerRelativeUrl = SharePointHelper.GetUrlOfString(newTitle);
+            existingWeb.Update();
+
+            context.ExecuteQuery();
         }
     }
 }

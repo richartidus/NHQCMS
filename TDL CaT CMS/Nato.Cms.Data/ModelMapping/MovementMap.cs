@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
 
@@ -10,15 +8,11 @@ namespace Nato.Cms.Data.ModelMapping
         public MovementMap()
         {
             ToTable("Movement");
-            HasKey(m => m.Id);
-            Property(m => m.Name)
-                .IsRequired()
-                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") {IsUnique = true}))
-                .HasMaxLength(1);
-            Property(m => m.Active).IsRequired();
-            Property(m => m.AllowVote).IsRequired();
-            Property(m => m.MovementOrder).IsRequired().HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_order") { IsUnique = true }));
-
+            HasKey(mh => mh.Id);
+            Property(mh => mh.SectionId).IsRequired();
+            Property(mh => mh.ChangeProposalId).IsRequired();
+            Property(mh => mh.MovedTime).IsRequired();
+            Property(mh => mh.MeetingId).IsRequired();
         }
     }
 }

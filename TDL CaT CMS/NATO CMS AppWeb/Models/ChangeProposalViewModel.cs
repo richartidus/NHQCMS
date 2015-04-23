@@ -1,0 +1,38 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+
+namespace Nato.Cms.App.Web.Models
+{
+
+    public class ChangeProposalViewModel : DocumentViewModel
+    {
+        private IEnumerable<CommentSheetViewModel> m_comments = new List<CommentSheetViewModel>();
+        private IEnumerable<MovementViewModel> m_movements = new List<MovementViewModel>();
+
+        [DisplayName("CI")]
+        public string ConfigurationItem { get; set; }
+
+        [DisplayName("CIR")]
+        public bool CoOrdinatedImplementationRequired { get; set; }
+
+        [DisplayName("NED")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
+        public DateTime? NatoEffectiveDate { get; set; }
+
+        public IEnumerable<CommentSheetViewModel> Comments
+        {
+            get { return m_comments; }
+            set { m_comments = value; }
+        }
+
+        public MultiDocumentViewModel MultiDocumentGroup { get; set; }
+
+        public IEnumerable<MovementViewModel> Movements
+        {
+            get { return m_movements; }
+            set { m_movements = value; }
+        }
+    }
+}

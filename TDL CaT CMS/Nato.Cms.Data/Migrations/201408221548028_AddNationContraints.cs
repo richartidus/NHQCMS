@@ -21,8 +21,8 @@ namespace Nato.Cms.Data.Migrations
             DropIndex("dbo.Nation", "unique_Abbreviation");
             DropIndex("dbo.Nation", "unique_Name");
             AlterColumn("dbo.Nation", "ShortAbbreviation", c => c.String());
-            AlterColumn("dbo.Nation", "Abbreviation", c => c.String());
-            AlterColumn("dbo.Nation", "Name", c => c.String());
+            //AlterColumn("dbo.Nation", "Abbreviation", c => c.String());
+            //AlterColumn("dbo.Nation", "Name", c => c.String());
         }
     }
 }
