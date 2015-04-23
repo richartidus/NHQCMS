@@ -242,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private static void ConvertAgendaActionToViewModel(IEnumerable<AgendaAction> actions, IEnumerable<MeetingActionItem> meetingActionItems, List<DocumentActionsViewModel> actionsViewModel)
         {
-            foreach (var action in actions.OrderBy(a => a.Order))
+            foreach (var action in actions.OrderBy(a => a.Position))
             {
                 actionsViewModel.Add(new DocumentActionsViewModel
                 {
@@ -271,7 +271,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private static void ConvertAgendaReferenceToViewModel(IEnumerable<AgendaReferences> references, List<DocumentReferencesViewModel> referencesViewModel)
         {
-            foreach (var reference in references.OrderBy(r => r.Order))
+            foreach (var reference in references.OrderBy(r => r.Position))
             {
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {

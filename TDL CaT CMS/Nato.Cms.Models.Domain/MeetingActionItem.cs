@@ -46,6 +46,17 @@ namespace Nato.Cms.Models.Domain
         public bool OpenClosed { get; set; }
 
         /// <summary>
+        /// The status of the Meeting Action Item.
+        /// Can Either be:
+        ///     Discussed
+        ///     NotDiscussed
+        ///     Revisited
+        /// </summary>
+        public string Status { get; set; }
+
+        public bool CarryOver { get; set; }
+        
+        /// <summary>
         /// Foreign key for an Action Item.
         /// </summary>
         [ForeignKey("ActionItem")]

@@ -468,9 +468,29 @@
     <Compile Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.Designer.cs">
       <DependentUpon>201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.cs" />
+    <Compile Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.Designer.cs">
+      <DependentUpon>201504141305540_ChangedOrderToPositionAgendaModels.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.Designer.cs">
+      <DependentUpon>201504151035010_AddedStatusPropertyToMeetingActionItem.cs</DependentUpon>
+    </ompile>
     <Compile Include="Migrations\201504221202596_MeetingActionItemAddOpenClosed.cs" />
     <Compile Include="Migrations\201504221202596_MeetingActionItemAddOpenClosed.Designer.cs">
       <DependentUpon>201504221202596_MeetingActionItemAddOpenClosed.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504151447549_AddedStatusPropertyToReportAction.cs" />
+    <Compile Include="Migrations\201504151447549_AddedStatusPropertyToReportAction.Designer.cs">
+      <DependentUpon>201504151447549_AddedStatusPropertyToReportAction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs" />
+    <Compile Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.Designer.cs">
+      <DependentUpon>201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs" />
+    <Compile Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.Designer.cs">
+      <DependentUpon>201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -981,11 +1001,26 @@
     <EmbeddedResource Include="Migrations\201504091014015_AddActionItemResponse.resx">
       <DependentUpon>201504091014015_AddActionItemResponse.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.resx">
+      <DependentUpon>201504141305540_ChangedOrderToPositionAgendaModels.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.resx">
       <DependentUpon>201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504221202596_MeetingActionItemAddOpenClosed.resx">
       <DependentUpon>201504221202596_MeetingActionItemAddOpenClosed.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.resx">
+      <DependentUpon>201504151035010_AddedStatusPropertyToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151447549_AddedStatusPropertyToReportAction.resx">
+      <DependentUpon>201504151447549_AddedStatusPropertyToReportAction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.resx">
+      <DependentUpon>201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.resx">
+      <DependentUpon>201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
