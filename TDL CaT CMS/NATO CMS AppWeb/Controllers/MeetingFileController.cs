@@ -80,18 +80,25 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
         {
             var document = GetAgenda(meetingId);
-            document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
-            var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == meetingId);
-            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, meetingActionItem);
-            string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
-            zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
+            if (document != null)
+            {
+                document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
+                var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == meetingId);
+                AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(document, meetingActionItem);
+                string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
+                zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
+            }
+
         }
 
         private void PopulateActionItemStatusListFolder(int meetingId, DotNetZipWrapper zipFile)
         {
             AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(meetingId);
-            string aiStatusLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, wordDoc.DocumentName);
-            zipFile.AddFile(wordDoc.GetStream(), aiStatusLocationInZip);
+            if (wordDoc != null)
+            {
+                string aiStatusLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList, wordDoc.DocumentName);
+                zipFile.AddFile(wordDoc.GetStream(), aiStatusLocationInZip);
+            }
         }
 
         private AiStatusListWordDocument GenerateActionItemStatusWordDocument(int meetingId)
