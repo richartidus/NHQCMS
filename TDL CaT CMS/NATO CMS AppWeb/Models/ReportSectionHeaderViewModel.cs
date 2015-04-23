@@ -37,6 +37,11 @@ namespace Nato.Cms.App.Web.Models
         public bool IsDeleted { get; set; }
 
         /// <summary>
+        /// Whether or not the Agenda Item should be added to the next agenda.
+        /// </summary>
+        public bool NextAgenda { get; set; }
+
+        /// <summary>
         /// A list of all the Agenda Items that belong to this given Section Header.
         /// </summary>
         public IEnumerable<ReportAgendaItemViewModel> ReportAgendaItem { get; set; }

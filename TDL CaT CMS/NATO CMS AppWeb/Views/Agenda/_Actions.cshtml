@@ -5,40 +5,9 @@
             <h3 class="panel-title">Actions</h3>
         </div>
         <div class="panel-body">
-            <div class="pull-right" id="AddActionButtonContainer">
-                <button class="btn btn-primary" id="addAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
-            </div>
             <div class="pull-Left">
                 <p class="text-success">Actions for current selected Agenda:<span id="actionsFor"></span></p>
             </div>
-        </div>
-       
-
-
-        <div class="addActionSection">
-            <ul class="list-group" id="addActionSection">
-                <li class="list-group-item" id="actionFooter">
-                    <button type="button" class="close" id="newActionClose"><span aria-hidden="true">×</span></button>
-                    <h4>
-                        <u>Add New Action</u>
-                    </h4>
-                    <div class="form-group">
-                        <form class="form-inline">
-                            @Html.ValidationSummary(true)
-                            @Html.LabelFor(modelItem => Model.FirstOrDefault().Order):
-                            @Html.TextBoxFor(modelItem => Model.FirstOrDefault().Order, new { @Value = "" })
-                            @Html.ValidationMessageFor(modelItem => Model.FirstOrDefault().Order)
-
-                            @Html.LabelFor(modelItem => Model.FirstOrDefault().Description):
-                            @Html.TextBoxFor(modelItem => Model.FirstOrDefault().Description, new { style = "width:100%;", @Value = "" })
-                            @Html.ValidationMessageFor(modelItem => Model.FirstOrDefault().Description)
-                        </form>
-                        <br />
-                        <button class="btn btn-primary" id="saveNewAction"><span class="glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Save</button>
-
-                    </div>
-                </li>
-            </ul>
         </div>
 
         <!--Edit Action Item-->
@@ -124,22 +93,35 @@
                 </tbody>
             </table>
         </div>
+        <div class="panel-footer" id="addActionSection">
+            <form id="addActionSectionForm" class="form-inline" novalidate="novalidate">
+                <div class="form-group">
+                    <label for="newSectionTitlePosition" class="control-label">Position:</label>
+                    <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition">
+                    <label for="newSectionTitleName" class="control-label">Title:</label>
+                    <input class="form-control" id="newSectionTitleName" name="newSectionTitleName">
+                </div>
+                <button class="btn btn-primary" id="addMeetingAction"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+
+            </form>
+        </div>
     </div>
+
 </div>
 
 <script>
     $(document).ready(function () {
-        $('#addActionSection').hide();
+        GetOrderForActions();
         $('#AddActionButtonContainer').on("click", "#addAction", function () {
             $("#AddActionButtonContainer .btn").prop("disabled", true);
             $('#addActionSection').show();
-            $('#Description').focus();
         });
-        $('#addActionSection').on("click", "#saveNewAction", function () {
+
+        $('#addMeetingAction').click(function (e) {
+            e.preventDefault();
             SaveNewAction();
         });
         $('#actionFooter').on("click", "#newActionClose", function () {
-            $('#addActionSection').hide();
             $("#AddActionButtonContainer .btn").prop("disabled", false);
         });
         $('.ActionTable').on("click", ".EditAction", function () {
@@ -178,11 +160,21 @@
         });
     });
 
+    function GetOrderForActions() {
+        var data = {
+            id: $('#dropDownAgenda :selected').val()
+        };
+        $.getJSON('@Url.Action("GetNextActionPosition", "Agenda")', data, function (response) {
+            $('#newSectionTitlePosition').val(response.Position);
+            $('#newSectionTitleName').focus();
+        });
+    };
+
     function SaveNewAction() {
         var postData = {
             Agenda_Item_Id: $('select[name="Agenda_Items"]').val(),
-            Order: $('#Order').val(),
-            Description: $('#Description').val()
+            Order: $('#newSectionTitlePosition').val(),
+            Description: $('#newSectionTitleName').val()
         };
 
         $.ajax({
@@ -190,7 +182,6 @@
             url: "@Url.Action("SaveAction", "Agenda")",
             data: postData,
             success: function (data) {
-                $("#AddActionButtonContainer .btn").prop("disabled", false);
                 RenderAction($('select[name="Agenda_Items"]').val());
             }
         })

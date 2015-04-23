@@ -9,6 +9,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Models.Domain.Interfaces;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -166,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
                 exception = ex.Message;       // Add the error message to the JSON result.
             }
 
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+            return Json(new { Success = success, Exception = exception, Id = newSectionHeader.Id }, JsonRequestBehavior.AllowGet);
         }
 
         [HttpPost]
@@ -260,7 +261,83 @@ namespace Nato.Cms.App.Web.Controllers
                 exception = ex.Message; // We don't need to set success to false as this is defaulted to false.
             }
 
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
+            return Json(new { Success = success, Exception = exception, Id = agendaItem.Id }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Get the next position for the Section Headers.
+        /// </summary>
+        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        public JsonResult GetNextSectionHeaderPosition()
+        {
+            var model = GetRepository<SectionHeader>().Get();
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Get the next position for the Agenda Item.
+        /// </summary>
+        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        public JsonResult GetNextAgendaItemPosition(int id)
+        {
+            var model = GetRepository<AgendaItem>().Get(ai => ai.SectionHeaderId == id);
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Get the next position for the Agenda References.
+        /// </summary>
+        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        public JsonResult GetNextReferencePosition(int id)
+        {
+            var model = GetRepository<AgendaReferences>().Get(ai => ai.AgendaItemId == id);
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Get the next position for the Agenda Action.
+        /// </summary>
+        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        public JsonResult GetNextActionPosition(int id)
+        {
+            var model = GetRepository<AgendaAction>().Get(ai => ai.Agenda_Item_Id == id);
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -371,7 +448,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Agenda_Item_Id = (int)AgendaItemId,
                         Description = item.Description,
                         Id = item.Id,
-                        Order = item.Order
+                        Order = item.Position
                     });
                 }
             }
@@ -416,7 +493,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Agenda_Item_Id = postData.Agenda_Item_Id,
                     Description = postData.Description,
-                    Order = postData.Order
+                    Position = postData.Order
                 };
 
                 GetRepository<AgendaAction>().Save(agendaAction);
@@ -447,7 +524,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Agenda_Item_Id = item.Agenda_Item_Id,
                     Description = item.Description,
                     Id = item.Id,
-                    Order = item.Order
+                    Order = item.Position
                 });
             }
             return PartialView("_EditAction", ViewModel);
@@ -546,7 +623,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     AgendaItemId = newReference.AgendaId,
                     DocumentId = newReference.RevisionId,
-                    Order = newReference.Order,
+                    Position = newReference.Order,
                     DocumentTypeId = newReference.DocumentId
                 };
                 GetRepository<AgendaReferences>().Save(reference);
@@ -594,7 +671,7 @@ namespace Nato.Cms.App.Web.Controllers
                 sortedReferenceViewModel.Add(new AgendaReferenceViewModel
                 {
                     Id = reference.Id,
-                    Order = reference.Order,
+                    Order = reference.Position,
                     RevisionId = reference.DocumentId,
                     RevisionName = reference.Document.Name,
                     Group = reference.Document.Meeting.Group.Name,
@@ -731,14 +808,19 @@ namespace Nato.Cms.App.Web.Controllers
                 var agendaActionItem = GetRepository<MeetingActionItem>()
                     .Get(e => e.AgendaItemId == agendaItem.Id);
 
+
                 var reportAgendaItem = new ReportAgendaItem
                 {
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
-                    AgendaItemId = agendaActionItem.FirstOrDefault().AgendaItemId
                 };
+
+                if (agendaActionItem.Count() > 0)
+                {
+                    reportAgendaItem.AgendaItemId = agendaActionItem.FirstOrDefault().Id;
+                }
 
                 reportAgendaItems.Add(reportAgendaItem);
             }
@@ -754,7 +836,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     DocumentId = reference.DocumentId,
                     DocumentTypeId = reference.DocumentTypeId,
-                    Order = reference.Order,
+                    Order = reference.Position,
                 });
             }
             return reportAgendaReferences;
@@ -768,7 +850,7 @@ namespace Nato.Cms.App.Web.Controllers
                 reportAgendaActions.Add(new ReportAction
                 {
                     Description = action.Description,
-                    Order = action.Order
+                    Order = action.Position
                 });
             }
             return reportAgendaActions;
