@@ -161,7 +161,13 @@
                     <label for="silentProcedure" class="control-label">Silent Procedure:</label>
                     <br />
                     <input name="silentProcedure" id="silentProcedure" type="checkbox">
-
+                    <br />
+                    <label for="openClosed" class="control-label">Open/Closed:</label>
+                    <br />
+                    <select id="openClosed">
+                        <option value="true">Open</option>
+                        <option value="false">Closed</option>
+                    </select>
                 </form>
 
 
@@ -1168,7 +1174,7 @@
                             $("#dropDownAgenda").append(option);
                         });
                         $("#dropDownAgenda").show();
-                        
+
                         $("#ReferenceView").show();
                         $("#reportSectionHeaders").show();
                         $("#manageWindow #reportActions").show();
@@ -2058,12 +2064,12 @@
 
         function SaveActionItem(id) {
 
-            var actionItemId = $('#existingActionItems :selected').val();
+            var agendaItemId = $('#existingActionItems :selected').val();
             var actionItemNumber = $('#existingActionItems :selected').data('action-item-number');
             var isEdited = false;
 
             if (id != null) {
-                actionItemId = editedActionItemId;
+                agendaItemId = editedActionItemId;
                 actionItemNumber = editedActionItemNumber;
                 isEdited = true;
             };
@@ -2095,11 +2101,12 @@
                 Deadline: $('#actionItemDeadline').val(),
                 Nations: nations,
                 SilenceProcedure: $('#silentProcedure').prop('checked'),
-                ActionItemId: actionItemId,
+                ActionItemId: agendaItemId,
                 ActionItemNumber: actionItemNumber,
                 Edited: isEdited,
                 All: $('#allNationsSCs').prop('checked'),
-                AgendaItemId: $('select[id="dropDownAgenda"]').val()
+                AgendaItemId: $('select[id="dropDownAgenda"]').val(),
+                OpenClosed: $('#openClosed :selected').val()
             };
             $.post('@Url.Action("SaveActionItem", "ActionItem")', data, function (response) {
                 $('.close').click();
@@ -2310,6 +2317,13 @@
                         }
                     });
                     $("#newActionItem #saveActionItem").data('edit-id', response.Id);
+
+                    if (response.OpenClosed == false) {
+                        $('#openClosed').val("false");
+                    } else {
+                        $('#openClosed').val("true");
+                    }
+                    
                 };
 
             });

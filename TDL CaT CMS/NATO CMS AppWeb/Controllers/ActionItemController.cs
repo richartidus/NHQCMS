@@ -82,7 +82,10 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = viewModel.MeetingId,
                     SilenceProcedure = viewModel.SilenceProcedure,
                     All = viewModel.All,
-                    ReportAgendaItemId = viewModel.AgendaItemId
+                    ReportAgendaItemId = viewModel.AgendaItemId,
+                    OpenClosed = viewModel.OpenClosed,
+                    Status = GetRepository<MeetingActionItem>().Get(mai => mai.Id == viewModel.Id).FirstOrDefault().Status,
+                    CarryOver = GetRepository<MeetingActionItem>().Get(mai => mai.Id == viewModel.Id).FirstOrDefault().CarryOver,
                 };
                 EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
             }
@@ -236,7 +239,6 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void EditActionItemRecordOfMeeting(ActionItemViewModel viewModel, SaveResultViewModel returnable, MeetingActionItem meetingActionItem)
         {
-            viewModel.Deadline = viewModel.Deadline;
             meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
             try
             {
@@ -330,6 +332,7 @@ namespace Nato.Cms.App.Web.Controllers
             returnable.Success = true;
             returnable.Deadline = Convert.ToDateTime(returnable.Deadline).ToShortDateString();
             returnable.All = meetingActionItem.All;
+            returnable.OpenClosed = meetingActionItem.OpenClosed;
         }
 
         private static List<DocumentOwnerViewModel> ConvertNationsToViewModel(IEnumerable<ActionItemNations> nations)
