@@ -475,7 +475,7 @@
     <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.cs" />
     <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.Designer.cs">
       <DependentUpon>201504151035010_AddedStatusPropertyToMeetingActionItem.cs</DependentUpon>
-    </ompile>
+    </Compile>
     <Compile Include="Migrations\201504221202596_MeetingActionItemAddOpenClosed.cs" />
     <Compile Include="Migrations\201504221202596_MeetingActionItemAddOpenClosed.Designer.cs">
       <DependentUpon>201504221202596_MeetingActionItemAddOpenClosed.cs</DependentUpon>

@@ -67,14 +67,8 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateFolders(int id, DotNetZipWrapper zipFile)
         {
-            PopulateRecordOfMeetingFolder(id, zipFile);
             PopulateAgendaFolder(id, zipFile);
             PopulateActionItemStatusListFolder(id, zipFile);
-        }
-
-        private void PopulateRecordOfMeetingFolder(int id, DotNetZipWrapper zipFile)
-        {
-
         }
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
@@ -206,6 +200,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return GetRepository<SectionHeader>()
                 .Get(sh => sh.MeetingId == meetingId);
+        }
+
+        private Report GetRecordOfMeeting(int meetingId)
+        {
+            return GetRepository<Report>().Get(r => r.MeetingId == meetingId).FirstOrDefault();
+
         }
 
         /// <summary>
