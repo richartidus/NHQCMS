@@ -8,14 +8,6 @@ namespace Nato.Cms.Models.Domain.Tests
     public class DocumentVotingLinkTests
     {
         [TestMethod]
-        public void NewDocumentVotingLink_Test()
-        {
-            DocumentVotingLink docVoting = new DocumentVotingLink(1, 1, DateTime.UtcNow.AddDays(10));
-
-            Assert.IsTrue(docVoting.VotingStarted.Equals(DateTime.UtcNow));
-        }
-
-        [TestMethod]
         public void EndVoting_Test()
         {
             DocumentVotingLink docVoting = new DocumentVotingLink(1, 1, DateTime.UtcNow.AddDays(10));
