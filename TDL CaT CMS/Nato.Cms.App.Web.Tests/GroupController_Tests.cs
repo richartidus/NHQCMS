@@ -2,22 +2,18 @@ using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Controllers;
 using Moq;
-using Nato.Cms.App.Web.Services;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using System.Collections.Generic;
 using System.Web.Security;
-using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Models.Domain;
-
 using Nato.Cms.Data;
-using Nato.Cms.App.Web.Users;
-
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -145,7 +141,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object, mockLogger.Object);
+            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object);
 
             var viewModel = new RequestAccountViewModel
             {
@@ -179,7 +175,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object, mockLogger.Object);
+            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object);
 
             var viewModel = new RequestAccountViewModel
             {
@@ -251,7 +247,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object, mockLogger.Object);
+            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object);
             return controller;
         }
 
@@ -285,7 +281,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object, mockLogger.Object);
+            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object);
             return controller;
         }
 
@@ -306,7 +302,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockLogger = new Mock<ILogger>();
 
-            var controller = new GroupController(mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object, mockLogger.Object);
+            var controller = new GroupController(mockLogger.Object, mockRepository.Object, mockMembershipService.Object, mockProfile.Object, mockUrlService.Object, mockMail.Object);
             return controller;
         }
 

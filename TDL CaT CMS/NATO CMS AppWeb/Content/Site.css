@@ -363,3 +363,17 @@ input[type="checkbox"].input-validation-error {
     filter: none;
 }
 
+/* Class for divs that contain a check-box without a label; aligns checkbox with form-horizontal labels. */
+.checkbox-nolabel {
+    padding-top: 5px;
+}
+
+/* For list-groups that are within a panel */
+.list-group-panel {
+    margin-bottom: 0;
+}
+
+/* Removes all margins from an element. */
+.no-margin {
+    margin: 0;
+}

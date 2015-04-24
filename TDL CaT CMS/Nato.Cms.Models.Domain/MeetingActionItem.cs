@@ -55,6 +55,8 @@ namespace Nato.Cms.Models.Domain
         public string Status { get; set; }
 
         public bool CarryOver { get; set; }
+
+        public bool OpenClosed { get; set; }
         
         /// <summary>
         /// Foreign key for an Action Item.

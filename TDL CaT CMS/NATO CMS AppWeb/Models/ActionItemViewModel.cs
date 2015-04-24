@@ -28,17 +28,14 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public int? ActionItemNumber { get; set; }
 
-        /// <summary>
-        /// The "Agenda" Report Agenda Item that the Action Item belongs to.
-        /// </summary>
-        public int? AgendaItemId { get; set; }
-
         public int? ReportAgendaItemId { get; set; }
 
         /// <summary>
         /// Meeting that the Action Item belongs to.
         /// </summary>
         public int MeetingId { get; set; }
+
+        public int AgendaItemId { get; set; }
 
         /// <summary>
         /// Meetings have numbers, this is often displayed next to the <see cref="ActionItemNumber"/>.
@@ -61,6 +58,11 @@ namespace Nato.Cms.App.Web.Models
         /// The Status of an Action Item as set by the Record of Meeting.
         /// </summary>
         public string Status { get; set; }
+
+        /// <summary>
+        /// The status of the Action Item (true=open).
+        /// </summary>
+        public bool OpenClosed { get; set; }
 
         /// <summary>
         /// This can change from one meeting to another.

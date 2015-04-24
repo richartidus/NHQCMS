@@ -1,0 +1,62 @@
+@model Nato.Cms.App.Web.Models.MovementViewModel
+<h2>Confirm Deletion of Movement</h2>
+
+<div class="alert alert-warning">
+    <b>Warning!</b> Are you sure you want to delete this movement? Deletion will result in the complete removal of this item from the database
+</div>
+<div class="row-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+
+
+
+            @if (Model != null)
+            {
+                @Html.HiddenFor(model => model.Id)
+                @Html.HiddenFor(model => model.ChangeProposalNumber)
+                @Html.HiddenFor(model => model.Date)
+                @Html.HiddenFor(model => model.Section)
+                @Html.HiddenFor(model => model.Meeting)
+                @Html.HiddenFor(model=>model.ChangeProposalId)
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ChangeProposalNumber, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-md-10">
+                        <p class="form-control-static">@Html.DisplayFor(m => m.ChangeProposalNumber)</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Section, new { @class = "col-sm-2 control-label" })
+                    <div class="col-sm-10">
+                        <p class="form-control-static">@Html.DisplayFor(m => m.Section)</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Meeting, new { @class = "col-sm-2 control-label" })
+
+                    <div class="col-sm-10">
+                        <p class="form-control-static">@Html.DisplayFor(m => m.Meeting)</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Date, new { @class = "col-sm-2 control-label" })
+                    <div class="col-sm-10">
+                        <p class="form-control-static">@Html.DisplayFor(m => m.Date)</p>
+                    </div>
+                </div>
+                @Html.ValidationSummary(true, "Unable to delete movement.", new { @class = "alert alert-danger" }, "strong")
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Delete" class="btn btn-primary" />
+                    </div>
+                </div>
+            }
+        </div>
+
+    }
+
+
+</div>

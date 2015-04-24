@@ -46,6 +46,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         private bool m_Read = false;
 
+        private int? m_ActionId = null;
+
         /// <summary>
         /// The user the notification belongs to.
         /// </summary>
@@ -155,6 +157,18 @@ namespace Nato.Cms.Models.Domain
             set
             {
                 m_Read = value;
+            }
+        }
+
+        public int? ActionId
+        {
+            get
+            {
+                return m_ActionId;
+            }
+            set
+            {
+                m_ActionId = value;
             }
         }
 

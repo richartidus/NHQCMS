@@ -6,7 +6,11 @@ using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,16 +19,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class SupportStaffController : CmsController
     {
-     
-
-        /// <summary>
-        /// Creates a new SupportStaffController with the passed parameters.
-        /// </summary>
-        /// <param name="repositoryFacade">The repositories to use for data access.</param>
-        public SupportStaffController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-            
-        }
+        public SupportStaffController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Gets a list of Support Staff within the system.

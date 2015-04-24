@@ -1,0 +1,50 @@
+@model Nato.Cms.App.Web.Models.DocumentViewModel
+           
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Revisions</h3>
+    </div>
+    <div class="panel-body">
+        @if (Model.Revisions.Any())
+        {
+            <table class="table table-condensed">
+                <thead>
+                <tr>
+                    <th>Revision Number</th>
+                    <th>Meeting</th>
+                    <th>Date</th>
+                    <th>Electronic Copy</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var revision in Model.Revisions)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
+                        <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
+                        <td>@Html.DisplayFor(m => revision.Date)</td>
+                        <td>@Html.ActionLink(revision.FileName, "ViewRevision", new { id = revision.Id })</td>
+                    </tr>
+                }
+                </tbody>
+                @if (Model.IsFromOriginator)
+                {
+                    <tfoot>
+                    <tr>
+                        <td colspan="4">
+                            <button class="btn btn-success">New Revision</button>
+                        </td>
+                    </tr>
+                    </tfoot>
+                }
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-info no-margin">
+                <span class="glyphicon glyphicon-info-sign"></span> Document has no published revisions.
+            </div>
+        }
+    </div>
+</div>

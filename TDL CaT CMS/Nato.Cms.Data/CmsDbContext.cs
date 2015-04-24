@@ -43,15 +43,13 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
             modelBuilder.Configurations.Add(new MeetingModelMap());
             modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
-            modelBuilder.Configurations.Add(new DocumentTypeMap());
             modelBuilder.Configurations.Add(new DocumentMap());
             modelBuilder.Configurations.Add(new NatoRankTitleMap());
             modelBuilder.Configurations.Add(new UserMap());
-            modelBuilder.Configurations.Add(new MovementMap());
+            modelBuilder.Configurations.Add(new SectionMap());
             modelBuilder.Configurations.Add(new ChangeProposalMap());
-            modelBuilder.Configurations.Add(new MovementHistoryMap());
-            modelBuilder.Configurations.Add(new CommentSheetMap());
-            modelBuilder.Configurations.Add(new MultiLinkDocumentMap());
+            modelBuilder.Configurations.Add(new MovementMap());
+            modelBuilder.Configurations.Add(new CommentSheetMap());   
             modelBuilder.Configurations.Add(new AccountMap());
             modelBuilder.Configurations.Add(new NotificationMap());
             modelBuilder.Configurations.Add(new VotingPeriodMap());
@@ -63,8 +61,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new AgendaItemMap());
             modelBuilder.Configurations.Add(new SectionHeaderMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
-            modelBuilder.Configurations.Add(new FileBaseMap());
-            modelBuilder.Configurations.Add(new FileRevisionMap());
+            modelBuilder.Configurations.Add(new FileMap());
+            modelBuilder.Configurations.Add(new RevisionMap());
             modelBuilder.Configurations.Add(new ActionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
             modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
@@ -81,13 +79,18 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new PlatformRoleMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());     
+            modelBuilder.Configurations.Add(new PaperMap());
             modelBuilder.Configurations.Add(new MeetingActionItemMap());
             modelBuilder.Configurations.Add(new ActionItemMap());
             modelBuilder.Configurations.Add(new ActionItemNationsMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
             modelBuilder.Configurations.Add(new AgendaMap());
+            modelBuilder.Configurations.Add(new DocumentTypeMap());
             modelBuilder.Configurations.Add(new ActionItemResponseMap());
+            modelBuilder.Configurations.Add(new FileTypeMap());
+            modelBuilder.Configurations.Add(new ChangeProposalGroupMapping());
+
         }
 
         /// <summary>

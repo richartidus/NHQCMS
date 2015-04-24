@@ -19,10 +19,10 @@ namespace Nato.Cms.Models.Domain
         public int MeetingActionItemId { get; set; }
 
         [Required]
-        [ForeignKey("Documents")]
-        public int DocumentId { get; set; }
+        [ForeignKey("Revision")]
+        public int RevisionId { get; set; }
 
-        public virtual FileRevision Documents { get; set; }
+        public virtual Revision Revision { get; set; }
         public virtual User User { get; set; }
         public virtual MeetingActionItem MeetingActionItem { get; set; }
     }

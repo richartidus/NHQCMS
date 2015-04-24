@@ -73,13 +73,13 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
         private Paragraph writeReferenceStandard(AgendaReferences reference)
         {
             Paragraph referenceParagraph = default(Paragraph);
-            if (reference.Document.MeetingId == m_Agenda.MeetingId)
+            if (reference.Revision.Meeting.Id == m_Agenda.MeetingId)
             {
-                referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Document.Title, AgendaDocumentStyleInformation.NewAgendaReferenceStyleId);
+                referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Revision.Document.Title, AgendaDocumentStyleInformation.NewAgendaReferenceStyleId);
             }
             else
             {
-                referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Document.Title, AgendaDocumentStyleInformation.AgendaReferenceStyleId);
+                referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Revision.Document.Title, AgendaDocumentStyleInformation.AgendaReferenceStyleId);
             }
             return referenceParagraph;
         }

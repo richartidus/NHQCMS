@@ -7,7 +7,11 @@ using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -20,10 +24,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor used for changing the repository to that of a mocked repository.
         /// </summary>
         /// <param name="repository">Mocked item from one of the Repository Interfaces.</param>
-        public ReportController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-
-        }
+        public ReportController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Navigate to /Report to get the default Index result.
@@ -385,11 +387,11 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.Add(
                     new ReportReferencesViewModel
                     {
-                        RevisionId = reference.DocumentId,
+                        RevisionId = reference.RevisionId,
                         Order = reference.Order,
-                        Group = reference.Document.Meeting.Group.Name,
-                        Type = reference.DocumentType.Name,
-                        RevisionName = reference.Document.Name,
+                        Group = reference.Revision.Meeting.Group.Name,
+                        Type = reference.Revision.Document.Type.Name,
+                        RevisionName = reference.Revision.File.Name,
                         Id = reference.Id,
                         IsDeleted = reference.IsDeleted
                     });
@@ -409,12 +411,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnable = new SaveResultViewModel();
             var referenceAlreadyExists = GetRepository<ReportReference>()
-                .Get().Select(r => r.DocumentId == viewModel.RevisionId
-                && r.ReportAgendaItemId == viewModel.AgendaId)
-                .FirstOrDefault();
+                .Get().Where(r => r.RevisionId == viewModel.RevisionId
+                && r.ReportAgendaItemId == viewModel.AgendaId);
             try
             {
-                if (!referenceAlreadyExists)
+                if (referenceAlreadyExists.Count() == 0)
                 {
                     var domainModel = ConvertReferenceToDomainModel(viewModel);
                     GetRepository<ReportReference>().Save(domainModel);
@@ -441,10 +442,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var reportReference = new ReportReference
             {
-                DocumentTypeId = viewModel.DocumentTypeId,
                 ReportAgendaItemId = viewModel.AgendaId,
                 Order = viewModel.Order,
-                DocumentId = viewModel.RevisionId
+                RevisionId = viewModel.RevisionId
             };
             return reportReference;
         }

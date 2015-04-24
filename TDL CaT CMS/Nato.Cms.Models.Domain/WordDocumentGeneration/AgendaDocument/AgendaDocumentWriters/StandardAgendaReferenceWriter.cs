@@ -23,11 +23,11 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
             Paragraph referenceParagraph = default(Paragraph);
             if (reference.AgendaItem.Section_Header.MeetingId == m_Agenda.MeetingId)
             {
-                referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Document.Title, AgendaDocumentStyleInformation.NewAgendaReferenceStyleId);
+                referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Revision.Document.Title, AgendaDocumentStyleInformation.NewAgendaReferenceStyleId);
             }
             else
             {
-                referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Document.Title, AgendaDocumentStyleInformation.AgendaReferenceStyleId);
+                referenceParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(reference.Revision.Document.Title, AgendaDocumentStyleInformation.AgendaReferenceStyleId);
             }
             referenceParagraphs.Add(referenceParagraph);
             return referenceParagraphs;

@@ -23,6 +23,7 @@ namespace Nato.Cms.App.Web.Models
         /// Number of the meeting
         /// </summary>
         [Required]
+        [DisplayFormat(DataFormatString = "{0:D2}")]
         public int Number { get; set; }
 
         /// <summary>

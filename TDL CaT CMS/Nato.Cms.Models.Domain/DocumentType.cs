@@ -1,52 +1,41 @@
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Document Types supported by CMS
+    /// Abstract class that 
     /// </summary>
-    public class DocumentType : DataStoreEntityBase
+    public abstract class DocumentType:DataStoreEntityBase
     {
+        /// <summary>
+        /// Name of the document type
+        /// </summary>
         public string Name { get; private set; }
-        public string Abbreviation { get; private set; }
-        public string Title { get; private set; }
 
-        [ForeignKey("FileType")]
-        public int FileTypeId { get; private set; }
+        /// <summary>
+        /// Marks whether the document type is deprecated and new documents of this type can be submitted
+        /// </summary>
+        public bool IsDeprecated { get; private set; }
 
-        public List<string> ParagraphTags
+        /// <summary>
+        /// Whether the system can create new documents of this type.
+        /// </summary>
+        public bool CanCreate { get; set; }
+
+        /// <summary>
+        /// Constructor for EF
+        /// </summary>
+        protected DocumentType()
         {
-            get { return Tags.Split('|').ToList(); }
-            set
-            {
-                StringBuilder builder = new StringBuilder();
-                value.ForEach(v=>builder.Append(v+"|"));
-                Tags = builder.ToString().Remove(builder.ToString().Length - 1);
-            }
         }
 
-        public string Tags { get; private set; }
-
-        [ForeignKey("DocNumberOrder")]
-        public int DocNumberOrderId { get; private set; }
-
-        protected DocumentType() { }
-
-        public DocumentType(List<string> tags, string name, string title,string abbreviation,int fileTypeId,int dncoId, int id = default(int)) : base(id)
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name">Name of the type</param>
+        /// <param name="isDeprecated">Whether document type is deprecated</param> 
+        protected DocumentType(string name,bool isDeprecated)
         {
-            ParagraphTags = tags;
             Name = name;
-            Title = title;
-            Abbreviation = abbreviation;
-            FileTypeId = fileTypeId;
-            DocNumberOrderId = dncoId;
+            IsDeprecated = isDeprecated;
         }
-
-        public virtual DocumentNumberComponentOrdering DocNumberOrder { get; set; }
-
-        public virtual FileType FileType { get; set; }
     }
 }

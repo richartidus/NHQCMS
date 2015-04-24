@@ -9,8 +9,12 @@ using Nato.Cms.Common;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -19,16 +23,12 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class MeetingController : StandardMvcControllerBase<MeetingViewModel,Meeting>
     {
+        private readonly MeetingModelConverter m_meetingModelConverter;
 
-        
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public MeetingController(UnitOfWork unitOfWork):base(unitOfWork)
+        public MeetingController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
-          
+            m_meetingModelConverter = new MeetingModelConverter();
         }
 
         /// <summary>
@@ -99,20 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Meeting view model</returns>
         protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
         {
-            var viewModel = new MeetingViewModel
-            {
-                Id= meeting.Id,
-                Number = meeting.Number,
-                HostId = meeting.HostId,
-                HostName = meeting.Host.Name,
-                Start = meeting.Start,
-                End= meeting.End,
-                GroupId = meeting.Group.Id,
-                Location = meeting.Location
-            };
-
-            return viewModel;
-
+            return m_meetingModelConverter.ConvertToViewModel(meeting);
         }
 
         /// <summary>

@@ -18,7 +18,7 @@ namespace Nato.Cms.Data.Migrations
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.FileRevision", t => t.DocumentId)
+                .ForeignKey("dbo.Document", t => t.DocumentId)
                 .ForeignKey("dbo.MeetingActionItem", t => t.MeetingAgendaItemId, cascadeDelete: true)
                 .ForeignKey("dbo.User", t => t.UserId, cascadeDelete: true)
                 .Index(t => t.UserId)
@@ -31,7 +31,7 @@ namespace Nato.Cms.Data.Migrations
         {
             DropForeignKey("dbo.ActionItemResponse", "UserId", "dbo.User");
             DropForeignKey("dbo.ActionItemResponse", "MeetingAgendaItemId", "dbo.MeetingActionItem");
-            DropForeignKey("dbo.ActionItemResponse", "DocumentId", "dbo.FileRevision");
+            DropForeignKey("dbo.ActionItemResponse", "DocumentId", "dbo.Document");
             DropIndex("dbo.ActionItemResponse", new[] { "DocumentId" });
             DropIndex("dbo.ActionItemResponse", new[] { "MeetingAgendaItemId" });
             DropIndex("dbo.ActionItemResponse", new[] { "UserId" });

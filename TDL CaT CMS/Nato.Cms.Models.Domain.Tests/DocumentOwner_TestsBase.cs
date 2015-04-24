@@ -10,6 +10,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Base class containing tests common to all participating entities
     /// </summary>
     /// <typeparam name="TDocumentOwner">Type of participating entity to test</typeparam>
+    [TestClass]
     public abstract class DocumentOwner_TestsBase<TDocumentOwner> : NatoWorkingStructureEntity_TestsBase<TDocumentOwner> where TDocumentOwner : DocumentOwner
     {
 

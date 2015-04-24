@@ -57,7 +57,6 @@
   </Choose>
   <ItemGroup>
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
-    <Compile Include="DocumentNumberGenerator_Tests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
     <Compile Include="Group_Tests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
@@ -92,7 +91,6 @@
     <Compile Include="TestHelpers.cs" />
     <Compile Include="Releasability_Tests.cs" />
     <Compile Include="ConfigurationItem_Tests.cs" />
-    <Compile Include="DocumentFileGenerator_Tests.cs" />
     <Compile Include="NatoRankTitle_Tests.cs" />
     <Compile Include="VotingPeriodTests.cs" />
   </ItemGroup>

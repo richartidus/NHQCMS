@@ -55,6 +55,7 @@
 /// <reference path="respond.js" />
 /// <reference path="respond.matchmedia.addlistener.js" />
 /// <reference path="spcontext.js" />
+/// <reference path="jquery.unobtrusive-ajax.min.js" />
 /// <reference path="../content/wysibb/jquery.wysibb.js" />
 /// <reference path="../content/wysibb/lang/ar.js" />
 /// <reference path="../content/wysibb/lang/cn.js" />

@@ -10,6 +10,12 @@ namespace Nato.Cms.App.Web.Models
         public int Id { get; set; }
 
         public int GroupId { get; set; }
+        
+        /// <summary>
+        /// Name of the group
+        /// </summary>
+        public string GroupName { get; set; }
+    
 
         [DisplayName("Period Start")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]

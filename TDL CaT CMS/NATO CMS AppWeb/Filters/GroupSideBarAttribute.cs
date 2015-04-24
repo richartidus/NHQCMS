@@ -15,6 +15,7 @@ namespace Nato.Cms.App.Web.Filters
         ConfigurationItemEditionId,
         DocumentFileId,
         ReportId,
+        MovementId,
         ActionItem
     }
 
@@ -76,6 +77,9 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupSource.ReportId:
                         groupId = GetGroupId_ViaReportId(entityId);
                         break;
+                    case GroupSource.MovementId:
+                        groupId = GetGroupId_ViaMovementId(entityId);
+                        break;
                     case GroupSource.ActionItem:
                         groupId = GetGroupId_ViaActionItemId(entityId);
                         break;
@@ -95,6 +99,12 @@ namespace Nato.Cms.App.Web.Filters
         {
             var meetingRepo = m_kernel.Get<GenericRepository<MeetingActionItem>>();
             return meetingRepo.Get(meetingActionItemId).Meeting.GroupId;
+        }
+
+        private int GetGroupId_ViaMovementId(int movementId)
+        {
+            var movementRepo = m_kernel.Get<GenericRepository<Movement>>();
+            return movementRepo.Get(movementId).Meeting.Group.Id;
         }
 
         private int GetGroupId_ViaMeeting(int meetingId)
@@ -117,7 +127,7 @@ namespace Nato.Cms.App.Web.Filters
 
         private int GetGroupId_ViaDocumentFileId(int documentId)
         {
-            var documentRepo = m_kernel.Get<GenericRepository<FileRevision>>();
+            var documentRepo = m_kernel.Get<GenericRepository<Revision>>();
             return documentRepo.Get(documentId).Meeting.GroupId;
         }
 

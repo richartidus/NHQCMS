@@ -2,9 +2,10 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using System.Web.Security;
-using Nato.Cms.Data;
-using Nato.Cms.App.Web.Users;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -14,15 +15,8 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class NotificationController : CmsController
     {
-       
-        /// <summary>
-        /// Creates a new NotificationController and sets the repository facade to use.
-        /// </summary>
-        /// <param name="repositoryFacade">The repository facade to use for data access.</param>
-        public NotificationController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-            
-        }
+        public NotificationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Gets the home page of the controller.
@@ -30,8 +24,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing a list of notifications.</returns>
         public ActionResult Index()
         {
-            var userEmail = Membership.GetUser().Email;
-            var notifications =  GetRepository<Notification>().Get().Where(x => x.User.Email == userEmail).OrderByDescending(x => x.Time);
+            var userEmail = GetCurrentUser().Email;
+            var notifications =  GetRepository<Notification>().Get().Where(x => x.User.Email.ToLower() == userEmail.ToLower()).OrderByDescending(x => x.Time);
 
             return View("Index", notifications);
         }
@@ -44,11 +38,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Open(int id)
         {
             ActionResult action;
-            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email == Membership.GetUser().Email);
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
 
             var notification = GetRepository<Notification>().Get(id);
 
-            if (notification == null || notification.User.Email != currentUser.Email)
+            if (notification == null || notification.User.Email.ToLower() != currentUser.Email.ToLower())
             {
                 action = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
@@ -60,7 +54,14 @@ namespace Nato.Cms.App.Web.Controllers
                 if (!string.IsNullOrWhiteSpace(notification.Action)
                     && !string.IsNullOrWhiteSpace(notification.Controller))
                 {
-                    action = RedirectToAction(notification.Action, notification.Controller);
+                    if (notification.ActionId == null)
+                    {
+                        action = RedirectToAction(notification.Action, notification.Controller);
+                    }
+                    else
+                    {
+                        action = RedirectToAction(notification.Action, notification.Controller, new { id = notification.ActionId });
+                    }
                 }
                 else
                 {
@@ -79,11 +80,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Delete(int id)
         {
             ActionResult action;
-            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email == Membership.GetUser().Email);
+            var currentUser = GetRepository<User>().Get().FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
 
             var notification = GetRepository<Notification>().Get(id);
 
-            if (notification == null || notification.User.Email != currentUser.Email)
+            if (notification == null || notification.User.Email.ToLower() != currentUser.Email.ToLower())
             {
                 action = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }

@@ -1,31 +1,21 @@
-using CodeKicker.BBCode;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-
 using Nato.Cms.Models.Domain;
-using System.Collections.Generic;
-using System.Web;
 using System.Linq;
 using System.Web.Mvc;
-using System.Web.UI.HtmlControls;
 using Nato.Cms.Domain.Repositories;
-using System;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class HomeController : CmsController
     {
-
-       
-        
-        public HomeController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-        
-        }
-        
-      
+        public HomeController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
         
         [HttpGet]
         public ActionResult Index()
@@ -44,7 +34,6 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
             return View(viewModel);
         }
-
 
         public ActionResult TravelersInfo()
         {

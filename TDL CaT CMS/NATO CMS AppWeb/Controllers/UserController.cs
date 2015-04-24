@@ -6,7 +6,6 @@ using Nato.Cms.App.Web.Users;
 using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
-
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using System;
@@ -15,13 +14,14 @@ using System.Linq;
 using System.Net;
 using System.Net.Mail;
 using System.Web.Mvc;
-using System.Web.Routing;
 using System.Web.Security;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.MembershipService;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
@@ -31,50 +31,39 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for working with User actions and views.
     /// </summary>
-    public class UserController : StandardMvcControllerBase< UserViewModel, User>
+    public class UserController : StandardMvcControllerBase<UserViewModel, User>
     {
         /// <summary>
         /// The length of the creation token.
         /// </summary>
         private const int CREATION_TOKEN_LENGTH = 24;
 
-
         /// <summary>
-        /// MembershipService to use for working with ASP.NET memberships.
+        /// Service for resolving URLs within the application.
         /// </summary>
-        private readonly IMembershipService m_membershipService = default(IMembershipService);
-
-        /// <summary>
-        /// ProfileService to use for working with ASP.NET profiles.
-        /// </summary>
-        private readonly IProfileService m_profileService = default(IProfileService);
-
-        private IUrlService m_urlService = default(IUrlService);
+        private readonly IUrlService m_urlService;
 
         /// <summary>
         /// MailHandler to use to send mail messages.
         /// </summary>
-        private IMailHandler m_mailHandler = default(IMailHandler);
-
-        /// <summary>
-        /// Logger to write messages to.
-        /// </summary>
-        private readonly ILogger m_logger = default(ILogger);
+        private readonly IMailHandler m_mailHandler;
 
         /// <summary>
         /// Create a new AccountController and set repository members.
         /// </summary>
-        /// <param name="repositoryFacade">Repositories to use for data access.</param>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        public UserController(UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService, IUrlService urlService, IMailHandler mailHandler, ILogger logger)
-            : base(unitOfWork)
+        /// <param name="urlService"></param>
+        /// <param name="mailHandler"></param>
+        public UserController(ILogger logger, UnitOfWork unitOfWork,
+            IMembershipService membershipService, IProfileService profileService,
+            IUrlService urlService, IMailHandler mailHandler)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_membershipService = membershipService;
-            m_profileService = profileService;
             m_urlService = urlService;
             m_mailHandler = mailHandler;
-            m_logger = logger;
         }
 
         /// <summary>
@@ -127,12 +116,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var membershipUser = Membership.GetUser(model.UserName);
                 if (!UserExistsInCmsDb(membershipUser.Email.ToLower()))
                 {
-                    m_logger.Warn(string.Format("User {0} exists in SharePoint but does not exist in the CMS database.", model.UserName));
+                    Logger.Warn(string.Format("User {0} exists in SharePoint but does not exist in the CMS database.", model.UserName));
                     ModelState.AddModelError("", "Incorrect user name or password.");
                     return View(model);
                 }
 
-                var spAuthCookie = SharePointHelper.GetAuthCookie(model.UserName, model.Password, m_logger);
+                var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, Logger);
+                var spAuthCookie = sharePointFactory.GetAuthCookie();
                 Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, spAuthCookie);
 
                 FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
@@ -169,7 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing list of pending accounts.</returns>
         public ActionResult Pending()
         {
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+            var currentUser = GetCurrentUser();
 
             var groupsWithHoDRole = currentUser.GetGroupsWithRole(Account.Roles.HeadOfDelegation);
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingApproval, currentUser.Nationality);
@@ -239,12 +229,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var targetAccount = GetRepository<Account>().Get(model.AccountId);
                 var workflow = AccessRequestFactory.GetWorkflowForAccount(targetAccount,
-                    GetRepository<NatoRankTitle>(), GetRepository<DocumentOwner>(),
-                    GetRepository<User>(),GetRepository<Account>(),
-                    GetRepository<Notification>(), GetRepository<Group>(),
-                    m_urlService, m_mailHandler);
+                    UnitOfWork, m_urlService, m_mailHandler);
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+                var currentUser = GetCurrentUser();
 
                 using (var transaction = GetRepository<Account>().BeginTransaction())
                 {
@@ -269,7 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         transaction.Rollback();
 
-                        m_logger.Fatal(exception.Message);
+                        Logger.Fatal(exception.Message);
                         TempData["ApprovalError"] = "Unable to send email. If problems persist contact system support.";
                     }
                     catch (Exception)
@@ -358,8 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
                     && account.Status == Account.AccountStatus.Activated);
                 viewModel.Accounts = activeGroups.ToList();
 
-                var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService,
-                    GetRepository<User>(), GetRepository<Account>());
+                var currentUser = GetCurrentUser();
                 if (currentUser.CmsUser.Id == viewModel.Id)
                 {
                     viewModel.IsCurrentUser = true;
@@ -399,7 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="requestedId">ID of the requested user.</param>
         private void CheckUserCanViewDetails(int requestedId)
         {
-            var currentUserKey = Convert.ToString(m_membershipService.GetUser().ProviderUserKey);
+            var currentUserKey = Convert.ToString(MembershipService.GetUser().ProviderUserKey);
             var currentUserGuid = new Guid(currentUserKey);
 
             var currentUser = GetRepository<User>().Get(user => user.AspNetMembershipId == currentUserGuid).First();
@@ -461,7 +447,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var user = SystemUser.GetUserByCmsId(model.Id, m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+                    var user = SystemUser.GetUserByCmsId(model.Id, MembershipService, ProfileService, UnitOfWork);
 
                     //Prevent user from changing their own nationality by resetting it to their current nationality.
                     model.NationId = user.Nationality.Id;
@@ -543,7 +529,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
 
-            var creatingUser = SystemUser.GetByCreationToken(token, m_membershipService, m_profileService,GetRepository<User>(), GetRepository<Account>());
+            var creatingUser = SystemUser.GetByCreationToken(token, MembershipService, ProfileService, UnitOfWork);
             if (creatingUser == null)
             {
                 return HttpNotFound();
@@ -552,7 +538,7 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new CreateAccountViewModel
             {
                 CreationToken = token,
-                UserName = MembershipUserHelper.GetUniqueUsername(creatingUser.LastName, creatingUser.FirstName, m_membershipService)
+                UserName = MembershipUserHelper.GetUniqueUsername(creatingUser.LastName, creatingUser.FirstName, MembershipService)
             };
 
             return View("CreateFromEmailVerification", model);
@@ -575,8 +561,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, m_membershipService, m_profileService, GetRepository<User>(),GetRepository<Account>());
-                    systemUser.CreateMembershipUser(model.NewPassword, m_membershipService, m_profileService);
+                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, MembershipService, ProfileService, UnitOfWork);
+                    systemUser.CreateMembershipUser(model.NewPassword, MembershipService, ProfileService);
 
                     //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
                     SharePointAdmin.AddUserToSiteAsOwner(systemUser.UserName);
@@ -668,7 +654,7 @@ namespace Nato.Cms.App.Web.Controllers
                             throw new UnauthorizedAccessException("Current user cannot reject this account.");
                         }
 
-                        var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(),GetRepository<Account>());
+                        var currentUser = GetCurrentUser();
 
                         var accountRejection = new AccountRejection
                         {
@@ -700,7 +686,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         transaction.Rollback();
 
-                        m_logger.Fatal(exception.Message);
+                        Logger.Fatal(exception.Message);
 
                         TempData["RejectionFailure"] = true;
                         result = RedirectToAction("PendingReject", new { id = model.AccountId });
@@ -725,7 +711,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var canApproveRejectAccount = false;
 
-            var currentUser = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+            var currentUser = GetCurrentUser();
 
             if (account.Status == Account.AccountStatus.AwaitingApproval
                 && currentUser.UserHasRoleInGroup(Account.Roles.HeadOfDelegation, account.Group))
@@ -937,7 +923,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var account in accounts)
             {
-                var systemUser = SystemUser.GetByUser(account.User, m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+                var systemUser = SystemUser.GetByUser(account.User, MembershipService, ProfileService, UnitOfWork);
                 userList.Add(systemUser);
             }
 
@@ -1051,7 +1037,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool UserExistsInCmsDb(string email)
         {
             const int ONE_USER = 1;
-            return GetRepository<User>().Get().Count(user => user.Email == email) == ONE_USER;
+            return GetRepository<User>().Get().Count(user => user.Email.ToLower() == email.ToLower()) == ONE_USER;
         }
 
         /// <summary>
@@ -1063,7 +1049,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             const int ONE_ACCOUNT = 1;
 
-            var targetUser = GetRepository<User>().Get().First(user => user.Email == email);
+            var targetUser = GetRepository<User>().Get().First(user => user.Email.ToLower() == email.ToLower());
             var userAccountCount = GetRepository<Account>().Get()
                     .Count(account => account.Status == Account.AccountStatus.Activated && Equals(account.User, targetUser));
 

@@ -1,10 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -15,9 +15,24 @@ namespace Nato.Cms.App.Web.Controllers
     public abstract class CmsController:Controller
     {
         /// <summary>
+        /// Service to write log messages with.
+        /// </summary>
+        protected readonly ILogger Logger;
+        
+        /// <summary>
         /// Primary repository the controller uses 
         /// </summary>
         protected readonly UnitOfWork UnitOfWork;
+
+        /// <summary>
+        /// Membership service to use for working with ASP.NET users.
+        /// </summary>
+        protected readonly IMembershipService MembershipService;
+
+        /// <summary>
+        /// Membership service to use for working with ASP.NET profiles.
+        /// </summary>
+        protected readonly IProfileService ProfileService;
 
         /// <summary>
         /// Returns a repository for entity for specified Type
@@ -28,14 +43,30 @@ namespace Nato.Cms.App.Web.Controllers
             var repository = UnitOfWork.GetRepository<T>();
             return repository;
         }
-             
+
+        /// <summary>
+        /// Get the currently logged in user.
+        /// </summary>
+        /// <returns>SystemUser containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
+        protected SystemUser GetCurrentUser()
+        {
+            var currentUser = SystemUser.GetCurrentUser(MembershipService, ProfileService, UnitOfWork);
+            return currentUser;
+        }
+
         /// <summary>
         /// Standard constructor
         /// </summary>
-        /// <param name="primaryRepository">Primary controller repository</param>
-        protected CmsController(UnitOfWork unitOfWork)
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        protected CmsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
         {
+            Logger = logger;
             UnitOfWork = unitOfWork;
+            MembershipService = membershipService;
+            ProfileService = profileService;
         }
     }
 }
