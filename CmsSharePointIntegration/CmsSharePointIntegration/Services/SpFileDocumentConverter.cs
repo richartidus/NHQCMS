@@ -51,7 +51,7 @@ namespace SharePointTemplates.Services
         /// <summary>
         /// Converts the original file to a PDF stored in a MemoryStream.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>MemoryStream containing the document as a PDF.</returns>
         public MemoryStream ConvertToPdf()
         {
             SyncConverter.Settings.OutputFormat = SaveFormat.PDF;
