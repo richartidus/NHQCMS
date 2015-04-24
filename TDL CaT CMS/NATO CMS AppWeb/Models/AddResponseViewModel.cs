@@ -9,6 +9,6 @@ namespace Nato.Cms.App.Web.Models
     {
         public int ActionItemId { get; set; }
 
-        public int DocumentId { get; set; }
+        public int RevisionId { get; set; }
     }
 }

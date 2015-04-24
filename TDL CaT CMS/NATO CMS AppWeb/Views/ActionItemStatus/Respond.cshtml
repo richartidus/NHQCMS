@@ -119,7 +119,6 @@ else
                 });
                 $('#documents').change(function () {
                     $('#saveMessage').empty();
-
                     $('#documentConformation').empty();
                     $('#documentConformation').append($('#documents :selected').text());
                 });
@@ -162,7 +161,7 @@ else
                 $('#saveMessage').empty();
                 var data = {
                     ActionItemId: '@Model.ActionItem.Id',
-                    DocumentId: $('#documents :selected').val(),
+                    RevisionId: $('#documents :selected').val(),
                 };
                 $.post('@Url.Action("AddResponse", "ActionItemStatus")', data, function (response) {
                     console.log(response);
@@ -234,4 +233,21 @@ else
             </div>
         </div>
     </div>
+}
+else
+{
+    <script>
+        (function () {
+            $(document).ready(function () {
+                var data = {
+                    id: '@Model.ActionItem.Id'
+                };
+                $.getJSON('@Url.Action("GetDocumentsForActionItem", "ActionItemStatus")', data, function (response) {
+                    $.each(response, function (key, value) {
+                        $('#responsesReceived ul').append($('<li/>').text(value));
+                    });
+                });
+            });
+        }());
+    </script>
 }
