@@ -20,5 +20,6 @@
     <projectItemReference itemId="e9572fb9-825b-4590-8514-d8f657fac944" />
     <projectItemReference itemId="abc4c4fb-f03b-45fa-908b-46d503d0df3c" />
     <projectItemReference itemId="703fc9c3-a007-4b12-b54f-063b817ff2f7" />
+    <projectItemReference itemId="95b5d76f-6631-4c61-9e5e-52c9283862c9" />
   </projectItems>
 </feature>
