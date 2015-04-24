@@ -10,12 +10,12 @@ using SharePointTemplates.Services;
 namespace SharePointTemplates.PublishedDocumentToPdfEventReceiver
 {
     /// <summary>
-    /// List Item Events
+    /// Event handler that converts supported files to a PDF when uploaded to a Published Revisions library.
     /// </summary>
     public class PublishedDocumentToPdfEventReceiver : SPItemEventReceiver
     {
         /// <summary>
-        /// An item was added.
+        /// Called when an item has been added to a Published Revisions library.
         /// </summary>
         public override void ItemAdded(SPItemEventProperties properties)
         {
