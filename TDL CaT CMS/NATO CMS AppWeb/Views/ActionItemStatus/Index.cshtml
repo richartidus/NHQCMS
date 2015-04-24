@@ -147,14 +147,14 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 
                     @if (actionItem.OpenClosed == true)
                     {
-                        <td class="col-md-1 text-center success">
-                            <strong class="alert-success">Open</strong>
+                        <td class="col-md-1 text-center warning">
+                            <strong class="alert-warning">Open</strong>
                         </td>
                     }
                     else
                     {
-                        <td class="col-md-1 text-center danger">
-                            <strong class="alert-danger">Closed</strong>
+                        <td class="col-md-1 text-center success">
+                            <strong class="alert-success">Closed</strong>
                         </td>
                     }
 
