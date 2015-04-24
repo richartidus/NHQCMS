@@ -622,6 +622,18 @@
     <Compile Include="Migrations\201504231626546_ReaddRevisionFromReportReference.Designer.cs">
       <DependentUpon>201504231626546_ReaddRevisionFromReportReference.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504240850571_ActionItemResponseChangeFromDocumentToRevision.cs" />
+    <Compile Include="Migrations\201504240850571_ActionItemResponseChangeFromDocumentToRevision.Designer.cs">
+      <DependentUpon>201504240850571_ActionItemResponseChangeFromDocumentToRevision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504240910363_RemoveRevisionFromActionItemResponse.cs" />
+    <Compile Include="Migrations\201504240910363_RemoveRevisionFromActionItemResponse.Designer.cs">
+      <DependentUpon>201504240910363_RemoveRevisionFromActionItemResponse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504240915553_AddRevisionBackIn.cs" />
+    <Compile Include="Migrations\201504240915553_AddRevisionBackIn.Designer.cs">
+      <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1248,6 +1260,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504231626546_ReaddRevisionFromReportReference.resx">
       <DependentUpon>201504231626546_ReaddRevisionFromReportReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504240850571_ActionItemResponseChangeFromDocumentToRevision.resx">
+      <DependentUpon>201504240850571_ActionItemResponseChangeFromDocumentToRevision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504240910363_RemoveRevisionFromActionItemResponse.resx">
+      <DependentUpon>201504240910363_RemoveRevisionFromActionItemResponse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504240915553_AddRevisionBackIn.resx">
+      <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
