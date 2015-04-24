@@ -22,9 +22,9 @@ namespace SharePointTemplates.PublishedDocumentToPdfEventReceiver
             base.ItemAdded(properties);
 
             var itemFile = properties.ListItem.File;
-            if(DocumentFileConverter.ValidateSharePointFile(itemFile)){
+            if(SpFileDocumentConverter.ValidateSharePointFile(itemFile)){
                 var userToken = properties.OriginatingUserToken;
-                var fileConverter = new DocumentFileConverter(itemFile, properties.OriginatingUserToken);
+                var fileConverter = new SpFileDocumentConverter(itemFile, properties.OriginatingUserToken);
 
                 var pdfStream = fileConverter.ConvertToPdf();
             }
