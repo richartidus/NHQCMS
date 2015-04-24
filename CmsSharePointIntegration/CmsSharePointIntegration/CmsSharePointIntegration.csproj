@@ -60,6 +60,9 @@
     <None Include="ContentTypes\InformationPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{b90c9776-6661-471e-8759-8bbba588f377}</SharePointProjectItemId>
     </None>
+    <None Include="Lists\DraftRevisions\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{703fc9c3-a007-4b12-b54f-063b817ff2f7}</SharePointProjectItemId>
+    </None>
     <None Include="OfficeDocuments\Templates\ChangeProposal.docx" />
     <None Include="OfficeDocuments\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{52033148-e5d4-4f8e-8709-16c909b9a841}</SharePointProjectItemId>
@@ -90,7 +93,7 @@
     <None Include="SiteColumns\Revision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{52abf116-11b5-481b-8347-c4e3da4e55fe}</SharePointProjectItemId>
     </None>
-    <None Include="Lists\DocumentRevisions\SharePointProjectItem.spdata">
+    <None Include="Lists\PublishedRevisions\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{5c9060d8-48c2-4c5f-af68-856a0f02eeb9}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\DocumentNumber\SharePointProjectItem.spdata">
@@ -105,7 +108,7 @@
     <None Include="ContentTypes\DocumentRevision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{ea77d912-7bbf-45fb-a802-e4700154dfa5}</SharePointProjectItemId>
     </None>
-    <None Include="Features\DocumentRevisionsFeature\DocumentRevisionsFeature.feature">
+    <None Include="Features\CmsSharePointIntegrationFeature\CmsSharePointIntegrationFeature.feature">
       <FeatureId>{cb204cbc-0f87-499f-a360-da6463421899}</FeatureId>
     </None>
     <None Include="key.snk" />
@@ -129,6 +132,12 @@
   <ItemGroup>
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
+    <Content Include="Lists\DraftRevisions\EditDlg.htm" />
+    <Content Include="Lists\DraftRevisions\Elements.xml" />
+    <Content Include="Lists\DraftRevisions\FileDlg.htm" />
+    <Content Include="Lists\DraftRevisions\Repair.aspx" />
+    <Content Include="Lists\DraftRevisions\Schema.xml" />
+    <Content Include="Lists\DraftRevisions\Upload.aspx" />
     <Content Include="OfficeDocuments\Elements.xml" />
     <Content Include="SiteColumns\ConfigurationItemVersion\Elements.xml" />
     <Content Include="SiteColumns\CoordinatedImplementation\Elements.xml" />
@@ -138,18 +147,18 @@
     <Content Include="SiteColumns\NatoEffectiveDate\Elements.xml" />
     <Content Include="SiteColumns\Originator\Elements.xml" />
     <Content Include="SiteColumns\Revision\Elements.xml" />
-    <Content Include="Lists\DocumentRevisions\EditDlg.htm" />
-    <Content Include="Lists\DocumentRevisions\Elements.xml" />
-    <Content Include="Lists\DocumentRevisions\FileDlg.htm" />
-    <Content Include="Lists\DocumentRevisions\Repair.aspx" />
-    <Content Include="Lists\DocumentRevisions\Schema.xml" />
-    <Content Include="Lists\DocumentRevisions\Upload.aspx" />
+    <Content Include="Lists\PublishedRevisions\EditDlg.htm" />
+    <Content Include="Lists\PublishedRevisions\Elements.xml" />
+    <Content Include="Lists\PublishedRevisions\FileDlg.htm" />
+    <Content Include="Lists\PublishedRevisions\Repair.aspx" />
+    <Content Include="Lists\PublishedRevisions\Schema.xml" />
+    <Content Include="Lists\PublishedRevisions\Upload.aspx" />
     <Content Include="SiteColumns\DocumentNumber\Elements.xml" />
     <Content Include="SiteColumns\DocumentDate\Elements.xml" />
     <Content Include="SiteColumns\Classification\Elements.xml" />
     <Content Include="ContentTypes\DocumentRevision\Elements.xml" />
-    <Content Include="Features\DocumentRevisionsFeature\DocumentRevisionsFeature.Template.xml">
-      <DependentUpon>DocumentRevisionsFeature.feature</DependentUpon>
+    <Content Include="Features\CmsSharePointIntegrationFeature\CmsSharePointIntegrationFeature.Template.xml">
+      <DependentUpon>CmsSharePointIntegrationFeature.feature</DependentUpon>
     </Content>
     <Content Include="SiteDefinitions\NCMS\default.aspx" />
     <Content Include="SiteDefinitions\NCMS\onet.xml" />

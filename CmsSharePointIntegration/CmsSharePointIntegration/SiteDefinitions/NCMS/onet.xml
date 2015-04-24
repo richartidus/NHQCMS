@@ -26,11 +26,11 @@
               OnQuickLaunch="TRUE"
               QuickLaunchHeading="TRUE"
               EmailAlias="$Resources:core,calendar_EmailAlias;" />
-        <!-- Document Revisions -->
+        <!-- Published Revisions -->
         <List FeatureId="851133EC-6716-42B2-98C1-33C4A0A6F7E4"
               Type="15001"
-              Title="Document Revisions"
-              Url="DocumentRevisions"
+              Title="Published Revisions"
+              Url="Published_Revisions"
               OnQuickLaunch="TRUE"
               QuickLaunchHeading="TRUE" />
       </Lists>
