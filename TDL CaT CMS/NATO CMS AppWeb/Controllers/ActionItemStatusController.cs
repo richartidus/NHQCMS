@@ -1,17 +1,17 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.Common.Logging;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns the documents based on the filter provided.
         /// </summary>
         /// <param name="filter">A specific group and type.</param>
-        /// <returns>List of douments based on the filter.</returns>
+        /// <returns>List of documents based on the filter.</returns>
         [RequireUserInGroupWithRoleFromActionItemAttribute("ActionItemId", Account.Roles.HeadOfDelegation)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
@@ -199,7 +199,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 UserId = GetCurrentLogedInUser().CmsUser.Id,
                 MeetingAgendaItemId = viewModel.ActionItemId,
-                DocumentId = viewModel.DocumentId
+                RevisionId = viewModel.RevisionId
             };
             GetRepository<ActionItemResponse>().Save(response);
         }
@@ -216,7 +216,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(r => r.MeetingAgendaItemId == viewModel.ActionItemId);
             foreach (var document in documents)
             {
-                if (document.DocumentId == viewModel.DocumentId)
+                if (document.RevisionId == viewModel.RevisionId)
                 {
                     result = true;
                 }
@@ -230,9 +230,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The Id and Name of each document type in view model format. Only document types stipulated within <see cref="requiredDocumentTypes"/> are returned.</returns>
         private SelectList GenerateDocumentTypeViewModel()
         {
-            var documentTypes = GetRepository<DocumentType>().Get(d => d.Name == "WorkingPaper" || d.Name == "InformationPaper");
+            var documentTypes = GetRepository<PaperDocumentType>().Get();
             documentTypes = documentTypes.OrderBy(dt => dt.Name);
-            return new SelectList(documentTypes, "Id", "Title");
+            return new SelectList(documentTypes, "Id", "Name");
         }
 
         /// <summary>
@@ -255,17 +255,22 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentsViewModel = new List<DocumentViewModel>();
             var user = GetCurrentLogedInUser();
-            var fileRevisions = GetRepository<Revision>().Get()
-                .Where(fr => fr.Document.Originator.Id == user.CmsUser.GetParticipatingEntity().Id);
-            foreach (var file in fileRevisions)
+            var Documents = GetRepository<Document>().Get()
+                .Where(fr => fr.Originator.Id == user.CmsUser.GetParticipatingEntity().Id);
+            
+            foreach (var document in Documents)
             {
-                if (file.Meeting.GroupId == filter.DocumentGroup && file.Document.Type.Id == filter.DocumentType)
+                var latestRevision = document.GetLatestRevision();
+                if (latestRevision != null)
                 {
-                    documentsViewModel.Add(new DocumentViewModel
+                    if (latestRevision.Meeting.GroupId == filter.DocumentGroup && document.Type.Id == filter.DocumentType)
                     {
-                        FileRevisionId = file.Id,
-                        FileRevisionTitle = file.Document.Title,
-                    });
+                        documentsViewModel.Add(new DocumentViewModel
+                        {
+                            FileRevisionId = latestRevision.Id,
+                            FileRevisionTitle = document.Title,
+                        });
+                    }
                 }
             }
             documentsViewModel = documentsViewModel.OrderBy(d => d.FileRevisionTitle).ToList();
@@ -303,8 +308,8 @@ namespace Nato.Cms.App.Web.Controllers
             var user = GetCurrentLogedInUser();
             return GetRepository<ActionItemResponse>()
                 .Get(air => air.MeetingActionItem.ActionItem.Id == actionItemId)
-                .OrderBy(air => air.Documents.Document.Title)
-                .Select(air => air.Documents.Document.Title)
+                .OrderBy(air => air.Revision.Document.Title)
+                .Select(air => air.Revision.Document.Title)
                 .ToList();
         }
 
