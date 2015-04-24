@@ -1,7 +1,10 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.Common;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.WordDocumentGeneration;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
@@ -22,8 +25,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor with simple repository pattern.
         /// </summary>
         /// <param name="repository"></param>
-        public MeetingFileController(UnitOfWork unitofWork)
-            : base(unitofWork)
+        public MeetingFileController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
 
         }
@@ -173,11 +176,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             XElement Response = new XElement("Response",
                 new XElement("Ntion", actionItemResponse.User.GetParticipatingEntity().Abbreviation));
-            Response.Add(new XElement("DocumentName", actionItemResponse.Documents.Title));
-            Response.Add(new XElement("FileName", actionItemResponse.Documents.Name));
-            Response.Add(new XElement("Classification", actionItemResponse.Documents.Classification.Name));
-            Response.Add(new XElement("Releasability", actionItemResponse.Documents.Releasability.Name));
-            // Response.Add(new XElement("ResponseDate", actionItemResponse..ToString("dd-MMM-yyyy")));
+            Response.Add(new XElement("DocumentName", actionItemResponse.Revision.Document.Title));
+            Response.Add(new XElement("FileName", actionItemResponse.Revision.File.Name));
+            Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
+            Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.Name));
             Response.Add(new XElement("MeetingSubmitted", actionItemResponse.MeetingActionItem.MeetingId));
             return Response;
         }
