@@ -48,8 +48,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public List<AgendaItemResponseViewModel> ResponsesReceived { get; set; }
 
+
+
         /// <summary>
-        /// 
+        /// Whether the HoD can respond or not.
         /// </summary>
         public bool CanRespond { get; set; }
 
