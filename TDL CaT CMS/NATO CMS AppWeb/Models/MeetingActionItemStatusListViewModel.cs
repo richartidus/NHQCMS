@@ -48,7 +48,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public List<AgendaItemResponseViewModel> ResponsesReceived { get; set; }
 
-
+        /// <summary>
+        /// Whether the Action Item is Open or Closed.
+        /// </summary>
+        public bool OpenClosed { get; set; }
 
         /// <summary>
         /// Whether the HoD can respond or not.

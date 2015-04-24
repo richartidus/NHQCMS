@@ -1,7 +1,7 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
 <script>
-    (function(){
+    (function () {
         var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
 
         $('#currentMeeting').on("change", function () {
@@ -21,7 +21,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
     <thead>
         <tr class="active">
             <th class="col-md-1">AI No</th>
-            <th class="col-md-4">Action Item Description</th>
+            <th class="col-md-3">Action Item Description</th>
             <th class="col-md-1">Actionees</th>
             <th class="col-md-1">Exemptions</th>
             <th class="col-md-1">Deadline</th>
@@ -30,6 +30,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
             {
                 <th class="col-md-1">Action</th>
             }
+            <th class="col-md-1">Status</th>
         </tr>
     </thead>
 </table>
@@ -46,7 +47,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
             {
                 <tr>
                     <td class="col-md-1">@actionItem.MeetingNumber/@actionItem.ActionItemNumber</td>
-                    <td class="col-md-4">@actionItem.ActionItemDescription</td>
+                    <td class="col-md-3">@actionItem.ActionItemDescription</td>
                     <td class="col-md-1">
                         <strong>
                             @if (actionItem.NationsAndSCs)
@@ -59,11 +60,25 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                                 {
                                     if (actionItem.IncludedActionees.Count() == 1 || actionee == actionItem.IncludedActionees.Last())
                                     {
-                                        <span>@actionee.Abbreviation</span>
+                                        if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                        {
+                                            <span class="label label-primary">@actionee.Abbreviation</span>
+                                        }
+                                        else
+                                        {
+                                            <span>@actionee.Abbreviation</span>
+                                        }
                                     }
                                     else
                                     {
-                                        <span>@actionee.Abbreviation, </span>
+                                        if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                        {
+                                            <span class="label label-primary">@actionee.Abbreviation, </span>
+                                        }
+                                        else
+                                        {
+                                            <span>@actionee.Abbreviation, </span>
+                                        }
                                     }
                                 }
                             }
@@ -75,11 +90,25 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                             {
                                 if (actionItem.ExemptActionees.Count() == 1 || actionee == actionItem.ExemptActionees.Last())
                                 {
-                                    <span>@actionee.Abbreviation</span>
+                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                    {
+                                        <span class="label label-danger">@actionee.Abbreviation</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@actionee.Abbreviation</span>
+                                    }
                                 }
                                 else
                                 {
-                                    <span>@actionee.Abbreviation, </span>
+                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                    {
+                                        <span class="label label-danger">@actionee.Abbreviation, </span>
+                                    }
+                                    else
+                                    {
+                                        <span>@actionee.Abbreviation, </span>
+                                    }
                                 }
                             }
                         </strong>
@@ -109,6 +138,20 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                             }
                         </td>
                     }
+
+                    @if (actionItem.OpenClosed == true)
+                    {
+                        <td class="col-md-1 text-center success">
+                            <strong class="alert-success">Open</strong>
+                        </td>
+                    }
+                    else
+                    {
+                        <td class="col-md-1 text-center danger">
+                            <strong class="alert-danger">Closed</strong>
+                        </td>
+                    }
+
                 </tr>
             }
         }
