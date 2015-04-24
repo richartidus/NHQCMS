@@ -518,10 +518,6 @@
     <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.Designer.cs">
       <DependentUpon>201504151035010_AddedStatusPropertyToMeetingActionItem.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201504221202596_MeetingActionItemAddOpenClosed.cs" />
-    <Compile Include="Migrations\201504221202596_MeetingActionItemAddOpenClosed.Designer.cs">
-      <DependentUpon>201504221202596_MeetingActionItemAddOpenClosed.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201503120922138_CorrectedConfigTargetEditionConstraints.cs" />
     <Compile Include="Migrations\201503120922138_CorrectedConfigTargetEditionConstraints.Designer.cs">
       <DependentUpon>201503120922138_CorrectedConfigTargetEditionConstraints.cs</DependentUpon>
@@ -1184,9 +1180,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.resx">
       <DependentUpon>201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201504221202596_MeetingActionItemAddOpenClosed.resx">
-      <DependentUpon>201504221202596_MeetingActionItemAddOpenClosed.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.resx">
       <DependentUpon>201503111339007_removeRequiredConstraintForAuthor.cs</DependentUpon>

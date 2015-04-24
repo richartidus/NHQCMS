@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingNumber = currentMeeting.Number;
                 var meetingGroup = currentMeeting.Group.Name;
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
-                actionItemListViewModel.ParticipatingEntity = DocumentOwner.Abbreviation.ToUpper();
+                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().ParticipatingEntity.Abbreviation;
             }
             return View("Index", actionItemListViewModel);
         }
@@ -258,7 +258,7 @@ namespace Nato.Cms.App.Web.Controllers
             var user = GetCurrentLogedInUser();
             var Documents = GetRepository<Document>().Get()
                 .Where(fr => fr.Originator.Id == user.CmsUser.GetParticipatingEntity().Id);
-            
+
             foreach (var document in Documents)
             {
                 var latestRevision = document.GetLatestRevision();
