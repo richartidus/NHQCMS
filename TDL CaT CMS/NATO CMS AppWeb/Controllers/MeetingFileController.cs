@@ -1,4 +1,5 @@
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.WordAutomation.Archiving;
@@ -12,9 +13,11 @@ using Nato.Cms.Models.Domain.WordDocumentGeneration;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Web.Mvc;
 using System.Xml.Linq;
 
@@ -33,6 +36,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Contains each line of the error log file contained within the root of the .zip file.
+        /// </summary>
+        private List<string> ErrorLogLines = new List<string>();
+
+        /// <summary>
         /// Generates the .zip containing all the documents for a Meeting.
         /// </summary>
         /// <param name="id">A Meeting Id.</param>
@@ -45,6 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 GenerateFolderTree(zipFile);
                 PopulateFolders(id, zipFile);
+                WriteOutErrors(zipFile);
                 zipFile.Save(memoryStream);
                 memoryStream.Seek(0, SeekOrigin.Begin);
             }
@@ -81,6 +90,31 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateAgendaReferences(id, zipFile);
         }
 
+        /// <summary>
+        /// Once the <see cref="ErrorLogLines"/> has been populated, write out the 
+        /// error .txt file to the .zip file.
+        /// </summary>
+        /// <param name="zipFile">To be downloaded to the user.</param>
+        private void WriteOutErrors(DotNetZipWrapper zipFile)
+        {
+            var errors = ErrorLogLines.ToArray();
+            var documentPath = "Error log.txt";
+            var memoryStream = new MemoryStream();
+            var sw = new StreamWriter(memoryStream);
+            foreach (string line in errors)
+            {
+                sw.WriteLine(line + Environment.NewLine);
+            }
+            sw.Flush();
+            memoryStream.Seek(0, SeekOrigin.Begin);
+            zipFile.AddFile(memoryStream, documentPath);
+        }
+
+        /// <summary>
+        /// Gets the References from SharePoint and adds them to the .zip file. 
+        /// </summary>
+        /// <param name="id">The Id of the Meeting.</param>
+        /// <param name="zipFile">The zip file that is returned to the user.</param>
         private void PopulateAgendaReferences(int id, DotNetZipWrapper zipFile)
         {
             var references = GetRepository<AgendaReferences>().Get(ar => ar.AgendaItem.Section_Header.MeetingId == id);
@@ -95,9 +129,24 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (RevisionFileNotFoundException ex)
                 {
                     Logger.Log(ex.Message, LogEntry.LogType.Warn);
-
+                    var error = new ZipFileErrorLogViewModel
+                    {
+                        ExceptionMessage = ex.Message,
+                        Path = "/References/"
+                    };
+                    ErrorLogger(error);
                 }
             }
+        }
+
+        /// <summary>
+        /// Writes any errors out to a text file within the root of the Zip file.
+        /// </summary>
+        /// <param name="zipFile">The .zip file that is downloaded to the user.</param>
+        private void ErrorLogger(ZipFileErrorLogViewModel data)
+        {
+            var error = data.ExceptionMessage + ". Unable to add file to path " + data.Path;
+            ErrorLogLines.Add(error);
         }
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
@@ -111,7 +160,6 @@ namespace Nato.Cms.App.Web.Controllers
                 string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_Agenda, wordDoc.DocumentName);
                 zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
             }
-
         }
 
         private void PopulateActionItemStatusListFolder(int meetingId, DotNetZipWrapper zipFile)
