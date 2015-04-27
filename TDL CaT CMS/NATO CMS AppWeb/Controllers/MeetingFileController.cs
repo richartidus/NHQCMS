@@ -11,7 +11,6 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.WordDocumentGeneration;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem.AIDocumentWriters;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItemStatusDocument;
 using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
 using System.Collections.Generic;
 using System.IO;
@@ -56,26 +55,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Used for getting documents from the SharePoint server.
-        /// </summary>
-        /// <param name="revision">The Document Revision that is stored within the CMS database.</param>
-        /// <returns>A Stream containing the Word Document.</returns>
-        private Stream GetDocumentFromSharepoint(Revision revision)
-        {
-            var document = default(Stream);
-            try
-            {
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-                document = documentSharePointConnector.GetRevisionStream(revision);
-            }
-            catch (RevisionFileNotFoundException)
-            {
-                throw;
-            }
-            return document;
-        }
-
-        /// <summary>
         /// Returns the word document based on a meeting.
         /// </summary>
         /// <param name="id">A meeting Id</param>
@@ -90,10 +69,35 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
+        /// <summary>
+        /// Contains methods which populate relevant folders within the .zip file.
+        /// </summary>
+        /// <param name="id">A Meeting Id for selecting the correct Document from the Database.</param>
+        /// <param name="zipFile">The .zip file that is downloaded to the users machine.</param>
         private void PopulateFolders(int id, DotNetZipWrapper zipFile)
         {
             PopulateAgendaFolder(id, zipFile);
             PopulateActionItemStatusListFolder(id, zipFile);
+            PopulateAgendaReferences(id, zipFile);
+        }
+
+        private void PopulateAgendaReferences(int id, DotNetZipWrapper zipFile)
+        {
+            var references = GetRepository<AgendaReferences>().Get(ar => ar.AgendaItem.Section_Header.MeetingId == id);
+            foreach (var reference in references)
+            {
+                try
+                {
+                    var wordDoc = GetDocumentFromSharepoint(reference.Revision);
+                    string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.ReferenceDirectory, reference.Revision.File.Name);
+                    zipFile.AddFile(wordDoc, agendaLocationInZip);
+                }
+                catch (RevisionFileNotFoundException ex)
+                {
+                    Logger.Log(ex.Message, LogEntry.LogType.Warn);
+
+                }
+            }
         }
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
@@ -252,7 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="zipFile">Passed by reference.</param>
         private void GenerateFolderTree(DotNetZipWrapper zipFile)
         {
-            // Create Agenda directory(s).
+            // Create Agenda directories.
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory);
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory_Agenda);
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList);
@@ -261,7 +265,7 @@ namespace Nato.Cms.App.Web.Controllers
             // Create Reference Directory.
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.ReferenceDirectory);
 
-            // Create Submission Directory(s).
+            // Create Submission directories.
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory);
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps);
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps);
@@ -277,5 +281,24 @@ namespace Nato.Cms.App.Web.Controllers
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.DLCPsNoRevisions_ML);
         }
 
+        /// <summary>
+        /// Used for getting documents from the SharePoint server.
+        /// </summary>
+        /// <param name="revision">The Document Revision that is stored within the CMS database.</param>
+        /// <returns>A Stream containing the Word Document.</returns>
+        private Stream GetDocumentFromSharepoint(Revision revision)
+        {
+            var document = default(Stream);
+            try
+            {
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                document = documentSharePointConnector.GetRevisionStream(revision);
+            }
+            catch (RevisionFileNotFoundException ex)
+            {
+                throw;
+            }
+            return document;
+        }
     }
 }

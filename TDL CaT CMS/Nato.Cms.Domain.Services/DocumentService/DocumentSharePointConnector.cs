@@ -274,7 +274,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var file = GetRevisionFile(revision);
 
             var streamResult = file.OpenBinaryStream();
-            m_context.ExecuteQuery();
+            try
+            {
+                m_context.ExecuteQuery();
+            }
+            catch (ServerException ex)
+            {
+                if (ex.ServerErrorCode == SharePointErrorCode.COULD_NOT_OPEN_FILE)
+                {
+                    throw new RevisionFileNotFoundException(ex.Message);
+                }
+                else
+                {
+                    throw;
+                }
+            }
 
             return streamResult.Value;
         }
