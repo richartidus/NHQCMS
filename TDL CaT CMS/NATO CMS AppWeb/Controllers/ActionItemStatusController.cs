@@ -101,6 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingNumber = currentMeeting.Number;
                 var meetingGroup = currentMeeting.Group.Name;
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
+                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().ParticipatingEntity.Abbreviation;
             }
             return View("Index", actionItemListViewModel);
         }
@@ -342,7 +343,8 @@ namespace Nato.Cms.App.Web.Controllers
                     SilenceProcedure = actionItem.SilenceProcedure,
                     NationsAndSCs = actionItem.All,
                     DocumentNames = GetDocumentsSubmittedForActionItem(actionItem.ActionItem.Id),
-                    MeetingId = actionItem.MeetingId
+                    MeetingId = actionItem.MeetingId,
+                    OpenClosed = actionItem.OpenClosed,
                 };
                 KeepTrackOfMetingNumbersUsed(actionItem.ActionItem.Meeting.Number);
                 actionItemResponseViewModel.Add(actionItemStatus);
