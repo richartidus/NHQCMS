@@ -20,7 +20,7 @@ namespace SharePointTemplates.PublishedDocumentToPdfEventReceiver
         public override void ItemAdded(SPItemEventProperties properties)
         {
             base.ItemAdded(properties);
-
+            
             var itemFile = properties.ListItem.File;
             if (SpFileDocumentConverter.CanConvertFile(itemFile))
             {
@@ -31,6 +31,7 @@ namespace SharePointTemplates.PublishedDocumentToPdfEventReceiver
                 var pdfUrl = fileConverter.GenerateUrlForPdf();
 
                 properties.List.RootFolder.Files.Add(pdfUrl, pdfStream);
+                properties.ListItem.Delete();
             }
         }
     }

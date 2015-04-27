@@ -38,14 +38,14 @@ namespace SharePointTemplates.Services
         /// <exception cref="UnsupportedFileTypeException">Thrown if original file type is unsupported.</exception>
         public SpFileDocumentConverter(SPFile originalFile, SPUserToken userToken)
         {
-            if (CanConvertFile(originalFile))
+            OriginalFile = originalFile;
+            if (!CanConvertFile(OriginalFile))
             {
                 throw new UnsupportedFileTypeException(string.Format(
                     "Files with extension '{0}' are not supported.",
                     GetOriginalFileExtension()));
             }
 
-            OriginalFile = originalFile;
             SyncConverter = GetSyncConverterWithUserToken(userToken);
         }
 
@@ -92,7 +92,7 @@ namespace SharePointTemplates.Services
         {
             var pdfFileName = string.Format("{0}{1}{2}",
                 GetOriginalFileFolderUrl(),
-                WebUtility.UrlEncode(GetOriginalFileName()),
+                GetOriginalFileName(),
                 GetPdfExtension());
             return pdfFileName;
         }
@@ -136,9 +136,13 @@ namespace SharePointTemplates.Services
         /// <returns>True if file type is supported, false otherwise.</returns>
         public static bool CanConvertFile(SPFile file)
         {
-            var extension = GetExtension(file.Name);
+            if (file == null || file.Name == null)
+            {
+                return false;
+            }
 
-            return !GetSupportedInputExtensions().Contains(extension);
+            var extension = GetExtension(file.Name);
+            return GetSupportedInputExtensions().Contains<string>(extension, StringComparer.InvariantCultureIgnoreCase);
         }
 
         /// <summary>
