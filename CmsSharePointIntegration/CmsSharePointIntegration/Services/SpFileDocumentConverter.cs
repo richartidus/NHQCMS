@@ -1,5 +1,6 @@
 using Microsoft.Office.Word.Server.Conversions;
 using Microsoft.SharePoint;
+using SharePointTemplates.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -90,7 +91,7 @@ namespace SharePointTemplates.Services
         /// <returns>URL of the file as a PDF stored in the same folder as the input file.</returns>
         public string GenerateUrlForPdf()
         {
-            var pdfFileName = string.Format("{0}{1}{2}",
+            var pdfFileName = string.Format("{0}/{1}{2}",
                 GetOriginalFileFolderUrl(),
                 GetOriginalFileName(),
                 GetPdfExtension());

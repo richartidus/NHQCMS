@@ -55,9 +55,10 @@
     <Reference Include="Microsoft.SharePoint.Client.ServerRuntime" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Exceptions\MissingPropertyException.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="EventReceivers\PublishedDocumentToPdfEventReceiver\PublishedDocumentToPdfEventReceiver.cs" />
-    <Compile Include="Services\UnsupportedFileTypeException.cs" />
+    <Compile Include="Exceptions\UnsupportedFileTypeException.cs" />
     <Compile Include="Services\SpFileDocumentConverter.cs" />
   </ItemGroup>
   <ItemGroup>
