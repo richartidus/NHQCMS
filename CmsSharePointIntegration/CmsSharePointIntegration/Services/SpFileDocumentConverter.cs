@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -37,7 +38,7 @@ namespace SharePointTemplates.Services
         /// <exception cref="UnsupportedFileTypeException">Thrown if original file type is unsupported.</exception>
         public SpFileDocumentConverter(SPFile originalFile, SPUserToken userToken)
         {
-            if (ValidateSharePointFile(originalFile))
+            if (CanConvertFile(originalFile))
             {
                 throw new UnsupportedFileTypeException(string.Format(
                     "Files with extension '{0}' are not supported.",
@@ -46,6 +47,24 @@ namespace SharePointTemplates.Services
 
             OriginalFile = originalFile;
             SyncConverter = GetSyncConverterWithUserToken(userToken);
+        }
+
+        /// <summary>
+        /// Gets the URL of the folder containing the original SharePoint file.
+        /// </summary>
+        /// <returns>Site-relative URL to the folder containing the input file.</returns>
+        public string GetOriginalFileFolderUrl()
+        {
+            return OriginalFile.ParentFolder.Url;
+        }
+
+        /// <summary>
+        /// Gets the file name of the original file without the extension.
+        /// </summary>
+        /// <returns>File name of input file without extension.</returns>
+        public string GetOriginalFileName()
+        {
+            return Path.GetFileNameWithoutExtension(OriginalFile.Name);
         }
 
         /// <summary>
@@ -63,6 +82,19 @@ namespace SharePointTemplates.Services
             }
 
             return convertedStream;
+        }
+
+        /// <summary>
+        /// Gets the URL for the input file if it is converted to PDF.
+        /// </summary>
+        /// <returns>URL of the file as a PDF stored in the same folder as the input file.</returns>
+        public string GenerateUrlForPdf()
+        {
+            var pdfFileName = string.Format("{0}{1}{2}",
+                GetOriginalFileFolderUrl(),
+                WebUtility.UrlEncode(GetOriginalFileName()),
+                GetPdfExtension());
+            return pdfFileName;
         }
 
         /// <summary>
@@ -102,11 +134,20 @@ namespace SharePointTemplates.Services
         /// </summary>
         /// <param name="file">The file to convert from.</param>
         /// <returns>True if file type is supported, false otherwise.</returns>
-        public static bool ValidateSharePointFile(SPFile file)
+        public static bool CanConvertFile(SPFile file)
         {
             var extension = GetExtension(file.Name);
 
             return !GetSupportedInputExtensions().Contains(extension);
+        }
+
+        /// <summary>
+        /// Gets the extension for PDF files.
+        /// </summary>
+        /// <returns>Extension for PDF files (including dot).</returns>
+        public static string GetPdfExtension()
+        {
+            return ".pdf";
         }
 
         /// <summary>

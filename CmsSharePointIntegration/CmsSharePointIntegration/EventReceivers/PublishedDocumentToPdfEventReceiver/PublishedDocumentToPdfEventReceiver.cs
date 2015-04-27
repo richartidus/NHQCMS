@@ -22,14 +22,16 @@ namespace SharePointTemplates.PublishedDocumentToPdfEventReceiver
             base.ItemAdded(properties);
 
             var itemFile = properties.ListItem.File;
-            if(SpFileDocumentConverter.ValidateSharePointFile(itemFile)){
+            if (SpFileDocumentConverter.CanConvertFile(itemFile))
+            {
                 var userToken = properties.OriginatingUserToken;
                 var fileConverter = new SpFileDocumentConverter(itemFile, properties.OriginatingUserToken);
 
                 var pdfStream = fileConverter.ConvertToPdf();
+                var pdfUrl = fileConverter.GenerateUrlForPdf();
+
+                properties.List.RootFolder.Files.Add(pdfUrl, pdfStream);
             }
         }
-
-        
     }
 }
