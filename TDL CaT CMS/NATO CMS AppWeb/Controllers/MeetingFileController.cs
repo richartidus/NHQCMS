@@ -3,6 +3,8 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -51,6 +53,26 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 FileDownloadName = GenerateDownloadName(id)
             };
+        }
+
+        /// <summary>
+        /// Used for getting documents from the SharePoint server.
+        /// </summary>
+        /// <param name="revision">The Document Revision that is stored within the CMS database.</param>
+        /// <returns>A Stream containing the Word Document.</returns>
+        private Stream GetDocumentFromSharepoint(Revision revision)
+        {
+            var document = default(Stream);
+            try
+            {
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                document = documentSharePointConnector.GetRevisionStream(revision);
+            }
+            catch (RevisionFileNotFoundException)
+            {
+                throw;
+            }
+            return document;
         }
 
         /// <summary>
