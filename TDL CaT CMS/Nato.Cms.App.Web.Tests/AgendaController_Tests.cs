@@ -515,8 +515,10 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void Find_List_Of_Document_Types_Based_On_Group()
         {
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
+            mockFacade.DefaultValue = DefaultValue.Mock;
+
+            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
 
             var result = controller.GetListOfDocumentTypes();
 

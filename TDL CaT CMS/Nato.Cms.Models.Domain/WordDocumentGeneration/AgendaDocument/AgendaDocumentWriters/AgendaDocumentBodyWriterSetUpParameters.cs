@@ -18,5 +18,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDoc
         public IMeetingActionWriter MeetingActionWriter { get; set; }
 
         public IAgendaReferenceWriter ReferenceWriter { get; set; }
+
+        public IAgendaActionItemWriter ActionItemWriter { get; set; }
     }
 }
