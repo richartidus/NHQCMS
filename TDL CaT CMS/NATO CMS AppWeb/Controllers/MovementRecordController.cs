@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// If no Meeting Id is supplied to the Index route, then the user is redirected to the latest meeting.
         /// </summary>
         /// <param name="id">Meeting Id.</param>
-        /// <returns>Returns the Movement Record for the given meeting.</returns>
+        /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
         public ActionResult Index()
         {
             var meetings = GetRepository<Meeting>()
@@ -47,6 +47,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Contains the model for the Movement Record.
+        /// </summary>
+        /// <param name="id">Meeting Id related to the Movement Record to be returned.</param>
+        /// <returns>Movement Record View Model.</returns>
         private MovementRecordViewModel PopulateViewModel(int id)
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
@@ -61,8 +66,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Generates the meeting numbers.
         /// </summary>
-        /// <param name="minimumMeetingDate"></param>
-        /// <returns></returns>
+        /// <param name="minimumMeetingDate">Date of the oldest meeting to be returned.</param>
+        /// <returns>List of meetings since a given date/time.</returns>
         private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate)
         {
             var meetings = new SelectList(GetRepository<Meeting>()
