@@ -239,6 +239,7 @@
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocumentPartialViewModel.cs" />
     <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
