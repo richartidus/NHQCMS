@@ -57,6 +57,7 @@ namespace Nato.Cms.Models.Domain.NTDLIP
             DataLinkId = dataLink.Id;
             DataLink = dataLink;
             DataLinkImplementationPriority = priority;
+            PriorityId = priority.Id;
         }
 
         /// <summary>

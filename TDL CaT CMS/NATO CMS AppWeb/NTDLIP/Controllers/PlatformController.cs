@@ -143,12 +143,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         public ActionResult EditLink(DataLinkViewModel model)
         {
-            var dataLinkRepo = GetRepository<DataLink>();
             var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
-            var domainDataLinkModel = ConvertDataLinkToDomainModel(model);
+            model.ImplementationDetail.DataLinkID = model.DataLinkID;
             var domainDataImplementationModel = ConvertDataLinkImplementationToDomain(model.ImplementationDetail);
             dataImplementationRepo.Save(domainDataImplementationModel);
-            dataLinkRepo.Save(domainDataLinkModel);
             return RedirectToAction("ViewDetails", new { @platformId = domainDataImplementationModel.PlatformId });
 
         }
@@ -580,12 +578,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
 
+        /// <summary>
+        /// Converts the data link implementation to a domain model.
+        /// </summary>
+        /// <param name="model">Data Link Implementation View Model to convert to a Domain model</param>
+        /// <returns>Domain model of the Data Link Implementation</returns>
         public DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(DataLinkImplementationViewModel model)
         {
             var platform = GetRepository<Platform>().Get(model.PlatformID);
             var dataLink = GetRepository<DataLink>().Get(model.DataLinkID);
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityID);
-            var domainModel = new DataLinkImplementationDetail(platform, dataLink, priority)
+            var domainModel = new DataLinkImplementationDetail(platform, dataLink, priority, model.Id)
             {
                 EndDate = new DateTime(model.EndDate, 1, 1),
                 StartDate = new DateTime(model.StartDate, 1, 1)
