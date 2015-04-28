@@ -179,7 +179,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 }
                 else
                 {
-                    result = result = PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
+                    result = PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
                 }
             }
             else
