@@ -161,6 +161,7 @@
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
+    <Compile Include="Controllers\MovementRecordController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
     <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
@@ -742,6 +743,7 @@
     <Content Include="Views\Submissions\MeetingList.cshtml" />
     <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
     <Content Include="Views\Documents\Drafts.cshtml" />
+    <Content Include="Views\MovementRecord\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
