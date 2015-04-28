@@ -22,7 +22,6 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem
         /// <returns></returns>
         public static AiStatusListWordDocument GenerateStandardWordDocument(XDocument actionItemReportXml)
         {
-
             string reportName = DetermineWordFileName(actionItemReportXml);
             WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
             IActionItemReferenceWriter refWriter = new StandardActionItemReferenceWriter();

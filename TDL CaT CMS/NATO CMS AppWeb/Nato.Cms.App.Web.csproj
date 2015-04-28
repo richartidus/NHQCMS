@@ -177,6 +177,7 @@
     <Compile Include="Controllers\MeetingDocumentController.cs" />
     <Compile Include="Controllers\ProposalSearchController.cs" />
     <Compile Include="Controllers\CmsController.cs" />
+    <Compile Include="Controllers\MeetingFileController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
@@ -192,7 +193,6 @@
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute.cs" />
     <Compile Include="Helpers\AccountHelper.cs" />
-    <Compile Include="Helpers\ControllerExtensions.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
     <Compile Include="Helpers\HomeViewHelper.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
@@ -265,6 +265,7 @@
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
+    <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\ReportReferencesViewModel.cs" />

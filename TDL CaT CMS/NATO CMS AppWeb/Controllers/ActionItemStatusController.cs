@@ -199,7 +199,7 @@ namespace Nato.Cms.App.Web.Controllers
             var response = new ActionItemResponse
             {
                 UserId = GetCurrentLogedInUser().CmsUser.Id,
-                MeetingAgendaItemId = viewModel.ActionItemId,
+                MeetingActionItemId = viewModel.ActionItemId,
                 RevisionId = viewModel.RevisionId
             };
             GetRepository<ActionItemResponse>().Save(response);
@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(bool);
             var documents = GetRepository<ActionItemResponse>()
-                .Get(r => r.MeetingAgendaItemId == viewModel.ActionItemId);
+                .Get(r => r.MeetingActionItemId == viewModel.ActionItemId);
             foreach (var document in documents)
             {
                 if (document.RevisionId == viewModel.RevisionId)
@@ -258,7 +258,7 @@ namespace Nato.Cms.App.Web.Controllers
             var user = GetCurrentLogedInUser();
             var Documents = GetRepository<Document>().Get()
                 .Where(fr => fr.Originator.Id == user.CmsUser.GetParticipatingEntity().Id);
-            
+
             foreach (var document in Documents)
             {
                 var latestRevision = document.GetLatestRevision();

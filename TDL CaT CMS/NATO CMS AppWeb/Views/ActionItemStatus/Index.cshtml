@@ -1,5 +1,10 @@
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
+
+<div class="pull-right">
+@Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = (ViewContext.RouteData.Values["Id"]) }, new { @class = "btn btn-sm btn-primary" })
+</div>
+
 <script>
     (function () {
         var currentMeetingId = '@(ViewContext.RouteData.Values["Id"])';
@@ -16,6 +21,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 </script>
 <hr />
 <h2>@Model.DocumentTitle Meeting Action Item Status List</h2>
+
 <br />
 <table class="table table-bordered">
     <thead>
@@ -73,7 +79,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                                     {
                                         if (Model.ParticipatingEntity == actionee.Abbreviation)
                                         {
-                                            <span class="label label-primary">@actionee.Abbreviation, </span>
+                                            <span class="label label-primary">@actionee.Abbreviation,</span> 
                                         }
                                         else
                                         {
@@ -103,7 +109,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                                 {
                                     if (Model.ParticipatingEntity == actionee.Abbreviation)
                                     {
-                                        <span class="label label-danger">@actionee.Abbreviation, </span>
+                                        <span class="label label-danger">@actionee.Abbreviation,</span> 
                                     }
                                     else
                                     {
@@ -141,14 +147,14 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 
                     @if (actionItem.OpenClosed == true)
                     {
-                        <td class="col-md-1 text-center success">
-                            <strong class="alert-success">Open</strong>
+                        <td class="col-md-1 text-center warning">
+                            <strong class="alert-warning">Open</strong>
                         </td>
                     }
                     else
                     {
-                        <td class="col-md-1 text-center danger">
-                            <strong class="alert-danger">Closed</strong>
+                        <td class="col-md-1 text-center success">
+                            <strong class="alert-success">Closed</strong>
                         </td>
                     }
 

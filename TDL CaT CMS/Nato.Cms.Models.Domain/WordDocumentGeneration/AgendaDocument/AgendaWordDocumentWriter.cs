@@ -17,14 +17,17 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
         private Agenda m_Agenda = default(Agenda);
 
+        private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
+
         private IWordDocumentStyler m_documentStyler = default(IWordDocumentStyler);
 
-        internal AgendaWordDocument(Agenda agenda, string documentName, IWordDocumentStyler documentStyler, AgendaDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument)
+        internal AgendaWordDocument(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem, string documentName, IWordDocumentStyler documentStyler, AgendaDocumentBodyWriter documentBodyWriter, WordprocessingDocumentFacade wordDocument)
             : base(documentName, wordDocument)
         {
             m_documentBodyWriter = documentBodyWriter;
             m_Agenda = agenda;
             m_documentStyler = documentStyler;
+            m_meetingActionItem = meetingActionItem;
         }
 
         /// <summary>
@@ -45,7 +48,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             //write intro
             WriteIntroductionText();
             //write document body
-            m_documentBodyWriter.WriteDocumentBody(m_Agenda, WordDocumentFacade);
+            m_documentBodyWriter.WriteDocumentBody(m_Agenda, m_meetingActionItem, WordDocumentFacade);
         }
 
         private void WriteIntroductionText()
