@@ -8,6 +8,8 @@ namespace Nato.Cms.App.Web.Models
 {
     public class MovementRecordViewModel
     {
+        public int CurrentMeetingId { get; set; }
+
         public SelectList Meetings { get; set; }
     }
 }

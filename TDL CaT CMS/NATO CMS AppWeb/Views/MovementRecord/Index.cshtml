@@ -1,2 +1,17 @@
 @model Nato.Cms.App.Web.Models.MovementRecordViewModel
 Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
+
+<script>
+    (function () {
+        var currentMeetingId = '@Model.CurrentMeetingId';
+
+        $('#currentMeeting').on("change", function () {
+            var selectedMeeting = $('#currentMeeting :selected').val();
+            window.location.href = "/MovementRecord/Index/" + selectedMeeting;
+        });
+
+        $(document).ready(function () {
+            $('#currentMeeting').val(currentMeetingId);
+        });
+    }());
+</script>
