@@ -1,140 +1,272 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.MembershipService;
-using User = Nato.Cms.Models.Domain.User;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Group = Nato.Cms.Models.Domain.Group;
+using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for working with existing documents.
+    /// </summary>
     public class DocumentsController : CmsController
     {
-       
-        private readonly IMembershipService _membershipService;
-        private readonly ProfileService _profileService;
-
-        private readonly ILogger m_logger;
+        /// <summary>
+        /// Service for handling mail messages.
+        /// </summary>
+        private readonly IMailHandler m_mailHandler;
 
         /// <summary>
-        /// 
+        /// Service for generating system URLs.
         /// </summary>
-        /// <param name="repositoryFacade"></param>
-        /// <param name="membershipService"></param>
-        /// <param name="profileService"></param>
-        /// <param name="logger"></param>
-        public DocumentsController(UnitOfWork unitOfWork, IMembershipService membershipService, ProfileService profileService, ILogger logger):base(unitOfWork)
-        {
-            
-            _membershipService = membershipService;
-            _profileService = profileService;
-            m_logger = logger;
-        }
+        private readonly IUrlService m_urlService;
 
-        #region View Actions
         /// <summary>
-        /// 
+        /// Creates a new instance of the Documents controller.
         /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
-        [GroupSideBar("groupId")]
-        public ActionResult Index(int groupId)
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
+        /// <param name="membershipService">Service to use for interacting with ASP.NET membership.</param>
+        /// <param name="profileService">Service to use for interacting with ASP.NET profiles.</param>
+        /// <param name="mailHandler">Service to use for sending emails.</param>
+        /// <param name="urlService">Service to use for creating URLs to the system.</param>
+        public DocumentsController(ILogger logger, UnitOfWork unitOfWork,
+            IMembershipService membershipService, IProfileService profileService,
+            IMailHandler mailHandler, IUrlService urlService)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
-            User user = GetRepository<User>().Get().First(u =>u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService,
-                                GetRepository<User>(), GetRepository<Account>()).CmsUser));
-            var fullDocList = GetRepository<FileRevision>().Get().Where(f => f.Meeting.GroupId.Equals(groupId))
-                .Where(f => f.Status.Equals(FileStatus.Accepted) || f.Document.OriginatorId.Equals(user.Nationality.Id)).OrderBy(f => f.DocumentId);
-
-           List<DocumentsViewModel> documents = fullDocList.Skip(0).Take(20).Select(ConvertToViewModel).ToList();
-
-            if (documents.Any())
-            {
-                documents.First().Group = GetRepository<Nato.Cms.Models.Domain.Group>().Get(groupId).Name;
-                documents.First().GroupId = groupId;
-                documents.First().StartIndex = 0;
-                documents.First().MaxCount = fullDocList.Count();
-            }
-            else
-            {
-                documents.Add(new DocumentsViewModel
-                {
-                    Name = "No Documents in this group available for viewing.",
-                    Group = GetRepository<Nato.Cms.Models.Domain.Group>().Get(groupId).Name,
-                    GroupId = groupId
-                });
-            }
-            return View(documents);
+            m_mailHandler = mailHandler;
+            m_urlService = urlService;
         }
 
         /// <summary>
-        /// display list of pending documents
+        /// Display document details.
         /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
-        [GroupSideBar("groupId")]
-        public ActionResult PendingDocuments(int groupId)
+        /// <param name="id">Database ID of the document to show details of.</param>
+        /// <returns>View containing document details.</returns>
+        [RequireUserInGroupFromDocumentId("id")]
+        [GroupSideBar("id", GroupSource.DocumentFileId)]
+        public ActionResult Document(int id)
         {
-            User user = GetRepository<User>().Get()
-                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser));
-            
-            List<PendingDocumentsViewModel> pendingDocuments = (from d in GetRepository<Document>().Get()
-                join fr in GetRepository<FileRevision>().Get() on d.Id equals fr.DocumentId
-                where fr.Meeting.GroupId.Equals(groupId) where fr.Status.Equals(FileStatus.Pending) where d.OriginatorId.Equals(user.Nationality.Id)
-                select fr).OrderBy(fr=>fr.Id).Select(ConvertToPendingDocsViewModel).ToList();
+            var document = GetRepository<Document>().Get(id);
 
-            if (!pendingDocuments.Any())
-            {
-                pendingDocuments.Add(new PendingDocumentsViewModel { Name = "No Documents Pending." });
-            }
-            pendingDocuments.First().Group = GetRepository<Nato.Cms.Models.Domain.Group>().Get(groupId).Name;
-            pendingDocuments.First().Nation = user.Nationality.Name;
-            pendingDocuments.First().Role = (int)GetRepository<Account>().Get().First(a => a.User.Equals(user)).Role;
+            var builderFactory = new DocumentViewModelBuilderFactory();
+            var builder = builderFactory.GetBuilder(document);
+            var viewModel = builder.Build(document, GetCurrentUser(),
+                GetSharePointContext(), MembershipService, ProfileService, UnitOfWork);
 
-
-            return View(pendingDocuments);
+            return View(builder.ViewName, viewModel);
         }
 
         /// <summary>
-        /// Display document details
+        /// Gets a view containing a table of draft documents.
         /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        [GroupSideBar("docId", GroupSource.DocumentFileId)]
-        public ActionResult Document(int docId)
+        /// <param name="id">Database ID of the group to get the drafts for.</param>
+        /// <returns>View containing a table of draft documents the current user can view.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult Drafts(int id)
         {
-            bool fileNotFound = false;
-            Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
-            FileRevision docFile = GetRepository<FileRevision>().Get(docId);
-            DocumentsViewModel docView = ConvertToViewModel(docFile);
-            docView.FileExists = true;
-            string fileName = string.Format("{0}{1}", docFile.Name, docFile.FileType.FileExtension);
-            User user = GetRepository<User>().Get()
-                .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser));
+            var result = default(ActionResult);
+
             try
             {
-                docView.Available = SharePointFileHandler.CheckDocumentAvailability(fileName, docFile.Meeting.Group.Name,
-                    user.Email, cookie, m_logger);
+                var group = GetRepository<Group>().Get(id);
+                
+                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork);
+
+                var draftRevisions = documentLoader.GetDraftRevisionsForUser(group, GetCurrentUser());
+                draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
+
+                result = View("Drafts", GetDocumentDraftListViewModel(group, draftRevisions));
             }
-            catch (ServerException ex)
+            catch (EntityNotFoundException)
             {
-                if (ex.ServerErrorTypeName.Equals("System.IO.FileNotFoundException"))
+                result = HttpNotFound("Requested item could not be found.");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Checks the draft revision of a document out of SharePoint to the current user.
+        /// </summary>
+        /// <param name="id">The ID of the document within the database.</param>
+        /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
+        [HttpGet]
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult DraftCheckOut(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var currentUser = GetCurrentUser();
+
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                documentSharePointConnector.DraftCheckOut(document, currentUser);
+
+                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+                notificationService.NotifyDraftCheckedOut(document, currentUser);
+
+                TempData["CheckOutSuccess"] = true;
+                result = RedirectToAction("Document", new { id });
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.FILE_CHECKED_OUT)
                 {
-                    docView.Available = false;
-                    fileNotFound = true;
-                    docView.FileExists = false;
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Document Not Checked Out",
+                        Message = "The draft cannot be checked out as it has already been checked out."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Requested document does not contain a draft revision.");
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Discards a draft checkout for the current user.
+        /// </summary>
+        /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
+        /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
+        [HttpGet]
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult DraftDiscardCheckOut(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var currentUser = GetCurrentUser();
+                
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                documentSharePointConnector.DraftDiscardCheckOut(document, GetCurrentUser());
+
+                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+                notificationService.NotifyDraftCheckOutDiscarded(document, currentUser);
+
+                TempData["DiscardCheckOutSuccess"] = true;
+                result = RedirectToAction("Document", new { id });
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Downloads a draft revision of a document.
+        /// </summary>
+        /// <param name="id">ID of the document to get the draft revision of.</param>
+        /// <returns>Stream containing the draft document, or error view on failure.</returns>
+        [HttpGet]
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult ViewDraft(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var revision = document.GetDraft();
+
+                if (revision == null)
+                {
+                    throw new Exception("No draft revision.");
+                }
+
+                if (!DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group, document.Originator))
+                {
+                    throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
+                }
+
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentStream = documentSharePointConnector.GetDraftStream(revision);
+
+                result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
+                {
+                    FileDownloadName = revision.File.FullFileName
+                };
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
+
+            return result;
+        }
+
+        [HttpGet]
+        public ActionResult ViewRevision(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var revision = GetRepository<Revision>().Get(id);
+
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentStream = documentSharePointConnector.GetRevisionStream(revision);
+
+                result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
+                {
+                    FileDownloadName = revision.File.FullFileName
+                };
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.COULD_NOT_OPEN_FILE)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Electronic Copy Not Found",
+                        Message = "The electronic copy of the requested document could not be found."
+                    };
+                    result = errorView.ErrorViewResult;
                 }
                 else
                 {
@@ -142,75 +274,188 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            docView.Revisable = !fileNotFound && (docFile.Document.OriginatorId.Equals(user.Nationality.Id) && docFile.Status.Equals(FileStatus.Accepted));
-            
-            docView.Classification = GetRepository<Classification>().Get(docFile.ClassificationId).Name;
-            docView.Releasability = GetRepository<Releasability>().Get(docFile.ReleasabilityId).Name;
-            docView.Title = docFile.Title;
-            docView.UserRole = (int)GetRepository<Account>().Get().First(a => a.User.Equals(user)).Role;
-
-            if (docFile.Document.DocType.Abbreviation.Equals("CP"))
-            {
-                ChangeProposal cp = GetRepository<ChangeProposal>().Get(docFile.DocumentId);
-                docView.ConfigurationItem = cp.ConfigItem.Name;
-                
-                List<MovementHistory> movements = GetRepository<MovementHistory>().Get().Where(mh => mh.ChangePropId.Equals(cp.Id)).ToList();
-                docView.Movements = new List<MovementHistoryViewModel>(movements.Count);
-                foreach (MovementHistory movement in movements)
-                {
-                    docView.Movements.Add(new MovementHistoryViewModel
-                    {
-                        MovementName = movement.Movemnt.Name,
-                        MeetingNumber = GetRepository<Meeting>().Get(movement.MeetingId).Number,
-                        MovedTime = movement.MovedTime
-                    });
-                }
-                
-                docView.CommentSheets = (from fr in GetRepository<FileRevision>().Get()
-                                         join cs in GetRepository<CommentSheet>().Get() on fr.DocumentId equals cs.Id
-                    where cs.ChangePropId.Equals(cp.Id)
-                    select ConvertToCommentSheetViewModel(fr)).ToList();
-
-                List<MultiLinkDocument> multiLinks = (from fr in GetRepository<FileRevision>().Get()
-                                                      join ml in GetRepository<MultiLinkDocument>().Get() on fr.DocumentId equals ml.Id
-                    where ml.Id.Equals(cp.Id) select ml).ToList();
-
-                    if (multiLinks.Any())
-                    {
-                        docView.MlDocumentFiles = (from fr in GetRepository<FileRevision>().Get()
-                                                   join ml in GetRepository<MultiLinkDocument>().Get() on fr.DocumentId equals ml.Id
-                            where ml.MlNumber.Equals(multiLinks.First().MlNumber) select fr).ToList();
-                    }
-
-            }
-            docView.Revisions = GetRepository<FileRevision>().Get().Where(fr => fr.DocumentId.Equals(docFile.DocumentId))
-                    .Select(fr => ConvertToRevisionViewModel(fr, user)).ToList();
-
-            return View(docView);
+            return result;
         }
 
         /// <summary>
-        /// display checked out document view
+        /// Checks in a draft document.
         /// </summary>
-        /// <param name="documentId"></param>
-        /// <param name="uploaded"></param>
-        /// <returns></returns>
-        [GroupSideBar("documentId", GroupSource.DocumentFileId)]
-        public ActionResult CheckedOutDocument(int documentId, bool uploaded)
+        /// <param name="model">Model containing the draft document to check in.</param>
+        /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
+        [HttpPost]
+        [RequireUserInGroupFromDocumentId("Id")]
+        public ActionResult CheckInDraft(DocumentCheckInViewModel model)
         {
-            DocumentsViewModel model = ConvertToViewModel(GetRepository<FileRevision>().Get(documentId));
-            string fileLocation = string.Empty;
-            string fileName = string.Format("{0}{1}", model.Name, GetRepository<FileBase>().Get(documentId).FileType.FileExtension);
-            string result = string.Empty;
+            var result = default(ActionResult);
 
-            if (!uploaded)
-             result= LocalAndSharePointFileManager.CheckoutDocument(model.Group, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
+            try
+            {
+                var document = GetRepository<Document>().Get(model.Id);
+                var revision = document.GetDraft();
 
-            ViewBag.DocLocation = result.Equals(LocalAndSharePointFileManager.Success) ? fileLocation : result;
+                if (revision == null)
+                {
+                    throw new Exception("No draft revision.");
+                }
 
-            return View(model);
+                if (
+                    !DocumentSharePointConnector.UserCanEditDrafts(GetCurrentUser(), revision.Meeting.Group,
+                        document.Originator))
+                {
+                    throw new UnauthorizedAccessException(
+                        "User does not have the correct permissions to check in the draft.");
+                }
+
+                if (!CheckedUploadedFile(model.Document))
+                {
+                    throw new InvalidFileTypeException("Invalid file format.");
+                }
+
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
+                    UnitOfWork, GetCurrentUser());
+
+                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+                notificationService.NotifyDraftCheckedIn(document, GetCurrentUser());
+
+                TempData["CheckInSuccess"] = true;
+                result = RedirectToAction("Document", new { id = model.Id });
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_CHECKED_OUT_TO_USER)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Document Not Checked In",
+                        Message = "The draft cannot be checked in as it has already been checked in."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (InvalidFileTypeException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Invalid File Type",
+                    Message = "The system does not recognise the type of file uploaded and cannot continue."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (InconsistentContentTypeException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Inconsistent File Type",
+                    Message = "The uploaded file is not the same type as the currently stored file."
+                };
+                result = errorView.ErrorViewResult;
+            }
+
+            return result;
         }
 
+        /// <summary>
+        /// Gets the view model for the Drafts table view.
+        /// </summary>
+        /// <param name="group">The group the drafts table is for.</param>
+        /// <param name="draftRevisions">Draft revisions to use in the table.</param>
+        /// <returns>View model containing passed draft revisions.</returns>
+        private DocumentDraftListViewModel GetDocumentDraftListViewModel(Group group, IEnumerable<Revision> draftRevisions)
+        {
+            var viewModel = new DocumentDraftListViewModel
+            {
+                Group = group.Name,
+                Drafts = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
+            };
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Gets an enumerable of view models for a specific entry in the draft documents list.
+        /// </summary>
+        /// <param name="draftRevisions">Draft revisions to convert to view models.</param>
+        /// <returns>IEnumerable of view models for each draft revision.</returns>
+        private IEnumerable<DocumentDraftListItemViewModel> ConvertRevisionsToDocumentDraftViewModels(IEnumerable<Revision> draftRevisions)
+        {
+            var viewModels = draftRevisions.Select(revision => new DocumentDraftListItemViewModel
+            {
+                DocumentId = revision.Document.Id,
+                Title = revision.Document.Title,
+                DraftDocumentNumber = string.Format("{0}-R{1}", revision.Document.DocumentNumberBase, revision.RevisionNumber),
+                Classification = revision.Classification.Name,
+                Owner = revision.Document.Originator.Abbreviation,
+                Type = revision.Document.Type.Name
+            });
+
+            return viewModels;
+        }
+
+        /// <summary>
+        /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
+        /// </summary>
+        /// <param name="file">The uploaded file to verify.</param>
+        /// <returns>True if file type is in the system, false otherwise.</returns>
+        private bool CheckedUploadedFile(HttpPostedFileBase file)
+        {
+            var fileExtension = DocumentSharePointConnector.GetFileExtension(file.FileName);
+            var isValid = GetRepository<FileType>().Get(fileType =>
+                fileType.ContentType == file.ContentType
+                && fileType.Extension == fileExtension)
+                .Any();
+
+            return isValid;
+        }
+
+        /// <summary>
+        /// Send a request for a draft document to be published.
+        /// </summary>
+        /// <param name="id">ID of the document containing the draft to be published.</param>
+        /// <returns>Redirect to document page on success.</returns>
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult RequestPublish(int id)
+        {
+            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
+            draftRevision.Status = RevisionStatus.ApprovalPending;
+            GetRepository<Revision>().Save(draftRevision);
+
+            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+            notificationService.NotifyDraftPublishRequest(draftRevision.Document, GetCurrentUser());
+
+            TempData["RequestPublishSuccess"] = true;
+            return RedirectToAction("Document", new { id });
+        }
+
+        /// <summary>
+        /// Publish a draft document to its group.
+        /// </summary>
+        /// <param name="id">Database ID of the document containing a draft.</param>
+        /// <returns>Redirect to document view on success, error view otherwise.</returns>
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult PublishDraft(int id)
+        {
+            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
+
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+            documentSharePointConnector.PublishDraft(draftRevision);
+
+            draftRevision.Status = RevisionStatus.Approved;
+            GetRepository<Revision>().Save(draftRevision);
+
+            TempData["PublishSuccess"] = true;
+            return RedirectToAction("Document", new { id });
+        }
+
+        #region View Actions
         /// <summary>
         /// reject a pending document
         /// </summary>
@@ -218,345 +463,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult RejectDocument(int docId)
         {
-            FileRevision doc = GetRepository<FileRevision>().Get(docId);
-            doc.ChangeStatus(FileStatus.Draft);
-            GetRepository<FileBase>().Save(doc);
-            return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<FileRevision>().Get(docId).Meeting.GroupId });
-        }
-
-        /// <summary>
-        /// request a document to be published
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult RequestPublish(int docId)
-        {
-            FileRevision doc = GetRepository<FileRevision>().Get(docId);
-            doc.ChangeStatus(FileStatus.Pending);
-            GetRepository<FileBase>().Save(doc);
-
-            return RedirectToAction("Document", new { docId });
-        }
-
-        /// <summary>
-        /// publish a pending document
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult ApproveDocument(int docId)
-        {
-            FileRevision doc = GetRepository<FileRevision>().Get(docId);
-            FileType pdf = GetRepository<FileType>().Get().First(ft => ft.TypeName.Equals("PDF"));
-            FileType current = GetRepository<FileType>().Get(doc.Document.DocType.FileTypeId);
-            Cookie cookie = (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
-
-            // send existing document into the method, altered document is returned along with the result message
-            string result = LocalAndSharePointFileManager.PublishDocumentAsPdf(doc, pdf, current, cookie, out doc, m_logger);
-
-            if (!result.Equals(LocalAndSharePointFileManager.Success))
-            {
-                string error = string.Format("Unable to Publish Document at this time");
-
-                if (Session["error"] != null)
-                    Session["error"] = error;
-                else
-                    Session.Add("error", error);
-
-                return RedirectToAction("Error", "Home");
-            }
-
-            GetRepository<Document>().Save(doc.Document);
-            GetRepository<FileBase>().Save(doc);
-
-            if (doc.RevisionNumber > 0)
-            {
-                FileRevision lastRevision = GetRepository<FileRevision>().Get()
-                    .Where(rh =>rh.DocumentId.Equals(doc.DocumentId) && rh.RevisionNumber.Equals(doc.RevisionNumber - 1))
-                    .Select(rh => rh).First();
-                
-                List<DocumentVotingLink> lastLinks = GetRepository<DocumentVotingLink>().Get().Where(dv => dv.RevisionId.Equals(lastRevision.Id)).ToList();
-
-                if (lastLinks.Any())
-                {
-                    DocumentVotingLink lastLink = lastLinks.First();
-                    lastLink.EndVoting();
-                    GetRepository<DocumentVotingLink>().Save(lastLink);
-                }
-            }
-
-            if (doc.Document.DocType.Abbreviation.Equals("CP"))
-            {
-                List<VotingPeriod> activeVotes = GetRepository<VotingPeriod>().Get(doc.Meeting.Group).Where(v => v.Active).ToList();
-                if (activeVotes.Any())
-                {
-                    VotingPeriod vote = activeVotes.First();
-                    DocumentVotingLink link = new DocumentVotingLink(doc.Id, vote.Id, vote.PeriodEnd);
-                    GetRepository<DocumentVotingLink>().Save(link);
-                }
-            }
-
-            return RedirectToAction("PendingDocuments", new { groupId = GetRepository<FileRevision>().Get(docId).Meeting.GroupId });
-        }
-        #endregion
-
-        #region PostBacks
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="docName"></param>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult EditDocument(string docName, int docId)
-        {
-            FileRevision docFile = GetRepository<FileRevision>().Get(docId);
-            string fileLocation;
-            string fileName = string.Format("{0}{1}", docFile.Name, docFile.FileType.FileExtension);
-            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, true, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
-            ActionResult view = Json(new { view = Url.Action("CheckedOutDocument", "Documents", new { documentId = docId, uploaded = false }) });
-            if (!result.Equals(LocalAndSharePointFileManager.Success))
-            {
-                view = Json(result);
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="docName"></param>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult ViewDocument(string docName, int docId)
-        {
-            FileRevision docFile = GetRepository<FileRevision>().Get(docId);        
-            string fileLocation;
-            string fileName = string.Format("{0}{1}", docFile.Name, docFile.FileType.FileExtension);
-            string result = LocalAndSharePointFileManager.CheckoutDocument(docFile.Meeting.Group.Name, fileName, false, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], out fileLocation, m_logger);
-            ActionResult view = Json(new { filePath = fileLocation });
-            if (!result.Equals(LocalAndSharePointFileManager.Success))
-            {
-                view = Json(result);
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <param name="action"></param>
-        /// <param name="message"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult ButtonAction(int docId, int action, string message)
-        {
-            FileRevision docFile = GetRepository<FileRevision>().Get(docId);
-            ActionResult view = null;
-            string result;
-            string fileName = string.Format("{0}{1}", docFile.Name, docFile.FileType.FileExtension);
-            switch (action)
-            {
-                case (int)SharepointActionEnum.Discard:
-                    result = LocalAndSharePointFileManager.DiscardCheckoutAndDeleteLocalFile(docFile.Meeting.Group.Name, fileName, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE], m_logger);
-                    view = Json(result.Equals(LocalAndSharePointFileManager.Success)
-                        ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
-                    break;
-                case (int)SharepointActionEnum.CheckIn:
-                    result =
-                        LocalAndSharePointFileManager.CheckInDocumentChangesWithDescription(docFile.Meeting.Group.Name, fileName, message,
-                            GetRepository<User>().Get()
-                            .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser))
-                            .Email, (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE],m_logger);
-
-                    view = Json(result.Equals(LocalAndSharePointFileManager.Success)
-                            ? Url.Action("Index", "Documents", new { groupId = docFile.Meeting.Group.Id }) : result);
-                    break;
-            }
-
-            return view;
-        }
-
-
-
-        /// <summary>
-        /// upload updated document
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult Upload(DocumentsViewModel model)
-        {
-            int docId = model.DocId;
-            if (Request.Files.Count <= 0)
-                return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded = true });
-
-            HttpPostedFileBase file = Request.Files[0];
-
-            if (file == null || file.ContentLength <= 0)
-                return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded = true });
-
-            var docfile = GetRepository<FileRevision>().Get(docId);
-            
-            if (docfile != null)
-            {
-                string fileName = string.Format("{0}{1}", docfile.Name, docfile.FileType.FileExtension);
-                string truePath = Path.Combine(Server.MapPath(LocalAndSharePointFileManager.LocalPath), fileName);
-                string path = Path.Combine(truePath + ".temp");
-                file.SaveAs(path);
-                System.IO.File.Delete(truePath);
-                System.IO.File.Move(path, truePath);
-            }
-
-
-            return RedirectToAction("CheckedOutDocument", new { documentId = docId, uploaded = true });
-        }
-
-        /// <summary>
-        /// filter the documents list by the arguments
-        /// </summary>
-        /// <param name="docTypeId"></param>
-        /// <param name="configItemId"></param>
-        /// <param name="meetingId"></param>
-        /// <param name="classificationId"></param>
-        /// <param name="groupId"></param>
-        /// <param name="startIndex"></param>
-        /// <param name="startDate"></param>
-        /// <param name="endDate"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public PartialViewResult FilterDocuments(int? docTypeId, int? configItemId, int? meetingId, int? classificationId, int groupId, int startIndex, DateTime? startDate, DateTime? endDate)
-        {
-            IEnumerable<FileRevision> docs = GetRepository<FileRevision>().Get().Where(df => df.Meeting.GroupId == groupId)
-                    .Where(df => df.Status == FileStatus.Accepted || df.Document.OriginatorId.Equals(GetRepository<User>().Get()
-                    .First(u => u.Equals(SystemUser.GetCurrentUser(_membershipService, _profileService, GetRepository<User>(), GetRepository<Account>()).CmsUser))
-                    .Nationality.Id)).OrderBy(df => df.Id);
-            int maxCount;
-            List<ChangeProposal> changeProposals=null;
-            if (configItemId != null)
-            {
-                changeProposals = GetRepository<ChangeProposal>().Get().ToList();
-            }
-            docs = DocumentFilter.FilterDocumentsList(docTypeId, configItemId, meetingId, classificationId, docs.ToList(), startDate, endDate,changeProposals, out maxCount).Skip(startIndex).Take(20);
-            List<DocumentsViewModel> documents = docs.Select(ConvertToViewModel).ToList();
-
-            if (documents.Any())
-            {
-                documents.First().MaxCount = maxCount;
-            }
-            else
-            {
-                documents.Add(new DocumentsViewModel { Name = "No Documents in this group available for viewing." });
-            }
-
-            return PartialView("DisplayTemplates/_DocumentsDisplaytablePartial", documents);
-        }
-
-        /// <summary>
-        /// populates filters available for document selection
-        /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public PartialViewResult PopulateFilters(int groupId)
-        {
-            MultiLinkDocumentsViewModel model = new MultiLinkDocumentsViewModel
-            {
-                DocTypes = GetRepository<DocumentType>().Get().ToList(),
-                Items = GetRepository<ConfigurationItem>().Get().Where(ci => ci.GroupId.Equals(groupId)).ToList(),
-                Meetings = GetRepository<Meeting>().Get().Where(m => m.GroupId.Equals(groupId)).OrderByDescending(m => m.Start).ToList(),
-                Classifications = GetRepository<Classification>().Get().ToList(),
-                StartDate = new DateTime(),
-                EndDate = new DateTime()
-            };
-            return PartialView("_SelectionDropDownsPartial", model);
-        }
-
-
-        #endregion
-
-        #region Converters
-        /// <summary>
-        /// convert file object to DocumentsViewModel
-        /// </summary>
-        /// <param name="docFile"></param>
-        /// <returns></returns>
-        private DocumentsViewModel ConvertToViewModel(FileRevision docFile)
-        {
-            DocumentsViewModel docView = new DocumentsViewModel
-            {
-                Name = docFile.Name,
-                Revision = docFile.RevisionNumber,
-                Status = docFile.Status,
-                DocTypeId = docFile.Document.DocTypeId,
-                DocId = docFile.Id,
-                Group = docFile.Meeting.Group.Name,
-            };
-
-            return docView;
-        }
-
-
-        /// <summary>
-        /// Convert file object to PendingDocumentsViewModel
-        /// </summary>
-        /// <param name="file"></param>
-        /// <returns></returns>
-        private PendingDocumentsViewModel ConvertToPendingDocsViewModel(FileRevision file)
-        {
-            PendingDocumentsViewModel docView = new PendingDocumentsViewModel
-            {
-                docId = file.Id,
-                Name = file.Name,
-            };
-
-            return docView;
-        }
-
-        /// <summary>
-        /// convert revision object to RevisionViewModel
-        /// </summary>
-        /// <param name="revision"></param>
-        /// <param name="user"></param>
-        /// <returns></returns>
-        private RevisionHistoryViewModel ConvertToRevisionViewModel(FileRevision revision, User user)
-        {
-            RevisionHistoryViewModel viewModel = new RevisionHistoryViewModel
-            {
-                DocFile = revision,
-                MeetingNumber = revision.Meeting.Number,
-                RevisionDate = revision.UploadedDate,
-                RevisionNumber = revision.RevisionNumber,
-                linkAvailable = false,
-            };
-
-            if (user.Nationality.Id == revision.Document.OriginatorId || revision.Status == FileStatus.Accepted)
-                viewModel.linkAvailable = true;
-
-            return viewModel;
-        }
-
-        /// <summary>
-        /// convert comment sheet object to CommentSheetViewModel
-        /// </summary>
-        /// <param name="sheet"></param>
-        /// <returns></returns>
-        private CommentSheetViewModel ConvertToCommentSheetViewModel(FileRevision sheet)
-        {
-            CommentSheetViewModel model = new CommentSheetViewModel
-            {
-                AcceptedDate = sheet.AcceptedDate.Equals(FileBase.MinDateTime) ? "" : sheet.AcceptedDate.ToShortDateString(),
-                MeetingNumber = sheet.Meeting.Number,
-                Name = sheet.Name,
-                Nation = sheet.Document.Source.Abbreviation,
-                Status = Enum.GetName(typeof(CommentStatus), sheet.Status),
-                SheetId = sheet.Id
-            };
-
-            return model;
+            throw new NotImplementedException();
+            Revision doc = GetRepository<Revision>().Get(docId);
+            doc.Status = RevisionStatus.Draft;
+            GetRepository<Revision>().Save(doc);
+            return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
         }
         #endregion
     }

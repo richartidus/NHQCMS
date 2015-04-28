@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Parent ContentType: Document Revision (SharePointTemplates\DocumentRevision) (0x010100A4227B11226946D3AE103A1282F39DF3) -->
+  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3008F782F8AD37442128CDEE94166427FDA"
+               Name="Information Paper"
+               Group="NATO CMS Types"
+               Description="A Information Paper within the NATO CMS application."
+               Inherits="TRUE"
+               Version="0"
+               ReadOnly="TRUE">
+    <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/InformationPaper.docx" />
+  </ContentType>
+</Elements>

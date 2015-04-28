@@ -1,19 +1,16 @@
-using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
-using Nato.Cms.Data.Repositories;
 using Nato.Cms.SharePoint;
 using System;
 using System.Linq;
 using System.Configuration;
-using System.Diagnostics;
 using System.IO;
 using System.Collections.Generic;
 using System.Web.Security;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Models.Domain;
-using File = System.IO.File;
 using User = Nato.Cms.Models.Domain.User;
 using System.Web;
+using Nato.Cms.Domain.Repositories;
 
 namespace DocumentMigrationTool
 {
@@ -21,7 +18,7 @@ namespace DocumentMigrationTool
     {
         private const string TEMPLATE_NAME = "NCMS";
 
-        static RepositoryFacade m_repositoryFacade;
+        static UnitOfWork m_unitOfWork;
 
         private static Uri m_SharePointAddress;
         private static ClientContext m_SharePointContext;
@@ -160,71 +157,71 @@ namespace DocumentMigrationTool
 
         static void MigrateDocuments()
         {
-            var fileNames = m_repositoryFacade.FileBaseRepository.Get().Select(f => string.Format("{0}{1}", f.Name, f.FileType.FileExtension));
-            Directory.CreateDirectory(ConfigurationManager.AppSettings["LogDirectoryPath"]);
-            var logger = new NLogProxy(ConfigurationManager.AppSettings["LogDirectoryPath"], "TestScope");
-            var spAuthCookie = SharePointHelper.GetAuthCookie("CMS_System", ConfigurationManager.AppSettings["SystemAccountPassword"], logger);
-            var connection = ConfigurationManager.AppSettings["FileDirectoryPath"];
-            var goodfile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "CompletedFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
-            var badFile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "MissingFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
-            var missingfile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "extraFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
-            int i = 0;
-            int goodFiles = 0;
-            int badFiles = 0;
-            bool notGood = true;
+            //var fileNames = m_unitOfWork.GetRepository<File>().Get().Select(f => string.Format("{0}{1}", f.Name, f.FileType.FileExtension));
+            //Directory.CreateDirectory(ConfigurationManager.AppSettings["LogDirectoryPath"]);
+            //var logger = new NLogProxy(ConfigurationManager.AppSettings["LogDirectoryPath"], "TestScope");
+            //var spAuthCookie = SharePointHelper.GetAuthCookie("CMS_System", ConfigurationManager.AppSettings["SystemAccountPassword"], logger);
+            //var connection = ConfigurationManager.AppSettings["FileDirectoryPath"];
+            //var goodfile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "CompletedFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
+            //var badFile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "MissingFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
+            //var missingfile = new StreamWriter(new FileStream(ConfigurationManager.AppSettings["LogDirectoryPath"] + "extraFiles.txt", FileMode.OpenOrCreate, FileAccess.Write));
+            //int i = 0;
+            //int goodFiles = 0;
+            //int badFiles = 0;
+            //bool notGood = true;
 
-            Stopwatch timer = new Stopwatch();
-            timer.Start();
+            //Stopwatch timer = new Stopwatch();
+            //timer.Start();
 
-            Console.Write(string.Format("\r{0} documents out of {1} Completed", i, fileNames.Count()));
-            List<string> dirs = Directory.GetDirectories(connection, "*", SearchOption.AllDirectories).ToList();
-            dirs.Add(connection);
+            //Console.Write(string.Format("\r{0} documents out of {1} Completed", i, fileNames.Count()));
+            //List<string> dirs = Directory.GetDirectories(connection, "*", SearchOption.AllDirectories).ToList();
+            //dirs.Add(connection);
 
-            foreach (string name in fileNames)
-            {
-                foreach (var dir in dirs)
-                {
-                    if (File.Exists(string.Format("{0}/{1}", dir, name)))
-                    {
-                        goodfile.WriteLine(name);
-                        SharePointFileHandler.CreateNewFile(name, "TDL CaT", dir, spAuthCookie, logger);
-                        goodFiles++;
-                        notGood = false;
+            //foreach (string name in fileNames)
+            //{
+            //    foreach (var dir in dirs)
+            //    {
+            //        if (File.Exists(string.Format("{0}/{1}", dir, name)))
+            //        {
+            //            goodfile.WriteLine(name);
+            //            SharePointFileHandler.CreateNewFile(name, "TDL CaT", dir, spAuthCookie, logger);
+            //            goodFiles++;
+            //            notGood = false;
 
-                        File.Delete(string.Format("{0}/{1}", dir, name));
-                    }
-                }
-                if (notGood)
-                {
-                    badFile.WriteLine(name);
-                    badFiles++;
-                }
-                i++;
-                Console.Write(string.Format("\r{0} documents out of {1} Completed", i, fileNames.Count()));
-                notGood = true;
-            }
-            foreach (var dir in dirs)
-            {
-                var files = Directory.GetFiles(dir).ToList();
-                foreach (string file in files)
-                {
-                    missingfile.WriteLine(file);
-                }
-            }
-            goodfile.Close();
-            badFile.Close();
-            missingfile.Close();
-            timer.Stop();
+            //            File.Delete(string.Format("{0}/{1}", dir, name));
+            //        }
+            //    }
+            //    if (notGood)
+            //    {
+            //        badFile.WriteLine(name);
+            //        badFiles++;
+            //    }
+            //    i++;
+            //    Console.Write(string.Format("\r{0} documents out of {1} Completed", i, fileNames.Count()));
+            //    notGood = true;
+            //}
+            //foreach (var dir in dirs)
+            //{
+            //    var files = Directory.GetFiles(dir).ToList();
+            //    foreach (string file in files)
+            //    {
+            //        missingfile.WriteLine(file);
+            //    }
+            //}
+            //goodfile.Close();
+            //badFile.Close();
+            //missingfile.Close();
+            //timer.Stop();
 
-            Console.WriteLine(string.Format("\n\nDocument time taken: {0}", timer.Elapsed.ToString()));
-            Console.WriteLine(string.Format("\n\n{0} Files successfully transferred", goodFiles));
-            Console.WriteLine(string.Format("\n\n{0} Files failed to transfer", badFiles));
+            //Console.WriteLine(string.Format("\n\nDocument time taken: {0}", timer.Elapsed.ToString()));
+            //Console.WriteLine(string.Format("\n\n{0} Files successfully transferred", goodFiles));
+            //Console.WriteLine(string.Format("\n\n{0} Files failed to transfer", badFiles));
         }
 
         static void CreateInitialUser()
         {
-            var nationality = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>(10);
-            var country = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>(3);
+            var nationality = m_unitOfWork.GetRepository<Nation>().Get(10);
+            var country = m_unitOfWork.GetRepository<Nation>().Get(3);
 
             var aspUser = Membership.GetUser("KernchenA01");
 
@@ -242,7 +239,7 @@ namespace DocumentMigrationTool
                 Console.WriteLine("Extranet user exists, skipping creation.");
             }
 
-            var cmsUser = m_repositoryFacade.UserRepository.Get(user => user.Email == "kernchen.andreas@hq.nato.int").FirstOrDefault();
+            var cmsUser = m_unitOfWork.GetRepository<User>().Get(user => user.Email == "kernchen.andreas@hq.nato.int").FirstOrDefault();
             if (cmsUser == null)
             {
                 Console.Write("Creating user in CMS database... ");
@@ -268,7 +265,7 @@ namespace DocumentMigrationTool
                     Status = User.Statuses.NATO,
                     SubStatus = User.SubStatuses.Military
                 };
-                m_repositoryFacade.UserRepository.Save(cmsUser);
+                m_unitOfWork.GetRepository<User>().Save(cmsUser);
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("Done");
                 Console.ResetColor();
@@ -278,7 +275,7 @@ namespace DocumentMigrationTool
                 Console.WriteLine("CMS user exists, skipping creation.");
             }
 
-            if (m_repositoryFacade.AccountRepository.Get(account => account.UserId == cmsUser.Id).Count() == 0)
+            if (m_unitOfWork.GetRepository<Account>().Get(account => account.UserId == cmsUser.Id).Count() == 0)
             {
                 Console.Write("Adding new user to TDL CaT... ");
                 var account = new Account
@@ -286,11 +283,11 @@ namespace DocumentMigrationTool
                     Approved = true,
                     Activated = true,
                     User = cmsUser,
-                    Group = m_repositoryFacade.GroupRepository.Get(group => group.Name == "TDL CaT").First(),
+                    Group = m_unitOfWork.GetRepository<Nato.Cms.Models.Domain.Group>().Get(group => group.Name == "TDL CaT").First(),
                     Role = Account.Roles.Manager,
                     Status = Account.AccountStatus.Activated
                 };
-                m_repositoryFacade.AccountRepository.Save(account);
+                m_unitOfWork.GetRepository<Account>().Save(account);
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("Done");
                 Console.ResetColor();
@@ -348,7 +345,7 @@ namespace DocumentMigrationTool
         static void CreateGroupSites(Web groupContainerWeb)
         {
             Console.Write("Getting \"Groups\" from CMS DB... ");
-            var groups = m_repositoryFacade.GroupRepository.Get();
+            var groups = m_unitOfWork.GetRepository<Nato.Cms.Models.Domain.Group>().Get();
             WriteSuccessString("Done");
 
             foreach (var group in groups)
@@ -379,7 +376,7 @@ namespace DocumentMigrationTool
         static void CreateNationSites(Web nationContainerWeb)
         {
             Console.Write("Getting \"Nations\" from CMS DB... ");
-            var nations = m_repositoryFacade.DocumentOwnerRepository.Get<Nation>();
+            var nations = m_unitOfWork.GetRepository<Nation>().Get();
             WriteSuccessString("Done");
 
             foreach (var nation in nations)
@@ -410,7 +407,7 @@ namespace DocumentMigrationTool
         static void CreateNatoBodySites(Web natoBodiesContainerWeb)
         {
             Console.Write("Getting \"NATO Bodies\" from CMS DB... ");
-            var natoBodies = m_repositoryFacade.DocumentOwnerRepository.Get<NatoBody>();
+            var natoBodies = m_unitOfWork.GetRepository<NatoBody>().Get();
             WriteSuccessString("Done");
 
             foreach (var natoBody in natoBodies)
@@ -441,7 +438,7 @@ namespace DocumentMigrationTool
         static void CreateSupportStaffSites(Web supportStaffContainerWeb)
         {
             Console.Write("Getting \"Support Staff groups\" from CMS DB... ");
-            var supportStaffs = m_repositoryFacade.DocumentOwnerRepository.Get<SupportStaff>();
+            var supportStaffs = m_unitOfWork.GetRepository<SupportStaff>().Get();
             WriteSuccessString("Done");
 
             foreach (var supportStaff in supportStaffs)
@@ -454,7 +451,7 @@ namespace DocumentMigrationTool
                     Description = string.Format("Site for {0} draft documents within the NATO CMS application.", supportStaff.Name),
                     WebTemplate = TEMPLATE_NAME + "#1",
                     Url = GetUrlOfString(supportStaff.Name),
-                    UseSamePermissionsAsParentSite = false
+                    UseSamePermissionsAsParentSite = true
                 };
 
                 var resultingWeb = supportStaffContainerWeb.Webs.Add(webCreationInformation);
@@ -521,41 +518,7 @@ namespace DocumentMigrationTool
         static void GetRepositories()
         {
             var context = new CmsDbContext("CmsDbContext");
-            m_repositoryFacade = new RepositoryFacade(
-                new GroupRepository(context),
-                new MeetingRepository(context),
-                new DocumentRepository(context),
-                new ClassificationRepository(context),
-                new DocumentNumberComponentOrderingRepository(context),
-                new ConfigurationItemRepository(context),
-                new DocumentTypeRepository(context),
-                new ReleasabilityRepository(context),
-                new UserRepository(context),
-                new MovementHistoryRepository(context),
-                new MovementRepository(context),
-                new NatoRankTitleRepository(context),
-                new CommunityRepository(context),
-                new ConfigurationItemEditionRepository(context),
-                new FileTypeRepository(context),
-                new AccountRepository(context),
-                new NotificationRepository(context),
-                new VotingPeriodRepository(context),
-                new DocumentVotingLinkRepository(context),
-                new AccountRejectionRepository(context),
-                new VotingHistoryRepository(context),
-                new DocumentOwnerRepository(context), 
-                new FileBaseRepository(context),
-                new SectionHeaderRepository(context),
-                new AgendaItemRepository(context),
-                new AgendaActionRepository(context),
-                new AgendaReferenceRepository(context),
-                new ReportSectionHeaderRepository(context), 
-                new ReportAgendaItemRepository(context), 
-                new ReportReferencesRepository(context), 
-                new ReportActionsRepository(context), 
-                new ReportRepository(context), 
-                new AgendaRepository(context)
-            );
+            m_unitOfWork = new UnitOfWork(context);
         }
     }
 }

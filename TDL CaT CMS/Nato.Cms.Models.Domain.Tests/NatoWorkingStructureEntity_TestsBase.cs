@@ -13,6 +13,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Contains common unit tests for inheritors of the <see cref="NatoWorkingStructure"/> structure
     /// </summary>
     /// <typeparam name="TNatoWorkingStructure"></typeparam>
+    [TestClass]
     public abstract class NatoWorkingStructureEntity_TestsBase<TNatoWorkingStructure> where TNatoWorkingStructure:NatoWorkingStructureEntity
     {
 

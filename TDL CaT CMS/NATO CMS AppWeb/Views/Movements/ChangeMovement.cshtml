@@ -1,77 +1,64 @@
 @model Nato.Cms.App.Web.Models.MovementHistoryViewModel
 
-@{
-    ViewBag.Title = string.Format("New Movement Status for {0}", Model.DocumentName);
-    ViewBag.SelectedItem = Model.RecentMeetingNumbers.Last();
-}
+@if (Model != null)
+{
+    <h2>New Movement for @Model.ChangeProposalName</h2>
+    <div class="row-fluid">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
 
-<h2>@ViewBag.Title</h2>
-<div class="row-fluid">
-    @using (Html.BeginForm())
-    {
-        @Html.AntiForgeryToken()
+            
+            @Html.HiddenFor(m=>m.ChangeProposalId);
+            <div class="form-horizontal">
+                <hr/>
+                @Html.ValidationSummary(true, "Unable to create Movement.", new {@class = "alert alert-danger"}, "strong")
 
-        <div class="form-horizontal">
-            <hr />
-            @Html.ValidationSummary(true)
-            <div class="form-group">
-                @Html.LabelFor(model => model.MovementName)
-                @Html.DropDownListFor(model => model.MovementName, Model.Movements.Select(m => new SelectListItem()
-                        {
-                           Text = m.Name,
-                           Value = m.Id.ToString() 
-                        }))
-               
-            </div>
-            <div class="form-group">
-                @Html.LabelFor(model => model.MeetingNumber)
-                @Html.DropDownListFor(model => model.MeetingNumber, Model.RecentMeetingNumbers.Select(m => new SelectListItem()
-                        {
-                            Text = m.Number.ToString(),
-                            Value = m.Id.ToString(),
-                        }))
-            </div>
-            <div class="form-group">
-                @Html.LabelFor(model => model.MovedTime)
-                <input readonly id="MovedTime" name="MovedTime" value="@Model.MovedTime.ToShortDateString()" />
-            </div>
-            <div class="form-group hidden">
-                @Html.EditorFor(model=>model.ChangePropId)
-            </div>
-            <div class="form-group hidden">
-                @Html.EditorFor(model=>model.MeetingId)
-            </div>
-            <div class="form-group hidden">
-                @Html.EditorFor(model => model.MovementId)
-            </div>
-        </div>
-        <div class="hidden">
-            @foreach (var meeting in Model.RecentMeetingNumbers)
-            {
-                <input id="@meeting.Id" value="@meeting.End.ToShortDateString()"/>
-            }
-        </div>
-        <div class="hidden">
-            @Html.EditorFor(model=>model.DocumentId)
-            @Html.EditorFor(model=>model.DocumentName)
-        </div>
-        <div class="form-group">
-            <input type="submit" value="Save" class="btn btn-default" />
-        </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.MovementId, new {@class = "control-label col-md-2"})
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.MovementId, Model.Sections, string.Empty, new {@class = "form-control"})
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.MeetingId, new {@class = "control-label col-md-2"})
+
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.MeetingId, Model.Meetings, string.Empty, new {@class = "form-control"})
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.MovedTime, new {@class = "control-label col-md-2"})
+                    <div class="col-md-10">
+                        @Html.EditorFor(m => m.MovedTime, new {htmlAttributes = new {@class = "datepicker form-control"}})
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-10 col-md-offset-2">
+                        <input type="submit" value="Add Movement" class="btn btn-primary"/>
+                    </div>
+                </div>
+
+            </div>             
+        }
+    </div>
+    
+    @section Styles {
+    @Styles.Render("~/Content/jquery-ui")
     }
-</div>
+    @section Scripts {
+        @Scripts.Render("~/bundles/jquery-ui")
+        <script type="text/javascript">
+            $(document).ready((function () {
+                $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
+            }));
+        </script>
+    }
 
-<script type="text/javascript">
-    $(document).ready(function () {
-        $('select#MeetingNumber').change(function () {
-            var id = $(this).children('option:selected').attr('value');
-            var newVal = $('div.hidden #' + id).attr('value');
-            $('#MovedTime').val(newVal);
-            $('#MeetingId').val(id);
-        });
-        $('select#MovementName').change(function () {
-            var id =$(this).children('option:selected').attr('value');
-            $('#MovementId').val(id);
-        });
-    });
-</script>
+}
+else
+{
+    @Html.ValidationSummary(true, "Unable to create Movement.", new { @class = "alert alert-danger" }, "strong")
+}

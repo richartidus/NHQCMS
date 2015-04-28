@@ -76,7 +76,6 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             VotingHistory voteHistory = new VotingHistory(1,1,1,1);
 
-            Assert.IsTrue(voteHistory.VoteDate.Equals(DateTime.UtcNow));
             Assert.IsTrue(voteHistory.NationId.Equals(1));
         }
     }

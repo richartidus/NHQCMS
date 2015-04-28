@@ -1,13 +1,12 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net;
-using System.Web;
-using System.Web.ModelBinding;
 using System.Web.Mvc;
-using System.Web.UI.WebControls;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -15,14 +14,11 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Base class containing common functionality for standard controllers in the CMS
     /// </summary>
-    /// <typeparam name="TPrimaryRepository">The primary repository type the controller uses</typeparam>
     /// <typeparam name="TViewModel">View model type the controller uses</typeparam>
     /// <typeparam name="TEntity">Entity type the controller uses</typeparam>
-    /// <typeparam name="TId">Type of the unique identifier for both the entity and view model</typeparam>
     public abstract class StandardMvcControllerBase<TViewModel,TEntity> : CmsController
-        where TEntity: DataStoreEntityBase
+        where TEntity : DataStoreEntityBase
     {
-        
         /// <summary>
         /// Has this been disposed
         /// </summary>
@@ -61,7 +57,6 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-
         /// <summary>
         /// Returns a view for updating an entity
         /// </summary>
@@ -90,7 +85,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model that can be used in the redirect</param>
         /// <returns>Redirect to route action</returns>
         protected abstract RedirectToRouteResult PrepareNewActionSuccessRedirect(TViewModel model);
-
 
         /// <summary>
         /// Prepares a view for creating a new entity using the supplied view model
@@ -131,9 +125,25 @@ namespace Nato.Cms.App.Web.Controllers
             return returnView;
         }
 
+        /// <summary>
+        /// Prepares a view for deleting an entity using the supplied view model.
+        /// </summary>
+        /// <param name="model">The model to use in the view.</param>
+        /// <returns>The prepared view.</returns>
         protected abstract ActionResult PrepareDeleteView(TViewModel model);
+
+        /// <summary>
+        /// Prepares a redirect action following successful deletion of an entity in the data store.
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect.</param>
+        /// <returns>Redirect to route action.</returns>
         protected abstract RedirectToRouteResult PrepareDeleteActionSuccessRedirect(TViewModel model);
 
+        /// <summary>
+        /// Gets a generic view for deleting an entity.
+        /// </summary>
+        /// <param name="id">ID of the entity to delete.</param>
+        /// <returns>View containing delete confirmation message.</returns>
         [HttpGet]
         public virtual ActionResult Delete(int id)
         {
@@ -160,6 +170,11 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// Deletes an entity from the database.
+        /// </summary>
+        /// <param name="model">Entity to delete.</param>
+        /// <returns>Redirect to success on success, or view with error on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public virtual ActionResult Delete(TViewModel model)
@@ -192,7 +207,6 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
- 
         /// <summary>
         /// Prepares the redirect following successful update of an entity
         /// </summary>
@@ -223,14 +237,17 @@ namespace Nato.Cms.App.Web.Controllers
             m_disposed = true;
             base.Dispose(disposing);
         }
-        
+
         /// <summary>
         /// Standard constructor
         /// </summary>
-        /// <param name="primaryRepository">Primary controller repository</param>
-        protected StandardMvcControllerBase(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-        }
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        protected StandardMvcControllerBase(
+            ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Converts the view model into the entity

@@ -2,22 +2,37 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
 {
+    /// <summary>
+    /// Comment sheet made against a change proposal or multi document group
+    /// </summary>
     public class CommentSheet : Document
     {
-        [ForeignKey("ChangeProp")]
-        public int ChangePropId { get; private set; }
-
-        public bool Linkable { get; private set; }
-
+     
+        /// <summary>
+        /// Constructor for EF
+        /// </summary>
         protected CommentSheet() { }
 
-        public CommentSheet(bool linkable,int changePropId,int nationId,int docTypeId, int id = default(int)) : base(docTypeId,nationId,id)
+        /// <summary>
+        /// Constructor
+        /// </summary>        
+        public CommentSheet(string documentNumberBase, DocumentOwner originator, CapabilityTeamDocumentType type, int id = default(int))
+            : base(documentNumberBase, originator, type, id)
         {
-            ChangePropId = changePropId;
-            Linkable = linkable;
+      
         }
 
-        public virtual ChangeProposal ChangeProp { get; set; }
-        
+        /// <summary>
+        /// Unique identifier for the document
+        /// </summary>
+        public override string DocumentNumber
+        {
+            get {return Title; }
+        }
+
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            //TODO: Additional checks required
+        }
     }
 }

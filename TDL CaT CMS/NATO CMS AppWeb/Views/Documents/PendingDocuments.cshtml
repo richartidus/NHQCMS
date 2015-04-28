@@ -1,31 +1,31 @@
 @using Nato.Cms.App.Web.Models
 @using Nato.Cms.Models.Domain
-@model IEnumerable<PendingDocumentsViewModel>
+@model PendingDocumentsViewModel
 
 @{
-    ViewBag.Title = string.Format("Documents Pending Release for Group {0} and Nation {1}", Model.First().Group,Model.First().Nation);
+    ViewBag.Title = string.Format("Documents Pending Release for Group {0} and Nation {1}", Model.Group,Model.Nation);
 }
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    @if (Model.First().docId==0)
+    @if (!Model.PendingDocuments.Any())
     {
         <h4>
-            @Model.First().Name
+            No pending documents
         </h4>
     }
     else
     {
         <table class="table">
-            @foreach (var item in Model)
+            @foreach (var item in Model.PendingDocuments)
             {
                 <tr>
                     <td style="vertical-align:middle">@item.Name</td>
-                    <td><button class="btn btn-primary view">View Document</button><span id="@item.docId" class="hidden">@item.Name</span></td>
-                    @if (Model.First().Role == (int)Account.Roles.HeadOfDelegation) 
+                    <td><button class="btn btn-primary view">View Document</button><span id="@item.Id" class="hidden">@item.Name</span></td>
+                    @if (Model.UserRole == Account.Roles.HeadOfDelegation) 
                     { 
-                        <td>@Html.ActionLink("Approve Document", "ApproveDocument", new { docId = item.docId }, new { @class="btn btn-success" })</td>
-                        <td>@Html.ActionLink("Reject Document", "RejectDocument", new { docId = item.docId }, new { @class = "btn btn-danger" })</td>
+                        <td>@Html.ActionLink("Approve Document", "ApproveDocument", new { docId = item.Id }, new { @class="btn btn-success" })</td>
+                        <td>@Html.ActionLink("Reject Document", "RejectDocument", new { docId = item.Id }, new { @class = "btn btn-danger" })</td>
                     }
                 </tr>
             }

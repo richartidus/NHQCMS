@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
         public int Revision { get; set; }
         public string Group { get; set; }
-        public FileStatus Status { get; set; }
+        public RevisionStatus Status { get; set; }
         public int DocTypeId { get; set; }
         public int DocId { get; set; }
         public List<MovementHistoryViewModel> Movements { get; set; }
@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models
         public bool FileExists { get; set; }
         public List<RevisionHistoryViewModel> Revisions { get; set; }
         public List<CommentSheetViewModel> CommentSheets { get; set; }
-        public List<FileRevision> MlDocumentFiles { get; set; }
+        public List<Revision> MlDocumentFiles { get; set; }
         public int GroupId { get; set; }
         public int StartIndex { get; set; }
         public int MaxCount { get; set; }

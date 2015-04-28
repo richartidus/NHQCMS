@@ -23,14 +23,43 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         {
             var publishedGroupDocuments = repository.Get(
                 document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
-                && document.DocTypeId == typeId
-                && document.Revisions.Count() > 0
+                && document.Type.Id == typeId
+                && document.Revisions.Any()
                 );
             publishedGroupDocuments = publishedGroupDocuments
-                .Where(document => document.GetPublishedRevisions().Count() > 0
+                .Where(document => document.GetPublishedRevisions().Any()
                );
 
             return publishedGroupDocuments;
         }
+
+        /// <summary>
+        /// Gets published documents for specified group
+        /// </summary>
+        /// <typeparam name="TDocument"></typeparam>
+        /// <param name="group"></param>
+        /// <param name="filter"></param>
+        /// <returns></returns>
+        public static IEnumerable<TDocument> GetPublished<TDocument>(this  GenericRepository<TDocument> repository, Group group, SpecificationBuilder<TDocument> specificationBuilder = null) where TDocument : Document
+        {
+            if (specificationBuilder == null)
+            {
+                specificationBuilder = new SpecificationBuilder<TDocument>(d => d.Archived == false);
+            }
+            else
+            {
+                specificationBuilder.AddAnd(d => d.Archived == false);
+            }
+      
+            specificationBuilder.AddAnd(d => d.Revisions.FirstOrDefault().Meeting.Group.Id == group.Id);
+            specificationBuilder.AddAnd(d => d.Revisions.Any(r => r.Status == RevisionStatus.Approved));
+            var specification = specificationBuilder.ToSpecification();
+
+            return repository.Get(specification.Predicate).ToList();
+
+        }
+
+      
+
     }
 }

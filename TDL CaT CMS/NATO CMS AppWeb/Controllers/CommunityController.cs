@@ -7,7 +7,11 @@ using System;
 using System.Net;
 using System.Web.Mvc;
 using System.Linq;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -17,15 +21,8 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
     {
-   
-        /// <summary>
-        /// Create the controller with the passed repository
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public CommunityController(UnitOfWork unitOfWork) : base(unitOfWork)
-        {
-            
-        }
+        public CommunityController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Default action

@@ -1,10 +1,11 @@
 using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
 using Nato.Cms.Data;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Filters
@@ -37,24 +38,34 @@ namespace Nato.Cms.App.Web.Filters
 
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
-            var groupId = IdProperty ?? Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(GroupIdProperty).AttemptedValue);
-
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var groupRepository = kernel.Get<GenericRepository<Cms.Models.Domain.Group>>();
-
-            var currentUser = SystemUser.GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<GenericRepository<Cms.Models.Domain.User>>(), kernel.Get<GenericRepository<Cms.Models.Domain.Account>>());
-
-            var group = groupRepository.Get(groupId);
-            
-            if(!currentUser.IsActiveInGroup(group))
+            try
             {
-                var errorAlert = new ErrorAlertView
-                {
-                    Title = "Access Denied",
-                    Message = "You are not a member of the required group."
-                };
+                var groupId = IdProperty ??
+                              Convert.ToInt32(
+                                  filterContext.Controller.ValueProvider.GetValue(GroupIdProperty).AttemptedValue);
 
-                filterContext.Result = errorAlert.ErrorViewResult;
+                var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+                var groupRepository = kernel.Get<GenericRepository<Cms.Models.Domain.Group>>();
+
+                var currentUser = SystemUser.GetCurrentUser(
+                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
+
+                var group = groupRepository.Get(groupId);
+
+                if (!currentUser.IsActiveInGroup(group))
+                {
+                    var errorAlert = new ErrorAlertView
+                    {
+                        Title = "Access Denied",
+                        Message = "You are not a member of the required group."
+                    };
+
+                    filterContext.Result = errorAlert.ErrorViewResult;
+                }
+            }
+            catch (EntityNotFoundException)
+            {
+                filterContext.Result = new HttpNotFoundResult("Requested group does not exist.");
             }
         }
     }

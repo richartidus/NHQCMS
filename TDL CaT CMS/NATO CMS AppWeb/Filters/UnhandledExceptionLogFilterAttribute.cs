@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Filters
         /// <summary>
         /// Logger to log to.
         /// </summary>
-        private ILogger m_logger;
+        private readonly ILogger m_logger;
 
         /// <summary>
         /// Creates a new unhandled exception filter.
@@ -30,8 +30,9 @@ namespace Nato.Cms.App.Web.Filters
         /// <param name="filterContext">The context the exception was in.</param>
         public override void OnException(ExceptionContext filterContext)
         {
-            var logMessage = String.Format("Uncaught exception | {0}\n{1}", filterContext.Exception.Message ?? "Null message", filterContext.Exception.StackTrace ?? "Null stack trace");
-            var errorId = System.Guid.NewGuid().ToString() ?? "Null error id";
+            var logMessage = String.Format("Uncaught exception | {0}\n{1}",
+                filterContext.Exception.Message, filterContext.Exception.StackTrace ?? "Null stack trace");
+            var errorId = Guid.NewGuid().ToString();
             m_logger.Log(logMessage, LogEntry.LogType.Fatal, errorId);
 
             var errorAlert = new ErrorAlertView
@@ -40,7 +41,20 @@ namespace Nato.Cms.App.Web.Filters
                 Message = "An unknown error has occurred within the system.",
                 Description = "Error Reference: " + errorId
             };
-            filterContext.Result = errorAlert.ErrorViewResult;
+
+            if (filterContext.RequestContext.HttpContext.Request.ContentType.StartsWith("application/json",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                filterContext.Result = errorAlert.ErrorJsonResult;
+            }
+            else if (filterContext.RequestContext.HttpContext.Request.IsAjaxRequest())
+            {
+                filterContext.Result = errorAlert.ErrorPartialViewResult;
+            }
+            else
+            {
+                filterContext.Result = errorAlert.ErrorViewResult;
+            }
 
             filterContext.ExceptionHandled = true;
             base.OnException(filterContext);

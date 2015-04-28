@@ -1,0 +1,75 @@
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
+
+namespace Nato.Cms.App.Web.Models
+{
+    /// <summary>
+    /// View model used on the NewWorkingPaper view.
+    /// </summary>
+    public class NewWorkingInformationPaperViewModel
+    {
+        /// <summary>
+        /// The document number but without the document title (title is added client-side).
+        /// </summary>
+        [DisplayName("Document Number")]
+        public string DocumentNumberPrefix { get; set; }
+
+        /// <summary>
+        /// The display name of the group.
+        /// </summary>
+        public string GroupName { get; set; }
+
+        /// <summary>
+        /// The ID number of the group.
+        /// </summary>
+        [Required]
+        public int GroupId { get; set; }
+
+        /// <summary>
+        /// The classification of the new working paper.
+        /// </summary>
+        [Required]
+        [DisplayName("Classification")]
+        public int ClassificationId { get; set; }
+
+        /// <summary>
+        /// The releasability of the new working paper.
+        /// </summary>
+        [Required]
+        [DisplayName("Releasability")]
+        public int ReleasabilityId { get; set; }
+
+        /// <summary>
+        /// The Title of the new working paper.
+        /// </summary>
+        [Required]
+        public string Title { get; set; }
+
+        /// <summary>
+        /// Whether a template should be created for the new document.
+        /// </summary>
+        [Required]
+        [DisplayName("Create Template")]
+        public bool CreateTemplate { get; set; }
+
+        /// <summary>
+        /// Drop down list of Classifications.
+        /// </summary>
+        public SelectList Classifications { get; set; }
+
+        /// <summary>
+        /// Drop down list of Releasabilities.
+        /// </summary>
+        public SelectList Releasabilities { get; set; }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public NewWorkingInformationPaperViewModel()
+        {
+            //Start create template as true.
+            CreateTemplate = true;
+        }
+    }
+}

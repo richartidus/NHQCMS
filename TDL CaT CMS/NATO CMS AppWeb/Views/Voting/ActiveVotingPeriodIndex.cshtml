@@ -2,7 +2,7 @@
 @model ActiveVotingPeriodViewModel
 
 @{
-    ViewBag.Title = string.Format("Documents Awaiting Votes from {0} in Group {1}", Model.NationName, Model.GroupName);
+    ViewBag.Title = string.Format("Documents Awaiting Votes from {0} in {1}", Model.NationName, Model.GroupName);
 }
 
 <h2>@ViewBag.Title</h2>
@@ -43,7 +43,7 @@
                                     <td class="middle">
                                         @Model.Documents.ElementAt(i).Value.Section
                                         <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
-                                        <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.MovementId" />
+                                        <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
                                     </td>
                                     @foreach (MovementData move in Model.Movements)
                                     {
@@ -83,7 +83,7 @@
                     }
                 </div>
                 <div class="form-group">
-                    <input type="submit" value="Cast Vote(s)" class="btn btn-default" />
+                    <input type="submit" value="Cast Vote(s)" class="btn btn-primary" />
                 </div>
             }
             else

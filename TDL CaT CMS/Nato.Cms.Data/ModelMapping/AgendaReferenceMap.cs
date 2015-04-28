@@ -12,13 +12,13 @@ namespace Nato.Cms.Data.ModelMapping
             ToTable("References");
             HasKey(reference => reference.Id);
 
-            Property(reference => reference.Order)
+            Property(reference => reference.Position)
                 .IsRequired();
 
             Property(reference => reference.AgendaItemId)
                 .IsRequired();
 
-            Property(reference => reference.DocumentId)
+            Property(reference => reference.RevisionId)
                 .IsRequired();
         }
     }

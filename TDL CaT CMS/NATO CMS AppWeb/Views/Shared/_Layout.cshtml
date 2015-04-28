@@ -24,7 +24,9 @@
     <div class="content-wrapper">
         @if (User.Identity.IsAuthenticated)
         {
-            Html.RenderAction("SideBar", "Navigation", null);
+            <div class="left-nav">
+                @{ Html.RenderAction("SideBar", "Navigation", null); }
+            </div>
         }
         
         <div class="page-content">

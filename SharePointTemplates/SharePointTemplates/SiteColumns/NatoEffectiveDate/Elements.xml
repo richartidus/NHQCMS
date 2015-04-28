@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{ee778985-91ee-4c6a-9917-cbd8229758e4}"
+       Name="NatoEffectiveDate"
+       DisplayName="Nato Effective Date"
+       Type="DateTime"
+       Format="DateOnly"
+       Required="FALSE"
+       Group="NATO CMS Columns"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>

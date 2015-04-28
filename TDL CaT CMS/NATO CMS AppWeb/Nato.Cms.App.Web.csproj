@@ -46,6 +46,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
     <Reference Include="CodeKicker.BBCode">
       <HintPath>Content\BBConverter\CodeKicker.BBCode.dll</HintPath>
     </Reference>
@@ -146,24 +147,47 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
     </Reference>
+    <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Views\HomePageView\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\ActionItemController.cs" />
+    <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
+    <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Controllers\MeetingModelConverter.cs" />
+    <Compile Include="Controllers\SubmissionsController.cs" />
+    <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
+    <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\DocumentDraftListItemViewModel.cs" />
+    <Compile Include="Models\DocumentDraftListViewModel.cs" />
+    <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
+    <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
+    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
+    <Compile Include="Models\Documents\IDocumentViewModelBuilder.cs" />
     <Compile Include="Controllers\MeetingDocumentController.cs" />
+    <Compile Include="Controllers\ProposalSearchController.cs" />
     <Compile Include="Controllers\CmsController.cs" />
+    <Compile Include="Controllers\MeetingFileController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\NatoAgencyController.cs" />
     <Compile Include="Controllers\RequestAccessController.cs" />
+    <Compile Include="Controllers\SearchControllerBase.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromReportAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupFromConfigurationItemAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromActionItemAttribute.cs" />
+    <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
@@ -171,45 +195,77 @@
     <Compile Include="Helpers\AccountHelper.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
     <Compile Include="Helpers\HomeViewHelper.cs" />
+    <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\AddResponseViewModel.cs" />
+    <Compile Include="Models\DocumentViewModel.cs" />
+    <Compile Include="Models\FilterDocumentsViewModel.cs" />
+    <Compile Include="Models\MeetingActionItemStatusListViewModel.cs" />
+    <Compile Include="Models\ActionItemStatusViewModel.cs" />
+    <Compile Include="Models\AgendaItemResponseViewModel.cs" />
     <Compile Include="Models\HomeGroupViewModel.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Controllers\VotingController.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Controllers\NatoBodyController.cs" />
     <Compile Include="Helpers\ModelStateExtensions.cs" />
+    <Compile Include="Helpers\NoCurrentMeetingException.cs" />
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromConfigurationItemEditionAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
+    <Compile Include="Filters\RequireUserInGroupWithRoleFromReportAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromConfigurationItemAttribute.cs" />
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\ActionItemViewModel.cs" />
     <Compile Include="Models\AgendaActionViewModel.cs" />
     <Compile Include="Models\AgendaItemSaveViewModel.cs" />
     <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
     <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\AccountViewModel.cs" />
+    <Compile Include="Models\ChangeProposalJsonDocumentNumberRequest.cs" />
+    <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
+    <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\DocumentOwnerViewModel.cs" />
     <Compile Include="Models\DocumentActionItemsViewModel.cs" />
     <Compile Include="Models\DocumentActionsViewModel.cs" />
+    <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
+    <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\NewDocumentPartialViewModel.cs" />
+    <Compile Include="Models\FreeTextViewModel.cs" />
+    <Compile Include="Models\MovementViewModel.cs" />
+    <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
+    <Compile Include="Models\MultiDocumentViewModel.cs" />
+    <Compile Include="Models\PaperViewModel.cs" />
+    <Compile Include="Models\RevisionViewModel.cs" />
+    <Compile Include="Models\RevisionVotingPeriodViewModel.cs" />
     <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\JsonContainer.cs" />
     <Compile Include="Models\HomeGroupLinkViewModel.cs" />
+    <Compile Include="Models\NewChangeProposalViewModel.cs" />
     <Compile Include="Models\HeadingViewModel.cs" />
     <Compile Include="Models\MeetingDocumentViewModel.cs" />
+    <Compile Include="Models\PaperSearchHitViewModel.cs" />
+    <Compile Include="Models\PaperSearchViewModel.cs" />
     <Compile Include="Models\ReportActionsViewModel.cs" />
     <Compile Include="Models\ReportAgendaViewModel.cs" />
+    <Compile Include="Models\SearchViewModelBase.cs" />
+    <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
     <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\NewWorkingInformationPaperViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
+    <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
+    <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\ReportReferencesViewModel.cs" />
@@ -243,8 +299,6 @@
     <Compile Include="NTDLIP\Models\SearchBarViewModel.cs" />
     <Compile Include="Services\FormsAuthenticationService.cs" />
     <Compile Include="Services\IFormsAuthenticationService.cs" />
-    <Compile Include="Users\AspNet\IUserProfile.cs" />
-    <Compile Include="Users\AspNet\UserProfile.cs" />
     <Compile Include="Controllers\ConfigurationItemController.cs" />
     <Compile Include="Controllers\ConfigurationItemEditionController.cs" />
     <Compile Include="Controllers\DocumentGenerationController.cs" />
@@ -265,8 +319,6 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Users\AspNet\MembershipUserHelper.cs" />
-    <Compile Include="Users\SystemUser.cs" />
     <Compile Include="Models\CommentSheetViewModel.cs" />
     <Compile Include="Models\LogInViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
@@ -295,8 +347,6 @@
     <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Services\IProfileService.cs" />
-    <Compile Include="Services\ProfileService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -531,6 +581,8 @@
     <Content Include="Scripts\jquery-ui-1.11.1.js" />
     <Content Include="Scripts\jquery-ui.min-1.11.1.js" />
     <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\jquery.validate.js" />
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
@@ -590,7 +642,6 @@
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
     <Content Include="Views\User\LogIn.cshtml" />
-    <Content Include="Views\DocumentGeneration\NewDocument.cshtml" />
     <Content Include="Views\Documents\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\New.cshtml" />
@@ -598,7 +649,6 @@
     <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
     <Content Include="Views\User\Index.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />
-    <Content Include="Views\Documents\Document.cshtml" />
     <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_LinkedDocumentsListView.cshtml" />
@@ -636,8 +686,6 @@
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />
-    <Content Include="Views\DocumentGeneration\Index.cshtml" />
-    <Content Include="Views\DocumentGeneration\DocumentTypeChooser.cshtml" />
     <Content Include="Views\RequestAccess\Index.cshtml" />
     <Content Include="Views\Voting\SuggestedVotingItems.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
@@ -650,7 +698,6 @@
     <Content Include="Views\User\_DetailsDisplay.cshtml" />
     <Content Include="Views\NatoBody\Delete.cshtml" />
     <Content Include="Views\Agenda\_Actions.cshtml" />
-    <Content Include="Views\Agenda\_ActionsBlank.cshtml" />
     <Content Include="Views\Agenda\_AddAction.cshtml" />
     <Content Include="Views\Agenda\_EditAction.cshtml" />
     <Content Include="Views\SupportStaff\Index.cshtml" />
@@ -666,11 +713,18 @@
     <Content Include="Views\NatoAgency\Update.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Archive.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\HomeGroupLinkViewModel.cshtml" />
     <Content Include="Views\Meeting\ManageMeeting.cshtml" />
+    <Content Include="Views\DocumentSearch\Papers.cshtml" />
+    <Content Include="Views\ProposalSearch\ChangeProposals.cshtml" />
+    <Content Include="Views\DocumentSearch\_PaperResultsPartial.cshtml" />
     <Content Include="Views\MeetingDocument\_Document.cshtml" />
     <Content Include="Views\MeetingDocument\Action.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
+    <Content Include="Views\ProposalSearch\_ChangeProposalResultsPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewChangeProposalPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
     <Content Include="Views\Group\Edit.cshtml" />
@@ -682,6 +736,17 @@
     <Content Include="Views\Classification\Index.cshtml" />
     <Content Include="Views\Classification\New.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
+    <Content Include="Views\DocumentGeneration\Index.cshtml" />
+    <Content Include="Views\Documents\ChangeProposal.cshtml" />
+    <Content Include="Views\ActionItemStatus\Index.cshtml" />
+    <Content Include="Views\ActionItemStatus\Respond.cshtml" />
+    <Content Include="Views\Documents\Paper.cshtml" />
+    <Content Include="Views\Agenda\_ActionsBlank.cshtml" />
+    <Content Include="Views\Documents\_RevisionPartial.cshtml" />
+    <Content Include="Views\Movements\Delete.cshtml" />
+    <Content Include="Views\Submissions\MeetingList.cshtml" />
+    <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
+    <Content Include="Views\Documents\Drafts.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

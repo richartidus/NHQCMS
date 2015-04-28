@@ -1,0 +1,39 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents the status of a document
+    /// </summary>
+    public enum RevisionStatus : byte
+    {
+        /// <summary>
+        /// Document is a draft and is only visible to the Nation/entity that submitted it
+        /// </summary>
+        [Display(Name = "Draft")]      
+        Draft = 0,
+
+        /// <summary>
+        /// document is pending acceptance by the HoD
+        /// </summary>
+        [Display(Name = "Approval Pending")]
+        ApprovalPending = 1,
+
+        /// <summary>
+        /// The document has been accepted and is visible to the community
+        /// </summary>
+        [Display(Name = "Approved")]
+        Approved = 2,
+        /// <summary>
+        /// The document has been withdrawn from the community
+        /// </summary>
+        [Display(Name="Withdrawn")]
+        Withdrawn = 3,
+      
+    }
+}

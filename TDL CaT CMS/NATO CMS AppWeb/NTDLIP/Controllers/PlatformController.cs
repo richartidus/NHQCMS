@@ -2,18 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.NTDLIP.Models;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
-
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.NTDLIP;
-using Nato.Cms.Common;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.App.Web.Users;
-using Nato.Cms.Domain.Services.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.App.Web.Services;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
@@ -23,8 +22,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// </summary>
     public class PlatformController : CmsController
     {
-        /// <summary>
-        /// MembershipService to use for working with ASP.NET memberships.
+        public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
         /// </summary>
         private readonly IMembershipService m_membershipService = default(IMembershipService);
 
@@ -32,18 +31,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// ProfileService to use for working with ASP.NET profiles.
         /// </summary>
         private readonly IProfileService m_profileService = default(IProfileService);
-        
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="facade">The facade this controller will use to interact with the database</param>
-        public PlatformController(UnitOfWork unitOfWork,  IMembershipService membershipService, IProfileService profileService)
-            : base(unitOfWork)
-        {
-            m_membershipService = membershipService;
             m_profileService = profileService;
-        }
 
         /// <summary>
         /// Index action for the controller
@@ -328,8 +316,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Boolean value indicating whether a platform exists</returns>
         private bool PlatformExists(int platformId)
         {
-            var platform = GetRepository<Platform>().Get(platformId);
-            return platform != null;
+            try
+            {
+                var platform = GetRepository<Platform>().Get(platformId);
+                return platform != null;
+            }
+            catch (EntityNotFoundException)
+            {
+                return false;
+            }
         }
 
         /// <summary>

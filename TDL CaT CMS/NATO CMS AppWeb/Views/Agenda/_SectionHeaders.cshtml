@@ -16,7 +16,7 @@
                     </div>
 
                     <div class="modal-body">
-                        <p>Are you sure you want to remove this item?<span class="item-to-remove"></span></p>
+                        <p><mark>Warning!</mark> Removing this element will remove all child elements. Are you sure you want to remove this item?<span class="item-to-remove"></span></p>
                     </div>
 
                     <div class="modal-footer">
@@ -165,6 +165,7 @@
 
         $('#EditSectionHeaderArea').click(function () {
             $("#AddSectionHeader").hide();
+            $("#AddSectionHeaderArea .btn").prop("disabled", false);
             $('#EditSection').show();   // Shows the <li> element pertaining to the list-group.
             DisplayEditSectionElement();
             $("#sectionTitle").focus();
@@ -176,6 +177,11 @@
             $('#AddSectionHeader').show();
             DisplayAddSectionElement();
             $("#Add_sectionTitle").focus();
+            $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Agenda")', null, function(response){
+                console.log(response.Position);
+                $("#Add_positionInAgenda").val(response.Position);
+                $("#Add_sectionTitle").focus();
+            });
         });
 
         $('#EditSection').on("click", "#EditSectionHeaderCloseButton", function () {
@@ -325,7 +331,7 @@
         var query = {
             Section_Header_Name: $('#Add_sectionTitle').val(),
             Section_Header_Position: $('#Add_positionInAgenda').val(),
-            Section_Header_Meeting_Id: @Model.Section_Header_Meeting_Id
+            Section_Header_Meeting_Id: '@Model.Section_Header_Meeting_Id'
             };
 
         $.ajax({
@@ -336,7 +342,7 @@
 
                 if (data.Success === true) {
                     $("#EditSectionHeaderArea").attr("disabled", false);
-                    UpdateSectionHeaderDropDown();
+                    UpdateSectionHeaderDropDown(data.Id);
                     $('#AgendaItems').show();   // This is found in the other partial view.
                     RenderAction($('select[name="Agenda_Items"]').val());
                     $('#AddNewSectionHeaderCloseButton').click();

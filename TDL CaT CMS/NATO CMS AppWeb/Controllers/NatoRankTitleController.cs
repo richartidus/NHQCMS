@@ -7,7 +7,11 @@ using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -17,16 +21,8 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class NatoRankTitleController : CmsController
     {
-
-
-        /// <summary>
-        /// Constructor.
-        /// </summary>
-        /// <param name="repositoryFacade"></param>
-        public NatoRankTitleController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-            
-        }
+        public NatoRankTitleController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
 
         /// <summary>
         /// Default action.

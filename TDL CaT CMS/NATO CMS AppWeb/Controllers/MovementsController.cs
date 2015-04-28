@@ -1,72 +1,148 @@
 using System;
 using System.Linq;
 using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Services;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    [RequireSuperUser]
+
     public class MovementsController : CmsController
     {
-        
+        public MovementsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService) { }
+     
+      
+        [HttpGet]
+        [GroupSideBar("id", GroupSource.DocumentFileId)]
+        [RequireUserInGroupWithRoleFromDocumentId("id", Account.Roles.Manager)]
+        public ActionResult UpdateMovementHistory(int id)
+        { 
+            ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
+            MovementHistoryViewModel viewModel = default (MovementHistoryViewModel);
+
+            var groupId = changeProposal.Revisions.First().Meeting.Group.Id;
+
+            var meetings =
+                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),"Id","Number");
+            var sections = BuildSectionSelectList();
+
+            if (meetings.Any())
+            {
+                viewModel = new MovementHistoryViewModel
+                {
+                    Sections =  sections,
+                    ChangeProposalId = changeProposal.Id,
+                    ChangeProposalName = changeProposal.DocumentNumber,
+                    MovedTime = DateTime.UtcNow,                    
+                    Meetings = meetings,
+                  
+                };
+            }
+            else
+            {
+               ModelState.AddModelError("","No meetings exists Cannot add movement without meeting");
+            }
+            return View("ChangeMovement", viewModel);
+        }
 
         /// <summary>
-        /// constructor
+        /// Deletes the movement from the system
         /// </summary>
-        /// <param name="unitOfWork"></param>
-        public MovementsController(UnitOfWork unitOfWork):base(unitOfWork)
-        {
-           
-        }
-     
-        #region Movement History
+        /// <param name="id"></param>
+        /// <returns></returns>
         [HttpGet]
-        [GroupSideBar("docId", GroupSource.DocumentFileId)]
-        public ActionResult UpdateMovementHistory(int docId)
+        [GroupSideBar("id", GroupSource.MovementId)]    
+        public ActionResult Delete(int id)
         {
-            //ChangeProposal doc = _repositoryFacade.DocumentRepository.Get<ChangeProposal>().First(cp=>cp.Id.Equals(docId));
-            FileRevision doc = GetRepository<FileRevision>().Get(docId);
-
-            Meeting currentMeeting = GetRepository<Meeting>().Get().First(m => DateTime.Compare(m.End,DateTime.UtcNow)>=0);
-            MovementHistoryViewModel viewModel = new MovementHistoryViewModel
+            var viewModel = default(MovementViewModel);
+            try
             {
-                Movements=GetRepository<Movement>().Get().ToList(),
-                RecentMeetingNumbers = GetRepository<Meeting>().Get().Where(m=>(currentMeeting.Id-2)<=m.Id && m.Id<currentMeeting.Id).ToList(),
-                DocumentId=doc.Id,
-                DocumentName = doc.Name,
-                MovedTime = DateTime.UtcNow,
-                MeetingNumber=currentMeeting.Number,
-                ChangePropId =doc.DocumentId,
-                MovementId=GetRepository<MovementHistory>().Get().Last(mh => mh.ChangePropId.Equals(doc.DocumentId)).MovementId,
-            };
-            viewModel.RecentMeetingNumbers.Add(currentMeeting);
-            viewModel.MeetingId = currentMeeting.Id;
-            return View("ChangeMovement",viewModel);
+                var movement = GetRepository<Movement>().Get(id);
+
+                viewModel = new MovementViewModel()
+                {
+                    Id = movement.Id,
+                    Date = movement.MovedTime,
+                    Meeting = movement.Meeting.Number,
+                    Section = movement.Section.Name,
+                    ChangeProposalNumber = movement.ChangeProposal.DocumentNumberBase,
+                    ChangeProposalId =  movement.ChangeProposal.Id
+                };
+
+            }
+            catch (EntityNotFoundException)
+            {
+                ModelState.AddModelError("","No movement found");
+            }
+            return View(viewModel);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("DocumentId", GroupSource.DocumentFileId)]
+        [GroupSideBar("ChangeProposalId", GroupSource.DocumentFileId)]
+        [RequireUserInGroupWithRoleFromDocumentId("ChangeProposalId",Account.Roles.Manager)]
+        public ActionResult Delete(MovementViewModel model)
+        {
+            var viewResult = default (ActionResult);
+
+            //var viewModel = default(MovementViewModel);
+            try
+            {     
+                var movement = GetRepository<Movement>().Get(model.Id);
+                viewResult = RedirectToActionPermanent("Document", "Documents", new {id = movement.ChangeProposal.Id});
+                GetRepository<Movement>().Delete(model.Id);
+
+            }           
+            catch (Exception)
+            {
+               ModelState.AddModelError("","Unable to delete movement");
+                viewResult = View(model);
+            }
+            return viewResult;
+        }
+
+
+        private SelectList BuildSectionSelectList()
+        {
+            var sections = new SelectList(GetRepository<Section>().Get(), "Id", "Name");
+            return sections;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [GroupSideBar("ChangeProposalId", GroupSource.DocumentFileId)]
+        [RequireUserInGroupWithRoleFromDocumentId("ChangeProposalId", Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             ActionResult view = View("ChangeMovement",model);
+
+            ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(model.ChangeProposalId);
+            var groupId = changeProposal.Revisions.First().Meeting.Group.Id;
+
+            model.Sections = BuildSectionSelectList();
+            model.Meetings = 
+                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),"Id","Number");
+ 
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    MovementHistory history = ConvertToMovementHistory(model);
-                    history.Movemnt = GetRepository<Movement>().Get(history.MovementId);
-                    history.ChangeProp = GetRepository<ChangeProposal>().Get(history.ChangePropId);
+                    Movement history = ConvertToMovementHistory(model);
+                    history.Section = GetRepository<Section>().Get(history.SectionId);
+                    history.ChangeProposal = GetRepository<ChangeProposal>().Get(history.ChangeProposalId);
                     
-                    GetRepository<MovementHistory>().Save(history);
+                    GetRepository<Movement>().Save(history);
 
-                    view = RedirectToAction("Document", "Documents", new { docId = model.DocumentId });
+                    view = RedirectToAction("Document", "Documents", new {id = model.ChangeProposalId });
                 }
                 catch (Exception ex)
                 {
@@ -75,15 +151,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
             
             return view;
-        }    
-           
-        private static MovementHistory ConvertToMovementHistory(MovementHistoryViewModel movehist)
+        }
+                     
+        private static Movement ConvertToMovementHistory(MovementHistoryViewModel movehist)
         {
-            MovementHistory history = new MovementHistory(movehist.ChangePropId, movehist.MovementId, movehist.MeetingId);
+            Movement history = new Movement(movehist.ChangeProposalId, movehist.MovementId, movehist.MeetingId);
             history.ChangeTime(movehist.MovedTime);
 
             return history;
         }
-        #endregion
+
     }
 }

@@ -48,8 +48,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Debug\Nato.Cms.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Nato.Cms.Data">
-      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Debug\Nato.Cms.Data.dll</HintPath>
+    <Reference Include="Nato.Cms.Domain.Repositories">
+      <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Debug\Nato.Cms.Domain.Repositories.dll</HintPath>
     </Reference>
     <Reference Include="Nato.Cms.Models.Domain">
       <HintPath>..\..\..\..\TDL CaT CMS\Nato.Cms.Data\bin\Debug\Nato.Cms.Models.Domain.dll</HintPath>

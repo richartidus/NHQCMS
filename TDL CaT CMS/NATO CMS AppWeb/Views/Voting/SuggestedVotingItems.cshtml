@@ -36,7 +36,7 @@
                 </table>
             </div>
             <div class="form-group">
-                <input type="submit" value="Submit Documents for Voting" class="btn btn-default"/>
+                <input type="submit" value="Submit Documents for Voting" class="btn btn-primary"/>
             </div>
         }
         else
@@ -52,7 +52,7 @@
     $(document).ready(function() {
         $('td.addToVotes input').change(function () {
             var id = $(this).attr("id");
-            var value = this.value;
+            var value = $(this).prop("checked");
 
             $('.hidden.ModelAddToVotes.' + id).attr('value', value);
         });

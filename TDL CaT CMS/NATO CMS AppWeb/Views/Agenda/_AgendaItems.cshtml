@@ -156,6 +156,7 @@
     function GetListOfAgendas(selectedVal) {
 
         var theChosenOne = selectedVal;
+        console.log(theChosenOne);
 
         var postData = {
             Id: $('#dropDownHeader').val() // We take the id of the Section Header
@@ -185,11 +186,13 @@
                     $("#AgendaItems .panel").addClass("panel-success");
                     $('#ActionView').show();
                     $('#ReferenceView').show();
-                    if (theChosenOne) {
+                    $('#reportActions').show();
+                    if (theChosenOne != null) {
                         $("#dropDownAgenda").val(theChosenOne);
                     }
                     $("#EditAgendaArea .btn").removeAttr("disabled");
                     InitialDocumentLoad();
+                    
                 }
                 else {
                     // var defaultOption = $('<option selected="true" style="display:none;">No Pre-existing Agendas</option>')
@@ -202,6 +205,7 @@
                     $("#AgendaItems .panel").addClass("panel-warning");
                     $('#ActionView').hide();
                     $('#ReferenceView').hide();
+                    $('#reportActions').hide();
                 }
                 RenderAction($('select[name="Agenda_Items"]').val());
                 
@@ -223,7 +227,7 @@
             data: postData,
             success: function (data) {
                 if (data.Success === true) {
-                    GetListOfAgendas();
+                    GetListOfAgendas(data.Id);
                     UpdateSectionHeaderDropDown(postData.SectionHeaderId);
                     $("#AddNewAgendaCloseButton").trigger("click");
                     $("#EditAgendaArea .btn").removeAttr("disabled");
@@ -313,6 +317,7 @@
     $('#EditAgendaArea').click(function () {
         $('#EditAgenda').show();
         $('#AddAgenda').hide();
+        $("#AddAgendaArea .btn").prop("disabled", false);
         ShowEditAgendaDropdownWindow();
         $("#editAgendaTitle").focus();
     });
@@ -323,6 +328,14 @@
         $('#EditAgenda').hide();
         ShowAddAgendaDropdownWindow();
         $("#agendaTitle").focus();
+        var data = {
+            id: $('#dropDownHeader :selected').val()
+        };
+        $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Agenda")', data, function (response) {
+            console.log(response.Position);
+            $("#agendaPosition").text(response.Position);
+            $("#agendaTitle").focus();
+        });
     });
 
 
