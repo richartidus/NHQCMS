@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Web;
@@ -451,7 +452,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (publishedFile.ConvertsToPdf())
             {
-                VerifyPdfConversion(publishedFile);
+                VerifyPdfConversion(draftRevision, publishedFile);
             }
 
             draftRevision.Status = RevisionStatus.Approved;
@@ -461,24 +462,43 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("Document", new { id });
         }
 
-        private void VerifyPdfConversion(SharePointFile originalFile)
+        private void VerifyPdfConversion(Revision revision, SharePointFile originalFile)
         {
-            const int PDF_CONVERSION_TIMEOUT = 5;
+            const int PDF_CONVERSION_TIMEOUT = 30;
             const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
 
             var startTime = DateTime.Now;
             var secondsSinceFirstCheck = default(double);
+            var convertedToPdf = false;
 
             do
             {
                 Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
 
+                var context = GetSharePointContext();
+                var sharePointConnector = new DocumentSharePointConnector(context);
+                var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
+                var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
 
+                context.Load(publishedList.RootFolder);
+                context.Load(publishedList.RootFolder.Files);
+                context.ExecuteQuery();
+
+                if (publishedList.RootFolder.Files.Any(file => file.Name == pdfFileName))
+                {
+                    convertedToPdf = true;
+                    revision.File.Name = pdfFileName;
+                }
 
                 var currentTime = DateTime.Now;
                 var timePassed = currentTime - startTime;
                 secondsSinceFirstCheck = timePassed.TotalSeconds;
             } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT);
+
+            if (!convertedToPdf)
+            {
+                throw new Exception("Unable to convert to PDF.");
+            }
         }
 
         #region View Actions

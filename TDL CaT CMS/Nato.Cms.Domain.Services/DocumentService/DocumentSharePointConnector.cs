@@ -344,7 +344,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the list that stores draft documents for the document owner and group.
         /// </summary>
         /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
-        private List GetPublishedRevisionsList(Revision draftRevision)
+        public List GetPublishedRevisionsList(Revision draftRevision)
         {
             var containerWebs = m_context.Web.Webs;
             m_context.Load(containerWebs);
