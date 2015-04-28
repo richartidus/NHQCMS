@@ -24,6 +24,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         private readonly ClientContext m_context;
 
+        private const string GROUPS_CONTAINER_WEB_NAME = "Groups";
+        private const string GROUPS_CONTAINER_WEB_URL = "Groups";
+        private const string PUBLISHED_REVISIONS_LIBRARY_NAME = "Published Revisions";
+        private const string PUBLISHED_REVISIONS_LIBRARY_URL = "Published_Revisions";
+
         /// <summary>
         /// Create a new instance of DocumentSharePointConnector.
         /// </summary>
@@ -134,12 +139,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var baseWeb = sharePointFileHandler.GetBaseWeb();
 
             var group = revision.Meeting.Group;
-            var groupWebUrl = string.Format("{0}/Groups/{1}",
+            var groupWebUrl = string.Format("{0}/{1}/{2}",
                 baseWeb.ServerRelativeUrl,
+                GROUPS_CONTAINER_WEB_URL,
                 SharePointHelper.GetUrlOfString(group.Name));
             var groupWeb = m_context.Site.OpenWeb(groupWebUrl);
 
-            var fileUrl = string.Format("{0}/DocumentRevisions/{1}", groupWebUrl, SharePointHelper.GetUrlOfString(revision.File.FullFileName));
+            var fileUrl = string.Format("{0}/{1}/{2}", groupWebUrl, PUBLISHED_REVISIONS_LIBRARY_URL, SharePointHelper.GetUrlOfString(revision.File.FullFileName));
 
             var file = groupWeb.GetFileByServerRelativeUrl(fileUrl);
             return file;
@@ -342,7 +348,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(containerWebs);
             m_context.ExecuteQuery();
 
-            var containerWeb = containerWebs.First(web => web.Title == "Groups");
+            var containerWeb = containerWebs.First(web => web.Title == GROUPS_CONTAINER_WEB_NAME);
 
             m_context.Load(containerWeb, web => web.Webs);
             m_context.ExecuteQuery();
@@ -351,7 +357,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(ownerWeb, web => web.Lists);
             m_context.ExecuteQuery();
 
-            var draftsList = ownerWeb.Lists.FirstOrDefault(list => list.Title == "Document Revisions");
+            var draftsList = ownerWeb.Lists.FirstOrDefault(list => list.Title == PUBLISHED_REVISIONS_LIBRARY_NAME);
             return draftsList;
         }
     }

@@ -448,6 +448,17 @@ namespace Nato.Cms.App.Web.Controllers
             var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
             documentSharePointConnector.PublishDraft(draftRevision);
 
+            var startTime = DateTime.Now;
+            var timeout = 5;
+            var secondsPassed = default(double);
+
+            do
+            {
+                var timeNow = DateTime.Now;
+                var timePassed = timeNow - startTime;
+                secondsPassed = timePassed.TotalSeconds;
+            } while (secondsPassed <= timeout);
+
             draftRevision.Status = RevisionStatus.Approved;
             GetRepository<Revision>().Save(draftRevision);
 
