@@ -320,7 +320,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return userCanEditDrafts;
         }
 
-        public void PublishDraft(Revision draftRevision)
+        public SharePointFile PublishDraft(Revision draftRevision)
         {
             var draftFile = GetDraftRevisionFile(draftRevision);
             var stream = draftFile.OpenBinaryStream();
@@ -331,11 +331,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             var spFileHandler = new SharePointFileHandler(m_context);
-            spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
+            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
 
             draftFile.DeleteObject();
 
             m_context.ExecuteQuery();
+
+            return publishedFile;
         }
 
         /// <summary>

@@ -131,59 +131,12 @@ namespace SharePointTemplates.Services
         }
 
         /// <summary>
-        /// Checks if the passed SharePoint file can be converted via Word Automation Services.
-        /// </summary>
-        /// <param name="file">The file to convert from.</param>
-        /// <returns>True if file type is supported, false otherwise.</returns>
-        public static bool CanConvertFile(SPFile file)
-        {
-            if (file == null || file.Name == null)
-            {
-                return false;
-            }
-
-            var extension = GetExtension(file.Name);
-            return GetSupportedInputExtensions().Contains<string>(extension, StringComparer.InvariantCultureIgnoreCase);
-        }
-
-        /// <summary>
         /// Gets the extension for PDF files.
         /// </summary>
         /// <returns>Extension for PDF files (including dot).</returns>
         public static string GetPdfExtension()
         {
             return ".pdf";
-        }
-
-        /// <summary>
-        /// Gets the extension from a file name / path.
-        /// </summary>
-        /// <param name="path">The file name or path to get the extension from.</param>
-        /// <returns>Extension from path with the dot. Null if no extension.</returns>
-        private static string GetExtension(string path)
-        {
-            return Path.GetExtension(path);
-        }
-
-        /// <summary>
-        /// Gets an enumerable of file types that SyncConverter can open.
-        /// </summary>
-        /// <returns>List of strings containing supported SyncConverter extensions.</returns>
-        private static IEnumerable<string> GetSupportedInputExtensions()
-        {
-            //Supported extensions based on list at:
-            //https://msdn.microsoft.com/en-us/library/office/ee558830%28v=office.14%29.aspx
-
-            var supportedExtensions = new List<string>
-            {
-                ".docx", ".docm", ".dotx", ".dotm", //Open XML File Format documents
-                ".doc", ".dot",                     //Word 97-2003 documents
-                ".rtf",                             //Rich Text Format files
-                ".mht", ".mhtml",                   //Single File Web Pages
-                ".xml"                              //Word 2003 XML Documents & Word XML Document
-            };
-
-            return supportedExtensions;
         }
     }
 }

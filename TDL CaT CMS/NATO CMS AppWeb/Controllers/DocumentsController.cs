@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
@@ -446,24 +447,38 @@ namespace Nato.Cms.App.Web.Controllers
             var draftRevision = GetRepository<Document>().Get(id).GetDraft();
 
             var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-            documentSharePointConnector.PublishDraft(draftRevision);
+            var publishedFile = documentSharePointConnector.PublishDraft(draftRevision);
 
-            var startTime = DateTime.Now;
-            var timeout = 5;
-            var secondsPassed = default(double);
-
-            do
+            if (publishedFile.ConvertsToPdf())
             {
-                var timeNow = DateTime.Now;
-                var timePassed = timeNow - startTime;
-                secondsPassed = timePassed.TotalSeconds;
-            } while (secondsPassed <= timeout);
+                VerifyPdfConversion(publishedFile);
+            }
 
             draftRevision.Status = RevisionStatus.Approved;
             GetRepository<Revision>().Save(draftRevision);
 
             TempData["PublishSuccess"] = true;
             return RedirectToAction("Document", new { id });
+        }
+
+        private void VerifyPdfConversion(SharePointFile originalFile)
+        {
+            const int PDF_CONVERSION_TIMEOUT = 5;
+            const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
+
+            var startTime = DateTime.Now;
+            var secondsSinceFirstCheck = default(double);
+
+            do
+            {
+                Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
+
+
+
+                var currentTime = DateTime.Now;
+                var timePassed = currentTime - startTime;
+                secondsSinceFirstCheck = timePassed.TotalSeconds;
+            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT);
         }
 
         #region View Actions
