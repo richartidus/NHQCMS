@@ -76,5 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .OrderByDescending(m => m.Number), "Id", "Number");
             return meetings;
         }
+
+        private 
     }
 }
