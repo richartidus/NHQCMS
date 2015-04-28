@@ -41,7 +41,8 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("MovementRecord", new { id = MeetingId });
         }
 
-        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupSource.MeetingId)]
         public ActionResult MovementRecord(int id)
         {
             var viewModel = PopulateViewModel(id);
