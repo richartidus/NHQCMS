@@ -11,5 +11,7 @@ namespace Nato.Cms.App.Web.Models
         public int CurrentMeetingId { get; set; }
 
         public SelectList Meetings { get; set; }
+
+        public string DocumentTitle { get; set; }
     }
 }

@@ -1,4 +1,6 @@
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -25,30 +27,35 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Meeting Id.</param>
         /// <returns>Returns the Movement Record for the given meeting.</returns>
-        public ActionResult Index(int? id)
+        public ActionResult Index()
         {
-            if (id == null)
-            {
-                var meetings = GetRepository<Meeting>()
-                    .Get();
-                var latestMeetingDate = meetings
-                    .Select(m => m.Start)
-                    .Max();
-                id = meetings
-                    .Where(m => m.Start == latestMeetingDate)
-                    .Select(m => m.Id)
-                    .FirstOrDefault();
-            }
+            var meetings = GetRepository<Meeting>()
+                .Get();
+            var latestMeetingDate = meetings
+                .Select(m => m.Start)
+                .Max();
+            var MeetingId = meetings
+                .Where(m => m.Start == latestMeetingDate)
+                .Select(m => m.Id)
+                .FirstOrDefault();
+            return RedirectToAction("MovementRecord", new { id = MeetingId });
+        }
+
+        //[RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        public ActionResult MovementRecord(int id)
+        {
             var viewModel = PopulateViewModel(id);
             return View(viewModel);
         }
 
-        private MovementRecordViewModel PopulateViewModel(int? id)
+        private MovementRecordViewModel PopulateViewModel(int id)
         {
+            var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var minimumMeetingDate = new DateTime(2012, 1, 1);
             var viewModel = new MovementRecordViewModel();
             viewModel.Meetings = GetMeetingsSinceGivenTime(minimumMeetingDate);
-            viewModel.CurrentMeetingId = (int)id;
+            viewModel.CurrentMeetingId = id;
+            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting DLCP Movement Record";
             return viewModel;
         }
 

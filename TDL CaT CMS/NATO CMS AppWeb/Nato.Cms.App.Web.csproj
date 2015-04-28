@@ -744,7 +744,7 @@
     <Content Include="Views\Submissions\MeetingList.cshtml" />
     <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
     <Content Include="Views\Documents\Drafts.cshtml" />
-    <Content Include="Views\MovementRecord\Index.cshtml" />
+    <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,0 +1,39 @@
+@model Nato.Cms.App.Web.Models.MovementRecordViewModel
+Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
+
+<script>
+    (function () {
+        var currentMeetingId = '@Model.CurrentMeetingId';
+
+        $('#currentMeeting').on("change", function () {
+            var selectedMeeting = $('#currentMeeting :selected').val();
+            window.location.href = "/MovementRecord/MovementRecord/" + selectedMeeting;
+        });
+
+        $(document).ready(function () {
+            $('#currentMeeting').val(currentMeetingId);
+        });
+    }());
+</script>
+
+<hr />
+
+<h2>@Model.DocumentTitle</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr class="active">
+            <th class="col-md-2">DLCP No</th>
+            <th class="col-md-1">Section At Last Meeting</th>
+            <th class="col-md-1">Last Action</th>
+            <th class="col-md-3">DLCP Title</th>
+            <th class="col-md-1">Online Voting Status</th>
+            <th class="col-md-3">Comment Sheets</th>
+            <th class="col-md-1">Last Movement In Meeting Period</th>
+        </tr>
+    </thead>
+</table>
+
+<div class="well well-sm">Single Link (SL) DLCPS</div>
+
+<div class="well well-sm">Multi Link (L) DLCPS</div>
