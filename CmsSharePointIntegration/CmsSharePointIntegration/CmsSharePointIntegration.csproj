@@ -68,6 +68,9 @@
     <None Include="ContentTypes\InformationPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{b90c9776-6661-471e-8759-8bbba588f377}</SharePointProjectItemId>
     </None>
+    <None Include="Features\CmsSharePointWebIntegrationFeature\CmsSharePointWebIntegrationFeature.feature">
+      <FeatureId>{9ffc2dd9-b7ce-4cb3-9c08-e7160839ad25}</FeatureId>
+    </None>
     <None Include="Lists\DraftRevisions\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{703fc9c3-a007-4b12-b54f-063b817ff2f7}</SharePointProjectItemId>
     </None>
@@ -119,7 +122,7 @@
     <None Include="ContentTypes\DocumentRevision\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{ea77d912-7bbf-45fb-a802-e4700154dfa5}</SharePointProjectItemId>
     </None>
-    <None Include="Features\CmsSharePointIntegrationFeature\CmsSharePointIntegrationFeature.feature">
+    <None Include="Features\CmsSharePointSiteIntegrationFeature\CmsSharePointSiteIntegrationFeature.feature">
       <FeatureId>{cb204cbc-0f87-499f-a360-da6463421899}</FeatureId>
     </None>
     <None Include="key.snk" />
@@ -143,6 +146,9 @@
   <ItemGroup>
     <Content Include="ContentTypes\ChangeProposal\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
+    <Content Include="Features\CmsSharePointWebIntegrationFeature\CmsSharePointWebIntegrationFeature.Template.xml">
+      <DependentUpon>CmsSharePointWebIntegrationFeature.feature</DependentUpon>
+    </Content>
     <Content Include="Lists\DraftRevisions\EditDlg.htm" />
     <Content Include="Lists\DraftRevisions\Elements.xml" />
     <Content Include="Lists\DraftRevisions\FileDlg.htm" />
@@ -169,8 +175,8 @@
     <Content Include="SiteColumns\DocumentDate\Elements.xml" />
     <Content Include="SiteColumns\Classification\Elements.xml" />
     <Content Include="ContentTypes\DocumentRevision\Elements.xml" />
-    <Content Include="Features\CmsSharePointIntegrationFeature\CmsSharePointIntegrationFeature.Template.xml">
-      <DependentUpon>CmsSharePointIntegrationFeature.feature</DependentUpon>
+    <Content Include="Features\CmsSharePointSiteIntegrationFeature\CmsSharePointSiteIntegrationFeature.Template.xml">
+      <DependentUpon>CmsSharePointSiteIntegrationFeature.feature</DependentUpon>
     </Content>
     <Content Include="SiteDefinitions\NCMS\default.aspx" />
     <Content Include="SiteDefinitions\NCMS\onet.xml" />
