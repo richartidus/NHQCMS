@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var dataLinks = GetRepository<DataLink>().Get();
             var newDataLink = new DataLinkViewModel()
             {
-                DataLinkName = "New Data Link",
+                DataLinkName = "New Data Link",           
                 DataLinks = new SelectList(dataLinks,"Id", "Name"),
                 ImplementationDetail = NewDataLinkImplementationViewModel(platformId, priorities)
                
@@ -108,13 +108,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return View("../../NTDLIP/Views/Platform/EditDataLink", newDataLink);
         }
 
-        [HttpPost]
-        public ActionResult AddLink(DataLinkViewModel model)
-        {
-
-            return new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
-        }
-
+    
         [HttpGet]
         public ActionResult EditLink(int linkId, int platformId)
         {
@@ -583,8 +577,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var model = new DataLinkImplementationViewModel()
                 {
                     PlatformID = platformId,
-                    EndDate = new DateTime().Year,
-                    StartDate = new DateTime().Year,
+                    StartDate = DateTime.Today.Year,
+                    EndDate = DateTime.Today.Year + 10,
                     Id = 0,
                     Priorities = new SelectList(priorities, "Id", "Name"),
                     PriorityID = priorities.First().Id,
