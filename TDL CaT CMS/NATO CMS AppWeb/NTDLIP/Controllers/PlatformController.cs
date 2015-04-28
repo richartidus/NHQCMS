@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.Domain.Services.UserService;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -24,14 +25,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     {
         public PlatformController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
-        /// </summary>
-        private readonly IMembershipService m_membershipService = default(IMembershipService);
-
-        /// <summary>
-        /// ProfileService to use for working with ASP.NET profiles.
-        /// </summary>
-        private readonly IProfileService m_profileService = default(IProfileService);
-            m_profileService = profileService;
+     
 
         /// <summary>
         /// Index action for the controller
@@ -99,7 +93,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="modelId">Model to add the data link to</param>
         /// <returns>View for the new data link</returns>
         [HttpGet]
-        public ActionResult AddLink (int modelId)
+        public ActionResult AddLink (int platformId)
         {
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
             var dataLinks = GetRepository<DataLink>().Get();
@@ -107,10 +101,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 DataLinkName = "New Data Link",
                 DataLinks = new SelectList(dataLinks,"Id", "Name"),
-                ImplementationDetail = NewDataLinkImplementationViewModel(modelId, priorities)
+                ImplementationDetail = NewDataLinkImplementationViewModel(platformId, priorities)
+               
             };
 
             return View("../../NTDLIP/Views/Platform/EditDataLink", newDataLink);
+        }
+
+        [HttpPost]
+        public ActionResult AddLink(DataLinkViewModel model)
+        {
+
+            return new RedirectResult(Url.Action("Index") + "#platformId=" + model.ImplementationDetail.PlatformID);
         }
 
         [HttpGet]
@@ -216,7 +218,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             var platform = platformRepo.Get(platformId);
             var tdlGroup = groupRepo.Get(m => m.Name == tdlName).First();
-            var user = SystemUser.GetCurrentUser(m_membershipService, m_profileService, GetRepository<User>(), GetRepository<Account>());
+            var user = GetCurrentUser();
             var platformNation = GetPlatformOwner(platform);
 
             return IsHodOfGroup(user, tdlGroup) && IsOfNationality(user, platformNation);
@@ -576,15 +578,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return domainModel;
         }
 
-        public DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int modelId, IEnumerable<DataLinkImplementationPriority> priorities)
+        public DataLinkImplementationViewModel NewDataLinkImplementationViewModel(int platformId, IEnumerable<DataLinkImplementationPriority> priorities)
         {
             var model = new DataLinkImplementationViewModel()
                 {
-                    PlatformID = modelId,
+                    PlatformID = platformId,
                     EndDate = new DateTime().Year,
                     StartDate = new DateTime().Year,
                     Id = 0,
                     Priorities = new SelectList(priorities, "Id", "Name"),
+                    PriorityID = priorities.First().Id,
+                  
                 };
 
                 return model;
