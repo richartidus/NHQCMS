@@ -14,7 +14,7 @@
             @Html.HiddenFor(m => m.ImplementationDetail.DataLinkID)
             @Html.LabelFor(m => m.DataLinkName, new {@class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.TextBoxFor(m => m.DataLinkName, new { @class = "form-control", id = "Nation" })
+                @Html.DropDownListFor(m => m.DataLinkID, Model.DataLinks, new { @class = "form-control", id = "Nation" })
             </div>
         </div>
     </div>

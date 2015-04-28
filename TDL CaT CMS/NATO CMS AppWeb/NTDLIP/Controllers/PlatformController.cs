@@ -114,9 +114,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult AddLink (int modelId)
         {
             var priorities = GetRepository<DataLinkImplementationPriority>().Get();
+            var dataLinks = GetRepository<DataLink>().Get();
             var newDataLink = new DataLinkViewModel()
             {
                 DataLinkName = "New Data Link",
+                DataLinks = new SelectList(dataLinks,"Id", "Name"),
                 ImplementationDetail = NewDataLinkImplementationViewModel(modelId, priorities)
             };
 
@@ -127,8 +129,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult EditLink(int linkId, int platformId)
         {
             var dataLinkRepo = GetRepository<DataLink>();
+            var implementationRepo = GetRepository<DataLinkImplementationDetail>();
             var dataLink = dataLinkRepo.Get(linkId);
-            var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink, platformId);
+
+            var implementationDetails = implementationRepo.Get()
+                .Where(i => i.DataLinkId == dataLink.Id)
+                .Where(i => i.PlatformId == platformId).ToList();
+
+            var dataLinkViewModel = CreateDataLinkModels(implementationDetails).First();
             return View("../../NTDLIP/Views/Platform/EditDataLink", dataLinkViewModel);
         }
 
@@ -366,25 +374,30 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Create a list of DataLinkViewModels
         /// </summary>
-        /// <param name="dataLinks">Data links to implement into models</param>
+        /// <param name="dataLinkImplementations">Data links to implement into models</param>
         /// <returns></returns>
-        public IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinks)
+        public IEnumerable<DataLinkViewModel> CreateDataLinkModels(ICollection<DataLinkImplementationDetail> dataLinkImplementations)
         {
+            var dataLinks = GetRepository<DataLink>().Get();
+            var priorities = GetRepository<DataLinkImplementationPriority>().Get();
             ICollection<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
-            foreach(var link in dataLinks)
+            foreach(var implementation in dataLinkImplementations)
             {
                 dataLinkModels.Add(new DataLinkViewModel()
                     {
-                        DataLinkID = link.DataLinkId,
-                        DataLinkName = link.DataLink.Name,
+                        DataLinkID = implementation.DataLinkId,
+                        DataLinkName = implementation.DataLink.Name,
+                        DataLinks = new SelectList(dataLinks,"Id","Name"),
                         ImplementationDetail = new DataLinkImplementationViewModel()
                         {
-                            Priority = link.DataLinkImplementationPriority.Name,
-                            EndDate = link.EndDate.Year,
-                            StartDate = link.StartDate.Year,
-                            PlatformID = link.PlatformId,
-                            DataLinkID = link.DataLinkId,
-                            PriorityID = link.PriorityId
+                            Priority = implementation.DataLinkImplementationPriority.Name,
+                            EndDate = implementation.EndDate.Year,
+                            StartDate = implementation.StartDate.Year,
+                            PlatformID = implementation.PlatformId,
+                            DataLinkID = implementation.DataLinkId,
+                            PriorityID = implementation.PriorityId,
+                            Priorities = new SelectList(priorities, "Id", "Name"),
+                            Id = implementation.Id
                           
                         }  
                     });

@@ -14,6 +14,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int DataLinkID { get; set; }
         [DisplayName("Name")]
         public string DataLinkName { get; set; }
+
+        public SelectList DataLinks { get; set; }
         public DataLinkImplementationViewModel ImplementationDetail { get; set; }
 
 
