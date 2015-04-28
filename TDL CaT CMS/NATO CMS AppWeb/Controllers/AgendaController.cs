@@ -575,9 +575,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetListOfDocumentTypes()
         {
-            var documentTypes =  GetRepository<DocumentType>().Get();
+            var documentDiscriminator = GetRepository<PaperDocumentType>().Get();
+
             var documentTypeViewModel = new List<DocumentTypeViewModel>();
-            foreach (var item in documentTypes)
+            foreach (var item in documentDiscriminator)
             {
                 documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Name });
             }

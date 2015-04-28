@@ -6,6 +6,9 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Microsoft.SharePoint.Client;
+using Nato.Cms.SharePoint;
+using System.Net;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -67,6 +70,26 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork = unitOfWork;
             MembershipService = membershipService;
             ProfileService = profileService;
+        }
+
+        /// <summary>
+        /// Gets a SharePoint context for the current user.
+        /// </summary>
+        /// <returns>SharePoint context for the current user.</returns>
+        protected ClientContext GetSharePointContext()
+        {
+            var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
+            return sharePointFactory.GetSharePointContext();
+        }
+
+        /// <summary>
+        /// Gets the users SharePoint cookie from their session.
+        /// </summary>
+        /// <param name="controller">The controller containing the session of the user.</param>
+        /// <returns>SharePoint auth cookie to use in requests to SharePoint.</returns>
+        protected Cookie GetSharePointCookie()
+        {
+            return (Cookie)Session[SharePointHelper.COOKIE_SESSION_VARIABLE];
         }
     }
 }

@@ -417,16 +417,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a SharePoint context for the current user.
-        /// </summary>
-        /// <returns>SharePoint context for the current user.</returns>
-        private ClientContext GetSharePointContext()
-        {
-            var sharePointFactory = new SharePointContextFactory(this.GetSharePointCookie(), Logger);
-            return sharePointFactory.GetSharePointContext();
-        }
-
-        /// <summary>
         /// Send a request for a draft document to be published.
         /// </summary>
         /// <param name="id">ID of the document containing the draft to be published.</param>

@@ -498,6 +498,10 @@
     <Compile Include="Migrations\201504091014015_AddActionItemResponse.Designer.cs">
       <DependentUpon>201504091014015_AddActionItemResponse.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.Designer.cs">
+      <DependentUpon>201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs" />
     <Compile Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.Designer.cs">
       <DependentUpon>201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs</DependentUpon>
@@ -1173,6 +1177,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.resx">
       <DependentUpon>201504141305540_ChangedOrderToPositionAgendaModels.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.resx">
+      <DependentUpon>201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.resx">
       <DependentUpon>201503111339007_removeRequiredConstraintForAuthor.cs</DependentUpon>

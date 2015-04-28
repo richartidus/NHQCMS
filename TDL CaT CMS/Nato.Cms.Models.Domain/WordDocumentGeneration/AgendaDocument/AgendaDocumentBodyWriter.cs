@@ -27,6 +27,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
          *   Actions: 
          *          a)
          *          b)
+         *   Action Items:
+         *          a)
+         *          b)
          *      1.2 AgendaItem 2
          *          etc.
          *  2. SectionHeader 2
@@ -56,9 +59,16 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
         private IAgendaReferenceWriter m_referenceWriter = default(IAgendaReferenceWriter);
 
         /// <summary>
+        /// Writer that will write the Action Items to the document
+        /// </summary>
+        private IAgendaActionItemWriter m_actionItemWriter = default(IAgendaActionItemWriter);
+
+        /// <summary>
         /// Document that the agenda will be written to.
         /// </summary>
         private WordprocessingDocumentFacade m_wordDocument = default(WordprocessingDocumentFacade);
+
+        private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
 
         public AgendaDocumentBodyWriter(AgendaDocumentBodyWriterSetUpParameters setUpParameters)
         {
@@ -66,15 +76,17 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             m_agendaItemWriter = setUpParameters.AgendaItemWriter;
             m_meetingActionWriter = setUpParameters.MeetingActionWriter;
             m_referenceWriter = setUpParameters.ReferenceWriter;
+            m_actionItemWriter = setUpParameters.ActionItemWriter;
         }
 
 
         /// <summary>Writes to the body of the document the agenda.</summary>
         /// <param name="agenda"></param>
         ///<param name="wordDocument">Word document to write the ai report to</param>
-        public void WriteDocumentBody(Agenda agenda, WordprocessingDocumentFacade wordDocument)
+        public void WriteDocumentBody(Agenda agenda, IEnumerable<MeetingActionItem> meetingActionItem, WordprocessingDocumentFacade wordDocument)
         {
             m_wordDocument = wordDocument;
+            m_meetingActionItem = meetingActionItem;
 
             //order section headers before writing
             foreach (var header in agenda.SectionHeaders.OrderBy(sh => sh.Position))
@@ -119,6 +131,20 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             {
                 WriteActionItem(agendaItem);
             }
+            var containsActionItem = default(bool);
+
+            foreach (var actionItem in m_meetingActionItem)
+            {
+                if (actionItem.AgendaItemId == agendaItem.Id)
+                {
+                    containsActionItem = true;
+                }
+            }
+            if (containsActionItem)
+            {
+                WriteMeetingActionItem(m_meetingActionItem, agendaItem);
+            }
+
         }
 
         /// <summary>
@@ -152,6 +178,23 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
                 List<Paragraph> referenceParagraph = m_referenceWriter.WriteParagraph(reference);
                 foreach (Paragraph P in referenceParagraph)
                     m_wordDocument.AppendParagraph(P);
+            }
+        }
+
+        private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> actionItems, AgendaItem agendaitem)
+        {
+            Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Action Items:");
+            m_wordDocument.AppendParagraph(actionHeadingParagraph);
+            //iterate meeting actions
+            foreach (var actionItem in actionItems)
+            {
+                if (actionItem.AgendaItemId == agendaitem.Id)
+                {
+                    List<Paragraph> meetingActionParagraph = m_actionItemWriter.WriteParagraph(actionItem);
+                    foreach (Paragraph P in meetingActionParagraph)
+                        m_wordDocument.AppendParagraph(P);
+                }
+
             }
         }
 

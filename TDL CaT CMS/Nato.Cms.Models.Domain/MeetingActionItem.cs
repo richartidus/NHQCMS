@@ -41,6 +41,11 @@ namespace Nato.Cms.Models.Domain
         public bool All { get; set; }
 
         /// <summary>
+        /// True = The meeting is open.
+        /// </summary>
+        public bool OpenClosed { get; set; }
+
+        /// <summary>
         /// The status of the Meeting Action Item.
         /// Can Either be:
         ///     Discussed
@@ -51,8 +56,6 @@ namespace Nato.Cms.Models.Domain
 
         public bool CarryOver { get; set; }
 
-        public bool OpenClosed { get; set; }
-        
         /// <summary>
         /// Foreign key for an Action Item.
         /// </summary>
@@ -84,6 +87,6 @@ namespace Nato.Cms.Models.Domain
 
         public virtual AgendaItem AgendaItem { get; set; }
 
-
+        
     }
 }

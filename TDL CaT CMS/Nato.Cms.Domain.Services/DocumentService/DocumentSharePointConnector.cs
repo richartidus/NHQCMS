@@ -263,12 +263,32 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return streamResult.Value;
         }
 
+        /// <summary>
+        /// Given a document revision, return the document from SharePoint.
+        /// </summary>
+        /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
+        /// <param name="revision"></param>
+        /// <returns></returns>
         public Stream GetRevisionStream(Revision revision)
         {
             var file = GetRevisionFile(revision);
 
             var streamResult = file.OpenBinaryStream();
-            m_context.ExecuteQuery();
+            try
+            {
+                m_context.ExecuteQuery();
+            }
+            catch (ServerException ex)
+            {
+                if (ex.ServerErrorCode == SharePointErrorCode.COULD_NOT_OPEN_FILE)
+                {
+                    throw new RevisionFileNotFoundException(ex.Message);
+                }
+                else
+                {
+                    throw;
+                }
+            }
 
             return streamResult.Value;
         }

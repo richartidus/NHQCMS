@@ -156,6 +156,7 @@
     function GetListOfAgendas(selectedVal) {
 
         var theChosenOne = selectedVal;
+        console.log(theChosenOne);
 
         var postData = {
             Id: $('#dropDownHeader').val() // We take the id of the Section Header
@@ -186,7 +187,7 @@
                     $('#ActionView').show();
                     $('#ReferenceView').show();
                     $('#reportActions').show();
-                    if (theChosenOne) {
+                    if (theChosenOne != null) {
                         $("#dropDownAgenda").val(theChosenOne);
                     }
                     $("#EditAgendaArea .btn").removeAttr("disabled");
