@@ -144,6 +144,27 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Sends notifications to relevant users about a draft revision of a document being rejected for publishing.
+        /// </summary>
+        /// <param name="document">The document containing the draft that the user is rejecting.</param>
+        /// <param name="userRejectingDraft">The user that is rejecting the draft.</param>
+        public void NotifyDraftRejection(Document document, SystemUser userRejectingDraft)
+        {
+            var draftRevision = document.GetDraft();
+
+            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
+
+            foreach (var userToNotify in usersToNotify)
+            {
+                var notificationMessage = string.Format("{1} {2} has rejected the request to publish the draft document '{0}'.",
+                    document.Title, userRejectingDraft.FirstName, userRejectingDraft.LastName);
+
+                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
+            }
+        }
+
+        /// <summary>
         /// Gets an enumerable of users that need to be notified about changes to the passed draft.
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>

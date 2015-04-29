@@ -483,6 +483,9 @@ namespace Nato.Cms.App.Web.Controllers
             draftToReject.Status = RevisionStatus.Draft;
             GetRepository<Revision>().Save(draftToReject);
 
+            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+            notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser());
+
             TempData["RejectionSuccess"] = true;
             return RedirectToAction("Document", new { id });
         }
