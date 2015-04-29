@@ -16,6 +16,7 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
@@ -469,7 +470,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var startTime = DateTime.Now;
             var secondsSinceFirstCheck = default(double);
-            var convertedToPdf = false;
 
             do
             {
@@ -486,19 +486,13 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (publishedList.RootFolder.Files.Any(file => file.Name == pdfFileName))
                 {
-                    convertedToPdf = true;
-                    revision.File.Name = pdfFileName;
+                    revision.File.Type = GetRepository<FileType>().GetPdf();
                 }
 
                 var currentTime = DateTime.Now;
                 var timePassed = currentTime - startTime;
                 secondsSinceFirstCheck = timePassed.TotalSeconds;
-            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT);
-
-            if (!convertedToPdf)
-            {
-                throw new Exception("Unable to convert to PDF.");
-            }
+            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT && revision.File.Type.Id != GetRepository<FileType>().GetPdf().Id);
         }
 
         #region View Actions
