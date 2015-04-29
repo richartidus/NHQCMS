@@ -164,12 +164,12 @@
     <Compile Include="Controllers\SubmissionsController.cs" />
     <Compile Include="Filters\Authorization\GroupResolverFactory.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\BaseGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\DocumentResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\IdResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\IGroupResolver.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
-    <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />

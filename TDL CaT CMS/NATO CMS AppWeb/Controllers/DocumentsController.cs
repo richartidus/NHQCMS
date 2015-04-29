@@ -67,8 +67,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document to show details of.</param>
         /// <returns>View containing document details.</returns>
-        [RequireUserInGroupFromDocumentId("id")]
-        [GroupSideBar("id", GroupIdSource.DocumentFileId)]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
             var document = GetRepository<Document>().Get(id);
@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the document within the database.</param>
         /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
         [HttpGet]
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult DraftCheckOut(int id)
         {
             var result = default(ActionResult);
@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
         /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
         [HttpGet]
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult DraftDiscardCheckOut(int id)
         {
             var result = default(ActionResult);
@@ -204,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document to get the draft revision of.</param>
         /// <returns>Stream containing the draft document, or error view on failure.</returns>
         [HttpGet]
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult ViewDraft(int id)
         {
             var result = default(ActionResult);
@@ -287,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing the draft document to check in.</param>
         /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
         [HttpPost]
-        [RequireUserInGroupFromDocumentId("Id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult CheckInDraft(DocumentCheckInViewModel model)
         {
             var result = default(ActionResult);
@@ -425,7 +425,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the document containing the draft to be published.</param>
         /// <returns>Redirect to document page on success.</returns>
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetDraft();
@@ -444,7 +444,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document containing a draft.</param>
         /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult PublishDraft(int id)
         {
             var revisionToPublish = GetRepository<Document>().Get(id).GetDraft();
@@ -476,7 +476,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The database ID of the document to reject.</param>
         /// <returns>Redirect to document details with outcome in TempData.</returns>
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult RejectDraft(int id)
         {
             var draftToReject = GetRepository<Document>().Get(id).GetDraft();
