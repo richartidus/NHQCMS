@@ -467,20 +467,28 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("Document", new { id });
         }
 
+        /// <summary>
+        /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
+        /// </summary>
+        /// <param name="revision">The revision that has been published.</param>
+        /// <param name="originalFile">The current file that has been published but has not been converted.</param>
         private void VerifyPdfConversion(Revision revision, SharePointFile originalFile)
         {
+            //Time (seconds) to wait before the PDF conversion is considered to have failed.
             const int PDF_CONVERSION_TIMEOUT = 30;
+
+            //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
             const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
 
             var context = GetSharePointContext();
             var sharePointConnector = new DocumentSharePointConnector(context);
             var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
+
+            var pdfFileType = GetRepository<FileType>().GetPdf();
             var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
 
             var startTime = DateTime.Now;
             var secondsSinceFirstCheck = default(double);
-
-            var pdfFileType = GetRepository<FileType>().GetPdf();
 
             do
             {
