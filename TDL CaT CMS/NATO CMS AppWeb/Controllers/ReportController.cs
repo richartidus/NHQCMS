@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -32,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
         [GroupSideBar("id", GroupIdSource.ReportId)]
-        [RequireUserInGroupWithRoleFromReportAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.ReportId)]
         public ActionResult Index(int id)
         {
             var report = GetRepository<Report>().Get(id);
