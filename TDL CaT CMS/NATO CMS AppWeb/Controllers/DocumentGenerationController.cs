@@ -140,7 +140,7 @@ namespace Nato.Cms.App.Web.Controllers
             return result;          
         }
 
-        [RequireUserInGroupFromConfigurationItem("ConfigurationItemId")]
+        [RequireUserInGroup("ConfigurationItemId", GroupIdSource.ConfigurationItemId)]
         public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
         {           
             var result = new JsonContainer();

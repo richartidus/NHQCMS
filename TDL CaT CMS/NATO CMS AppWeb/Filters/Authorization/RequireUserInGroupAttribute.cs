@@ -5,7 +5,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.Models.Domain;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
@@ -79,12 +78,11 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 
             UpdateIdValue(filterContext);
 
-            var groupIdResolver = GroupIdResolverFactory.GetGroupSource(m_groupIdSource);
-            var groupId = groupIdResolver.GetGroupId(m_id);
-
-            var requiredGroup = m_unitOfWork.GetRepository<Group>().Get(groupId);
+            var groupResolverFactory = new GroupResolverFactory(m_unitOfWork);
+            var groupResolver = groupResolverFactory.GetGroupSource(m_groupIdSource);
+            var group = groupResolver.GetGroup(m_id);
             
-            if (!m_currentUser.IsActiveInGroup(requiredGroup))
+            if (!m_currentUser.IsActiveInGroup(group))
             {
                 var errorAlert = new ErrorAlertView
                 {
