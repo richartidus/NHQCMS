@@ -7,6 +7,8 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Web.Mvc;
 
@@ -60,6 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.Meetings = GetMeetingsSinceGivenTime(minimumMeetingDate);
             viewModel.CurrentMeetingId = id;
             viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting DLCP Movement Record";
+            PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
             return viewModel;
         }
 
@@ -77,6 +80,67 @@ namespace Nato.Cms.App.Web.Controllers
             return meetings;
         }
 
-        private 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="viewModel"></param>
+        /// <param name="meetingId"></param>
+        private void PopulateMovementRecord(MovementRecordViewModel viewModel, Meeting meeting)
+        {
+            // Get all the Movement Records for the given meeting...
+            var movementRecords = GetRepository<Movement>().Get(mr => mr.MeetingId == meeting.Id);
+
+            // Get all the unique configuration item names.
+
+
+            // Get all the Change Proposals for each of the movement records.
+            foreach (var movement in movementRecords)
+            {
+                // Check if the document is a single link or a multi-link.
+                var isSingleLink = default(bool);
+                if (movement.ChangeProposal.ChangeProposalGroup == null)
+                {
+                    isSingleLink = true;
+                };
+
+                var currentMeetingDate = movement.Meeting.Start;
+                var previousMeetings = GetRepository<Meeting>()
+                    .Get()
+                    .Where(m => m.Start < currentMeetingDate);
+
+                var date = previousMeetings.Max(m => m.Start);
+
+                var previousMeeting = previousMeetings.Where(pm => pm.Start == date).FirstOrDefault();
+
+                var sectionAtLastMeeting = GetRepository<Movement>()
+                    .Get(mr => mr.MeetingId == previousMeeting.Id)
+                    .FirstOrDefault();
+
+                var changeProposal = new MovementRecordChangeProposalItemViewModel
+                    {
+                        IsSingleLink = isSingleLink,
+                        ConfigurationItemName = movement.ChangeProposal.ConfigurationItem.Name,
+                        ChangeProposalNumber = movement.ChangeProposal.GetPublishedRevisions(meeting).FirstOrDefault().RevisionNumberName,
+                        SectionAtLastMeeting = sectionAtLastMeeting.Section.Name,
+                        LastAction = movement.ChangeProposal.GetLatestRevision().File.UploadedDate.ToLongDateString(),
+                        ChangeProposalTitle = movement.ChangeProposal.GetLatestRevision().File.Name,
+                        OnlineVotingStatus = movement.Section.Name,
+                        LastMovementInMeetingPeriod = "-"
+                    };
+
+                foreach (var commentSheet in movement.ChangeProposal.CommentSheets)
+                {
+                    changeProposal.CommentSheets.Add
+                        (new MovementRecordCommentSheetViewModel 
+                            { 
+                                DocumentFileName = commentSheet.GetLatestRevision().File.Name, 
+                                DocumentURL = commentSheet.GetLatestRevision().Id.ToString() 
+                            });
+                }
+
+                viewModel.ChangeProposals.Add(changeProposal);
+            }
+
+        }
     }
 }

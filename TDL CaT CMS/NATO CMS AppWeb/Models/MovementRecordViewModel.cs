@@ -13,5 +13,7 @@ namespace Nato.Cms.App.Web.Models
         public SelectList Meetings { get; set; }
 
         public string DocumentTitle { get; set; }
+
+        public List<MovementRecordChangeProposalItemViewModel> ChangeProposals { get; set; }
     }
 }

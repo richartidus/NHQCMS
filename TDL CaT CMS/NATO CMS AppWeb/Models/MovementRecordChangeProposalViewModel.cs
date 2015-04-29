@@ -5,7 +5,7 @@ using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
-    public class MovementRecordConfigurationItemViewModel
+    public class MovementRecordChangeProposalItemViewModel
     {
         /// <summary>
         /// If true, then the Change Proposal is a Single Link change proposal.
@@ -30,12 +30,14 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// DLCP Title e.g. J12.4 R/C and TN, Addressee Corrections
         /// </summary>
-        public string ChangeProposalTital { get; set; }
+        public string ChangeProposalTitle { get; set; }
 
         public string OnlineVotingStatus { get; set; }
 
         public List<MovementRecordCommentSheetViewModel> CommentSheets { get; set; }
 
         public string LastMovementInMeetingPeriod { get; set; }
+
+        public string ConfigurationItemName { get; set; }
     }
 }

@@ -107,6 +107,11 @@ namespace Nato.Cms.Models.Domain
             return Revisions.Where(r => r.Status == RevisionStatus.Approved);
         }
 
+        public IEnumerable<Revision> GetPublishedRevisions(Meeting meeting)
+        {
+            return GetPublishedRevisions().Where(revision => revision.Meeting.Id == meeting.Id);
+        }
+
         /// <summary>
         /// The group the document was submitted to
         /// </summary>
