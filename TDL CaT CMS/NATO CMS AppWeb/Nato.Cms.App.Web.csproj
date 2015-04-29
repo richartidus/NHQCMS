@@ -166,6 +166,7 @@
     <Compile Include="Filters\Authorization\GroupResolver\ActionItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\BaseGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemEditionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\MeetingResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\DocumentResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\IdResolver.cs" />
@@ -173,6 +174,7 @@
     <Compile Include="Filters\Authorization\RequireUserInGroupWithRoleAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
+    <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
@@ -193,8 +195,6 @@
     <Compile Include="Controllers\SearchControllerBase.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
-    <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
