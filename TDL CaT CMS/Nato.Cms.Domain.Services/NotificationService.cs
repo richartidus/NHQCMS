@@ -124,6 +124,26 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Sends notifications to relevant users about a draft revision of a document being published to a group.
+        /// </summary>
+        /// <param name="document">The document containing the draft that the user is requesting to publish.</param>
+        public void NotifyDraftPublish(Document document)
+        {
+            var latestRevision = document.GetLatestRevision();
+            
+            var usersToNotify = GetUsersInGroup(latestRevision);
+
+            foreach (var userToNotify in usersToNotify)
+            {
+                var notificationMessage = string.Format("The {0} has published '{1}' ({2}) to the {3} group.",
+                    document.Originator.Name, document.Title, document.DocumentNumber, latestRevision.Meeting.Group.Name);
+
+                CreateNotification(userToNotify, Notification.Categories.Information, notificationMessage,
+                    "Documents", "Document", document.Id);
+            }
+        }
+
+        /// <summary>
         /// Gets an enumerable of users that need to be notified about changes to the passed draft.
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
