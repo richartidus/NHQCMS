@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
         List<int> meetingNumbersUsed = new List<int>();
 
         [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
-        [GroupSideBar("id", GroupSource.ActionItem)]
+        [GroupSideBar("id", GroupIdSource.ActionItemId)]
         public ActionResult Respond(int id)
         {
             // Required to see if user is still valid to respond.
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Meeting Id</param>
         /// <returns>An ActionItemResponse view model.</returns>
         [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Index(int id)
         {
             DetermineUser(id);

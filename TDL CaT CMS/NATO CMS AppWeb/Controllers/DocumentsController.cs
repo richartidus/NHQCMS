@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the document to show details of.</param>
         /// <returns>View containing document details.</returns>
         [RequireUserInGroupFromDocumentId("id")]
-        [GroupSideBar("id", GroupSource.DocumentFileId)]
+        [GroupSideBar("id", GroupIdSource.DocumentFileId)]
         public ActionResult Document(int id)
         {
             var document = GetRepository<Document>().Get(id);

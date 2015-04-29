@@ -187,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Base classes Update method result.</returns>
         [HttpGet]
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public override ActionResult Update(int id)
         {
             return base.Update(id);
@@ -201,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public override ActionResult Update(MeetingViewModel model)
         {
             ActionResult view;
@@ -234,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Manage(int id)
         {
             var meetingViewModel = new AgendaViewModel();

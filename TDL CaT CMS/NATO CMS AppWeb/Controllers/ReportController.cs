@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Navigate to /Report to get the default Index result.
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
-        [GroupSideBar("id", GroupSource.ReportId)]
+        [GroupSideBar("id", GroupIdSource.ReportId)]
         [RequireUserInGroupWithRoleFromReportAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
         public ActionResult Index(int id)
         {

@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with form to update the configuration item.</returns>
         [HttpGet]
         [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.ConfigurationItemId)]
+        [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(int id)
         {
             return base.Update(id);
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [RequireUserInGroupWithRoleFromConfigurationItem("id", Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.ConfigurationItemId)]
+        [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(ConfigurationItemViewModel model)
         {
             return base.Update(model);

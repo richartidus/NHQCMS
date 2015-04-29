@@ -1,6 +1,9 @@
 namespace Nato.Cms.App.Web.Filters
 {
-    public enum GroupSource
+    /// <summary>
+    /// Sources a group ID can be resolved from.
+    /// </summary>
+    public enum GroupIdSource
     {
         Id,
         MeetingId,
@@ -9,6 +12,6 @@ namespace Nato.Cms.App.Web.Filters
         DocumentFileId,
         ReportId,
         MovementId,
-        ActionItem
+        ActionItemId
     }
 }

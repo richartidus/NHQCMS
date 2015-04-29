@@ -166,7 +166,7 @@
     <Compile Include="Filters\Authorization\GroupIdResolver\IdResolver.cs" />
     <Compile Include="Filters\Authorization\GroupIdResolver\IGroupIdResolver.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
-    <Compile Include="Filters\GroupSource.cs" />
+    <Compile Include="Filters\GroupIdSource.cs" />
     <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
     <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
