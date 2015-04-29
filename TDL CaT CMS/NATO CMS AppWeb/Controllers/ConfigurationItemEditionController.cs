@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the configuration item edition to update.</param>
         /// <returns>View to update the configuration item edition.</returns>
-        [RequireUserInGroupWithRoleFromConfigurationItemEdition("id", Account.Roles.Manager)]
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.ConfigurationItemEditionId)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(int id)
         {
@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to update the configuration item edition with.</param>
         /// <returns>View model with the outcome of the update.</returns>
-        [RequireUserInGroupWithRoleFromConfigurationItemEdition("id", Account.Roles.Manager)]
+        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.ConfigurationItemEditionId)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(ConfigurationItemEditionViewModel model)
         {
