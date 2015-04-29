@@ -453,7 +453,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (publishedFile.ConvertsToPdf())
             {
-                VerifyPdfConversion(draftRevision, publishedFile);
+                try
+                {
+                    VerifyPdfConversion(draftRevision, publishedFile);
+                }
+                catch (PdfConversionTimeoutException) { }
             }
 
             draftRevision.Status = RevisionStatus.Approved;
@@ -496,7 +500,12 @@ namespace Nato.Cms.App.Web.Controllers
             } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
                 && revision.File.Type.Id != pdfFileType.Id);
 
-
+            if (revision.File.Type.Id != pdfFileType.Id)
+            {
+                var errorMessage = string.Format("PDF conversion timed out for revision ID: {0}.", revision.Id);
+                Logger.Warn(errorMessage);
+                throw new PdfConversionTimeoutException(errorMessage);
+            }
         }
 
         #region View Actions
