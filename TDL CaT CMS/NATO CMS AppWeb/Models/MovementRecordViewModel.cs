@@ -15,5 +15,7 @@ namespace Nato.Cms.App.Web.Models
         public string DocumentTitle { get; set; }
 
         public List<MovementRecordChangeProposalItemViewModel> ChangeProposals { get; set; }
+
+        public List<string> UniqueConfigurationItems { get; set; }
     }
 }

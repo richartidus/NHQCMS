@@ -91,11 +91,13 @@ namespace Nato.Cms.App.Web.Controllers
             var movementRecords = GetRepository<Movement>().Get(mr => mr.MeetingId == meeting.Id);
             viewModel.ChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             // Get all the unique configuration item names.
-
+            var listOfConfigurationItems = new List<string>();
 
             // Get all the Change Proposals for each of the movement records.
             foreach (var movement in movementRecords)
             {
+                listOfConfigurationItems.Add(movement.ChangeProposal.ConfigurationItem.Name);
+
                 // Check if the document is a single link or a multi-link.
                 var isSingleLink = default(bool);
                 if (movement.ChangeProposal.ChangeProposalGroup == null)
@@ -146,7 +148,13 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
             }
+            var unique_items = new HashSet<string>(listOfConfigurationItems);
+            viewModel.UniqueConfigurationItems = new List<string>();
 
+            foreach (var uniqueConfigurationItems in unique_items)
+            {
+                viewModel.UniqueConfigurationItems.Add(uniqueConfigurationItems);
+            }
         }
     }
 }
