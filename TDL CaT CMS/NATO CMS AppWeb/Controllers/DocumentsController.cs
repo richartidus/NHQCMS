@@ -446,22 +446,25 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroupFromDocumentId("id")]
         public ActionResult PublishDraft(int id)
         {
-            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
+            var revisionToPublish = GetRepository<Document>().Get(id).GetDraft();
 
             var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-            var publishedFile = documentSharePointConnector.PublishDraft(draftRevision);
+            var publishedFile = documentSharePointConnector.PublishDraft(revisionToPublish);
 
             if (publishedFile.ConvertsToPdf())
             {
                 try
                 {
-                    VerifyPdfConversion(draftRevision, publishedFile);
+                    VerifyPdfConversion(revisionToPublish, publishedFile);
                 }
                 catch (PdfConversionTimeoutException) { }
             }
 
-            draftRevision.Status = RevisionStatus.Approved;
-            GetRepository<Revision>().Save(draftRevision);
+            revisionToPublish.Status = RevisionStatus.Approved;
+            GetRepository<Revision>().Save(revisionToPublish);
+
+            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+            notificationService.NotifyDraftPublish(revisionToPublish.Document);
 
             TempData["PublishSuccess"] = true;
             return RedirectToAction("Document", new { id });
