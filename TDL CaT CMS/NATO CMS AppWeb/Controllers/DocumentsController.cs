@@ -468,31 +468,35 @@ namespace Nato.Cms.App.Web.Controllers
             const int PDF_CONVERSION_TIMEOUT = 30;
             const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
 
+            var context = GetSharePointContext();
+            var sharePointConnector = new DocumentSharePointConnector(context);
+            var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
+            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
+
             var startTime = DateTime.Now;
             var secondsSinceFirstCheck = default(double);
+
+            var pdfFileType = GetRepository<FileType>().GetPdf();
 
             do
             {
                 Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
 
-                var context = GetSharePointContext();
-                var sharePointConnector = new DocumentSharePointConnector(context);
-                var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
-                var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
-
-                context.Load(publishedList.RootFolder);
                 context.Load(publishedList.RootFolder.Files);
                 context.ExecuteQuery();
 
                 if (publishedList.RootFolder.Files.Any(file => file.Name == pdfFileName))
                 {
-                    revision.File.Type = GetRepository<FileType>().GetPdf();
+                    revision.File.Type = pdfFileType;
                 }
 
                 var currentTime = DateTime.Now;
                 var timePassed = currentTime - startTime;
                 secondsSinceFirstCheck = timePassed.TotalSeconds;
-            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT && revision.File.Type.Id != GetRepository<FileType>().GetPdf().Id);
+            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
+                && revision.File.Type.Id != pdfFileType.Id);
+
+
         }
 
         #region View Actions
