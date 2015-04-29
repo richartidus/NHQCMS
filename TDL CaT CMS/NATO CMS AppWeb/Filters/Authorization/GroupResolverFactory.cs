@@ -31,6 +31,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                     return new ConfigurationItemResolver(m_unitOfWork);
                 case GroupIdSource.DocumentId:
                     return new DocumentResolver(m_unitOfWork);
+                case GroupIdSource.ActionItemId:
+                    return new ActionItemResolver(m_unitOfWork);
                 default:
                     throw new NotImplementedException("Group ID source not implemented.");
             }

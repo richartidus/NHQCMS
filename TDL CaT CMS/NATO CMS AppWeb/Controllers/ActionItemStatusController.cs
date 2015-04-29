@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         List<int> meetingNumbersUsed = new List<int>();
 
-        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroupWithRole("id", Account.Roles.HeadOfDelegation, GroupIdSource.ActionItemId)]
         [GroupSideBar("id", GroupIdSource.ActionItemId)]
         public ActionResult Respond(int id)
         {
@@ -71,7 +72,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="filter">A specific group and type.</param>
         /// <returns>List of documents based on the filter.</returns>
-        [RequireUserInGroupWithRoleFromActionItemAttribute("ActionItemId", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroupWithRole("ActionItemId", Account.Roles.HeadOfDelegation, GroupIdSource.ActionItemId)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
@@ -106,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", actionItemListViewModel);
         }
 
-        [RequireUserInGroupWithRoleFromActionItemAttribute("ActionItemId", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroupWithRole("ActionItemId", Account.Roles.HeadOfDelegation, GroupIdSource.ActionItemId)]
         public JsonResult AddResponse(AddResponseViewModel viewModel)
         {
             var response = new SaveResultViewModel();
@@ -151,13 +152,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The <see cref="ActionItem"/> Id.</param>
         /// <returns>JSON result of all the document names.</returns>
-        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroupWithRole("id", Account.Roles.HeadOfDelegation, GroupIdSource.ActionItemId)]
         public JsonResult GetDocumentsForActionItem(int id)
         {
             return Json(GetDocumentsSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
         }
 
-        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroupWithRole("id", Account.Roles.HeadOfDelegation, GroupIdSource.ActionItemId)]
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
