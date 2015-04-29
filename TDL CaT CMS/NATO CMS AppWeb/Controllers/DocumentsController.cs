@@ -471,6 +471,26 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Reject a draft that has been requested to be published.
+        /// </summary>
+        /// <param name="id">The database ID of the document to reject.</param>
+        /// <returns>Redirect to document details with outcome in TempData.</returns>
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult RejectDraft(int id)
+        {
+            var draftToReject = GetRepository<Document>().Get(id).GetDraft();
+
+            draftToReject.Status = RevisionStatus.Draft;
+            GetRepository<Revision>().Save(draftToReject);
+
+            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+            notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser());
+
+            TempData["RejectionSuccess"] = true;
+            return RedirectToAction("Document", new { id });
+        }
+
+        /// <summary>
         /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
         /// </summary>
         /// <param name="revision">The revision that has been published.</param>
@@ -518,21 +538,5 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new PdfConversionTimeoutException(errorMessage);
             }
         }
-
-        #region View Actions
-        /// <summary>
-        /// reject a pending document
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult RejectDocument(int docId)
-        {
-            throw new NotImplementedException();
-            Revision doc = GetRepository<Revision>().Get(docId);
-            doc.Status = RevisionStatus.Draft;
-            GetRepository<Revision>().Save(doc);
-            return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
-        }
-        #endregion
     }
 }
