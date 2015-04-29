@@ -3,12 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2013
 VisualStudioVersion = 12.0.31101.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CmsSharePointIntegration", "CmsSharePointIntegration\CmsSharePointIntegration.csproj", "{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePointIntegration", "Nato.Cms.SharePointIntegration\Nato.Cms.SharePointIntegration.csproj", "{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
+		Description = NATO CMS code that needs to run on the SharePoint server itself.
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU

@@ -5,10 +5,10 @@ using Microsoft.SharePoint.Utilities;
 using Microsoft.SharePoint.Workflow;
 using Microsoft.Office.Word.Server.Conversions;
 using System.IO;
-using SharePointTemplates.Services;
-using SharePointTemplates.Exceptions;
+using Nato.Cms.SharePointIntegration.Services;
+using Nato.Cms.SharePointIntegration.Exceptions;
 
-namespace SharePointTemplates.PublishedDocumentToPdfEventReceiver
+namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEventReceiver
 {
     /// <summary>
     /// Event handler that converts supported files to a PDF when uploaded to a Published Revisions library.

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SharePointTemplates.Exceptions
+namespace Nato.Cms.SharePointIntegration.Exceptions
 {
     public class UnsupportedFileTypeException : Exception
     {
