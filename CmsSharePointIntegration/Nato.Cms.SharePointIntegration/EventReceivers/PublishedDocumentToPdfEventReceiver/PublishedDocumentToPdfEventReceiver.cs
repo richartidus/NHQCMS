@@ -1,12 +1,6 @@
-using System;
-using System.Security.Permissions;
 using Microsoft.SharePoint;
-using Microsoft.SharePoint.Utilities;
-using Microsoft.SharePoint.Workflow;
-using Microsoft.Office.Word.Server.Conversions;
-using System.IO;
-using Nato.Cms.SharePointIntegration.Services;
 using Nato.Cms.SharePointIntegration.Exceptions;
+using Nato.Cms.SharePointIntegration.Services;
 
 namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEventReceiver
 {
