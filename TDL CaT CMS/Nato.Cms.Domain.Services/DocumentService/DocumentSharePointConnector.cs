@@ -24,9 +24,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         private readonly ClientContext m_context;
 
+        /// <summary>
+        /// Name of the SP site which contains group sub sites.
+        /// </summary>
         private const string GROUPS_CONTAINER_WEB_NAME = "Groups";
+
+        /// <summary>
+        /// URL of the SP site which contains group sub sites.
+        /// </summary>
         private const string GROUPS_CONTAINER_WEB_URL = "Groups";
+
+        /// <summary>
+        /// Name of the SP list which holds published revisions.
+        /// </summary>
         private const string PUBLISHED_REVISIONS_LIBRARY_NAME = "Published Revisions";
+
+        /// <summary>
+        /// URL of the SP list which holds published revisions.
+        /// </summary>
         private const string PUBLISHED_REVISIONS_LIBRARY_URL = "Published_Revisions";
 
         /// <summary>
@@ -320,6 +335,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return userCanEditDrafts;
         }
 
+        /// <summary>
+        /// Publishes a draft revision to the group.
+        /// </summary>
+        /// <param name="draftRevision">The revision to publish.</param>
+        /// <returns>SharePoint file of the published revision.</returns>
         public SharePointFile PublishDraft(Revision draftRevision)
         {
             var draftFile = GetDraftRevisionFile(draftRevision);
