@@ -96,7 +96,8 @@ namespace Nato.Cms.App.Web.Controllers
             // Get all the Change Proposals for each of the movement records.
             foreach (var movement in movementRecords)
             {
-                listOfConfigurationItems.Add(movement.ChangeProposal.ConfigurationItem.Name);
+
+                
 
                 // Check if the document is a single link or a multi-link.
                 var isSingleLink = default(bool);
@@ -122,6 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (changeProposalNumber.Count() > uint.MinValue)
                 {
+                    listOfConfigurationItems.Add(movement.ChangeProposal.ConfigurationItem.Name);
                     var changeProposal = new MovementRecordChangeProposalItemViewModel
                         {
                             CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
