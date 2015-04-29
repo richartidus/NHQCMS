@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         public RequireUserInGroupWithRoleAttribute(int id, Account.Roles requiredRole)
         {
             m_id = id;
-            m_groupIdSource = GroupIdSource.Id;
+            m_groupIdSource = GroupIdSource.GroupId;
             m_requiredRole = requiredRole;
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             m_unitOfWork = kernel.Get<UnitOfWork>();
@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// </summary>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
-        public RequireUserInGroupWithRoleAttribute(string idProperty, Account.Roles requiredRole, GroupIdSource groupIdSource = GroupIdSource.Id)
+        public RequireUserInGroupWithRoleAttribute(string idProperty, Account.Roles requiredRole, GroupIdSource groupIdSource = GroupIdSource.GroupId)
         {
             m_idProperty = idProperty;
             m_groupIdSource = groupIdSource;

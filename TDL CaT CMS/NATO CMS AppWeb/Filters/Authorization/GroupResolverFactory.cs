@@ -5,12 +5,19 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
     /// <summary>
-    /// Factory for getting a GroupIdResolver.
+    /// Factory for getting a GroupResolver.
     /// </summary>
     class GroupResolverFactory
     {
+        /// <summary>
+        /// Unit of Work to use for resolving the group.
+        /// </summary>
         private readonly UnitOfWork m_unitOfWork;
 
+        /// <summary>
+        /// Creates a new instance of GroupResolverFactory.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use for resolving the group.</param>
         public GroupResolverFactory(UnitOfWork unitOfWork)
         {
             m_unitOfWork = unitOfWork;
@@ -19,13 +26,13 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <summary>
         /// Gets the correct group resolver for the passed group ID source.
         /// </summary>
-        /// <param name="groupSource">The source to use to get the group ID.</param>
-        /// <returns>Resolver for getting a group from a group source.</returns>
+        /// <param name="groupSource">The type of source to use to get the group.</param>
+        /// <returns>Resolver for getting a group from a source object ID.</returns>
         public IGroupResolver GetGroupSource(GroupIdSource groupSource)
         {
             switch (groupSource)
             {
-                case GroupIdSource.Id:
+                case GroupIdSource.GroupId:
                     return new IdResolver(m_unitOfWork);
                 case GroupIdSource.ActionItemId:
                     return new ActionItemResolver(m_unitOfWork);

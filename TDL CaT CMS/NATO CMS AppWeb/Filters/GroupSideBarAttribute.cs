@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Filters
         /// Constructor which prepares the attribute.
         /// </summary>
         /// <param name="idProperty">The name of the property containing the ID of the group the sidebar is for.</param>
-        public GroupSideBarAttribute(string idProperty, GroupIdSource sourceType = GroupIdSource.Id)
+        public GroupSideBarAttribute(string idProperty, GroupIdSource sourceType = GroupIdSource.GroupId)
         {
             IdProperty = idProperty;
             SourceType = sourceType;
@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Filters
 
                 switch (SourceType)
                 {
-                    case GroupIdSource.Id:
+                    case GroupIdSource.GroupId:
                         groupId = entityId;
                         break;
                     case GroupIdSource.MeetingId:

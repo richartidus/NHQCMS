@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         public RequireUserInGroupAttribute(int id)
         {
             m_id = id;
-            m_groupIdSource = GroupIdSource.Id;
+            m_groupIdSource = GroupIdSource.GroupId;
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             m_unitOfWork = kernel.Get<UnitOfWork>();
             m_currentUser = SystemUser.GetCurrentUser(
@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// </summary>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
-        public RequireUserInGroupAttribute(string idProperty, GroupIdSource groupIdSource = GroupIdSource.Id)
+        public RequireUserInGroupAttribute(string idProperty, GroupIdSource groupIdSource = GroupIdSource.GroupId)
         {
             m_idProperty = idProperty;
             m_groupIdSource = groupIdSource;
