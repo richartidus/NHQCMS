@@ -26,11 +26,11 @@
               OnQuickLaunch="TRUE"
               QuickLaunchHeading="TRUE"
               EmailAlias="$Resources:core,calendar_EmailAlias;" />
-        <!-- Document Revisions -->
+        <!-- Published Revisions -->
         <List FeatureId="851133EC-6716-42B2-98C1-33C4A0A6F7E4"
-              Type="15001"
-              Title="Document Revisions"
-              Url="DocumentRevisions"
+              Type="15002"
+              Title="Published Revisions"
+              Url="Published_Revisions"
               OnQuickLaunch="TRUE"
               QuickLaunchHeading="TRUE" />
       </Lists>
@@ -48,6 +48,8 @@
         <Feature ID="00BFEA71-4EA5-48D4-A4AD-7EA5C011ABE5" />
         <!-- MDS -->
         <Feature ID="87294C72-F260-42f3-A41B-981A2FFCE37A" />
+        <!-- NATO CMS Web Integration Feature -->
+        <Feature ID="E65DF539-5DB1-45DB-84A8-41B729B5A6F9" />
       </WebFeatures>
     </Configuration>
     <Configuration ID="1" Name="NATO CMS Site Collection">
@@ -67,6 +69,8 @@
         <Feature ID="00BFEA71-4EA5-48D4-A4AD-7EA5C011ABE5" />
         <!-- MDS -->
         <Feature ID="87294C72-F260-42f3-A41B-981A2FFCE37A" />
+        <!-- NATO CMS Web Integration Feature -->
+        <Feature ID="E65DF539-5DB1-45DB-84A8-41B729B5A6F9" />
       </WebFeatures>
     </Configuration>
     <Configuration ID="2" Name="NATO CMS Top-Level Site">
@@ -86,6 +90,8 @@
         <Feature ID="00BFEA71-4EA5-48D4-A4AD-7EA5C011ABE5" />
         <!-- MDS -->
         <Feature ID="87294C72-F260-42f3-A41B-981A2FFCE37A" />
+        <!-- NATO CMS Web Integration Feature -->
+        <Feature ID="E65DF539-5DB1-45DB-84A8-41B729B5A6F9" />
       </WebFeatures>
     </Configuration>
   </Configurations>

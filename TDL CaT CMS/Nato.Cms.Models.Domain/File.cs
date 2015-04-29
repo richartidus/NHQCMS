@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Name of the file
         /// </summary>
-        public string Name { get; private set; }
+        public string Name { get; set; }
 
         public string FullFileName
         {
