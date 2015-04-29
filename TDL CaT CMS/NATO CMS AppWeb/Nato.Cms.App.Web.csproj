@@ -173,7 +173,6 @@
     <Compile Include="Filters\Authorization\RequireUserInGroupWithRoleAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
     <Compile Include="Filters\GroupIdSource.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
