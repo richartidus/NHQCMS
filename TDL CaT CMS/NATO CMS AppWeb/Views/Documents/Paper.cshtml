@@ -33,6 +33,13 @@
     </div>
 }
 
+@if (TempData.ContainsKey("RejectSuccess") && (bool)TempData["RejectSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Revision has been rejected and reverted to the draft status.
+    </div>
+}
+
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
