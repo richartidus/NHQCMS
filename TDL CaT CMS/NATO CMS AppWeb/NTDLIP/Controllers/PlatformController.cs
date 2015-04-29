@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;

@@ -7,18 +7,6 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Filters
 {
-    public enum GroupSource
-    {
-        Id,
-        MeetingId,
-        ConfigurationItemId,
-        ConfigurationItemEditionId,
-        DocumentFileId,
-        ReportId,
-        MovementId,
-        ActionItem
-    }
-
     /// <summary>
     /// Attribute for passing the group property to the SideBar.
     /// </summary>
