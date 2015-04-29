@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             // Get all the Movement Records for the given meeting...
             var movementRecords = GetRepository<Movement>().Get(mr => mr.MeetingId == meeting.Id);
-
+            viewModel.ChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             // Get all the unique configuration item names.
 
 
@@ -116,29 +116,35 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(mr => mr.MeetingId == previousMeeting.Id)
                     .FirstOrDefault();
 
-                var changeProposal = new MovementRecordChangeProposalItemViewModel
-                    {
-                        IsSingleLink = isSingleLink,
-                        ConfigurationItemName = movement.ChangeProposal.ConfigurationItem.Name,
-                        ChangeProposalNumber = movement.ChangeProposal.GetPublishedRevisions(meeting).FirstOrDefault().RevisionNumberName,
-                        SectionAtLastMeeting = sectionAtLastMeeting.Section.Name,
-                        LastAction = movement.ChangeProposal.GetLatestRevision().File.UploadedDate.ToLongDateString(),
-                        ChangeProposalTitle = movement.ChangeProposal.GetLatestRevision().File.Name,
-                        OnlineVotingStatus = movement.Section.Name,
-                        LastMovementInMeetingPeriod = "-"
-                    };
+                var changeProposalNumber = movement.ChangeProposal.GetPublishedRevisions(meeting);
 
-                foreach (var commentSheet in movement.ChangeProposal.CommentSheets)
+                if (changeProposalNumber.Count() > uint.MinValue)
                 {
-                    changeProposal.CommentSheets.Add
-                        (new MovementRecordCommentSheetViewModel 
-                            { 
-                                DocumentFileName = commentSheet.GetLatestRevision().File.Name, 
-                                DocumentURL = commentSheet.GetLatestRevision().Id.ToString() 
+                    var changeProposal = new MovementRecordChangeProposalItemViewModel
+                        {
+                            CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
+                            IsSingleLink = isSingleLink,
+                            ConfigurationItemName = movement.ChangeProposal.ConfigurationItem.Name,
+                            ChangeProposalNumber = changeProposalNumber.First().RevisionNumberName,
+                            SectionAtLastMeeting = sectionAtLastMeeting.Section.Name,
+                            LastAction = movement.ChangeProposal.GetLatestRevision().File.UploadedDate.ToLongDateString(),
+                            ChangeProposalTitle = movement.ChangeProposal.GetLatestRevision().File.Name,
+                            OnlineVotingStatus = movement.Section.Name,
+                            LastMovementInMeetingPeriod = "-"
+                        };
+
+                    foreach (var commentSheet in movement.ChangeProposal.CommentSheets)
+                    {
+                        changeProposal.CommentSheets.Add
+                            (new MovementRecordCommentSheetViewModel
+                            {
+                                DocumentFileName = commentSheet.GetLatestRevision().File.Name,
+                                DocumentURL = commentSheet.GetLatestRevision().Id.ToString()
                             });
+                    }
+                    viewModel.ChangeProposals.Add(changeProposal);
                 }
 
-                viewModel.ChangeProposals.Add(changeProposal);
             }
 
         }
