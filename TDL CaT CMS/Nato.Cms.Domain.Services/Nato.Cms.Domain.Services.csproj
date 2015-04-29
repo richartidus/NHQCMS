@@ -56,6 +56,7 @@
     <Compile Include="DocumentService\Exceptions\InconsistentContentTypeException.cs" />
     <Compile Include="DocumentService\Exceptions\InvalidFileTypeException.cs" />
     <Compile Include="DocumentService\Exceptions\NotDraftRevisionException.cs" />
+    <Compile Include="DocumentService\Exceptions\PdfConversionTimeoutException.cs" />
     <Compile Include="DocumentService\Exceptions\RevisionNotFoundException.cs" />
     <Compile Include="DocumentService\Exceptions\RevisionFileNotFoundException.cs" />
     <Compile Include="DocumentService\SharePointDraftCreator.cs" />

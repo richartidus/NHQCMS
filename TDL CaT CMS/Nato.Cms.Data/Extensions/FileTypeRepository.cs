@@ -29,6 +29,17 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         {
             const string FILE_EXTENSION = "xlsx";
             return repository.Get(ft => ft.Extension == FILE_EXTENSION).First();
-        } 
+        }
+
+        /// <summary>
+        /// Gets the FileType object for the extension 'pdf'.
+        /// </summary>
+        /// <param name="repository">The FileType repository the extension method applies to.</param>
+        /// <returns>FileType for the extension.</returns>
+        public static FileType GetPdf(this GenericRepository<FileType> repository)
+        {
+            const string FILE_EXTENSION = "pdf";
+            return repository.Get(ft => ft.Extension == FILE_EXTENSION).First();
+        }
     }
 }

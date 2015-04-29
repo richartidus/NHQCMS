@@ -116,7 +116,6 @@
     <Compile Include="Group.cs" />
     <Compile Include="IDataStoreEntity.cs" />
     <Compile Include="Community.cs" />
-    <Compile Include="LocalAndSharePointFileManager.cs" />
     <Compile Include="Meeting.cs" />
     <Compile Include="MeetingDateValidator.cs" />
     <Compile Include="Section.cs" />

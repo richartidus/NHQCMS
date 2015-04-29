@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
@@ -14,6 +16,7 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
@@ -446,13 +449,71 @@ namespace Nato.Cms.App.Web.Controllers
             var draftRevision = GetRepository<Document>().Get(id).GetDraft();
 
             var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-            documentSharePointConnector.PublishDraft(draftRevision);
+            var publishedFile = documentSharePointConnector.PublishDraft(draftRevision);
+
+            if (publishedFile.ConvertsToPdf())
+            {
+                try
+                {
+                    VerifyPdfConversion(draftRevision, publishedFile);
+                }
+                catch (PdfConversionTimeoutException) { }
+            }
 
             draftRevision.Status = RevisionStatus.Approved;
             GetRepository<Revision>().Save(draftRevision);
 
             TempData["PublishSuccess"] = true;
             return RedirectToAction("Document", new { id });
+        }
+
+        /// <summary>
+        /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
+        /// </summary>
+        /// <param name="revision">The revision that has been published.</param>
+        /// <param name="originalFile">The current file that has been published but has not been converted.</param>
+        private void VerifyPdfConversion(Revision revision, SharePointFile originalFile)
+        {
+            //Time (seconds) to wait before the PDF conversion is considered to have failed.
+            const int PDF_CONVERSION_TIMEOUT = 30;
+
+            //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
+            const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
+
+            var context = GetSharePointContext();
+            var sharePointConnector = new DocumentSharePointConnector(context);
+            var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
+
+            var pdfFileType = GetRepository<FileType>().GetPdf();
+            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
+
+            var startTime = DateTime.Now;
+            var secondsSinceFirstCheck = default(double);
+
+            do
+            {
+                Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
+
+                context.Load(publishedList.RootFolder.Files);
+                context.ExecuteQuery();
+
+                if (publishedList.RootFolder.Files.Any(file => file.Name == pdfFileName))
+                {
+                    revision.File.Type = pdfFileType;
+                }
+
+                var currentTime = DateTime.Now;
+                var timePassed = currentTime - startTime;
+                secondsSinceFirstCheck = timePassed.TotalSeconds;
+            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
+                && revision.File.Type.Id != pdfFileType.Id);
+
+            if (revision.File.Type.Id != pdfFileType.Id)
+            {
+                var errorMessage = string.Format("PDF conversion timed out for revision ID: {0}.", revision.Id);
+                Logger.Warn(errorMessage);
+                throw new PdfConversionTimeoutException(errorMessage);
+            }
         }
 
         #region View Actions
