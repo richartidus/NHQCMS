@@ -14,7 +14,15 @@ namespace Nato.Cms.App.Web.Models
 
         public string DocumentTitle { get; set; }
 
-        public List<MovementRecordChangeProposalItemViewModel> ChangeProposals { get; set; }
+        /// <summary>
+        /// MD = Multi-Document Change Proposal.
+        /// </summary>
+        public List<MovementRecordChangeProposalItemViewModel> MDChangeProposals { get; set; }
+
+        /// <summary>
+        /// SD = Single Document change proposal.
+        /// </summary>
+        public List<MovementRecordChangeProposalItemViewModel> SDChangeProposals { get; set; }
 
         public List<string> UniqueConfigurationItems { get; set; }
     }

@@ -8,11 +8,6 @@ namespace Nato.Cms.App.Web.Models
     public class MovementRecordChangeProposalItemViewModel
     {
         /// <summary>
-        /// If true, then the Change Proposal is a Single Link change proposal.
-        /// </summary>
-        public bool IsSingleLink { get; set; }
-
-        /// <summary>
         /// e.g. SL-1159-5516-USA-M54-R5
         /// </summary>
         public string ChangeProposalNumber { get; set; }
