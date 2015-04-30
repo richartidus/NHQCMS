@@ -20,19 +20,19 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// e.g. 27-Oct-2014
         /// </summary>
-        public string LastAction { get; set; }
+        //public string LastAction { get; set; }
 
         /// <summary>
         /// DLCP Title e.g. J12.4 R/C and TN, Addressee Corrections
         /// </summary>
         public string ChangeProposalTitle { get; set; }
 
-        public string OnlineVotingStatus { get; set; }
+        //public string OnlineVotingStatus { get; set; }
 
         public List<MovementRecordCommentSheetViewModel> CommentSheets { get; set; }
 
-        public string LastMovementInMeetingPeriod { get; set; }
+        //public string LastMovementInMeetingPeriod { get; set; }
 
-        public string ConfigurationItemName { get; set; }
+        //public string ConfigurationItemName { get; set; }
     }
 }

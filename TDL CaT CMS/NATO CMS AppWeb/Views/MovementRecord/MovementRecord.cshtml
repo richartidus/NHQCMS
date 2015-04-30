@@ -34,81 +34,34 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
     </thead>
 </table>
 
-<div class="well well-sm"><center><h2>Single Link (SL) DLCPS</h2></center></div>
-@foreach (var configurationItemName in Model.UniqueConfigurationItems)
-{
-
-    <h3 id="@configurationItemName">@configurationItemName</h3>
     <table class="table table-bordered table-striped">
         <tbody>
-            @foreach (var configurationItem in Model.ChangeProposals)
+            @foreach (var configurationItem in Model.MDChangeProposals)
             {
-
-                if (configurationItem.IsSingleLink && configurationItem.ConfigurationItemName == configurationItemName)
-                {
 
                     <tr>
                         <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
                         <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
-                        <td class="col-md-1">@configurationItem.LastAction</td>
+                        <td class="col-md-1"></td>
                         <td class="col-md-3">@configurationItem.ChangeProposalTitle</td>
-                        <td class="col-md-1">@configurationItem.OnlineVotingStatus</td>
+                        <td class="col-md-1"></td>
                         <td class="col-md-3">
 
                             <ul>
                                 @foreach (var commentSheet in configurationItem.CommentSheets)
                                 {
                                     <li>
-                                        <a href="/Documents/ViewRevision/@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
+                                        @commentSheet.DocumentFileName
                                     </li>
                                 }
                             </ul>
 
                         </td>
-                        <td class="col-md-1">@configurationItem.LastMovementInMeetingPeriod</td>
+                        <td class="col-md-1"></td>
                     </tr>
 
                 }
-            }
-        </tbody>
-    </table>
-}
-
-<div class="well well-sm"><center><h2>Multi Link (L) DLCPS</h2></center></div>
-@foreach (var configurationItemName in Model.UniqueConfigurationItems)
-{
-    <h3>@configurationItemName</h3>
-    <table class="table table-bordered table-striped">
-        <tbody>
-            @foreach (var configurationItem in Model.ChangeProposals)
-            {
-
-                if (!configurationItem.IsSingleLink && configurationItem.ConfigurationItemName == configurationItemName)
-                {
-
-                    <tr>
-                        <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
-                        <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
-                        <td class="col-md-1">@configurationItem.LastAction</td>
-                        <td class="col-md-3">@configurationItem.ChangeProposalTitle</td>
-                        <td class="col-md-1">@configurationItem.OnlineVotingStatus</td>
-                        <td class="col-md-3">
-
-                            <ul>
-                                @foreach (var commentSheet in configurationItem.CommentSheets)
-                                {
-                                    <li>
-                                        <a href="/Documents/ViewRevision/@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
-                                    </li>
-                                }
-                            </ul>
-
-                        </td>
-                        <td class="col-md-1">@configurationItem.LastMovementInMeetingPeriod</td>
-                    </tr>
-
-                }
-            }
+            
         </tbody>
     </table>
 }

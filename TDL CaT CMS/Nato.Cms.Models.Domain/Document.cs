@@ -107,6 +107,11 @@ namespace Nato.Cms.Models.Domain
             return Revisions.Where(r => r.Status == RevisionStatus.Approved);
         }
 
+        /// <summary>
+        /// Returns the revisions of this document that are publicly available for a given meeting.
+        /// </summary>
+        /// <param name="meeting">The Meeting object to return Documents for.</param>
+        /// <returns></returns>
         public IEnumerable<Revision> GetPublishedRevisions(Meeting meeting)
         {
             return GetPublishedRevisions().Where(revision => revision.Meeting.Id == meeting.Id);
