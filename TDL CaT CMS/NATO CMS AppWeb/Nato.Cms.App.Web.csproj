@@ -162,7 +162,7 @@
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
-    <Compile Include="Filters\Authorization\GroupResolverFactory.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\GroupResolverFactory.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ActionItemResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\BaseGroupResolver.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemEditionResolver.cs" />

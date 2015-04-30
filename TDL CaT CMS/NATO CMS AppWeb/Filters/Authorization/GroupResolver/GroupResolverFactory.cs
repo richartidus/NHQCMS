@@ -1,8 +1,7 @@
 using System;
-using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.App.Web.Filters.Authorization
+namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
 {
     /// <summary>
     /// Factory for getting a GroupResolver.
