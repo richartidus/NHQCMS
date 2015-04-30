@@ -80,11 +80,6 @@ namespace Nato.Cms.App.Web.Controllers
             return meetings;
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <param name="meetingId"></param>
         private void PopulateMovementRecord(MovementRecordViewModel viewModel, Meeting meeting)
         {
             // Get all the Movement Records for the given meeting...
@@ -96,9 +91,6 @@ namespace Nato.Cms.App.Web.Controllers
             // Get all the Change Proposals for each of the movement records.
             foreach (var movement in movementRecords)
             {
-
-                
-
                 // Check if the document is a single link or a multi-link.
                 var isSingleLink = default(bool);
                 if (movement.ChangeProposal.ChangeProposalGroup == null)
@@ -121,9 +113,22 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var changeProposalNumber = movement.ChangeProposal.GetPublishedRevisions(meeting);
 
+
                 if (changeProposalNumber.Count() > uint.MinValue)
                 {
-                    listOfConfigurationItems.Add(movement.ChangeProposal.ConfigurationItem.Name);
+
+                    if (movement.ChangeProposal.GetLatestRevision().File.Name != null)
+                    {
+                        if ("ATDLP-5.11 (STANAG 5511)" == movement.ChangeProposal.ConfigurationItem.Name)
+                        {
+                            listOfConfigurationItems.Add(movement.ChangeProposal.ConfigurationItem.Name);
+                        }
+                        else
+                        {
+                            listOfConfigurationItems.Add(movement.ChangeProposal.ConfigurationItem.Name);
+                        }
+                    }
+
                     var changeProposal = new MovementRecordChangeProposalItemViewModel
                         {
                             CommentSheets = new List<MovementRecordCommentSheetViewModel>(),

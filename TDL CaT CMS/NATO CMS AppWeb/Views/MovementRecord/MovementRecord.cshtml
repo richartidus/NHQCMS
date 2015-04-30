@@ -34,10 +34,11 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
     </thead>
 </table>
 
-<div class="well well-sm"><h2>Single Link (SL) DLCPS</h2></div>
+<div class="well well-sm"><center><h2>Single Link (SL) DLCPS</h2></center></div>
 @foreach (var configurationItemName in Model.UniqueConfigurationItems)
 {
-    <h3>@configurationItemName</h3>
+
+    <h3 id="@configurationItemName">@configurationItemName</h3>
     <table class="table table-bordered table-striped">
         <tbody>
             @foreach (var configurationItem in Model.ChangeProposals)
@@ -73,7 +74,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
     </table>
 }
 
-<div class="well well-sm">Multi Link (L) DLCPS</div>
+<div class="well well-sm"><center><h2>Multi Link (L) DLCPS</h2></center></div>
 @foreach (var configurationItemName in Model.UniqueConfigurationItems)
 {
     <h3>@configurationItemName</h3>
