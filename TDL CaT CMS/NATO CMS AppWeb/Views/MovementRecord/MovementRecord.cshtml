@@ -48,7 +48,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                     <tr>
                         <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
                         <td class="col-md-1 text-center active">@configurationItem.SectionAtLastMeeting</td>
-                        <td class="col-md-1 text-center">-</td>
+                        <td class="col-md-1 text-center">@configurationItem.LastAction</td>
                         <td class="col-md-3">@configurationItem.ChangeProposalTitle</td>
                         <td class="col-md-1 text-center active">-</td>
                         <td class="col-md-3">
@@ -127,7 +127,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                                 if (configurationItem.MDNumber == number)
                                 {
                                     <tr class="text-center">
-                                        <td class="col-md-1">-</td>
+                                        <td class="col-md-1">@configurationItem.LastAction</td>
                                     </tr>
                                 }
                             }

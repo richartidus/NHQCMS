@@ -92,15 +92,31 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var changeProposal in changeProposals)
             {
-                var max = changeProposal.Movements.Max(i => i.MovedTime);
+                var lastMovementDate = changeProposal.Movements.Max(i => i.MovedTime);
+                var publishedDateOfLastRevision = changeProposal.Revisions.Max(r => r.ApprovedDate);
+                var dateOfLastSubmission = changeProposal.CommentSheets.Max(c => c.GetLatestRevision().ApprovedDate);
+
+                // add all the dates so they can be sorted by highest.
+                var lastActionDate = new List<DateTime>();
+                lastActionDate.Add(lastMovementDate);
+                if (publishedDateOfLastRevision != null)
+                {
+                    lastActionDate.Add((DateTime)publishedDateOfLastRevision);
+                }
+                if (dateOfLastSubmission != null)
+                {
+                    lastActionDate.Add((DateTime)dateOfLastSubmission);
+                }
+
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
                     ChangeProposalNumber = changeProposal.DocumentNumber,
+                    LastAction = lastActionDate.Max().ToLongDateString(),
                     SectionAtLastMeeting = changeProposal.Movements.First().Section.Name,
                     ChangeProposalTitle = changeProposal.Title,
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
-                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == max).Section.Name
+                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name
                 };
 
                 //add comment sheets to change proposal
