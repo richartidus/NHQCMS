@@ -123,7 +123,8 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         changeProposalViewModel.CommentSheets.Add(new MovementRecordCommentSheetViewModel
                         {
-                            DocumentFileName = commentSheet.DocumentNumber
+                            DocumentFileName = commentSheet.DocumentNumber,
+                            DocumentURL = "/Documents/ViewRevision/" + commentSheet.GetLatestRevision().Id
                         });
                     }
                 }

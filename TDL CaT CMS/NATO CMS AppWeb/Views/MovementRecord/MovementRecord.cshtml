@@ -104,7 +104,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                                     @foreach (var commentSheet in configurationItem.CommentSheets)
                                     {
                                         <li>
-                                            @commentSheet.DocumentFileName
+                                            <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
                                         </li>
                                     }
                                 </ul>
