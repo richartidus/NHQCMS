@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public string ChangeProposalTitle { get; set; }
 
-        //public string OnlineVotingStatus { get; set; }
+        public string OnlineVotingStatus { get; set; }
 
         public List<MovementRecordCommentSheetViewModel> CommentSheets { get; set; }
 

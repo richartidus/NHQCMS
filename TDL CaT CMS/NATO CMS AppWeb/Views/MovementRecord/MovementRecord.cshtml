@@ -50,7 +50,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                         <td class="col-md-1 text-center active">@configurationItem.SectionAtLastMeeting</td>
                         <td class="col-md-1 text-center">@configurationItem.LastAction</td>
                         <td class="col-md-3">@configurationItem.ChangeProposalTitle</td>
-                        <td class="col-md-1 text-center active">-</td>
+                        <td class="col-md-1 text-center active">@configurationItem.OnlineVotingStatus</td>
                         <td class="col-md-3">
 
                             <ul>

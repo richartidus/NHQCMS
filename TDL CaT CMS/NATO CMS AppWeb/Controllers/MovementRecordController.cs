@@ -108,6 +108,33 @@ namespace Nato.Cms.App.Web.Controllers
                     lastActionDate.Add((DateTime)dateOfLastSubmission);
                 }
 
+                //online voting status...
+                var vote = "-";
+                var currentSectionId = changeProposal.CurrentSection().Id;
+                var votingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
+                if (votingPeriod != null)
+                {
+                    var votingHistories = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposal.GetLatestRevision().Id);
+                    var voteFromOwnerIsE = default(bool);
+                    foreach (var votingHistory in votingHistories)
+                    {
+                        if (votingHistory.Section.Name == "E" && votingHistory.NationId == changeProposal.GetLatestRevision().File.Author.GetParticipatingEntity().Id)
+                        {
+                            voteFromOwnerIsE = true;
+                        }
+                        else
+                        {
+                            vote = votingHistory.Section.Name;
+                        }
+                    }
+                    if (voteFromOwnerIsE)
+                    {
+                        vote = "E";
+                    }
+                }
+                
+
+
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
                     ChangeProposalNumber = changeProposal.DocumentNumber,
@@ -115,6 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
                     SectionAtLastMeeting = changeProposal.Movements.First().Section.Name,
                     ChangeProposalTitle = changeProposal.Title,
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
+                    OnlineVotingStatus = vote,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
                     LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name
                 };
