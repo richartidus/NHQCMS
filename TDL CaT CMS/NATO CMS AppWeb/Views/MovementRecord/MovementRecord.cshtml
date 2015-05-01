@@ -1,10 +1,5 @@
 @model Nato.Cms.App.Web.Models.MovementRecordViewModel
 
-<style>
-    .borderless td, .borderless th {
-        border: none;
-    }
-</style>
 Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
 
 <script>
@@ -75,53 +70,6 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
         </tbody>
     </table>
 }
-
-
-@*<h2>Multi-Document Change Proposals</h2>
-    @foreach (var number in Model.MultiDocumentNumbers)
-    {
-        <h2>MD @number</h2>
-        <table class="table">
-            <tbody>
-                @{string title = default(string);}
-                @{bool submissions = default(bool);}
-                @foreach (var configurationItem in Model.MDChangeProposals)
-                {
-                    if (configurationItem.MDNumber == number)
-                    {
-                        <tr class="">
-                            <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
-                            <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
-                            <td class="col-md-1"></td>
-                            <td class="col-md-3">
-                                title = configurationItem.ChangeProposalTitle;
-                                @configurationItem.ChangeProposalTitle
-                            </td>
-                            <td class="col-md-1"></td>
-                            <td class="col-md-3">
-                                @if (submissions == false)
-                                {
-                                    submissions = true;
-
-                                    <ul>
-                                        @foreach (var commentSheet in configurationItem.CommentSheets)
-                                        {
-                                            <li>
-                                                <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
-                                            </li>
-                                        }
-                                    </ul>
-                                }
-                            </td>
-                            <td class="col-md-1"></td>
-                        </tr>
-                    }
-
-                }
-            </tbody>
-        </table>
-    }*@
-
 
 <h2>Multi-Document Change Proposals</h2>
 @foreach (var number in Model.MultiDocumentNumbers)

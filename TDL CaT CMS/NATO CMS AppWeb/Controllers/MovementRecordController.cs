@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
                     ChangeProposalNumber = changeProposal.DocumentNumber,
-                    SectionAtLastMeeting = changeProposal.CurrentSection().Name,
+                    SectionAtLastMeeting = changeProposal.Movements.Where(m => m.ChangeProposal.Id == changeProposal.Id).Select(m => m.Section.Name).FirstOrDefault(),
                     ChangeProposalTitle = changeProposal.Title,
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
