@@ -47,10 +47,10 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                 {
                     <tr>
                         <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
-                        <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
-                        <td class="col-md-1"></td>
+                        <td class="col-md-1 text-center active">@configurationItem.SectionAtLastMeeting</td>
+                        <td class="col-md-1 text-center">-</td>
                         <td class="col-md-3">@configurationItem.ChangeProposalTitle</td>
-                        <td class="col-md-1"></td>
+                        <td class="col-md-1 text-center active">-</td>
                         <td class="col-md-3">
 
                             <ul>
@@ -63,7 +63,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                             </ul>
 
                         </td>
-                        <td class="col-md-1"></td>
+                        <td class="col-md-1 text-center active">-</td>
                     </tr>
                 }
             }
@@ -79,7 +79,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 
         @{bool submissions = default(bool);}
     </span>
-    <h2>MD @number</h2>
+    <h3>MD @number</h3>
     <table class="table table-bordered">
         <tbody>
             <tr>
