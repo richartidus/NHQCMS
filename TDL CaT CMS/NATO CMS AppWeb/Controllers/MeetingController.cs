@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group to manage meetings for</param>
         /// <returns>Index view </returns>
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a view for creating new meetings
         /// </summary>
         /// <returns></returns>
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [HttpGet]
         [GroupSideBar("id")]
         public ActionResult New(int id)
@@ -123,7 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model to pass to the base New method.</param>
         /// <returns>Result of inherited classes New method.</returns>
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [HttpPost]
         [GroupSideBar("id")]
         public override ActionResult New(MeetingViewModel model)
@@ -187,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the meeting to update.</param>
         /// <returns>Base classes Update method result.</returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public override ActionResult Update(int id)
         {
@@ -201,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Appropriate view depending on result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public override ActionResult Update(MeetingViewModel model)
         {
@@ -234,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Manage(int id)
         {

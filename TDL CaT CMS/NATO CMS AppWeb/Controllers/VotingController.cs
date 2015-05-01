@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("groupId")]
         public ActionResult NewVotingPeriod(int groupId)
         {
@@ -152,7 +152,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("groupId")]
         public ActionResult EditPeriod(int periodId, int groupId)
         {
@@ -167,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("groupId")]
         public ActionResult ActiveVotingPeriodIndex(int groupId)
         {
@@ -209,7 +209,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("groupId")]
         public ActionResult ConfirmVotes(int groupId)
         {
@@ -229,7 +229,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(int groupId)
         {
@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
         [GroupSideBar("groupId")]
         public ActionResult NewVotingPeriod([Bind(Exclude = "Id")]VotingPeriodViewModel model)
@@ -303,7 +303,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
         [GroupSideBar("groupId")]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
@@ -368,7 +368,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns>Returns the appropriate Partial View, depending on which page the Request came from</returns>
         [HttpPost]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("groupId")]
         public ActionResult ChangeStatus(int periodId, bool docs, int groupId)
         {
@@ -453,7 +453,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> model, int groupId)

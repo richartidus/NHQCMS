@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
@@ -26,47 +27,26 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly string m_idProperty;
 
         /// <summary>
-        /// Unit of Work to use for database access.
-        /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
-
-        /// <summary>
-        /// The user being authorized.
-        /// </summary>
-        private readonly SystemUser m_currentUser;
-
-        /// <summary>
         /// The source object to resolve the group ID from.
         /// </summary>
         private readonly GroupIdSource m_groupIdSource;
 
         /// <summary>
-        /// Requires a user to be in a specific group.
+        /// The required role, if any.
         /// </summary>
-        /// <param name="id">The database ID of the group the user must belong to.</param>
-        public RequireUserInGroupAttribute(int id)
-        {
-            m_id = id;
-            m_groupIdSource = GroupIdSource.GroupId;
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            m_unitOfWork = kernel.Get<UnitOfWork>();
-            m_currentUser = SystemUser.GetCurrentUser(
-                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
-        }
+        private readonly Account.Roles m_requiredRole;
 
         /// <summary>
         /// Requires a user to be in the passed group.
         /// </summary>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
-        public RequireUserInGroupAttribute(string idProperty, GroupIdSource groupIdSource = GroupIdSource.GroupId)
+        /// <param name="requiredRole">The required role in the group (if any).</param>
+        public RequireUserInGroupAttribute(string idProperty, GroupIdSource groupIdSource = GroupIdSource.GroupId, Account.Roles requiredRole = Account.Roles.None)
         {
             m_idProperty = idProperty;
             m_groupIdSource = groupIdSource;
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            m_unitOfWork = kernel.Get<UnitOfWork>();
-            m_currentUser = SystemUser.GetCurrentUser(
-                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
+            m_requiredRole = requiredRole;
         }
 
         /// <summary>
@@ -77,13 +57,29 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             base.OnAuthorization(filterContext);
 
+            //Services are injected here; injecting in constructor causes caching issue.
+            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+            var unitOfWork = kernel.Get<UnitOfWork>();
+            var currentUser = SystemUser.GetCurrentUser(
+                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
+
             UpdateIdValue(filterContext);
 
-            var groupResolverFactory = new GroupResolverFactory(m_unitOfWork);
+            var groupResolverFactory = new GroupResolverFactory(unitOfWork);
             var groupResolver = groupResolverFactory.GetGroupSource(m_groupIdSource);
             var group = groupResolver.GetGroup(m_id);
-            
-            if (!m_currentUser.IsActiveInGroup(group))
+
+            var userIsAuthorized = false;
+            if (m_requiredRole == Account.Roles.None)
+            {
+                userIsAuthorized = !currentUser.IsActiveInGroup(group);
+            }
+            else
+            {
+                userIsAuthorized = currentUser.IsActiveInGroupWithRole(group, m_requiredRole);
+            }
+
+            if (!userIsAuthorized)
             {
                 var errorAlert = new ErrorAlertView
                 {

@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
         /// </summary>
         /// <returns>View with Manage Agenda options.</returns>
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Manage(int id)
         {

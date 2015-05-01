@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting.</param>
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult RecordOfMeeting(int id)
         {

@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
       
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.DocumentFileId)]
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.DocumentId)]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(int id)
         { 
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentFileId)]
-        [RequireUserInGroupWithRole("ChangeProposalId",Account.Roles.Manager, GroupIdSource.DocumentId)]
+        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult Delete(MovementViewModel model)
         {
             var viewResult = default (ActionResult);
@@ -120,7 +120,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentFileId)]
-        [RequireUserInGroupWithRole("ChangeProposalId", Account.Roles.Manager, GroupIdSource.DocumentId)]
+        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             ActionResult view = View("ChangeMovement",model);

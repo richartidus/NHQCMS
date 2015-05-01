@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
         [GroupSideBar("id", GroupIdSource.ReportId)]
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.ReportId)]
+        [RequireUserInGroup("id", GroupIdSource.ReportId, Account.Roles.Manager)]
         public ActionResult Index(int id)
         {
             var report = GetRepository<Report>().Get(id);

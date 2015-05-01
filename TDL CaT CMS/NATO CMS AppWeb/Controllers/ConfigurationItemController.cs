@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         /// <param name="id">Id of the group to show configuration items for</param>
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Override the base New action so we can add attributes to it.
         /// </summary>
         [HttpPost]
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("id")]
         public override ActionResult New(ConfigurationItemViewModel model)
         {
@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the configuration ID to update.</param>
         /// <returns>View with form to update the configuration item.</returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.ConfigurationItemId)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(int id)
         {
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireUserInGroupWithRole("id", Account.Roles.Manager, GroupIdSource.ConfigurationItemId)]
+        [RequireUserInGroup("id", GroupIdSource.ConfigurationItemId, Account.Roles.Manager)]
         [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
         public override ActionResult Update(ConfigurationItemViewModel model)
         {
