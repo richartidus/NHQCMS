@@ -28,5 +28,10 @@ namespace Nato.Cms.App.Web.Models
         /// From the Configuration Item Name.
         /// </summary>
         public List<MovementRecordStandardDocumentViewModel> documentStandardName { get; set; }
+
+        /// <summary>
+        /// List of all the unique multi-document names.
+        /// </summary>
+        public List<int> MultiDocumentNumbers { get; set; }
     }
 }

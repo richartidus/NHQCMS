@@ -88,6 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .OrderBy(heh => heh.DocumentNumber);
 
             var listOfStandards = new List<MovementRecordStandardDocumentViewModel>();
+            var listOfMultiDocuments = new List<int>();
 
             foreach (var changeProposal in changeProposals)
             {
@@ -97,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
                     SectionAtLastMeeting = changeProposal.CurrentSection().Name,
                     ChangeProposalTitle = changeProposal.Title,
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
-                    CommentSheets = new List<MovementRecordCommentSheetViewModel>()
+                    CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
                 };
 
                 //add comment sheets to change proposal
@@ -105,7 +106,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     changeProposalViewModel.CommentSheets.Add(new MovementRecordCommentSheetViewModel
                     {
-                        DocumentFileName = commentSheet.DocumentNumber
+                        DocumentFileName = commentSheet.DocumentNumber,
+                        DocumentURL = "/Documents/ViewRevision/" + commentSheet.GetLatestRevision().Id
                     });
                 }
 
@@ -114,7 +116,8 @@ namespace Nato.Cms.App.Web.Controllers
                 if (group != null)
                 {
                     viewModel.MDChangeProposals.Add(changeProposalViewModel);
-
+                    listOfMultiDocuments.Add(group.Number);
+                    changeProposalViewModel.MDNumber = group.Number;
                     //add the other 
                     foreach (var commentSheet in changeProposal.ChangeProposalGroup.CommentSheets)
                     {
@@ -140,6 +143,9 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             viewModel.documentStandardName = listOfStandards.OrderBy(s => s.CiOrder).ToList();
+            listOfMultiDocuments = new HashSet<int>(listOfMultiDocuments).ToList();
+            viewModel.MultiDocumentNumbers = listOfMultiDocuments;
+            viewModel.MultiDocumentNumbers.Sort();
         }
 
         /// <summary>

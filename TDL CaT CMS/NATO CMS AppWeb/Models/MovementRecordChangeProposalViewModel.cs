@@ -35,6 +35,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string ConfigurationItemName { get; set; }
 
-        public int MyProperty { get; set; }
+        // multi-document number.
+        public int MDNumber { get; set; }
     }
 }

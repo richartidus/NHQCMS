@@ -56,7 +56,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                                 @foreach (var commentSheet in configurationItem.CommentSheets)
                                 {
                                     <li>
-                                        @commentSheet.DocumentFileName
+                                        <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
                                     </li>
                                 }
                             </ul>
@@ -72,32 +72,51 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 
 
 <h2>Multi-Document Change Proposals</h2>
-<table class="table table-bordered table-striped">
-    <tbody>
-        @foreach (var configurationItem in Model.MDChangeProposals)
-        {
+@foreach (var number in Model.MultiDocumentNumbers)
+{
+    <h2>MD @number</h2>
+    <table class="table table-bordered table-striped">
+        <tbody>
+            @{string title = default(string);}
+            @{bool submissions = default(bool);}
+            @foreach (var configurationItem in Model.MDChangeProposals)
+            {
+                if (configurationItem.MDNumber == number)
+                {
+                    <tr>
+                        <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
+                        <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
+                        <td class="col-md-1"></td>
+                        <td class="col-md-3">
+                            @if (title != configurationItem.ChangeProposalTitle)
+                            {
+                                title = configurationItem.ChangeProposalTitle;
+                                @configurationItem.ChangeProposalTitle
+                            }
+                        </td>
+                        <td class="col-md-1"></td>
+                        <td class="col-md-3">
+                            @if (submissions == false)
+                            {
+                                submissions = true;
 
-            <tr>
-                <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
-                <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
-                <td class="col-md-1"></td>
-                <td class="col-md-3">@configurationItem.ChangeProposalTitle</td>
-                <td class="col-md-1"></td>
-                <td class="col-md-3">
+                                <ul>
+                                    @foreach (var commentSheet in configurationItem.CommentSheets)
+                                    {
+                                        <li>
+                                            @commentSheet.DocumentFileName
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                        </td>
+                        <td class="col-md-1"></td>
+                    </tr>
+                }
 
-                    <ul>
-                        @foreach (var commentSheet in configurationItem.CommentSheets)
-                        {
-                            <li>
-                                @commentSheet.DocumentFileName
-                            </li>
-                        }
-                    </ul>
+            }
+        </tbody>
+    </table>
+}
 
-                </td>
-                <td class="col-md-1"></td>
-            </tr>
-        }
-    </tbody>
-</table>
 
