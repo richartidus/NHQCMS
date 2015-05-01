@@ -27,16 +27,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly string m_idProperty;
 
         /// <summary>
-        /// Unit of Work to use for database access.
-        /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
-
-        /// <summary>
-        /// The user being authorized.
-        /// </summary>
-        private readonly SystemUser m_currentUser;
-
-        /// <summary>
         /// The source object to resolve the group ID from.
         /// </summary>
         private readonly GroupIdSource m_groupIdSource;
@@ -52,10 +42,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             m_id = id;
             m_groupIdSource = GroupIdSource.GroupId;
             m_requiredRole = requiredRole;
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            m_unitOfWork = kernel.Get<UnitOfWork>();
-            m_currentUser = SystemUser.GetCurrentUser(
-                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
         }
 
         /// <summary>
@@ -68,10 +54,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             m_idProperty = idProperty;
             m_groupIdSource = groupIdSource;
             m_requiredRole = requiredRole;
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            m_unitOfWork = kernel.Get<UnitOfWork>();
-            m_currentUser = SystemUser.GetCurrentUser(
-                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
         }
 
         /// <summary>
@@ -82,13 +64,19 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             base.OnAuthorization(filterContext);
 
+            //Services are injected here; injecting in constructor causes caching issue.
+            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+            var unitOfWork = kernel.Get<UnitOfWork>();
+            var currentUser = SystemUser.GetCurrentUser(
+                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
+
             UpdateIdValue(filterContext);
 
-            var groupResolverFactory = new GroupResolverFactory(m_unitOfWork);
+            var groupResolverFactory = new GroupResolverFactory(unitOfWork);
             var groupResolver = groupResolverFactory.GetGroupSource(m_groupIdSource);
             var group = groupResolver.GetGroup(m_id);
             
-            if (!m_currentUser.IsActiveInGroupWithRole(group, m_requiredRole))
+            if (!currentUser.IsActiveInGroupWithRole(group, m_requiredRole))
             {
                 var errorAlert = new ErrorAlertView
                 {
