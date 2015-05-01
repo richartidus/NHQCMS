@@ -65,6 +65,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var revision = GetDraftRevision(document);
             var file = GetDraftRevisionFile(revision);
 
+            m_context.Load(file);
+            m_context.ExecuteQuery();
             m_logger.Trace("Discarding checkout on file: " + file.ServerRelativeUrl);
 
             if (!FileIsCheckedOutToUser(file, userDiscarding))
@@ -128,12 +130,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (draftRevision.Status != RevisionStatus.Draft && draftRevision.Status != RevisionStatus.ApprovalPending)
             {
-                m_logger.Trace("Revision " + draftRevision + " does not have draft status.");
+                m_logger.Trace("Revision " + draftRevision.Id + " does not have draft status.");
                 throw new NotDraftRevisionException("Revision does not have Draft status.");
             }
             if (draftRevision.File == null)
             {
-                m_logger.Trace("Revision " + draftRevision + " does not contain a file in the CMS DB.");
+                m_logger.Trace("Revision " + draftRevision.Id + " does not contain a file in the CMS DB.");
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
