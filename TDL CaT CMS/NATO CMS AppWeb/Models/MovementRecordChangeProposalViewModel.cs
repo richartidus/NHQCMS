@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Models
 
         public List<MovementRecordCommentSheetViewModel> CommentSheets { get; set; }
 
-        //public string LastMovementInMeetingPeriod { get; set; }
+        public string LastMovementInMeetingPeriod { get; set; }
 
         public string ConfigurationItemName { get; set; }
 

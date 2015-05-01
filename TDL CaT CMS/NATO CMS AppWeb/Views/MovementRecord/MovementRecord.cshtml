@@ -63,7 +63,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                             </ul>
 
                         </td>
-                        <td class="col-md-1 text-center active">-</td>
+                        <td class="col-md-1 text-center active">@configurationItem.LastMovementInMeetingPeriod</td>
                     </tr>
                 }
             }
@@ -85,7 +85,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
         <tbody>
             <tr>
                 <td class="col-md-2">
-                    <table class="table">
+                    <table class="table table-condensed">
                         <tbody>
 
                             @foreach (var configurationItem in Model.MDChangeProposals)
@@ -102,7 +102,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                     </table>
                 </td>
                 <td class="col-md-1 active">
-                    <table class="table">
+                    <table class="table table-condensed">
                         <tbody>
 
                             @foreach (var configurationItem in Model.MDChangeProposals)
@@ -119,7 +119,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                     </table>
                 </td>
                 <td class="col-md-1">
-                    <table class="table">
+                    <table class="table table-condensed">
                         <tbody>
 
                             @foreach (var configurationItem in Model.MDChangeProposals)
@@ -136,7 +136,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                     </table>
                 </td>
                 <td class="col-md-3">
-                    <table class="table">
+                    <table class="table table-condensed">
                         <tbody>
                             <tr class="">
                                 <td class="col-md-3">
@@ -157,7 +157,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                     </table>
                 </td>
                 <td class="col-md-1 active">
-                    <table class="table">
+                    <table class="table table-condensed">
                         <tbody>
 
                             @foreach (var configurationItem in Model.MDChangeProposals)
@@ -175,7 +175,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                     </table>
                 </td>
                 <td class="col-md-3">
-                    <table class="table">
+                    <table class="table table-condensed">
                         <tbody>
                             <tr>
                                 <td class="col-md-3">
@@ -200,7 +200,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                     </table>
                 </td>
                 <td class="col-md-1 active">
-                    <table class="table">
+                    <table class="table table-condensed">
                         <tbody>
                             @foreach (var configurationItem in Model.MDChangeProposals)
                             {
@@ -208,7 +208,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                                 if (configurationItem.MDNumber == number)
                                 {
                                     <tr class="active text-center">
-                                        <td class="col-md-1">-</td>
+                                        <td class="col-md-1">@configurationItem.LastMovementInMeetingPeriod</td>
                                     </tr>
                                 }
                             }

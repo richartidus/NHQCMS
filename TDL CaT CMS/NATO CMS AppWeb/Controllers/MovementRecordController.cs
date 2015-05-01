@@ -92,13 +92,15 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var changeProposal in changeProposals)
             {
+                var max = changeProposal.Movements.Max(i => i.MovedTime);
                 var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
                     ChangeProposalNumber = changeProposal.DocumentNumber,
-                    SectionAtLastMeeting = changeProposal.Movements.Where(m => m.ChangeProposal.Id == changeProposal.Id).Select(m => m.Section.Name).FirstOrDefault(),
+                    SectionAtLastMeeting = changeProposal.Movements.First().Section.Name,
                     ChangeProposalTitle = changeProposal.Title,
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
+                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == max).Section.Name
                 };
 
                 //add comment sheets to change proposal
@@ -146,7 +148,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.documentStandardName = listOfStandards.OrderBy(s => s.CiOrder).ToList();
             listOfMultiDocuments = new HashSet<int>(listOfMultiDocuments).ToList();
             viewModel.MultiDocumentNumbers = listOfMultiDocuments;
-            viewModel.MultiDocumentNumbers.Sort();
+            viewModel.MultiDocumentNumbers.Sort(); //sort the multi document numbers
         }
 
         /// <summary>
