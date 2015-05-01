@@ -33,6 +33,8 @@ namespace Nato.Cms.App.Web.Models
 
         //public string LastMovementInMeetingPeriod { get; set; }
 
-        //public string ConfigurationItemName { get; set; }
+        public string ConfigurationItemName { get; set; }
+
+        public int MyProperty { get; set; }
     }
 }

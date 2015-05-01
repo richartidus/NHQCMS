@@ -22,7 +22,11 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// SD = Single Document change proposal.
         /// </summary>
-        //public List<MovementRecordChangeProposalItemViewModel> SDChangeProposals { get; set; }
+        public List<MovementRecordChangeProposalItemViewModel> SDChangeProposals { get; set; }
 
+        /// <summary>
+        /// From the Configuration Item Name.
+        /// </summary>
+        public List<MovementRecordStandardDocumentViewModel> documentStandardName { get; set; }
     }
 }

@@ -60,6 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
             var minimumMeetingDate = new DateTime(2012, 1, 1);
             var viewModel = new MovementRecordViewModel();
             viewModel.MDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
+            viewModel.SDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             viewModel.Meetings = GetMeetingsSinceGivenTime(minimumMeetingDate);
             viewModel.CurrentMeetingId = id;
             viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting DLCP Movement Record";
@@ -76,42 +77,69 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(s => s.Name == "B" || s.Name == "C" || s.Name == "D" || s.Name == "E" || s.Name == "H")
                 .Select(s=>s.Id);
 
-
+            //get change proposals from previous meeting where the last movement in meeting period is not F
             var changeProposals = GetRepository<Movement>()
                 .Get(movement => movement.Meeting.Id == previousMeeting.Id)
                 .GroupBy(movement => movement.ChangeProposal.Id)
-                .Select(eh=>eh.OrderByDescending(wuh=>wuh.MovedTime)
+                .Select(eh => eh.OrderByDescending(wuh => wuh.MovedTime)
                 .FirstOrDefault())
-                .Where(movement=>validSectionIds.Contains(movement.Section.Id))
-                .Select(movement=>movement.ChangeProposal)
+                .Where(movement => validSectionIds.Contains(movement.Section.Id))
+                .Select(movement => movement.ChangeProposal)
                 .OrderBy(heh => heh.DocumentNumber);
 
-
+            var listOfStandards = new List<MovementRecordStandardDocumentViewModel>();
 
             foreach (var changeProposal in changeProposals)
             {
-                var cpno = changeProposal.DocumentNumber;
-                var sectionAtLastMeeting = changeProposal.CurrentSection();
-                var changeProposalTitle = changeProposal.Title;
-                var commentSheets = changeProposal.CommentSheets;
-
-                var cp = new MovementRecordChangeProposalItemViewModel
+                var changeProposalViewModel = new MovementRecordChangeProposalItemViewModel
                 {
-                    ChangeProposalNumber = cpno,
-                    SectionAtLastMeeting = sectionAtLastMeeting.Name,
-                    ChangeProposalTitle = changeProposalTitle,
+                    ChangeProposalNumber = changeProposal.DocumentNumber,
+                    SectionAtLastMeeting = changeProposal.CurrentSection().Name,
+                    ChangeProposalTitle = changeProposal.Title,
+                    ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>()
                 };
 
-                foreach (var commentSheet in commentSheets)
+                //add comment sheets to change proposal
+                foreach (var commentSheet in changeProposal.CommentSheets)
                 {
-                    cp.CommentSheets.Add(new MovementRecordCommentSheetViewModel
+                    changeProposalViewModel.CommentSheets.Add(new MovementRecordCommentSheetViewModel
                     {
                         DocumentFileName = commentSheet.DocumentNumber
                     });
                 }
-                viewModel.MDChangeProposals.Add(cp);
+
+                //check if multi document
+                var group = changeProposal.ChangeProposalGroup as MultiDocumentGroup;
+                if (group != null)
+                {
+                    viewModel.MDChangeProposals.Add(changeProposalViewModel);
+
+                    //add the other 
+                    foreach (var commentSheet in changeProposal.ChangeProposalGroup.CommentSheets)
+                    {
+                        changeProposalViewModel.CommentSheets.Add(new MovementRecordCommentSheetViewModel
+                        {
+                            DocumentFileName = commentSheet.DocumentNumber
+                        });
+                    }
+                }
+                else //not a multi document
+                {
+                    viewModel.SDChangeProposals.Add(changeProposalViewModel);
+
+                    var document = new MovementRecordStandardDocumentViewModel 
+                        {
+                            Name = changeProposal.ConfigurationItem.Name,
+                            CiOrder = changeProposal.ConfigurationItem.CiOrder
+                        };
+                    if (!listOfStandards.Exists(item=>item.Name == document.Name))
+                    {
+                        listOfStandards.Add(document);
+                    }
+                }
             }
+            viewModel.documentStandardName = listOfStandards.OrderBy(s => s.CiOrder).ToList();
         }
 
         /// <summary>

@@ -34,11 +34,16 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
     </thead>
 </table>
 
+<h2>Single-Document Change Proposals</h2>
+@foreach (var document in Model.documentStandardName)
+{
+    <h3>@document.Name</h3>
     <table class="table table-bordered table-striped">
         <tbody>
-            @foreach (var configurationItem in Model.MDChangeProposals)
+            @foreach (var configurationItem in Model.SDChangeProposals)
             {
-
+                if (configurationItem.ConfigurationItemName == document.Name)
+                {
                     <tr>
                         <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
                         <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
@@ -59,9 +64,40 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                         </td>
                         <td class="col-md-1"></td>
                     </tr>
-
                 }
-            
+            }
         </tbody>
     </table>
 }
+
+
+<h2>Multi-Document Change Proposals</h2>
+<table class="table table-bordered table-striped">
+    <tbody>
+        @foreach (var configurationItem in Model.MDChangeProposals)
+        {
+
+            <tr>
+                <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
+                <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
+                <td class="col-md-1"></td>
+                <td class="col-md-3">@configurationItem.ChangeProposalTitle</td>
+                <td class="col-md-1"></td>
+                <td class="col-md-3">
+
+                    <ul>
+                        @foreach (var commentSheet in configurationItem.CommentSheets)
+                        {
+                            <li>
+                                @commentSheet.DocumentFileName
+                            </li>
+                        }
+                    </ul>
+
+                </td>
+                <td class="col-md-1"></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
