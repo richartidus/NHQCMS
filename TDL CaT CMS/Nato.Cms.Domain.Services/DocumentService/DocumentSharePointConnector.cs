@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
@@ -23,6 +24,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Context to use when working with SharePoint.
         /// </summary>
         private readonly ClientContext m_context;
+
+        /// <summary>
+        /// Logger to write messages to.
+        /// </summary>
+        private readonly ILogger m_logger;
 
         /// <summary>
         /// Name of the SP site which contains group sub sites.
@@ -48,15 +54,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Create a new instance of DocumentSharePointConnector.
         /// </summary>
         /// <param name="context">The SharePoint context to work with.</param>
-        public DocumentSharePointConnector(ClientContext context)
+        public DocumentSharePointConnector(ClientContext context, ILogger logger)
         {
             m_context = context;
+            m_logger = logger;
         }
 
         public void DraftDiscardCheckOut(Document document, SystemUser userDiscarding)
         {
             var revision = GetDraftRevision(document);
             var file = GetDraftRevisionFile(revision);
+
+            m_logger.Trace("Discarding checkout on file: " + file.ServerRelativeUrl);
 
             if (!FileIsCheckedOutToUser(file, userDiscarding))
             {
@@ -115,15 +124,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         private SharePointFile GetDraftRevisionFile(Revision draftRevision)
         {
+            m_logger.Trace("Getting draft revision file for revision: " + draftRevision.Id);
+
             if (draftRevision.Status != RevisionStatus.Draft && draftRevision.Status != RevisionStatus.ApprovalPending)
             {
+                m_logger.Trace("Revision " + draftRevision + " does not have draft status.");
                 throw new NotDraftRevisionException("Revision does not have Draft status.");
             }
             if (draftRevision.File == null)
             {
+                m_logger.Trace("Revision " + draftRevision + " does not contain a file in the CMS DB.");
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
+            m_logger.Trace("Getting base web.");
             var sharePointFileHandler = new SharePointFileHandler(m_context);
             var baseWeb = sharePointFileHandler.GetBaseWeb();
 
@@ -132,12 +146,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 baseWeb.ServerRelativeUrl,
                 SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType),
                 SharePointHelper.GetUrlOfString(documentOwner.Name));
+            m_logger.Trace("Owner web URL is: " + ownerWebUrl);
             var ownerWeb = m_context.Site.OpenWeb(ownerWebUrl);
 
             var fileUrl = string.Format("{0}/{1}/{2}",
                 ownerWebUrl,
                 SharePointHelper.GetUrlOfString(draftRevision.Meeting.Group.Name + " Drafts"),
                 SharePointHelper.GetUrlOfString(draftRevision.File.FullFileName));
+            
+            m_logger.Trace("SP file URL is: " + fileUrl);
 
             var file = ownerWeb.GetFileByServerRelativeUrl(fileUrl);
             return file;
