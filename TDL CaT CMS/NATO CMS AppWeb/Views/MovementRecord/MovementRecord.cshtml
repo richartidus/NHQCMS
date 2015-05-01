@@ -1,4 +1,10 @@
 @model Nato.Cms.App.Web.Models.MovementRecordViewModel
+
+<style>
+    .borderless td, .borderless th {
+        border: none;
+    }
+</style>
 Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.Meetings)
 
 <script>
@@ -38,7 +44,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 @foreach (var document in Model.documentStandardName)
 {
     <h3>@document.Name</h3>
-    <table class="table table-bordered table-striped">
+    <table class="table table-bordered">
         <tbody>
             @foreach (var configurationItem in Model.SDChangeProposals)
             {
@@ -71,52 +77,198 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
 }
 
 
+@*<h2>Multi-Document Change Proposals</h2>
+    @foreach (var number in Model.MultiDocumentNumbers)
+    {
+        <h2>MD @number</h2>
+        <table class="table">
+            <tbody>
+                @{string title = default(string);}
+                @{bool submissions = default(bool);}
+                @foreach (var configurationItem in Model.MDChangeProposals)
+                {
+                    if (configurationItem.MDNumber == number)
+                    {
+                        <tr class="">
+                            <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
+                            <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
+                            <td class="col-md-1"></td>
+                            <td class="col-md-3">
+                                title = configurationItem.ChangeProposalTitle;
+                                @configurationItem.ChangeProposalTitle
+                            </td>
+                            <td class="col-md-1"></td>
+                            <td class="col-md-3">
+                                @if (submissions == false)
+                                {
+                                    submissions = true;
+
+                                    <ul>
+                                        @foreach (var commentSheet in configurationItem.CommentSheets)
+                                        {
+                                            <li>
+                                                <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                            </td>
+                            <td class="col-md-1"></td>
+                        </tr>
+                    }
+
+                }
+            </tbody>
+        </table>
+    }*@
+
+
 <h2>Multi-Document Change Proposals</h2>
 @foreach (var number in Model.MultiDocumentNumbers)
 {
+    <span>
+        @{bool title = default(bool);}
+
+        @{bool submissions = default(bool);}
+    </span>
     <h2>MD @number</h2>
-    <table class="table table-bordered table-striped">
+    <table class="table table-bordered">
         <tbody>
-            @{string title = default(string);}
-            @{bool submissions = default(bool);}
-            @foreach (var configurationItem in Model.MDChangeProposals)
-            {
-                if (configurationItem.MDNumber == number)
-                {
-                    <tr>
-                        <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
-                        <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
-                        <td class="col-md-1"></td>
-                        <td class="col-md-3">
-                            @if (title != configurationItem.ChangeProposalTitle)
-                            {
-                                title = configurationItem.ChangeProposalTitle;
-                                @configurationItem.ChangeProposalTitle
-                            }
-                        </td>
-                        <td class="col-md-1"></td>
-                        <td class="col-md-3">
-                            @if (submissions == false)
-                            {
-                                submissions = true;
+            <tr>
+                <td class="col-md-2">
+                    <table class="table">
+                        <tbody>
 
-                                <ul>
-                                    @foreach (var commentSheet in configurationItem.CommentSheets)
+                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            {
+                                if (configurationItem.MDNumber == number)
+                                {
+                                    <tr class="">
+                                        <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
+                                    </tr>
+                                }
+                            }
+
+                        </tbody>
+                    </table>
+                </td>
+                <td class="col-md-1">
+                    <table class="table">
+                        <tbody>
+
+                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            {
+                                if (configurationItem.MDNumber == number)
+                                {
+                                    <tr class="">
+                                        <td class="col-md-1">@configurationItem.SectionAtLastMeeting</td>
+                                    </tr>
+                                }
+                            }
+
+                        </tbody>
+                    </table>
+                </td>
+                <td class="col-md-1">
+                    <table class="table">
+                        <tbody>
+
+                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            {
+                                if (configurationItem.MDNumber == number)
+                                {
+                                    <tr class="">
+                                        <td class="col-md-1">-</td>
+                                    </tr>
+                                }
+                            }
+
+                        </tbody>
+                    </table>
+                </td>
+                <td class="col-md-3">
+                    <table class="table">
+                        <tbody>
+                            <tr class="">
+                                <td class="col-md-3">
+                                    @foreach (var configurationItem in Model.MDChangeProposals)
                                     {
-                                        <li>
-                                            <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
-                                        </li>
-                                    }
-                                </ul>
-                            }
-                        </td>
-                        <td class="col-md-1"></td>
-                    </tr>
-                }
+                                        if (configurationItem.MDNumber == number && title == false)
+                                        {
+                                            title = true;
 
-            }
+
+                                            @configurationItem.ChangeProposalTitle
+
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td class="col-md-1">
+                    <table class="table">
+                        <tbody>
+
+                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            {
+
+                                if (configurationItem.MDNumber == number)
+                                {
+                                    <tr>
+                                        <td class="col-md-1">-</td>
+                                    </tr>
+                                }
+                            }
+
+                        </tbody>
+                    </table>
+                </td>
+                <td class="col-md-3">
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td class="col-md-3">
+                                    @foreach (var configurationItem in Model.MDChangeProposals)
+                                    {
+                                        if (configurationItem.MDNumber == number && submissions == false)
+                                        {
+                                            submissions = true;
+                                            <ul>
+                                                @foreach (var commentSheet in configurationItem.CommentSheets)
+                                                {
+                                                    <li>
+                                                        <a href="@commentSheet.DocumentURL">@commentSheet.DocumentFileName</a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td class="col-md-1">
+                    <table class="table">
+                        <tbody>
+                            @foreach (var configurationItem in Model.MDChangeProposals)
+                            {
+
+                                if (configurationItem.MDNumber == number)
+                                {
+                                    <tr>
+                                        <td class="col-md-1">-</td>
+                                    </tr>
+                                }
+
+                            }
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
         </tbody>
     </table>
 }
-
 
