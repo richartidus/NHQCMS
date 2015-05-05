@@ -87,6 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateAgendaFolder(id, zipFile);
             PopulateActionItemStatusListFolder(id, zipFile);
             PopulateAgendaReferences(id, zipFile);
+            //PopulateMovementRecord(id, zipFile);
         }
 
         /// <summary>
@@ -282,6 +283,8 @@ namespace Nato.Cms.App.Web.Controllers
             return GetRepository<Report>().Get(r => r.MeetingId == meetingId).FirstOrDefault();
         }
 
+
+
         /// <summary>
         /// Generate the name of the .zip based on the Meeting.
         /// </summary>
@@ -346,5 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return document;
         }
+
+        
     }
 }
