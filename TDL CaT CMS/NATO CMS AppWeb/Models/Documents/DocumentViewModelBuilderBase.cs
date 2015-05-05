@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.UI;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
@@ -35,6 +36,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected UnitOfWork m_unitOfWork;
         protected IMembershipService m_membershipService;
         protected IProfileService m_profileService;
+        protected ILogger m_logger;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -48,7 +50,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="user">User retrieving the view</param>
         /// <returns></returns>
         public DocumentViewModel Build(Document document, SystemUser user,
-            ClientContext sharePointContext, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
+            ClientContext sharePointContext, IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork, ILogger logger)
         {
             m_Document = document;
             m_User = user;
@@ -56,6 +58,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_membershipService = membershipService;
             m_profileService = profileService;
             m_unitOfWork = unitOfWork;
+            m_logger = logger;
             m_ViewModel = ConstructViewModel();
 
             m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetDraft();
@@ -89,7 +92,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 return;
             }
 
-            var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork);
+            var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, m_logger);
             var sharePointFile = default(SharePointFile);
 
             var draftViewModel = new DocumentsDraftViewModel
@@ -107,12 +110,14 @@ namespace Nato.Cms.App.Web.Models.Documents
                 draftViewModel.CheckOutType = sharePointFile.CheckOutType;
                 if (sharePointFile.CheckOutType != CheckOutType.None)
                 {
+                    m_logger.Trace("SP file is checked out. Getting user with checkout.");
                     var checkedOutUser = sharePointFile.CheckedOutByUser;
                     m_sharePointContext.Load(checkedOutUser);
                     m_sharePointContext.ExecuteQuery();
+                    m_logger.Trace("Checked out user is: " + checkedOutUser.LoginName + " | Email: " + checkedOutUser.Email);
 
                     var checkedOutSystemUser = SystemUser.GetUserBySharePointUser(
-                        checkedOutUser, m_membershipService, m_profileService, m_unitOfWork);
+                        checkedOutUser, m_membershipService, m_profileService, m_unitOfWork, m_logger);
 
                     draftViewModel.CheckedOutToCurrentUser = checkedOutSystemUser.CmsUser.Id == m_User.CmsUser.Id;
                     draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;

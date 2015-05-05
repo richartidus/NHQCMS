@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(document);
             var viewModel = builder.Build(document, GetCurrentUser(),
-                GetSharePointContext(), MembershipService, ProfileService, UnitOfWork);
+                GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
 
             return View(builder.ViewName, viewModel);
         }
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
                 
-                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork);
+                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
                 var draftRevisions = documentLoader.GetDraftRevisionsForUser(group, GetCurrentUser());
                 draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<Document>().Get(id);
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 documentSharePointConnector.DraftCheckOut(document, currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -180,7 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<Document>().Get(id);
                 var currentUser = GetCurrentUser();
                 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 documentSharePointConnector.DraftDiscardCheckOut(document, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -223,7 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision);
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
@@ -248,7 +248,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var revision = GetRepository<Revision>().Get(id);
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision);
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
@@ -314,7 +314,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new InvalidFileTypeException("Invalid file format.");
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
                     UnitOfWork, GetCurrentUser());
 
@@ -448,7 +448,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var revisionToPublish = GetRepository<Document>().Get(id).GetDraft();
 
-            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
             var publishedFile = documentSharePointConnector.PublishDraft(revisionToPublish);
 
             if (publishedFile.ConvertsToPdf())
@@ -471,6 +471,26 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Reject a draft that has been requested to be published.
+        /// </summary>
+        /// <param name="id">The database ID of the document to reject.</param>
+        /// <returns>Redirect to document details with outcome in TempData.</returns>
+        [RequireUserInGroupFromDocumentId("id")]
+        public ActionResult RejectDraft(int id)
+        {
+            var draftToReject = GetRepository<Document>().Get(id).GetDraft();
+
+            draftToReject.Status = RevisionStatus.Draft;
+            GetRepository<Revision>().Save(draftToReject);
+
+            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+            notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser());
+
+            TempData["RejectionSuccess"] = true;
+            return RedirectToAction("Document", new { id });
+        }
+
+        /// <summary>
         /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
         /// </summary>
         /// <param name="revision">The revision that has been published.</param>
@@ -484,7 +504,7 @@ namespace Nato.Cms.App.Web.Controllers
             const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
 
             var context = GetSharePointContext();
-            var sharePointConnector = new DocumentSharePointConnector(context);
+            var sharePointConnector = new DocumentSharePointConnector(context, Logger);
             var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
 
             var pdfFileType = GetRepository<FileType>().GetPdf();
@@ -518,21 +538,5 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new PdfConversionTimeoutException(errorMessage);
             }
         }
-
-        #region View Actions
-        /// <summary>
-        /// reject a pending document
-        /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult RejectDocument(int docId)
-        {
-            throw new NotImplementedException();
-            Revision doc = GetRepository<Revision>().Get(docId);
-            doc.Status = RevisionStatus.Draft;
-            GetRepository<Revision>().Save(doc);
-            return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
-        }
-        #endregion
     }
 }

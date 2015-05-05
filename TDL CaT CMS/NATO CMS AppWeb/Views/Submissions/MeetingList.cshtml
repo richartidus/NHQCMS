@@ -1,6 +1,9 @@
 @model Nato.Cms.App.Web.Models.SubmissionMeetingListViewModel
+@{
+    ViewBag.Title = string.Format("{0} Meetings", Model.Group);
+}
 
-<h2>Meetings for @Html.DisplayFor(m => m.Group)</h2>
+<h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
 
