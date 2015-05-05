@@ -340,7 +340,7 @@ namespace Nato.Cms.App.Web.Controllers
             var document = default(Stream);
             try
             {
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 document = documentSharePointConnector.GetRevisionStream(revision);
             }
             catch (RevisionFileNotFoundException ex)
