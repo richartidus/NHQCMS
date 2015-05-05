@@ -47,6 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Section_Header_Meeting_Number = meetingForGroup.Number,
                 Section_Header_Meeting_Id = meetingForGroup.Id,
                 Group_Id = meetingForGroup.GroupId,
+                Group_Name = meetingForGroup.Group.Name,
                 MeetingId = id,
                 IsAgendaClosedAndAgreed = isAgendaClosedAndAgreed,
                 ReportId = GetReportIdFromMeetingId(id)
