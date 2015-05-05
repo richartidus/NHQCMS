@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
      
       
         [HttpGet]
-        [GroupSideBar("id", GroupIdSource.DocumentFileId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
         [RequireUserInGroup("id", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(int id)
         { 
@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentFileId)]
+        [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
         [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult Delete(MovementViewModel model)
         {
@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentFileId)]
+        [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
         [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
         {

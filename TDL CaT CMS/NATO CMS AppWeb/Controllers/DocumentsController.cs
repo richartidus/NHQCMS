@@ -261,21 +261,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result = HttpNotFound("Requested item could not be found.");
             }
-            catch (ServerException exception)
+            catch (RevisionFileNotFoundException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorCode.COULD_NOT_OPEN_FILE)
+                Logger.Warn(string.Format("Could not open revision {0}. SharePoint server error: {1}", id, exception.Message));
+
+                var errorView = new ErrorAlertView
                 {
-                    var errorView = new ErrorAlertView
-                    {
-                        Title = "Electronic Copy Not Found",
-                        Message = "The electronic copy of the requested document could not be found."
-                    };
-                    result = errorView.ErrorViewResult;
-                }
-                else
-                {
-                    throw;
-                }
+                    Title = "Electronic Copy Not Found",
+                    Message = "The electronic copy of the requested document could not be found."
+                };
+                result = errorView.ErrorViewResult;
             }
 
             return result;

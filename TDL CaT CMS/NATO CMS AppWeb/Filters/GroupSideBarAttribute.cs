@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupIdSource.ConfigurationItemEditionId:
                         groupId = GetGroupId_ViaConfigurationItemEditionId(entityId);
                         break;
-                    case GroupIdSource.DocumentFileId:
+                    case GroupIdSource.DocumentId:
                         groupId = GetGroupId_ViaDocumentFileId(entityId);
                         break;
                     case GroupIdSource.ReportId:
