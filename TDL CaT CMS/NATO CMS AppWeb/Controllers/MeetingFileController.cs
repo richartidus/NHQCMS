@@ -280,7 +280,6 @@ namespace Nato.Cms.App.Web.Controllers
         private Report GetRecordOfMeeting(int meetingId)
         {
             return GetRepository<Report>().Get(r => r.MeetingId == meetingId).FirstOrDefault();
-
         }
 
         /// <summary>
@@ -341,7 +340,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 document = documentSharePointConnector.GetRevisionStream(revision);
             }
-            catch (RevisionFileNotFoundException ex)
+            catch (RevisionFileNotFoundException)
             {
                 throw;
             }
