@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 var errorAlert = new ErrorAlertView
                 {
                     Title = "Access Denied",
-                    Message = "You are not a member of the required group."
+                    Message = "You are not a member of the required group or do not have the required role to access this page."
                 };
 
                 filterContext.Result = errorAlert.ErrorViewResult;
