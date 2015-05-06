@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models
         /// Whether a template should be created for the new document.
         /// </summary>
         [Required]
-        [DisplayName("Create Template")]
+        [DisplayName("Template")]
         public bool CreateTemplate { get; set; }
 
         /// <summary>
