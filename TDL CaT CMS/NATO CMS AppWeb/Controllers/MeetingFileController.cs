@@ -90,6 +90,11 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateMovementRecord(id, zipFile);
         }
 
+        /// <summary>
+        /// Populates the Agenda Movement Record with the Movement Record Word Document.
+        /// </summary>
+        /// <param name="id">The Id of a Meeting</param>
+        /// <param name="zipFile"></param>
         private void PopulateMovementRecord(int id, DotNetZipWrapper zipFile)
         {
             var movementRecordController = new MovementRecordController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
