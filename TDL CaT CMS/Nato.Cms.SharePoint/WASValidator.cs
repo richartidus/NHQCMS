@@ -10,7 +10,7 @@ namespace Nato.Cms.SharePoint
     /// Methods for validating files for use with Word Automation Services.
     /// Does not use WAS itself since it is only available when run on a SharePoint server.
     /// </summary>
-    public class WasValidator
+    public static class WasValidator
     {
         /// <summary>
         /// Checks if the passed SharePoint file can be converted via Word Automation Services.

@@ -46,7 +46,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
-    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
     <Reference Include="CodeKicker.BBCode">
       <HintPath>Content\BBConverter\CodeKicker.BBCode.dll</HintPath>
     </Reference>
@@ -161,9 +163,21 @@
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
+    <Compile Include="Controllers\MovementRecordController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
-    <Compile Include="Filters\RequireUserInGroupFromDocumentId.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromDocumentId.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\GroupResolverFactory.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ActionItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\BaseGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemEditionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\MeetingResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\DocumentResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\IdResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\IGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
+    <Compile Include="Filters\GroupIdSource.cs" />
+    <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
     <Compile Include="Models\Documents\DocumentCheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
@@ -184,10 +198,6 @@
     <Compile Include="Controllers\SearchControllerBase.cs" />
     <Compile Include="Controllers\SupportStaffController.cs" />
     <Compile Include="Filters\GroupSideBarAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupFromConfigurationItemAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromActionItemAttribute.cs" />
-    <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromMeetingAttribute.cs" />
     <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
@@ -212,11 +222,6 @@
     <Compile Include="Models\AccountRejectionViewModel.cs" />
     <Compile Include="Helpers\NotUniqueException.cs" />
     <Compile Include="Filters\RequireAnonymousAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromConfigurationItemEditionAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromReportAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupAttribute.cs" />
-    <Compile Include="Filters\RequireUserInGroupWithRoleFromConfigurationItemAttribute.cs" />
     <Compile Include="Helpers\ErrorAlertView.cs" />
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\RequireSuperUserAttribute.cs" />
@@ -238,6 +243,10 @@
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\MovementRecordCommentSheetViewModel.cs" />
+    <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
+    <Compile Include="Models\MovementRecordStandardDocumentViewModel.cs" />
+    <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocumentPartialViewModel.cs" />
     <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
@@ -494,6 +503,7 @@
     <Content Include="NTDLIP\Views\_ViewStart.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDetailsView.cshtml" />
+    <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -521,7 +531,6 @@
     <Content Include="Scripts\DataTables-1.10.4\dataTables.tableTools.min.js" />
     <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.js" />
     <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.min.js" />
-    <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\DataTables-Plugins\sorting\datetime-moment.js" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.gitignore" />
     <Content Include="Scripts\firstopinion-formatter.js-51c068b\.jshintrc" />
@@ -743,6 +752,7 @@
     <Content Include="Views\Submissions\MeetingList.cshtml" />
     <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
     <Content Include="Views\Documents\Drafts.cshtml" />
+    <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

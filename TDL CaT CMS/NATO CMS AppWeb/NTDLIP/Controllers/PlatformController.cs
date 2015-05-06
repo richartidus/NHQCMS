@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Data;
@@ -29,7 +30,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
-        [RequireUserInGroup(3)]
+        [RequireUserInGroup("groupId")]
         [GroupSideBar("groupId")]
         public ActionResult Index(int groupId)
         {
@@ -92,7 +93,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup(3)]
+        [RequireUserInGroup("groupId")]
         [GroupSideBar("groupId")]
         public ActionResult Index(SearchBarViewModel model, int groupId)
         {

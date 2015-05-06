@@ -356,7 +356,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 String.Format("Your request for access to the {0} group has been activated. " +
                     "You can now access the group in the CMS.",
                     Account.Group.Name),
-                "Group", "Manage/" + Account.GroupId);
+                "Group", "Index/" + Account.GroupId);
 
             Account.Status = Account.AccountStatus.Activated;
         }

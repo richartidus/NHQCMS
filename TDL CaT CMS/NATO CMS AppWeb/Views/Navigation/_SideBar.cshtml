@@ -23,15 +23,17 @@
         case Nato.Cms.Models.Domain.Account.Roles.Manager:
             <span class="header">@Model.GroupName Manager</span>
             <ul>
+                <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>
                 <li><a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Items</a></li>
                 <li><a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Manage Meetings</a></li>
                 <li><a href="@Url.Action("Index", "Voting", new { groupId = Model.GroupId })">Voting Management</a></li>
-                <li><a href="@Url.Action("Edit", "Group", new {groupId = Model.GroupId})">Landing Page Management</a></li>
+                <li><a href="@Url.Action("Edit", "Group", new { groupId = Model.GroupId })">Landing Page Management</a></li>
             </ul>
             break;
         case Nato.Cms.Models.Domain.Account.Roles.HeadOfDelegation:
             <span class="header">@Model.GroupName HoD</span>
             <ul>
+                <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>
                 <li><a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a></li>
                 <li class="disabled">@*<a href="@Url.Action("PendingDocuments", "Documents", new { groupId = Model.GroupId })">*@Pending Documents@*</a>*@</li>
             </ul>
