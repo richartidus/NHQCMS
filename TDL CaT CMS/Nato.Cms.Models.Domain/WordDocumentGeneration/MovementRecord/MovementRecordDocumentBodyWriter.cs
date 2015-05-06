@@ -155,16 +155,17 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                     //                      orderby int.Parse(commentSheet.Element("MeetingSubmitted").Attribute("MeetingID").Value)
                     //                      select commentSheet;
 
-                    var commentSheets = changeProposal.Elements("Comment")
+                    var commentSheets = changeProposal.Elements("CommentSheet");
 
-                    TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(slCommentSheets));
+
+                    TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
                     commentsCell.Append(
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(8.3), Type = TableWidthUnitValues.Dxa } }
                         );
                     cellsToAdd.Enqueue(commentsCell);
 
                     //Last movement in voting period
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(singleLink.Element("MovementAtMeeting").Value), new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastMovementInMeetingPeriod").Value), new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
 
                     foreach (var cell in cellsToAdd)
                         cell.Append(new TableCellProperties(this.dlcpInformationCellBorder()));
@@ -189,27 +190,29 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
 
             //Determine ML Groups
 
-            var MLGroups = (from mlGrouping in documentRoot.Elements("MultilinkGroup")
-                            orderby int.Parse(mlGrouping.Element("GroupNumber").Value) ascending
-                            select mlGrouping);
+            //var MLGroups = (from mlGrouping in documentRoot.Elements("MultilinkGroup")
+            //                orderby int.Parse(mlGrouping.Element("GroupNumber").Value) ascending
+            //                select mlGrouping);
 
 
             //cycle through the groups and add
 
-            foreach (var mlGroup in MLGroups)
+            foreach (var multiDocument in multiDocuments)
             {
                 //write CI to the document
                 TableRow mlGroupRow = new TableRow();
-                TableCell mlGroupCell = new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("ML" + mlGroup.Element("GroupNumber").Value, "cititle")) { TableCellProperties = new TableCellProperties() { GridSpan = new GridSpan() { Val = 9 } } };
+                TableCell mlGroupCell = new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle("ML" + multiDocument.Element("MultiLinkNumber").Value, "cititle")) { TableCellProperties = new TableCellProperties() { GridSpan = new GridSpan() { Val = 9 } } };
                 mlGroupRow.Append(mlGroupCell);
                 documentTable.Append(mlGroupRow);
 
                 //extract the DLCPs and add
-                var mlGroupsDLCPs = from mlDLCP in mlGroup.Elements("DLCP")
-                                    orderby int.Parse(mlDLCP.Element("DLCPNumber").Value) ascending
-                                    select mlDLCP;
+                //var mlGroupsDLCPs = from mlDLCP in mlGroup.Elements("DLCP")
+                //                    orderby int.Parse(mlDLCP.Element("DLCPNumber").Value) ascending
+                //                    select mlDLCP;
 
-                foreach (var mlDLCP in mlGroupsDLCPs)
+                var changeProposals = multiDocument.Elements("ChangeProposal");
+
+                foreach (var changeProposal in changeProposals)
                 {
                     //write the details!!!
                     Queue<TableCell> cellsToAdd = new Queue<TableCell>();
@@ -217,19 +220,19 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
 
                     //DLCP
                     //cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(mlDLCP.Element("LongNumber").Value)));
-                    cellsToAdd.Enqueue(new TableCell(m_dlcpWriter.WriteParagraph(mlDLCP),
+                    cellsToAdd.Enqueue(new TableCell(m_dlcpWriter.WriteParagraph(changeProposal),
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(5.5), Type = TableWidthUnitValues.Dxa } }
                         ));
                     //Section last meeting
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(mlDLCP.Element("PreviousMeetingMovement").Value),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("SectionAtLastMeeting").Value),
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
                     //Last Action
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(mlDLCP.Element("LastAction").Value),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastMovementInMeetingPeriod").Value),
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225), Type = TableWidthUnitValues.Dxa } }
                         ));
                     //DLCP Title
-                    if (mlDLCP == mlGroupsDLCPs.First())
-                        cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(mlDLCP.Element("DLCPTitle").Value),
+                    if (changeProposal == changeProposal.Elements("ChangeProposalTitle").First())
+                        cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("ChangeProposalTitle").Value),
                             new TableCellProperties()
                             {
                                 VerticalMerge = new VerticalMerge() { Val = MergedCellValues.Restart },
@@ -253,23 +256,24 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                                 }
                             }));
                     //Online voting Status
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(mlDLCP.Element("Onlinevoting").Value, mlDLCP.Element("Onlinevoting").Value == "F" ? "green" : "red"),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(changeProposal.Element("LastMovementInMeetingPeriod").Value, changeProposal.Element("LastMovementInMeetingPeriod").Value == "F" ? "green" : "red"),
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
                     //Comment sheets
 
+                    var commentSheetFirstRun = true;
 
                     //group comment sheets together
-                    if (mlDLCP == mlGroupsDLCPs.First())
+                    if (commentSheetFirstRun)
                     {
-                        // var mlCommentSheets = from commentSheet in mlGroupsDLCPs.Elements("CommentSheet")
-                        //                       orderby int.Parse(commentSheet.Element("MeetingSubmitted").Attribute("MeetingID").Value)
-                        //                       select commentSheet;
-                        var mlCommentSheets = new List<XElement>();
-                        mlGroupsDLCPs.ToList().ForEach(x => mlCommentSheets.AddRange(x.Elements("CommentSheet")));
+                        commentSheetFirstRun = false;
+                        //var mlCommentSheets = new List<XElement>();
+                        //mlGroupsDLCPs.ToList().ForEach(x => mlCommentSheets.AddRange(x.Elements("CommentSheet")));
                         //order oldest first (meeting number descending)
-                        mlCommentSheets = mlCommentSheets.OrderBy(x => int.Parse(x.Element("MeetingSubmitted").Attribute("MeetingID").Value)).ToList();
+                        //mlCommentSheets = mlCommentSheets.OrderBy(x => int.Parse(x.Element("MeetingSubmitted").Attribute("MeetingID").Value)).ToList();
 
-                        TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(mlCommentSheets));
+                        var commentSheets = changeProposal.Elements("CommentSheet");
+
+                        TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(commentSheets));
                         commentsCell.Append(
                             new TableCellProperties()
                             {
@@ -301,7 +305,7 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                     }
 
                     //Last movement in voting period
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(mlDLCP.Element("MovementAtMeeting").Value),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastMovementInMeetingPeriod").Value),
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
 
                     foreach (var cell in cellsToAdd)
