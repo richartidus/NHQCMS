@@ -10,8 +10,6 @@
     @Html.ActionLink("Record of Meeting", "Index", "Report", new { id = @Model.ReportId }, new { @class = "btn btn-sm btn-default" })
 }
 
-@Html.ActionLink("Movement Record", "Index", "MovementRecord", null, new { @class = "btn btn-sm btn-default" })
-
 <h3>View Meeting Reports</h3>
 @Html.ActionLink("Meeting Agenda", "Action", "MeetingDocument", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-default" })
 
@@ -19,6 +17,8 @@
 {
     @Html.ActionLink("Record of Meeting", "RecordOfMeeting", "MeetingDocument", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-default" })
 }
+
+@Html.ActionLink("Movement Record", "Index", "MovementRecord", null, new { @class = "btn btn-sm btn-default" })
 
 <h3>Additional</h3>
 @Html.ActionLink("Zip Folder", "GenerateMeetingZipFolder", "MeetingFile", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-default" })
