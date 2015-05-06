@@ -190,8 +190,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var lastMovementDate = changeProposal.Movements.Max(i => i.MovedTime);
                 var publishedDateOfLastRevision = changeProposal.Revisions.Max(r => r.ApprovedDate);
-                var dateOfLastSubmission = changeProposal.CommentSheets.Max(c => c.GetLatestRevision().ApprovedDate);
+                var dateOfLastSubmission = default(DateTime?);
+                try
+                {
+                    dateOfLastSubmission = changeProposal.CommentSheets.Max(c => c.GetLatestRevision().ApprovedDate);
+                }
+                catch (NullReferenceException)
+                {
 
+                }
                 // add all the dates so they can be sorted by highest.
                 var lastActionDate = new List<DateTime>();
                 lastActionDate.Add(lastMovementDate);
@@ -244,10 +251,19 @@ namespace Nato.Cms.App.Web.Controllers
                 //add comment sheets to change proposal
                 foreach (var commentSheet in changeProposal.CommentSheets)
                 {
+                    var url = default(string);
+                    try
+                    {
+                        url = "/Documents/ViewRevision/" + commentSheet.GetLatestRevision().Id;
+                    }
+                    catch(NullReferenceException)
+                    {
+                        url = "";
+                    }
                     changeProposalViewModel.CommentSheets.Add(new MovementRecordCommentSheetViewModel
                     {
                         DocumentFileName = commentSheet.DocumentNumber,
-                        DocumentURL = "/Documents/ViewRevision/" + commentSheet.GetLatestRevision().Id
+                        DocumentURL = url
                     });
                 }
 
@@ -261,10 +277,19 @@ namespace Nato.Cms.App.Web.Controllers
                     //add the other 
                     foreach (var commentSheet in changeProposal.ChangeProposalGroup.CommentSheets)
                     {
+                        var url = default(string);
+                        try
+                        {
+                            url = "/Documents/ViewRevision/" + commentSheet.GetLatestRevision().Id;
+                        }
+                        catch (NullReferenceException)
+                        {
+                            url = "";
+                        }
                         changeProposalViewModel.CommentSheets.Add(new MovementRecordCommentSheetViewModel
                         {
                             DocumentFileName = commentSheet.DocumentNumber,
-                            DocumentURL = "/Documents/ViewRevision/" + commentSheet.GetLatestRevision().Id
+                            DocumentURL = url
                         });
                     }
                 }
