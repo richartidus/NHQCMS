@@ -14,10 +14,9 @@ namespace Nato.Cms.Models.Domain
         private ICollection<Movement> m_movements = new List<Movement>();
 
         /// <summary>
-        /// 
+        /// Used for the title on the multi documents.
         /// </summary>
         public int Number { get; private set; }
-
             
         /// <summary>
         /// Change proposed is mandatory for implementation by National and NATO systems

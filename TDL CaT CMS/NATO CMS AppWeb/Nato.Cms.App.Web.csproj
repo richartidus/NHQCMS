@@ -163,6 +163,7 @@
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
+    <Compile Include="Controllers\MovementRecordController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\GroupResolverFactory.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ActionItemResolver.cs" />
@@ -242,6 +243,10 @@
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\MovementRecordCommentSheetViewModel.cs" />
+    <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
+    <Compile Include="Models\MovementRecordStandardDocumentViewModel.cs" />
+    <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocumentPartialViewModel.cs" />
     <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
@@ -747,6 +752,7 @@
     <Content Include="Views\Submissions\MeetingList.cshtml" />
     <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
     <Content Include="Views\Documents\Drafts.cshtml" />
+    <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

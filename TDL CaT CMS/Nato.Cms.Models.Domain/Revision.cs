@@ -25,6 +25,14 @@ namespace Nato.Cms.Models.Domain
         public int RevisionNumber { get; private set; }
 
         /// <summary>
+        /// Returns the document number for the Movement Record/
+        /// </summary>
+        public string RevisionNumberName
+        {
+            get { return string.Format("{0}-R{1}", Document.DocumentNumberBase, RevisionNumber); }
+        }
+
+        /// <summary>
         /// Status of the revision
         /// </summary>
         public RevisionStatus Status { get; set; }

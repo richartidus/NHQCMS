@@ -27,9 +27,17 @@
     }());
 </script>
 
-<div id="meeting">
-    Select a meeting to generate report: <select id="meetings"></select>
+<div>
+    <div id="meeting" class="pull-left">
+        Select a meeting to generate report: <select id="meetings"></select>
+    </div>
+
+    <div class="pull-right">
+        @Html.ActionLink("Download As Word Document", "GetAgendaWordDocument", "MeetingDocument", new { id = @ViewBag.MeetingId }, new { @class = "btn btn-primary" })
+    </div>
 </div>
+
+<br />
 
 <div id="action">
 

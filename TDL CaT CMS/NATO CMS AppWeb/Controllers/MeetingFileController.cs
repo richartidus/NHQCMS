@@ -17,7 +17,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -89,6 +88,20 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateAgendaFolder(id, zipFile);
             PopulateActionItemStatusListFolder(id, zipFile);
             PopulateAgendaReferences(id, zipFile);
+            PopulateMovementRecord(id, zipFile);
+        }
+
+        /// <summary>
+        /// Populates the Agenda Movement Record with the Movement Record Word Document.
+        /// </summary>
+        /// <param name="id">The Id of a Meeting</param>
+        /// <param name="zipFile"></param>
+        private void PopulateMovementRecord(int id, DotNetZipWrapper zipFile)
+        {
+            var movementRecordController = new MovementRecordController(this.Logger, this.UnitOfWork, this.MembershipService, this.ProfileService);
+            var wordDoc = movementRecordController.GenerateMovementRecordWordDocument(id);
+            string agendaLocationInZip = string.Format(@"{0}\{1}.docx", MeetingZipDirectoryStructure.AgendaDirectory_MovementRecord, wordDoc.DocumentName);
+            zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);            
         }
 
         /// <summary>
@@ -282,8 +295,9 @@ namespace Nato.Cms.App.Web.Controllers
         private Report GetRecordOfMeeting(int meetingId)
         {
             return GetRepository<Report>().Get(r => r.MeetingId == meetingId).FirstOrDefault();
-
         }
+
+
 
         /// <summary>
         /// Generate the name of the .zip based on the Meeting.
@@ -343,11 +357,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 document = documentSharePointConnector.GetRevisionStream(revision);
             }
-            catch (RevisionFileNotFoundException ex)
+            catch (RevisionFileNotFoundException)
             {
                 throw;
             }
             return document;
         }
+
+        
     }
 }
