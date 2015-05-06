@@ -24,19 +24,6 @@ namespace Nato.Cms.App.Web.Tests
     public class AgendaController_Tests
     {
         /// <summary>
-        /// Ensures that we are returning an Action Result.
-        /// </summary>
-        [TestMethod]
-        public void Index_Page_Exists()
-        {
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var controller = new AgendaController(MockObject.Get<ILogger>(), mockFacade.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
-            var result = controller.Index();
-
-            Assert.IsInstanceOfType(result, typeof(ActionResult));
-        }
-
-        /// <summary>
         /// We expect the Agenda to display the number of the meeting. This is not 
         /// to be confused with the Id of the meeting (which is passed in to the URL).
         /// </summary>

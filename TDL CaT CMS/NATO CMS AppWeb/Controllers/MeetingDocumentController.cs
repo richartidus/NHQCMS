@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting.</param>
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Action(int? id)
         {
             var view = default(ActionResult);
@@ -48,8 +49,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting.</param>
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult RecordOfMeeting(int id)
         {
             ViewBag.MeetingId = id;
