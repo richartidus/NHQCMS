@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
@@ -21,8 +22,8 @@ namespace Nato.Cms.App.Web.Controllers
      
       
         [HttpGet]
-        [GroupSideBar("id", GroupSource.DocumentFileId)]
-        [RequireUserInGroupWithRoleFromDocumentId("id", Account.Roles.Manager)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(int id)
         { 
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
@@ -59,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpGet]
-        [GroupSideBar("id", GroupSource.MovementId)]    
+        [GroupSideBar("id", GroupIdSource.MovementId)]    
         public ActionResult Delete(int id)
         {
             var viewModel = default(MovementViewModel);
@@ -87,8 +88,8 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("ChangeProposalId", GroupSource.DocumentFileId)]
-        [RequireUserInGroupWithRoleFromDocumentId("ChangeProposalId",Account.Roles.Manager)]
+        [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
+        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult Delete(MovementViewModel model)
         {
             var viewResult = default (ActionResult);
@@ -118,8 +119,8 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("ChangeProposalId", GroupSource.DocumentFileId)]
-        [RequireUserInGroupWithRoleFromDocumentId("ChangeProposalId", Account.Roles.Manager)]
+        [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
+        [RequireUserInGroup("ChangeProposalId", GroupIdSource.DocumentId, Account.Roles.Manager)]
         public ActionResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             ActionResult view = View("ChangeMovement",model);

@@ -19,6 +19,7 @@ using System.IO;
 using System.Linq;
 using System.Web.Mvc;
 using System.Xml.Linq;
+using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -44,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">A Meeting Id.</param>
         /// <returns>The MemoryStream zip file which is directly downloaded to the user.</returns>
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult GenerateMeetingZipFolder(int id)
         {
             var memoryStream = new MemoryStream();

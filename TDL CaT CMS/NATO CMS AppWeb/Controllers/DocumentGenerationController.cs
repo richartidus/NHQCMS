@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
@@ -110,10 +111,15 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
+                if (model.ReleasabilityId == null)
+                {
+                    model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
+                }
+
                 var workingPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
                     Author = currentUser,
                     Meeting = currentMeeting,                  
                     Title = model.Title
@@ -139,7 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
             return result;          
         }
 
-        [RequireUserInGroupFromConfigurationItem("ConfigurationItemId")]
+        [RequireUserInGroup("ConfigurationItemId", GroupIdSource.ConfigurationItemId)]
         public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
         {           
             var result = new JsonContainer();
@@ -210,10 +216,15 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(group);
 
+                if (model.ReleasabilityId == null)
+                {
+                    model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
+                }
+
                 var informationPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title
@@ -308,11 +319,15 @@ namespace Nato.Cms.App.Web.Controllers
                     existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
                 }
 
+                if (model.ReleasabilityId == null)
+                {
+                    model.ReleasabilityId = GetRepository<Releasability>().Get(releasabilty => releasabilty.Name == "None").First().Id;
+                }
 
                 var changeProposalModel = new ChangeProposalModel
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = GetRepository<Releasability>().Get(model.ReleasabilityId),
+                    Releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId),
                     Meeting = currentMeeting,
                     Author = currentUser,
                     Title = model.Title,
@@ -468,6 +483,7 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList GetReleasabilitiesSelectList()
         {
             var releasabilitiesList = new SelectList(GetRepository<Releasability>().Get()
+                .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
                 .OrderBy(releasability => releasability.Name), "Id", "Name");
             return releasabilitiesList;
         }

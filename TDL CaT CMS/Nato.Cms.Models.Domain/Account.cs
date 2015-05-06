@@ -37,6 +37,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public enum Roles
         {
+            None = -1, //Used in auth filters for no specific role required to access action.
             Administrator = 0,
  	        Manager = 1,
             [ShowOnRequestAccessPage]

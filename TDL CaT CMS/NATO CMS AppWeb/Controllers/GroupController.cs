@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
@@ -315,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupid"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroupWithRole("groupId",Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         [GroupSideBar("groupId")]
         public ActionResult Edit(int groupid)
         {
@@ -331,7 +332,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns>View with updated model details</returns>
         [HttpPost]
-        [RequireUserInGroupWithRole("groupId", Account.Roles.Manager)]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         public ActionResult Edit(HomeGroupViewModel model)
         {
             var homeGroupRepo = GetRepository<HomeGroupModel>();
