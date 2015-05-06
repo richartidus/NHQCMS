@@ -36,9 +36,10 @@ namespace Nato.Cms.App.Web.Tests
             mockRepository.Setup(g => g.Get(It.IsAny<int>()))
                 .Returns(() =>
                 {
-                    var mockMeeting = new Mock<Meeting>().Object;
-                    mockMeeting.Number = expectedMeetingNumber;
-                    return mockMeeting;
+                    var mockMeeting = new Mock<Meeting>();
+                    mockMeeting.Object.Number = expectedMeetingNumber;
+                    mockMeeting.SetupGet(x => x.Group).Returns(new Group("blah"));
+                    return mockMeeting.Object;
                 });
 
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
