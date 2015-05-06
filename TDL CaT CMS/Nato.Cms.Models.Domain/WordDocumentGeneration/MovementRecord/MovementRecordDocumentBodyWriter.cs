@@ -125,7 +125,7 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                             TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
                         }));
                     //Last Action
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(singleLink.Element("LastAction").Value),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastAction").Value),
                         new TableCellProperties()
                         {
                             TableCellWidth = new TableCellWidth()
@@ -136,7 +136,7 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                         }
                         ));
                     //DLCP Title
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(singleLink.Element("DLCPTitle").Value),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("ChangeProposalTitle").Value),
                         new TableCellProperties()
                         {
                             TableCellWidth = new TableCellWidth()
@@ -147,13 +147,15 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                         }
                         ));
                     //Online voting Status
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(singleLink.Element("Onlinevoting").Value, singleLink.Element("Onlinevoting").Value == "F" ? "green" : "red"),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(changeProposal.Element("OnlineVotingStatus").Value, changeProposal.Element("OnlineVotingStatus").Value == "F" ? "green" : "red"),
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
                     //Comment sheets
 
-                    var slCommentSheets = from commentSheet in singleLink.Elements("CommentSheet")
-                                          orderby int.Parse(commentSheet.Element("MeetingSubmitted").Attribute("MeetingID").Value)
-                                          select commentSheet;
+                    //var slCommentSheets = from commentSheet in singleLink.Elements("CommentSheet")
+                    //                      orderby int.Parse(commentSheet.Element("MeetingSubmitted").Attribute("MeetingID").Value)
+                    //                      select commentSheet;
+
+                    var commentSheets = changeProposal.Elements("Comment")
 
                     TableCell commentsCell = new TableCell(m_submissionWriter.WriteParagraph(slCommentSheets));
                     commentsCell.Append(
