@@ -1,5 +1,6 @@
 using BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
 using Nato.Cms.Common.Logging;
@@ -45,16 +46,16 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("MovementRecord", new { id = MeetingId });
         }
 
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult MovementRecord(int id)
         {
             var viewModel = PopulateViewModel(id);
             return View(viewModel);
         }
 
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult MovementRecordWordDocument(int id)
         {
             var wordDoc = GenerateMovementRecordWordDocument(id);
