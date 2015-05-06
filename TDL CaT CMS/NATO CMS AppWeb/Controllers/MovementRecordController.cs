@@ -65,7 +65,12 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
-        private MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId)
+        /// <summary>
+        /// Internal so that the .zip file builder can call this from within its controller.
+        /// </summary>
+        /// <param name="meetingId"></param>
+        /// <returns></returns>
+        internal MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId)
         {
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel);
