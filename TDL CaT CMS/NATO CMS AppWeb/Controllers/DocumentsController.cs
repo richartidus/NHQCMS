@@ -112,6 +112,19 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision(int id)
+        {
+            var document = GetRepository<Document>().Get(id);
+            var latestRevision = document.GetLatestRevision();
+            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(latestRevision.Meeting.Group);
+            document.NewRevision(currentMeeting, latestRevision.Classification, latestRevision.Releasability);
+            GetRepository<Document>().Save(document);
+
+            return RedirectToAction("Document", new { id });
+        }
+
         /// <summary>
         /// Checks the draft revision of a document out of SharePoint to the current user.
         /// </summary>
