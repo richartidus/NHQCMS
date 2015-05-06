@@ -104,7 +104,7 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                 documentTable.Append(ciRow);
                 //select all SL that match the CI
 
-                foreach (var changeProposal in SlMatchingCi)
+                foreach (var changeProposal in singleDocument.Elements("ChangeProposal"))
                 {
                     Queue<TableCell> cellsToAdd = new Queue<TableCell>();
                     TableRow slRow = new TableRow();
@@ -113,11 +113,11 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
 
                     //DLCP
                     //cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(singleLink.Element("LongNumber").Value)));
-                    cellsToAdd.Enqueue(new TableCell(m_dlcpWriter.WriteParagraph(singleLink),
+                    cellsToAdd.Enqueue(new TableCell(m_dlcpWriter.WriteParagraph(changeProposal),
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6), Type = TableWidthUnitValues.Dxa } }
                         ));
                     //Section last meeting
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(singleLink.Element("PreviousMeetingMovement").Value, "center"),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(changeProposal.Element("SectionAtLastMeeting").Value, "center"),
                         new TableCellProperties()
                         {
                             Shading = new Shading() { Fill = "CCCCCC" },
