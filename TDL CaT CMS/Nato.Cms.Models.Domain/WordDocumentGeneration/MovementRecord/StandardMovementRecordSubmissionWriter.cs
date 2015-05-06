@@ -55,10 +55,10 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
                 submissions.ToList()
                     .ForEach(submission =>
                     {
-                        var paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(submission.Element("FileName").Value, m_subStyleId);
+                        var paragraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(submission.Value, m_subStyleId);
                         paragraph.ParagraphProperties = new ParagraphProperties() { ParagraphStyleId = new ParagraphStyleId() { Val = m_subStyleId } };
 
-                        if (m_movementRecords.Root.Attribute("MeetingID").Value == submission.Element("MeetingSubmitted").Attribute("MeetingID").Value)
+                        //if (m_movementRecords.Root.Attribute("MeetingID").Value == submission.Element("MeetingSubmitted").Attribute("MeetingID").Value)
                             paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId() { Val = m_newSubStyleId };
 
                         result.Add(paragraph);

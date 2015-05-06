@@ -227,11 +227,15 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                     cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("SectionAtLastMeeting").Value),
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
                     //Last Action
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastMovementInMeetingPeriod").Value),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("LastAction").Value),
                         new TableCellProperties() { TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.2225), Type = TableWidthUnitValues.Dxa } }
                         ));
                     //DLCP Title
-                    if (changeProposal == changeProposal.Elements("ChangeProposalTitle").First())
+                    var changeProposalTitleFirstRun = true;
+
+                    if (changeProposalTitleFirstRun)
+                    {
+                        changeProposalTitleFirstRun = false;
                         cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(changeProposal.Element("ChangeProposalTitle").Value),
                             new TableCellProperties()
                             {
@@ -243,7 +247,9 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                                     Type = TableWidthUnitValues.Dxa
                                 }
                             }));
+                    }
                     else
+                    {
                         cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(""),
                             new TableCellProperties()
                             {
@@ -255,6 +261,7 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                                     Type = TableWidthUnitValues.Dxa
                                 }
                             }));
+                    }
                     //Online voting Status
                     cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(changeProposal.Element("LastMovementInMeetingPeriod").Value, changeProposal.Element("LastMovementInMeetingPeriod").Value == "F" ? "green" : "red"),
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));

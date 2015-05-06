@@ -21,7 +21,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
 
         public Paragraph WriteParagraph(XElement dlcp)
         {
-            return WordprocessingMLHelper.QuickParagraphCreateWithStyle(dlcp.Element("LongNumber").Value, m_dlcpStyleId);
+            return WordprocessingMLHelper.QuickParagraphCreateWithStyle(dlcp.Element("ChangeProposalNumber").Value, m_dlcpStyleId);
         }
     }
 }
