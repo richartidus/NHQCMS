@@ -180,7 +180,7 @@ namespace Nato.Cms.Models.Domain
             return newRevision;
         }
 
-        private void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        public void CheckIsRevisable(Meeting meetingToBeRaisedAt)
         {
             if (HasDraft())
             {

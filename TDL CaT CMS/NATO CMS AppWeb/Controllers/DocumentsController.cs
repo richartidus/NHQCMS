@@ -24,6 +24,7 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -112,58 +113,107 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Gets a form to create a new revision for a document.
+        /// </summary>
+        /// <param name="id">The ID of the document to create the new revision for.</param>
+        /// <returns>View containing form to create a new revision.</returns>
         [HttpGet]
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewRevision(int id)
         {
-            //var document = GetRepository<Document>().Get(id);
-            //var latestRevision = document.GetLatestRevision();
-            //var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(latestRevision.Meeting.Group);
+            var result = default(ActionResult);
 
-            //var newRevision = document.NewRevision(currentMeeting, latestRevision.Classification, latestRevision.Releasability);
-            //GetRepository<Document>().Save(document);
-
-            //var context = GetSharePointContext();
-            //var spConnector = new DocumentSharePointConnector(context, Logger);
-            //var currentRevisionFile = spConnector.GetDraftRevisionFile(latestRevision);
-            //context.Load(currentRevisionFile);
-            //var currentStream = currentRevisionFile.OpenBinaryStream();
-            //context.ExecuteQuery();
-            //spConnector.CheckInDraft(newRevision, currentRevisionFile.Name, currentStream.Value, "New revision.", UnitOfWork, GetCurrentUser());
-
-            //return RedirectToAction("Document", new { id });
-
-            var document = GetRepository<Document>().Get(id);
-
-            var viewModel = new NewRevisionViewModel
+            try
             {
-                DocumentId = document.Id,
-                ClassificationId = document.Classification.Id,
-                ReleasabilityId = document.Releasability.Id
-            };
-            PopulateNewRevisionViewModelCommonFields(viewModel, document);
+                var document = GetRepository<Document>().Get(id);
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(document.SubmittedTo());
 
-            return View("NewRevision", viewModel);
+                document.CheckIsRevisable(currentMeeting);
+
+                var viewModel = new NewRevisionViewModel
+                {
+                    DocumentId = document.Id,
+                    ClassificationId = document.Classification.Id,
+                    ReleasabilityId = document.Releasability.Id
+                };
+                PopulateNewRevisionViewModelCommonFields(viewModel, document);
+
+                result = View("NewRevision", viewModel);
+            }
+            catch (CannotReviseDocumentException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Revisable",
+                    Message = "The document already has a document in the draft/pending process."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound(string.Format("Document ID {0} was not found.", id));
+            }
+
+            return result;
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
-        public ActionResult NewRevision(NewRevisionViewModel model)
+        [RequireUserInGroup("DocumentId", GroupIdSource.DocumentId)]
+        [GroupSideBar("DocumentId", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision([Bind(Exclude = "Id")]NewRevisionViewModel model)
         {
-            var document = GetRepository<Document>().Get(model.DocumentId);
-            if (ModelState.IsValid)
+            var result = default(ActionResult);
+
+            try
             {
-                return null;
-            }
-            else
-            {
+                var document = GetRepository<Document>().Get(model.DocumentId);
                 PopulateNewRevisionViewModelCommonFields(model, document);
-                return View("NewRevision", model);
+
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+                
+
             }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound(string.Format("Document ID {0} was not found.", model.DocumentId));
+            }
+            catch (ModelStateException)
+            {
+                result = View("NewRevision", model);
+            }
+
+            return result;
+
+                //var document = GetRepository<Document>().Get(id);
+                //var latestRevision = document.GetLatestRevision();
+                //var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(latestRevision.Meeting.Group);
+
+                //var newRevision = document.NewRevision(currentMeeting, latestRevision.Classification, latestRevision.Releasability);
+                //GetRepository<Document>().Save(document);
+
+                //var context = GetSharePointContext();
+                //var spConnector = new DocumentSharePointConnector(context, Logger);
+                //var currentRevisionFile = spConnector.GetDraftRevisionFile(latestRevision);
+                //context.Load(currentRevisionFile);
+                //var currentStream = currentRevisionFile.OpenBinaryStream();
+                //context.ExecuteQuery();
+                //spConnector.CheckInDraft(newRevision, currentRevisionFile.Name, currentStream.Value, "New revision.", UnitOfWork, GetCurrentUser());
+
+                //return RedirectToAction("Document", new { id });
+                return null;
         }
 
+        /// <summary>
+        /// Populates NewRevisionViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="document">The document to use to populate document properties.</param>
         private void PopulateNewRevisionViewModelCommonFields(NewRevisionViewModel model, Document document)
         {
             model.DocumentId = document.Id;

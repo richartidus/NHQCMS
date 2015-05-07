@@ -244,6 +244,7 @@
     <Compile Include="Models\DocumentReferencesViewModel.cs" />
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\ModelStateException.cs" />
     <Compile Include="Models\MovementRecordCommentSheetViewModel.cs" />
     <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
     <Compile Include="Models\MovementRecordStandardDocumentViewModel.cs" />
