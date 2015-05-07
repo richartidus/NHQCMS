@@ -114,24 +114,85 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult NewRevision(int id)
         {
+            //var document = GetRepository<Document>().Get(id);
+            //var latestRevision = document.GetLatestRevision();
+            //var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(latestRevision.Meeting.Group);
+
+            //var newRevision = document.NewRevision(currentMeeting, latestRevision.Classification, latestRevision.Releasability);
+            //GetRepository<Document>().Save(document);
+
+            //var context = GetSharePointContext();
+            //var spConnector = new DocumentSharePointConnector(context, Logger);
+            //var currentRevisionFile = spConnector.GetDraftRevisionFile(latestRevision);
+            //context.Load(currentRevisionFile);
+            //var currentStream = currentRevisionFile.OpenBinaryStream();
+            //context.ExecuteQuery();
+            //spConnector.CheckInDraft(newRevision, currentRevisionFile.Name, currentStream.Value, "New revision.", UnitOfWork, GetCurrentUser());
+
+            //return RedirectToAction("Document", new { id });
+
             var document = GetRepository<Document>().Get(id);
-            var latestRevision = document.GetLatestRevision();
-            var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(latestRevision.Meeting.Group);
 
-            var newRevision = document.NewRevision(currentMeeting, latestRevision.Classification, latestRevision.Releasability);
-            GetRepository<Document>().Save(document);
+            var viewModel = new NewRevisionViewModel
+            {
+                DocumentId = document.Id,
+                ClassificationId = document.Classification.Id,
+                ReleasabilityId = document.Releasability.Id
+            };
+            PopulateNewRevisionViewModelCommonFields(viewModel, document);
 
-            var context = GetSharePointContext();
-            var spConnector = new DocumentSharePointConnector(context, Logger);
-            var currentRevisionFile = spConnector.GetDraftRevisionFile(latestRevision);
-            context.Load(currentRevisionFile);
-            var currentStream = currentRevisionFile.OpenBinaryStream();
-            context.ExecuteQuery();
-            spConnector.CheckInDraft(newRevision, currentRevisionFile.Name, currentStream.Value, "New revision.", UnitOfWork, GetCurrentUser());
+            return View("NewRevision", viewModel);
+        }
 
-            return RedirectToAction("Document", new { id });
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision(NewRevisionViewModel model)
+        {
+            var document = GetRepository<Document>().Get(model.DocumentId);
+            if (ModelState.IsValid)
+            {
+                return null;
+            }
+            else
+            {
+                PopulateNewRevisionViewModelCommonFields(model, document);
+                return View("NewRevision", model);
+            }
+        }
+
+        private void PopulateNewRevisionViewModelCommonFields(NewRevisionViewModel model, Document document)
+        {
+            model.DocumentId = document.Id;
+            model.DocumentNumber = document.DocumentNumber;
+            model.Classifications = GetClassificationsSelectList();
+            model.Releasabilities = GetReleasabilitiesSelectList();
+        }
+
+        /// <summary>
+        /// Gets a SelectList of classifications ordered by name.
+        /// </summary>
+        /// <returns>SelectList of classifications ordered by name.</returns>
+        private SelectList GetClassificationsSelectList()
+        {
+            var classificationsList = new SelectList(GetRepository<Classification>().Get()
+                .OrderBy(classification => classification.Name), "Id", "Name");
+            return classificationsList;
+        }
+
+        /// <summary>
+        /// Gets a SelectList of releasabilities ordered by name.
+        /// </summary>
+        /// <returns>SelectList of releasabilities ordered by name.</returns>
+        private SelectList GetReleasabilitiesSelectList()
+        {
+            var releasabilitiesList = new SelectList(GetRepository<Releasability>().Get()
+                .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
+                .OrderBy(releasability => releasability.Name), "Id", "Name");
+            return releasabilitiesList;
         }
 
         /// <summary>
