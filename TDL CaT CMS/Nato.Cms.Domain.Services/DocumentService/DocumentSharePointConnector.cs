@@ -124,14 +124,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             DraftCheckOut(revision);
         }
 
-        private SharePointFile GetDraftRevisionFile(Revision draftRevision)
+        public SharePointFile GetDraftRevisionFile(Revision draftRevision)
         {
             m_logger.Trace("Getting draft revision file for revision: " + draftRevision.Id);
 
             if (draftRevision.Status != RevisionStatus.Draft && draftRevision.Status != RevisionStatus.ApprovalPending)
             {
                 m_logger.Trace("Revision " + draftRevision.Id + " does not have draft status.");
-                throw new NotDraftRevisionException("Revision does not have Draft status.");
             }
             if (draftRevision.File == null)
             {
@@ -151,10 +150,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_logger.Trace("Owner web URL is: " + ownerWebUrl);
             var ownerWeb = m_context.Site.OpenWeb(ownerWebUrl);
 
+            var fullFileName = draftRevision.File.FullFileName;
+            if (Path.GetExtension(fullFileName) == ".pdf")
+            {
+                fullFileName = Path.GetFileNameWithoutExtension(fullFileName) + ".docx";
+            }
+
             var fileUrl = string.Format("{0}/{1}/{2}",
                 ownerWebUrl,
                 SharePointHelper.GetUrlOfString(draftRevision.Meeting.Group.Name + " Drafts"),
-                SharePointHelper.GetUrlOfString(draftRevision.File.FullFileName));
+                fullFileName);
             
             m_logger.Trace("SP file URL is: " + fileUrl);
 
@@ -367,8 +372,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var spFileHandler = new SharePointFileHandler(m_context);
             var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
-
-            draftFile.DeleteObject();
 
             m_context.ExecuteQuery();
 

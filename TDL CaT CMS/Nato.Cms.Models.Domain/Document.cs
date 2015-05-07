@@ -1,9 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-
 using System.Linq;
-using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
@@ -17,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// Private collection behind <see cref="Revisions"/>
         /// </summary>
         private readonly ICollection<Revision> m_revisions = new Collection<Revision>();
-               
+
         /// <summary>
         /// Source of the document
         /// </summary>
@@ -138,8 +135,10 @@ namespace Nato.Cms.Models.Domain
 
         public int RevisionNumber
         {
-            get{
-            return Revisions.OrderByDescending(r => r.RevisionNumber).First().RevisionNumber;}
+            get
+            {
+                return Revisions.OrderByDescending(r => r.RevisionNumber).First().RevisionNumber;
+            }
         }
 
         /// <summary>
@@ -174,7 +173,7 @@ namespace Nato.Cms.Models.Domain
         public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
         {
             CheckIsRevisable(meetingRaisedAt);
-            var newRevisionNumber = Revisions.Any() ? Revisions.Count() + 1 : 0;
+            var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
             var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability);
             Revisions.Add(newRevision);
 
@@ -189,14 +188,8 @@ namespace Nato.Cms.Models.Domain
             }
 
             AdditionalNewRevisionChecks(meetingToBeRaisedAt);
-
-
-           
-
         }
 
         protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
-   
-
     }
 }

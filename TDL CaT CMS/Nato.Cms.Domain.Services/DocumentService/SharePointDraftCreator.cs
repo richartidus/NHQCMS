@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             else
             {
-                m_fileName = string.Format("{0}.{1}", revision.Document.DocumentNumber, fileType.Extension);
+                m_fileName = string.Format("{0}-R{1}.{2}", revision.Document.DocumentNumber, revision.RevisionNumber, fileType.Extension);
             }
         }
 

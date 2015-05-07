@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Services
             var revision = paper.GetDraft();
             var fileType = GetRepository<FileType>().GetDocx();
 
-            var file = new Models.Domain.File(paper.DocumentNumber, fileType, m_documentModel.Author);
+            var file = new Models.Domain.File(paper.DocumentNumber + "-R" + revision.RevisionNumber, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
             var paperCreator = new BaseDocumentCreator(sharePointContext,

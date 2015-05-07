@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var context = GetSharePointContext();
             var spConnector = new DocumentSharePointConnector(context, Logger);
-            var currentRevisionFile = spConnector.GetRevisionFile(latestRevision);
+            var currentRevisionFile = spConnector.GetDraftRevisionFile(latestRevision);
             context.Load(currentRevisionFile);
             var currentStream = currentRevisionFile.OpenBinaryStream();
             context.ExecuteQuery();
