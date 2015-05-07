@@ -171,12 +171,14 @@ namespace Nato.Cms.Models.Domain
             return drafts > 0;
         }
 
-        public void NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
+        public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
         {
             CheckIsRevisable(meetingRaisedAt);
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() + 1 : 0;
             var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability);
             Revisions.Add(newRevision);
+
+            return newRevision;
         }
 
         private void CheckIsRevisable(Meeting meetingToBeRaisedAt)

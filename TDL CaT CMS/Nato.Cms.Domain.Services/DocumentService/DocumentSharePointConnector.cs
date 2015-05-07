@@ -162,7 +162,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return file;
         }
 
-        private SharePointFile GetRevisionFile(Revision revision)
+        public SharePointFile GetRevisionFile(Revision revision)
         {
             if (revision.File == null)
             {
@@ -209,35 +209,32 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return fileExtension.Replace(".", "");
         }
 
-        public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
+        public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment,
+            UnitOfWork unitOfWork, SystemUser author)
+        {
+            CheckInDraft(draftRevision, postedFile.FileName, postedFile.InputStream, checkInComment, unitOfWork, author);
+        }
+
+        public void CheckInDraft(Revision draftRevision, string fileName, Stream fileStream, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
         {
             try
             {
                 var existingSpFile = GetDraftRevisionFile(draftRevision);
                 m_context.Load(existingSpFile, file => file.Name);
                 m_context.ExecuteQuery();
-                var existingExtension = GetFileExtension(existingSpFile.Name);
 
-                var existingFileType = unitOfWork.GetRepository<FileType>().Get(type =>
-                    type.Extension == existingExtension).First();
-
-                if (postedFile.ContentType != existingFileType.ContentType)
-                {
-                    throw new InconsistentContentTypeException("Posted file has a different content type to the SharePoint file.");
-                }
-
-                CheckInExistingDraftFile(existingSpFile, draftRevision, postedFile.InputStream, checkInComment);
+                CheckInExistingDraftFile(existingSpFile, draftRevision, fileStream, checkInComment);
             }
             catch (RevisionFileNotFoundException)
             {
-                CheckInDraftAndCreateFileModel(draftRevision, postedFile, checkInComment, unitOfWork, author);
+                CheckInDraftAndCreateFileModel(draftRevision, fileName, fileStream, checkInComment, unitOfWork, author);
             }
             catch (ServerException exception)
             {
                 if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND
                     || exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
                 {
-                    CheckInDraftAndCreateFileModel(draftRevision, postedFile, checkInComment, unitOfWork, author);
+                    CheckInDraftAndCreateFileModel(draftRevision, fileName, fileStream, checkInComment, unitOfWork, author);
                 }
                 else
                 {
@@ -246,14 +243,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        private void CheckInDraftAndCreateFileModel(Revision draftRevision, HttpPostedFileBase file, string checkInComment,
+        private void CheckInDraftAndCreateFileModel(Revision draftRevision, string fileName, Stream fileStream, string checkInComment,
             UnitOfWork unitOfWork, SystemUser author)
         {
-            var fileExtension = GetFileExtension(file.FileName);
+            var fileExtension = GetFileExtension(fileName);
             var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
-                type.Extension == fileExtension
-                && type.ContentType == file.ContentType).First();
-            CheckInNewDraftFile(draftRevision, file.InputStream, fileType, checkInComment);
+                type.Extension == fileExtension).First();
+            CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
             var cmsFile = new Models.Domain.File(draftRevision.Document.DocumentNumber,
                 fileType, author.CmsUser);
             draftRevision.AttachFile(cmsFile);

@@ -119,8 +119,17 @@ namespace Nato.Cms.App.Web.Controllers
             var document = GetRepository<Document>().Get(id);
             var latestRevision = document.GetLatestRevision();
             var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(latestRevision.Meeting.Group);
-            document.NewRevision(currentMeeting, latestRevision.Classification, latestRevision.Releasability);
+
+            var newRevision = document.NewRevision(currentMeeting, latestRevision.Classification, latestRevision.Releasability);
             GetRepository<Document>().Save(document);
+
+            var context = GetSharePointContext();
+            var spConnector = new DocumentSharePointConnector(context, Logger);
+            var currentRevisionFile = spConnector.GetRevisionFile(latestRevision);
+            context.Load(currentRevisionFile);
+            var currentStream = currentRevisionFile.OpenBinaryStream();
+            context.ExecuteQuery();
+            spConnector.CheckInDraft(newRevision, currentRevisionFile.Name, currentStream.Value, "New revision.", UnitOfWork, GetCurrentUser());
 
             return RedirectToAction("Document", new { id });
         }
