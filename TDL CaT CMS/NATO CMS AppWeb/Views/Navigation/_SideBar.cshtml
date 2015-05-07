@@ -9,7 +9,7 @@
         <li><a href="@Url.Action("Search", "ProposalSearch", new { groupId = Model.GroupId })">Change Proposals</a></li>
         <li><a href="@Url.Action("Search", "DocumentSearch", new { groupId = Model.GroupId })">Documents</a></li>
         <li><a href="@Url.Action("Drafts", "Documents", new { id = Model.GroupId })">Draft Documents</a></li>
-        <li class="disabled">@*<a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">*@Voting Information@*</a>*@</li>
+        <li ><a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Information</a></li>
         <li><a href="@Url.Action("Index", "DocumentGeneration")#group=@Model.GroupId">Create Document</a></li>
         <li><a href="@Url.Action("Participants", "Group", new {id = Model.GroupId})">Authorised Users</a></li>
         @if (Model.NtdlipActive)
