@@ -45,6 +45,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
                     return new MeetingResolver(m_unitOfWork);
                 case GroupIdSource.ReportId:
                     return new ReportResolver(m_unitOfWork);
+                case GroupIdSource.VotingPeriodId:
+                    return new VotingPeriodResolver(m_unitOfWork);
                 default:
                     throw new NotImplementedException("Group ID source not implemented.");
             }
