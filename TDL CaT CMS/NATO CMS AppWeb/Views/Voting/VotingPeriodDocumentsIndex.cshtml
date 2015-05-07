@@ -2,20 +2,26 @@
 @model VotingPeriodIndexViewModel
 
 @{
-    ViewBag.Title = string.Format("Voting Periods for {0} and Documents in That Period", Model.GroupName);
+    ViewBag.Title = string.Format("Voting Management for {0}", Model.GroupName);
 }
 
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-    <p>please select a meeting to view the voting periods associated with it.</p>
-    <select id="meetings">
-        <option id="0">Choose Meeting</option>
-        @foreach (var meeting in Model.Meetings)
-        {
-            <option id="@meeting.Id">@meeting.Number</option>
-        }
-    </select>
+    <div class="form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-sm-2">Meeting</label>
+            <div class="col-md-10">
+                <select id="meetings" class="form-control">
+                    <option id="0">Choose Meeting</option>
+                    @foreach (var meeting in Model.Meetings)
+                    {
+                        <option id="@meeting.Id">@meeting.Number</option>
+                    }
+                </select>
+                </div>
+        </div>
+    </div>
 </div>
 <div class="row-fluid" id="VotingPeriodsList">
     @{

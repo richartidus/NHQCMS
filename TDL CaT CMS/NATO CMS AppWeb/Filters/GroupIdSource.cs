@@ -12,6 +12,7 @@ namespace Nato.Cms.App.Web.Filters
         ReportId,
         MovementId,
         ActionItemId,
-        DocumentId
+        DocumentId,
+        VotingPeriodId,
     }
 }

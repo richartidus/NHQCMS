@@ -157,15 +157,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// create the View for Editing a Voting Period
         /// </summary>
-        /// <param name="periodId"></param>
+        /// <param name="id"></param>
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
-        [GroupSideBar("groupId")]
-        public ActionResult EditPeriod(int periodId, int groupId)
+        [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Account.Roles.Manager)]
+        [GroupSideBar("id",GroupIdSource.VotingPeriodId)]
+        public ActionResult EditPeriod(int id)
         {
-            VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(periodId));
+            VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(id));
 
             return View("EditPeriod", model);
         }
