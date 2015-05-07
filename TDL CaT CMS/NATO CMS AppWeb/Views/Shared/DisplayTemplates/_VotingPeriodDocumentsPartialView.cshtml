@@ -4,8 +4,18 @@
 
 @foreach (var model in Model)
 {
-    Html.RenderPartial("DisplayTemplates/_VotingPeriodDetailsPartialView", new List<VotingPeriodViewModel>{model.VotingPeriod});
+    <h3>Details</h3>
+    Html.RenderPartial("DisplayTemplates/_VotingPeriodDetailsPartialView", new List<VotingPeriodViewModel> { model.VotingPeriod });
 
+
+
+    <h3>
+        Documents
+        @if (model.VotingPeriod.Status == "Active")
+        {
+        @Html.ActionLink("Add Document to Voting Period", "SuggestedVotingItems", "Voting", new { groupId = model.VotingPeriod.GroupId }, new { @class = "btn btn-primary" })
+        }
+    </h3>
 
     <table class="table">
         <tr>

@@ -7,22 +7,27 @@
 
 <h2>@ViewBag.Title</h2>
 
+
+
 <div class="row-fluid">
-    <div class="form-horizontal">
+    <div class="form-inline">
+        @Html.ActionLink("New Voting Period", "NewVotingPeriod", new { groupId = Model.GroupId }, new { @class = "btn btn-primary",style="margin-right:30px" })
         <div class="form-group">
-            <label class="control-label col-sm-2">Meeting</label>
-            <div class="col-md-10">
+            <label >Meeting</label>
+            
                 <select id="meetings" class="form-control">
                     <option id="0">Choose Meeting</option>
                     @foreach (var meeting in Model.Meetings)
                     {
                         <option id="@meeting.Id">@meeting.Number</option>
                     }
-                </select>
-                </div>
+                </select>           
         </div>
     </div>
 </div>
+
+
+
 <div class="row-fluid" id="VotingPeriodsList">
     @{
         Html.RenderPartial("DisplayTemplates/_VotingPeriodDocumentsPartialView", new List<VotingPeriodDocumentsViewModel>());

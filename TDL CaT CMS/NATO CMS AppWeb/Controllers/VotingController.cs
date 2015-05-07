@@ -68,6 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [GroupSideBar("groupId")]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
             Group group = GetRepository<Group>().Get(groupId);
@@ -76,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 GroupName = group.Name,
                 Meetings = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).ToList(),
+                GroupId = group.Id
             };
 
             return View("VotingPeriodDocumentsIndex", model);
@@ -300,7 +302,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meeting = GetRepository<Meeting>().Get(model.MeetingId);
                 GetRepository<VotingPeriod>().Save(period);
 
-                result = RedirectToAction("VotingPeriodDocumentsIndex", new { id = model.Id });
+                result = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = model.GroupId });
             }
             else
             {
@@ -484,7 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 GetRepository<DocumentVotingLink>().Save(docLinks);
 
-                view = RedirectToAction("VotingPeriodDocumentsIndex", new { activePeriod.Id });
+                view = RedirectToAction("VotingPeriodDocumentsIndex", new {groupId= activePeriod.Meeting.Group.Id });
             }
 
             return view;
@@ -518,7 +520,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Status = votePeriod.Active ? "Active" : "Closed",
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
-                MeetingNumber = votePeriod.Meeting.Number
+                MeetingNumber = votePeriod.Meeting.Number,
+                GroupId = votePeriod.Meeting.Group.Id,
+                GroupName = votePeriod.Meeting.Group.Name
             };
             return model;
         }
