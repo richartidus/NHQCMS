@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewVotingPeriod(int groupId)
         {
             Group group = GetRepository<Group>().Get(groupId);
-            var meetings = new SelectList(GetRepository<Meeting>().Get(group).Where(m => m.End > DateTime.UtcNow).OrderByDescending(m => m.End), "Id", "Number");
+            var meetings = CreateMeetingSelectList(group);
 
 
             if (!meetings.Any())
@@ -143,6 +143,15 @@ namespace Nato.Cms.App.Web.Controllers
             VotingPeriodViewModel model = new VotingPeriodViewModel { Meetings = meetings, StartDate = DateTime.UtcNow, EndDate = DateTime.UtcNow.AddDays(1), GroupName = group.Name };
 
             return View("NewVotingPeriod", model);
+        }
+
+        private SelectList CreateMeetingSelectList(Group @group)
+        {
+            var meetings =
+                new SelectList(
+                    GetRepository<Meeting>().Get(@group).Where(m => m.End > DateTime.UtcNow).OrderByDescending(m => m.End), "Id",
+                    "Number");
+            return meetings;
         }
 
         /// <summary>
@@ -292,6 +301,12 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<VotingPeriod>().Save(period);
 
                 result = RedirectToAction("Index", new { groupId = meeting.GroupId });
+            }
+            else
+            {
+                var group = GetRepository<Group>().Get(model.GroupId);
+                model.GroupName = group.Name;
+                model.Meetings = CreateMeetingSelectList(group);
             }
 
             return result;
