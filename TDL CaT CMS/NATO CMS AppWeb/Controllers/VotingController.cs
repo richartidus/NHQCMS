@@ -318,9 +318,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("groupId")]
+        [GroupSideBar("id",GroupIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
             ActionResult view = View("EditPeriod", model);
@@ -335,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
                 period.ChangePeriodEnd(updates.PeriodEnd);
                 GetRepository<VotingPeriod>().Save(period);
 
-                view = RedirectToAction("Index", new { groupId = period.Meeting.GroupId });
+                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
             }
 
             return view;
