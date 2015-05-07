@@ -300,7 +300,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meeting = GetRepository<Meeting>().Get(model.MeetingId);
                 GetRepository<VotingPeriod>().Save(period);
 
-                result = RedirectToAction("Index", new { groupId = meeting.GroupId });
+                result = RedirectToAction("VotingPeriodDocumentsIndex", new { id = model.Id });
             }
             else
             {
@@ -484,7 +484,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 GetRepository<DocumentVotingLink>().Save(docLinks);
 
-                view = RedirectToAction("Index", new { groupId });
+                view = RedirectToAction("VotingPeriodDocumentsIndex", new { activePeriod.Id });
             }
 
             return view;
