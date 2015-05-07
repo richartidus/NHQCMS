@@ -305,6 +305,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var group = GetRepository<Group>().Get(model.GroupId);
+                model.GroupName = group.Name;
                 model.Meetings = CreateMeetingSelectList(group);
             }
 
