@@ -167,46 +167,60 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
+            var document = default(Document);
             try
             {
-                var document = GetRepository<Document>().Get(model.DocumentId);
-                PopulateNewRevisionViewModelCommonFields(model, document);
+                document = GetRepository<Document>().Get(model.DocumentId);
 
                 if (!ModelState.IsValid)
                 {
                     throw new ModelStateException();
                 }
-                
 
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var documentRevisioner = new DocumentRevisioner(document, UnitOfWork);
+                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability);
             }
-            catch (EntityNotFoundException)
+            catch (CannotReviseDocumentException exception)
             {
-                result = HttpNotFound(string.Format("Document ID {0} was not found.", model.DocumentId));
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Unable to Revise Document",
+                    Message = exception.Message
+                };
+                result = errorView.ErrorViewResult;
             }
             catch (ModelStateException)
             {
+                PopulateNewRevisionViewModelCommonFields(model, document);
                 result = View("NewRevision", model);
             }
 
             return result;
 
-                //var document = GetRepository<Document>().Get(id);
-                //var latestRevision = document.GetLatestRevision();
-                //var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(latestRevision.Meeting.Group);
+            //var context = GetSharePointContext();
+            //var spConnector = new DocumentSharePointConnector(context, Logger);
+            //var currentRevisionFile = spConnector.GetDraftRevisionFile(latestRevision);
+            //context.Load(currentRevisionFile);
+            //var currentStream = currentRevisionFile.OpenBinaryStream();
+            //context.ExecuteQuery();
+            //spConnector.CheckInDraft(newRevision, currentRevisionFile.Name, currentStream.Value, "New revision.", UnitOfWork, GetCurrentUser());
 
-                //var newRevision = document.NewRevision(currentMeeting, latestRevision.Classification, latestRevision.Releasability);
-                //GetRepository<Document>().Save(document);
+            //return RedirectToAction("Document", new { id });
+        }
 
-                //var context = GetSharePointContext();
-                //var spConnector = new DocumentSharePointConnector(context, Logger);
-                //var currentRevisionFile = spConnector.GetDraftRevisionFile(latestRevision);
-                //context.Load(currentRevisionFile);
-                //var currentStream = currentRevisionFile.OpenBinaryStream();
-                //context.ExecuteQuery();
-                //spConnector.CheckInDraft(newRevision, currentRevisionFile.Name, currentStream.Value, "New revision.", UnitOfWork, GetCurrentUser());
-
-                //return RedirectToAction("Document", new { id });
-                return null;
+        private Meeting GetCurrentMeetingForGroupFromDocument(Document document)
+        {
+            try
+            {
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(document.SubmittedTo());
+                return currentMeeting;
+            }
+            catch (EntityNotFoundException)
+            {
+                throw new NoCurrentMeetingException("The group this document belongs to does not currently have a meeting.");
+            }
         }
 
         /// <summary>

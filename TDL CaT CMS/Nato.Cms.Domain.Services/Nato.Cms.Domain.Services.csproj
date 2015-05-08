@@ -51,6 +51,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DocumentService\DocumentLoader.cs" />
+    <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
     <Compile Include="DocumentService\Exceptions\FileExtensionErrorException.cs" />
     <Compile Include="DocumentService\Exceptions\InconsistentContentTypeException.cs" />
