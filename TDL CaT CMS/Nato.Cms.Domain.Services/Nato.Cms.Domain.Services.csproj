@@ -53,7 +53,6 @@
     <Compile Include="DocumentService\DocumentLoader.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
-    <Compile Include="DocumentService\Enums\FilePublishState.cs" />
     <Compile Include="DocumentService\Exceptions\FileExtensionErrorException.cs" />
     <Compile Include="DocumentService\Exceptions\InconsistentContentTypeException.cs" />
     <Compile Include="DocumentService\Exceptions\InvalidFileTypeException.cs" />
