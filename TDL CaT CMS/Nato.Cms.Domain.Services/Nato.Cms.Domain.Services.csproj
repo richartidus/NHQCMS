@@ -54,15 +54,13 @@
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
     <Compile Include="DocumentService\Exceptions\FileExtensionErrorException.cs" />
-    <Compile Include="DocumentService\Exceptions\InconsistentContentTypeException.cs" />
     <Compile Include="DocumentService\Exceptions\InvalidFileTypeException.cs" />
-    <Compile Include="DocumentService\Exceptions\NotDraftRevisionException.cs" />
     <Compile Include="DocumentService\Exceptions\PdfConversionTimeoutException.cs" />
     <Compile Include="DocumentService\Exceptions\RevisionNotFoundException.cs" />
     <Compile Include="DocumentService\Exceptions\RevisionFileNotFoundException.cs" />
     <Compile Include="DocumentService\SharePointDraftCreator.cs" />
-    <Compile Include="GenerateDocumentResult.cs" />
-    <Compile Include="DocumentsService.cs" />
+    <Compile Include="DocumentService\GenerateDocumentResult.cs" />
+    <Compile Include="DocumentService\DocumentsService.cs" />
     <Compile Include="DocumentService\ChangeProposalCreator.cs" />
     <Compile Include="DocumentService\ChangeProposalNumberBuilder.cs" />
     <Compile Include="DocumentService\Exceptions\CustomXmlPartNotFoundException.cs" />

@@ -496,15 +496,6 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 result = errorView.ErrorViewResult;
             }
-            catch (InconsistentContentTypeException)
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Inconsistent File Type",
-                    Message = "The uploaded file is not the same type as the currently stored file."
-                };
-                result = errorView.ErrorViewResult;
-            }
 
             return result;
         }
