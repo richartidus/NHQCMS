@@ -179,8 +179,8 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
-                var documentRevisioner = new DocumentRevisioner(document, UnitOfWork);
-                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability);
+                var documentRevisioner = new DocumentRevisioner(document, UnitOfWork, GetSharePointContext(), Logger);
+                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
             }
             catch (CannotReviseDocumentException exception)
             {

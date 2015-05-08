@@ -1,7 +1,11 @@
 using System;
+using System.IO;
+using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Exceptions;
 
@@ -15,29 +19,39 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// The document to work against.
         /// </summary>
-        private Document m_document;
+        private readonly Document m_document;
 
         /// <summary>
         /// Unit of Work to use for data access.
         /// </summary>
         private readonly UnitOfWork m_unitOfWork;
 
+        private readonly ClientContext m_sharePointContext;
+
+        private readonly ILogger m_logger;
+
+        private readonly DocumentSharePointConnector m_documentSharePointConnector;
+
         /// <summary>
         /// Creates a new instance of DocumentRevisioner for the passed document.
         /// </summary>
         /// <param name="document">The document to work against.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
-        public DocumentRevisioner(Document document, UnitOfWork unitOfWork)
+        public DocumentRevisioner(Document document, UnitOfWork unitOfWork, ClientContext sharePointContext, ILogger logger)
         {
             m_document = document;
             m_unitOfWork = unitOfWork;
+            m_sharePointContext = sharePointContext;
+            m_logger = logger;
+
+            m_documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, m_logger);
         }
 
         /// <summary>
         /// Creates a new revision of a document at the document groups current meeting.
         /// </summary>
         /// <exception cref="CannotReviseDocumentException">Thrown if the document cannot be revised.</exception>
-        public void NewRevisionAtCurrentMeeting(Classification classification, Releasability releasability)
+        public void NewRevisionAtCurrentMeeting(Classification classification, Releasability releasability, SystemUser author)
         {
             var currentMeeting = GetCurrentMeeting();
             CanReviseAtMeeting(currentMeeting);
@@ -50,6 +64,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var newRevision = m_document.NewRevision(currentMeeting, classification, releasability);
                     documentRepository.Save(m_document);
 
+                    var latestDraftStream = GetDraftStreamOfRevision(m_document.GetLatestRevision());
+                    m_documentSharePointConnector.CheckInDraft(newRevision, "testFileName.docx", latestDraftStream, "", m_unitOfWork, author);
+
                     transaction.Commit();
                 }
                 catch (Exception)
@@ -58,6 +75,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     throw;
                 }
             }
+        }
+
+        private Stream GetDraftStreamOfRevision(Revision revision)
+        {
+            var latestDraftFile = m_documentSharePointConnector.GetDraftRevisionFile(revision);
+            var latestDraftStream = latestDraftFile.OpenBinaryStream();
+            m_sharePointContext.ExecuteQuery();
+
+            return latestDraftStream.Value;
         }
 
         /// <summary>
