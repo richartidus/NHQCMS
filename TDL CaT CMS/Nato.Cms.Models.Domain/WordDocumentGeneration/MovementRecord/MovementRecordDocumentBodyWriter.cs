@@ -263,7 +263,7 @@ namespace BusinessLogicLayer.Reporting.WordDocumentGeneration.MovementRecord
                             }));
                     }
                     //Online voting Status
-                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(changeProposal.Element("LastMovementInMeetingPeriod").Value, changeProposal.Element("LastMovementInMeetingPeriod").Value == "F" ? "green" : "red"),
+                    cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreateWithStyle(changeProposal.Element("OnlineVotingStatus").Value, changeProposal.Element("OnlineVotingStatus").Value == "F" ? "green" : "red"),
                         new TableCellProperties() { Shading = new Shading() { Fill = "CCCCCC" }, TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }, TableCellWidth = new TableCellWidth() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(0.635), Type = TableWidthUnitValues.Dxa } }));
                     //Comment sheets
 

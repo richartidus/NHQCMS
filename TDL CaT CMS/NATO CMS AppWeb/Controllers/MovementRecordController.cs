@@ -85,8 +85,8 @@ namespace Nato.Cms.App.Web.Controllers
             XElement movementRecordElement = new XElement("MovementRecord");
             movementRecordElement.SetAttributeValue("MeetingID", movementRecord.CurrentMeetingId);
             movementRecordElement.SetAttributeValue("MeetingNumber", GetRepository<Meeting>().Get(m => m.Id == movementRecord.CurrentMeetingId).FirstOrDefault().Number);
-            //process single documents
 
+            //process single documents
             foreach (var documentStandardName in movementRecord.documentStandardName)
             {
                 var singleDocumentChangeProposal = new XElement("SingleDocument", new XElement("DocumentStandardName", documentStandardName.Name));
@@ -114,6 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
                 movementRecordElement.Add(singleDocumentChangeProposal);
             }
 
+            //process multi-document
             foreach (var multiDocumentNumber in movementRecord.MultiDocumentNumbers)
             {
                 var multiDocumentChangeProposal = new XElement("MultiDocument", new XElement("MultiLinkNumber", multiDocumentNumber));
@@ -256,7 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         url = "/Documents/ViewRevision/" + commentSheet.GetLatestRevision().Id;
                     }
-                    catch(NullReferenceException)
+                    catch (NullReferenceException)
                     {
                         url = "";
                     }
@@ -298,10 +299,10 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.SDChangeProposals.Add(changeProposalViewModel);
 
                     var document = new MovementRecordStandardDocumentViewModel
-                        {
-                            Name = changeProposal.ConfigurationItem.Name,
-                            CiOrder = changeProposal.ConfigurationItem.CiOrder
-                        };
+                    {
+                        Name = changeProposal.ConfigurationItem.Name,
+                        CiOrder = changeProposal.ConfigurationItem.CiOrder
+                    };
                     if (!listOfStandards.Exists(item => item.Name == document.Name))
                     {
                         listOfStandards.Add(document);
