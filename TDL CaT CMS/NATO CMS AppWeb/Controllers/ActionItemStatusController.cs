@@ -78,10 +78,15 @@ namespace Nato.Cms.App.Web.Controllers
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
-        public ActionResult ActionItemStatusList()
+        public ActionResult ActionItemStatusList(int groupId)
         {
-            var currentMeeting = GetRepository<Meeting>().Get().Max(m => m.Id);
-            return RedirectToAction("Index", "ActionItemStatus", new { id = currentMeeting });
+            var newestMeetingForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+
+            var meetingId = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == groupId)
+                .Where(m => m.Start == newestMeetingForGroup)
+                .FirstOrDefault().Id;
+            return RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
         }
 
         /// <summary>
