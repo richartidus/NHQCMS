@@ -165,6 +165,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return revisionUrl;
         }
 
+        
+
         public void DraftDiscardCheckOut(Document document, SystemUser userDiscarding)
         {
             var revision = GetDraftRevision(document);
@@ -248,8 +250,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             m_logger.Debug("Getting SP file at URL: " + fileUrl);
 
-            var file = ownerWeb.GetFileByServerRelativeUrl(fileUrl);
+            var file = GetDraftFile(ownerWeb, fileUrl);
             return file;
+        }
+
+        private SharePointFile GetDraftFile(Web ownerWeb, string fileServerRelativeUrl)
+        {
+            var draftFile = default(SharePointFile);
+
+            try
+            {
+                draftFile = ownerWeb.GetFileByServerRelativeUrl(fileServerRelativeUrl);
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
+                {
+                    //TODO: Change extension from PDF to docx, doc etc.
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return draftFile;
         }
 
         private SharePointFile GetPublishedRevisionFile(Revision revision)
