@@ -94,9 +94,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(int id)
         {
             DetermineUser(id);
-            var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
-            var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
+            var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
+            var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting.Group.Id);
+            
             if (currentMeeting != null)
             {
                 var meetingNumber = currentMeeting.Number;
@@ -284,10 +285,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="actionItemsForMeeting">The list of Action Items.</param>
         /// <returns>Model to be passed though to the Index view.</returns>
-        private ActionItemListViewModel CreateActionItemListViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting)
+        private ActionItemListViewModel CreateActionItemListViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting, int groupId)
         {
-            var minimumMeetingDate = new DateTime(2012, 1, 1);
-            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate);
+            var minimumMeetingDate = new DateTime(2011, 10, 16);
+            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate, groupId);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
             var actionItemListViewModel = new ActionItemListViewModel
             {
@@ -493,10 +494,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="minimumMeetingDate">Any date after the period given.</param>
         /// <returns>A Select List for displaying in Razor drop down views.</returns>
-        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate)
+        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
         {
             var meetings = new SelectList(GetRepository<Meeting>()
-                .Get()
+                .Get(m => m.Group.Id == groupId)
                 .Where(m => m.Start > minimumMeetingDate)
                 .OrderByDescending(m => m.Number), "Id", "Number");
             return meetings;
