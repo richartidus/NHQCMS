@@ -71,6 +71,9 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupIdSource.ActionItemId:
                         groupId = GetGroupId_ViaActionItemId(entityId);
                         break;
+                    case GroupIdSource.VotingPeriodId:
+                        groupId = GetGroupId_ViaVotingPeriodId(entityId);
+                        break;
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");
                 }
@@ -81,6 +84,12 @@ namespace Nato.Cms.App.Web.Filters
             {
                 filterContext.Controller.TempData["SideBar_GroupId"] = null;
             }
+        }
+
+        private int GetGroupId_ViaVotingPeriodId(int votingPeriodId)
+        {
+            var votingPeriodRepo = m_kernel.Get<GenericRepository<VotingPeriod>>();
+            return votingPeriodRepo.Get(votingPeriodId).Meeting.Group.Id;
         }
 
         private int GetGroupId_ViaActionItemId(int meetingActionItemId)

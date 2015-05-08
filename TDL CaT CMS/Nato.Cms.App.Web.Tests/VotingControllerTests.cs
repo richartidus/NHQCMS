@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EditPeriodGetTest()
         {
-            var view = _controller.EditPeriod(2,1) as ViewResult;
+            var view = _controller.EditPeriod(2) as ViewResult;
             var endDate = DateTime.UtcNow.AddMonths(2);
             Assert.IsNotNull(view);
             Assert.AreEqual("EditPeriod",view.ViewName);

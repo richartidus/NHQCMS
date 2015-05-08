@@ -68,6 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId"></param>
         /// <returns></returns>
         [GroupSideBar("groupId")]
+        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
             Group group = GetRepository<Group>().Get(groupId);
@@ -76,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 GroupName = group.Name,
                 Meetings = GetRepository<Meeting>().Get(group).OrderByDescending(m => m.Id).ToList(),
+                GroupId = group.Id
             };
 
             return View("VotingPeriodDocumentsIndex", model);
@@ -133,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewVotingPeriod(int groupId)
         {
             Group group = GetRepository<Group>().Get(groupId);
-            var meetings = new SelectList(GetRepository<Meeting>().Get(group).Where(m => m.End > DateTime.UtcNow).OrderByDescending(m => m.End), "Id", "Number");
+            var meetings = CreateMeetingSelectList(group);
 
 
             if (!meetings.Any())
@@ -145,18 +147,27 @@ namespace Nato.Cms.App.Web.Controllers
             return View("NewVotingPeriod", model);
         }
 
+        private SelectList CreateMeetingSelectList(Group @group)
+        {
+            var meetings =
+                new SelectList(
+                    GetRepository<Meeting>().Get(@group).Where(m => m.End > DateTime.UtcNow).OrderByDescending(m => m.End), "Id",
+                    "Number");
+            return meetings;
+        }
+
         /// <summary>
         /// create the View for Editing a Voting Period
         /// </summary>
-        /// <param name="periodId"></param>
+        /// <param name="id"></param>
         /// <param name="groupId"></param>
         /// <returns></returns>
         [HttpGet]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
-        [GroupSideBar("groupId")]
-        public ActionResult EditPeriod(int periodId, int groupId)
+        [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Account.Roles.Manager)]
+        [GroupSideBar("id",GroupIdSource.VotingPeriodId)]
+        public ActionResult EditPeriod(int id)
         {
-            VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(periodId));
+            VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(id));
 
             return View("EditPeriod", model);
         }
@@ -291,7 +302,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var meeting = GetRepository<Meeting>().Get(model.MeetingId);
                 GetRepository<VotingPeriod>().Save(period);
 
-                result = RedirectToAction("Index", new { groupId = meeting.GroupId });
+                result = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = model.GroupId });
+            }
+            else
+            {
+                var group = GetRepository<Group>().Get(model.GroupId);
+                model.GroupName = group.Name;
+                model.Meetings = CreateMeetingSelectList(group);
             }
 
             return result;
@@ -303,9 +320,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireUserInGroup("groupId", GroupIdSource.GroupId, Account.Roles.Manager)]
+        [RequireUserInGroup("id", GroupIdSource.VotingPeriodId, Account.Roles.Manager)]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("groupId")]
+        [GroupSideBar("id",GroupIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
             ActionResult view = View("EditPeriod", model);
@@ -320,7 +337,7 @@ namespace Nato.Cms.App.Web.Controllers
                 period.ChangePeriodEnd(updates.PeriodEnd);
                 GetRepository<VotingPeriod>().Save(period);
 
-                view = RedirectToAction("Index", new { groupId = period.Meeting.GroupId });
+                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
             }
 
             return view;
@@ -469,7 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 GetRepository<DocumentVotingLink>().Save(docLinks);
 
-                view = RedirectToAction("Index", new { groupId });
+                view = RedirectToAction("VotingPeriodDocumentsIndex", new {groupId= activePeriod.Meeting.Group.Id });
             }
 
             return view;
@@ -503,7 +520,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Status = votePeriod.Active ? "Active" : "Closed",
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
-                MeetingNumber = votePeriod.Meeting.Number
+                MeetingNumber = votePeriod.Meeting.Number,
+                GroupId = votePeriod.Meeting.Group.Id,
+                GroupName = votePeriod.Meeting.Group.Name
             };
             return model;
         }
