@@ -54,10 +54,115 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Create a new instance of DocumentSharePointConnector.
         /// </summary>
         /// <param name="context">The SharePoint context to work with.</param>
+        /// <param name="logger">Logger to write log messages to.</param>
         public DocumentSharePointConnector(ClientContext context, ILogger logger)
         {
             m_context = context;
             m_logger = logger;
+        }
+
+        /// <summary>
+        /// Opens the SP Web for the passed group.
+        /// </summary>
+        /// <param name="group">The group to open the web of.</param>
+        /// <returns>The opened Web.</returns>
+        private Web OpenGroupWeb(Group group)
+        {
+            var groupWebUrl = string.Format("{0}/{1}/{2}",
+                GetServerRelativeUrl(),
+                GROUPS_CONTAINER_WEB_URL,
+                SharePointHelper.GetUrlOfString(group.Name));
+
+            m_logger.Debug("Opening group Web using URL: " + groupWebUrl);
+
+            var groupWeb = m_context.Site.OpenWeb(groupWebUrl);
+            return groupWeb;
+        }
+
+        /// <summary>
+        /// Opens the SP Web for the passed document owner.
+        /// </summary>
+        /// <param name="documentOwner">The document owner to open the web of.</param>
+        /// <returns>The opened Web.</returns>
+        private Web OpenDocumentOwnerWeb(DocumentOwner documentOwner)
+        {
+            var ownerTypeWebTitle = SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType);
+            var ownerTypeWebUrl = SharePointHelper.GetUrlOfString(ownerTypeWebTitle);
+
+            var ownerWebUrl = string.Format("{0}/{1}/{2}",
+                GetServerRelativeUrl(),
+                ownerTypeWebUrl,
+                SharePointHelper.GetUrlOfString(documentOwner.Name));
+
+            m_logger.Debug("Opening document owner Web using URL: " + ownerWebUrl);
+
+            var ownerWeb = m_context.Site.OpenWeb(ownerWebUrl);
+            return ownerWeb;
+        }
+
+        /// <summary>
+        /// Gets the server relative URL for the base web of the SharePoint context.
+        /// </summary>
+        /// <returns>Server relative URL to the Web of the ClientContext.</returns>
+        private string GetServerRelativeUrl()
+        {
+            var contextWeb = m_context.Web;
+
+            m_context.Load(contextWeb, web => web.ServerRelativeUrl);
+            m_context.ExecuteQuery();
+
+            return contextWeb.ServerRelativeUrl;
+        }
+
+        /// <summary>
+        /// Generates the URL to a file which has been published to a group.
+        /// Returned URL can only be opened using a the Web object of the group the revision is published to.
+        /// </summary>
+        /// <param name="revision">The revision to get the file URL of.</param>
+        /// <returns>File URL as string.</returns>
+        private string GenerateRevisionPublishedFileUrl(Revision revision)
+        {
+            var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
+            m_context.Load(groupWeb, web => web.ServerRelativeUrl);
+            m_context.ExecuteQuery();
+
+            var fileNameUrl = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
+
+            var revisionUrl = string.Format("{0}/{1}/{2}",
+                groupWeb.ServerRelativeUrl,
+                PUBLISHED_REVISIONS_LIBRARY_URL,
+                fileNameUrl);
+
+            m_logger.Debug("Generated published file URL: " + revisionUrl);
+
+            return revisionUrl;
+        }
+
+        /// <summary>
+        /// Generates the URL to a file which is in draft status.
+        /// Returned URL can only be opened using a the Web object of the document owner the revision is published to.
+        /// </summary>
+        /// <param name="revision">The revision to get the file URL of.</param>
+        /// <returns>File URL as string.</returns>
+        private string GenerateRevisionDraftFileUrl(Revision revision)
+        {
+            var documentOwnerWeb = OpenDocumentOwnerWeb(revision.Document.Originator);
+            m_context.Load(documentOwnerWeb, web => web.ServerRelativeUrl);
+            m_context.ExecuteQuery();
+
+            var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
+            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
+
+            var fileNameUrl = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
+
+            var revisionUrl = string.Format("{0}/{1}/{2}",
+                documentOwnerWeb.ServerRelativeUrl,
+                groupDraftLibraryUrl,
+                fileNameUrl);
+
+            m_logger.Debug("Generated draft file URL: " + revisionUrl);
+
+            return revisionUrl;
         }
 
         public void DraftDiscardCheckOut(Document document, SystemUser userDiscarding)
@@ -138,53 +243,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
-            m_logger.Trace("Getting base web.");
-            var sharePointFileHandler = new SharePointFileHandler(m_context);
-            var baseWeb = sharePointFileHandler.GetBaseWeb();
+            var ownerWeb = OpenDocumentOwnerWeb(draftRevision.Document.Originator);
+            var fileUrl = GenerateRevisionDraftFileUrl(draftRevision);
 
-            var documentOwner = draftRevision.Document.Originator;
-            var ownerWebUrl = string.Format("{0}/{1}/{2}",
-                baseWeb.ServerRelativeUrl,
-                SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType),
-                SharePointHelper.GetUrlOfString(documentOwner.Name));
-            m_logger.Trace("Owner web URL is: " + ownerWebUrl);
-            var ownerWeb = m_context.Site.OpenWeb(ownerWebUrl);
-
-            var fullFileName = draftRevision.File.FullFileName;
-            if (Path.GetExtension(fullFileName) == ".pdf")
-            {
-                fullFileName = Path.GetFileNameWithoutExtension(fullFileName) + ".docx";
-            }
-
-            var fileUrl = string.Format("{0}/{1}/{2}",
-                ownerWebUrl,
-                SharePointHelper.GetUrlOfString(draftRevision.Meeting.Group.Name + " Drafts"),
-                fullFileName);
-            
-            m_logger.Trace("SP file URL is: " + fileUrl);
+            m_logger.Debug("Getting SP file at URL: " + fileUrl);
 
             var file = ownerWeb.GetFileByServerRelativeUrl(fileUrl);
             return file;
         }
 
-        public SharePointFile GetRevisionFile(Revision revision)
+        private SharePointFile GetPublishedRevisionFile(Revision revision)
         {
             if (revision.File == null)
             {
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
-            var sharePointFileHandler = new SharePointFileHandler(m_context);
-            var baseWeb = sharePointFileHandler.GetBaseWeb();
+            var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
+            var fileUrl = GenerateRevisionPublishedFileUrl(revision);
 
-            var group = revision.Meeting.Group;
-            var groupWebUrl = string.Format("{0}/{1}/{2}",
-                baseWeb.ServerRelativeUrl,
-                GROUPS_CONTAINER_WEB_URL,
-                SharePointHelper.GetUrlOfString(group.Name));
-            var groupWeb = m_context.Site.OpenWeb(groupWebUrl);
-
-            var fileUrl = string.Format("{0}/{1}/{2}", groupWebUrl, PUBLISHED_REVISIONS_LIBRARY_URL, SharePointHelper.GetUrlOfString(revision.File.FullFileName));
+            m_logger.Debug("Getting SP file at URL: " + fileUrl);
 
             var file = groupWeb.GetFileByServerRelativeUrl(fileUrl);
             return file;
@@ -307,12 +385,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Given a document revision, return the document from SharePoint.
         /// </summary>
-        /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         /// <param name="revision"></param>
         /// <returns></returns>
+        /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         public Stream GetRevisionStream(Revision revision)
         {
-            var file = GetRevisionFile(revision);
+            var file = GetPublishedRevisionFile(revision);
 
             var streamResult = file.OpenBinaryStream();
             try

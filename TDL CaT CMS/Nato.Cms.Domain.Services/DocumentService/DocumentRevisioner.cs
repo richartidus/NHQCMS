@@ -26,10 +26,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         private readonly UnitOfWork m_unitOfWork;
 
+        /// <summary>
+        /// SharePoint context to use for SharePoint operations.
+        /// </summary>
         private readonly ClientContext m_sharePointContext;
 
-        private readonly ILogger m_logger;
-
+        /// <summary>
+        /// The SharePoint connector to use for getting documents from SharePoint.
+        /// </summary>
         private readonly DocumentSharePointConnector m_documentSharePointConnector;
 
         /// <summary>
@@ -37,14 +41,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="document">The document to work against.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="sharePointContext">Context to run SharePoint operations with.</param>
+        /// <param name="logger">Logger to write log messages to.</param>
         public DocumentRevisioner(Document document, UnitOfWork unitOfWork, ClientContext sharePointContext, ILogger logger)
         {
             m_document = document;
             m_unitOfWork = unitOfWork;
             m_sharePointContext = sharePointContext;
-            m_logger = logger;
 
-            m_documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, m_logger);
+            m_documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, logger);
         }
 
         /// <summary>
@@ -77,6 +82,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
+        /// <summary>
+        /// Gets the stream of the draft document of a revision from SharePoint.
+        /// </summary>
+        /// <param name="revision">The revision to find the draft of.</param>
+        /// <returns>Stream containing the draft file contents.</returns>
         private Stream GetDraftStreamOfRevision(Revision revision)
         {
             var latestDraftFile = m_documentSharePointConnector.GetDraftRevisionFile(revision);
