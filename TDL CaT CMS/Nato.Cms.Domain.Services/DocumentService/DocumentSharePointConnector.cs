@@ -11,6 +11,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
+using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -153,7 +154,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
-            var fileNameUrl = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
+            var draftFileName = GetDraftFileName(revision.File);
+            var fileNameUrl = SharePointHelper.GetUrlOfString(draftFileName);
 
             var revisionUrl = string.Format("{0}/{1}/{2}",
                 documentOwnerWeb.ServerRelativeUrl,
@@ -165,7 +167,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return revisionUrl;
         }
 
-        
+        /// <summary>
+        /// Gets the full file name of a draft file (changes .pdf extensions to .docx).
+        /// </summary>
+        /// <param name="file">The file to get the draft file name of.</param>
+        /// <returns>The draft file name of the file.</returns>
+        private string GetDraftFileName(File file)
+        {
+            var fileName = file.FullFileName;
+            var fileExtension = Path.GetExtension(fileName);
+
+            if (fileExtension == ".pdf")
+            {
+                fileName = Path.GetFileNameWithoutExtension(fileName) + ".docx";
+            }
+
+            return fileName;
+        }
 
         public void DraftDiscardCheckOut(Document document, SystemUser userDiscarding)
         {
@@ -358,7 +376,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
                 type.Extension == fileExtension).First();
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
-            var cmsFile = new Models.Domain.File(draftRevision.Document.DocumentNumber,
+            var cmsFile = new Models.Domain.File(draftRevision.Document.DocumentNumber + "-R" + draftRevision.RevisionNumber,
                 fileType, author.CmsUser);
             draftRevision.AttachFile(cmsFile);
             unitOfWork.GetRepository<Revision>().Save(draftRevision);
