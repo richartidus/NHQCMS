@@ -32,21 +32,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Meeting Id.</param>
         /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
-        public ActionResult Index()
+        public ActionResult Index(int groupId)
         {
-            var meetings = GetRepository<Meeting>()
-                .Get();
-            var latestMeetingDate = meetings
-                .Select(m => m.Start)
-                .Max();
-            var MeetingId = meetings
-                .Where(m => m.Start == latestMeetingDate)
-                .Select(m => m.Id)
-                .FirstOrDefault();
-            return RedirectToAction("MovementRecord", new { id = MeetingId });
+            var newestMeetingForGroup = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+
+            var meetingId = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == groupId)
+                .Where(m => m.Start == newestMeetingForGroup)
+                .FirstOrDefault().Id;
+            return RedirectToAction("MovementRecord", new { id = meetingId });
         }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult MovementRecord(int id)
         {
@@ -54,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult MovementRecordWordDocument(int id)
         {
@@ -85,8 +83,8 @@ namespace Nato.Cms.App.Web.Controllers
             XElement movementRecordElement = new XElement("MovementRecord");
             movementRecordElement.SetAttributeValue("MeetingID", movementRecord.CurrentMeetingId);
             movementRecordElement.SetAttributeValue("MeetingNumber", GetRepository<Meeting>().Get(m => m.Id == movementRecord.CurrentMeetingId).FirstOrDefault().Number);
-            //process single documents
 
+            //process single documents
             foreach (var documentStandardName in movementRecord.documentStandardName)
             {
                 var singleDocumentChangeProposal = new XElement("SingleDocument", new XElement("DocumentStandardName", documentStandardName.Name));
@@ -114,6 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
                 movementRecordElement.Add(singleDocumentChangeProposal);
             }
 
+            //process multi-document
             foreach (var multiDocumentNumber in movementRecord.MultiDocumentNumbers)
             {
                 var multiDocumentChangeProposal = new XElement("MultiDocument", new XElement("MultiLinkNumber", multiDocumentNumber));
@@ -153,11 +152,11 @@ namespace Nato.Cms.App.Web.Controllers
         private MovementRecordViewModel PopulateViewModel(int id)
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
-            var minimumMeetingDate = new DateTime(2012, 1, 1);
+            var filterDate = new DateTime(2011, 10, 16);
             var viewModel = new MovementRecordViewModel();
             viewModel.MDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             viewModel.SDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
-            viewModel.Meetings = GetMeetingsSinceGivenTime(minimumMeetingDate);
+            viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
             viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting DLCP Movement Record";
             GetPreviousMeeting(meeting);
@@ -256,7 +255,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         url = "/Documents/ViewRevision/" + commentSheet.GetLatestRevision().Id;
                     }
-                    catch(NullReferenceException)
+                    catch (NullReferenceException)
                     {
                         url = "";
                     }
@@ -298,10 +297,10 @@ namespace Nato.Cms.App.Web.Controllers
                     viewModel.SDChangeProposals.Add(changeProposalViewModel);
 
                     var document = new MovementRecordStandardDocumentViewModel
-                        {
-                            Name = changeProposal.ConfigurationItem.Name,
-                            CiOrder = changeProposal.ConfigurationItem.CiOrder
-                        };
+                    {
+                        Name = changeProposal.ConfigurationItem.Name,
+                        CiOrder = changeProposal.ConfigurationItem.CiOrder
+                    };
                     if (!listOfStandards.Exists(item => item.Name == document.Name))
                     {
                         listOfStandards.Add(document);
@@ -319,10 +318,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="minimumMeetingDate">Date of the oldest meeting to be returned.</param>
         /// <returns>List of meetings since a given date/time.</returns>
-        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate)
+        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
         {
             var meetings = new SelectList(GetRepository<Meeting>()
-                .Get()
+                .Get(m => m.Group.Id == groupId)
                 .Where(m => m.Start > minimumMeetingDate)
                 .OrderByDescending(m => m.Number), "Id", "Number");
             return meetings;

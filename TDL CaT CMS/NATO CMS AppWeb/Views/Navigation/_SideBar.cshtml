@@ -42,9 +42,9 @@
 
     <span class="header">Current Meeting Items</span>
     <ul>
-        <li><a href="@Url.Action("Action", "MeetingDocument")">Next Meeting Agenda</a></li>
-        <li class="disabled">Change Proposal Status Record</li>
-            <li>@Html.ActionLink("Action Item Status List", "ActionItemStatusList", "ActionItemStatus", null, null)</li>
+        <li><a href="@Url.Action("ActionByGroup", "MeetingDocument", new { groupId = Model.GroupId })">Next Meeting Agenda</a></li>
+        <li><a href="@Url.Action("Index", "MovementRecord", new { groupId = Model.GroupId })">Change Proposal Status Record</a></li>
+            <li>@Html.ActionLink("Action Item Status List", "ActionItemStatusList", "ActionItemStatus", new { groupId = Model.GroupId }, null)</li>
         <li class="disabled">Meeting Submission Log</li>
     </ul>
 }
@@ -53,8 +53,7 @@
 <ul>
     <li><a href="@Url.Action("TravelersInfo", "Home")">Travellers Info</a></li>
     <li><a href="@Url.Action("Disclaimer", "Home")">Disclaimer</a></li>
-    <li class="disabled">Feedback</li>
-    <li class="disabled">STANAGs</li>
+    <li><a href="https://nso.nato.int">STANAGs</a></li>
     <li><a href="https://nhqc3s.hq.nato.int/Apps/ETSI/etsi.htm">ETSI Stds</a></li>
     <li><a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP2/default.aspx">NISPViewer</a></li>
     <li><a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP/index.html">NISP</a></li>
