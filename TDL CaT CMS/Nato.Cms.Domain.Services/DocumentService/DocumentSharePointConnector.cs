@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The opened Web.</returns>
         private Web OpenDocumentOwnerWeb(DocumentOwner documentOwner)
         {
-            var ownerTypeWebTitle = SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType);
+            var ownerTypeWebTitle = SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType());
             var ownerTypeWebUrl = SharePointHelper.GetUrlOfString(ownerTypeWebTitle);
 
             var ownerWebUrl = string.Format("{0}/{1}/{2}",

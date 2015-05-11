@@ -116,7 +116,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
             
             var containerWeb = containerWebs.First(web =>
-                web.Title == GetOwnerTypeContainerSiteTitle(m_documentOwner.GetType().BaseType));
+                web.Title == GetOwnerTypeContainerSiteTitle(m_documentOwner.GetType()));
             
             m_context.Load(containerWeb, web => web.Webs);
             m_context.ExecuteQuery();
@@ -180,21 +180,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The title of the container site for the document owner type.</returns>
         public static string GetOwnerTypeContainerSiteTitle(Type ownerType)
         {
-            if (ownerType == typeof(Nation))
+            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
             {
                 return "Nations";
             }
-            if (ownerType == typeof(SupportStaff))
+            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
             {
                 return "Support Staffs";
             }
-            if (ownerType == typeof(NatoBody))
+            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
             {
                 return "NATO Bodies";
             }
 
-            throw new NotImplementedException("Passed DocumentOwner type is not implemented. " +
-                                              "(If the passed type is a proxy type pass the BaseType property of the proxy type.)");
+            throw new NotImplementedException("Passed DocumentOwner type is not implemented.");
         }
     }
 }
