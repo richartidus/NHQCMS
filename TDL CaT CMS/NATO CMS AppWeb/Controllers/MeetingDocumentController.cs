@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Action(int id)
         {
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting.</param>
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult RecordOfMeeting(int id)
         {
@@ -69,6 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         public ActionResult ActionPartial(int id)
         {
             ViewBag.MeetingId = id;
@@ -94,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
             ViewBag.MeetingId = id;
@@ -119,6 +121,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns all the meetings thus to allow a user to change the document to another meetings document.
         /// </summary>
         /// <returns></returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         public JsonResult GetMeetings(int id)
         {
             var meetingsViewModel = new List<MeetingViewModel>();
@@ -143,6 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         public ActionResult GetAgendaWordDocument(int id)
         {
 
