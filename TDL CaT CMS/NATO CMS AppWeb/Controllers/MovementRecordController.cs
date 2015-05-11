@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("MovementRecord", new { id = meetingId });
         }
 
-        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult MovementRecord(int id)
         {
@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
-        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult MovementRecordWordDocument(int id)
         {
