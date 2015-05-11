@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Action(int id)
         {
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting.</param>
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult RecordOfMeeting(int id)
         {
