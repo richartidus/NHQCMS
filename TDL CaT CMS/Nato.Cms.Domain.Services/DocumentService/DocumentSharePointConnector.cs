@@ -385,7 +385,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        private void CheckInDraftAndCreateFileModel(Revision draftRevision, string fileName, Stream fileStream, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
+        /// <summary>
+        /// Checks in a draft and creates the File object within the CMS database.
+        /// </summary>
+        /// <param name="draftRevision">Revision the check in is for.</param>
+        /// <param name="fileName">The file name to check in.</param>
+        /// <param name="fileStream">The stream of the file to check in.</param>
+        /// <param name="checkInComment">Comment to check in with.</param>
+        /// <param name="unitOfWork">Unit of Work for accessing data.</param>
+        /// <param name="author">User performing the check in.</param>
+        private void CheckInDraftAndCreateFileModel(Revision draftRevision, string fileName, Stream fileStream, string checkInComment,
+            UnitOfWork unitOfWork, SystemUser author)
         {
             var fileExtension = GetFileExtension(fileName);
             var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
