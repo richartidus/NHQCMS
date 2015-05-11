@@ -159,6 +159,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Handles creation of a new revision for a document.
+        /// </summary>
+        /// <param name="model">Data to use when creating the new revision.</param>
+        /// <returns>View with error on failure, redirect to document page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireUserInGroup("DocumentId", GroupIdSource.DocumentId)]
@@ -200,29 +205,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-
-            //var context = GetSharePointContext();
-            //var spConnector = new DocumentSharePointConnector(context, Logger);
-            //var currentRevisionFile = spConnector.GetDraftRevisionFile(latestRevision);
-            //context.Load(currentRevisionFile);
-            //var currentStream = currentRevisionFile.OpenBinaryStream();
-            //context.ExecuteQuery();
-            //spConnector.CheckInDraft(newRevision, currentRevisionFile.Name, currentStream.Value, "New revision.", UnitOfWork, GetCurrentUser());
-
-            //return RedirectToAction("Document", new { id });
-        }
-
-        private Meeting GetCurrentMeetingForGroupFromDocument(Document document)
-        {
-            try
-            {
-                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(document.SubmittedTo());
-                return currentMeeting;
-            }
-            catch (EntityNotFoundException)
-            {
-                throw new NoCurrentMeetingException("The group this document belongs to does not currently have a meeting.");
-            }
         }
 
         /// <summary>
