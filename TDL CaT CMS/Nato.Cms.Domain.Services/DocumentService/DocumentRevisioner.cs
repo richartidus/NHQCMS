@@ -70,7 +70,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentRepository.Save(m_document);
 
                     var latestDraftStream = GetDraftStreamOfRevision(m_document.GetLatestRevision());
-                    m_documentSharePointConnector.CheckInDraft(newRevision, "testFileName.docx", latestDraftStream, "", m_unitOfWork, author);
+                    m_documentSharePointConnector.CheckInDraft(newRevision, DocumentSharePointConnector.GetDraftFileName(m_document.GetLatestRevision().File),
+                        latestDraftStream, "", m_unitOfWork, author);
 
                     transaction.Commit();
                 }

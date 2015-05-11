@@ -172,7 +172,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="file">The file to get the draft file name of.</param>
         /// <returns>The draft file name of the file.</returns>
-        private string GetDraftFileName(File file)
+        public static string GetDraftFileName(File file)
         {
             var fileName = file.FullFileName;
             var fileExtension = Path.GetExtension(fileName);
