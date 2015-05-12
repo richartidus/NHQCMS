@@ -14,7 +14,7 @@
         <li><a href="@Url.Action("Participants", "Group", new {id = Model.GroupId})">Authorised Users</a></li>
         @if (Model.NtdlipActive)
         {
-                <li><a href="@Url.Action("Index","Platform")">NTDLIP</a></li>
+                <li><a href="@Url.Action("Index", "Platform", new { id = Model.GroupId })">NTDLIP</a></li>
         }
     </ul>
 

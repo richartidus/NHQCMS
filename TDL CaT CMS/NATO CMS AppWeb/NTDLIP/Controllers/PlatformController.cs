@@ -33,8 +33,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="groupId">Id of the group </param>
         /// <returns>Action result appropriate for the carried out action</returns>
-        [RequireUserInGroup("groupId")]
-        [GroupSideBar("groupId")]
+        [RequireUserInGroup(3)]
+        [GroupSideBar("id")]
         public ActionResult Index()
         {
 
@@ -266,7 +266,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("groupId")]
+        [RequireUserInGroup(3)]
         [GroupSideBar("groupId")]
         public ActionResult Index(SearchBarViewModel model, int groupId)
         {
