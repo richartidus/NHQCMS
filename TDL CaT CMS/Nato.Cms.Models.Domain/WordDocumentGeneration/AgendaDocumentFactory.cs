@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
             WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
             string documentName = DetermineWordFileName(agenda);
             AgendaWordDocument standardDocument = new AgendaWordDocument(agenda, meetingActionItem, documentName, styler, documentBodyWriter, wordDocument);
-            standardDocument.WriteAgendaDocument();
+            standardDocument.WriteAgendaDocument(agenda.Meeting.Group);
 
             return standardDocument;
         }

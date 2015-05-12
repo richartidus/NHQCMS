@@ -33,7 +33,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
         /// <summary>
         /// Writes the word document
         /// </summary>
-        internal void WriteAgendaDocument()
+        internal void WriteAgendaDocument(Group group)
         {
             //set header and footer
             StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
@@ -46,12 +46,12 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             AgendaDocumentNumberingStyler numberStyler = new AgendaDocumentNumberingStyler();
             numberStyler.SetUpNumberingDefinitionsPart(WordDocumentFacade);
             //write intro
-            WriteIntroductionText();
+            WriteIntroductionText(group);
             //write document body
             m_documentBodyWriter.WriteDocumentBody(m_Agenda, m_meetingActionItem, WordDocumentFacade);
         }
 
-        private void WriteIntroductionText()
+        private void WriteIntroductionText(Group group)
         {
             /*      An example of the introduction text that was added to the hand craft documents
                         CONSULTATION, COMMAND AND CONTROL BOARD (C3B)
@@ -65,11 +65,11 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
 
             const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";
             const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
-            const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
-            const string meetingLine = @"{0} TDL CaT Meeting";
+            //const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
+            string meetingLine = "{0} " + group.Name;
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
+            //WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
 
             string meetingNumberWithSuperScript= NumberOrdinal.Ordinal(m_Agenda.Meeting.Number);           
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(String.Format(meetingLine, meetingNumberWithSuperScript)));
