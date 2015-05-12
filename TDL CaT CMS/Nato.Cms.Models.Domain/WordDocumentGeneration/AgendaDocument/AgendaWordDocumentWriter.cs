@@ -66,7 +66,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
             const string C3BLine = @"CONSULTATION, COMMAND AND CONTROL BOARD (C3B)";
             const string CisCapLine = @"COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)";
             //const string TdlCatLine = @"TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)";
-            string meetingLine = "{0} " + group.Name;
+            string meetingLine = "{0} " + group.Name + " Meeting";
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(C3BLine));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(CisCapLine));
             //WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(TdlCatLine));
