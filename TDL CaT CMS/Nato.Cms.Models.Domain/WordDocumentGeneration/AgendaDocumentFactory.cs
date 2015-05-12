@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
             WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
             string documentName = DetermineWordFileName(agenda);
             AgendaWordDocument standardDocument = new AgendaWordDocument(agenda, meetingActionItem, documentName, styler, documentBodyWriter, wordDocument);
-            standardDocument.WriteAgendaDocument();
+            standardDocument.WriteAgendaDocument(agenda.Meeting.Group);
 
             return standardDocument;
         }
@@ -62,12 +62,12 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration
 
             string meetingNumber = agenda.Meeting.Number.ToString();
 
-            return DetermineWordFileName(meetingNumber);
+            return DetermineWordFileName(meetingNumber, agenda.Meeting.Group);
         }
 
-        public static string DetermineWordFileName(string mNumber)
+        public static string DetermineWordFileName(string mNumber, Group group)
         {
-            const string fileName = "{0} TDL CaT Meeting Agenda";
+            var fileName = "{0} "+ group.Name +" Meeting Agenda";
 
             string meetingNumberWithSuperScript;
             int meetingNumber = 0;
