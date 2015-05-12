@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var fileUrl = string.Format("{0}/{1}/{2}/{3}/{4}",
                 m_context.Web.ServerRelativeUrl,
-                SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType),
+                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())),
                 SharePointHelper.GetUrlOfString(documentOwner.Name),
                 SharePointHelper.GetUrlOfString(revision.Meeting.Group.Name + " Drafts"),
                 SharePointHelper.GetUrlOfString(revision.File.FullFileName));

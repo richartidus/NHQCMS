@@ -11,6 +11,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
+using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -54,10 +55,134 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Create a new instance of DocumentSharePointConnector.
         /// </summary>
         /// <param name="context">The SharePoint context to work with.</param>
+        /// <param name="logger">Logger to write log messages to.</param>
         public DocumentSharePointConnector(ClientContext context, ILogger logger)
         {
             m_context = context;
             m_logger = logger;
+        }
+
+        /// <summary>
+        /// Opens the SP Web for the passed group.
+        /// </summary>
+        /// <param name="group">The group to open the web of.</param>
+        /// <returns>The opened Web.</returns>
+        private Web OpenGroupWeb(Group group)
+        {
+            var groupWebUrl = string.Format("{0}/{1}/{2}",
+                GetServerRelativeUrl(),
+                GROUPS_CONTAINER_WEB_URL,
+                SharePointHelper.GetUrlOfString(group.Name));
+
+            m_logger.Debug("Opening group Web using URL: " + groupWebUrl);
+
+            var groupWeb = m_context.Site.OpenWeb(groupWebUrl);
+            return groupWeb;
+        }
+
+        /// <summary>
+        /// Opens the SP Web for the passed document owner.
+        /// </summary>
+        /// <param name="documentOwner">The document owner to open the web of.</param>
+        /// <returns>The opened Web.</returns>
+        private Web OpenDocumentOwnerWeb(DocumentOwner documentOwner)
+        {
+            var ownerTypeWebTitle = SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType());
+            var ownerTypeWebUrl = SharePointHelper.GetUrlOfString(ownerTypeWebTitle);
+
+            var ownerWebUrl = string.Format("{0}/{1}/{2}",
+                GetServerRelativeUrl(),
+                ownerTypeWebUrl,
+                SharePointHelper.GetUrlOfString(documentOwner.Name));
+
+            m_logger.Debug("Opening document owner Web using URL: " + ownerWebUrl);
+
+            var ownerWeb = m_context.Site.OpenWeb(ownerWebUrl);
+            return ownerWeb;
+        }
+
+        /// <summary>
+        /// Gets the server relative URL for the base web of the SharePoint context.
+        /// </summary>
+        /// <returns>Server relative URL to the Web of the ClientContext.</returns>
+        private string GetServerRelativeUrl()
+        {
+            var contextWeb = m_context.Web;
+
+            m_context.Load(contextWeb, web => web.ServerRelativeUrl);
+            m_context.ExecuteQuery();
+
+            return contextWeb.ServerRelativeUrl;
+        }
+
+        /// <summary>
+        /// Generates the URL to a file which has been published to a group.
+        /// Returned URL can only be opened using a the Web object of the group the revision is published to.
+        /// </summary>
+        /// <param name="revision">The revision to get the file URL of.</param>
+        /// <returns>File URL as string.</returns>
+        private string GenerateRevisionPublishedFileUrl(Revision revision)
+        {
+            var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
+            m_context.Load(groupWeb, web => web.ServerRelativeUrl);
+            m_context.ExecuteQuery();
+
+            var fileNameUrl = SharePointHelper.GetUrlOfString(revision.File.FullFileName);
+
+            var revisionUrl = string.Format("{0}/{1}/{2}",
+                groupWeb.ServerRelativeUrl,
+                PUBLISHED_REVISIONS_LIBRARY_URL,
+                fileNameUrl);
+
+            m_logger.Debug("Generated published file URL: " + revisionUrl);
+
+            return revisionUrl;
+        }
+
+        /// <summary>
+        /// Generates the URL to a file which is in draft status.
+        /// Returned URL can only be opened using a the Web object of the document owner the revision is published to.
+        /// </summary>
+        /// <param name="revision">The revision to get the file URL of.</param>
+        /// <returns>File URL as string.</returns>
+        private string GenerateRevisionDraftFileUrl(Revision revision)
+        {
+            var documentOwnerWeb = OpenDocumentOwnerWeb(revision.Document.Originator);
+            m_context.Load(documentOwnerWeb, web => web.ServerRelativeUrl);
+            m_context.ExecuteQuery();
+
+            var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
+            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
+
+            var draftFileName = GetDraftFileName(revision.File);
+            var fileNameUrl = SharePointHelper.GetUrlOfString(draftFileName);
+
+            var revisionUrl = string.Format("{0}/{1}/{2}",
+                documentOwnerWeb.ServerRelativeUrl,
+                groupDraftLibraryUrl,
+                fileNameUrl);
+
+            m_logger.Debug("Generated draft file URL: " + revisionUrl);
+
+            return revisionUrl;
+        }
+
+        /// <summary>
+        /// Gets the full file name of a draft file (changes .pdf extensions to .docx).
+        /// </summary>
+        /// <param name="file">The file to get the draft file name of.</param>
+        /// <returns>The draft file name of the file.</returns>
+        public static string GetDraftFileName(File file)
+        {
+            var fileName = file.FullFileName;
+            var fileExtension = Path.GetExtension(fileName);
+
+            if (fileExtension == ".pdf")
+            {
+                fileName = Path.GetFileNameWithoutExtension(fileName) + ".docx";
+            }
+
+            return fileName;
         }
 
         public void DraftDiscardCheckOut(Document document, SystemUser userDiscarding)
@@ -124,62 +249,63 @@ namespace Nato.Cms.Domain.Services.DocumentService
             DraftCheckOut(revision);
         }
 
-        private SharePointFile GetDraftRevisionFile(Revision draftRevision)
-        {
-            m_logger.Trace("Getting draft revision file for revision: " + draftRevision.Id);
 
-            if (draftRevision.Status != RevisionStatus.Draft && draftRevision.Status != RevisionStatus.ApprovalPending)
+        /// <summary>
+        /// Gets the draft SharePoint file of a published/draft revision.
+        /// </summary>
+        /// <param name="revision">The revision to find the draft file of.</param>
+        /// <returns>The draft file for the revision.</returns>
+        public SharePointFile GetDraftRevisionFile(Revision revision)
+        {
+            m_logger.Trace("Getting draft revision file for revision: " + revision.Id);
+
+            if (revision.Status != RevisionStatus.Draft && revision.Status != RevisionStatus.ApprovalPending)
             {
-                m_logger.Trace("Revision " + draftRevision.Id + " does not have draft status.");
-                throw new NotDraftRevisionException("Revision does not have Draft status.");
+                m_logger.Trace("Revision " + revision.Id + " does not have draft status.");
             }
-            if (draftRevision.File == null)
+            if (revision.File == null)
             {
-                m_logger.Trace("Revision " + draftRevision.Id + " does not contain a file in the CMS DB.");
+                m_logger.Trace("Revision " + revision.Id + " does not contain a file in the CMS DB.");
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
-            m_logger.Trace("Getting base web.");
-            var sharePointFileHandler = new SharePointFileHandler(m_context);
-            var baseWeb = sharePointFileHandler.GetBaseWeb();
+            var ownerWeb = OpenDocumentOwnerWeb(revision.Document.Originator);
+            var fileUrl = GenerateRevisionDraftFileUrl(revision);
 
-            var documentOwner = draftRevision.Document.Originator;
-            var ownerWebUrl = string.Format("{0}/{1}/{2}",
-                baseWeb.ServerRelativeUrl,
-                SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType),
-                SharePointHelper.GetUrlOfString(documentOwner.Name));
-            m_logger.Trace("Owner web URL is: " + ownerWebUrl);
-            var ownerWeb = m_context.Site.OpenWeb(ownerWebUrl);
+            m_logger.Debug("Getting SP file at URL: " + fileUrl);
 
-            var fileUrl = string.Format("{0}/{1}/{2}",
-                ownerWebUrl,
-                SharePointHelper.GetUrlOfString(draftRevision.Meeting.Group.Name + " Drafts"),
-                SharePointHelper.GetUrlOfString(draftRevision.File.FullFileName));
-            
-            m_logger.Trace("SP file URL is: " + fileUrl);
-
-            var file = ownerWeb.GetFileByServerRelativeUrl(fileUrl);
+            var file = GetDraftFile(ownerWeb, fileUrl);
             return file;
         }
 
-        private SharePointFile GetRevisionFile(Revision revision)
+        /// <summary>
+        /// Gets a draft file from a SharePoint web.
+        /// </summary>
+        /// <param name="ownerWeb">The Web for the owner of the file.</param>
+        /// <param name="fileServerRelativeUrl">The URL to the file relative to the server.</param>
+        /// <returns>SharePoint file retrieved from the Web.</returns>
+        private SharePointFile GetDraftFile(Web ownerWeb, string fileServerRelativeUrl)
+        {
+            var draftFile = ownerWeb.GetFileByServerRelativeUrl(fileServerRelativeUrl);
+            return draftFile;
+        }
+
+        /// <summary>
+        /// Gets a published file from a SharePoint web.
+        /// </summary>
+        /// <param name="revision">The revision to get the published file of.</param>
+        /// <returns>SharePoint file for the revision.</returns>
+        private SharePointFile GetPublishedRevisionFile(Revision revision)
         {
             if (revision.File == null)
             {
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
-            var sharePointFileHandler = new SharePointFileHandler(m_context);
-            var baseWeb = sharePointFileHandler.GetBaseWeb();
+            var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
+            var fileUrl = GenerateRevisionPublishedFileUrl(revision);
 
-            var group = revision.Meeting.Group;
-            var groupWebUrl = string.Format("{0}/{1}/{2}",
-                baseWeb.ServerRelativeUrl,
-                GROUPS_CONTAINER_WEB_URL,
-                SharePointHelper.GetUrlOfString(group.Name));
-            var groupWeb = m_context.Site.OpenWeb(groupWebUrl);
-
-            var fileUrl = string.Format("{0}/{1}/{2}", groupWebUrl, PUBLISHED_REVISIONS_LIBRARY_URL, SharePointHelper.GetUrlOfString(revision.File.FullFileName));
+            m_logger.Debug("Getting SP file at URL: " + fileUrl);
 
             var file = groupWeb.GetFileByServerRelativeUrl(fileUrl);
             return file;
@@ -209,35 +335,48 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return fileExtension.Replace(".", "");
         }
 
+        /// <summary>
+        /// Checks in a draft document to SharePoint.
+        /// </summary>
+        /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
+        /// <param name="postedFile">The submitted file to check in.</param>
+        /// <param name="checkInComment">Comment to check the file in with.</param>
+        /// <param name="unitOfWork">Unit of Work for data access.</param>
+        /// <param name="author">The user performing the check in.</param>
         public void CheckInDraft(Revision draftRevision, HttpPostedFileBase postedFile, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
+        {
+            CheckInDraft(draftRevision, postedFile.FileName, postedFile.InputStream, checkInComment, unitOfWork, author);
+        }
+
+        /// <summary>
+        /// Checks in a draft document to SharePoint.
+        /// </summary>
+        /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
+        /// <param name="fileName">The name of the file to check in.</param>
+        /// <param name="fileStream">The stream containing the files contents.</param>
+        /// <param name="checkInComment">Comment to check the file in with.</param>
+        /// <param name="unitOfWork">Unit of Work for data access.</param>
+        /// <param name="author">The user performing the check in.</param>
+        public void CheckInDraft(Revision draftRevision, string fileName, Stream fileStream, string checkInComment, UnitOfWork unitOfWork, SystemUser author)
         {
             try
             {
                 var existingSpFile = GetDraftRevisionFile(draftRevision);
                 m_context.Load(existingSpFile, file => file.Name);
                 m_context.ExecuteQuery();
-                var existingExtension = GetFileExtension(existingSpFile.Name);
 
-                var existingFileType = unitOfWork.GetRepository<FileType>().Get(type =>
-                    type.Extension == existingExtension).First();
-
-                if (postedFile.ContentType != existingFileType.ContentType)
-                {
-                    throw new InconsistentContentTypeException("Posted file has a different content type to the SharePoint file.");
-                }
-
-                CheckInExistingDraftFile(existingSpFile, draftRevision, postedFile.InputStream, checkInComment);
+                CheckInExistingDraftFile(existingSpFile, draftRevision, fileStream, checkInComment);
             }
             catch (RevisionFileNotFoundException)
             {
-                CheckInDraftAndCreateFileModel(draftRevision, postedFile, checkInComment, unitOfWork, author);
+                CheckInDraftAndCreateFileModel(draftRevision, fileName, fileStream, checkInComment, unitOfWork, author);
             }
             catch (ServerException exception)
             {
                 if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND
                     || exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
                 {
-                    CheckInDraftAndCreateFileModel(draftRevision, postedFile, checkInComment, unitOfWork, author);
+                    CheckInDraftAndCreateFileModel(draftRevision, fileName, fileStream, checkInComment, unitOfWork, author);
                 }
                 else
                 {
@@ -246,16 +385,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        private void CheckInDraftAndCreateFileModel(Revision draftRevision, HttpPostedFileBase file, string checkInComment,
+        /// <summary>
+        /// Checks in a draft and creates the File object within the CMS database.
+        /// </summary>
+        /// <param name="draftRevision">Revision the check in is for.</param>
+        /// <param name="fileName">The file name to check in.</param>
+        /// <param name="fileStream">The stream of the file to check in.</param>
+        /// <param name="checkInComment">Comment to check in with.</param>
+        /// <param name="unitOfWork">Unit of Work for accessing data.</param>
+        /// <param name="author">User performing the check in.</param>
+        private void CheckInDraftAndCreateFileModel(Revision draftRevision, string fileName, Stream fileStream, string checkInComment,
             UnitOfWork unitOfWork, SystemUser author)
         {
-            var fileExtension = GetFileExtension(file.FileName);
+            var fileExtension = GetFileExtension(fileName);
             var fileType = unitOfWork.GetRepository<FileType>().Get(type =>
-                type.Extension == fileExtension
-                && type.ContentType == file.ContentType).First();
-            CheckInNewDraftFile(draftRevision, file.InputStream, fileType, checkInComment);
-            var cmsFile = new Models.Domain.File(draftRevision.Document.DocumentNumber,
-                fileType, author.CmsUser);
+                type.Extension == fileExtension).First();
+            CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
+            var cmsFile = new File(draftRevision.Document.DocumentNumber + "-R" + draftRevision.RevisionNumber, fileType, author.CmsUser);
             draftRevision.AttachFile(cmsFile);
             unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
@@ -306,12 +452,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Given a document revision, return the document from SharePoint.
         /// </summary>
-        /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         /// <param name="revision"></param>
         /// <returns></returns>
+        /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         public Stream GetRevisionStream(Revision revision)
         {
-            var file = GetRevisionFile(revision);
+            var file = GetPublishedRevisionFile(revision);
 
             var streamResult = file.OpenBinaryStream();
             try
@@ -371,8 +517,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var spFileHandler = new SharePointFileHandler(m_context);
             var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream.Value);
-
-            draftFile.DeleteObject();
 
             m_context.ExecuteQuery();
 
