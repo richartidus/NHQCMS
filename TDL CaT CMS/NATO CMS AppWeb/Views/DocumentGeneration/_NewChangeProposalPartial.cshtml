@@ -2,7 +2,7 @@
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.NewChangeProposalViewModel
 
-@using (Html.BeginForm("NewChangeProposal", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
+@using (Html.BeginForm("NewChangeProposal", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal", id = "new-cp-form" }))
 {
     @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
 
@@ -99,13 +99,21 @@
     </div>
 
     <div class="form-group">
+        @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+            @Html.ValidationMessageFor(model => model.CreateTemplate)
+        </div>
+    </div>
+
+    <div class="form-group">
         <div class="col-sm-offset-5 col-sm-7">
-            <button type="submit" class="btn btn-primary"> Create Change Proposal</button>
+            <button type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Change Proposal</button>
         </div>
     </div>
 }
 
-@Scripts.Render("~/bundles/jquery-ui")
 @Scripts.Render("~/bundles/jqueryval")
 <script src="~/Scripts/Helpers/inputHelpers.js"></script>
 
@@ -143,6 +151,9 @@
     /// <field name="documentNumberAjaxRequest" type="Object">jQuery AJAX object used when getting document numbers.</field>
     var documentNumberAjaxRequest = null;
 
+    /// <field name="newCpForm" type="Object">jQuery object of the New Change Proposal form element.</field>
+    var newCpForm;
+
     function assignInputsToGlobals() {
         /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
@@ -155,6 +166,7 @@
         cirInput = $("#@Html.IdFor(model => model.Cir)");
         nedInput = $("#@Html.IdFor(model => model.Ned)");
         documentNumberSpan = $("#DocumentNumber");
+        newCpForm = $("#new-cp-form");
     }
 
     function assignEventHandlers() {
@@ -178,6 +190,11 @@
 
         $(cirInput).change(function () {
             onCirChange();
+        });
+
+        $(newCpForm).submit(function () {
+            var submitButton = $(this).find(':submit');
+            submitButton.attr("disabled", "disabled").button("creating");
         });
     }
 
