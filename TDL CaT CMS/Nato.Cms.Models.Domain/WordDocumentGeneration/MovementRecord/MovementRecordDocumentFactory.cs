@@ -54,7 +54,7 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
         /// <returns></returns>
         private static string DetermineWordFileName(XDocument movementRecordReportXml, Group group)
         {
-            string fileName = "{0} " + group.Name + " Meeting DLCP Movement Record";
+            string fileName = "{0} " + group.Name + " Meeting Change Proposal Movement Record";
 
             var rootElement = movementRecordReportXml.Root;
 
