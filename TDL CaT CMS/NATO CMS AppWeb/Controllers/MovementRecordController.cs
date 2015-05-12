@@ -158,7 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.SDChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
             viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
-            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting DLCP Movement Record";
+            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting Change Proposal Movement Record";
             GetPreviousMeeting(meeting);
             PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
             return viewModel;
