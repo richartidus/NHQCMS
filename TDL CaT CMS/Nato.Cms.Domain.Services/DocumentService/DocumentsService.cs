@@ -1,21 +1,14 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using SharePointFile = Microsoft.SharePoint.Client.File;
 
-namespace Nato.Cms.Domain.Services
+namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
     /// Service for information papers
@@ -186,7 +179,7 @@ namespace Nato.Cms.Domain.Services
             var revision = paper.GetDraft();
             var fileType = GetRepository<FileType>().GetDocx();
 
-            var file = new Models.Domain.File(paper.DocumentNumber, fileType, m_documentModel.Author);
+            var file = new Models.Domain.File(paper.DocumentNumber + "-R" + revision.RevisionNumber, fileType, m_documentModel.Author);
             revision.AttachFile(file);
 
             var paperCreator = new BaseDocumentCreator(sharePointContext,

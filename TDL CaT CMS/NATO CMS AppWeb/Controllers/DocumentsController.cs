@@ -24,6 +24,7 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -110,6 +111,136 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets a form to create a new revision for a document.
+        /// </summary>
+        /// <param name="id">The ID of the document to create the new revision for.</param>
+        /// <returns>View containing form to create a new revision.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(document.SubmittedTo());
+
+                document.CheckIsRevisable(currentMeeting);
+
+                var viewModel = new NewRevisionViewModel
+                {
+                    DocumentId = document.Id,
+                    ClassificationId = document.Classification.Id,
+                    ReleasabilityId = document.Releasability.Id
+                };
+                PopulateNewRevisionViewModelCommonFields(viewModel, document);
+
+                result = View("NewRevision", viewModel);
+            }
+            catch (CannotReviseDocumentException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Revisable",
+                    Message = "The document already has a document in the draft/pending process."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound(string.Format("Document ID {0} was not found.", id));
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Handles creation of a new revision for a document.
+        /// </summary>
+        /// <param name="model">Data to use when creating the new revision.</param>
+        /// <returns>View with error on failure, redirect to document page on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("DocumentId", GroupIdSource.DocumentId)]
+        [GroupSideBar("DocumentId", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision([Bind(Exclude = "Id")]NewRevisionViewModel model)
+        {
+            var result = default(ActionResult);
+
+            var document = default(Document);
+            try
+            {
+                document = GetRepository<Document>().Get(model.DocumentId);
+
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var documentRevisioner = new DocumentRevisioner(document, UnitOfWork, GetSharePointContext(), Logger);
+                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
+
+                result = RedirectToAction("Document", new { id = model.DocumentId });
+            }
+            catch (CannotReviseDocumentException exception)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Unable to Revise Document",
+                    Message = exception.Message
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (ModelStateException)
+            {
+                PopulateNewRevisionViewModelCommonFields(model, document);
+                result = View("NewRevision", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Populates NewRevisionViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="document">The document to use to populate document properties.</param>
+        private void PopulateNewRevisionViewModelCommonFields(NewRevisionViewModel model, Document document)
+        {
+            model.DocumentId = document.Id;
+            model.DocumentNumber = document.DocumentNumber;
+            model.Classifications = GetClassificationsSelectList();
+            model.Releasabilities = GetReleasabilitiesSelectList();
+        }
+
+        /// <summary>
+        /// Gets a SelectList of classifications ordered by name.
+        /// </summary>
+        /// <returns>SelectList of classifications ordered by name.</returns>
+        private SelectList GetClassificationsSelectList()
+        {
+            var classificationsList = new SelectList(GetRepository<Classification>().Get()
+                .OrderBy(classification => classification.Name), "Id", "Name");
+            return classificationsList;
+        }
+
+        /// <summary>
+        /// Gets a SelectList of releasabilities ordered by name.
+        /// </summary>
+        /// <returns>SelectList of releasabilities ordered by name.</returns>
+        private SelectList GetReleasabilitiesSelectList()
+        {
+            var releasabilitiesList = new SelectList(GetRepository<Releasability>().Get()
+                .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
+                .OrderBy(releasability => releasability.Name), "Id", "Name");
+            return releasabilitiesList;
         }
 
         /// <summary>
@@ -346,15 +477,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = "Invalid File Type",
                     Message = "The system does not recognise the type of file uploaded and cannot continue."
-                };
-                result = errorView.ErrorViewResult;
-            }
-            catch (InconsistentContentTypeException)
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Inconsistent File Type",
-                    Message = "The uploaded file is not the same type as the currently stored file."
                 };
                 result = errorView.ErrorViewResult;
             }

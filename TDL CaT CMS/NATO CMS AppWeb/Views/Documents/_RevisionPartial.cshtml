@@ -33,7 +33,7 @@
                     <tfoot>
                     <tr>
                         <td colspan="4">
-                            <button class="btn btn-success">New Revision</button>
+                            @Html.ActionLink("New Revision", "NewRevision", new { id = Model.Id }, new { @class = "btn btn-success" })
                         </td>
                     </tr>
                     </tfoot>
