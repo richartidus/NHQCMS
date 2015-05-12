@@ -20,9 +20,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem
         /// Generates a standard AI Status word document
         /// </summary>
         /// <returns></returns>
-        public static AiStatusListWordDocument GenerateStandardWordDocument(XDocument actionItemReportXml)
+        public static AiStatusListWordDocument GenerateStandardWordDocument(XDocument actionItemReportXml, Group group)
         {
-            string reportName = DetermineWordFileName(actionItemReportXml);
+            string reportName = DetermineWordFileName(actionItemReportXml, group);
             WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
             IActionItemReferenceWriter refWriter = new StandardActionItemReferenceWriter();
             IActionItemResponseWriter resWriter = new StandardActionItemResponseWriter(actionItemReportXml);
@@ -53,19 +53,19 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.ActionItem
         /// </summary>
         /// <param name="actionItemReportXml"></param>
         /// <returns></returns>
-        private static string DetermineWordFileName(XDocument actionItemReportXml)
+        private static string DetermineWordFileName(XDocument actionItemReportXml, Group group)
         {
 
             var rootElement = actionItemReportXml.Root;
 
             string meetingNumberFromDocument = rootElement.Attribute("MeetingNumber").Value;
 
-            return DetermineWordFileName(meetingNumberFromDocument);
+            return DetermineWordFileName(meetingNumberFromDocument, group);
         }
 
-        public static string DetermineWordFileName(string mNumber)
+        public static string DetermineWordFileName(string mNumber, Group group)
         {
-            const string fileName = "{0} TDL CaT Meeting Action Item Status List";
+            string fileName = "{0} "+ group.Name +" Meeting Action Item Status List";
 
             string meetingNumberWithSuperScript;
             int meetingNumber = 0;
