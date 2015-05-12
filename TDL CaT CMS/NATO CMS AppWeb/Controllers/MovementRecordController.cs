@@ -216,7 +216,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var votingPeriod = GetRepository<VotingPeriod>().Get(p => p.Meeting.Id == meeting.Id).FirstOrDefault();
                 if (votingPeriod != null)
                 {
-                    var votingHistories = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposal.GetLatestRevision().Id);
+                    var changeProposalLatestRevisionId = changeProposal.GetLatestRevision().Id;
+                    var votingHistories = GetRepository<VotingHistory>().Get(h => h.DocumentVoting.Revision.Id == changeProposalLatestRevisionId);
                     var voteFromOwnerIsE = default(bool);
                     foreach (var votingHistory in votingHistories)
                     {
