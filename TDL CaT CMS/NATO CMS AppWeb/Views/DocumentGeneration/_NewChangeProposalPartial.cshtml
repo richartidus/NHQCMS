@@ -193,8 +193,10 @@
         });
 
         $(newCpForm).submit(function () {
-            var submitButton = $(this).find(':submit');
-            submitButton.attr("disabled", "disabled").button("creating");
+            if ($(this).validate().errorList.length === 0) {
+                var submitButton = $(this).find(":submit");
+                submitButton.attr("disabled", "disabled").button("creating");
+            }
         });
     }
 
