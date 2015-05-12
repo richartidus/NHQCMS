@@ -10,7 +10,6 @@
             });
 
             $.getJSON('@Url.Action("GetMeetings","MeetingDocument")', data, function (response) {
-                console.log("Are we getting this far?");
                 $.each(response, function (index, value) {
                     var option = $("<option/>").val(value.Id).text(value.Number);
                     $("#meetings").append(option);
