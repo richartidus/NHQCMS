@@ -97,7 +97,7 @@ Select a meeting to generate report: @Html.DropDownList("currentMeeting", Model.
                                 if (configurationItem.MDNumber == number)
                                 {
                                     <tr class="">
-                                        <td class="col-md-2">@configurationItem.ChangeProposalNumber</td>
+                                        <td class="col-md-2"><a href="@configurationItem.DocumentUrl">@configurationItem.ChangeProposalNumber</a></td>
                                     </tr>
                                 }
                             }
