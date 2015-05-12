@@ -71,9 +71,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         internal MovementRecordWordDocument GenerateMovementRecordWordDocument(int meetingId)
         {
+            var group = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault().Group;
             var movementRecordViewModel = PopulateViewModel(meetingId);
             var movementRecordXml = WriteMovementRecordWordDocument(movementRecordViewModel);
-            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml);
+            var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(movementRecordXml, group);
             return wordDoc;
         }
 
