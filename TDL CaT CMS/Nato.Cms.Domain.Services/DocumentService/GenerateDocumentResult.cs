@@ -1,12 +1,6 @@
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Nato.Cms.Domain.Services
+namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
     /// Contains the results of a generate document action

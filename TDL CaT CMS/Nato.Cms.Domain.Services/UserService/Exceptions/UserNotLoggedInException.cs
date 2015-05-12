@@ -1,6 +1,6 @@
 using System;
 
-namespace Nato.Cms.App.Web.Users.Exceptions
+namespace Nato.Cms.Domain.Services.UserService.Exceptions
 {
     /// <summary>
     /// Exception thrown if a request is made that requires a user to be logged in to ASP.NET membership.

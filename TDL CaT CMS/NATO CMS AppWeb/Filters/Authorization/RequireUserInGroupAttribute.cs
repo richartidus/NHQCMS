@@ -2,6 +2,7 @@ using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -67,27 +68,34 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 
             var groupResolverFactory = new GroupResolverFactory(unitOfWork);
             var groupResolver = groupResolverFactory.GetGroupSource(m_groupIdSource);
-            var group = groupResolver.GetGroup(m_id);
 
-            var userIsAuthorized = false;
-            if (m_requiredRole == Account.Roles.None)
+            try
             {
-                userIsAuthorized = currentUser.IsActiveInGroup(group);
-            }
-            else
-            {
-                userIsAuthorized = currentUser.IsActiveInGroupWithRole(group, m_requiredRole);
-            }
-
-            if (!userIsAuthorized)
-            {
-                var errorAlert = new ErrorAlertView
+                var group = groupResolver.GetGroup(m_id);
+                var userIsAuthorized = false;
+                if (m_requiredRole == Account.Roles.None)
                 {
-                    Title = "Access Denied",
-                    Message = "You are not a member of the required group or do not have the required role to access this page."
-                };
+                    userIsAuthorized = currentUser.IsActiveInGroup(group);
+                }
+                else
+                {
+                    userIsAuthorized = currentUser.IsActiveInGroupWithRole(group, m_requiredRole);
+                }
 
-                filterContext.Result = errorAlert.ErrorViewResult;
+                if (!userIsAuthorized)
+                {
+                    var errorAlert = new ErrorAlertView
+                    {
+                        Title = "Access Denied",
+                        Message = "You are not a member of the required group or do not have the required role to access this page."
+                    };
+
+                    filterContext.Result = errorAlert.ErrorViewResult;
+                }
+            }
+            catch (EntityNotFoundException)
+            {
+                filterContext.Result = new HttpNotFoundResult();
             }
         }
 
