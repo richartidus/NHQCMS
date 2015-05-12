@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
@@ -26,21 +27,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting.</param>
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [GroupSideBar("id", GroupSource.MeetingId)]
-        public ActionResult Action(int? id)
+        public ActionResult ActionByGroup(int groupId)
         {
             var view = default(ActionResult);
-            if (id == null)
-            {
-                id = UnitOfWork.GetRepository<Meeting>().Get().Max(m => m.Id);
-                view = RedirectToAction("Action", "MeetingDocument", new { id = id });
-            }
-            else
-            {
-                ViewBag.MeetingId = id;
-                view = View();
-            }
+
+            var newestMeetingForGroup = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+
+            var meetingId = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == groupId)
+                .Where(m => m.Start == newestMeetingForGroup)
+                .FirstOrDefault().Id;
+
+            view = RedirectToAction("Action", "MeetingDocument", new { id = meetingId });
             return view;
+        }
+
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
+        public ActionResult Action(int id)
+        {
+            ViewBag.MeetingId = id;
+            return View();
         }
 
         /// <summary>
@@ -48,8 +56,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting.</param>
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult RecordOfMeeting(int id)
         {
             ViewBag.MeetingId = id;
@@ -61,6 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         public ActionResult ActionPartial(int id)
         {
             ViewBag.MeetingId = id;
@@ -86,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
             ViewBag.MeetingId = id;
@@ -111,11 +121,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns all the meetings thus to allow a user to change the document to another meetings document.
         /// </summary>
         /// <returns></returns>
-        public JsonResult GetMeetings()
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        public JsonResult GetMeetings(int id)
         {
             var meetingsViewModel = new List<MeetingViewModel>();
-            var meetings = GetRepository<Meeting>().Get();
-            foreach (var meeting in meetings)
+            var filterDate = new DateTime(2011, 10, 16);
+            var group = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault().Group.Id;
+            var meetingsForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == group).Where(m => m.Start > filterDate);
+            foreach (var meeting in meetingsForGroup)
             {
                 meetingsViewModel.Add(new MeetingViewModel
                 {
@@ -133,6 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
         public ActionResult GetAgendaWordDocument(int id)
         {
 

@@ -9,7 +9,7 @@
                 $('#action').empty().append(response);
             });
 
-            $.getJSON('@Url.Action("GetMeetings","MeetingDocument")', null, function (response) {
+            $.getJSON('@Url.Action("GetMeetings","MeetingDocument")', data, function (response) {
                 $.each(response, function (index, value) {
                     var option = $("<option/>").val(value.Id).text(value.Number);
                     $("#meetings").append(option);
@@ -27,9 +27,17 @@
     }());
 </script>
 
-<div id="meeting">
-    Select a meeting to generate report: <select id="meetings"></select>
+<div>
+    <div id="meeting" class="pull-left">
+        Select a meeting to generate report: <select id="meetings"></select>
+    </div>
+
+    <div class="pull-right">
+        @Html.ActionLink("Download As Word Document", "GetAgendaWordDocument", "MeetingDocument", new { id = @ViewBag.MeetingId }, new { @class = "btn btn-primary" })
+    </div>
 </div>
+
+<br />
 
 <div id="action">
 

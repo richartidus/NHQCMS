@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
@@ -9,17 +11,20 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain.Exceptions;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -63,8 +68,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document to show details of.</param>
         /// <returns>View containing document details.</returns>
-        [RequireUserInGroupFromDocumentId("id")]
-        [GroupSideBar("id", GroupSource.DocumentFileId)]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
             var document = GetRepository<Document>().Get(id);
@@ -72,7 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
             var builderFactory = new DocumentViewModelBuilderFactory();
             var builder = builderFactory.GetBuilder(document);
             var viewModel = builder.Build(document, GetCurrentUser(),
-                GetSharePointContext(), MembershipService, ProfileService, UnitOfWork);
+                GetSharePointContext(), MembershipService, ProfileService, UnitOfWork, Logger);
 
             return View(builder.ViewName, viewModel);
         }
@@ -93,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
                 
-                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork);
+                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
                 var draftRevisions = documentLoader.GetDraftRevisionsForUser(group, GetCurrentUser());
                 draftRevisions = draftRevisions.OrderBy(revision => revision.Document.Title);
@@ -109,12 +114,142 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a form to create a new revision for a document.
+        /// </summary>
+        /// <param name="id">The ID of the document to create the new revision for.</param>
+        /// <returns>View containing form to create a new revision.</returns>
+        [HttpGet]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var currentMeeting = GetRepository<Meeting>().GetCurrentMeetingForGroup(document.SubmittedTo());
+
+                document.CheckIsRevisable(currentMeeting);
+
+                var viewModel = new NewRevisionViewModel
+                {
+                    DocumentId = document.Id,
+                    ClassificationId = document.Classification.Id,
+                    ReleasabilityId = document.Releasability.Id
+                };
+                PopulateNewRevisionViewModelCommonFields(viewModel, document);
+
+                result = View("NewRevision", viewModel);
+            }
+            catch (CannotReviseDocumentException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Revisable",
+                    Message = "The document already has a document in the draft/pending process."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound(string.Format("Document ID {0} was not found.", id));
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Handles creation of a new revision for a document.
+        /// </summary>
+        /// <param name="model">Data to use when creating the new revision.</param>
+        /// <returns>View with error on failure, redirect to document page on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserInGroup("DocumentId", GroupIdSource.DocumentId)]
+        [GroupSideBar("DocumentId", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision([Bind(Exclude = "Id")]NewRevisionViewModel model)
+        {
+            var result = default(ActionResult);
+
+            var document = default(Document);
+            try
+            {
+                document = GetRepository<Document>().Get(model.DocumentId);
+
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetRepository<Releasability>().Get((int)model.ReleasabilityId);
+                var documentRevisioner = new DocumentRevisioner(document, UnitOfWork, GetSharePointContext(), Logger);
+                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
+
+                result = RedirectToAction("Document", new { id = model.DocumentId });
+            }
+            catch (CannotReviseDocumentException exception)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Unable to Revise Document",
+                    Message = exception.Message
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (ModelStateException)
+            {
+                PopulateNewRevisionViewModelCommonFields(model, document);
+                result = View("NewRevision", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Populates NewRevisionViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="document">The document to use to populate document properties.</param>
+        private void PopulateNewRevisionViewModelCommonFields(NewRevisionViewModel model, Document document)
+        {
+            model.DocumentId = document.Id;
+            model.DocumentNumber = document.DocumentNumber;
+            model.Classifications = GetClassificationsSelectList();
+            model.Releasabilities = GetReleasabilitiesSelectList();
+        }
+
+        /// <summary>
+        /// Gets a SelectList of classifications ordered by name.
+        /// </summary>
+        /// <returns>SelectList of classifications ordered by name.</returns>
+        private SelectList GetClassificationsSelectList()
+        {
+            var classificationsList = new SelectList(GetRepository<Classification>().Get()
+                .OrderBy(classification => classification.Name), "Id", "Name");
+            return classificationsList;
+        }
+
+        /// <summary>
+        /// Gets a SelectList of releasabilities ordered by name.
+        /// </summary>
+        /// <returns>SelectList of releasabilities ordered by name.</returns>
+        private SelectList GetReleasabilitiesSelectList()
+        {
+            var releasabilitiesList = new SelectList(GetRepository<Releasability>().Get()
+                .Where(releasability => releasability.Name != "None") //Exclude none from select list. Blank option represents none.
+                .OrderBy(releasability => releasability.Name), "Id", "Name");
+            return releasabilitiesList;
+        }
+
+        /// <summary>
         /// Checks the draft revision of a document out of SharePoint to the current user.
         /// </summary>
         /// <param name="id">The ID of the document within the database.</param>
         /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
         [HttpGet]
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult DraftCheckOut(int id)
         {
             var result = default(ActionResult);
@@ -124,7 +259,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<Document>().Get(id);
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 documentSharePointConnector.DraftCheckOut(document, currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -167,7 +302,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
         /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
         [HttpGet]
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult DraftDiscardCheckOut(int id)
         {
             var result = default(ActionResult);
@@ -177,7 +312,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<Document>().Get(id);
                 var currentUser = GetCurrentUser();
                 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 documentSharePointConnector.DraftDiscardCheckOut(document, GetCurrentUser());
 
                 var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
@@ -200,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document to get the draft revision of.</param>
         /// <returns>Stream containing the draft document, or error view on failure.</returns>
         [HttpGet]
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult ViewDraft(int id)
         {
             var result = default(ActionResult);
@@ -220,7 +355,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new UnauthorizedAccessException("User does not have the correct permissions to download the draft.");
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision);
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
@@ -245,7 +380,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var revision = GetRepository<Revision>().Get(id);
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision);
 
                 result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
@@ -257,21 +392,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result = HttpNotFound("Requested item could not be found.");
             }
-            catch (ServerException exception)
+            catch (RevisionFileNotFoundException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorCode.COULD_NOT_OPEN_FILE)
+                Logger.Warn(string.Format("Could not open revision {0}. SharePoint server error: {1}", id, exception.Message));
+
+                var errorView = new ErrorAlertView
                 {
-                    var errorView = new ErrorAlertView
-                    {
-                        Title = "Electronic Copy Not Found",
-                        Message = "The electronic copy of the requested document could not be found."
-                    };
-                    result = errorView.ErrorViewResult;
-                }
-                else
-                {
-                    throw;
-                }
+                    Title = "Electronic Copy Not Found",
+                    Message = "The electronic copy of the requested document could not be found."
+                };
+                result = errorView.ErrorViewResult;
             }
 
             return result;
@@ -283,7 +413,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing the draft document to check in.</param>
         /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
         [HttpPost]
-        [RequireUserInGroupFromDocumentId("Id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult CheckInDraft(DocumentCheckInViewModel model)
         {
             var result = default(ActionResult);
@@ -311,7 +441,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new InvalidFileTypeException("Invalid file format.");
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
+                var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
                 documentSharePointConnector.CheckInDraft(revision, model.Document, model.CheckInMessage,
                     UnitOfWork, GetCurrentUser());
 
@@ -347,15 +477,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Title = "Invalid File Type",
                     Message = "The system does not recognise the type of file uploaded and cannot continue."
-                };
-                result = errorView.ErrorViewResult;
-            }
-            catch (InconsistentContentTypeException)
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Inconsistent File Type",
-                    Message = "The uploaded file is not the same type as the currently stored file."
                 };
                 result = errorView.ErrorViewResult;
             }
@@ -421,7 +542,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the document containing the draft to be published.</param>
         /// <returns>Redirect to document page on success.</returns>
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetDraft();
@@ -440,35 +561,100 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document containing a draft.</param>
         /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        [RequireUserInGroupFromDocumentId("id")]
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult PublishDraft(int id)
         {
-            var draftRevision = GetRepository<Document>().Get(id).GetDraft();
+            var revisionToPublish = GetRepository<Document>().Get(id).GetDraft();
 
-            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext());
-            documentSharePointConnector.PublishDraft(draftRevision);
+            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), Logger);
+            var publishedFile = documentSharePointConnector.PublishDraft(revisionToPublish);
 
-            draftRevision.Status = RevisionStatus.Approved;
-            GetRepository<Revision>().Save(draftRevision);
+            if (publishedFile.ConvertsToPdf())
+            {
+                try
+                {
+                    VerifyPdfConversion(revisionToPublish, publishedFile);
+                }
+                catch (PdfConversionTimeoutException) { }
+            }
+
+            revisionToPublish.Status = RevisionStatus.Approved;
+            GetRepository<Revision>().Save(revisionToPublish);
+
+            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+            notificationService.NotifyDraftPublish(revisionToPublish.Document);
 
             TempData["PublishSuccess"] = true;
             return RedirectToAction("Document", new { id });
         }
 
-        #region View Actions
         /// <summary>
-        /// reject a pending document
+        /// Reject a draft that has been requested to be published.
         /// </summary>
-        /// <param name="docId"></param>
-        /// <returns></returns>
-        public ActionResult RejectDocument(int docId)
+        /// <param name="id">The database ID of the document to reject.</param>
+        /// <returns>Redirect to document details with outcome in TempData.</returns>
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        public ActionResult RejectDraft(int id)
         {
-            throw new NotImplementedException();
-            Revision doc = GetRepository<Revision>().Get(docId);
-            doc.Status = RevisionStatus.Draft;
-            GetRepository<Revision>().Save(doc);
-            return RedirectToAction("PendingDocuments", "Documents", new { groupId = GetRepository<Revision>().Get(docId).Meeting.GroupId });
+            var draftToReject = GetRepository<Document>().Get(id).GetDraft();
+
+            draftToReject.Status = RevisionStatus.Draft;
+            GetRepository<Revision>().Save(draftToReject);
+
+            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
+            notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser());
+
+            TempData["RejectionSuccess"] = true;
+            return RedirectToAction("Document", new { id });
         }
-        #endregion
+
+        /// <summary>
+        /// Checks to see if an uploaded document has been converted to a PDF by the SharePoint server.
+        /// </summary>
+        /// <param name="revision">The revision that has been published.</param>
+        /// <param name="originalFile">The current file that has been published but has not been converted.</param>
+        private void VerifyPdfConversion(Revision revision, SharePointFile originalFile)
+        {
+            //Time (seconds) to wait before the PDF conversion is considered to have failed.
+            const int PDF_CONVERSION_TIMEOUT = 30;
+
+            //Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
+            const int PDF_CONVERSION_CHECK_INTERVAL = 1000;
+
+            var context = GetSharePointContext();
+            var sharePointConnector = new DocumentSharePointConnector(context, Logger);
+            var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
+
+            var pdfFileType = GetRepository<FileType>().GetPdf();
+            var pdfFileName = Path.GetFileNameWithoutExtension(originalFile.Name) + ".pdf";
+
+            var startTime = DateTime.Now;
+            var secondsSinceFirstCheck = default(double);
+
+            do
+            {
+                Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
+
+                context.Load(publishedList.RootFolder.Files);
+                context.ExecuteQuery();
+
+                if (publishedList.RootFolder.Files.Any(file => file.Name == pdfFileName))
+                {
+                    revision.File.Type = pdfFileType;
+                }
+
+                var currentTime = DateTime.Now;
+                var timePassed = currentTime - startTime;
+                secondsSinceFirstCheck = timePassed.TotalSeconds;
+            } while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
+                && revision.File.Type.Id != pdfFileType.Id);
+
+            if (revision.File.Type.Id != pdfFileType.Id)
+            {
+                var errorMessage = string.Format("PDF conversion timed out for revision ID: {0}.", revision.Id);
+                Logger.Warn(errorMessage);
+                throw new PdfConversionTimeoutException(errorMessage);
+            }
+        }
     }
 }

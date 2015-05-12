@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Security;
 using Nato.Cms.App.Web.Users.AspNet;
-using Nato.Cms.App.Web.Users.Exceptions;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 using SpUser = Microsoft.SharePoint.Client.User;
@@ -1081,8 +1082,9 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <returns>SystemUser for the passed SharePoint user.</returns>
         /// <exception cref="EntityNotFoundException">Thrown if user does not exist in the CMS database.</exception>
         public static SystemUser GetUserBySharePointUser(SpUser sharePointUser,
-            IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork)
+            IMembershipService membershipService, IProfileService profileService, UnitOfWork unitOfWork, ILogger logger)
         {
+            logger.Trace("Getting SystemUser for SharePoint/Extranet user: " + sharePointUser.Email);
             var cmsUser = unitOfWork.GetRepository<User>().Get(user =>
                 user.Email.ToLower() == sharePointUser.Email.ToLower())
                 .First();

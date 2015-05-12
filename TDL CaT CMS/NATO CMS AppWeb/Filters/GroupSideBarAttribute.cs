@@ -7,18 +7,6 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Filters
 {
-    public enum GroupSource
-    {
-        Id,
-        MeetingId,
-        ConfigurationItemId,
-        ConfigurationItemEditionId,
-        DocumentFileId,
-        ReportId,
-        MovementId,
-        ActionItem
-    }
-
     /// <summary>
     /// Attribute for passing the group property to the SideBar.
     /// </summary>
@@ -31,13 +19,13 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         public string IdProperty { get; set; }
 
-        public GroupSource SourceType { get; set; }
+        public GroupIdSource SourceType { get; set; }
 
         /// <summary>
         /// Constructor which prepares the attribute.
         /// </summary>
         /// <param name="idProperty">The name of the property containing the ID of the group the sidebar is for.</param>
-        public GroupSideBarAttribute(string idProperty, GroupSource sourceType = GroupSource.Id)
+        public GroupSideBarAttribute(string idProperty, GroupIdSource sourceType = GroupIdSource.GroupId)
         {
             IdProperty = idProperty;
             SourceType = sourceType;
@@ -59,29 +47,32 @@ namespace Nato.Cms.App.Web.Filters
 
                 switch (SourceType)
                 {
-                    case GroupSource.Id:
+                    case GroupIdSource.GroupId:
                         groupId = entityId;
                         break;
-                    case GroupSource.MeetingId:
+                    case GroupIdSource.MeetingId:
                         groupId = GetGroupId_ViaMeeting(entityId);
                         break;
-                    case GroupSource.ConfigurationItemId:
+                    case GroupIdSource.ConfigurationItemId:
                         groupId = GetGroupId_ViaConfigurationItemId(entityId);
                         break;
-                    case GroupSource.ConfigurationItemEditionId:
+                    case GroupIdSource.ConfigurationItemEditionId:
                         groupId = GetGroupId_ViaConfigurationItemEditionId(entityId);
                         break;
-                    case GroupSource.DocumentFileId:
+                    case GroupIdSource.DocumentId:
                         groupId = GetGroupId_ViaDocumentFileId(entityId);
                         break;
-                    case GroupSource.ReportId:
+                    case GroupIdSource.ReportId:
                         groupId = GetGroupId_ViaReportId(entityId);
                         break;
-                    case GroupSource.MovementId:
+                    case GroupIdSource.MovementId:
                         groupId = GetGroupId_ViaMovementId(entityId);
                         break;
-                    case GroupSource.ActionItem:
+                    case GroupIdSource.ActionItemId:
                         groupId = GetGroupId_ViaActionItemId(entityId);
+                        break;
+                    case GroupIdSource.VotingPeriodId:
+                        groupId = GetGroupId_ViaVotingPeriodId(entityId);
                         break;
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");
@@ -93,6 +84,12 @@ namespace Nato.Cms.App.Web.Filters
             {
                 filterContext.Controller.TempData["SideBar_GroupId"] = null;
             }
+        }
+
+        private int GetGroupId_ViaVotingPeriodId(int votingPeriodId)
+        {
+            var votingPeriodRepo = m_kernel.Get<GenericRepository<VotingPeriod>>();
+            return votingPeriodRepo.Get(votingPeriodId).Meeting.Group.Id;
         }
 
         private int GetGroupId_ViaActionItemId(int meetingActionItemId)

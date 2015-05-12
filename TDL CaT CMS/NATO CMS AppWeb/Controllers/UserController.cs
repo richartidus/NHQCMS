@@ -1,9 +1,6 @@
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Users;
-using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -157,6 +154,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets a list of pending group accounts that the currently logged in user can accept/deny.
         /// </summary>
         /// <returns>View containing list of pending accounts.</returns>
+        [GroupSideBar("id")]
         public ActionResult Pending()
         {
             var currentUser = GetCurrentUser();

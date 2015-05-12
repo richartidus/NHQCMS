@@ -88,6 +88,8 @@
     <Compile Include="Exceptions\CyclicHeirarchyException.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
+    <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="Paper.cs" />
     <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="Interfaces\IAgendaModel.cs" />
@@ -116,7 +118,6 @@
     <Compile Include="Group.cs" />
     <Compile Include="IDataStoreEntity.cs" />
     <Compile Include="Community.cs" />
-    <Compile Include="LocalAndSharePointFileManager.cs" />
     <Compile Include="Meeting.cs" />
     <Compile Include="MeetingDateValidator.cs" />
     <Compile Include="Section.cs" />
@@ -171,6 +172,11 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaWordDocumentWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\StandardAgendaWordDocumentStyler.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\ZipFolderAgendaDocumentStyler.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecordWordDocument.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentFactory.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentFooterCreator.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentHeaderCreator.cs" />
   </ItemGroup>

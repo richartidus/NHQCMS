@@ -26,6 +26,20 @@
     </div>
 }
 
+@if (TempData.ContainsKey("PublishSuccess") && (bool)TempData["PublishSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Revision has been published to the group.
+    </div>
+}
+
+@if (TempData.ContainsKey("RejectionSuccess") && (bool)TempData["RejectionSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Revision has been rejected and reverted to the draft status.
+    </div>
+}
+
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>

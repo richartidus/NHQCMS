@@ -22,7 +22,7 @@
                     foreach (VoteResultsViewModel model in Model)
                     {
                         <tr>
-                            <td>@Html.ActionLink(model.DlcpNumber,"Document","Documents",new {docId = model.DocId},null)</td>
+                            <td>@Html.ActionLink(model.DlcpNumber,"Document","Documents",new {id = model.DocId},null)</td>
                             <td>@Html.DisplayFor(m => model.SectionName)</td>
                             @foreach (KeyValuePair<int, string> nation in model.Nations)
                             {

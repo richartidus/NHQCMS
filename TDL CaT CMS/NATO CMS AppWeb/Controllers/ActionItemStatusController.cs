@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,8 +48,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         List<int> meetingNumbersUsed = new List<int>();
 
-        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
-        [GroupSideBar("id", GroupSource.ActionItem)]
+        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
+        [GroupSideBar("id", GroupIdSource.ActionItemId)]
         public ActionResult Respond(int id)
         {
             // Required to see if user is still valid to respond.
@@ -71,16 +72,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="filter">A specific group and type.</param>
         /// <returns>List of documents based on the filter.</returns>
-        [RequireUserInGroupWithRoleFromActionItemAttribute("ActionItemId", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
             return (Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet));
         }
 
-        public ActionResult ActionItemStatusList()
+        public ActionResult ActionItemStatusList(int groupId)
         {
-            var currentMeeting = GetRepository<Meeting>().Get().Max(m => m.Id);
-            return RedirectToAction("Index", "ActionItemStatus", new { id = currentMeeting });
+            var newestMeetingForGroup = GetRepository<Meeting>().Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+
+            var meetingId = GetRepository<Meeting>()
+                .Get(m => m.Group.Id == groupId)
+                .Where(m => m.Start == newestMeetingForGroup)
+                .FirstOrDefault().Id;
+            return RedirectToAction("Index", "ActionItemStatus", new { id = meetingId });
         }
 
         /// <summary>
@@ -88,14 +94,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting Id</param>
         /// <returns>An ActionItemResponse view model.</returns>
-        [RequireUserInEitherGroupWithRoleFromMeetingAttribute("id", Account.Roles.Manager, Account.Roles.HeadOfDelegation)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Index(int id)
         {
             DetermineUser(id);
-            var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
-            var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
+            var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
+            var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting.Group.Id);
+            
             if (currentMeeting != null)
             {
                 var meetingNumber = currentMeeting.Number;
@@ -106,7 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", actionItemListViewModel);
         }
 
-        [RequireUserInGroupWithRoleFromActionItemAttribute("ActionItemId", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("ActionItemId", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
         public JsonResult AddResponse(AddResponseViewModel viewModel)
         {
             var response = new SaveResultViewModel();
@@ -151,13 +158,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The <see cref="ActionItem"/> Id.</param>
         /// <returns>JSON result of all the document names.</returns>
-        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
         public JsonResult GetDocumentsForActionItem(int id)
         {
             return Json(GetDocumentsSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
         }
 
-        [RequireUserInGroupWithRoleFromActionItemAttribute("id", Account.Roles.HeadOfDelegation)]
+        [RequireUserInGroup("id", GroupIdSource.ActionItemId, Account.Roles.HeadOfDelegation)]
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
@@ -283,10 +290,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="actionItemsForMeeting">The list of Action Items.</param>
         /// <returns>Model to be passed though to the Index view.</returns>
-        private ActionItemListViewModel CreateActionItemListViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting)
+        private ActionItemListViewModel CreateActionItemListViewModel(IEnumerable<MeetingActionItem> actionItemsForMeeting, int groupId)
         {
-            var minimumMeetingDate = new DateTime(2012, 1, 1);
-            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate);
+            var minimumMeetingDate = new DateTime(2011, 10, 16);
+            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate, groupId);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
             var actionItemListViewModel = new ActionItemListViewModel
             {
@@ -492,10 +499,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="minimumMeetingDate">Any date after the period given.</param>
         /// <returns>A Select List for displaying in Razor drop down views.</returns>
-        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate)
+        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
         {
             var meetings = new SelectList(GetRepository<Meeting>()
-                .Get()
+                .Get(m => m.Group.Id == groupId)
                 .Where(m => m.Start > minimumMeetingDate)
                 .OrderByDescending(m => m.Number), "Id", "Number");
             return meetings;

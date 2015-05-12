@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -21,20 +22,13 @@ namespace Nato.Cms.App.Web.Controllers
     {
         public AgendaController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService) { }
-        
-        //
-        // GET: /Agenda/
-        public ActionResult Index()
-        {
-            return View();
-        }
 
         /// <summary>
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
         /// </summary>
         /// <returns>View with Manage Agenda options.</returns>
-        [RequireUserInGroupWithRoleFromMeetingAttribute("id", Cms.Models.Domain.Account.Roles.Manager)]
-        [GroupSideBar("id", GroupSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         public ActionResult Manage(int id)
         {
             var meetingForGroup = GetRepository<Meeting>().Get(id);
@@ -47,6 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Section_Header_Meeting_Number = meetingForGroup.Number,
                 Section_Header_Meeting_Id = meetingForGroup.Id,
                 Group_Id = meetingForGroup.GroupId,
+                Group_Name = meetingForGroup.Group.Name,
                 MeetingId = id,
                 IsAgendaClosedAndAgreed = isAgendaClosedAndAgreed,
                 ReportId = GetReportIdFromMeetingId(id)

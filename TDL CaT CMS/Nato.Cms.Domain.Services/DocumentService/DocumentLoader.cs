@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
@@ -28,14 +29,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
+        /// Logger to write logs to.
+        /// </summary>
+        private readonly ILogger m_logger;
+
+        /// <summary>
         /// Creates a new instance of DocumentLoader.
         /// </summary>
         /// <param name="context">The SharePoint context to use for SP operations.</param>
         /// <param name="unitOfWork">Unit of Work to use for database access.</param>
-        public DocumentLoader(ClientContext context, UnitOfWork unitOfWork)
+        /// <param name="logger">Logger for log messages.</param>
+        public DocumentLoader(ClientContext context, UnitOfWork unitOfWork, ILogger logger)
         {
+            logger.Trace("Entering DocumentLoader constructor.");
+
             m_context = context;
             m_unitOfWork = unitOfWork;
+            m_logger = logger;
         }
 
         /// <summary>
@@ -82,8 +92,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         public File GetRevisionSharePointFile(Revision revision)
         {
+            m_logger.Trace("Entering GetRevisionSharePointFile.");
+
             if (revision.File == null)
             {
+                m_logger.Trace("Revision does not contain a file.");
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
@@ -94,10 +107,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var fileUrl = string.Format("{0}/{1}/{2}/{3}/{4}",
                 m_context.Web.ServerRelativeUrl,
-                SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType().BaseType),
+                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())),
                 SharePointHelper.GetUrlOfString(documentOwner.Name),
                 SharePointHelper.GetUrlOfString(revision.Meeting.Group.Name + " Drafts"),
                 SharePointHelper.GetUrlOfString(revision.File.FullFileName));
+            m_logger.Trace("File URL is: " + fileUrl);
             var file = m_context.Web.GetFileByServerRelativeUrl(fileUrl);
             m_context.Load(file);
             m_context.ExecuteQuery();
