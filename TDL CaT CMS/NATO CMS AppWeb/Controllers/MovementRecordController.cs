@@ -245,7 +245,8 @@ namespace Nato.Cms.App.Web.Controllers
                     ConfigurationItemName = changeProposal.ConfigurationItem.Name,
                     OnlineVotingStatus = vote,
                     CommentSheets = new List<MovementRecordCommentSheetViewModel>(),
-                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name
+                    LastMovementInMeetingPeriod = changeProposal.Movements.First(c => c.MovedTime == lastMovementDate).Section.Name,
+                    DocumentUrl = "/Document/ViewRevision/" + changeProposal.GetLatestRevision().Id
                 };
 
                 //add comment sheets to change proposal
