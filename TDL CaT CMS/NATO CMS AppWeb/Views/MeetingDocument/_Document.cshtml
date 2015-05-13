@@ -76,12 +76,12 @@
                         @if (reference.Strike)
                         {
                             <s>
-                                @reference.Title
+                                <a href="@reference.Url">@reference.Title</a>
                             </s>
                         }
                         else
                         {
-                            @reference.Title
+                            <a href="@reference.Url">@reference.Title</a>
                         }
 
                         @if (reference.FreeText != null || subHeading.FreeText != String.Empty)

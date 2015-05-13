@@ -287,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
                 referencesViewModel.Add(new DocumentReferencesViewModel
                 {
                     Title = reference.Revision.Document.Title,
-                    Url = ""
+                    Url = "/Documents/ViewRevision/" + reference.Revision.Id,
                 });
             }
         }

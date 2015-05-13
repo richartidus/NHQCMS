@@ -37,5 +37,10 @@ namespace Nato.Cms.App.Web.Models
 
         // multi-document number.
         public int MDNumber { get; set; }
+
+        /// <summary>
+        /// The path to the document that the Change Proposal is being raised against.
+        /// </summary>
+        public string DocumentUrl { get; set; }
     }
 }
