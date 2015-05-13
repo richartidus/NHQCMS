@@ -393,11 +393,17 @@ namespace Nato.Cms.App.Web.Controllers
             return populatedModel;
         }
 
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
         public JsonResult GetCiForMultiDocumentGroup(int id)
         {
-            var mutliDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
-            var selectList = GetConfigurationItemsSelectList(mutliDocumentGroup.Group.Id, mutliDocumentGroup);
-            return Json(selectList);
+            var multiDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
+
+            var availableConfigurationItems = GetRepository<ConfigurationItem>()
+                    .GetAvailableConfigurationItemsForMultiDocumentGroup(multiDocumentGroup)
+                    .Select(configurationItem => configurationItem.Name)
+                    .OrderBy(configurationItem => configurationItem);
+            return Json(availableConfigurationItems);
         }
 
         /// <summary>
