@@ -13,5 +13,7 @@ namespace Nato.Cms.App.Web.Models
         public bool ANewMeetingHasBeenOpened { get; set; }
 
         public Meeting Meeting { get; set; }
+
+        public DateTime EndDate { get; set; }
     }
 }

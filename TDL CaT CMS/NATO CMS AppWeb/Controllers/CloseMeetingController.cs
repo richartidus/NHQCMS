@@ -1,3 +1,5 @@
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -20,14 +22,37 @@ namespace Nato.Cms.App.Web.Controllers
 
         }
 
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
+        public ActionResult Close(int id)
+        {
+            var returnable = default(ActionResult);
+            if (!AreAllMeetingActionsClosed(id) || !HasANewMeetingBeenOpened(id))
+            {
+                var url = "/CloseMeeting/CloseMeeting/" + id;
+                returnable = new RedirectResult(url, false);
+            }
+            else
+            {
+                var viewModel = new CloseMeetingViewModel
+                {
+                    Meeting = GetRepository<Meeting>().Get(m =>m.Id == id).FirstOrDefault()
+                };
+                returnable = View(viewModel);
+            }
+            return returnable;
+        }
+
         /// <summary>
         /// Given a Meeting Id, close a meeting.
         /// - Check that all Meeting Actions are closed.
         /// - Check that all active Change Proposals have a Movement Record.
         /// - The Next Meeting has been entered.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">The meeting to be closed.</param>
+        /// <returns>Model containing validation information.</returns>
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
+        [RequireUserInGroup("id", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult CloseMeeting(int id)
         {
             var viewModel = new CloseMeetingViewModel();

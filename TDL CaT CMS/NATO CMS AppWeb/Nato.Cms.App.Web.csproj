@@ -760,6 +760,7 @@
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
     <Content Include="Views\Documents\NewRevision.cshtml" />
     <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />
+    <Content Include="Views\CloseMeeting\Close.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
