@@ -30,7 +30,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CloseMeeting(int id)
         {
             var areAllReportActionsClosed = AreAllMeetingActionsClosed(id);
-
+            var aNewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
+            if (areAllReportActionsClosed && aNewMeetingHasBeenOpened)
             return View();
         }
 
@@ -46,11 +47,35 @@ namespace Nato.Cms.App.Web.Controllers
             var reportActions = GetRepository<ReportAction>()
                 .Get(r => r.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id == id)
                 .Select(a=>a.IsDeleted);
-            if (reportActions.Contains(false))
+            var reportActionItems = GetRepository<MeetingActionItem>()
+                .Get(r => r.Meeting.Id == id)
+                .Where(r => r.Status == "NotDiscussed");
+            if (reportActions.Contains(false) || reportActionItems.Count() > uint.MinValue)
             {
                 result = false;
             }
             return result;
+        }
+
+        /// <summary>
+        /// Checks to see whether there is a meeting that is newer than the current meeting, if so
+        /// then return true.
+        /// </summary>
+        /// <param name="id">The Id of the meeting to check against (the meeting that is going to be closed).</param>
+        /// <returns>True for a newer meeting being in existence.</returns>
+        private bool HasANewMeetingBeenOpened(int id)
+        {
+            var newMeetingExists = default(bool);
+            var currentMeeting = GetRepository<Meeting>()
+                .Get(m => m.Id == id).FirstOrDefault();
+            var currentMeetingEndDate = currentMeeting.End;
+            var meetingsNewerThatCurrent = GetRepository<Meeting>()
+                .Get(m => m.Start >= currentMeetingEndDate);
+            if (meetingsNewerThatCurrent.Count() > uint.MinValue)
+            {
+                newMeetingExists = true;
+            }
+            return newMeetingExists;
         }
 	}
 }
