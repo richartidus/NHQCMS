@@ -70,12 +70,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var newMeetingExists = default(bool);
             var group = GetRepository<Meeting>()
-                .Get(m => m.Id == id).Select(m => m.Group);
+                .Get(m => m.Id == id).Select(m => m.Group).FirstOrDefault();
             var currentMeeting = GetRepository<Meeting>()
                 .Get(m => m.Id == id).FirstOrDefault();
             var currentMeetingEndDate = currentMeeting.End;
             var meetingsNewerThatCurrent = GetRepository<Meeting>()
-                .Get(m => m.Start >= currentMeetingEndDate && m.Group == group);
+                .Get(m => m.Start >= currentMeetingEndDate && m.Group.Id == group.Id);
             if (meetingsNewerThatCurrent.Count() > uint.MinValue)
             {
                 newMeetingExists = true;
