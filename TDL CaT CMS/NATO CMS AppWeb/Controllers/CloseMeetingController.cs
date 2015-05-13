@@ -35,7 +35,8 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns whether all meeting actions are closed for the given meeting.
+        /// Returns whether all meeting actions are closed for the given meeting
+        /// as the meeting cannot be closed unless all Record of Meeting Actions have been discussed.
         /// </summary>
         /// <param name="id">The Id of the meeting to return Report Meeting Actions for.</param>
         /// <returns>True if all the Report Actions are closed.</returns>
