@@ -32,6 +32,9 @@ namespace Nato.Cms.App.Web.Controllers
             var areAllReportActionsClosed = AreAllMeetingActionsClosed(id);
             var aNewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             if (areAllReportActionsClosed && aNewMeetingHasBeenOpened)
+            {
+                return View();
+            }
             return View();
         }
 
@@ -58,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to see whether there is a meeting that is newer than the current meeting, if so
+        /// Checks (for the given meeting group) to see whether there is a meeting that is newer than the current meeting, if so
         /// then return true.
         /// </summary>
         /// <param name="id">The Id of the meeting to check against (the meeting that is going to be closed).</param>
@@ -66,11 +69,13 @@ namespace Nato.Cms.App.Web.Controllers
         private bool HasANewMeetingBeenOpened(int id)
         {
             var newMeetingExists = default(bool);
+            var group = GetRepository<Meeting>()
+                .Get(m => m.Id == id).Select(m => m.Group);
             var currentMeeting = GetRepository<Meeting>()
                 .Get(m => m.Id == id).FirstOrDefault();
             var currentMeetingEndDate = currentMeeting.End;
             var meetingsNewerThatCurrent = GetRepository<Meeting>()
-                .Get(m => m.Start >= currentMeetingEndDate);
+                .Get(m => m.Start >= currentMeetingEndDate && m.Group == group);
             if (meetingsNewerThatCurrent.Count() > uint.MinValue)
             {
                 newMeetingExists = true;
