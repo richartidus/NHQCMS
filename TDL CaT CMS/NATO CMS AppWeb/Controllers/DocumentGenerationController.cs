@@ -393,16 +393,32 @@ namespace Nato.Cms.App.Web.Controllers
             return populatedModel;
         }
 
+        public JsonResult GetCiForMultiDocumentGroup(int id)
+        {
+            var mutliDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
+            var selectList = GetConfigurationItemsSelectList(mutliDocumentGroup.Group.Id, mutliDocumentGroup);
+            return Json(selectList);
+        }
+
         /// <summary>
         /// Gets a SelectList of configuration items ordered by name.
         /// </summary>
         /// <param name="groupId">The ID of the group the configuration items belong to.</param>
         /// <returns>SelectList of configuration items ordered by name.</returns>
-        private SelectList GetConfigurationItemsSelectList(int groupId)
+        private SelectList GetConfigurationItemsSelectList(int groupId, MultiDocumentGroup multiDocumentGroup = null)
         {
-            var configurationItemsList = new SelectList(GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == groupId)
-                .OrderBy(configurationItem => configurationItem.Name), "Id", "Name");
+            var configurationItems = GetRepository<ConfigurationItem>()
+                .Get(configurationItem => configurationItem.Group.Id == groupId);
+
+            if (multiDocumentGroup != null)
+            {
+                var existingConfigurationItems = multiDocumentGroup.ChangeProposals.Select(cp => cp.ConfigurationItem).ToList();
+                configurationItems = configurationItems.Except(existingConfigurationItems);
+            }
+
+            var configurationItemsList = new SelectList(
+                configurationItems.OrderBy(configurationItem => configurationItem.Name),
+                "Id", "Name");
             return configurationItemsList;
         }
 
