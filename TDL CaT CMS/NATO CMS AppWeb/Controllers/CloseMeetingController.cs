@@ -18,9 +18,15 @@ namespace Nato.Cms.App.Web.Controllers
 
         }
 
-        //
-        // GET: /CloseMeeting/
-        public ActionResult Index()
+        /// <summary>
+        /// Given a Meeting Id, close a meeting.
+        /// - Check that all Meeting Actions are closed.
+        /// - Check that all active Change Proposals have a Section Movement Record.
+        /// - The Next Meeting has been entered.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public ActionResult CloseMeeting(int id)
         {
             return View();
         }
