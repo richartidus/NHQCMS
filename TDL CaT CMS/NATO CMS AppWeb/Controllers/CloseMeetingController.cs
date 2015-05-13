@@ -1,3 +1,4 @@
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -29,13 +30,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         public ActionResult CloseMeeting(int id)
         {
-            var areAllReportActionsClosed = AreAllMeetingActionsClosed(id);
-            var aNewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
-            if (areAllReportActionsClosed && aNewMeetingHasBeenOpened)
-            {
-                return View();
-            }
-            return View();
+            var viewModel = new CloseMeetingViewModel();
+            viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
+            viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
+            viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
+            return View(viewModel);
         }
 
         /// <summary>
