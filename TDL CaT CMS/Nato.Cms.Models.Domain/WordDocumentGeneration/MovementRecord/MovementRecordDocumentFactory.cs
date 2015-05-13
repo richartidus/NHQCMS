@@ -19,9 +19,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
         /// Generates a standard AI Status word document
         /// </summary>
         /// <returns></returns>
-        public static MovementRecordWordDocument GenerateStandardWordDocument(XDocument movementRecordReportXml)
+        public static MovementRecordWordDocument GenerateStandardWordDocument(XDocument movementRecordReportXml, Group group)
         {
-            string fileName = DetermineWordFileName(movementRecordReportXml);
+            string fileName = DetermineWordFileName(movementRecordReportXml, group);
             WordprocessingDocumentFacade document = new WordprocessingDocumentFacade();
             IMovementRecordSubmissionWriter subWriter = new StandardMovementRecordSubmissionWriter(movementRecordReportXml);
             IMovementRecordDLCPWriter dlcpWriter = new StandardMovementRecordDLCPWriter();
@@ -52,9 +52,9 @@ namespace Nato.Cms.Models.Domain.WordDocumentGeneration.MovementRecord
         /// </summary>
         /// <param name="movementRecordReportXml"></param>
         /// <returns></returns>
-        private static string DetermineWordFileName(XDocument movementRecordReportXml)
+        private static string DetermineWordFileName(XDocument movementRecordReportXml, Group group)
         {
-            const string fileName = "{0} TDL CaT Meeting DLCP Movement Record";
+            string fileName = "{0} " + group.Name + " Meeting Change Proposal Movement Record";
 
             var rootElement = movementRecordReportXml.Root;
 
