@@ -1,3 +1,4 @@
+using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -58,7 +59,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public bool CanRespond { get; set; }
 
-        public List<string> DocumentNames { get; set; }
+        public List<ActionItemResponse> DocumentNames { get; set; }
 
         public int MeetingId { get; set; }
     }
