@@ -1,5 +1,15 @@
 @model Nato.Cms.App.Web.Models.CloseMeetingViewModel
 
+@foreach (var error in Model.Error)
+{
+    <div class="alert alert-warning" role="alert">
+        <a href="#" class="alert-link">
+            Warning! 
+            @error
+        </a>
+    </div>
+}
+
 <h2>Set Voting Period End Date for Meeting @Model.Meeting.Number</h2>
 <hr />
 <div class="panel panel-primary">
@@ -23,7 +33,7 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Create" class="btn btn-primary" />
+                    <input type="submit" value="Set" class="btn btn-primary" />
                 </div>
             </div>
         }

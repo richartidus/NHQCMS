@@ -17,5 +17,7 @@ namespace Nato.Cms.App.Web.Models
         public int Id { get; set; }
 
         public string EndDate { get; set; }
+
+        public List<string> Error { get; set; }
     }
 }

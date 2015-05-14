@@ -37,7 +37,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new CloseMeetingViewModel
                 {
-                    Meeting = GetRepository<Meeting>().Get(m =>m.Id == id).FirstOrDefault(),
+                    Error = new List<string>(),
+                    Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault(),
                     EndDate = DateTime.Today.ToShortDateString()
                 };
                 returnable = View(viewModel);
@@ -45,23 +46,63 @@ namespace Nato.Cms.App.Web.Controllers
             return returnable;
         }
 
+        /// <summary>
+        /// The post back from the meeting closure.
+        /// </summary>
+        /// <param name="viewModel">Containing the meeting id and the close date for the meetings voting period.</param>
+        /// <returns>The same view if the model state is not valid. Success view is it is.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("MeetingId", GroupIdSource.MeetingId)]
         [RequireUserInGroup("MeetingId", GroupIdSource.MeetingId, Account.Roles.Manager)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
+            viewModel.Error = new List<string>();
+            viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Id).FirstOrDefault();
             var result = default(ActionResult);
-            if (!ModelState.IsValid)
+
+            try
             {
-                
+                SetVotingPeriodEndDate(viewModel.Id, viewModel.EndDate);
             }
-            else
+            catch (InvalidOperationException)
             {
-                viewModel.Meeting = GetRepository<Meeting>().Get(m => m.Id == viewModel.Id).FirstOrDefault();
+                viewModel.Error.Add("A Voting Period does not exist for the current meeting");
+                result = View("Close", viewModel);
+            }
+            catch (FormatException)
+            {
+                viewModel.Error.Add("The information provided was not valid");
                 result = View("Close", viewModel);
             }
             return result;
+        }
+
+        /// <summary>
+        /// Sets the End Date of the Meeting Voting Period.
+        /// </summary>
+        /// <param name="meetingId">The meeting that is being closed.</param>
+        /// <param name="endDate">The date to set the Meeting's Voting Period to.</param>
+        private void SetVotingPeriodEndDate(int meetingId, string endDate)
+        {
+            try
+            {
+                var votingPeriodForMeeting = GetRepository<VotingPeriod>()
+                .Get(vp => vp.Meeting.Id == meetingId)
+                .First();
+                var newEndDate = DateTime.Parse(endDate + " 23:59:59");
+                votingPeriodForMeeting.ChangePeriodEnd(newEndDate);
+                GetRepository<VotingPeriod>().Save(votingPeriodForMeeting);
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (FormatException)
+            {
+                throw;
+            }
+
         }
 
         /// <summary>
@@ -94,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = true;
             var reportActions = GetRepository<ReportAction>()
                 .Get(r => r.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id == id)
-                .Select(a=>a.IsDeleted);
+                .Select(a => a.IsDeleted);
             var reportActionItems = GetRepository<MeetingActionItem>()
                 .Get(r => r.Meeting.Id == id)
                 .Where(r => r.Status == "NotDiscussed");
@@ -127,5 +168,5 @@ namespace Nato.Cms.App.Web.Controllers
             }
             return newMeetingExists;
         }
-	}
+    }
 }
